@@ -12953,7 +12953,7 @@
    "labels": [
     "bl:prop:verify"
    ],
-   "statement": "Let \\((r_t)\\) solve 2.5 with \\(0<r_t<1\\), and define \\(C_t:=\\lambda_tc_t\\) and \\(\\tilde A_t:=\\lambda_ta_t\\) by the backward recursions \\[ C_t=\\frac{B_t^2}{4\\bigl(1-q\\tfrac{\\lambda_t}{\\lambda_{t+1}}C_{t+1}\\bigr)},\\qquad \\tilde A_t=\\ell_t\\phi_{t-1}r_t+q\\,\\frac{\\lambda_t}{\\lambda_{t+1}}\\,\\tilde A_{t+1}\\,(1-n\\ell_t\\phi_{t-1})^2 . \\] Suppose that bounded solutions exist with finite \\(k_t\\) below, [truncated]",
+   "statement": "Let \\((r_t)\\) solve 2.5 with \\(0<r_t<1\\), and define \\(C_t:=\\lambda_tc_t\\) and \\(\\tilde A_t:=\\lambda_ta_t\\) by the backward recursions \\[ C_t=\\frac{B_t^2}{4\\bigl(1-q\\tfrac{\\lambda_t}{\\lambda_{t+1}}C_{t+1}\\bigr)},\\qquad \\tilde A_t=\\ell_t\\phi_{t-1}r_t+q\\,\\frac{\\lambda_t}{\\lambda_{t+1}}\\,\\tilde A_{t+1}\\,(1-n\\ell_t\\phi_{t-1})^2 . \\] Suppose that bounded solutions exist with \\(k_t\\ge0\\) below, [truncated]",
    "key_hypotheses": [
     "Let \\((r_t)\\) solve 2.5 with \\(0<r_t<1\\), and define \\(C_t:=\\lambda_tc_t\\) and \\(\\tilde A_t:=\\lambda_ta_t\\) by the backward recursions \\[ C_t=\\frac{B_t^2}{4\\bigl(1-q\\tfrac{\\lambda_t}{\\lambda_{t+1}}C_{t+1}\\bigr)},\\qquad \\tilde [truncated]"
    ],
@@ -13416,10 +13416,11 @@
    "labels": [
     "bl:cor:law"
    ],
-   "statement": "Consider observable entry at cost \\(k\\) from a pool of \\(N\\ge2\\), with pure or sequential entry. For \\(\\rho<1\\) the limit \\(\\lim_{\\Delta\\downarrow0}\\) is the value in the continuous-time game of Theorem 2.29 (Corollary 2.34), and \\(\\lim_{\\rho\\uparrow1}\\) at fixed \\(\\Delta>0\\) is the value at \\(\\rho=1\\) (Corollary 2.35). Mixed-strategy entry is excluded. * Window. At fixed \\(\\rho<1\\) the one-insider equilibrium [truncated]",
+   "statement": "Consider observable entry at cost \\(k\\) from a pool of \\(N\\ge2\\), with pure or sequential entry. For \\(\\rho<1\\) the limit \\(\\lim_{\\Delta\\downarrow0}\\) is the value in the continuous-time game of Theorem 2.29 (Corollary 2.34), and \\(\\lim_{\\rho\\uparrow1}\\) at fixed \\(\\Delta>0\\) is the value at \\(\\rho=1\\) (Corollary 2.35). A cost equal to one of the profits \\(\\pi_1^c(\\rho),\\dots,\\pi_N^c(\\rho)\\), at which an entrant is indifferent, is left out. Mixed-strategy entry is excluded. * Window. At fixed \\(\\rho<1\\) the one-insider equilibrium [truncated]",
    "key_hypotheses": [
     "Consider observable entry at cost \\(k\\) from a pool of \\(N\\ge2\\), with pure or sequential entry.",
     "For \\(\\rho<1\\) the limit \\(\\lim_{\\Delta\\downarrow0}\\) is the value in the continuous-time game of Theorem 2.29 (Corollary 2.34), and \\(\\lim_{\\rho\\uparrow1}\\) at fixed \\(\\Delta>0\\) is the value at \\(\\rho=1\\) (Corollary 2.35).",
+    "A cost equal to one of the profits \\(\\pi_1^c(\\rho),\\dots,\\pi_N^c(\\rho)\\), at which an entrant is indifferent, is left out.",
     "For every fixed \\(0<k<\\Gmax\\) there is \\(\\bar\\rho(k)<1\\) such that the window holds on the edge \\(\\Delta=0\\) for all \\(\\rho\\in(\\bar\\rho(k),1)\\), and there \\[ \\frac{\\bar V}{\\Sigma_0}=1-\\tfrac23\\rho\\ \\xrightarrow[\\rho\\uparrow1]{}\\ \\tfrac13 .",
     "For small \\(k\\), \\(1-\\bar\\rho(k)\\) is of order \\((k/\\Gmax)^2\\) up to a logarithmic factor."
    ],
@@ -13457,9 +13458,9 @@
    "labels": [
     "bl:prop:nodev"
    ],
-   "statement": "In the baseline equilibrium (\\(\\rho=1\\)), in the continuous-time equilibrium of Theorem 2.29, and in every discrete equilibrium that satisfies 2.10, the best response of an insider to the linear profile and the linear pricing rule is the linear rule, among all admissible strategies: adapted, path-dependent, randomized or nonlinear. For \\(\\rho<1\\) it is unique. In discrete time with \\(\\rho<1\\) the conditions 2.10 [truncated]",
+   "statement": "In the baseline equilibrium (\\(\\rho=1\\)), in the continuous-time equilibrium of Theorem 2.29, and in every discrete equilibrium that satisfies the hypotheses of Proposition 2.16, the best response of an insider to the linear profile and the linear pricing rule is the linear rule, among all admissible strategies: adapted, path-dependent, randomized or nonlinear. For \\(\\rho<1\\) it is unique. In discrete time with \\(\\rho<1\\) the conditions 2.10 [truncated]",
    "key_hypotheses": [
-    "In the baseline equilibrium (\\(\\rho=1\\)), in the continuous-time equilibrium of Theorem 2.29, and in every discrete equilibrium that satisfies 2.10, the best response of an insider to the linear profile and the linear pricing rule is the [truncated]",
+    "In the baseline equilibrium (\\(\\rho=1\\)), in the continuous-time equilibrium of Theorem 2.29, and in every discrete equilibrium that satisfies the hypotheses of Proposition 2.16, the best response of an insider to the linear profile and the linear pricing rule is the [truncated]",
     "For \\(\\rho<1\\) it is unique."
    ],
    "evidence_class": "analytic-prose",
@@ -25066,9 +25067,9 @@
    "labels": [
     "fb:prop:band"
    ],
-   "statement": "For $k'=k/3$ and $L>\\vk$, $\\Phi_{k/3}(L^2/3)=\\sz\\sqrt{\\Sigma-2aL^2/3}\\,(1-\\vk/L)$. Hence $F_c(k/3)$ is the maximum of the right side over admissible $L$, attained at $L_c^3=3\\vk\\Sigma/(2a)$.",
+   "statement": "Let $V_0>2k/3$. For $k'=k/3$ and $\\vk<L\\le\\sqrt{3V_0}$, $\\Phi_{k/3}(L^2/3)=\\sz\\sqrt{\\Sigma-2aL^2/3}\\,(1-\\vk/L)$. Hence $F_c(k/3)$ is the maximum of the right side over admissible $L$, attained at $L_c^3=3\\vk\\Sigma/(2a)$.",
    "key_hypotheses": [
-    "For $k'=k/3$ and $L>\\vk$, $\\Phi_{k/3}(L^2/3)=\\sz\\sqrt{\\Sigma-2aL^2/3}\\,(1-\\vk/L)$."
+    "Let $V_0>2k/3$. For $k'=k/3$ and $\\vk<L\\le\\sqrt{3V_0}$, $\\Phi_{k/3}(L^2/3)=\\sz\\sqrt{\\Sigma-2aL^2/3}\\,(1-\\vk/L)$."
    ],
    "evidence_class": "analytic-prose",
    "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter RB.",
@@ -26218,9 +26219,9 @@
    "labels": [
     "ca:thm:leak"
    ],
-   "statement": "Assume $xe\\ge0$, $\\E\\lambda^2>0$, and $\\hat x=0$ or $\\E[g(e)\\mid\\FQ]=0$. For $\\theta>0$ put $\\varrho=\\E[\\lambda xe\\mathbf 1_{\\{|e|<\\theta\\}}]/(\\sz^2\\E\\lambda^2)$, the share of the information flow generated below the threshold. If $\\varrho<1/2$, then \\[ V\\ge\\frac{\\theta^2(1-2\\varrho)^3} {27(1-\\varrho)^2+2a\\theta^2(1-2\\varrho)^3/\\Sigma}. \\]",
+   "statement": "Assume $xe\\ge0$, $\\E\\lambda^2>0$, and $\\hat x=0$ or $\\E[g(e)\\mid\\FQ]=0$ at $\\kappa_0=\\theta(1-2\\varrho)/(3(1-\\varrho))$, with $\\theta$ and $\\varrho$ as follows. For $\\theta>0$ put $\\varrho=\\E[\\lambda xe\\mathbf 1_{\\{|e|<\\theta\\}}]/(\\sz^2\\E\\lambda^2)$, the share of the information flow generated below the threshold. If $\\varrho<1/2$, then \\[ V\\ge\\frac{\\theta^2(1-2\\varrho)^3} {27(1-\\varrho)^2+2a\\theta^2(1-2\\varrho)^3/\\Sigma}. \\]",
    "key_hypotheses": [
-    "Assume $xe\\ge0$, $\\E\\lambda^2>0$, and $\\hat x=0$ or $\\E[g(e)\\mid\\FQ]=0$.",
+    "Assume $xe\\ge0$, $\\E\\lambda^2>0$, and $\\hat x=0$ or $\\E[g(e)\\mid\\FQ]=0$ at $\\kappa_0=\\theta(1-2\\varrho)/(3(1-\\varrho))$, with $\\theta$ and $\\varrho$ as follows.",
     "For $\\theta>0$ put $\\varrho=\\E[\\lambda xe\\mathbf 1_{\\{|e|<\\theta\\}}]/(\\sz^2\\E\\lambda^2)$, the share of the information flow generated below the threshold.",
     "If $\\varrho<1/2$, then \\[ V\\ge\\frac{\\theta^2(1-2\\varrho)^3} {27(1-\\varrho)^2+2a\\theta^2(1-2\\varrho)^3/\\Sigma}."
    ],
@@ -26469,9 +26470,9 @@
    "labels": [
     "ca:prop:one"
    ],
-   "statement": "Let $a>0$ and $N=1$. The first-order condition for the capacity is the same whether the capacity is observed or not. Its solution is the monopoly variance $V_1$ of Chapter 1D. Global optimality of this critical point when the capacity is observed is not proved here.",
+   "statement": "Let $a>0$, $\\Sigma>4ak$ and $N=1$. The first-order condition for the capacity is the same whether the capacity is observed or not. Its solution is the monopoly variance $V_1$ of Chapter 1D. Global optimality of this critical point when the capacity is observed is not proved here.",
    "key_hypotheses": [
-    "Let $a>0$ and $N=1$."
+    "Let $a>0$, $\\Sigma>4ak$ and $N=1$."
    ],
    "evidence_class": "analytic-prose",
    "evidence_note": "Proved in prose; no statement-level Lean mapping in Chapter RB.",

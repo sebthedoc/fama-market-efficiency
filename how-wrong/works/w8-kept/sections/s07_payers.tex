@@ -1,0 +1,168 @@
+\section{When those who pay can leave}\label{ke:sec:payers}
+
+What informed traders earn, the uninformed lose. If the uninformed trade less when they lose more, a better price can end the market that made it. \WIII\ has this for a demand with a loss at which the uninformed give up. Here is the condition for any demand, and the same question when the uninformed look at the price impact and not at the loss, for one informed trader and for several.
+
+\subsection{Setting}\label{ke:sec:payers:set}
+The flow is $dQ=x\,dt+\sigma\,dB$ with the \emph{volume} $\sigma$ of uninformed trade. The news is normal, $a>0$, and conditions (N1) and (N2) hold. Let $m$ be the revenue of the informed per unit of time and $\ell=m/\sigma$ the loss of the uninformed per unit of volume. In the long run $\ell\le s(V)=\sqrt{\Sigma-2aV}$ ([C2.2]). The uninformed choose the volume in advance from the loss they expect: $\sigma=D(\ell)$, where $D$ is continuous, bounded and nonincreasing with $D(0)>0$. Write $R(\ell)=\ell D(\ell)$ for what they pay in all.
+
+A trader has a given capacity $T$, pays $x^2/(2T)$ for orders, and takes the volume as given. An \emph{open market} is a volume $\sigma>0$ with $\sigma=D(m/\sigma)$ and an equilibrium of the class of Corollary~[C7.2] at this volume. In it the net worth is $W_T(V)=c(V)-c(V)^2/(2TV)$ with $c(V)=\sigma s(V)$, and $V$ is its only maximiser. The market is \emph{closed} if $\sigma=0$. This is consistent if $D(\sqrt\Sigma)=0$, since the loss per unit tends to $\sqrt\Sigma$ as the volume tends to zero.
+
+\subsection{One trader, any demand}
+Parts (i) and (iii) to (v) of the next theorem are in \WIII\ (Theorems~3.1 and~4.2). Part (ii) for any demand is what is kept. The proofs hang together, so all are given.
+
+\begin{theorem}[when a market closes]\label{rn:thm:close}
+Put $r=s(V)/\sqrt\Sigma\in(0,1)$, so that $V=V_0(1-r^2)$, and
+\begin{equation}\label{rn:eq:T}
+ \mathcal T(r)=\frac{R(\sqrt\Sigma\,r)}{V_0(1-r^2)^2}.
+\end{equation}
+\begin{enumerate}[label=(\roman*),nosep]
+\item The open markets at the capacity $T$ are exactly the solutions $r$ of $\mathcal T(r)=T$ with $D(\sqrt\Sigma\,r)>0$.
+\item Let $D$ be continuously differentiable where it is positive, with elasticity $\varepsilon(\ell)=-\ell D'(\ell)/D(\ell)$. If
+\begin{equation}\label{rn:eq:el}
+ \varepsilon(\sqrt\Sigma\,r)<\frac{1+3r^2}{1-r^2}\qquad\text{for all }r\in(0,1)\text{ with }D(\sqrt\Sigma\,r)>0,
+\end{equation}
+there is at most one open market at each $T$, and it changes continuously with $T$. If the opposite strict inequality holds at one such $r$, there is a $T$ with at least two open markets, and the largest open volume, as a function of $T$, has a jump.
+\item Suppose that the noise traders give up at a loss below $\sqrt\Sigma$: $D(\ell)=0$ for $\ell\ge\bar\tau$ and $D(\ell)>0$ for $\ell<\bar\tau$, where $\bar\tau<\sqrt\Sigma$. Then there is a finite capacity $T_c=\max\mathcal T$. Open markets exist for $0<T\le T_c$ and for no larger $T$. The largest open volume does not increase with $T$ and is positive at $T_c$: the market closes by a jump. Every open market has $V>V_0-\bar\tau^2/(2a)$.
+\item For $D(\ell)=\sigma_0(1-\ell/\bar\tau)^+$ with $\bar\tau<\sqrt\Sigma$ there are two open markets for $T<T_c$ and one at $T_c$. The last one has
+\[
+ \frac{\bar\tau}{\sqrt\Sigma}=\frac{2r(1+r^2)}{1+3r^2},\qquad \frac\sigma{\sigma_0}=\frac{1-r^2}{2(1+r^2)}<\frac12 .
+\]
+\item If $D(\sqrt\Sigma)>0$, there is an open market at every $T>0$, and all open volumes tend to $D(\sqrt\Sigma)$ as $T\to\infty$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Fix $\sigma>0$. In every equilibrium of the class the surplus is $\max W_T$ and $V_H\to V$, its only maximiser. Since $m\le c(V)$ and $X\ge c(V)^2/V$ in the limit, a surplus equal to $c-c^2/(2TV)$ forces $m\to c(V)=\sigma s(V)$. So the loss per unit is $s(V)$, and an equilibrium exists. With $s=s(V)$ and $V=(\Sigma-s^2)/(2a)$, $W_T/\sigma=s-\frac{\sigma a}T\frac{s^2}{\Sigma-s^2}$, which is strictly concave in $s$. Its derivative vanishes where $(1-r^2)^2=\frac{\sigma\sqrt\Sigma}{TV_0}\,r$. Insert $\sigma=D(\sqrt\Sigma r)$.
+
+(ii) $r\,(\ln\mathcal T)'(r)=1-\varepsilon+\frac{4r^2}{1-r^2}=\frac{1+3r^2}{1-r^2}-\varepsilon$. Under \eqref{rn:eq:el} $\mathcal T$ strictly increases on the interval where $D>0$, and its inverse is continuous. In the other case $\mathcal T$ strictly decreases near some $r_0$. As $\mathcal T(0+)=0$, every value slightly below $\mathcal T(r_0)$ is also taken at a point to the left of $r_0$ and at one to the right near it. The largest volume belongs to the least root $r_-(T)$. This function is strictly increasing, and it omits the points right of $r_0$ near it, since their values are taken earlier. So it has a jump, and $\mathcal T$ is continuous, so $r_-$ jumps from a point $r'$ to a point $r''>r'$ with $\mathcal T(r')=\mathcal T(r'')$ or to no root at all. In the first case the volumes $\sigma=TV_0(1-r^2)^2/(\sqrt\Sigma\,r)$ are different.
+
+(iii) $\mathcal T$ is continuous on $[0,\bar\tau/\sqrt\Sigma]$, zero at both ends and positive between them. So it has a maximum inside, every value in $(0,T_c]$ is taken, and at a maximiser $D>0$. The least root increases with $T$, so the volume does not increase. The last claim is $s(V)<\bar\tau$.
+
+(iv) The derivative in (ii) vanishes where $\varepsilon=r/(\bar r-r)=\frac{1+3r^2}{1-r^2}$, $\bar r=\bar\tau/\sqrt\Sigma$. This is $\bar r=2r(1+r^2)/(1+3r^2)$. The derivative of the right side has the sign of $(1+3r^2)^2-6r^2(1+r^2)=1+3r^4>0$, and the right side runs from $0$ to $1$. So there is one critical point, and $1-r/\bar r=(1-r^2)/(2(1+r^2))$.
+
+(v) $\mathcal T(0+)=0$, $\mathcal T(r)\to\infty$ as $r\to1$, and $\mathcal T$ is bounded on $[0,r_1]$ for $r_1<1$. So a root exists and all roots tend to $1$.
+\end{proof}
+
+\emph{In plain words.} Give the corrector better means to trade. The price becomes more accurate, the noise traders lose more per trade, and some leave. With fewer of them a given capacity moves the price even closer to the value, and more leave. If noise traders have a loss at which they give up, and it is below the volatility of the value, then this circle always ends in the same way. At a finite capacity the market closes, and it does not fade out: with linear demand a volume of up to half its size at no loss disappears at once. A closed market stays closed when the capacity is taken back, if the noise traders judge by the loss at small volume. There is a most accurate price that such a market can bear.
+
+It matters that $\bar\tau<\sqrt\Sigma$ strictly. For $D=\sigma_0(1-\ell/\sqrt\Sigma)^2$ one has $\mathcal T=\frac{\sigma_0\sqrt\Sigma}{V_0}\,\frac r{(1+r)^2}$, and the volume fades to zero at a finite capacity.
+
+\Use Part (ii) says how strongly the uninformed must react before a market can have two states and jump between them: the elasticity has to exceed $1$ at a nearly useless price and much more at a good one.
+
+\subsection{Uninformed who look at the price impact}\label{ce:sec}
+
+Now the volume falls with the impact $\lambda=\ell/\sigma$, the price move per unit of order: $\sigma=S(b\lambda)$, where $b>0$ is the \emph{steepness} and $S\ge0$ is continuous and nonincreasing, $S(0)=\sigma_0>0$, and strictly decreasing where it is positive. For $a>0$ let $r(\sigma)\in(0,1)$ be the root of
+\begin{equation}\label{ce:eq:r}
+ (1-r^2)^2=\frac{\sigma\sqrt\Sigma}{TV_0}\,r .
+\end{equation}
+It decreases in $\sigma$, $r(0+)=1$, and in equilibrium the error is $V_0(1-r^2)$ and $\ell=\sqrt\Sigma\,r$.
+
+\begin{theorem}[equilibrium: a jump]\label{ce:thm:eq}
+Let $a>0$. The open markets at the steepness $b$ are the solutions $\sigma\in(0,\sigma_0)$ of
+\[
+ b=\mathcal B(\sigma):=\frac{\sigma\,S^{-1}(\sigma)}{\sqrt\Sigma\,r(\sigma)} .
+\]
+Let $\kappa=\lim_{\sigma\downarrow0}\sigma S^{-1}(\sigma)=\lim zS(z)$, where $S^{-1}(\sigma)$ is the $z$ with $S(z)=\sigma$, and assume that the limit exists in $[0,\infty]$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item If $\kappa=\infty$ there is an open market at every steepness.
+\item If $\kappa=0$, in particular if $S$ reaches zero at a finite impact, there is a finite $b_c=\max\mathcal B$. For $b>b_c$ no market is open. At $b_c$ the largest open volume is positive and the error is below $V_0$, so both jump.
+\item If $0<\kappa<\infty$ the market closes at $b_c=\sup\mathcal B$. The largest open volume tends to zero as $b\uparrow b_c$ if and only if $\mathcal B<\kappa/\sqrt\Sigma$ everywhere. Otherwise it jumps.
+\item For $S(z)=(\sigma_0-z)^+$ there are two open markets for $b<b_c$, one at $b_c$, none above. The last volume satisfies, with its $r$,
+\[
+ \frac{\sigma}{\sigma_0-\sigma}=\frac{2(1+r^2)}{1+3r^2},\qquad\text{so}\qquad \tfrac12\sigma_0<\sigma<\tfrac23\sigma_0,
+\]
+and the error jumps by $V_0r^2$, from $V_0(1-r^2)$ to $V_0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By the proof of Theorem~\ref{rn:thm:close}(i), $\lambda=\sqrt\Sigma\,r(\sigma)/\sigma$. Solve $S(b\lambda)=\sigma$ for $b$. $\mathcal B$ is continuous and positive on $(0,\sigma_0)$, tends to $\kappa/\sqrt\Sigma$ at $0$ and to $0$ at $\sigma_0$, since $r(\sigma_0)>0$. This gives (i), and (ii), where the maximum is at a positive volume. (iii) If $\mathcal B<\kappa/\sqrt\Sigma$ everywhere, then on each $[\epsilon,\sigma_0)$ it stays below some number less than $\kappa/\sqrt\Sigma$, so that solutions for $b$ near $b_c$ lie below $\epsilon$. If $\mathcal B(\sigma_1)\ge\kappa/\sqrt\Sigma$ for some $\sigma_1$, the supremum is attained at some $\sigma_*>0$. For $b<b_c$ there is then a solution above $\sigma_*$, as $\mathcal B$ falls to $0$ there.
+
+(iv) By \eqref{ce:eq:r}, $d\ln r/d\ln\sigma=-(1-r^2)/(1+3r^2)$. So $d\ln\mathcal B/d\ln\sigma=1-u+\frac{1-r^2}{1+3r^2}$ with $u=\sigma/(\sigma_0-\sigma)$. It vanishes where $u=w:=2(1+r^2)/(1+3r^2)\in(1,2)$. There $du/d\ln\sigma=u(1+u)>2$, while $dw/d\ln\sigma=8r^2(1-r^2)/(1+3r^2)^3<2$. So $u-w$ has one zero, and $\mathcal B$ rises before it and falls after it.
+\end{proof}
+
+\begin{note}[a value without mean reversion]\label{ce:rem:zero}
+For $a=0$ the loss per unit is at most $\sqrt\Sigma$ and equals it at constant impact. Then $\mathcal B=\sigma S^{-1}(\sigma)/\sqrt\Sigma$, and linear $S$ gives $b_c=\sigma_0^2/(4\sqrt\Sigma)$ with the volume $\sigma_0/2$ at the end. A lone trader with given capacity has no long-run equilibrium error here, because the net worth increases with the error without a maximum. So the statement for $a=0$ is about the volume, at any constant error.
+\end{note}
+
+\begin{note}[reaction to the loss instead of the impact]\label{ce:rem:loss}
+If the volume falls with the loss per unit of volume, $\sigma=\sigma_0-b\ell$, as for the hedgers of Proposition~2.3 of \WIII{}, then $b=(\sigma_0-\sigma)/(\sqrt\Sigma\,r(\sigma))$. For $a=0$ this is a continuous fade at $b=\sigma_0/\sqrt\Sigma$. For $a>0$ it is a jump: by \eqref{ce:eq:r} $1-r$ is of the order $\sqrt\sigma$ for small $\sigma$, so $b$ first rises above $\sigma_0/\sqrt\Sigma$ and has its maximum at a positive volume.
+\end{note}
+
+\Use It answers for any supply of uninformed trade when a market ends by a jump and when it fades. What decides first is one number, the limit of impact times volume as the volume goes to zero: if it is zero the market ends by a jump, if infinite it never ends, and in between the shape of the supply matters too.
+
+\begin{theorem}[what can be paid for: a fade without bills, an end with bills]\label{ce:thm:bound}
+Let $S(z)=(\sigma_0-z)^+$, let the trader commit to a rule, and let the noise traders look at their average loss: $\lambda=m/\sigma^2$, $m>0$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item Without bills, for every $b>0$ the errors $V<V_0$ at which $m\ge X/(2T)$ is possible are exactly those with
+\[
+ V\ >\ \frac{b\Sigma}{2(T\sigma_0+ab)} .
+\]
+For $a>0$ the right side rises continuously to $V_0$ as $b\to\infty$. So there is no critical steepness, for $a>0$ or $a=0$.
+\item With bills $F>0$ nothing can be paid for if $b>\frac{4\sigma_0^3}{27F}$. If $a>0$ and some error can carry $F$ at a small $b$, there is a largest such $b$, and the errors that carry $F$ there are below a number less than $V_0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The demand is $m=\sigma^2(\sigma_0-\sigma)/b$. By Theorem~2.2(ii) of \WIII{} the attained points have $m\le\sigma s(V)$ and $X\ge\sigma^2s(V)^2/V$, and all of these occur.
+(i) $m\ge X/(2T)$ is possible if and only if $V/s(V)^2\ge b/(2T(\sigma_0-\sigma))$ and $\sigma(\sigma_0-\sigma)/b\le s(V)$ for some $\sigma\in(0,\sigma_0)$. For $V<V_0$ the second condition holds for small $\sigma$, and the infimum of the first right side is $b/(2T\sigma_0)$, as $\sigma\to0$, not attained. Solve for $V$.
+(ii) $m\le4\sigma_0^3/(27b)$, the maximum at $\sigma=\frac23\sigma_0$. Also $F\le m\le\sigma_0s(V)$ keeps $V$ below $V_0-F^2/(2a\sigma_0^2)$, and $F\le m-X/(2T)$ with $m\le \sigma s(V)$ gives $F\le TV/2$, so $V$ is bounded below. Since $m\ge F$ keeps $\sigma$ away from $0$ and $\sigma_0$, the set of admissible $(V,\sigma,b)$ with $b\ge b_0>0$ is compact, and a largest $b$ exists.
+\end{proof}
+
+Part (i) is \WIII, Proposition~3.2(ii). Part (ii) is what is kept.
+
+\emph{In plain words.} A market without bills never has to close: a trader who commits can tax so lightly that a few noise traders stay. The price is then nearly useless. A market in equilibrium closes suddenly, because nobody has a reason to tax lightly. So the collapse is a fact about self-interest, or about bills, and not about the inequality alone.
+
+\emph{Relation to earlier work.} That a market can close when the uninformed may choose is old \citep{glostenmilgrom1985,bhattacharyaspiegel1991,spiegelsubrahmanyam1992}; of the last two we saw the abstracts, and the existence condition of \citet{spiegelsubrahmanyam1992} was not seen. The nearest work is \citet{mendelsontunca2004} (read in the working paper of December 2000). There the order of a liquidity trader falls with the impact as $1/(2\lambda+\text{const})$ if the remaining uncertainty is held fixed, one fact is traded on until a fixed date, and a linear equilibrium exists if and only if the liquidity trade is large enough against the initial uncertainty (Proposition~3.1). The closing of the market and its mechanism are therefore known. The present section treats lasting news and a general supply, says when the volume and the error jump and when they fade, and separates equilibrium from what a commitment rule can be paid for.
+
+\Use Part (ii) gives the number to compare: with bills $F$, a market whose uninformed volume falls in a straight line with the price impact, from $\sigma_0$ at no impact, cannot be kept open by anybody, however lightly they tax, if the steepness is above $4\sigma_0^3/(27F)$.
+
+\subsection{Two markets if noise falls with the price impact}
+
+With free entry there is another case in which the same payers allow two markets.
+
+\begin{proposition}[noise that falls with the price impact]\label{ke:prop:twomarkets}
+Let very many small correctors rent capacity at the rate $k$, $0<2k<V_0$, with free entry, and let $L(k)$ be what the uninformed then lose per unit of noise. Let the size of the noise be the number $\sigma=\sigma_0-b\bar\lambda$, where $\bar\lambda$ is the mean price impact, $b>0$, and the correctors take $\sigma$ as given. If $\sigma_0^2>4bL(k)$ there are exactly two markets with trade, with the noise $\frac12\bigl(\sigma_0\pm\sqrt{\sigma_0^2-4bL(k)}\bigr)$. If $\sigma_0^2=4bL(k)$ there is one, with $\sigma=\sigma_0/2$, and if $\sigma_0^2<4bL(k)$ there is none. The error is $2k$ in each.
+\end{proposition}
+\begin{proof}
+For every $\sigma>0$ free entry gives the error $2k$, and the loss is $L(k)$ per unit of noise. The price impact is $\cT/\sigma^2$ times the conditional variance, so its mean is $2k\cT/\sigma^2=L(k)/\sigma$. So $\sigma^2-\sigma_0\sigma+bL(k)=0$. Both roots are positive, since their sum is $\sigma_0$ and their product $bL(k)$.
+\end{proof}
+
+The mean impact is taken with the same weights on time as the error. If there is no such market, the model has no equilibrium with free entry at all: without trade the noise is $\sigma_0$ and the first corrector would gain. To say `the market closes' one needs a further rule for the payers. The market with less noise is unstable if the noise adjusts step by step to the impact.
+
+\Use It shows that two states of a market need not differ in their error. Here they differ in how much is traded and in the price impact, and not in the error.
+
+\subsection{Several traders}\label{sc:sec}
+
+Let $N$ equal traders share the capacity $\mathcal T$ in the stationary linear equilibrium of Theorem~[N15.2], without discounting. With $V=V_0(1-r^2)$ and $\ell=\sqrt\Sigma\,r$ this equilibrium satisfies
+\begin{equation}\label{sc:eq:g}
+ \frac{\sigma\sqrt\Sigma\,r}{\mathcal TV_0(1-r^2)}=g_N(r),\qquad g_N(r)=1-\frac{r^2}{N(1+r^2)-r^2},\qquad g_\infty=1 .
+\end{equation}
+For uninformed who react to the loss and give up at $\bar\tau<\sqrt\Sigma$, \WIII\ shows that more traders close the market at a smaller total capacity (Theorem~5.3). Two details are kept here.
+
+\begin{proposition}[how strong the reaction must be with several traders]\label{ke:prop:several}
+\begin{enumerate}[label=(\roman*),nosep]
+\item The critical elasticity of Theorem~\ref{rn:thm:close}(ii), which is $\frac{1+3r^2}{1-r^2}$ for one trader, becomes
+\[
+ E_N(r)=\frac{1+r^2}{1-r^2}+\frac{2Nr^2}{\bigl(N+(N-2)r^2\bigr)\bigl(N+(N-1)r^2\bigr)},
+\]
+which falls strictly in $N$ to $\frac{1+r^2}{1-r^2}$.
+\item For $D=\sigma_0(1-\ell/\bar\tau)^+$, $\bar r=\bar\tau/\sqrt\Sigma<1$ and $N\to\infty$ the market closes at
+\[
+ r=\frac{1-\sqrt{1-\bar r^2}}{\bar r},\qquad \frac\sigma{\sigma_0}=\frac{1-r^2}2,\qquad \mathcal T_c^\infty=\frac{\sigma_0\sqrt\Sigma\,r}{2V_0} .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+By \eqref{sc:eq:g} the open markets are the solutions of $\mathcal T_N(r)=\mathcal T$ with $\mathcal T_N(r)=R(\sqrt\Sigma\,r)/(V_0(1-r^2)g_N(r))$. (i) With $y=r^2$, $g_N=\frac{N+(N-2)y}{N+(N-1)y}$ and $r(\ln\mathcal T_N)'=1-\varepsilon+\frac{2y}{1-y}-r(\ln g_N)'$, where $\varepsilon$ is the elasticity of the demand. Here $r(\ln g_N)'=-\frac{2Ny}{(N+(N-2)y)(N+(N-1)y)}$. The last fraction is $2y/\bigl(N(1+(1-\frac2N)y)(1+(1-\frac1N)y)\bigr)$, which falls in $N$.
+
+(ii) The maximum of $\mathcal T_\infty$ is where $\varepsilon=r/(\bar r-r)=\frac{1+r^2}{1-r^2}$, that is $\bar r=2r/(1+r^2)$. As $2r/(1+r^2)$ increases from $0$ to $1$ on $(0,1)$, there is one solution, the given one. Then $1-r/\bar r=(1-r^2)/2$.
+\end{proof}
+
+\begin{proposition}[supply that reacts to impact]\label{sc:prop:impact}
+Let $\sigma=(\sigma_0-b\lambda)^+$ as in Theorem~\ref{ce:thm:eq}(iv), and let $N$ equal traders share the capacity $\mathcal T$. The largest steepness $b_c$ at which a market is open falls strictly in $N$. For every $N$ there are two open markets below $b_c$ and one at $b_c$, and the last volume is between $\frac12\sigma_0$ and $\frac23\sigma_0$.
+\end{proposition}
+\begin{proof}
+Now $b=\sigma(\sigma_0-\sigma)/(\sqrt\Sigma\,r_N(\sigma))$, where $r_N(\sigma)$ solves \eqref{sc:eq:g}. It rises in $N$, which gives the first claim. That equation gives $d\ln r_N/d\ln\sigma=-1/E_N$. So the critical points solve $u:=\sigma/(\sigma_0-\sigma)=w:=1+1/E_N\in(1,2)$. For $N=1$ see Theorem~\ref{ce:thm:eq}. For $N\ge2$, $dw/d\ln\sigma=rE_N'/E_N^3$. With $y=r^2$ the second term of $E_N$ is $2yh(y)$ with $h\le1/N$ decreasing, so $rE_N'\le\frac{4y}{(1-y)^2}+\frac{4y}N$. As $E_N\ge\frac1{1-y}$, $dw/d\ln\sigma\le4y(1-y)+2y(1-y)^3<2$. Since $du/d\ln\sigma=u(1+u)>2$ where $u=w$, there is only one critical point.
+\end{proof}
+
+No search in print was made for these two statements. That too many informed traders harm each other and the uninformed is known.
+
+\Use For the uninformed who look at impact, with a supply that falls in a straight line, two traders with the same means in total end the market sooner than one, as they do for uninformed who look at the loss. For this supply it also proves that there are exactly two open markets below the border.

@@ -32,13 +32,13 @@ In markets where informed entry was just profitable before the shock (the \emph{
 
 \emph{The bridge.} The theorem speaks of the interval and of a levy on profit, and the experiment changes a tick.
 \begin{assumption}[tick bridge; not a theorem]\label{pr:ass:bridge}
-In the markets of the marginal stratum, a wider binding tick acts as a lengthening of the effective clearing interval with the other primitives unchanged (Assumption~\ref{cs:ass:clock}), or as a proportional levy on informed trading profit at an unchanged interval (Assumption~\ref{cs:ass:tax}), or as both together.
+In the markets of the marginal stratum (and, where the second leg of H1 is derived, in the high-volume stocks on which the tick binds), a wider binding tick acts as a lengthening of the effective clearing interval with the other primitives unchanged (Assumption~\ref{cs:ass:clock}), or as a proportional levy on informed trading profit at an unchanged interval (Assumption~\ref{cs:ass:tax}), or as both together.
 \end{assumption}
 No result in any part derives Assumption~\ref{pr:ass:bridge} from a model with a discrete price grid; that model is an open problem (Section~\ref{cs:sec:open}). A cost proportional to the size of the order, of the kind studied for a one-shot economy in Section~\ref{sec:law3-boundary}, is a third possibility that the assumption excludes: it can deter trade on small price gaps, and so raise the error, even when nobody exits.
 
 \emph{The proxy.} The set $\mathcal P$ is defined by population moments of the model, and the frozen stratum of Section~\ref{pr:sec:lock} is defined by spread and volume.
 \begin{assumption}[stratum proxy; not a theorem]\label{pr:ass:proxy}
-The stocks of the marginal stratum $M$ of arm~T lie in $\mathcal P$: one informed trader is active before the pilot, and a slower clock does not attract a second.
+The stocks of the marginal stratum $M$ of arm~T lie in $\mathcal P$: at least one informed trader is active before the pilot, and a slower clock does not attract another. (These two properties follow from membership in $\mathcal P$; they do not imply it.)
 \end{assumption}
 Assumption~\ref{pr:ass:proxy} can fail in both directions that Appendix~\ref{app:delta_cs} describes (Section~\ref{cs:sec:armT}). A low-volume stock may have no informed trader, and then nothing changes. In a liquid universe even the lowest volume third may be thick enough for a second insider, and then under the clock bridge the error can fall; it does if $D_1\le D_{\mathrm{cross},2}$ (Theorem~\ref{cs:thm:cs}(2c)).
 

@@ -1,0 +1,32 @@
+\section{Above the ceiling: more than one outcome}\label{vi:app:share}
+Section~\ref{vi:sec:waiting} says that above a certain bill nobody coming is an outcome. Here we show, in the limit of short patience, that it is not the only one. The letters $u$, $q$, $b$, $k$, $P$ and $\zeta$ belong to this appendix.
+
+\subsection*{The equations}
+Correctors with the constant absolute risk aversion $g$ commit before they see the gap, pay a standing bill of $\chi$ a year, and are forced out at the rate $1/T$ independently of the gap. There is no news about the value. The mistake $f$ is a stationary normal process that fades at the rate $\nu$. Measure $f$ and the gap $z(f)$ in typical sizes of $f$ and time in $1/\nu$, and put $b=g\chi/\nu$ and $p=z'>0$. In a steady outcome in which the gap is a smooth function of the mistake,
+\begin{equation}\label{vi:eq:share}
+z''=p\Bigl(f-\frac{2\Phi'}{\Phi}\Bigr)-\frac{2p^2(f-z)}{u},\qquad \Phi''-f\Phi'+\Bigl(b-\frac1{\nu T}-E^2\Bigr)\Phi+\frac1{\nu T}=0,\qquad E=\frac{p(f-z)}{u} .
+\end{equation}
+Here $\Phi$ is a corrector's expected loss relative to leaving, with mean $1$ over the law of $f$, and $u>0$ is the mass of correctors, divided by $gA$ and by the variance of $f$.
+
+\emph{Where they come from.} Let $N$ be $g$ times the position. The expected loss solves
+\[0=\min_N\Bigl\{\Phi''-f\Phi'+N(z''-fp)\Phi+N^2p^2\Phi+2Np\Phi'+b\Phi+\frac{1-\Phi}{\nu T}\Bigr\}.\]
+The best $N$ gives $pN=\tfrac12f-z''/(2p)-\Phi'/\Phi$ and leaves $-(pN)^2\Phi$. The other traders sell $A(f-z)$, which in these units is $N=(f-z)/u$. Put this in and both equations follow. Entrants meet $f$ in its long-run law, and entry goes on until it pays nothing, hence the mean of $\Phi$ is $1$.
+
+The size of the mistake has dropped out. Multiply the second equation by the normal density and integrate. The terms in $1/(\nu T)$ cancel. The boundary term, the density times $\Phi'$, must vanish: otherwise $\Phi$ would grow like $e^{f^2/2}/f$ and have no finite mean, or would become negative. So $b$ is the mean of $E^2\Phi$.
+
+\subsection*{Many outcomes at one bill}
+\begin{proposition}\label{vi:prop:share}
+Take the limit of short patience, $\nu T\to0$, in which $\Phi=1$ and $b$ is the mean of $E^2$. For every $b>0$ there is $u_0>0$ such that for each $u\in(0,u_0)$ there is an outcome with $0<z<f$ for $f>0$. The share $q(u)$ of the mistake's variance that stays is positive and tends to $0$ as $u\to0$. \proved
+\end{proposition}
+\begin{proof}
+Put $z=u\zeta$ and $P=\zeta'$, for $f\ge0$, with $\zeta(0)=0$, and extend $\zeta$ as an odd function. The first equation becomes $P'=fP-2P^2(f-u\zeta)$. Write $P(0)=1/(2+k)$ with $k>-2$.
+
+\emph{No mass, $u=0$.} Then $1/P$ solves a linear equation, and $P=1/(2+k\,e^{-f^2/2})$. Let $b(k)$ be the mean of $f^2P^2$. It is continuous and strictly falling in $k$. As $k\to-2$, $f^2P^2$ rises to a function that behaves like $1/f^2$ near $0$, so $b(k)\to\infty$. As $k\to\infty$, $f^2P^2\le f^2/4$ and tends to $0$, so $b(k)\to0$. Hence each $b>0$ has exactly one $k$. The value $k=0$ gives $b=\tfrac14$, the ceiling of the straight outcomes.
+
+\emph{Small mass.} Let $M=\max(P(0),1)$ and take $u<(2M-1)/(2M^2)$. As long as $P\le M$ we have $\zeta\le Mf$. Where $P=M$, $P'\le Mf(1-2M+2uM^2)<0$ for $f>0$. So $P$ never passes $M$. It stays positive, because $P'$ is $P$ times a factor that is bounded on bounded sets. The solution therefore exists for all $f$. The condition on $u$ gives $uM<1$, and so $0<z\le uMf<f$.
+
+\emph{The bill.} We have $E^2=P^2(f-u\zeta)^2\le M^2f^2$, with one $M$ for all $k$ in a compact set. By dominated convergence $b(u,k)$, the mean of $E^2$, is continuous in both. Let $k$ be the root at $u=0$ and $\delta>0$ small. Then $b(0,k-\delta)>b>b(0,k+\delta)$, both signs hold for small $u$, and there is a root $k(u)$ between. So $k(u)\to k$. The share is $q=u^2$ times the mean of $\zeta^2$, which lies strictly between $0$ and $u^2M^2$.
+\end{proof}
+
+\Meaning
+At one bill there are infinitely many outcomes, with shares down to zero, and this includes bills above the ceiling $b=\tfrac14$. In this limit the ceiling says when nobody coming is an outcome and not that it is the only one. Bill and patience do not fix how much of a gap stays. We have not proved this for any positive $T$, and for $T>0$ we have not shown that \eqref{vi:eq:share} is enough for a best plan. With free entry after the gap is seen the question does not arise (Section~\ref{vi:sec:entry}).

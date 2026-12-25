@@ -1,0 +1,168 @@
+\section{Logarithmic utility: the full outcome exists}\label{vi:app:existence}
+
+Section~\ref{vi:sec:scarce} describes the case of short wealth for small borrowing. For logarithmic utility ($\gamma=1$) we can do more: show that the equation without that approximation has a solution, and in part that it has only one. The mistake fades smoothly, $f'=-\nu f$, there is no limit on borrowing, and correctors come and go freely.
+
+\subsection{Results}
+In this appendix $\nu=w=A=1$. So $f=\fs$, the wealth $K$ is the $a$ of the other sections, and $h=\sqrt{2\chi}$. Write $u=f-e$ for the corrected part, which is also the correctors' position, and
+\[
+ S=\frac1{1-uu_K},\qquad q=\frac uK,\qquad M=\max(Sq,h),\qquad m=\min\Bigl(1,\frac{Sq}h\Bigr).
+\]
+Subscripts are derivatives. $S$ is the risk of the bet $\sigma$ in units of $w$, and $m$ is the share of wealth that is in. Without a bill $h=\chi=0$, $M=Sq$ and $m=1$.
+
+\begin{definition}[the class]\label{vi:def:class}
+We look for outcomes $e=E(\fs,K)$ with the following properties. $E$ is continuous in $\fs$. It is twice differentiable in $K$ and once in $\fs$, with continuous derivatives, where correctors are present, and continuously differentiable wherever $\fs>h$. $0<S<\infty$. $|E|\le C\fs$ for some number $C$. And $u\to0$ as $K\to0$, uniformly for $\fs$ in compact sets. If $u<0$, the pay has its sign: $M=-\max(|Sq|,h)$ and $m=\min(1,|Sq|/h)$.
+\end{definition}
+
+\begin{theorem}\label{vi:thm:existence}
+\begin{enumerate}[nosep,label=(\alph*)]
+\item \emph{Without a bill} there is exactly one outcome in the class, for all $\fs>0$ and $K>0$.
+\item \emph{With a bill} there is an outcome in the class for all $\fs$ and $K$. It is the only one for
+\begin{equation}\label{vi:eq:uniq}
+ x=\frac{\nu f}h\le1+\frac\nu\chi .
+\end{equation}
+\item In the outcome constructed here
+\[
+ 1\le\frac\sigma w=S\le1+2\fs^2(1+\fs^2+8\fs^4).
+\]
+The gap falls with $K$, and so does the correctors' position per unit of wealth, at every $x$. The gap is convex in $K$, with a bill as long as \eqref{vi:eq:uniq} holds.
+\end{enumerate}
+\end{theorem}
+\proved{} The bound on $S$ is crude. At $\chi=0.05\,\nu$ the limit in \eqref{vi:eq:uniq} is $x\le21$. In the outcome constructed here the expected yearly fall of the gap, while correctors are in, is $\sigma\max(Sq,h)\ge h$ (with $w=1$), and the expected change of the gap is downward. For larger $x$ other outcomes are not excluded.
+
+\subsection{The equation}
+Let $dR=-de+dW$ be the gain of the bet per unit, with the sign of the news chosen for convenience, and write $dR=\mu\,dt+\sigma\,dW$. The correctors' wealth moves by $dK=u\,dR-\chi mK\,dt$. As $e=E(\fs,K)$,
+\[
+ de=-\fs E_\fs\,dt+E_K\,dK+\tfrac12E_{KK}u^2\sigma^2dt .
+\]
+The terms in $dW$ give $\sigma=1-E_Ku\sigma$. Since $E_K=-u_K$, $\sigma=1/(1-uu_K)=S$. Let $\tau=\ln\fs$; as $\fs$ falls with time, $\tau$ is time counted backward. Then $\fs E_\fs=\fs-u_\tau$, and the terms in $dt$ give
+\begin{equation}\label{vi:eq:mulog}
+ \mu(1-uu_K)=\fs-u_\tau-\chi mKu_K+\tfrac12S^2u^2u_{KK}.
+\end{equation}
+An investor with logarithmic utility who is in holds $\mu/\sigma^2$ per unit of wealth and gains $\mu^2/(2\sigma^2)-\chi$ a year in expected log wealth. If all are in, $u=K\mu/S^2$, so $\mu=S\cdot Sq$, and this pays if $Sq\ge h$. If only a part $m$ is in, all must be indifferent: $\mu=Sh$ and $u=mKh/S$, so $m=Sq/h$. In both cases $\mu=SM$, and \eqref{vi:eq:mulog} becomes
+\begin{equation}\label{vi:eq:main}
+ u_\tau=\fs-M-\chi mKu_K+\tfrac12S^2u^2u_{KK}.
+\end{equation}
+With a bill, $u=0$ for $\fs\le h$. We call the region $Sq>h$ \emph{short} and the region $Sq\le h$ \emph{ample}. In the ample region $\chi mKu_K=\frac h2Suu_K=\frac h2(S-1)$.
+
+If $u\ge0$, then $u>0$ for $\fs>h$. For at a point with $u=0$ and $\fs>h$ this is a minimum, so $u_\tau=u_K=0$. Then the gap would fall at the rate $\fs>h$ with nobody in, and coming in would pay. This is no equilibrium.
+
+\subsection{Existence}
+\emph{Approximation.} Take a whole number $n$. Solve \eqref{vi:eq:main} for $K$ in $[1/n,n]$ with $u_K=u/K$ at the left end and $u_K=0$ at the right end. Without a bill start at $\fs_0=1/n$ with $u_0=\frac12\fs_0g_0(K)$. With a bill start at $\fs_0=h+1/n$ with $u_0=\frac12(\fs_0-h)g_0(K)$. Here $g_0$ is smooth, concave and rising. It is never above $\min(1,K)$ and never below a fixed share of it, the same for all $n$; it equals $K$ near $1/n$ and is constant near $n$.
+
+The bounds below hold at the start and at both ends. So it is enough to exclude that one of them is broken first at an inner point. The method is the maximum principle: at such a point the bounded quantity and its slope take given values, its second derivative has a sign, and we look at the sign of what is left in the equation for the quantity.
+
+\begin{lemma}\label{vi:lem:bounds}
+Each approximate solution has, for $\fs\ge\fs_0$ and $n>2\fs^2$,
+\begin{enumerate}[nosep,label=(\alph*)]
+\item $0\le u\le\fs$, and $u\le\fs-h$ with a bill;
+\item $u_K\ge0$, so $S\ge1$;
+\item $q\le\fs$;
+\item $q_K\le0$, that is $u_K\le q$;
+\item $Su_K\le2\fs Z_0$ with $Z_0=1+\fs^2+8\fs^4$, hence $S\le1+2\fs^2Z_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+\emph{(a)} At an inner point with $u=0$ that is a minimum, $u_K=0$ and $S=1$, so $u_\tau\ge\fs-h>0$. At a maximum of $u$ we have $u_K=0$ and $u_{KK}\le0$, so $u_\tau\le\fs-h$, while the bound $\fs-h$ itself rises at the rate $\fs$.
+
+\emph{(b)} Differentiate \eqref{vi:eq:main} in $K$ at a point where $u_K=0$ is a minimum of $u_K$, so $u_{KK}=0$ and $u_{KKK}\ge0$. There $S=1$ and $S_K=S^2(u_K^2+uu_{KK})=0$. In the short region $-(Su/K)_K=u/K^2$ and $(Ku_K)_K=0$. In the ample region $M$ is constant and $(S-1)_K=0$. What is left is $u/K^2$ or $0$, plus $\frac12u^2u_{KKK}\ge0$.
+
+\emph{(c)} At a maximum of $q$ we have $u_K=q$ and $u_{KK}=Kq_{KK}\le0$. Hence $Kq_\tau=u_\tau\le\fs-Sq$, which is at most 0 when $q=\fs$, while $\fs$ rises. At the left end $q_K=0$ by the end condition, at the right end $q_K=-q/K<0$.
+
+\emph{(d)} Consider an inner maximum of $q_K$ at the value 0, so $q_K=q_{KK}=0$ and $q_{KKK}\le0$. Then $u_K=q$, $u_{KK}=0$, $u_{KKK}=Kq_{KKK}\le0$, $S_K=S^2q^2$ and $S-1=SKq^2$. We use $q_{K\tau}=(u_\tau)_K/K-u_\tau/K^2$. In the short region the terms $\fs-Sq$ of \eqref{vi:eq:main} give
+\[
+ -\frac{S^2q^3}K-\frac{\fs-Sq}{K^2}=\frac{-Sq(S-1)-\fs+Sq}{K^2}=\frac{Sq(2-S)-\fs}{K^2}\le\frac{q-\fs}{K^2}\le0,
+\]
+since $S(2-S)\le1$. The bill's term $-\chi Ku_K$ gives $-\chi q/K+\chi q/K=0$. In the ample region we get
+\[
+ -\frac{\fs-h}{K^2}-\frac h{2K}S^2q^2+\frac{h(S-1)}{2K^2}=-\frac{\fs-h}{K^2}-\frac{h(S-1)^2}{2K^2}\le0 .
+\]
+At the ends $q_K=0$ and $q_K<0$.
+
+\emph{(e)} Use $P=K-\frac12u^2$ instead of $K$. For fixed $\tau$, $dP=(1-uu_K)dK=dK/S$. Write $u=X(\tau,P)$, $p=X_P=Su_K$, $Z=Xp=S-1$ and $\omega=X^2/K$. Then
+\[
+ u_{KK}=\frac{p_P-p^3}{S^3},\qquad X_\tau=S\,u_\tau .
+\]
+For $u_{KK}=\frac1S\partial_P(p/S)$ with $S_P=p^2+Xp_P$, and $u_\tau=X_\tau-X_Puu_\tau$ because $P$ falls by $uu_\tau$ at fixed $K$. So \eqref{vi:eq:main} is
+\begin{equation}\label{vi:eq:X}
+ X_\tau=S\fs-SM-\chi mKp+\tfrac12X^2(p_P-p^3),\qquad S=1+Xp,\quad K=P+\tfrac12X^2 .
+\end{equation}
+
+\emph{Where $\omega\le\frac12$ there is nothing to do.} By (d) $uu_K\le uq=\omega$, so $S\le2$, and $p=Su_K\le2q\le2\fs$. Near both ends we are in this case: by (a) and (c) $\omega\le\fs^2/n$ at $K=n$, and $\omega=q^2K\le\fs^2/n$ at $K=1/n$.
+
+\emph{Where $\omega>\frac12$,} (c) gives $X=\omega/q>1/(2\fs)$. Let $p$ have a maximum there, so $p_P=0$ and $p_{PP}\le0$. Differentiate \eqref{vi:eq:X} in $P$, with $S_P=p^2$ and $K_P=S$. The last term gives at most $-Xp^4$. In the short region $SM=S^2X/K$ and $\chi(Kp)_P=\chi Sp>0$, so
+\[
+ p_\tau\le\fs p^2-\frac{2Sp^2X}K-\frac{S^2p}K+\frac{S^3X}{K^2}-Xp^4 .
+\]
+Multiplied by $X^3$ this reads
+\begin{equation}\label{vi:eq:shortp}
+ X^3p_\tau\le\fs XZ^2-Z^4-2\omega Z^2S-\omega ZS^2+\omega^2S^3 .
+\end{equation}
+In the ample region $SM=hS$ and $\chi mKp=\frac h2SZ$. Both rise with $P$, so $X^3p_\tau\le\fs XZ^2-Z^4$. Now $\fs X\le\fs^2$ and $\omega=uq\le\fs^2$. If $Z\ge Z_0$, then $Z\ge1$ and $S\le2Z$, and the right side of \eqref{vi:eq:shortp} is at most $Z^3(\fs^2+8\fs^4-Z)<0$; the ample case is the same without $8\fs^4$. Suppose that $\max p$ reached the bound $2\fs Z_0$, which rises with $\fs$. Then $\omega>\frac12$ there and $Z=Xp>Z_0$, so $p_\tau<0$, a contradiction. Finally $S=1+Xp\le1+\fs\cdot2\fs Z_0$.
+
+\emph{The border $Sq=h$.} There $M$ and $m$ have a kink, and $p$ solves its equation only almost everywhere. The right side of \eqref{vi:eq:X} apart from the term with $p_P$ is a Lipschitz function of $(X,p,P)$. So $p$ solves a linear equation with bounded data, and it has two derivatives in $P$ and one in $\tau$ in every $L^s$, $s<\infty$ \citep{lieberman1996second}. Near a maximum $p_P$ is small by continuity, and what is left is strictly negative in both versions. The maximum principle for such strong solutions \citep{lieberman1996second} excludes the maximum. In (b) and (d) the equations are linear with bounded coefficients for fixed $n$ and what is left has one sign in both regions, so the same principle applies.
+\end{proof}
+
+\begin{lemma}\label{vi:lem:lower}
+For every $\Phi$ there is $c>0$, dependent on $\Phi$ and $\chi$ but not on $n$, such that for $\fs\le\Phi$
+\[
+ u\ \ge\ c\,\alpha(\fs)\,g(K),\qquad g(K)=\frac K{1+2(K-1/n)^2},
+\]
+with $\alpha=\fs$ without a bill and $\alpha=(\fs-h)^2$ with one.
+\end{lemma}
+\begin{proof}
+Let $\underline u=c\alpha g$. The functions $g$, $g/K$, $Kg'$ and $gg''$ are bounded, uniformly in $n$. Without a bill the right side of \eqref{vi:eq:main} for $\underline u$ is $\fs$ minus terms of the order $c\fs$, and $\underline u_\tau=c\fs g$. With a bill $Sq$ is of the order $c$, so for $c$ small $\underline u$ is in the ample region. There the right side is $\fs-h$ minus terms of the order $c^2(\fs-h)^4$, and $\underline u_\tau=2c\fs(\fs-h)g$. In both cases $\underline u_\tau$ is below the right side for $c$ small. At $K=1/n$ we have $g'=g/K=1$, which fits the end condition. At $K=n$ the slope $g'$ is negative. At the start $\underline u\le u_0$ for $c$ small, because $g_0$ is at least a fixed share of $\min(1,K)$ and $g$ is at most a multiple of it. By comparison $\underline u\le u$.
+\end{proof}
+
+\emph{The limit.} On a compact set of $K>0$ and $\fs>0$ (with a bill $\fs>h$) the factor $\frac12S^2u^2$ of $u_{KK}$ lies between positive bounds that do not depend on $n$, by Lemmas~\ref{vi:lem:bounds} and~\ref{vi:lem:lower}, and $0\le u_K\le\fs$. The standard estimates for quasilinear equations \citep{ladyzhenskaya1968,lieberman1996second} solve each approximation and give a limit as $n\to\infty$ with continuous derivatives $u_\tau$, $u_K$, $u_{KK}$. It keeps the bounds (a) to (e). It is in the class: $u\le\fs K$ tends to 0 with $K$, $|E|\le\fs$, and with a bill $0\le u\le\fs-h$ makes it continuous at $\fs=h$.
+
+\emph{It is an equilibrium.} The position per unit of wealth $q\le\fs$ and $S$ are bounded along the path. So wealth stays positive, and $0\le e\le f\to0$. It remains to show that the plan is the best one, among unbounded ones too. Take any plan. Let $O$ be the times at which it is in, $V$ its wealth and $V_O$ the wealth, with the same start, of the plan that holds $\mu/\sigma^2$ on $O$ and nothing outside. $V/V_O$ is a positive local martingale, so a supermartingale, and by Jensen's inequality $\E\ln V\le\E\ln V_O$ at every date. The expected yearly growth of $\ln V_O$ is $\frac12M^2-\chi$ on $O$ and 0 outside. This is 0 where $M=h$, so any share $m$ may be in. It is positive where $M>h$. For $\fs<h$ the pay on offer is $\fs$ and the growth $\frac12\fs^2-\chi$ is negative. So no choice of $O$ does better than the times used in the outcome. Without a bill the best $O$ is all times.
+
+\subsection{Uniqueness}
+\begin{lemma}\label{vi:lem:concave}
+The constructed $u$ is concave in $K$ without a bill, and with a bill as long as \eqref{vi:eq:uniq} holds.
+\end{lemma}
+\begin{proof}
+Differentiate \eqref{vi:eq:main} twice at a maximum of $u_{KK}$ at the value 0, so $u_{KK}=u_{KKK}=0$ and $u_{KKKK}\le0$. Let $\zeta=q-u_K$, which lies in $[0,q]$ by Lemma~\ref{vi:lem:bounds}, and $\eta=Su_K^2$. Then $S_K=S^2u_K^2$, $S_{KK}=2S^3u_K^4$, $q_K=-\zeta/K$ and $q_{KK}=2\zeta/K^2$. The diffusion term leaves only $\frac12S^2u^2u_{KKKK}\le0$, and $(Ku_K)_{KK}=0$. In the short region we are left with
+\[
+ -(Sq)_{KK}=-2S\Bigl(q\eta^2-\frac{\zeta\eta}K+\frac\zeta{K^2}\Bigr),
+\]
+and the bracket is not negative: as a quadratic form in $\eta$ and $1/K$ it has the discriminant $\zeta(\zeta-4q)\le0$. In the ample region we are left with $-\frac h2S_{KK}=-hS^3u_K^4\le0$.
+
+At the ends $u_{KK}\le0$: at $K=1/n$ because $q_K=0$ there and $q_K\le0$ inside, at $K=n$ because $u_K=0$ there and $u_K\ge0$ inside.
+
+At the border the terms $-M-\chi mKu_K$, seen as a function of $Sq$, have the slope $-1$ on the short side and $-\frac12hKu_K$ on the ample side. The kink is concave, and so has the good sign, if $hKu_K\le2$. At the border $S-1=Suu_K=hKu_K$, so this says $S\le3$. By (d) and (a) $hKu_K\le hu\le h(\fs-h)$, which is at most 2 if $\fs/h\le1+2/h^2=1+1/\chi$. In years this is \eqref{vi:eq:uniq}.
+\end{proof}
+
+\begin{proof}[Proof of uniqueness]
+Let $U$ be the constructed solution where Lemma~\ref{vi:lem:concave} holds, and $u$ another one in the class. Write $S_u$, $S_U$ for the two values of $S$.
+
+\emph{First $u\ge0$.} Let $u+\epsilon\ln(1+K)$ have a negative minimum. It is attained at some $K>0$, because $|u|\le(1+C)\fs$ and $u\to0$ as $K\to0$. There $u_K=-\epsilon/(1+K)$ and $u_{KK}\ge0$, $S_u$ is near 1 and positive, $M<0$ and $-\chi mKu_K\ge0$. So $u_\tau\ge\fs>0$: the minimum rises with $\fs$. At the start $\fs\to0$ it tends to 0, so it is never negative. Let $\epsilon\to0$.
+
+\emph{With a bill $u=0$ for $\fs\le h$.} At a positive maximum $M\ge h$, so $u_\tau\le\fs-h<0$ for $\fs<h$, and $\sup u$ tends to 0 as $\fs\to0$. By continuity $u=0$ at $\fs=h$ too.
+
+\emph{Comparison.} Let $\Delta=u-U$. Suppose first that its extreme values are attained.
+
+At a maximum $\Delta>0$ we have $u>U$, $u_K=U_K\ge0$ and $u_{KK}\le U_{KK}\le0$. Hence $S_u\ge S_U$, and $M$ and $mKu_K$ are at least as large for $u$ as for $U$. Moreover $S_u^2u^2u_{KK}\le S_U^2U^2U_{KK}$. So $\Delta_\tau\le0$.
+
+At a minimum $\Delta<0$ we have $0\le u<U$, $u_K=U_K$ and $u_{KK}\ge U_{KK}$. Hence $S_u\le S_U$, and $M$ and $mKu_K$ are at most as large for $u$. As $U_{KK}\le0$, $S_u^2u^2u_{KK}\ge S_u^2u^2U_{KK}\ge S_U^2U^2U_{KK}$. So $\Delta_\tau\ge0$.
+
+Therefore $\sup|\Delta|$ does not grow with $\fs$. At the start it is 0: without a bill $|\Delta|\le2(1+C)\fs\to0$, with a bill $\Delta=0$ at $\fs=h$. Hence $\Delta=0$.
+
+\emph{Extreme values at an end.} As $K\to0$ both solutions tend to 0. For large $K$ take $\Delta-\epsilon\ln(1+K)$ at the maximum. It is attained, since $\Delta$ is bounded. There $u_K=U_K+\epsilon/(1+K)$ and $u_{KK}\le U_{KK}-\epsilon/(1+K)^2$, and every inequality keeps its direction. At the minimum take $\Delta+\epsilon\ln(1+K)$. Now $u_K=U_K-\epsilon/(1+K)$ may be negative. But $u\ge0$ still gives $uu_K\le UU_K$, so $S_u\le S_U$ and $M$ is no larger for $u$; a negative $u_K$ only lowers $mKu_K$; and $u_{KK}\ge U_{KK}+\epsilon/(1+K)^2$. Let $\epsilon\to0$.
+\end{proof}
+
+\subsection{Signals from outside}
+Could the price also move with a signal that has nothing to do with the value, because everybody believes that it does? The proof above excludes this for one kind of signal, within the class and as long as \eqref{vi:eq:uniq} holds \proved. Let $z$ be a diffusion on a compact space without an edge, or reflected at its edge, perhaps correlated with the news. Let $e=E(\fs,K,z)$ be as smooth as before in all variables, with $1+uE_K>0$, $|E|\le C\fs$, and $u\to0$ as $K\to0$ uniformly in $z$. At a maximum of $u(\tau,K,z)-U(\tau,K)$ over $K$ and $z$ the slope in $z$ is zero. So at that point the signal moves neither the price nor wealth, and the risk of the bet is the same function of $u$ and $u_K$ as before. The terms of second order now contain the full matrix of second derivatives in $(K,z)$. That of $u-U$ is not positive, and $U$ contributes only $U_{KK}\le0$, so these terms are at most those of $U$. At a minimum the signs turn as before, and the first steps ($u\ge0$, and $u=0$ for $\fs\le h$) go through with $z$ in the same way. So $u=U$.
+
+Not excluded are signals on an unbounded space, such as a Brownian motion; signals that jump, where the equations are others; outcomes that depend on the whole past; and outcomes outside the class.
+
+\subsection{What is not proved}
+\begin{itemize}[nosep]
+\item Uniqueness for $x>1+\nu/\chi$. What is missing is $U_{KK}\le0$, or an upper bound for the positive part of $UU_{KK}$, after the border has met $S>3$. In one numerical solution ($h=1.5$, $x$ up to 12) $U$ stayed concave \computed{} (program \texttt{programs/existence/sanity.py}).
+\item That $u\to0$ as $K\to0$ is assumed and not derived.
+\item That the full outcome tends to the one for small borrowing in Section~\ref{vi:sec:scarce} as $\chi/\nu\to0$ is not shown.
+\item For other utilities the wish to insure against changes in the pay brings in a second unknown function, and nothing here applies.
+\end{itemize}
+
+\Credit
+Correctors with logarithmic utility whose wealth moves with their gains are the subject of \citet{xiong2001}, who solves a richer model numerically; \citet{kondor2009} has an equilibrium in which the gap ends on a random day. The maximum principle and the estimates used here are standard \citep{ladyzhenskaya1968,lieberman1996second}. We have not searched for this existence and uniqueness statement in print.

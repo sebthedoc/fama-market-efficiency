@@ -1,0 +1,68 @@
+\section{The map}\label{vi:sec:map}
+
+\Idea
+Think of a crowd of buyers who have pushed a price too high and who lose interest little by little. Against them stand correctors. What the correctors take away is the difference between the gap as it would have been without them and the gap that one sees. They earn when the gap falls, and they stay only as long as this pays the bill and the risk.
+
+When the mistake is small there is too little to earn and nobody comes. When it is large and there is plenty of money, so many come that the fall of the gap just pays each of them, and one more has no effect. Between plenty and nothing lies the case in which all who can come are in and the gap still pays more than the bill. Only there does more money matter. And there it matters what stops those who are in from doing more: their own caution, or a rule on borrowing.
+
+\subsection{The setting}\label{vi:sec:setting}
+All amounts are in units of the value, so that $0.3$ is a gap of 30 per cent.
+\begin{itemize}[nosep]
+\item \emph{The mistake.} Without correctors the gap would be $f>0$. Everybody knows it. It fades by itself, $f'=-\nu f$. (Sections~\ref{vi:sec:entry}, \ref{vi:sec:sudden} and~\ref{vi:sec:random} let it move at random or end at a stroke.)
+\item \emph{News} moves the value of the hedged bet by $w\,dW$, where $W$ is a Brownian motion. So $w$ is its yearly risk apart from the gap's own movement.
+\item \emph{Correctors} hold $A(f-e)$ together, where $e$ is the gap that one sees, $0\le e\le f$. The number $A$ says how much the other traders sell if the price rises by one unit. We write $D=f-e$ for the part that has been corrected.
+\item Each corrector is small, takes prices as given and has the constant relative risk aversion $\gamma$. Together they own $K$. While a corrector is in the bet they pay $\chi$ a year per unit of their wealth. When they are out they pay nothing.
+\item A corrector may hold at most $\cp$ per unit of wealth. If there is no such limit, $\cp=\infty$.
+\end{itemize}
+
+Three combinations carry the whole map:
+\begin{equation}\label{vi:eq:hxac}
+h=w\sqrt{2\gamma\chi},\qquad x=\frac{\nu f}{h},\qquad a=\frac{\nu K}{\gamma Aw^2},\qquad c=\frac{\cp\,w}{\sqrt{2\chi/\gamma}} .
+\end{equation}
+The first, $h$, is the yearly fall of the gap that just pays a corrector for bill and risk. The size of the mistake is measured by $x$: how fast the mistake falls by itself, against the fall that pays. The wealth of the correctors is measured by $a$. If it is short, the mistake is large and nobody is at a limit, about the share $1/(1+a)$ of the mistake is left. The last, $c$, is the limit on borrowing against the position that a corrector would choose when the pay just covers the bill. The gap itself is measured by $y=\nu e/h$.
+
+If $c<1$ those who are in cannot take the position they want even when wealth is ample. They then ask for a larger fall,
+\begin{equation}\label{vi:eq:hc}
+\hc=\frac{\chi}{\cp}+\tfrac12\gamma\cp w^2=h\cdot\tfrac12\Bigl(c+\frac1c\Bigr)>h ,
+\end{equation}
+which replaces $h$ in the borders. We write $\eta=1$ if $c\ge1$ and $\eta=\hc/h$ if $c<1$.
+
+\subsection{The conditions}\label{vi:sec:conditions}
+The map holds for one kind of gap only. The mistake is known to all and fades smoothly by itself. It has no sudden end and no randomness. Correctors come and go freely, pay no fee per unit held, and are never paid the value. They are alike. They borrow little, so that their wealth hardly changes while the gap closes. The table compares the same mistake with less and with more money, within one region.
+
+\subsection{The table}\label{vi:sec:table}
+\begin{center}\small
+\begin{longtable}{@{}L{2.9cm}L{4.4cm}L{1.6cm}L{1.6cm}L{3.3cm}@{}}\toprule
+Region & When & \multicolumn{3}{l@{}}{More money for correctors makes} \\ \cmidrule(l){3-5}
+ & & the gap & its rate & the time to half \\ \midrule\endhead
+Nobody is in & $x\le\eta$ & the same & the same & the same \\[3pt]
+Wealth is ample & $x-\eta\bigl(1+\ln(x/\eta)\bigr)\le a\min(c,1)$ & the same & the same & the same \\[3pt]
+Wealth is short, no limit binds & between the rows above and below, only if $c>1$ & smaller & lower & longer \\[3pt]
+The limit binds on all & the largest mistakes & smaller & higher & shorter, while the limit still binds when the gap has halved; otherwise longer for $c\le1$, and either way for $c>1$ \\ \bottomrule
+\end{longtable}\end{center}
+\emph{Rate} is the speed of closing at the moment in per cent a year, $-e'/e$. Without correctors it is $\nu$. It is below $\nu$ in the second and third region and above $\nu$ in the fourth. The signs are \proved{} for the equation that describes small borrowing, except that `either way for $c>1$' rests on a computed case. That this equation is the right limit is \derived. The third row comes from Section~\ref{vi:sec:scarce}, the fourth and the exact border between them from Section~\ref{vi:sec:cap}.
+
+\subsection{An example with numbers}\label{vi:sec:mapexample}
+This is the example of the introduction: $f=0.30$, $\nu=1$ a year, $w=0.25$, $\gamma=3$, $\chi=0.01$. Then $h=0.061$: a fall of 6.1 points a year pays the bill and the risk. The mistake falls by itself at 30 points a year, so $x=4.9$ and correctors come. A corrector who is just paid holds a third of their wealth in the bet. In the last three columns nobody may hold more than twice that, $0.653$ of their wealth, so $c=2$.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{No limit on borrowing} & \multicolumn{3}{c@{}}{At most 0.653 of wealth} \\ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+Wealth $a$ & gap & rate$/\nu$ & half after & gap & rate$/\nu$ & half after \\ \midrule
+0 & 30.0\% & 1.00 & 8.3 months & 30.0\% & 1.00 & 8.3 months \\
+0.3 & 23.1\% & 0.99 & 8.9 & 26.3\% & 1.14 & 7.1 \\
+1 & 17.3\% & 0.74 & 14.2 & 17.8\% & 1.69 & 13.7 \\
+2 & 15.9\% & 0.44 & 15.5 & 15.9\% & 0.44 & 15.5 \\
+5 & 15.9\% & 0.39 & 15.5 & 15.9\% & 0.39 & 15.5 \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} (program \texttt{programs/map/example.py}). Wealth is ample from $a=2.31$. At $a=2$ it is almost so, and the gap differs from the last row only behind the decimals shown.
+
+Two things in the table are easy to miss. At $a=1$ with the limit, the gap is closing at $1.69$ times the mistake's own rate, and still it needs 13.7 months to halve. The limit stops binding on the way, and then the gap goes on at the slow speed of a gap whose correctors are free. A speed measured today is no forecast of the time to half. And as wealth passes from 1 to 2 with the limit in place, the rate drops from $1.69$ to $0.44$: the region has changed, and the table of signs holds only within a region.
+
+\Meaning
+The borders contain the size of the mistake, its own rate of fading, the risk, the bill, the wealth and the limit. They do not contain the speed at which the gap is seen to close. So the region, and with it the sign, can be fixed before the speed is looked at. This is what would make the map testable. Section~\ref{vi:sec:tests} says what a test would need and why we have none.
+
+Other kinds of gap have other rules. If the gap can end only at a stroke and wealth is ample, it stands still, and its expected life is the mean time to the stroke whatever the money (Section~\ref{vi:sec:sudden}). If the mistake itself moves at random, more money speeds up small gaps and slows large ones while wealth is short (\computed, Section~\ref{vi:sec:random}). If correctors borrow much in a quiet bet, more money can also speed up the closing where no limit binds (\computed{} for logarithmic utility, Section~\ref{vi:sec:scarce}).
+
+\Credit
+The core, correctors whose limited wealth moves with their gains while a mistake fades, is \citet{xiong2001}. That there can be a border of wealth beyond which more of it changes nothing is in \citet{grombvayanos2002,grombvayanos2018} and \citet{kondor2009}; beyond their border the gap is closed. Here a gap is left, since the bill must still be paid. \citet{kondor2009} finds that more capital lengthens the half-life, for a gap that ends on a random day. \citet{mitchellpedersenpulvino2007} report from episodes that they measured that gaps close reasonably fast when correctors are not short of capital and can close slowly after large losses of it. We did not find in print the two signs within one model, set by which limit binds, nor regions fixed beforehand for the sign of money on the life of a gap. Most of the sources in that search were read in passages only.

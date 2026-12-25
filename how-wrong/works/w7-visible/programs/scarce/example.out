@@ -1,0 +1,11 @@
+f=30% a 0.3: gap 23.1% rate 0.99 half 8.9 months
+f=30% a 1.0: gap 17.3% rate 0.74 half 14.2 months
+f=30% a 2.0: gap 15.9% rate 0.44 half 15.5 months
+f=30% a 5.0: gap 15.9% rate 0.39 half 15.5 months
+a=1: wealth runs short at a mistake of 19.3%
+a=1 f 10%: gap 9.1% rate 0.67 half 9.4 months | ample: gap 9.1% rate 0.67 half 9.4
+a=1 f 15%: gap 11.6% rate 0.53 half 11.4 months | ample: gap 11.6% rate 0.53 half 11.4
+a=1 f 30%: gap 17.3% rate 0.74 half 14.2 months | ample: gap 15.9% rate 0.39 half 15.5
+a=1 f 60%: gap 31.1% rate 0.93 half 10.1 months | ample: gap 20.1% rate 0.30 half 19.7
+a=1 f 120%: gap 60.6% rate 0.98 half 8.7 months | ample: gap 24.3% rate 0.25 half 23.9
+a=1 f 300%: gap 150.2% rate 1.00 half 8.4 months | ample: gap 30.0% rate 0.20 half 29.3

@@ -1,0 +1,151 @@
+\section{A limit on borrowing}\label{vi:sec:cap}
+
+\Idea
+In the last two sections the correctors' own caution stopped them. Now a rule stops them first: nobody may hold more than a given multiple of what they own. Suppose that everybody is at that limit. Then their position does not depend on what the gap pays. It is as large as their wealth allows. The mistake fades, the position stays, and the gap is what is left between the two.
+
+Take a mistake of 30 points and a position that takes away 10. The gap is 20. When the mistake has lost 3 points, a tenth, the gap has lost the same 3 points, and they are 15 per cent of it. So the gap closes faster than the mistake, and the more so the more has been taken away. Here more money makes the gap smaller \emph{and} quicker.
+
+\Example
+The table in Section~\ref{vi:sec:mapexample} has a limit of $0.65$ of wealth, twice the position that a corrector takes when the bill is just paid. Now let the limit be tight, half of that position: at most 16 per cent of wealth in the bet, so $c=\frac12$. Mistake 30 per cent, $\nu=1$, $w=0.25$, $\gamma=3$, $\chi=0.01$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrl@{}}\toprule
+Wealth $a$ & gap & rate$/\nu$ & half after & who is in \\ \midrule
+0 & 30.0\% & 1.00 & 8.3 months & nobody \\
+0.3 & 29.1\% & 1.03 & 8.0 & all, at the limit \\
+1 & 26.9\% & 1.11 & 7.3 & all, at the limit \\
+2 & 23.9\% & 1.26 & 9.7 & all, at the limit \\
+3.88 & 18.1\% & 1.66 & 14.2 & all, at the limit \\
+5 & 18.1\% & 0.42 & 14.2 & some, those at the limit \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} from Theorem~\ref{vi:thm:cap} (\texttt{programs/cap/example.py}). The limit binds on all up to $a=3.88$. A little more wealth, and some of it stays out. The size of the gap is the same on both sides of this border, but the rate drops from $1.66$ to $0.42$. With ample wealth and no limit the gap is $15.9$ per cent and the rate $0.39$: the tight limit makes the gap larger and its fall faster.
+
+\subsection{The conditions, and the pay under a limit}
+The conditions are those of Section~\ref{vi:sec:scarce}, but the position per unit of wealth is at most $\cp$. As in \eqref{vi:eq:hxac}, $c$ is $\cp$ over the position $\sqrt{2\chi/\gamma}/w$ of a free corrector whose pay just covers the bill. All correctors together can take away at most $\cp K$, so $A(f-e)\le\cp K$, in our units
+\begin{equation}\label{vi:eq:capx}
+x-y\le ac .
+\end{equation}
+A corrector comes in if the best allowed position earns the bill. If $c\ge1$ the limit does not matter at the lowest pay, and $h$ is enough. If $c<1$ the best allowed position at that pay is $\cp$ itself, and $\cp\mu-\frac12\gamma\cp^2w^2=\chi$ gives $\mu=\hc$ of \eqref{vi:eq:hc}. So the pay that brings correctors in is $\eta h$ with $\eta=1$ or $\eta=\frac12(c+1/c)>1$. If the pay is above this, all wealth is in: at the limit if $c\le1$, and if $c>1$ at the limit once the pay is $\gamma\cp w^2=ch$. If it is below, nobody is in. If it is equal, any part of the wealth may be in.
+
+With $\gamma=3$ and a bill of 2 per cent, a corrector whose pay just covers it holds $2.3$, $0.7$ and $0.5$ times their wealth at a risk of 5, 16 and 25 per cent. So a limit of twice one's wealth is tight for a quiet pair and loose for shares and markets.
+
+\subsection{The regions and their exact borders}
+Let borrowing be little, in the sense of Section~\ref{vi:sec:scarce}, and let $K$ stand still. If a gap falls by $\nu e\,r$ a year, the fall in units of $h$ is $dy/dT=ry$ with $T=\ln x$.
+
+\begin{theorem}[the map with a limit]\label{vi:thm:cap}
+\proved{} for the equation of little borrowing, any $\gamma>0$. For given $a$ and $c$ there is exactly one outcome.
+\begin{enumerate}[nosep]
+\item \emph{Nobody is in} for $x\le\eta$: $y=x$, $r=1$.
+\item \emph{Wealth is ample} when $x>\eta$ and $x-\eta(1+\ln(x/\eta))\le a\min(c,1)$: $y=\eta(1+\ln(x/\eta))$ and $r=1/(1+\ln(x/\eta))$.
+\item \emph{Wealth is short and the limit is free} only if $c>1$. Let $x_1-1-\ln x_1=a$. The region is $x>x_1$ and
+\begin{equation}\label{vi:eq:border}
+x-\ln x_1\Bigl(\frac{x_1}x\Bigr)^{1/a}<(1+a)\,c ,
+\end{equation}
+and there Theorem~\ref{vi:thm:scarce} holds, with $r<1$.
+\item \emph{The limit binds on all} for all larger $x$. That is: beyond the ample region if $c\le1$, and where \eqref{vi:eq:border} fails if $c>1$. There
+\begin{equation}\label{vi:eq:capped}
+y=x-ac,\qquad r=\frac x{x-ac}>1 .
+\end{equation}
+\end{enumerate}
+The gap never rises with $K$. At the border of the fourth region the gap is continuous and the rate drops, from above $\nu$ to below $\nu$.
+\end{theorem}
+\begin{proof}
+\emph{The pay as a function of the load.} Let $D=x-y$ be the corrected part. If correctors are in, the pay is $\eta$ as long as $D\le a\min(c,1)$. If $c>1$ it is $D/a$ from there to $D=ac$. At $D=ac$ it may be anything from $\max(c,\eta)$ upward, since correctors who are at the limit would like to hold more. If nobody is in, $D=0$ and the pay is $x\le\eta$. So the pay never falls when $D$ rises.
+
+\emph{One outcome.} For $x\le\eta$ nobody is in. Suppose $D>0$ at such an $x$. Then the pay is at least $\eta$, and $dD/dT=x-\text{pay}\le x-\eta\le0$. So $D$ does not shrink as $T$ decreases, and for $x<\eta$ it grows at least at the speed $\eta-x$. Then it passes $ac$, which is not allowed. Now let $y_1$ and $y_2$ be two outcomes and $y_1>y_2$ somewhere. There $D_1<D_2$, so the pay in the first is not higher, and $y_1-y_2$ does not grow with $T$. Going back it does not shrink. But it is zero at $x=\eta$, a contradiction.
+
+\emph{The four regions.} It is enough to check that the formulas give an outcome. From $x=\eta$ on, $y=\eta(1+\ln(x/\eta))$ has the slope $\eta$, and $D$ rises until it is $a\min(c,1)$. If $c>1$, Theorem~\ref{vi:thm:scarce} takes over at $x_1$. By \eqref{vi:eq:scarceshort}
+\[
+D=x-y=\frac a{1+a}\Bigl(x-\ln x_1\Bigl(\frac{x_1}x\Bigr)^{1/a}\Bigr).
+\]
+This rises with $x$ and reaches $ac$ where \eqref{vi:eq:border} becomes an equality. From there on, and for $c\le1$ from the end of the ample region on, take $D=ac$. Then $dy/dT=x$, and we need that this pay keeps all correctors at the limit, $x\ge\max(c,\eta)$. For $c\le1$, $x>\eta\ge c$. For $c>1$ the pay just before the border was $D/a=c$, and it was below $x$, since $r<1$ gives $dy/dT<y<x$. So $x>c$ at the border and beyond. This also shows the drop: the pay is $x$ on one side, and $c$ or $\eta$ on the other, with the same $y$. On the inner side $r=x/y>1$. On the outer side $r<1$ by Theorem~\ref{vi:thm:scarce} or by $1/(1+\ln(x/\eta))<1$.
+
+\emph{More wealth.} Let $K$ and so $a$ be larger in the second of two outcomes, and suppose $y_2>y_1$ somewhere. Then $D_2<D_1$ there. At a smaller $D$ and a larger $a$ the pay is not higher. So $y_2-y_1$ does not grow with $T$, and as before this contradicts equality at $x=\eta$.
+\end{proof}
+At $c=1$ the short region is empty, as it must be: at $x=x_1$ the left side of \eqref{vi:eq:border} is $x_1-\ln x_1=1+a$. Seen in time, a large gap begins fast. All correctors are at the limit. As the mistake fades the load falls, the limit stops binding, and the gap goes over to a slow speed.
+
+\subsection{How long until half}
+\begin{proposition}\label{vi:prop:caphalf}
+\proved{} for the same equation. Let the limit bind on all at the start, and let $B=ac$.
+\begin{enumerate}[nosep]
+\item If it still binds when the gap has halved, the time to half is $\frac1\nu\ln\frac{2x}{x+B}$, and more wealth makes it shorter.
+\item If it does not, and $c\le1$, more wealth makes it longer. So for $c\le1$ and $x>2\eta$ the life is shortest at the wealth for which $\frac12(x+B)$ is exactly at the border. For $c\le1$ and $x\le2\eta$ it is shortest without correctors.
+\item From a given mistake to a gap of a given size, more wealth makes the time shorter, or leaves it as it is.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The gap at the start is $x-B$. If the limit still binds, the halved gap belongs to the mistake $x'$ with $x'-B=\frac12(x-B)$, so $x'=\frac12(x+B)$, and the time is $\ln(x/x')/\nu$. If the limit has stopped binding and $c\le1$, the halved gap lies where wealth is ample or nobody is in. There $y$ is a rising function of $x$ that does not contain $B$. As $B$ rises the halved gap $\frac12(x-B)$ is smaller, so $x'$ is smaller and the time longer. The border moves faster than $B$ and $\frac12(x+B)$ at half its speed, so they meet once if $\frac12x>\eta$ and never otherwise. The third statement holds because the gap at every $x$ is no larger with more wealth.
+\end{proof}
+For $c>1$, when the limit stops binding on the way, either sign occurs. At $c=4$ and $x=10$ the limit no longer binds at half from $a=0.45$ on, but the shortest life is at $a=0.57$ \computed. For $x=10$ the shortest life is $0.59$ of the mistake's own at $c=\frac12$ ($a=6.6$) and $0.54$ at $c=2$ ($a=1.9$).
+
+If one starts from a given gap and not from a given mistake, more wealth means that a larger mistake stands behind it. Then a size that is still under the limit is reached sooner, and a size so small that wealth is ample is reached later.
+
+\subsection{A tight limit where wealth is ample}
+For $c<1$ and ample wealth the gap falls by $\hc$ a year and is $e=(\hc/\nu)(1+\ln(\nu f/\hc))$. More wealth has no effect. But a tighter limit raises $\hc$, so the gap is larger and falls faster. Hence the same reform, a lower limit on borrowing, slows the gap where the limit binds on all and speeds it up where it only sets the price of entry.
+
+\subsection{Wealth that moves}
+Where the limit binds on all, nobody has a choice left, and the outcome can be written down exactly for any risk aversion and any amount of borrowing.
+\begin{proposition}\label{vi:prop:capexact}
+\proved{} Let the limit bind on all, let $e=E(f,K)$ be smooth, and let
+\[
+\Lambda=\cp(f-e)=\frac{\cp^2K}A<1 .
+\]
+Then, with $D=f-e$,
+\begin{equation}\label{vi:eq:capexact}
+e=f-\frac{\cp K}A,\qquad \sigma=\frac w{1-\Lambda},\qquad \mu=\frac{\nu f-\chi D}{1-\Lambda},
+\end{equation}
+where $\sigma$ is the yearly risk of one unit and $\mu$ the expected yearly fall of the gap. The rate $\mu/e$ is above $\nu$ and rises with $K$ at a given $f$.
+\end{proposition}
+\begin{proof}
+The first equation is the limit itself. All hold $\cp K$ together, so $dK=\cp K(\mu\,dt-\sigma\,dW)-\chi K\,dt$, and
+\[
+de=-\nu f\,dt-\frac\cp A\,dK=-\Bigl[\nu f+\Lambda\mu-\frac{\cp\chi K}A\Bigr]dt+\Lambda\sigma\,dW .
+\]
+The expected fall is $\mu$, so $\mu=\nu f+\Lambda\mu-\chi D$. A loss per unit is the news and the change of the gap, so $\sigma=w+\Lambda\sigma$. These are the other two equations.
+
+For the rate, $\Lambda=\cp D$ and $D$ rises with $K$. At a given $f$
+\[
+\frac d{dD}\ln\frac\mu e=\frac\cp{1-\cp D}-\frac\chi{\nu f-\chi D}+\frac1e .
+\]
+The first two terms sum to $(\cp\nu f-\chi)/[(1-\cp D)(\nu f-\chi D)]$. This is not negative, because correctors are in only if the pay covers the bill, $\cp\mu\ge\chi+\frac12\gamma\cp^2\sigma^2$, and that implies $\cp\nu f\ge\chi$: $\cp\mu\ge\chi$ reads $\cp(\nu f-\chi D)\ge\chi(1-\cp D)$. So the rate rises with $D$. At $D=0$ it is $\nu$.
+\end{proof}
+\emph{Where the limit binds on all when wealth moves.} It does so where the outcome, built up from small mistakes with the entry pay $\eta h$, would next need $f-e>\cp K/A$. Then two inequalities hold: $\mu\ge\gamma\sigma^2\cp$, exactly so for $\gamma=1$ and without the hedging motive otherwise, and $\cp\mu-\frac12\gamma\cp^2\sigma^2\ge\chi$. They are necessary and not sufficient. At $c=2$, $a=2$, $x=4$ the formulas \eqref{vi:eq:capexact} satisfy both, yet the limit does not bind, and the true rate is $0.42\nu$.
+
+\emph{Losses that feed on themselves.} A loss forces everybody at the limit to sell, and the sale adds to the loss. The factor is $1/(1-\Lambda)$. It cannot become infinite inside the region. From $\mu\ge\gamma\sigma^2\cp$ and \eqref{vi:eq:capexact},
+\begin{equation}\label{vi:eq:spiral}
+\frac1{1-\Lambda}\le\frac{\nu f-\chi D}{\gamma\cp w^2}.
+\end{equation}
+\proved{} for $\gamma=1$. With a limit of ten times wealth, $w=5$ per cent, $\nu=0.2$ and a mistake of 30 per cent it is below $2.4$. Before the spiral can run away, the risk is so large that correctors hold less than they may.
+
+The whole equation was solved for $\gamma=1$ at $x=10$. The entries are the wealth up to which the limit binds on all, and the rate over $\nu$. \computed{} (\texttt{programs/cap/cap.py})
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+ & & binds up to & \multicolumn{3}{c@{}}{rate$/\nu$ at} \\ \cmidrule(l){4-6}
+$\chi/\nu$ & $c$ & $a=$ & $a=1$ & $a=2$ & $a=4$ \\ \midrule
+0.0005 & 2 & 3.2 & 1.26 & 1.68 & 0.48 \\
+0.01 & 2 & 3.0 & 1.36 & 1.98 & 0.50 \\
+0.01 & $\frac12$ & 12.3 & 1.06 & 1.12 & 1.27 \\ \bottomrule
+\end{tabular}\end{center}
+
+\subsection{What can be told from accounts}\label{vi:sec:capaccounts}
+The sign of more money can be fixed before the speed of closing is looked at, but one must look at the right accounts.
+\begin{center}\small
+\begin{tabular}{@{}L{3.1cm}L{3.2cm}L{3.6cm}L{3.5cm}@{}}\toprule
+Region & Allowed borrowing used & Position over wealth when wealth comes from outside & Tighter limit, wealth unchanged \\ \midrule
+The limit binds on all & all & unchanged, all wealth in & gap larger, rate lower \\[2pt]
+Short, limit free & a part & falls & no change while it stays free \\[2pt]
+Ample, $c>1$ & a part, some wealth idle & unchanged for those in & no change \\[2pt]
+Ample, $c<1$ & all by those in, some wealth idle & unchanged for those in & gap larger, rate higher \\ \bottomrule
+\end{tabular}\end{center}
+\proved{} for little borrowing and standing wealth, \argued{} for wealth that moves. In the first row and in the last, those who are in use all they may, and the signs in the last column are opposite. The accounts of those inside do not tell these rows apart. One needs the wealth that stays out, that is, whether the total position is $\cp$ times all the wealth that could come. Or one looks at the size of the gap when money comes from outside: in the first row it must move, in the last it must not. Whether $c$ is below 1 follows from $\gamma$, $\chi$, $w$ and $\cp$.
+
+Suppose the limit binds on all before and after, money comes unexpectedly, and the mistake is still the same. Then the gap is smaller, and its fall in \emph{points} a year changes only by the ratio of $(1-\chi D/(\nu f))/(1-\Lambda)$ after to before. When both corrections are small, the rate rises in inverse proportion to the size. But if the money carries the market over the border, the rate drops, although every statement here is true. At $x=10$ and $c=\frac12$ it goes from $2.6\nu$ to $0.3\nu$. And a free limit that begins to bind makes the gap larger while its rate jumps up.
+
+\Credit
+\citet{grombvayanos2002,grombvayanos2018} have correctors under a limit on borrowing who trade a riskless gap. In the first paper the limit never binds, or it binds in every period while wealth and positions grow. In the second there is a wealth above which it is slack and the gap is closed; after a loss, gaps jump and come back as wealth does. In the parts we read we found no statement on the rate of closing against the amount of capital. The idea of a border is theirs. A gap that is left where wealth is ample needs the bill, which they do not have. The factor $1/(1-\Lambda)$ is the loss spiral of \citet{brunnermeierpedersen2009} in this setting, and not new. They also have limits that tighten when risk rises, which we do not solve. \citet{kondor2009} has no limit that binds at a finite time, and there more capital lengthens the half-life.
+
+\Meaning
+Two readers of the same market can be right with opposite answers. `More money slows it down' is true where caution holds correctors back. `More money speeds it up' is true where a limit does. What decides is not the amount of money but what stops it.
+
+A fast gap is therefore no proof of healthy correction. Where the limit binds on all, the gap is larger than it would be without the limit, and it closes quickly because correctors are \emph{not} answering to what it pays.
+
+If the limit is $\cp=1/(z_{\mathrm c}\sigma)$, as when lenders ask for a margin of $z_{\mathrm c}$ standard deviations, then for little borrowing $c=\sqrt{\gamma/(2\chi)}/z_{\mathrm c}$, and the signs for more money stay. When risk rises with losses, the limit falls as well, which adds to the spiral. We have not solved that case. Nor have we solved a short region with a limit when wealth moves and $\gamma\ne1$, a mistake with its own randomness, or correctors with different limits.

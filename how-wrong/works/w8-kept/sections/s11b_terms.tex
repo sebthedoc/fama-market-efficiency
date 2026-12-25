@@ -1,0 +1,46 @@
+\section{Risk under other terms of pay}\label{ke:sec:terms}
+
+In \WIII, Section~7, correctors bear the risk that the price moves against them before their positions are paid at the value. The error that this leaves depends on when they are paid, and on whether the mistaken trades last. Here are two cases beside the one that is treated there. Both are derivations to first order in the risk aversion with a computed check, and not theorems.
+
+In both a fixed group of small correctors who know the value has the joint risk aversion $G$ and trades for nothing. News is normal with the variance rate $\Sigma$ and without return to a mean. The noise has the strength $\sigma$ and is independent of the news. The public sees the flow only, and rules are linear.
+
+\subsection{Everything is paid at one date}
+If everything is paid at one date $H$ that all know, the first-order squared error at the time $t$ is $G^2\Sigma^2\sigma^2(H-t)^2t$, and its mean over the time to $H$ is
+\[
+ \frac{G^2\Sigma^2\sigma^2H^3}{12} .
+\]
+Noise trades last, and the public knows the value at the start.
+
+\emph{Derivation.} Up to the date $H$ a unit gains the change of the price, and at $H$ the value. Let $u$ be the hidden part of the correctors' position. It is minus the noise trade so far, so its variance is $\sigma^2t$ to first order. The gap is $\alpha u$ with a drift $-\alpha'$ per unit of $u$, and to first order this must equal the price of risk $G\Sigma$. With $\alpha(H)=0$, $\alpha=G\Sigma(H-t)$.
+
+The formula holds for small $G\sigma\sqrt\Sigma\,H$. At $0.2$ it is $2$ per cent too high, at $1$ it is $42$ per cent too high. This is from a solution of the whole linear market for finite $G$. In it the correctors take over nearly all of the noise trade. So the flow is small and the price reacts to it very strongly, and from a little after half time in the opposite direction. The mean error divided by the formula is
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$G\sigma\sqrt\Sigma\,H$ & 0.02 & 0.1 & 0.2 & 0.4 & 1 & 2\\\midrule
+ratio & 1.000 & 0.995 & 0.982 & 0.932 & 0.704 & 0.408\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Noise that undoes itself}
+Let a share $d$ of every position be paid at the value per unit of time, and let each noise trade be taken back at the rate $b$, independently of the news. The correctors look ahead. The first-order squared error in the steady linear outcome is
+\[
+ \frac{G^2\Sigma^2\sigma^2}{2(d+b)(2d+b)^2},
+\]
+for small $G\sigma\sqrt\Sigma/(d+b)$. So noise that undoes itself leaves a smaller error. For $b=0$ this is the bound in \WIII, Theorem~7.3(i).
+
+\emph{Derivation.} The hidden position dies at the rate $d+b$, so its variance is $\sigma^2/(2(d+b))$. A gap $\alpha u$ pays $d\,\alpha u$ from units that are paid at the value and $(d+b)\,\alpha u$ from the change of the price. Together this is $G\Sigma u$ to first order. So $\alpha=G\Sigma/(2d+b)$.
+
+The error in the whole linear market for finite $G$, divided by the formula, with $\Sigma=\sigma=1$, is
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$d$, $b$ & $G=0.01$ & 0.05 & 0.2 & 1\\\midrule
+$1$, $0.5$ & 1.0000 & 0.9998 & 0.997 & 0.933\\
+$1$, $1$ & 1.0000 & 0.9999 & 0.998 & 0.966\\
+$1$, $5$ & 1.0000 & 1.0000 & 1.000 & 1.000\\
+$0.2$, $1$ & 1.0000 & 1.0000 & 1.000 & 1.007\\\bottomrule
+\end{tabular}
+\end{center}
+
+It was not examined whether there are outcomes with rules that are not linear, or other linear ones for finite $G$. No search in print was made.
+
+\Use The two formulas say what longer waiting costs. The first belongs to markets in which everything is settled on one day, the second to markets where mistaken trades are reversed.

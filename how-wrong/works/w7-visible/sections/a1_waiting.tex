@@ -1,0 +1,153 @@
+\section{Proofs for the section on waiting}\label{vi:app:waiting}
+
+All notation is that of Section~\ref{vi:sec:waiting}. In addition $\sigma^2=s^2+w^2$ and $b=\gamma-1>0$. Nobody corrects, so $e=f$, and a position of one unit against the gap gains
+\[
+ dR=\nu e\,dt-s\,dB-w\,dW .
+\]
+With power utility $V$ is the corrector's wealth, $\theta$ the position per unit of wealth and $dV/V=\theta\,dR-\chi\,dt$. The utility is $-V^{-b}$, and $V\ge0$. The bill multiplies $V_t$ by $e^{-\chi t}$ whatever the plan is, so we first leave it out. With constant absolute risk aversion $n$ is the position in money, $G=\int n\,dR$ is the gain before the bill and the utility is $-e^{-gG}$.
+
+\subsection{One equation for both utilities}
+Put $\beta=b\rho/\gamma$ for power utility and $\beta=\rho$ for constant absolute risk aversion. In both cases $0<\beta\le1$, and $\beta=1$ only in the second case without news. For a function $\psi$ of the gap let
+\begin{equation}\label{vi:eq:Lop}
+ \mathcal L\psi=\tfrac12s^2(\psi''+\psi'^2)-\nu e\,\psi'-\frac{\beta}{2s^2}(\nu e-s^2\psi')^2 .
+\end{equation}
+\begin{lemma}\label{vi:lem:drift}
+Under any plan the drift of $V^{-b}e^{\psi(e)}$, divided by this quantity itself, is
+\[
+ \mathcal L\psi+\tfrac12b\gamma\sigma^2(\theta-\theta_\psi)^2,\qquad \theta_\psi=\frac{\nu e-s^2\psi'}{\gamma\sigma^2},
+\]
+and that of $e^{-gG+\psi(e)}$ is $\mathcal L\psi+\frac12g^2\sigma^2(n-n_\psi)^2$ with $n_\psi=(\nu e-s^2\psi')/(g\sigma^2)$. If $\psi$ also depends on the time $t$ left, $-\partial_t\psi$ is added.
+\end{lemma}
+\begin{proof}
+By It\^o's formula $V^{-b}$ has the relative drift $-b\theta\nu e+\frac12b(b+1)\theta^2\sigma^2$ and the martingale part $b\theta(s\,dB+w\,dW)$. The factor $e^\psi$ has the relative drift $-\nu e\psi'+\frac12s^2(\psi''+\psi'^2)$ and the martingale part $\psi's\,dB$. The product has in addition the covariance $b\theta s^2\psi'$. Together the terms in $\theta$ are $\frac12b\gamma\sigma^2\theta^2-b\theta(\nu e-s^2\psi')$. Completing the square leaves $-b(\nu e-s^2\psi')^2/(2\gamma\sigma^2)$, and $b/(\gamma\sigma^2)=\beta/s^2$. For the second utility the terms are $\frac12g^2\sigma^2n^2-gn(\nu e-s^2\psi')$, and $1/\sigma^2=\beta/s^2$.
+\end{proof}
+
+Let $Y(t)$ solve
+\begin{equation}\label{vi:eq:Y}
+ Y'=\nu\bigl(1-(1-\beta)Y^2\bigr),\qquad Y(0)=1 .
+\end{equation}
+$Y$ rises from 1, to $1/\sqrt{1-\beta}$ if $\beta<1$ and like $1+\nu t$ if $\beta=1$. Put
+\begin{equation}\label{vi:eq:J}
+ U=\frac{\nu}{s^2}(Y-1),\qquad J(t,e)=\exp\Bigl(-\tfrac12U(t)e^2-\tfrac12\nu\!\int_0^t(Y-1)\Bigr).
+\end{equation}
+Then $\partial_t\ln J=\mathcal L\ln J$. For with $\psi=\ln J$ we have $\psi'=-Ue$ and $\nu e-s^2\psi'=\nu Ye$. The constant term on both sides is $-\frac12s^2U=-\frac12\nu(Y-1)$. The factors of $e^2$ agree if $-\frac12U'=\frac12s^2U^2+\nu U-\beta\nu^2Y^2/(2s^2)$. Multiplied by $-2s^2/\nu$ this is $Y'=-\nu\bigl((Y-1)^2+2(Y-1)-\beta Y^2\bigr)$, which is \eqref{vi:eq:Y}.
+
+\subsection{A known last day}
+\begin{proposition}\label{vi:prop:known}
+Let the stay have the known length $H$ and start with wealth 1, or gain 0, at the gap $e_0$. Without the bill, every plan with $V\ge0$ has $\E[V_H^{-b}\mid e_0]\ge J(H,e_0)$, and one plan has equality. The same holds for $\E[e^{-gG_H}\mid e_0]$ among the plans described in the proof.
+\end{proposition}
+\begin{proof}
+Let $V^*$ be the wealth under $\theta^*=\nu Y(H-t)e/(\gamma\sigma^2)$, the plan $\theta_\psi$ for $\psi=\ln J$. By Lemma~\ref{vi:lem:drift} $M_t=V_t^{*-b}J(H-t,e_t)$ has no drift, and
+\[
+ \frac{dM}M=b\theta^*(s\,dB+w\,dW)-U e\,s\,dB .
+\]
+The integrands are multiples of $e$ that are bounded on $[0,H]$, and $e$ is driven by linear equations. So $M$ is a true martingale by the criterion of Bene\v s \citep[Corollary~3.5.16]{karatzasshreve1991}, and $\E[V_H^{*-b}\mid e_0]=J(H,e_0)$, since $J(0,\cdot)=1$.
+
+Now let $Z_t=M_t/V_t^*$. For every plan $ZV$ is a local martingale. Indeed, the martingale part of $dZ/Z$ is $\gamma\theta^*(s\,dB+w\,dW)-Ue\,s\,dB$. Its covariance with $dR$ is $-\gamma\theta^*\sigma^2+s^2Ue=-\nu Ye+\nu(Y-1)e=-\nu e$, which cancels the drift of $dR$. So $ZV$ and $Z$ have the same relative drift. For $V=V^*$ that drift is zero, since $ZV^*=M$. As $ZV\ge0$, it is a supermartingale, and with $Z_H=V_H^{*-\gamma}$
+\[
+ \E[V_H^{*-\gamma}V_H\mid e_0]\le Z_0=J(H,e_0).
+\]
+The function $V^{-b}$ is convex, so $V_H^{-b}\ge V_H^{*-b}-bV_H^{*-\gamma}(V_H-V_H^*)$. Taking expectations gives at least $(1+b)J-bJ=J$.
+
+For constant absolute risk aversion let $n^*=\nu Y(H-t)e/(g\sigma^2)$ and $M=e^{-gG^*}J$. This is a martingale for the same reason, and $M_H/M_0$ is the density of a measure $\mathsf Q$. The same covariance shows that $R$ has no drift under $\mathsf Q$. We admit the plans with $\E_{\mathsf Q}[G_H\mid e_0]\le0$, for instance all bounded ones. For $G^*$ the expectation is zero, because $n^*$ is a bounded multiple of $e$, which is Gaussian under $\mathsf Q$. Convexity gives $e^{-gG}\ge e^{-gG^*}(1-g(G-G^*))$, and the expectation of the right side is $J\cdot(1-g\E_{\mathsf Q}[G-G^*])\ge J$.
+\end{proof}
+
+The corrector decides before the gap is seen, and then $e_0$ is normal with variance $\vf=s^2/(2\nu)$. As $U\vf=(Y-1)/2$, the mean of $J(H,e_0)$ is $e^{-N(H)}$ with
+\begin{equation}\label{vi:eq:N}
+ N(H)=\tfrac12\ln\frac{1+Y(H)}2+\tfrac12\nu\int_0^H(Y-1)\,dt .
+\end{equation}
+With the bill the work pays for the best plan if and only if $e^{b\chi H-N}<1$, that is $\chi<P(H):=N(H)/(bH)$, or $gq<N(H)/H$ for the other utility. So $P(H)$ is the \emph{worth} of the work.
+
+\emph{Size and news.} $N$ depends on $\nu H$ and $\beta$ only. A larger $\beta$ gives a larger $Y$ by \eqref{vi:eq:Y}, hence a larger $N$. And $\beta$ rises with $\rho$. This is the first claim of Proposition~\ref{vi:prop:news}, and it shows that no news, $\rho=1$, is the best case. There the variance of the gap has dropped out.
+
+\emph{Long stays.} If $\beta<1$, $N(H)/H\to\frac12\nu\bigl((1-\beta)^{-1/2}-1\bigr)$. For power utility $1-\beta=(\gamma-b\rho)/\gamma$, and division by $b$ gives $R(\rho)$ in \eqref{vi:eq:Rrho}. With $\rho=1$ it is $\nu(\sqrt\gamma-1)/(2(\gamma-1))=\nu/(2(1+\sqrt\gamma))$. For constant absolute risk aversion $1-\beta=w^2/\sigma^2$, which gives the limit in Proposition~\ref{vi:prop:cara}(a). There, without news, $Y=1+\nu H$ and $N=\frac12\ln(1+\nu H/2)+\frac14\nu^2H^2$, which is \eqref{vi:eq:cara}. Then $N/H$ rises with $H$, since $N''=\frac12\nu^2-\frac18\nu^2(1+\nu H/2)^{-2}>0$ and $N(0)=0$.
+
+\emph{The worth rises with the stay} (power utility, no news). Take $\nu=1$ as unit of time. Now $1-\beta=1/\gamma$, $Y'=1-Y^2/\gamma$ and $Y''=-2YY'/\gamma$. Since $N'=\frac{Y'}{2(1+Y)}+\frac12(Y-1)$,
+\[
+ 2(1+Y)^2\frac{N''}{Y'}=-\frac{2Y(1+Y)}\gamma-Y'+(1+Y)^2=\Bigl(1-\frac1\gamma\Bigr)(2Y+Y^2)>0 .
+\]
+So $N$ is strictly convex with $N(0)=0$, and $N/H$ rises strictly. It starts at $N'(0)=\frac14(1-1/\gamma)=b/(4\gamma)$. In years, $P(H)$ rises from $\nu/(4\gamma)$ to $\nu/(2(1+\sqrt\gamma))$ and never reaches it.
+
+\subsection{Proof of Theorem~\ref{vi:thm:ceiling}}
+\emph{(a)} Let the exit date $\tau>0$ be independent of the gap and the news. Given $\tau=t$, the plan up to $t$ is a plan for a known stay of length $t$ that does not use this knowledge. So with the bill, and on average over $e_0$,
+\[
+ \E[V_\tau^{-b}\mid\tau=t]\ \ge\ e^{b(\chi-P(t))t}\ >\ 1,
+\]
+since $P(t)<\nu/(2(1+\sqrt\gamma))\le\chi$, with news too. Averaging over $\tau$ gives a utility below that of staying out.
+
+\emph{(b), known last day.} $P(H)$ tends to the ceiling as $H\to\infty$.
+
+\emph{(b), every length of stay.} One plan serves all dates: hold $\theta=\nu e/(\gamma s^2)$ always ($w=0$). Take $\nu=1$ and $\beta=b/\gamma$. Let $p$ solve $p'=\beta-2(1-\beta)p-p^2$, $p(0)=0$. Then $p\ge0$. With $\psi=-\frac{p(t)}{2s^2}e^2-\frac12\int_0^tp$, the drift in Lemma~\ref{vi:lem:drift} for this $\theta$ is zero. For $V^{-b}$ has the relative drift $-b\theta e+\frac12b\gamma\theta^2s^2=-\beta e^2/(2s^2)$, the covariance is $b\theta s^2\psi'=-\beta pe^2/s^2$, and the factor of $e^2/s^2$ in all terms together is $\frac12p'-\frac12\beta+p+\frac12p^2-\beta p=0$. So $V^{-b}e^{\psi(t-\cdot,e)}$ is a positive supermartingale and $\E V_t^{-b}\le e^{-N_1(t)}$ with $N_1=\frac12\ln(1+p/2)+\frac12\int p$, since $e_0^2$ has the mean $s^2/2$. Now
+\[
+ N_1'=\frac p2+\frac{p'}{2(2+p)}=\frac{\beta+2\beta p}{2(2+p)}\ \ge\ \frac\beta4 ,
+\]
+because $2\beta p\ge\frac12\beta p$. Hence $\E V_t^{-b}\le e^{-b\nu t/(4\gamma)}$ in years, before the bill, for every $t$. If $\chi<\nu/(4\gamma)$, the bill leaves this below 1 at every date, so also at an independent random one.
+
+\emph{(b), exit by surprise.} This is Lemma~\ref{vi:lem:flat} below with $\rho=1$.
+
+\emph{(c)} Take a date $\delta$ of payment with the rate $d$, independent of everything else. On the paths without a payment before $t$, which have the probability $e^{-dt}$, the corrector is in the market without payments. On the others $V^{-b}\ge0$. So $\E V_t^{-b}\ge e^{-dt}e^{-bP(t)t}$ before the bill, and the worth is at most $P(t)+d/b$.\qed
+
+\subsection{Exit by surprise after a long mean stay}
+\begin{lemma}\label{vi:lem:flat}
+Let $\beta<1$ and let the exit come at the rate $1/T$, independent of the market. Every bill with $b\chi<\frac12\nu\bigl((1-\beta)^{-1/2}-1\bigr)$, or $gq$ in place of $b\chi$, is earned if $T$ is large enough.
+\end{lemma}
+\begin{proof}
+Let $B$ stand for $b\chi$ or $gq$. It is enough to find a function $\psi\le0$, not everywhere zero, of the gap alone, with
+\begin{equation}\label{vi:eq:superT}
+ \mathcal L\psi+B+\frac{e^{-\psi}-1}T\le0 .
+\end{equation}
+For then follow the plan $\theta_\psi$ (or $n_\psi$). By Lemma~\ref{vi:lem:drift} the quantity that is $V^{-b}e^{\psi}$ before the exit and $V_\tau^{-b}$ from the exit on, with the bill inside, is a positive supermartingale: the exit replaces $e^\psi$ by 1, which adds the last term. Hence $\E V_\tau^{-b}\le\E e^{\psi(e_0)}<1$.
+
+Write $c(k)$ for the factor of $e^2$ in $\mathcal L\psi$ when $\psi'=-ke$, $\psi''$ left aside. By the calculation after \eqref{vi:eq:J}
+\[
+ c(k)=-\frac{\nu^2}{2s^2}\bigl(1-(1-\beta)Y^2\bigr)\quad\text{with}\quad Y=1+\frac{s^2k}\nu .
+\]
+It is negative for $0\le k<k_\infty$, where $\frac12s^2k_\infty=\frac12\nu((1-\beta)^{-1/2}-1)$. Choose $u<k_\infty$ with $B<\frac12s^2u$, and let $-c_0<0$ be the largest value of $c$ on $[0,u]$. For a large number $L$ let $\psi(0)=0$ and
+\[
+ \psi'(e)=-ue\,\max\Bigl(1-\frac{e^2}L,\,0\Bigr).
+\]
+The slope is $-ke$ with $k$ between 0 and $u$. For $e^2<L$ we have $\psi''=-u+3ue^2/L$, so
+\[
+ \mathcal L\psi\le-\tfrac12s^2u+e^2\Bigl(\frac{3s^2u}{2L}-c_0\Bigr)\le-\tfrac12s^2u
+\]
+if $L\ge3s^2u/(2c_0)$. For $e^2>L$ we have $\mathcal L\psi\le-c_0L\le-\frac32s^2u$. The slope is continuous, so It\^o's formula applies across $e^2=L$. Finally $\psi\ge-uL/4$, so the last term of \eqref{vi:eq:superT} is at most $e^{uL/4}/T$, and the sum is negative for $T$ large.
+\end{proof}
+This gives the last claims of Proposition~\ref{vi:prop:news}, Theorem~\ref{vi:thm:ceiling}(b) and Proposition~\ref{vi:prop:cara}(c). The flattening is needed. A plan that holds a steady multiple of the gap up to a far last day can have infinite expected loss of utility; for power utility without news this happens for $\gamma\ge4$ \derived.
+
+\subsection{Exit by surprise under constant absolute risk aversion, without news}
+We prove \eqref{vi:eq:surprise}. Take $\nu=1$, $z=e/\sqrt{\vf}$, so that $dz=-z\,dt+\sqrt2\,dB$, and let $\delta=1/T$, $\Lambda=\ln T$ and $\xi=gq$. In these units \eqref{vi:eq:superT} becomes
+\begin{equation}\label{vi:eq:supersimple}
+ \psi''-\tfrac14z^2+\xi-\delta+\delta e^{-\psi}\le0 .
+\end{equation}
+For $\beta=1$ all terms with $\psi'$ cancel: $\psi''+\psi'^2-z\psi'-\frac14(z-2\psi')^2=\psi''-\frac14z^2$.
+
+\emph{From below.} Let $T>1$, $a=\sqrt{\Lambda/3}$ and $\xi=a-1$. Put $\psi=-\frac12az^2+\frac1{48}z^4$ for $z^2\le12a$ and $\psi=-3a^2$ beyond. At $z^2=12a$ both pieces have the value $-3a^2$ and the slope 0. As $\psi\ge-3a^2=-\Lambda$, we have $\delta e^{-\psi}\le1$. Inside, $\psi''-\frac14z^2=-a$, and the left side of \eqref{vi:eq:supersimple} is at most $-a+(a-1)+1-\delta<0$. Outside, $-\frac14z^2\le-3a$, and it is at most $-2a-\delta<0$. So as in the proof of Lemma~\ref{vi:lem:flat} the bill $gq=\nu(a-1)$ is earned.
+
+\emph{From above.} For any measure $\mathsf Q$ under which the trading gain of the plan has an expectation of at most zero,
+\begin{equation}\label{vi:eq:gibbs}
+ \ln\E e^{-gG_\tau+\xi\tau}\ \ge\ \xi\,\E_{\mathsf Q}\tau-\mathcal H(\mathsf Q\mid\mathsf P),
+\end{equation}
+where $\mathcal H$ is the relative entropy; this is Jensen's inequality. We admit the plans that fulfil this for the following $\mathsf Q$. The gap starts as before and then has no drift, $dz=\sqrt2\,dB^{\mathsf Q}$. There is no exit until $|z|$ first reaches $r=\sqrt{12\xi}$, and from then on the exit comes at the rate 1.
+
+Take a start with $|z_0|<r$, and let $\varsigma$ be the time at which $r$ is reached. From $d(z^2)=2\,dt+\dots$ and $d(z^4)=12z^2dt+\dots$ we get $\E\varsigma=\frac12(r^2-z_0^2)$ and $\E\int_0^\varsigma z^2dt=\frac1{12}(r^4-z_0^4)$. After $\varsigma$ the stay has mean 1 and $\E\int_\varsigma^\tau z^2dt=r^2+2$. The entropy has two parts. Removing the drift costs $\frac14z^2$ per unit of time. Changing the exit rate from $\delta$ to 0 costs $\delta$ per unit of time, and changing it to 1 costs $\Lambda-1+\delta$ on average. With the averages $\E z_0^2=1$ and $\E z_0^4=3$ and $r^2=12\xi$, the right side of \eqref{vi:eq:gibbs} would be
+\[
+ \xi\Bigl(6\xi-\tfrac12+1\Bigr)-\Bigl(3\xi^2-\tfrac1{16}\Bigr)-\Bigl(3\xi+\tfrac12\Bigr)-\delta\bigl(6\xi+\tfrac12\bigr)-\Lambda+1
+ =3\xi^2-\tfrac52\xi+\tfrac9{16}-\Lambda-\delta\bigl(6\xi+\tfrac12\bigr)
+\]
+if every start lay below $r$. For $|z_0|\ge r$ we have $\varsigma=0$ and the later stay starts from $z_0$ instead of $r$. The true value then exceeds the one just used by
+\[
+ \tfrac12\xi(z_0^2-r^2)-\tfrac1{48}(z_0^4-r^4)-\tfrac14(z_0^2-r^2)-\tfrac12\delta(z_0^2-r^2),
+\]
+whose mean over these starts is at least $-\E\bigl[\frac1{48}z_0^4+\frac34z_0^2\bigr]$ for $\delta\le1$, a constant. A bill that is earned makes the left side of \eqref{vi:eq:gibbs} at most zero. So $3\xi^2-O(1+\xi)-\Lambda\le0$, which gives $\xi\le\sqrt{\Lambda/3}+O(1)$.\qed
+
+\subsection{A bill only while a position is held}
+\begin{lemma}\label{vi:lem:onlywhile}
+Let $\gamma>1$, let there be no news, and let the bill $\chi$ run only while a position is held. Then for every $\chi$ there is a plan with which $\E V_t^{-b}$ falls to zero exponentially, from every starting gap.
+\end{lemma}
+\begin{proof}
+Let $z=e/\sqrt{\vf}$ and choose $k$ with $k^2>4\gamma\chi/\nu$. Hold $\theta=\nu e/(\gamma s^2)$ when $|z|>k$ and nothing otherwise. Then
+\[
+ V_t^{-b}=\mathcal E_t\,\exp\Bigl(-b\int_0^t\Bigl(\frac{\nu z^2}{4\gamma}-\chi\Bigr)1_{\{|z|>k\}}\,dt'\Bigr),
+\]
+where $\mathcal E$ is the stochastic exponential of $b\int\theta s\,dB$: the exponent collects $-b\theta\nu e+\frac12b\gamma\theta^2s^2=-b\nu^2e^2/(2\gamma s^2)$. $\mathcal E$ is a martingale by the criterion of Bene\v s. Take it as density of a new measure. Under it the gap still returns: its drift is $-\nu e$ inside and $-\nu e+b\theta s^2=-\nu e/\gamma$ outside. The bracket is positive wherever it counts. So the expectation of the last factor over one unit of time, given the start $z$, is below 1 for every $z$, depends on it continuously and tends to 0 as $|z|\to\infty$. Hence it is at most some $\kappa_0<1$ for all $z$. By the Markov property $\E V_t^{-b}\le\kappa_0^{\,j}$ for $t\ge j$, for every whole number $j$.
+\end{proof}

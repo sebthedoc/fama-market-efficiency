@@ -23,7 +23,7 @@ Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-r
 
 The work is written and checked by AI. No human referee has examined it so far, so please read it critically.
 
-> Edition `v42.2` (25 December 2026), with corrections to `v42.1` ([note](RELEASE_NOTES_v42.2.md)) and `v42.0` ([note](RELEASE_NOTES_v42.1.md)): a text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 91 pages and the 222 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> Edition `v43.0` (25 December 2026), with two new companion works and corrections to `v42.2` ([note](RELEASE_NOTES_v43.0.md)): a text of 71 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts), the core text of 91 pages and the 222 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
 
@@ -41,16 +41,16 @@ altogether; whether absurd prices, which the public can see, arise so is open. N
 - **The text:** [`how-wrong/how-wrong-can-a-price-be-v42.0.pdf`](how-wrong/how-wrong-can-a-price-be-v42.0.pdf), 71 pages. The question needs no background.
 - **Its appendices,** with full statements and proofs of results that are in neither the book, the core text nor
   the new results: [`how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf`](how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf), 43 pages.
-- **Claims:** [`how-wrong/claims.json`](how-wrong/claims.json), 276 entries, each marked known (found in print by
+- **Claims:** [`how-wrong/claims.json`](how-wrong/claims.json), 277 entries, each marked known (found in print by
   others), ours (proved in this work), argued (a reasoning in words, without a model) or open (not shown by anybody,
   as far as we know). In the text, "documented" means observed in the cases named and "guess" means believed and
   not shown.
 - **Sources and check scripts:** [`how-wrong/`](how-wrong/).
 - **What is verified, when and by which AI:** [`verification/ledger/`](verification/ledger/), begun on 25 December 2026; older verifications are being added.
 
-Companion works. Six works go further into one question each, and a record keeps what the text had no room for.
+Companion works. Seven works go further into one question each, an eighth keeps results that found no place in the others, and a record keeps what the text had no room for.
 
-- [*A billion investors*](how-wrong/a-billion-investors-v42.0.pdf), 88 pages: many investors do not make a price
+- [*A billion investors*](how-wrong/a-billion-investors-v42.0.pdf), 89 pages: many investors do not make a price
   right, because what they get wrong together stays in it.
 - [*Hard to beat and still wrong*](how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf), 57 pages: a model in which each
   trader knows a part; each is nearly level with the price, and the price is far from what they know together.
@@ -62,11 +62,16 @@ Companion works. Six works go further into one question each, and a record keeps
   prices and orders can and cannot show about the error.
 - [*When the terms change*](how-wrong/when-the-terms-change-v42.0.pdf), 75 pages: what is left of a price's error when those who correct it pay
   for their means on other terms than a rent committed in advance.
-- [*The record*](how-wrong/the-record-v42.0.pdf), 62 pages: cases with numbers and sources, open questions, and
+- [*How long can a mistake last that everybody sees?*](how-wrong/how-long-can-a-mistake-last-v43.0.pdf), 59 pages, new in `v43.0`:
+  gaps that the public can compute, when the mistake behind them fades by itself; more money for correction makes such a gap smaller or leaves it as it is, but it can make it close more slowly.
+- [*Results kept from the workshop*](how-wrong/results-kept-from-the-workshop-v43.0.pdf), 77 pages, new in `v43.0`:
+  proofs, tables and computed results that found no place in the other works.
+- [*The record*](how-wrong/the-record-v42.0.pdf), 63 pages: cases with numbers and sources, open questions, and
   ideas that were found false, empty or already known.
 
-Second AI readers have read the companion works and the record in parts; not every statement in them has had a second
-reading, and they have no claims register. No human referee has examined them. Their sources and check scripts are in
+Second AI readers have read the first six works and the record in parts; not every statement in them has had a second
+reading, and they have no claims register. The 125 numbered statements of the two new works, with the evidence for each, are in
+[`how-wrong/claims_works.json`](how-wrong/claims_works.json). No human referee has examined any of them. Their sources and check scripts are in
 [`how-wrong/works/`](how-wrong/works/).
 
 The proofs were written and checked by AI systems under the direction of the author, who is responsible for
@@ -87,8 +92,8 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
-- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,886,883 bytes)
-- **SHA-256:** `51ec464baa3e48c833c88be2458c3fd0fd3cd79556ff657725f48393afb52aef` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,891,765 bytes)
+- **SHA-256:** `edc66ba097a4f55ee4df93c1136d7f27f4c981ed534d483f21ee4430807b8e14` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
@@ -232,7 +237,7 @@ About 76,000 lines of Lean 4 in seven libraries, with 4,132 theorem and lemma de
 - Certificate 8.92 (two-account bond, lower bound 0.0073977): the generator and its record are included in `verification/generators/` (computed lower endpoint 0.007399624127, about four minutes, needs mpmath 1.4.1).
 - Certificate 2.10 (`hf:cert:poisson`, the hidden-entry constants including `L_inf(1) > 0.611`): program and output in `verification/generators/v370_hidden_poisson/`.
 - Enclosures for entry and hidden entry: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of $\pi_1/\pi_2$, the six constant orderings of Remark 2.113 or the ball-arithmetic count certificates of Appendix 4E.
-- The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics. The analytic reductions are proved in the text, except the three-pole lower bound of Certificate 8.22.
+- The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics. The analytic reductions are proved in the text, and the one for the three-pole lower bound of Certificate 8.22 in "Results kept from the workshop".
 - The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for later sections are in `verification/generators/v370_*`, `v380_*`, `v390_*` and `v400_*`. Apart from Certificate 2.10 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`; some also need a C compiler, and the programs that load `winfilt.c` (in `v400_fc_bifurcation` and `v410_threshold_sign`) need macOS. The compiled filters are not shipped: run `make filters` once before these programs.
 - Empirical raw data and extraction pipelines are not distributed.
 - Long runs of the compiled programs in `verification/generators/v400_fc_bifurcation/`, repeated on a second machine (macOS): `bracket.py`, `bracket2.py` and `confirm.py` ran to the end and reproduce the saved output, `bracket2.py` up to the order of the lines. The repeat of `optimise.py` and of the programs after it was still running at the time of release.
@@ -262,7 +267,7 @@ cd lean && lake exe cache get && lake build
 | [`monograph/`](monograph/) | The `v41.0` PDF and its LaTeX source (`src/`). |
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v42.2`, with a copy of the complete book. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v43.0`, with a copy of the complete book. |
 
 ## How this was done
 

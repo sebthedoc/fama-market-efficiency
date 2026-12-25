@@ -1,0 +1,152 @@
+\section{Tables behind printed sentences}\label{ke:sec:tables}
+
+Some numbers were computed with care and then told in a sentence. Here are the tables. Each was computed again by a second reader with a program of the reader's own, unless a line says otherwise.
+
+\subsection{Orders with a cap}
+\WVI\ asks what happens if no order may be larger than $M$, for a value that is $1$ or $-1$ and switches. Then trading many assets together helps those who want to teach the public. The theorems are there. The table shows how much. The \emph{leak} is what the flow tells about the value per unit of time, in nats.
+
+\begin{numres}[one asset and many, with a cap]\label{cp:num}
+Here $a=\sigma=1$ and $m$ is the revenue. A dash means that the error cannot be reached.
+\begin{center}\small
+\begin{tabular}{@{}c|cc|cc|cc@{}}\toprule
+ & \multicolumn{2}{c|}{least error} & \multicolumn{2}{c|}{leak at $V=0.4$, $m=0$} & \multicolumn{2}{c}{leak at $V=0.6$, $m=0$}\\
+$M$ & one & many & one & many & one & many\\\midrule
+1 & 0.716 & 0.580 & -- & -- & -- & 0.4715\\
+2 & 0.440 & 0.062 & -- & 0.7992 & 0.4880 & 0.4715\\
+3 & 0.288 & 0.0005 & 0.8467 & 0.7992 & 0.4777 & 0.4715\\
+5 & 0.149 & $<10^{-9}$ & 0.8129 & 0.7992 & 0.4736 & 0.4715\\\bottomrule
+\end{tabular}
+\end{center}
+\end{numres}
+The saving in leak is small. The gain in reachable error is large. A search by topic for the theory behind it found nothing; it did not look for these numbers.
+
+\subsection{Thresholds that move with the state}
+\Found\ asks whether a trader who pays a proportional charge can do better than by a steady linear rule. One way is to wait until the gap is large. A threshold that stays where it is helps only if the pull to the mean is strong enough. A threshold and a slope that move with what the public believes do better.
+
+\begin{numres}[excess over the steady rule]\label{ke:num:threshold}
+The rent is $k=0.1$, $\Sigma$ and the noise have size one, and the value returns at the rate $a=10\lambda$. The table shows the surplus above that of the best steady linear rule, times $10^5$, with one standard error.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$\lambda$ & 0.003 & 0.006 & 0.013 & 0.015 & 0.025\\\midrule
+fixed threshold & $-134.5$ (8.4) & $-120.3$ (7.3) & $-34.0$ (3.8) & $-0.1$ (4.9) & $158.3$ (5.6)\\
+moving with the state & $77.5$ (11.8) & $188.5$ (8.4) & $354$ (12) & $451.9$ (8.6) & $542.5$ (6.9)\\\bottomrule
+\end{tabular}
+\end{center}
+Two programs, written apart, agree on all ten values within $1.8$ joint standard errors. For the fixed threshold the sign at $\lambda=0.015$ is undecided. The rules that move with the state are single rules with given parameters. They were not made as good as possible.
+\end{numres}
+
+\subsection{How many must come back}
+\WIII\ tells in words how a market can move between a good state and one in which nobody corrects (Section~12.2).
+
+\begin{numres}[numbers that restore the good state]\label{ke:num:moves}
+The speeds of coming and going are invented. People go by their present pay, and the public knows how many correctors there are. Costs are $g\chi/\nu$, time is in lives of a mistaken trade, and numbers are shares of the number in the good state. The second column is the tipping point between lasting states. The silence has lasted about ten lives.
+\begin{center}\small
+\begin{tabular}{@{}cc|ccc|ccc@{}}\toprule
+ & tipping & \multicolumn{3}{c|}{after silence, speed} & \multicolumn{3}{c}{after a loss of people, speed}\\
+cost & point & 0.1 & 1 & 10 & 0.1 & 1 & 10\\\midrule
+0.05 & 0.25 & 0.22 & 0.28 & 0.55 & 0.09 & 0.06 & 0.06\\
+0.10 & 0.41 & 0.40 & 0.48 & 0.87 & 0.34 & 0.28 & 0.25\\
+0.14 & 0.58 & 0.59 & 0.69 & none & 0.59 & 0.62 & 0.67\\
+0.17 & 0.89 & 0.94 & 2.08 & none & 0.91 & 0.96 & none\\\bottomrule
+\end{tabular}
+\end{center}
+`None' means that no number that was tried was enough. The two programs differ by at most $0.01$. The next table has the least new cost that ends correction if the cost rises for good, as a share of the border beyond which no good state exists.
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}\toprule
+old cost & speed 0.1 & speed 1 & speed 10\\\midrule
+0.05 & never & 0.95 & 0.80\\
+0.10 & never & 0.97 to 0.98 & 0.85\\
+0.15 & never & 0.99 & 0.94\\\bottomrule
+\end{tabular}
+\end{center}
+\end{numres}
+
+\emph{A longer silence.} Silence that has lasted longer needs more people. Here the start is an error of $10$, $100$ or $1000$ in units of news per unit of $\nu$, which is about as many lives of a mistaken trade. The least numbers after silence are
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}\toprule
+cost & speed 0.1 & speed 1 & speed 10\\\midrule
+0.05 & 0.22, 0.34, 0.43 & 0.28, 0.46, 0.60 & 0.55, 0.97, 1.26\\
+0.10 & 0.40, 0.55, 0.66 & 0.48, 0.71, 0.88 & 0.86, 1.41, 1.74\\
+0.14 & 0.59, 0.73, 0.86 & 0.69, 0.91, 1.11 & none, only 1.77 to 1.81, none\\\bottomrule
+\end{tabular}
+\end{center}
+When they move fast, too many newcomers at once can fail as well as too few.
+
+\emph{One critical length.} In each of $48$ different settings a shock that lasts longer than one critical length ends correction, and it does not come back. Shorter ones are survived. At twice the border the critical length times the speed is $0.9$ to $1.3$ if people join in a linear way, and $1.3$ to $3.5$ if they join in proportion to those who are there. A second reader ran $18$ settings of the linear rule and found one critical length in each, $0.9$ to $1.4$. The proportional rule was run once only.
+
+\emph{A few who keep arriving.} A steady inflow of up to $98$ per cent of what leaves at zero pay does not bring correction back. At $102$ per cent it returns.
+
+\subsection{The pay for an error that everybody sees}
+\WIII\ (Section~7) says that the pay of somebody who holds against a visible gap has no top as the gap grows. The formula is this. Let the gap be normal with the variance $V$, return to zero at the rate $w$ and move independently of the news, which is normal, has no return to a mean and has the variance rate $\Sigma$. Let the holder have the constant risk aversion $g$, look ahead, trade for nothing, move no price, and never be paid at the value. Then holding against the gap is worth, per unit of time,
+\[
+ \frac w{2g}\Bigl(\sqrt{1+K}-1\Bigr),\qquad K=\frac{2wV}\Sigma .
+\]
+For a large gap it grows like the typical size of the gap, for a small one like its square. The formula was derived twice, by hand and by computation.
+
+Now let a holder be judged at every moment, by the mean gain less $\frac g2$ times its variance per unit of time, and let positions be paid at the value at the rate $\nu$ ($\nu=0$ if never). Then the pay is
+\[
+ \frac{(w+\nu)^2V}{2g(\Sigma+2wV)}\ <\ \frac{(w+\nu)^2}{4gw} .
+\]
+So the pay of this holder has a top.
+
+\subsection{When the uninformed trade against the news}
+\WV\ (Proposition~10.3) says what a reading of the pay of the informed from prices and orders adds up if the uninformed trade in step with the news. If they sell on good news, $r<0$, and the true pay can be above the ceiling that holds for noise unrelated to the news.
+
+\begin{numres}[reading and true pay]\label{ke:num:step}
+Continuous trading, $a=\sigma=V_0=1$, the public sees the flow only, and the informed order $b(\mu-p)$. The bound is $c(V)-r\sigma\sqrt\Sigma$.
+\begin{center}\small
+\begin{tabular}{@{}cccccc@{}}\toprule
+$r$ & $b$ & $V$ & reading & true pay & bound\\\midrule
+$-0.1$ & 1.3 & 0.7023 & 0.7716 & 0.9130 & 0.9130\\
+$-0.3$ & 1.3 & 0.8058 & 0.6232 & 1.0475 & 1.0475\\
+$-0.3$ & 100 & 0.0183 & 1.4012 & 1.8255 & 1.8255\\\bottomrule
+\end{tabular}
+\end{center}
+The rule attains the bound if $bV_0\ge-r\sigma\sqrt\Sigma$, for $r=-0.3$ if $b\ge0.424$. The last true pay is $1.29$ times $\sigma\sqrt\Sigma=1.414$, the most that any informed trader can earn against unrelated noise.
+\end{numres}
+
+\subsection{How long some rules of trading went on earning}\label{ke:sec:lives}
+\WV\ tells that some rules kept earning for decades after they were published and others did not. The table has the numbers behind the sentence. They were computed from published tables of monthly returns: Open Source Asset Pricing, the data library of French, and that of AQR. A second reader computed them again from the same tables and got the same numbers.
+
+\begin{numres}[share of the first gain that was left]\label{ke:num:lives}
+The mean monthly return in years 1 to 20 after the year of publication, in per cent of the mean in the sample of the study, with one standard error. A hundred means that nothing was lost.
+\begin{center}\small
+\begin{tabular}{@{}p{.62\textwidth}cc@{}}\toprule
+rule & known since & share left\\\midrule
+shares that move little with the market, held with borrowed money & 1972 & $218\pm86$\\
+firms that buy back shares against firms that issue them & 1995 & $125\pm53$\\
+trends in futures, dated from the study of 1988 & 1988 & $95\pm34$\\
+cheap shares against dear ones & 1992 & $86\pm29$\\
+last month's losers against last month's winners & 1990 & $83\pm20$\\
+drift after reports of earnings & 1989 & $44\pm14$\\
+last year's winners against last year's losers & 1993 & $41\pm50$\\
+trends in futures, dated from the study of 2012 & 2012 & $32\pm22$\\
+shares that swing little & 2006 & $26\pm40$\\
+firms with little of their earnings in accruals & 1996 & $21\pm18$\\
+cheap countries against dear ones & 1997 & $14\pm23$\\\bottomrule
+\end{tabular}
+\end{center}
+\end{numres}
+There are strong limits. The returns are before costs. The date decides much, as the two rows on trends show. The first sample flatters every rule, since a rule is noticed because it did well there. The rows share the same years, among them 2000 to 2002 and 2008 to 2009, so they are not separate cases. With standard errors of this size only the two ends of the order mean anything, and even they are a hint. For shares that move little with the market the gain depends on the borrowing. Other versions of these rules were computed as well and moved some of them, among them those on reversals and on share issues, by about fifty points. They are in the next table, with two further kinds.
+
+\emph{Second versions and further kinds.} The second versions weight shares by their value, or use a second table. The ranges hold $90$ per cent of the draws in which blocks of twelve months are drawn anew.
+\begin{center}\small
+\begin{tabular}{@{}p{.62\textwidth}cc@{}}\toprule
+rule & share left & range\\\midrule
+firms that buy back shares against firms that issue them & $77\pm36$ & \\
+cheap shares against dear ones & $74\pm51$ & $-16$ to $229$\\
+last year's winning industries against losing ones, first version & $142\pm129$ & \\
+the same, second version & $65\pm55$ & $-4$ to $176$\\
+last year's winners against last year's losers & $56\pm44$ & $-16$ to $138$\\
+firms with little of their earnings in accruals & $51\pm58$ & \\
+last month's losers against last month's winners & $32\pm26$ & $0$ to $70$\\
+cheap countries against dear ones & $13\pm33$ & \\
+currencies with high interest against those with low & $232\pm189$ & \\\bottomrule
+\end{tabular}
+\end{center}
+For the currencies and for the first version of industries a range means nothing, since the first gain may have been zero. Industries are known since $1999$ and the currencies since $1984$. The twelfth kind, a forecast of the whole market from its dividend yield, has no share of this kind. The gain in accuracy over a forecast by the past mean was $0.05$ in $1927$ to $1986$ and $-0.21$ from $1989$ on: worse than no forecast.
+
+\subsection{Counting contracts with plain misses}
+\WV\ says how many settled contracts one needs to see whether a small charge changes the squared error at all: about $32$, $8.4$ and $0.97$ million in each group for charges of $1.25$, $1.75$ and $3$ cents, if the prices are used. If one uses only the squared misses, and not the prices, the numbers are $225$, $59$ and $6.8$ million. This counts seeing a change. It is not a full calculation of the chance to detect it.
+
+Two further counts, at $5$ per cent two-sided and with a chance of $80$ per cent to see it. If a gap can be seen at once, telling the power one third from the power one takes $5$ to $643$ cases in each group, for the three cuts of a charge that were tried and tails from thin to fat. If the error is hidden and one uses the prices, seeing that a doubled cost changes the squared error, if it grows with the power two thirds, takes $1.6$ million contracts at a typical error of $2$ cents and $40$ thousand at $5$ cents. With the plain squared misses it is $11$ million and $280$ thousand.

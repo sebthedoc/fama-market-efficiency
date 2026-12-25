@@ -1,0 +1,46 @@
+\section{The sum of causes for any cost of trading}\label{ke:sec:offer}
+
+A price can be wrong because nobody knows better, because each knows only a part, because correcting costs something, or because those who correct have too few rivals. In \WII, Theorem~9.2, these causes add up exactly in the mean squared error. That sum needs a cost of trading that grows with the square of the order. What is left of it for other costs? The sum stays, but it is a sum of money and no longer of squared errors. The amount that is split is what the error offers to somebody who knows it.
+
+\subsection*{Setting}
+The market is that of the section on the sum in \WII. The value $\mu$ has any law, $\cP_t$ is the public record, and the price $p$ is any function of it. Trader $j$ has the information $\cG^j\supseteq\cP$, her private coins included, and $\cG$ is what all of them know together. Put
+\[
+ q_j=\E[\mu\mid\cG^j],\qquad q=\E[\mu\mid\cG].
+\]
+Trader $j$ rents the capacity $T_j>0$ for good at the rent $k$ per unit, and $\cT=\sum T_j$. Her order $x_j$ depends on $\cG^j$ only. The brackets $\av f$ are the mean of $f$ over chance and over dates, with weights on time that sum to one, or in the long run if the means exist.
+
+The cost is new. A unit of capacity pays $\psi(y)$ for the order $y$, so the order $x_j$ costs $T_j\psi(x_j/T_j)$. Here $\psi\ge0$ is convex with $\psi(0)=0$. Let
+\[
+ \psi^*(z)=\sup_y\,\bigl(yz-\psi(y)\bigr)
+\]
+be the most that a unit of capacity can earn at one moment from a gap $z$ between value and price. We assume that it is finite. For the order $y$ at the gap $z$ let
+\[
+ \Delta(y,z)=\psi(y)+\psi^*(z)-yz\ \ge0
+\]
+be what is given up by an order that is not the best one. The net pay of trader $j$ is $\Pi_j=\av{x_j(\mu-p)}-T_j\av{\psi(x_j/T_j)}-kT_j$, and $\Pi=\sum\Pi_j$. All means that occur are finite. We call $\av{\psi^*(\mu-p)}$ the \emph{offer} of the error: what it would bring, per unit of capacity and before rent, to somebody who knows the value. For $\psi(y)=\frac12y^2$ it is $\frac12V$.
+
+\begin{theorem}[the sum for any convex cost]\label{dec:thm:offer}
+In every market as above
+\begin{align*}
+ \av{\psi^*(\mu-p)}={}&\underbrace{\av{\psi^*(\mu-p)-\psi^*(q-p)}}_{\text{unknown}}+\underbrace{\sum\tfrac{T_j}{\cT}\av{\psi^*(q-p)-\psi^*(q_j-p)}}_{\text{divided}}\\
+ &+\underbrace{k}_{\text{rent}}+\underbrace{\frac\Pi\cT}_{\text{kept}}+\underbrace{\sum\tfrac{T_j}{\cT}\av{\Delta(x_j/T_j,\,q_j-p)}}_{\text{held back}} .
+\end{align*}
+The first two terms and the last are not negative. The first is independent of the price for all news, data and prices if and only if $\psi^*$ is quadratic.
+\end{theorem}
+\begin{proof}
+As $x_j$ and $p$ depend on $\cG^j$ only, $\av{x_j(\mu-p)}=\av{x_j(q_j-p)}$. So
+\[
+ \Pi_j=\av{x_j(q_j-p)}-T_j\av{\psi(x_j/T_j)}-kT_j=T_j\av{\psi^*(q_j-p)}-T_j\av{\Delta(x_j/T_j,q_j-p)}-kT_j .
+\]
+Divide by $\cT$, add over $j$, and add the first two terms on both sides. They are not negative by Jensen's inequality, as $q-p=\E[\mu-p\mid\cG]$ and $q_j-p=\E[q-p\mid\cG^j]$. If $\psi^*(z)=\alpha z^2$, the first is $\alpha\av{(\mu-q)^2}$, which does not contain the price. Conversely let $q-p$ be the constant $z$ and $\mu-q=\pm h$ with equal chances. If the first term does not depend on $z$, then $\psi^*(z+h)+\psi^*(z-h)-2\psi^*(z)$ is a function of $h$ only, and a convex function with this property is quadratic. As $\psi^*$ is least at $0$ and $\psi^*(0)=0$, it is $\alpha z^2$.
+\end{proof}
+
+\emph{The quadratic case.} For $\psi(y)=\frac12y^2$ every term is half of its counterpart in \WII, Definition~9.1: the unknown part is $\frac12V_{\rm unknown}$, the divided one $\frac12V_{\rm divided}$, the rent $\frac12\cdot2k$, and the last two together are $\frac12V_{\rm rivals}$. Then the error and its offer are the same thing up to the factor two.
+
+\emph{What is lost.} In the quadratic case what nobody knows adds the same amount whatever the price does. The theorem says that this is special. For every other cost the damage done by ignorance depends on how far the price is from what is known, so that `the unknown part' is no longer a property of the data alone.
+
+\emph{Capacity that is hired by the moment.} Let the cost be quadratic again, and let the capacity $T_j(t)$ change with what trader $j$ knows. The proof of the sum in \WII\ still holds if the $T_j(t)$ stand as weights inside the mean. So the sum then holds for the error at the moments when capacity is used, weighted by its amount. It does not hold in this form for the mean over all dates. What short contracts leave of the error is in \WVI.
+
+\emph{Bookkeeping or law?} The equation is bookkeeping. It holds for foolish traders and foolish prices too and excludes no market. It becomes a bound if one adds that the bills are covered, $\Pi\ge0$: then the offer is at least the unknown part plus the divided part plus the rent.
+
+\Use It is the statement behind the sentence in \WII\ that a similar sum holds for other costs, for the money that the error offers. It belongs right after the sum there.

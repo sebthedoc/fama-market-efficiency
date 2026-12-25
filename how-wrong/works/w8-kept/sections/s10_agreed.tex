@@ -1,0 +1,147 @@
+\section{Agreed rules in a model of learning from others}\label{ke:sec:agreed}
+
+People who act on what they know teach others by acting, and they do not count this. A planner who tells them how much weight to give to their own knowledge can do better. \citet{vives1997} asked how much better, and found that for a fixed value the speed of learning does not change. In \WII\ agreed rules change the power of the rent in the error. This section puts the two side by side. It explains why they differ: his value stays where it is, and ours moves. \WII\ states the outcome; the proofs are here. The section states nothing about his model that he did not, except where the value moves and, for a fixed value, where the discount rate goes to zero.
+
+\subsection{His model, in continuous time}
+A value $\mu$ is predicted by many small agents. At each moment new agents come, act once and leave. Each has one signal of the present value with the precision $\tau_e$, with independent errors, and sees the public record. With the public error variance $V=1/\tau$ she puts the weight $\alpha$ on her signal and $1-\alpha$ on the public forecast. The public sees the average action with noise of the precision $\tau_u$ per unit of time. The loss per person and unit of time is
+\begin{equation}\label{vp:eq:loss}
+ \ell(\alpha,V)=(1-\alpha)^2V+\frac{\alpha^2}{\tau_e},\qquad \dot V=\Sigma-\tau_u\alpha^2V^2 .
+\end{equation}
+For $\Sigma=0$ the value is fixed. This is his chapter 6, with periods made short. For $\Sigma>0$ the value moves as a Brownian motion, which is our change. The \emph{market} minimises $\ell$ at every moment: $\alpha=\tau_eV/(1+\tau_eV)$. The \emph{planner} announces $\alpha(t)$ and minimises $\E\int e^{-\rho t}\ell\,dt$, or the long-run mean of $\ell$.
+
+\begin{proposition}[fixed value]\label{vp:prop:fixed}
+Let $\Sigma=0$. (i) In the market $\tau\sim(3\tau_u\tau_e^2t)^{1/3}$. (ii) \emph{(Vives)} For fixed $\rho>0$ the planner's $\tau$ has the same asymptotic. (iii) Let $\rho\to0$. The discounted loss of the market is $\sim\Gamma(\frac23)(3\tau_u\tau_e^2)^{-1/3}\rho^{-2/3}$. That of the planner is between two multiples of $\rho^{-1/2}$.
+\end{proposition}
+\begin{proof}
+(i) $\dot\tau=\tau_u\tau_e^2/(\tau+\tau_e)^2$. (ii) is his Proposition 6.3(iii), for periods. In short: one more unit of precision is worth about $1/(\rho\tau^2)$, which tends to $0$, while the cost $\alpha^2/\tau_e$ of adding it at the rate $\tau_u\alpha^2$ does not. (iii) The market loses $1/(\tau+\tau_e)$ per unit of time. Insert (i). For the planner's upper bound raise $\tau$ at once to $H$ by a very large $\alpha$ over a very short time. This costs $\int\alpha^2/\tau_e=(H-\tau_0)/(\tau_u\tau_e)$, and $\int\alpha^2/\tau\,dt=\tau_u^{-1}\ln(H/\tau_0)$, and terms that vanish. Then take $\alpha=0$ and lose $1/(\rho H)$. With $H=\sqrt{\tau_u\tau_e/\rho}$ the sum is $2(\rho\tau_u\tau_e)^{-1/2}(1+o(1))$. For the lower bound let $A=\int_0^{1/\rho}\alpha^2dt$. As $\ell\ge\alpha^2/(2\tau_e)+1/(2(\tau+\tau_e))$, because $\min_\alpha\ell=1/(\tau+\tau_e)$, the loss is at least $\frac1{2e}\bigl(\frac A{\tau_e}+\frac1{\rho(\tau_0+\tau_uA+\tau_e)}\bigr)$, which is at least a multiple of $\rho^{-1/2}$.
+\end{proof}
+
+\begin{theorem}[a value that moves]\label{vp:thm:moves}
+Let $\Sigma>0$ and let $\Sigma/\tau_u\to0$ with $\tau_e$ fixed.
+\begin{enumerate}[label=(\roman*)]
+\item The market has one steady state, with $V\sim\bigl(\Sigma/(\tau_u\tau_e^2)\bigr)^{1/4}$, and a loss of the same size.
+\item The least long-run mean loss over all announced $\alpha(t)$ is $\sim\frac32\bigl(2\Sigma/(\tau_u\tau_e)\bigr)^{1/3}$. A constant $\alpha$ with $V=(2\Sigma/(\tau_u\tau_e))^{1/3}$ attains it.
+\end{enumerate}
+So announced rules change the order of the loss, from the power $\frac14$ to the power $\frac13$ of the news.
+\end{theorem}
+\begin{proof}
+(i) $\tau_u\tau_e^2V^4=\Sigma(1+\tau_eV)^2$ has one positive root, and it tends to $0$. (ii) \emph{Upper bound.} For constant $\alpha$ the steady state is $\alpha=\sqrt{\Sigma/\tau_u}/V$, and $\ell\le V+\alpha^2V+\Sigma/(\tau_u\tau_eV^2)$. At the stated $V$ the last term is $V/2$, and $\alpha\to0$. \emph{Lower bound.} Let $z=1/V$, so $\dot z=\tau_u\alpha^2-\Sigma z^2$. As $z\ge0$, the means over $[0,t]$ satisfy $\overline{\alpha^2}\ge\frac\Sigma{\tau_u}\overline{z^2}-\frac{z(0)}{\tau_ut}$ for every $t$, and the last term vanishes. For $0<\epsilon<1$
+\[
+ \ell\ \ge\ (1-\epsilon)\frac{\alpha^2}{\tau_e}+\min_\alpha\Bigl((1-\alpha)^2V+\frac{\epsilon\alpha^2}{\tau_e}\Bigr)=(1-\epsilon)\frac{\alpha^2}{\tau_e}+\frac1{z+\tau_e/\epsilon} .
+\]
+By Jensen's inequality the mean loss is at least $\min_{\bar z}\bigl((1-\epsilon)\frac{\Sigma\bar z^2}{\tau_u\tau_e}+\frac1{\bar z+\tau_e/\epsilon}\bigr)\sim\frac32\bigl((1-\epsilon)\frac{2\Sigma}{\tau_u\tau_e}\bigr)^{1/3}$. Let $\epsilon\to0$ slowly.
+\end{proof}
+
+\emph{With a discount rate.} Let $\rho>0$ be fixed. The value of a lower $V$ is discounted at $\rho+2\Sigma/V$, because news makes old precision useless at the rate $2\Sigma/V$. If the noise gets small, $\tau_u\to\infty$, then $\Sigma/V\to\infty$ and the discount rate no longer counts: the planner has the power $\frac13$ of $1/\tau_u$ and the market $\frac14$. If instead $\Sigma\to0$ with $\rho$ and $\tau_u$ fixed, then $\Sigma/V\to0$ and the planner's steady state is like the market's. This follows from the first-order condition of a steady plan. We have not proved that the steady plan is the best one.
+
+\Use It answers the question a reader of \citet{vives1997} will ask first about the agreed rules of \WII.
+
+\subsection{Parts instead of noisy signals}
+\begin{proposition}[the same reduced form]\label{vp:prop:parts}
+Let $\mu=\sum_{i\le n}\mu_i$ with independent parts of the constant variance $v_0$, and let group $i$ know $\mu_i$ exactly. All use the rule: public forecast plus $n\alpha(\mu_i-\E[\mu_i\mid\mathcal F])$. Then loss and learning are those of \eqref{vp:eq:loss} with
+\[
+ \frac1{\tau_e}=n(n-1)v_0 .
+\]
+This holds for a fixed value ($\Sigma=0$), and for parts that return to their mean, with $\dot V=\Sigma-2aV-\tau_u\alpha^2V^2$.
+\end{proposition}
+\begin{proof}
+$\mu_i=\mu/n+\nu_i$ with $\nu_i$ independent of $\mu$ and of variance $v_0(1-1/n)$. The public sees the average action, which depends on $\mu$ only, so it learns nothing about $\nu_i$. With $e=\mu-\E[\mu\mid\mathcal F]$ the error of an agent is $e-n\alpha(e/n+\nu_i)=(1-\alpha)e-n\alpha\nu_i$, whose mean square is $(1-\alpha)^2V+\alpha^2n(n-1)v_0$. The average action moves by $\alpha e$.
+\end{proof}
+
+For parts that return to their mean the proposition is about the rule written there. It does not say that this rule is the best answer of a group.
+
+\begin{proposition}[Vives's rate in our market]\label{vp:prop:ours}
+Let the $n$ parts be fixed normal numbers of variance $v_0$. Each kind of small trader has a given capacity $T$ and orders $q_i-p$ per unit. The flow is $dQ=X\,dt+\sz\,dZ$. Then
+\[
+ \frac1V\ \sim\ \Bigl(\frac{3\,T^2t}{\sz^2(n-1)^2v_0^2}\Bigr)^{1/3}.
+\]
+\end{proposition}
+\begin{proof}
+The record is worth a signal $Y$ of $\mu$ with a precision $I$. Trader $i$ takes her part out and estimates the rest with the error variance $V_i=1/(\frac1{(n-1)v_0}+I)$. The coefficient of $\mu_i$ in $q_i$ is $1-IV_i=V_i/((n-1)v_0)$. So $X=\frac{TV_i}{(n-1)v_0}\,\mu$ plus what the public knows, and $\dot I=T^2V_i^2/(\sz^2(n-1)^2v_0^2)$. Integrate; $1/V=I+1/(nv_0)$.
+\end{proof}
+
+\Use Together they say that knowledge in parts and noisy signals of the whole lead to the same slow learning, and with which numbers one is turned into the other.
+
+\subsection{Our market, if everybody has a noisy record of the whole}
+Now the value moves as $d\mu=\sqrt\Sigma\,dW$, orders cost $x^2/(2T)$, capacity is rented at the rate $k$, and rules have to pay for themselves, as in Section~4 of \WII{}. Each of very many small traders has a private record $dz_i=\mu\,dt+s\,dB_i$ of the \emph{whole} value, with independent noise, and remembers it.
+
+\begin{theorem}[agreed rules gain almost nothing]\label{vp:thm:noisy}
+Let $k\to0$ with $\Sigma,\sz,s$ fixed.
+\begin{enumerate}[label=(\roman*)]
+\item Among announced rules in which each trader sends one constant causal filter of her own record, less its public forecast, the least error that pays for itself satisfies
+\[
+ V^3\sim C_{\mathrm{ann}}\cdot2k\,\Sigma s^2,\qquad C_{\mathrm{ann}}=\Bigl(\frac{\mathsf B(\frac14,\frac14)}{\sqrt2\,\pi}\Bigr)^3\frac{\mathsf B(\frac14,\frac32)}{2\pi}=2.5880,
+\]
+where $\mathsf B$ is Euler's beta function.
+\item Let each order be the best for the trader who sends it and let entry be free. To leading order in the private knowledge there is a stationary linear equilibrium with $V^3=C_{\mathrm{eq}}\cdot2k\,\Sigma s^2$ and $C_{\mathrm{eq}}=\frac{3\sqrt3}2=2.5981$.
+\end{enumerate}
+Both errors are of the order $k^{1/3}$. The agreed one is smaller by $0.13$ per cent.
+\end{theorem}
+
+Part (i) is in \WII\ (Proposition~A.2), where it is also proved that no linear rule changes the order (Proposition~A.1 of \WII{}). Part (ii) is what is kept: there its constant is used and its calculation is said not to be printed.
+
+\begin{proof}
+Put $\Sigma=\sz=1$. Let $x_i=T_0(g*dz_i)$ less its forecast, $\cT$ the total capacity, $h=\cT^2|\hat g|^2$ on the axis. Idiosyncratic noise cancels in the sum, so the public learns from $\cT\hat g\mu\,dt+dZ$. As in Theorem~8.3 of \WII{}, with $a\to0$,
+\begin{equation}\label{vp:eq:V}
+ V=\frac1{2\pi}\int\ln\Bigl(1+\frac{\omega^2}h\Bigr)\frac{d\omega}{\omega^2}
+\end{equation}
+if $\hat g$ has no zero in the right half plane, and more otherwise. The mean square of the order per unit of capacity is $\cT^{-2}\int(\ln(1+h/\omega^2)+s^2h)\frac{d\omega}{2\pi}$, and the revenue is $1$. With the best capacity the rule pays for itself if and only if
+\begin{equation}\label{vp:eq:pay}
+ 2k\int\Bigl(\ln\bigl(1+h/\omega^2\bigr)+s^2h\Bigr)\frac{d\omega}{2\pi}\ \le\ 1 .
+\end{equation}
+
+(i) The first integral is of the order $1/V$ and the second of the order $V^{-3}$ for the rules below, so the second alone counts as $V\to0$; dropping the first can only lower the error. In $u=\ln(1+\omega^2/h)$ $h$ is convex and \eqref{vp:eq:V} is linear, so $\int h$ is least at given $V$ where $h(h+\omega^2)$ is a constant, which scaling makes $1$. Put $h=e^{-2\phi}$, so $\omega^2=2\sinh2\phi$ and $1+\omega^2/h=e^{4\phi}$. Two integrations by parts give
+\[
+ V=\frac4\pi\int_0^\infty\frac{d\phi}{\sqrt{2\sinh2\phi}}=\frac{\mathsf B(\frac14,\frac14)}{\sqrt2\,\pi},\qquad \int h\frac{d\omega}{2\pi}=\frac2\pi\int_0^\infty e^{-2\phi}\sqrt{2\sinh2\phi}\,d\phi=\frac{\mathsf B(\frac14,\frac32)}{2\pi}.
+\]
+If $h$ is replaced by $\lambda^2h(\cdot/\lambda)$, $V$ is divided by $\lambda$ and $\int h$ multiplied by $\lambda^3$. So $V^3\int h\frac{d\omega}{2\pi}$ does not change, and \eqref{vp:eq:pay} gives (i).
+
+(ii) Let $c(u)=\E[(\mu_t-p_t)\mu_{t-u}]$, the covariance of the present error with an old value, given the record. If her own record tells little compared with the public one, which holds as $V\to0$, her edge is to leading order
+\[
+ q_i-p=\frac1{s^2}\int_0^\infty c(u)\,\bigl(dz_i(t-u)-\text{its public forecast}\bigr),
+\]
+so that $\E(q_i-p)^2=s^{-2}\int_0^\infty c^2du$. Free entry makes this $2k$. The orders of all are a filter $\hat\eta=\kappa\hat c$ of $\mu$, with $\kappa=\cT/s^2$. Let $E$ be the outer function with $|E|^2=\omega^2+|\hat\eta|^2$ on the axis $s'=i\omega$ (we write $s'$ for the variable). Wiener's formula gives the price as the filter $\hat\eta(s')/E(s')$ of $\mu$ plus noise, and hence
+\begin{equation}\label{vp:eq:c}
+ \hat c(s')=\frac V{s'}-\frac{1-\hat\eta(s')/E(s')}{s'^2},\qquad E(0)=\hat\eta(0).
+\end{equation}
+Consider $J=E-s'^2/E-\hat\eta\,(1+Vs')$. On the axis $\bar E=(|\hat\eta|^2-s'^2)/E$, and \eqref{vp:eq:c} says $\hat\eta/E=1+s'^2\hat\eta/\kappa-Vs'$. So
+\[
+ E+\bar E=E-\frac{s'^2}E+\bar{\hat\eta}\,(1-Vs')+\frac{s'^2|\hat\eta|^2}\kappa .
+\]
+As $s'$ is imaginary, $\bar{\hat\eta}$ is $-\hat\eta$ plus a real number and $s'\bar{\hat\eta}$ is $s'\hat\eta$ plus a real number. So $J$ is real on the axis. It is analytic and of less than linear growth in the right half plane, since $E\sim s'$ and $\hat\eta=O(1/s')$ at infinity. By reflection it is a constant, and $J(0)=E(0)-\hat\eta(0)=0$. Now $J=0$ and \eqref{vp:eq:c} give
+\begin{equation}\label{vp:eq:cubic}
+ s'^2=E^2-\kappa V^2E+\frac\kappa E .
+\end{equation}
+Take the solution of Lemma~\ref{vp:lem:closed}, for which $r=E(0)$ is a double root of $E^3-\kappa V^2E^2+\kappa$. So $3r=2\kappa V^2$ and $\kappa=r^3/2$, that is $V=\sqrt3/r$. The revenue of all is $\kappa\int c^2du=1$. So $2ks^2=\int c^2du=2/r^3=2V^3/(3\sqrt3)$.
+\end{proof}
+
+What is not proved in (ii) is the size of the terms that the leading order leaves out. So we do not know that an exact equilibrium lies near this solution, or that there is only one. That the leading-order equations have a solution with all the properties used is the next lemma, and that they have no other is Proposition~\ref{vp:prop:unique}. A numerical solution without the closed form gave $C_{\mathrm{eq}}=2.59808$.
+
+\begin{lemma}[the leading-order equations have a solution]\label{vp:lem:closed}
+For every $V>0$ put $r=\sqrt3/V$ and $\kappa=r^3/2$. There is exactly one function $E$, analytic on a neighbourhood of the closed right half plane, with
+\begin{equation}\label{vp:eq:double}
+ s'^2=\frac{(E-r)^2(E+\frac r2)}E,\qquad E(s')\sim s'\quad(s'\to\infty).
+\end{equation}
+It has no zeros there, and with $\hat\eta=(\kappa V^2-\kappa/E^2)/(1+Vs')$ and $\hat c=\hat\eta/\kappa$ all equations in the proof of Theorem~\ref{vp:thm:noisy}(ii) hold.
+\end{lemma}
+\begin{proof}
+Let $x=E/r$ and $f(x)=(x-1)\sqrt{(x+\frac12)/x}$, with the root that is near $1$ for large $x$. It is analytic off the interval $[-\frac12,0]$. On both sides of this interval its values are imaginary. The cubic $t^2=f(x)^2$ has three roots $x$. For $\operatorname{Re}t>0$ none of them lies on the interval, so the number of roots with $f(x)=t$, and not $-t$, is constant there. For large $t>0$ the roots are near $t$, $-t$ and $0+$, and $f$ has there the sign $+$, $-$ and $-$. So there is exactly one, and it is analytic in $t$ and simple. At $t=0$ it continues as $x=1+t\sqrt{2/3}+\dots$ For $t=i\omega$, $\omega\ne0$, one root lies inside the interval and the other two are not real, since $(x-1)^2(x+\frac12)/x<0$ for real $x$ only there. So the branch that starts at $x=1$ stays off the real line and continues analytically. This gives $E(s')=r\,x(s'/r)$. It is not zero, because $x\to0$ only for $t\to\infty$ on another branch. So $E$ is outer.
+
+Written out, \eqref{vp:eq:double} is \eqref{vp:eq:cubic}, since $\kappa V^2=\frac32r$. So $\hat\eta=(E^2-s'^2)/(E(1+Vs'))$, which says $J=0$, and \eqref{vp:eq:cubic} gives $\hat\eta/E=1-Vs'+s'^2\hat\eta/\kappa$. That is \eqref{vp:eq:c}, and $E(0)=\hat\eta(0)=r$. It remains to show $|E|^2=\omega^2+|\hat\eta|^2$ on the axis. Put $X=(|\hat\eta|^2-s'^2)/E$. As in the proof of the theorem, $J=0$ and \eqref{vp:eq:c} make $X+E$ real. Also $XE=|\hat\eta|^2+\omega^2$ is real, so $X=\varrho\bar E$ with a real $\varrho$. The imaginary parts of $X$ and $E$ cancel, so $\varrho=1$ wherever $E$ is not real, that is for $\omega\ne0$. Finally $\hat\eta=O(1/s')$, so $\hat c$ is the transform of a square integrable function, and $\hat c(s')s'\to V$. For the revenue multiply the conjugate of \eqref{vp:eq:c} by $\hat\eta$ and use $J=0$ and $|\hat\eta|^2=|E|^2+s'^2$. This gives $\kappa|\hat c|^2=1/E+1/\bar E$ on the axis. As $1/E$ is analytic in the right half plane and $\sim1/s'$ at infinity, $\frac1{2\pi}\int2\operatorname{Re}\frac1E\,d\omega=1$. So $\kappa\int_0^\infty c^2du=1$.
+\end{proof}
+
+\begin{proposition}[the leading-order equations have one solution]\label{vp:prop:unique}
+Let $V,\kappa>0$, let $c$ be a real square integrable function on $(0,\infty)$, $\hat\eta=\kappa\hat c$, and let $E$ be the outer function, positive on the positive half line, with $|E|^2=\omega^2+|\hat\eta|^2$ on the axis. If the first equation of \eqref{vp:eq:c} holds, then $\kappa=\frac{3\sqrt3}{2V^3}$ and $E$ is the function of Lemma~\ref{vp:lem:closed}. So for given $\Sigma$, $\sz$, $s$ and $k$ the leading-order equations, with one filter that is constant in time and the same for all, have exactly one solution.
+\end{proposition}
+\begin{proof}
+$E$, $s'^2/E$ and $\hat\eta(1+Vs')$, divided by $(1+s')^2$, are in the Hardy space $H^2$ of the right half plane, since $|s'|\le|E|$ there. As in the proof of the theorem $J$ is real on the axis. So by reflection it is a polynomial, of degree at most one, and since it is real on the axis and on the positive half line it is a constant. As $s'\to0+$, $s'^2/E\to0$, and $E-\hat\eta=E\,(Vs'-s'^2\hat c)\to0$, because $E$ and $\hat c$ are $O(s'^{-1/2})$. So $J=0$, and \eqref{vp:eq:cubic} holds in the half plane.
+
+As $s'\to0$, $E$ tends to one root $r$ of $r^3-\kappa V^2r^2+\kappa=0$, by continuity of the roots. It is real, not zero, and so positive. Suppose that it is a simple root. Then near $0$ $E$ is an analytic function of $s'^2$ with real coefficients, so it is real on the axis. There $J=0$ gives $|\hat\eta|^2(1+V^2\omega^2)=(E+\omega^2/E)^2$, and with $E^2=\omega^2+|\hat\eta|^2$
+\[
+ V^2E^2=3+V^2\omega^2+\omega^2/E^2\qquad(\omega\ne0\text{ small}).
+\]
+Let $\omega\to0$: $r=\sqrt3/V$. The cubic at $0$ then gives $\kappa=r^3/2$, and for these values $r$ is a double root, a contradiction. So $r$ is a double root, $3r=2\kappa V^2$ and $\kappa=r^3/2$. As $|E|\ge|s'|$ and $E>0$ on the positive half line, $E\sim s'$ there, and Lemma~\ref{vp:lem:closed} leaves one function. Free entry gives $V$.
+\end{proof}
+This is about the equations of the leading order. It does not say that the market has only one equilibrium.
+
+\Use It gives the number $3\sqrt3/2$ in \WII\ a derivation to stand on, to leading order.

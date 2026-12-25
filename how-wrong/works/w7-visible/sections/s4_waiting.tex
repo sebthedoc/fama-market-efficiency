@@ -1,0 +1,110 @@
+\section{Waiting costs}\label{vi:sec:waiting}
+
+\Idea
+Some correctors cannot appear when a gap opens. The skill to judge one kind of paper takes years to build, and the people who have it must be paid also in the months in which there is nothing to do. They have to decide before they see a gap whether to take up the work, and from then on the bill runs.
+
+What can such a corrector earn? They earn when the gap returns, so they earn in proportion to how fast mistakes fade. One might think that they also earn more if mistakes are larger. Without news about the value this is not so. If gaps are typically twice as large, they hold half as much and run the same risk for the same gain. Only the speed is left, and with it a highest bill that the work can carry. If mistakes fade slowly, the bill can be too high however large the mistakes are, and however long the corrector can wait.
+
+This section is about standing costs only. The next one lets correctors come and go, and the ceiling is gone.
+
+\Example
+Let mistakes halve in 3.5 years ($\nu=0.2$), and let a corrector have relative risk aversion 3. If they can stay for ever, trade without fees and never meet any news, the work is worth 3.7 per cent of their wealth a year. If they must stop after five years, it is worth 2.4. So a standing bill of 3 per cent keeps out the one with five years and lets in the one with no end. A bill of 4 per cent keeps out both, whether gaps are typically 5 per cent or 50.
+
+News takes away most of the rest. Let the typical gap be 30 per cent. In a pair of papers with a noise of its own of 5 per cent a year, the work is still worth 3.1 per cent to the one with no end. In a single share with news of 25 per cent a year it is worth 0.7.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Mistakes halve in & \multicolumn{5}{c@{}}{Highest bill, per cent of wealth a year} \\ \cmidrule(l){2-6}
+ & stay 1 year & 3 years & 5 years & 10 years & without end \\ \midrule
+6.9 years ($\nu=0.1$) & 0.9 & 1.0 & 1.0 & 1.2 & 1.8 \\
+3.5 years ($\nu=0.2$) & 1.8 & 2.1 & 2.4 & 2.8 & 3.7 \\
+1.4 years ($\nu=0.5$) & 5.1 & 6.5 & 7.3 & 8.2 & 9.2 \\
+8.3 months ($\nu=1$) & 11.8 & 15.1 & 16.3 & 17.3 & 18.3 \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} from the formulas below (program \texttt{programs/waiting/ceilings.py}); relative risk aversion 3, no news, a known last day. The finite stays follow from a formula of \citet{boguslavskaya2003}, averaged over the gaps that one may meet at the start.
+
+\Statement
+In this section the mistake moves at random:
+\[
+ df=-\nu f\,dt+s\,dB ,\qquad \vf=\frac{s^2}{2\nu},
+\]
+with $B$ independent of the news $W$. It has been moving for long, so at every date it is normal with mean zero and variance $\vf$. A \emph{standing corrector} fulfils three conditions. The bill runs all the time, whether or not there is a gap. They decide before they see the gap. They leave at a date that depends neither on the gap nor on the news. They are small, trade without fees and borrow freely. We ask what the work is worth to them if nobody else corrects, so that $e=f$. Let
+\begin{equation}\label{vi:eq:rho}
+ \rho=\frac{s^2}{s^2+w^2}
+\end{equation}
+be the share of the bet's yearly variance that comes from the gap itself. Without news $\rho=1$. We say that the work \emph{pays} if some plan gives a higher expected utility than staying out.
+
+\begin{theorem}[the ceiling]\label{vi:thm:ceiling}
+Let a standing corrector have constant relative risk aversion $\gamma>1$ and pay the share $\chi$ of their wealth a year.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item If
+\begin{equation}\label{vi:eq:ceiling}
+ \chi\ \ge\ \frac{\nu}{2(1+\sqrt\gamma)},
+\end{equation}
+the work does not pay, whatever the variance $\vf$ of the gap, whatever the news and however long they can stay.
+\item Without news the bound cannot be lowered. For every smaller bill the work pays if the stay is long enough, both for a known last day and for an exit by surprise at a constant rate. If $\chi<\nu/(4\gamma)$, it pays without news for every length of stay.
+\item Suppose that the whole gap is also paid out at a random date, which comes at the rate $d$ and depends on nothing else. This adds at most $d/(\gamma-1)$ a year to what the work is worth.
+\end{enumerate}
+\end{theorem}
+\proved{} (Appendix~\ref{vi:app:waiting}). For $\gamma=2,3,5,10$ the ceiling is $0.207$, $0.183$, $0.155$ and $0.120$ times $\nu$. So a short stay costs at most the factor $2\gamma/(1+\sqrt\gamma)$, which is $2.2$ at $\gamma=3$.
+
+\begin{proposition}[news]\label{vi:prop:news}
+For the same corrector and a known stay, the work is worth less the smaller $\rho$ is, that is, the more news there is for a given movement of the gap. As the stay grows, its worth tends to
+\begin{equation}\label{vi:eq:Rrho}
+ R(\rho)=\frac{\nu}{2(\gamma-1)}\Bigl(\sqrt{\frac{\gamma}{\gamma-(\gamma-1)\rho}}-1\Bigr),
+\end{equation}
+and $R(1)$ is the ceiling in \eqref{vi:eq:ceiling}. If the exit comes by surprise, every bill below $R(\rho)$ is earned once the mean stay is long enough.
+\end{proposition}
+\proved{} With news the size of the gap matters again, through $\rho$. For small gaps the worth is about $\nu^2\vf/(2\gamma w^2)$: it grows with the square of the speed and falls with the square of the news.
+
+\emph{A corrector who does not grow more careful as wealth falls.} The other utility that is much used, constant absolute risk aversion $g$, gives another answer. The bill is now an amount of money $q$ a year. We count a plan only if its expected gain is not positive under the measure that removes the reward for the gap's return (Appendix~\ref{vi:app:waiting}); without such a rule doubling strategies would be allowed.
+
+\begin{proposition}[constant absolute risk aversion]\label{vi:prop:cara}
+Let a standing corrector have constant absolute risk aversion $g$.
+\begin{enumerate}[nosep,label=(\alph*)]
+\item \emph{Known last day.} Without news and for a stay of length $H$ the work pays exactly if
+\begin{equation}\label{vi:eq:cara}
+ gq<\frac{\nu^2H}{4}+\frac{\ln(1+\nu H/2)}{2H}.
+\end{equation}
+The right side does not contain $\vf$ and grows with $H$ without bound. With news the bound is lower, and for long stays it tends to $\tfrac12\nu\bigl(\sqrt{1+s^2/w^2}-1\bigr)$, which grows without bound with the variance of the gap.
+\item \emph{Exit by surprise} at the rate $1/T$, without news. The highest bill is
+\begin{equation}\label{vi:eq:surprise}
+ gq=\nu\Bigl(\sqrt{\tfrac13\ln(\nu T)}+O(1)\Bigr)\qquad(\nu T\to\infty).
+\end{equation}
+\item \emph{Exit by surprise} with news. Every bill with $gq<\tfrac12\nu(\sqrt{1+s^2/w^2}-1)$ is earned if $T$ is large enough.
+\end{enumerate}
+\end{proposition}
+\proved{} So for this corrector there is a ceiling for every finite patience and none for endless patience. Somebody who knows their last day can hold a position that would ruin them if they had to leave early. This is why the first bound grows like $H$ and the second only like the root of a logarithm.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+ & \multicolumn{2}{c}{Absolute risk aversion, $gq/\nu$} & \multicolumn{2}{c@{}}{Relative risk aversion 3, $\chi/\nu$} \\ \cmidrule(lr){2-3}\cmidrule(l){4-5}
+$\nu\,\times$ (mean) stay & known day & surprise & known day & surprise \\ \midrule
+0.1 & 0.27 & 0.29 & 0.087 & 0.091 \\
+1 & 0.45 & 0.49 & 0.118 & 0.126 \\
+5 & 1.38 & 0.78 & 0.163 & 0.159 \\
+10 & 2.59 & 0.91 & 0.173 & 0.169 \\
+100 & 25.0 & 1.29 & 0.182 & 0.181 \\
+1000 & 250 & 1.59 & 0.183 & 0.183 \\ \bottomrule
+\end{tabular}\end{center}
+Highest bills without news. The columns for a known day come from the formulas, those for surprise are \computed{} on two grids (\texttt{programs/waiting/surprise.py}).
+
+\Proof
+The proofs are in Appendix~\ref{vi:app:waiting}. The core is short. The risk that the corrector takes on the gap can be priced: the paths can be reweighted so that neither the gap's return nor the news earns anything. No plan can have a positive expected gain under these weights, and this bounds the utility of every plan. The best plan holds a multiple of the gap, a smaller multiple as the last day comes near, and the worth of that plan follows from one ordinary differential equation. For a random last day that is independent of the market the bound holds at each possible day, hence also on average.
+
+\Credit
+The rate behind the ceiling is known. \citet{follmerschachermayer2008}, Proposition~5.6 and equation~(49) of the preprint of April 2008, give the long-run growth rate for power utility when the logarithm of a price returns to its mean. Their expression has the term $\nu/(2(1+\sqrt\gamma))$ in our letters, and one more term that comes from the logarithm. \citet{boguslavskaya2003}, Theorem~1 and equation~(17), solve our case without news for a known last day, and a long horizon in their formula gives the same rate. \citet{follmerschachermayer2008} also show that with constant absolute risk aversion the pay grows without bound in the horizon (Proposition~5.4 and equation~(48)); there the growth is cubic, because of the logarithm. Both papers were read in part. So Theorem~\ref{vi:thm:ceiling}(a) is one step away from what was in print. We did not find the step itself, a standing bill above the rate keeps the corrector away whatever the size of the gap, nor the additive case \eqref{vi:eq:cara} or the rate \eqref{vi:eq:surprise}. This is weak evidence: \citet{kimomberg1996}, \citet{wachter2002} and a paper by Jurek and Yang of 2007 treat close problems, and we could not open them.
+
+\Meaning
+\emph{What it says about the market.} At a bill at or above the ceiling, nobody coming is an outcome of the market: if nobody corrects, the gap is $f$, it is normal, and by the theorem no single corrector wants to take up the work. We do not claim that it is the only outcome. With correctors present the gap need not be normal, and the theorem speaks of a normal gap only.
+
+\emph{Every condition is needed for the reading.}
+\begin{itemize}[nosep]
+\item \emph{The bill runs also when there is no gap.} If it is paid only while a position is held, there is no ceiling: whoever waits outside until the gap is large enough earns every bill (Lemma~\ref{vi:lem:onlywhile}, \proved). Section~\ref{vi:sec:entry} takes this up.
+\item \emph{The decision comes before the gap is seen.} The size that drops out is the typical one, not the gap in front of one's eyes. For $\gamma=3$, no news and a known stay of $1/\nu$, the work is worth $0.118\,\nu$ unseen, but $0.30\,\nu$ to somebody who sees a gap of two typical sizes and $0.59\,\nu$ at three. For a stay without end the first gap makes no difference.
+\item \emph{Borrowing is free.} Without news the corrector with $\gamma=3$ and no last day holds $e/(2\sqrt3\,\vf)$ per unit of wealth. At a gap of 2 per cent that is of typical size this is 14 times their wealth. If no more than $\cp$ is allowed, the worth without news is also at most $\cp\,\nu\sqrt{2\vf/\pi}$, the most that can be earned on the average gap, and this does depend on the size. For gaps of a few per cent this limit is felt first.
+\end{itemize}
+
+\emph{Why one utility has a ceiling and the other has none} we can only give reasons for \argued. With constant relative risk aversion a corrector who has lost cannot go on betting the same amount. They fear long stretches in which the gap is near zero, or moves against them, while the bill runs.
+
+\emph{Where it matters.} The ceiling compares a bill with the speed $\nu$ at which mistakes fade. At bills of one to three per cent of wealth and $\gamma=3$ it stops standing correctors only for mistakes that halve in years, not in months. If one bill pays for the watch over several independent gaps, the border moves in proportion. And $\nu$ must be measured apart from the gap, which is the hard part. So the table above illustrates and tests nothing. What stays is a distinction. A mistake is out of reach by its speed only for those who must be paid for waiting: where the skill to correct takes about as long to build as the mistake takes to fade.

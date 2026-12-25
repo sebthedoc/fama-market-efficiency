@@ -1,0 +1,158 @@
+\section{When the correctors' wealth is short}\label{vi:sec:scarce}
+
+\Idea
+In the last section there was always one more corrector outside the door. Now all who can come are in, and the gap still pays more than the bill. Each of them holds more than they would like at the lowest pay, and the gap must fall fast enough to make up for this. How fast depends on how much of the mistake each unit of their wealth has to carry.
+
+Suppose the mistake loses a tenth of its size. The same correctors then have a tenth less to carry and are content with a tenth less pay. So the gap, too, goes down in proportion, at nearly the mistake's own rate. Short money does not stop the gap from closing. It only leaves more of it to see. With more money each carries less, asks for less, and the gap closes more slowly, until there is so much money that some of it stays out.
+
+This is the picture as long as correctors borrow little. If they borrow much, a second thing happens: they grow rich while the gap closes, and their own gains and losses move the price. Then a gap can close faster than the mistake fades.
+
+\Example
+Take the figures of Section~\ref{vi:sec:mapexample} without a limit on borrowing, and keep the wealth of the correctors at $a=1$. This is enough for mistakes up to 19 per cent.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}\toprule
+ & \multicolumn{3}{c}{Wealth $a=1$} & \multicolumn{3}{c@{}}{Ample wealth} \\ \cmidrule(lr){2-4}\cmidrule(l){5-7}
+Mistake & gap & rate$/\nu$ & half after & gap & rate$/\nu$ & half after \\ \midrule
+15\% & 11.6\% & 0.53 & 11.4 months & 11.6\% & 0.53 & 11.4 months \\
+30\% & 17.3\% & 0.74 & 14.2 & 15.9\% & 0.39 & 15.5 \\
+60\% & 31.1\% & 0.93 & 10.1 & 20.1\% & 0.30 & 19.7 \\
+120\% & 60.6\% & 0.98 & 8.7 & 24.3\% & 0.25 & 23.9 \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} from Theorem~\ref{vi:thm:scarce} (\texttt{programs/scarce/example.py}). With ample wealth a larger mistake always lasts longer. With this fixed wealth it lasts longer only up to a point. Then the mistake outgrows the money, and its life goes back towards the 8.3 months that it would have without correctors.
+
+\subsection{The conditions}
+Those of Section~\ref{vi:sec:entryconditions}, with $s=0$ and $d=0$, except that the total wealth $K$ is limited. It changes only through the correctors' own gains, losses and bill; no new money comes in from outside, also when the pay is high. No limit on borrowing binds. If one does, the signs change (Section~\ref{vi:sec:cap}).
+
+\subsection{Little borrowing}
+Let the bill be small against the speed of fading, $\chi/\nu\to0$, while $x$ and $a$ stay fixed. Then correctors borrow little against their wealth, the risk of the bet is $w$, hedging does not matter, and $K$ hardly changes while the gap closes. That the following equation is the limit of the full one is \derived; what is needed is that $(\nu f^2/\gamma w^2)\,a/(1+a)^3$ is small. In the example it is $0.06$ at $a=1$ and a mistake of 30 per cent, but close to 1 at 120 per cent, so the last line there describes the equation rather than a market.
+
+If all are in, each holds $A(f-e)/K$ per unit of wealth and asks for the fall $\gamma w^2A(f-e)/K$. If that is less than $h$, some stay out and the fall is $h$. In the units $x=\nu f/h$, $y=\nu e/h$, $T=\ln x$ the gap solves
+\begin{equation}\label{vi:eq:lead}
+\frac{dy}{dT}=\max\Bigl(1,\frac{x-y}a\Bigr)\ \text{ for }x>1,\qquad y=x\ \text{ for }x\le1 .
+\end{equation}
+Let $r=(dy/dT)/y$, the rate of closing over $\nu$.
+
+\begin{theorem}[short wealth, little borrowing]\label{vi:thm:scarce}
+\proved{} for equation~\eqref{vi:eq:lead}, any $\gamma>0$.
+\begin{enumerate}[nosep]
+\item For $x\le1$ nobody is in, and $r=1$.
+\item Wealth is ample when $a\ge x-1-\ln x$. Then $y=1+\ln x$ and $r=1/(1+\ln x)$.
+\item Wealth is short when $a<x-1-\ln x$. Let $x_1>1$ solve $x_1-1-\ln x_1=a$. Then
+\begin{equation}\label{vi:eq:scarceshort}
+y=\frac{x+a\ln x_1\,(x_1/x)^{1/a}}{1+a},\qquad \frac{dr}{dT}=(1-r)\Bigl(\frac1a+r\Bigr).
+\end{equation}
+For $x>1$ always $r<1$. As $x\to\infty$, $r\to1$ and $e/f\to1/(1+a)$.
+\item While wealth is short, more of it makes the gap smaller and the rate lower at the same mistake, and the time to half longer. The time from a given mistake to a gap of a given size is shorter, or the same if that size is reached where wealth is ample. Where wealth is ample, more of it changes nothing.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The right side of \eqref{vi:eq:lead} is Lipschitz in $y$, so there is one solution from $y=1$ at $x=1$. That nobody is in below $x=1$ is Proposition~\ref{vi:prop:closed}.
+
+\emph{Ample and short.} From $x=1$ on, $y=1+\ln x$ as long as $x-y\le a$. As $x-1-\ln x$ rises with $x$, this ends at $x_1$. Beyond it put $u=(x-y)/a=dy/dT$. Then $u'=(x-u)/a$, and $u=1<x$ at $x_1$. Since $x$ grows and $u$ is pulled towards it from below, $u<x$ remains true and $u$ rises. So wealth, once short, stays short for all larger mistakes. Of the linear equation $ay'=x-y$ the function $x/(1+a)$ is one solution, and the others differ from it by a multiple of $x^{-1/a}$. The value $1+\ln x_1$ at $x_1=1+a+\ln x_1$ fixes the multiple, and this is \eqref{vi:eq:scarceshort}.
+
+\emph{The law for the rate.} From $ry=(x-y)/a$ we have $1+ar=x/y$. Take logarithms and differentiate: $ar'/(1+ar)=1-r$, which is the law. In the ample part $r=1/(1+\ln x)<1$ for $x>1$. By the law $r$ then rises and cannot reach 1. Its limit is 1, since the right side of the law is positive below 1, and then $x/y\to1+a$.
+
+\emph{More wealth.} Let $a_1<a_2$, with $x_1<x_2$ the places where wealth runs short. Up to $x_1$ the two rates are the same. Between $x_1$ and $x_2$ the first rises and the second still falls. Beyond $x_2$ both follow the law, and where they are equal the first climbs faster, because $1/a_1>1/a_2$. So the first can never be overtaken, and the rate with more wealth is lower at every $x>x_1$. The gap follows from $(\ln(x/y))'=1-r$: with a lower rate, $x/y$ is larger. For the time to half, start both at the same mistake. As the mistake fades both pass the same values of $x$ at the same times, and the logarithm of the gap falls at the rate $\nu r$. This is nowhere higher with more wealth, so half is reached later. And as $y$ is nowhere larger with more wealth, a given size is reached no later.
+\end{proof}
+
+Wealth is short exactly when the position per unit of wealth is above $\sqrt{2\chi/\gamma}/w$. That can be read from accounts and an estimate of the bill, the risk and the risk aversion. It needs neither $\nu$ nor the closing speed.
+
+\subsection{Correctors who borrow more}\label{vi:sec:scarcemore}
+\emph{Why their own wealth makes risk.} Suppose bad news comes. Correctors lose, can carry less, and let go of a part of their position. The price moves further against them. So the risk of the bet is higher than that of the news. Let $e=E(f,K)$ be smooth, $D=f-e$, and let $\sigma$ be the risk of one unit. When the news brings a loss of $\sigma\,dW$ per unit, wealth falls by $AD\sigma\,dW$ and the gap changes by $-E_KAD\sigma\,dW$. The loss itself is the news and this change, $\sigma=w-ADE_K\sigma$. Hence
+\begin{equation}\label{vi:eq:S}
+S=\frac\sigma w=\frac1{1+AD\,E_K}.
+\end{equation}
+If more wealth makes the gap smaller, $E_K\le0$, then $S\ge1$.
+
+\emph{The equation.} The expected change of $e$ comes from the fading, from the drift of wealth and from its variance. Let $\mu$ be the expected yearly fall and $m$ the share of wealth that is in. Wealth drifts by $AD\mu-\chi mK$ and has the variance $(AD\sigma)^2$ a year. So
+\begin{equation}\label{vi:eq:full}
+\mu\,(1+AD\,E_K)=\nu fE_f+\chi mK\,E_K-\tfrac12(AD\sigma)^2E_{KK}.
+\end{equation}
+For logarithmic utility, $\gamma=1$, nobody hedges, and $\mu=\sigma\max(\sigma AD/K,\sqrt{2\chi})$: the first when all are in, the second when some are out.
+
+\begin{theorem}\label{vi:thm:floor}
+\proved{} (Appendix~\ref{vi:app:existence}). Let $\gamma=1$. For all $f>0$ and $K>0$ there is an outcome $e=E(f,K)$, and in it $e$ falls with $K$. It is the only one in the class described there if there is no bill, and with a bill as long as $x\le1+\nu/\chi$. In this outcome the gap falls in expectation by at least $h$ a year while correctors are in.
+\end{theorem}
+\begin{proof}
+Existence, the sign and uniqueness are in the appendix. The rest follows: $E_K\le0$ gives $\sigma\ge w$, and $\mu\ge\sigma\sqrt{2\chi}\ge w\sqrt{2\chi}=h$.
+\end{proof}
+So $h$, which was the speed under free entry, is the floor of the yearly fall when wealth is short, not its limit. And while correctors are in, the expected change of the gap is downward.
+
+\emph{A little more borrowing, any $\gamma$.} Let there be no bill, and measure mistake and gap by $p=f\sqrt{\nu/(\gamma w^2)}$ and $q=e\sqrt{\nu/(\gamma w^2)}$, so that $p=\fs/\sqrt\gamma$ and $q=\es/\sqrt\gamma$. For small $p$
+\begin{equation}\label{vi:eq:next}
+q=\frac p{1+a}+c_3p^3+\dots,\quad c_3=\frac{a^2[(\gamma+1)+(\gamma+3)a]}{2\gamma(1+3a)(1+a)^5},\quad
+\frac{\mu}{\nu e}=1+p^2\,\frac{a(1+4a)}{(1+a)^3(1+3a)}+\dots
+\end{equation}
+\derived
+
+\emph{Derivation.} In these units $AD\,E_K=u\,q_a$ with $u=p-q$, and $S=1/(1+uq_a)$. To the lowest order $u=ap/(1+a)$ and $q_a=-p/(1+a)^2$, so $S=1+p^2a/(1+a)^3$. \emph{Hedging:} the sure gain that is still to come is, to the lowest order, $\nu q^2/2$ a year, and as the gap fades at $\nu$ the sum is $J=q^2/4=p^2/(4(1+a)^2)$. The value of wealth $K$ is proportional to $K^{1-\gamma}e^{(1-\gamma)J}$. Maximizing over the position in the usual way gives $\mu=\gamma\sigma^2\theta(1+\beta aJ_a)$ with $\beta=(\gamma-1)/\gamma$ and $aJ_a=-\frac12p^2a/(1+a)^3$. Equation~\eqref{vi:eq:full} becomes
+\[
+p\,q_p=S\,\frac ua\,(1+\beta aJ_a)+\frac1{2\gamma}S^2u^2q_{aa}.
+\]
+Compare the terms with $p^3$, using $q_{aa}=2p/(1+a)^3$:
+\[
+c_3\Bigl(3+\frac1a\Bigr)=\frac a{(1+a)^4}\Bigl(1-\frac\beta2\Bigr)+\frac{a^2}{\gamma(1+a)^5}.
+\]
+With $1-\beta/2=(\gamma+1)/(2\gamma)$ this is $c_3$. The rate is $\mu/(\nu e)=S^2(u/a)(1+\beta aJ_a)/q$. Its term with $p^2$ is
+\[
+\frac{2a}{(1+a)^3}-\frac{\beta a}{2(1+a)^3}-\frac{(1+a)^2}ac_3=\frac{a(1+4a)}{(1+a)^3(1+3a)} .
+\]
+The risk aversion has dropped out except through the unit of $p$. (The algebra was also checked in exact fractions, \texttt{programs/scarce/series.py}.)
+
+So there are two sources of a rate above $\nu$. The risk that correctors make for themselves leaves large gaps less corrected. It gives $2c_3(1+a)p^2$ of the added speed even if wealth stood still: 26 to 81 per cent of it for $\gamma=1$ and 16 to 42 for $\gamma=3$, for $a$ between $0.2$ and 3. The growth of wealth gives the rest. The added speed is greatest at $a=0.55$. With a bill, the amount $1-r$ of Theorem~\ref{vi:thm:scarce} is subtracted.
+
+\emph{Much borrowing.} For logarithmic utility the whole equation was solved numerically. With $\chi=0.05\nu$:
+\begin{center}\small
+\begin{tabular}{@{}rrlll@{}}\toprule
+$\fs$ & $x$ & largest rate$/\nu$, at $a$ & ample from $a$ (Theorem~\ref{vi:thm:scarce}) & rate$/\nu$ there \\ \midrule
+0.7 & 2.2 & 1.03, at 0.09 & 0.44 (0.42) & 0.56 \\
+1 & 3.2 & 1.09, at 0.18 & 1.06 (1.01) & 0.47 \\
+2 & 6.3 & 1.56, at 0.66 & 3.6 (3.5) & 0.35 \\
+3 & 9.5 & 2.5, at 1.7 & 6.5 (6.2) & 0.31 \\
+5 & 16 & 5.0, at 6.1 & 12.3 (12.1) & 0.27 \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} (\texttt{programs/scarce/regions.py}; two grids agree within 1 per cent, and within $1.4$ at $\fs=5$). With little wealth the rate is $\nu$. The largest $\sigma/w$ in the rows is $1.04$, $1.11$, $1.55$, $2.4$ and $4.6$.
+
+\subsection{Does more money shorten the life of a gap?}\label{vi:sec:scarcelife}
+If correctors borrow little, no: Theorem~\ref{vi:thm:scarce}. If they borrow more, the rate of today and the time to half must be kept apart, because they turn at different amounts of wealth. The rate later on belongs to a smaller mistake, and the risk of their wealth pulls a typical path down.
+\begin{center}\small
+\begin{tabular}{@{}L{7.2cm}L{2.6cm}L{2.6cm}@{}}\toprule
+More money, where & rate now & time to half \\ \midrule
+nobody is in, or wealth is ample & the same & the same \\
+wealth is short, $a$ below both turns (may be empty) & higher & shorter \\
+wealth is short, $a$ between the turns, at $\chi=0.05\nu$ & higher & longer \\
+wealth is short, $a$ above both turns & lower & longer \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} for $\gamma=1$. (In the ample region the words `the same' hold for little borrowing. In full the gap moves a little just inside the border, by less than 1 per cent at $\chi=0.05\nu$.) The rate turns at its peak in the table before. The median time to half, in units of $1/\nu$, from 4,000 simulated paths at $\chi=0.05\nu$ (\texttt{programs/scarce/paths.py}):
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$a$ & 0.03 & 0.1 & 0.3 & 1 & 3 & 10 \\ \midrule
+$\fs=1$ & 0.69 & 0.71 & 0.90 & 1.08 & 1.08 & 1.08 \\
+$\fs=2.5$ & 0.65 & 0.57 & 0.48 & 0.54 & 1.44 & 1.54 \\ \bottomrule
+\end{tabular}\end{center}
+With a tiny bill the order of the two turns can reverse, though the effect is under 1 per cent: at $\fs=1$ without a bill the rate turns at $a=0.70$ and the median time to half near $0.9$ (\texttt{programs/scarce/life\_nobill.py}).
+
+When is the effect large? Put
+\begin{equation}\label{vi:eq:F2}
+F^2=\frac{\nu e^2}{\gamma w^2}=\frac{\es^2}\gamma .
+\end{equation}
+Closing much faster than $\nu$ needs $F^2$ of about 1 or more. Three illustrations with $\gamma=3$: a share with $\nu=1$, news of 25 per cent and a gap of 30 has $F^2=0.5$. A market with $\nu=0.1$, news of 16 and a gap of 50 has $0.3$. A pair with noise of its own of 5 per cent and a gap of 30 has $2.4$ at $\nu=0.2$ and 12 at $\nu=1$. So this kind of speed is for quiet pairs.
+
+But a small $F^2$ alone does not say that more money lengthens the life. By the law for $r$, $1-r$ dies out like $x^{-1-1/a}$, so for a very large $x$ even a small added speed wins. At $\chi/\nu=10^{-5}$ and $x=30$ more money speeds the fall up to $a=0.42$, by $0.3$ per cent, although $\nu f^2/(\gamma w^2)$ is only $0.018$ (from the two formulas). $F^2$ tells how large the effect is; $x$, $a$ and $\chi/\nu$ tell its sign.
+
+\subsection{Losses, and how wealth comes back}
+\emph{Can losses make a gap widen and stay wide?} They widen it at once, with the extra force $S$. They do not make it stay, for the mistake goes on fading. If wealth is ample, a loss does nothing, at leading order, until wealth falls below the border. Below it, halving $K$ raises the gap by a factor of less than 2: in Theorem~\ref{vi:thm:scarce} the product $a\,y$ rises with $a$, as is seen from its slope $y+ay_a$, which is positive at $x_1$ and has the slope $-y_a\ge0$ in $\ln x$. After the loss the time to half is shorter if $a$ stays above its turn, and longer below it. At $\chi=0.05\nu$ and $\fs=2.5$ it goes from $1.44$ to $0.88$ when $a$ falls from 3 to $1.5$, and from $0.48$ to $0.55$ when $a$ falls from $0.3$ to $0.15$ \computed. For $\gamma>1$ and much borrowing, correctors might hold a position for less than $h$, as a hedge; this is open.
+
+\emph{How fast does wealth come back?} Far inside the short region its mean grows at about $\nu F^2$ a year, less the bill. So the refilling of wealth decides the life of a gap only if $F^2$ is above about 1. On a typical path $\ln K$ grows by $(1-\frac1{2\gamma})F^2/2$ over the life of the gap, at leading order and without a bill: at each moment by $\nu F^2(1-\frac1{2\gamma})$ a year, and $F^2$ fades at $2\nu$. This is $F^2/4$ for $\gamma=1$ and $5F^2/12$ for $\gamma=3$. A loss that leaves the share $\varrho$ of wealth is made good by the same gap only if $\ln(1/\varrho)$ is below that. Beyond small $F$ this is \argued.
+
+\emph{The time to a small size.} From a given mistake $f$ to a gap of size $z<h/\nu$ it takes $\ln(f/z)/\nu$, whatever the wealth, since nobody is in at the end and the gap is the mistake itself. \proved
+
+\Credit
+The core is \citet{xiong2001}: logarithmic correctors, their wealth as a second state beside the mistake, a mistake that returns, and the extra risk from their losses, solved numerically. He has no bill with free entry, so there is no region of ample wealth: in his model the pay goes to zero only at infinite wealth. He does not state or plot how fast a gap fades against wealth. \citet{kondor2009} finds that more capital lengthens the half-life, up to a border, for another reason. There a gap ends on a random day, and it must widen until then, or nobody would save capital for later. \citet{grombvayanos2002,grombvayanos2018} have a border of wealth beyond which more changes nothing, and there the gap is closed. In \citet{kondorvayanos2019} risk is largest at a middle level of wealth, as $S$ is here, but there is no mistake that fades. We did not find in print the closed form \eqref{vi:eq:scarceshort}, the border with a positive gap left above it, or the number $F^2$ as a sign that refilling matters. The search was by topic, author and title, and most sources were read in part.
+
+\Meaning
+The usual story says that a gap lives long because money is short. In this setting short money makes a gap large, and ample money makes it slow. A gap that is small and lives long is what one should expect where correction works well and must be paid for.
+
+The result is for a mistake that would fade by itself. It does not say that money is useless. At every moment while wealth is short the gap is smaller with more of it, and from the same mistake every given size is reached sooner or at the same time. Those who are hurt by the size of the gap gain. Only a number such as the half-life looks worse.
+
+With much borrowing only the sign, the floor and the existence are proved, and only for logarithmic utility. The speeds and the times to half stand on calculation. Open are uniqueness with a bill for $x>1+\nu/\chi$, existence and uniqueness for $\gamma\ne1$, and correctors who differ in wealth or in caution.

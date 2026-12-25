@@ -1,6 +1,20 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v42.2`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`, that of `v42.2` `10.5281/zenodo.25626102`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v43.0`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`, that of `v42.2` `10.5281/zenodo.25626102`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## New and corrected in v43.0
+
+- New: `how-wrong/how-long-can-a-mistake-last-v43.0.pdf`, "How long can a mistake last that everybody sees?", 59 pages, companion work. Visible gaps whose mistake fades by itself: if correctors borrow little, more money for correction makes the gap smaller or leaves it as it is; it slows the closing if risk holds correctors back and speeds it up if all are at a borrowing limit. Models only; the main result has not been tested on data, and one prediction that was fixed beforehand failed in closed-end funds.
+- New: `how-wrong/results-kept-from-the-workshop-v43.0.pdf`, "Results kept from the workshop", 77 pages, companion work: 60 statements with proofs and 14 computed ones that no other text has whole. No novelty is claimed for them.
+- `how-wrong/claims_works.json`: the 125 numbered statements of these two works with their evidence.
+- Theorem CC.2 of the core text (short form of Law II) was false as printed up to `v42.2`: the noise must be independent also of what the public knows at the start, and nobody may know later news. The full theorem in the book has the conditions. Quote that one, or the corrected form. Theorem CC.6 lacked the condition on the noise too.
+- Corollary 2.38(1) of the book holds for costs that are not equal to an entrant's profit.
+- Theorem C2.2 of the core text and Theorems N5.10(ii) and N23.1 and Corollary N23.2 of the new results were false as printed up to `v42.2`: what the public knows at the start must tell nothing about the noise and help nobody to foresee the news.
+- Four sentences in words were false as printed up to `v42.2`; if you quoted one, quote the new form. In `how-wrong/` the charge on a lone trader is the square root of 2k per unit, not 2k. The error of one third needs a day whose chance of coming is the same at every moment as long as it has not come. That orders must tell the public a least amount needs a public that sees the flow and nothing else. In the core text, the error above a fixed level for several traders and news that can jump needs news with stationary independent increments.
+- Proposition 2.16 of the book (a test for equilibrium when signals differ) was false as printed up to `v42.2`; two of its conditions are now stronger.
+- Theorem N20.3(i) of the new results was false as printed in half a sentence: other solutions of the first-order condition need not earn less than zero. That there is only one stationary linear equilibrium is true, and the proof now shows it.
+- The floor of *A billion investors* (Theorem 5.2) assumes that the price moves in proportion to the demand that is left over. If you quote it, quote this. Lemma 5.3 says what holds otherwise.
+- Certificate 8.22 (lower bound 0.0048387): the reduction is now proved in "Results kept from the workshop", Proposition 15.1. The number rests on a program.
 
 ## Corrected in v42.2
 
@@ -18,15 +32,16 @@
 
 - `how-wrong/how-wrong-can-a-price-be-v42.0.pdf`: "How wrong can a price be?", 71 pages. Why a price can become absurd, what keeps it there, what brings it back.
 - `how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf`: its appendices, 43 pages, with full statements and proofs.
-- `how-wrong/claims.json`: 276 claims, marked known (found in print by others), ours (proved in this work), argued (in words, without a model) or open (not shown, as far as we know). The text also uses "documented" (observed in named cases) and "guess" (believed, not shown); do not report either as proved.
-- `how-wrong/a-billion-investors-v42.0.pdf`: "A billion investors", 88 pages, companion work.
+- `how-wrong/claims.json`: 277 claims, marked known (found in print by others), ours (proved in this work), argued (in words, without a model) or open (not shown, as far as we know). The text also uses "documented" (observed in named cases) and "guess" (believed, not shown); do not report either as proved.
+- `how-wrong/a-billion-investors-v42.0.pdf`: "A billion investors", 89 pages, companion work.
 - `how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf`: "Hard to beat and still wrong", 57 pages, companion work.
 - `how-wrong/when-correction-stops-v42.0.pdf`: "When correction stops", 84 pages, companion work.
 - `how-wrong/what-helps-v42.0.pdf`: "What helps", 37 pages, companion work.
 - `how-wrong/who-wins-v42.0.pdf`: "Who wins, and what can be seen from outside", 47 pages, companion work.
 - `how-wrong/when-the-terms-change-v42.0.pdf`: "When the terms change", 75 pages, companion work.
-- `how-wrong/the-record-v42.0.pdf`: "The record", 62 pages: cases, open questions, and ideas found false, empty or already known.
-- The companion works and the record have been read by a second AI reader in parts only and have no claims register. Sources and check scripts: `how-wrong/works/`.
+- `how-wrong/how-long-can-a-mistake-last-v43.0.pdf` and `how-wrong/results-kept-from-the-workshop-v43.0.pdf`: companion works new in `v43.0`, see above.
+- `how-wrong/the-record-v42.0.pdf`: "The record", 63 pages: cases, open questions, and ideas found false, empty or already known.
+- The first six companion works and the record have been read by a second AI reader in parts only and have no claims register. Sources and check scripts: `how-wrong/works/`.
 - Main content of the text: mistakes of a crowd cancel only if they are not alike; correctors must know, be able to act, gain, hold out until paid, and have something to compare with.
 - It gives no formula for the size of an error: one was tried and it failed.
 - Proofs were written and checked by AI systems under the author's direction. No human referee has examined them. "Not found in print" means: not in the works that could be read.
@@ -64,7 +79,7 @@
 ## Where files are
 
 - `monograph/src/`, `monograph/front/`, `monograph/build.py` the source; `monograph/the-price-of-being-right-v41.0.pdf` the complete book; `monograph/parts/` the nine parts.
-- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`, `RELEASE_NOTES_v42.2.md`.
+- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`, `RELEASE_NOTES_v42.2.md`, `RELEASE_NOTES_v43.0.md`.
 - `lean/` the Lean tree (`modules/`, `cited/`, `v380_cores/`, `v390_cores/`, `v400_cores/`, `v410_cores/`).
 - `verification/generators/` programs and saved outputs; `v410_*` for the sections new in v41.0, `v411_*` and `v412_*` for the core text and the new results.
 

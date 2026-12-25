@@ -333,8 +333,9 @@ recursions
  C_t=\frac{B_t^2}{4\bigl(1-q\tfrac{\lambda_t}{\lambda_{t+1}}C_{t+1}\bigr)},\qquad
  \tilde A_t=\ell_t\phi_{t-1}r_t+q\,\frac{\lambda_t}{\lambda_{t+1}}\,\tilde A_{t+1}\,(1-n\ell_t\phi_{t-1})^2 .
 \]
-Suppose that bounded solutions exist with finite \(k_t\) below,
-\(q^t\bigl(a_{t+1}(S_t+\chi)+k_{t+1}\bigr)\to0\), and
+Suppose that bounded solutions exist with \(k_t\ge0\) below,
+\(q^t\bigl(a_{t+1}(S_t+\chi)+k_{t+1}\bigr)\to0\),
+\(\prod_{j=1}^{J}K_j/(1-K_j)\to0\) as \(J\to\infty\), and
 \begin{equation}\label{bl:eq:H}
  \text{(H1)}\quad K_t:=q\,\frac{\lambda_t}{\lambda_{t+1}}\,C_{t+1}<1,\qquad
  \text{(H2)}\quad 4\tilde A_tC_t\ \ge\ \bigl(B_t\phi_{t-1}r_t\bigr)^2
@@ -374,6 +375,10 @@ By (H2) the quadratic part of \(V\) is positive semidefinite and
 admissibility lets \(J\to\infty\). On the path equality holds at every
 step and
 \(q^{J+1}\E V_{J+1}(z_J,0)=q^{J+1}\bigl(a_{J+1}(S_J+\chi)+k_{J+1}\bigr)\to0\).
+From any other state \((z,d)\) at date \(t\) the stated rule moves \(d\) to \(d'=B_td/(2(1-K_t))\), and
+\(q\,c_{t+1}d'^2=\frac{K_t}{1-K_t}\,c_td^2\), so the term in \(d^2\) tends to zero. The terms in \(z^2\) and the
+constant tend to zero as on the path, since \(\prod_{j=t}^{J}(1-n\ell_j\phi_{j-1})^2\le(S_J+\chi)/(S_{t-1}+\chi)\), and
+the term in \(zd\) by (H2). So the rule earns \(V_t(z,d)\) from every state.
 Uniqueness follows from strict concavity at every date.
 \end{proof}
 
@@ -413,14 +418,16 @@ Let \(\rho<1\), \(n\ge2\), and let \((r_t)\) be an equilibrium path.
 \begin{proof}
 (1) Suppose \(S_t\to S_\infty>0\). Then \(\sum(1-r_t)<\infty\),
 \(\phi_t\to\phi_\infty>0\), and \eqref{bl:eq:rec} gives
-\((1-r_{t+1})/(1-r_t)\to q^2\), hence \(\lambda_{t+1}/\lambda_t\to q\)
+\((1-r_{t+1})/(1-r_t)=q^2\bigl(1+O(1-r_t)+O(1-r_{t+1})\bigr)\), hence
+\(\lambda_{t+1}/\lambda_t=q\bigl(1+O(1-r_t)+O(1-r_{t+1})\bigr)\) with summable
+errors, so that \(\lambda_t/q^t\) has a finite positive limit,
 by \eqref{bl:eq:filter}. The survival-weighted on-path continuation value
 \(q^t\,\E V_t\) tends to zero as the tail of a convergent sum. Consider
 the deviation that at a late date \(t\) submits
 \(x=\phi_{t-1}z/(2\lambda_t)\) and abstains afterwards. By
 Lemma~\ref{bl:lem:state}(iv) with \(\ell_t\to0\) its expected gain at date
 \(t\) is \((1+o(1))\,\phi_\infty^2\,\E z^2/(4\lambda_t)\). Since
-\(q^t/\lambda_t\) is bounded away from zero, the survival-weighted gain
+\(q^t/\lambda_t\) has a positive limit, the survival-weighted gain
 does not vanish, and the deviation is profitable for large \(t\).
 
 (2) With \(1-r_t=n\phi_{t-1}x_t\) and \(\phi\to0\), the left side of
@@ -432,7 +439,9 @@ side is \(q\sqrt{n\phi_t}/\sqrt{x_{t+1}}\,(1+O(\phi))\), with
 the derivative is \(q^2(1+x)/(1-x)^3\), equal to \(q^2\) at \(0\) and to
 \((2-q)/q\) at \(1-q\).
 
-(3) By (1), \(\phi_t\to0\), so by (2) a limit of \(x_t\) in
+(3) By (1), \(\phi_t\to0\). The limit of \(x_t\) is not \(1\), because the
+left side of \eqref{bl:eq:rec} divided by \(\sqrt{n\phi_{t-1}}\) would tend
+to \(0\) and the right side to \(q\). So by (2) a limit of \(x_t\) in
 \([0,1)\) is a fixed point of the limit map, that is \(0\) or \(1-q\).
 If \(x_t\to0\), then (2) gives \(x_{t+1}/x_t\to q^2\), so
 \(1-r_t=n\phi_{t-1}x_t\) is summable and \(S_\infty>0\), contradicting
@@ -702,7 +711,8 @@ Necessity: the recursion theorem, admissibility and Theorem~\ref{dh:thm:unique}.
 the curve path. Theorem~\ref{dh:thm:H}(1) gives H1. By Theorem~\ref{dh:thm:long},
 $q\varrho_tw_t^2\to q<1$, so $\tilde A_t=O(t^{-2})$ is well defined, $E_t$ is bounded and
 Theorem~\ref{dh:thm:H}(2) gives H2. Since $\lambda_t$ is of order $1/t$, the coefficients
-$a_t=\tilde A_t/\lambda_t$ and $k_t$ are bounded, and Proposition~\ref{bl:prop:verify} applies.
+$a_t=\tilde A_t/\lambda_t$ and $k_t\ge0$ are bounded. By \eqref{dh:H1} and Theorem~\ref{dh:thm:long}
+$K_t/(1-K_t)\le(n-\tilde x_t)/(n+\tilde x_t)\to q/(2-q)<1$. So Proposition~\ref{bl:prop:verify} applies.
 \end{proof}
 
 \section{The continuous-time limit in closed form}\label{bl:sec:ct}
@@ -811,7 +821,7 @@ the payoff is a quadratic polynomial in \(\varepsilon\), and its
 derivative at \(\varepsilon=0\) is
 \(\E\int_0^\infty e^{-\nu t}\bigl(\eta_t\phi_tz_t^2-\beta_tz_tD_t\bigr)dt\).
 Since
-\(\E[z_tz_s]=\E z_s^2\,\exp\bigl(-\int_s^tn\lambda\beta\phi\bigr)\)
+\(\E[z_tz_s]=\E z_s^2\,\exp\bigl(-\int_s^tn\lambda\beta\phi\bigr)>0\)
 for \(s\le t\) and \(\E z_s^2=S(s)+\chi>0\), the derivative vanishes
 for every \(\eta\) if and only if
 \[
@@ -819,6 +829,16 @@ for every \(\eta\) if and only if
  \exp\Bigl(-\int_s^t\bigl((n-1)\lambda\beta+n\lambda\beta\phi\bigr)\Bigr)dt
  \qquad\text{for all }s\ge0 .
 \]
+The strategy \(x=(\beta+\varepsilon\eta)z\) is admissible. It is adapted and square integrable on
+compact intervals, and after the support of \(\eta\) its expected gain rate
+is \(\beta S-\varepsilon\beta\,\E[zD]\), where \(\int e^{-\nu t}\beta S\,dt<\infty\)
+because the profile itself is admissible. It remains to see that
+\(\int e^{-\nu t}\beta\,\E[zD]\,dt\) converges, and since \(\E[z_tz_s]>0\)
+it is enough to see this for \(\eta\ge0\), when the integrand is
+nonnegative. If it diverged, then with a fixed \(\varepsilon<0\) the insider
+could follow \(x=(\beta+\varepsilon\eta)z\) up to a date \(U\) and
+abstain afterwards. That is admissible, and its expected gain tends to
+infinity with \(U\), so the profile would not be an equilibrium.
 Differentiating in \(s\) gives \eqref{bl:eq:zd} set to zero with
 \(b=\phi/\lambda\). Every equilibrium in the class therefore satisfies
 the equation for \(h\) derived next.
@@ -969,7 +989,9 @@ For \(\xi\downarrow0\), \(g_n(\xi)\sim\Gamma(a_n-1)\xi^{1-a_n}\), so
 \(\xi_0\downarrow0\), monotonically from above. Near \(\tau=0\) the
 integrands behave like \(\tau^{-a_n/(2(a_n-1))}\) and
 \(\tau^{-1/(a_n-1)}\), which are integrable exactly when \(a_n>2\);
-dominated convergence gives the limits.
+since \(g_n(\xi)/\xi=\xi^{-2}\int_0^\infty(1+s/\xi)^{a_n-2}e^{-s}\,ds\)
+decreases in \(\xi\), both integrands are at most their values at
+\(\xi_*\), and dominated convergence gives the limits.
 \end{proof}
 
 The profit integral in \eqref{bl:eq:pic} has a closed form in incomplete
@@ -1160,7 +1182,9 @@ pure or sequential entry. For \(\rho<1\) the limit
 \(\lim_{\Delta\downarrow0}\) is the value in the continuous-time game of
 Theorem~\ref{bl:thm:ct} (Corollary~\ref{dh:cor:limit}), and
 \(\lim_{\rho\uparrow1}\) at fixed \(\Delta>0\) is the value at
-\(\rho=1\) (Corollary~\ref{dh:cor:rho}). Mixed-strategy entry is
+\(\rho=1\) (Corollary~\ref{dh:cor:rho}). A cost equal to one of the
+profits \(\pi_1^c(\rho),\dots,\pi_N^c(\rho)\), at which an entrant is
+indifferent, is left out. Mixed-strategy entry is
 excluded.
 \begin{enumerate}
 \item \emph{Window.} At fixed \(\rho<1\) the one-insider equilibrium
@@ -1171,7 +1195,7 @@ excluded.
  The window is nonempty for every \(\rho\), and its lower edge is
  strictly positive. The baseline statement that every cost
  \(0<k<\Gmax\) lies in the window for all small \(\Delta\) is false for
- every \(\rho<1\): it fails for \(k\le\pi_2^c(\rho)\).
+ every \(\rho<1\): it fails for \(k<\pi_2^c(\rho)\).
 \item \emph{Fixed cost: robust.} For every fixed
  \(0<k<\Gmax\) there is \(\bar\rho(k)<1\) such that the window holds on
  the edge \(\Delta=0\) for all \(\rho\in(\bar\rho(k),1)\), and there
@@ -1241,7 +1265,7 @@ of errors across entry counts includes the unlearnable part
 \begin{proposition}[no profitable nonlinear deviation]\label{bl:prop:nodev}
 In the baseline equilibrium (\(\rho=1\)), in the continuous-time
 equilibrium of Theorem~\ref{bl:thm:ct}, and in every discrete equilibrium
-that satisfies \eqref{bl:eq:H}, the best response of an insider to the
+that satisfies the hypotheses of Proposition~\ref{bl:prop:verify}, the best response of an insider to the
 linear profile and the linear pricing rule is the linear rule, among all
 admissible strategies: adapted, path-dependent, randomized or nonlinear.
 For \(\rho<1\) it is unique. In discrete time with \(\rho<1\) the
@@ -1323,6 +1347,17 @@ degree at most \(k\) and the coefficient of \(y^k\) is
  =\lambda^{k-1}\,\frac{n\,(k-n)}{(n+1)^2},
 \]
 using \(n\beta\lambda=n/(n+1)\).
+
+\emph{Uniform bound.} Let \(|\varepsilon|\le1\). The posterior density of
+\(v\) given \(y\) is \(\varphi(v)\varphi(y-nX_\varepsilon(v))/Z_\varepsilon(y)\),
+and the part \(|v|\le1\) of the integral gives
+\(Z_\varepsilon(y)\ge c\,e^{-(|y|+C)^2/2}\). Since the numerator is at most
+\(\varphi(v)\), the part \(|v|>C'(1+|y|)\) contributes a bounded amount to
+each moment, so \(\E[|v|^m\mid y]\le C_m(1+|y|)^m\) uniformly in
+\(\varepsilon\). The derivatives of \(P_{X_\varepsilon}(y)\) and
+\(P_{X_\varepsilon}'(y)\) in \(\varepsilon\) and in \(y\) are polynomials in
+\(y\) and in posterior moments, so they grow at most like a power of
+\(|y|\), and the derivative in \(\varepsilon\) may be taken under \(\E_u\).
 
 \emph{Linearized equilibrium condition.} Differentiating
 \eqref{bl:eq:Eop} at \(\varepsilon=0\),

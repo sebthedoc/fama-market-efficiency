@@ -1,0 +1,35 @@
+ample wealth. s/w,k: edge z*, deterministic edge k m, jump of yearly fall at edge (just inside/just outside), fall/(h) at z=2,3,5 , beta, half2, half3 (uncorrected ln2 path: T), share present
+0.25 0.25 0.33 1.0 3.12 [1.006, 1.003, 1.001] beta 1.0463 rate at 1,2,3 [1.16, 0.72, 0.57] half [np.float64(0.43), np.float64(0.69), np.float64(0.87)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.25 0.5 1.63 2.0 1.26 [1.023, 1.012, 1.005] beta 1.0023 rate at 1,2,3 [1.0, 1.04, 0.75] half [np.float64(0.38), np.float64(0.53), np.float64(0.67)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.25 1 3.885 4.0 1.06 [0.5, 0.75, 1.019] beta 1.0000 rate at 1,2,3 [1.0, 1.0, 1.0] half [np.float64(0.38), np.float64(0.52), np.float64(0.59)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.25 1.5 6.025 6.0 1.03 [0.333, 0.5, 0.833] beta 1.0000 rate at 1,2,3 [1.0, 1.0, 1.0] half [np.float64(0.38), np.float64(0.52), np.float64(0.59)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.25 2 8.125 8.0 1.01 [0.25, 0.375, 0.625] beta 1.0000 rate at 1,2,3 [1.0, 1.0, 1.0] half [np.float64(0.38), np.float64(0.52), np.float64(0.59)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.5 0.25 0.005 0.5 always in [1.006, 1.003, 1.001] beta 1.0661 rate at 1,2,3 [1.11, 0.7, 0.56] half [np.float64(0.45), np.float64(0.72), np.float64(0.9)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.5 0.5 0.395 1.0 2.83 [1.023, 1.012, 1.005] beta 1.0445 rate at 1,2,3 [1.18, 0.72, 0.56] half [np.float64(0.43), np.float64(0.69), np.float64(0.88)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.5 1 1.785 2.0 1.25 [1.098, 1.049, 1.019] beta 1.0017 rate at 1,2,3 [1.0, 1.1, 0.76] half [np.float64(0.38), np.float64(0.53), np.float64(0.66)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.5 1.5 3.025 3.0 1.11 [0.667, 1.0, 1.044] beta 1.0000 rate at 1,2,3 [1.0, 1.0, 1.0] half [np.float64(0.38), np.float64(0.52), np.float64(0.59)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+0.5 2 4.215 4.0 1.06 [0.5, 0.75, 1.083] beta 1.0000 rate at 1,2,3 [1.0, 1.0, 1.0] half [np.float64(0.38), np.float64(0.52), np.float64(0.59)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+1 0.25 0.005 0.25 always in [1.006, 1.003, 1.001] beta 1.0661 rate at 1,2,3 [1.11, 0.7, 0.56] half [np.float64(0.45), np.float64(0.72), np.float64(0.9)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+1 0.5 0.005 0.5 always in [1.023, 1.012, 1.005] beta 1.0726 rate at 1,2,3 [1.1, 0.68, 0.54] half [np.float64(0.46), np.float64(0.73), np.float64(0.91)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+1 1 0.63 1.0 2.24 [1.098, 1.049, 1.019] beta 1.0362 rate at 1,2,3 [1.32, 0.71, 0.55] half [np.float64(0.4), np.float64(0.68), np.float64(0.88)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+1 1.5 1.495 1.5 1.42 [1.253, 1.12, 1.044] beta 1.0051 rate at 1,2,3 [1.0, 0.97, 0.66] half [np.float64(0.38), np.float64(0.55), np.float64(0.71)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+1 2 2.31 2.0 1.22 [1.0, 1.239, 1.083] beta 1.0005 rate at 1,2,3 [1.0, 1.0, 0.86] half [np.float64(0.38), np.float64(0.52), np.float64(0.62)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+2 0.25 0.005 0.125 always in [1.006, 1.003, 1.001] beta 1.0661 rate at 1,2,3 [1.11, 0.7, 0.56] half [np.float64(0.45), np.float64(0.72), np.float64(0.9)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+2 0.5 0.005 0.25 always in [1.023, 1.012, 1.005] beta 1.0726 rate at 1,2,3 [1.1, 0.68, 0.54] half [np.float64(0.46), np.float64(0.73), np.float64(0.91)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+2 1 0.005 0.5 always in [1.098, 1.049, 1.019] beta 1.1040 rate at 1,2,3 [1.08, 0.63, 0.49] half [np.float64(0.48), np.float64(0.77), np.float64(0.97)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+2 1.5 0.645 0.75 2.6 [1.253, 1.12, 1.044] beta 1.0517 rate at 1,2,3 [1.39, 0.64, 0.48] half [np.float64(0.4), np.float64(0.71), np.float64(0.94)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+2 2 1.315 1.0 1.7 [1.553, 1.239, 1.083] beta 1.0129 rate at 1,2,3 [1.0, 0.84, 0.54] half [np.float64(0.38), np.float64(0.58), np.float64(0.79)] plain [np.float64(0.38), np.float64(0.52), np.float64(0.59)]
+beta, small bill limit 1.0639903584216506
+small w (m=.05,.01): beta
+0.05 0.5 1.073
+0.05 1 1.104
+0.05 2 1.296
+0.05 3 1.092
+0.01 0.5 1.073
+0.01 1 1.104
+0.01 2 1.296
+0.01 3 1.441
+0.001 0.5 1.073
+0.001 1 1.104
+0.001 2 1.296
+0.001 3 1.656

@@ -1,0 +1,12 @@
+h 0 phi 1.00 x 0: min u_K*K/u 3.0e-04, max 0.9995, max K^2u_KK/u -6.1e-04, max S 1.15
+h 0 phi 3.00 x 0: min u_K*K/u 3.0e-04, max 0.9971, max K^2u_KK/u -6.1e-04, max S 2.63
+h 0 phi 6.00 x 0: min u_K*K/u 3.0e-04, max 0.9892, max K^2u_KK/u -6.1e-04, max S 6.49
+h 0 phi 12.00 x 0: min u_K*K/u 3.0e-04, max 0.9615, max K^2u_KK/u -6.1e-04, max S 14.76
+h 0.316 phi 0.47 x 1.5: min u_K*K/u 1.0e-11, max 0.9997, max K^2u_KK/u -1.9e-11, max S 1.01
+h 0.316 phi 0.95 x 3.0: min u_K*K/u 1.0e-12, max 0.9995, max K^2u_KK/u 5.7e-12, max S 1.09
+h 0.316 phi 1.90 x 6.0: min u_K*K/u 1.6e-13, max 0.9987, max K^2u_KK/u 6.4e-12, max S 1.49
+h 0.316 phi 3.79 x 12.0: min u_K*K/u -1.2e-13, max 0.9955, max K^2u_KK/u 8.3e-12, max S 3.18
+h 1.5 phi 2.25 x 1.5: min u_K*K/u 2.1e-12, max 0.9979, max K^2u_KK/u -3.4e-12, max S 1.14
+h 1.5 phi 4.50 x 3.0: min u_K*K/u 8.4e-14, max 0.9934, max K^2u_KK/u 5.3e-12, max S 2.38
+h 1.5 phi 9.00 x 6.0: min u_K*K/u -1.3e-13, max 0.9767, max K^2u_KK/u 6.7e-12, max S 6.30
+h 1.5 phi 18.00 x 12.0: min u_K*K/u -2.3e-13, max 0.9256, max K^2u_KK/u 8.9e-12, max S 14.99

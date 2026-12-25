@@ -1,0 +1,121 @@
+\section{What a published half-life does and does not say}\label{vi:sec:half}
+This section is for those who measure gaps. It can be read alone.
+
+\Idea
+A half-life is the usual way to report how long a gap between two prices lasts. A long one is often read as a sign that money for correction was missing, and a short one as a sign that it was there. We ask whether the number can carry that reading. It mostly cannot, and for two reasons.
+
+The first is what the regression looks at. It uses all dates, and on most dates the gap is of ordinary size or small. Correctors speed up small gaps and slow down large ones. So the regression can report a shorter half-life while a large gap takes longer to halve. The second is that the number hardly reacts to correctors at all when nothing disturbs it, and strongly to things that have nothing to do with them: errors in the measured gap, the length of the sample, and which pairs were put together.
+
+\subsection{What is estimated}
+Let $e_t$ be the gap at time $t$, with either sign, measured from its mean. One regresses the gap on its own value a time $\tau$ earlier. If the slope is $b$, then
+\begin{equation}\label{vi:eq:rate}
+\hat r(\tau)=-\frac{\ln b}{\tau},\qquad \text{half-life}=\frac{\ln2}{\hat r(\tau)} .
+\end{equation}
+We call $\tau$ the lag and $\hat r$ the regression rate. For a very short lag it is the slope of the yearly change on the level, with the sign turned.
+
+Behind the gap stands a \emph{mistake} $f$: the gap as it would be if nobody corrected it. It is pushed about by its own shocks and fades at the rate $\nu$ a year, $df=-\nu f\,dt+s\,dB$. So the half-life of the mistake is $\ln2/\nu$. Nobody observes $f$. What correctors leave is $e=E(f)$. The question is what $\hat r$ says about $\nu$ and what it says about the correctors.
+
+\Example
+The numbers are invented. A mistake has a half-life of 8.3 months ($\nu=1$) and a typical size of 18 per cent. News and the mistake's own shocks each have a risk of 25 per cent a year. Correctors have the risk aversion 3 and pay 2.1 per cent of their wealth a year while they are in. The first column of numbers is the one that a long sample without errors would report at a lag of one year. In the next two columns the gap is measured with independent errors of 3.5 points. The last column is the average time until the gap has halved, starting from a mistake of 53 per cent.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{3}{c}{reported half-life, months} & a large gap \\ \cmidrule(lr){2-4}
+Correctors' wealth & no errors, & with errors, & with errors, & halves after, \\
+ & lag 1 year & lag 1 year & lag 0.3 years & months \\ \midrule
+almost none & 8.3 & 8.0 & 7.4 & 7.1 \\
+some ($a=1$) & 8.3 & 7.4 & 6.0 & 7.5 \\
+ample & 8.1 & 6.8 & 4.9 & 10.9 \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} (programs \texttt{disturb.py} and \texttt{scarce.py} in \texttt{programs/random/}; $a$ is defined in Section~\ref{vi:sec:setting}; the middle row uses the approximation of Section~\ref{vi:sec:random}). Read the last row against the first. The reported half-life has become shorter, most of all where the errors are, and the large gap takes half as long again.
+
+\subsection{When nothing disturbs}\label{vi:sec:halfclean}
+\begin{proposition}[never slower than the mistake]\label{vi:prop:halfbound}
+Let $f$ be in its stationary state and let $e$ be any function of $f$ alone, not constant, with finite variance and measured from its mean. In an unlimited sample without errors, $\hat r(\tau)\ge\nu$ at every lag $\tau>0$. There is equality only if $e$ is proportional to $f$ measured from its mean.
+\end{proposition}
+\begin{proof}
+Write $z=f/\sqrt{\vf}$, which is standard normal, and expand $e=\sum_{n\ge1}c_np_n(z)$ in Hermite polynomials $p_n$, scaled to variance 1. They are uncorrelated, and $\E[p_n(z_\tau)\mid z_0]=e^{-n\nu\tau}p_n(z_0)$. So the slope is $b=\sum_n\omega_ne^{-n\nu\tau}$ with the shares $\omega_n=c_n^2/\sum_jc_j^2$, which sum to 1. Each term has $e^{-n\nu\tau}\le e^{-\nu\tau}$, so $b\le e^{-\nu\tau}$, with equality only if $\omega_1=1$.
+\end{proof}
+Whatever correctors do, as long as what they leave depends on the mistake alone, they can only shorten this half-life, compared with nobody correcting, or leave it as it is. \proved{} That more money shortens it further is only \computed: in 25 cases tried it never did the opposite.
+
+The shortening is small. In the cases computed, with $s$ up to $2w$, the rate was at most about $1.11\nu$ at the shortest lag and less at longer ones. In the example with ample wealth it is $1.07\nu$ at lag zero and $1.02\nu$ at one year. \computed{} When the mistake's own shocks are far larger than the news it can be more: $1.66\nu$ at lag zero in one extreme case ($s=1000\,w$). There is also an upper limit. If $E$ is odd and, for $f>0$, rising with $E(f)/f$ falling, as it is with ample wealth, then
+\begin{equation}\label{vi:eq:halfupper}
+\hat r(\tau)\le\nu+\frac{\ln(\pi/2)}{\tau}<\nu+\frac{0.46}{\tau}.
+\end{equation}
+\proved{} Let $Y=|f|/\sqrt{\vf}$ and $X=|e|/\sqrt{\Var e}$. Then $\E X^2=1$, and the correlation of $e$ with $f$ is $\E[YX]$. Now
+\[\E[YX]-\E Y=\E\Bigl[\frac Y{1+X}\,(X^2-1)\Bigr]\ge0 .\]
+Both factors rise with $Y$, the first because $Y/(1+X)=1/(1/Y+X/Y)$ and both $1/Y$ and $X/Y$ fall. So their covariance is not negative, and the second has mean zero. Hence the correlation is at least $\E Y=\sqrt{2/\pi}$, so $\omega_1\ge2/\pi$ and $b\ge\frac2\pi e^{-\nu\tau}$.
+
+So without errors, in a long sample and with wealth standing still, the regression rate is a fair measure of $\nu$, and hardly sees the correctors.
+
+\subsection{Four things that disturb}
+\emph{Errors in the measured gap.} Prices taken at different hours, stale quotes and rounding add an error to the gap. If it is independent from date to date, with standard deviation $b_0$, the regression rate rises by
+\begin{equation}\label{vi:eq:noise}
+\frac1\tau\ln\Bigl(1+\frac{b_0^2}{\Var e}\Bigr). \quad\proved
+\end{equation}
+(The errors add $b_0^2$ to the variance and nothing to the covariance.) The error counts as fading. It counts for more the shorter the lag, and the more correctors have reduced the gap, since then $\Var e$ is small. With errors of a fifth of a typical mistake and a lag of $0.3/\nu$ the rate is $1.13\nu$ with almost no correctors and $1.71\nu$ with ample wealth. At the lag $1/\nu$ it is $1.04\nu$ and $1.22\nu$. \computed{} This looks as if money had made gaps close faster. Most of it is the same error on a smaller gap.
+
+\emph{A short sample.} With monthly data, an estimated mean and a true half-life of 1.98 years, the median estimate from 10, 20 and 50 years of data is 0.98, 1.36 and 1.70 years. With ample wealth it is 0.95, 1.32 and 1.65. \computed{} The length of the sample moves the number far more than the correctors do. The estimates also scatter: from 10 years of data, eight in ten lie between 0.47 and 2.30 years.
+
+\emph{Wealth that moves.} Correctors lose when the gap widens, so what they leave depends on their wealth as well as on the mistake. Then a limit like that of Proposition~\ref{vi:prop:halfbound} can be proved only for long lags.
+\begin{proposition}[wealth that moves]\label{vi:prop:halfwealth}
+Let $e=qf$ with $0\le q\le1$, where $q$ may depend on the correctors' wealth and on $f$ in any way that treats $f$ and $-f$ alike, and let the movements of wealth treat them alike too. Let $f$ and wealth together be Markov and in a stationary state that also treats $f$ and $-f$ alike. Then the slope at the lag $\tau$ is at most $e^{-\nu\tau}\,\E[ef]/\E[e^2]$, so that
+\[ \hat r(\tau)\ge\nu-\frac1\tau\ln\frac{\E[ef]}{\E[e^2]} . \]
+\end{proposition}
+\begin{proof}
+Start at some $f_0>0$ and some wealth. From the moment at which $f$ first reaches zero, $f$ and $-f$ have the same law together with wealth. So the paths that reach zero before $\tau$ add nothing to $\E[e_0e_\tau]$, and nothing to $\E[e_0f_\tau]$. On the others $0\le e_\tau\le f_\tau$, hence $e_0e_\tau\le e_0f_\tau$. Together, $\E[e_0e_\tau]\le\E[e_0f_\tau]=e^{-\nu\tau}e_0f_0$ for this start. The same holds for $f_0<0$. Now take the mean over the stationary state and divide by $\E[e^2]$.
+\end{proof}
+If correctors take away about half of the mistake, the ratio is about 2. With $\nu=1$ the proposition then promises a rate of at least $0.31$ at a lag of one year and $0.86$ at five. What the rate really is at short lags we do not know. It may be below $\nu$. \open{} Without payouts or new money a stationary state may not exist, and then the proposition says nothing about a long sample.
+
+\emph{Pairs put together.} Many studies pool pairs and report one half-life. Pairs whose mistakes fade at different rates then share one number, and the weights depend on the size of the gaps. Correctors change the sizes.
+\begin{proposition}[pooled pairs]\label{vi:prop:halfpool}
+Take several pairs that differ only in $\nu$, not all alike, with the same $w$, $s\le1.5\,w$, $A$ and $\gamma$, and independent mistakes. Correctors pay no bill, and the same wealth $K$ stands behind each pair, in the limit of Proposition~\ref{vi:prop:randomnobill}. The gaps are measured without error. Then each pair has the regression rate $\nu_i$ for every $K$, and the half-life from the pooled regression rises with $K$, at every lag.
+\end{proposition}
+\begin{proof}
+By Proposition~\ref{vi:prop:randomnobill}, $e_i=q_if_i$ with a fixed $q_i$ that solves (\ref{vi:eq:randomq}) for $a_i=\nu_iK/(\gamma Aw^2)$. So pair $i$ keeps the rate $\nu_i$. The pooled slope is $\sum_iW_ie^{-\nu_i\tau}/\sum_iW_i$ with the weights $W_i=q_i^2s^2/(2\nu_i)$. From (\ref{vi:eq:randomq}),
+\[ -\frac{d\ln a}{d\ln q}=J(q),\qquad J(q)=\frac q{1-q}+\frac{w^2}{w^2+s^2q^2}, \]
+so a rise of $\ln K$ changes $\ln W_i$ at the rate $-2/J(q_i)$. The derivative of $J$ is $(1-q)^{-2}-2qs^2w^2/(w^2+s^2q^2)^2$. With $v=sq/w$ the last term is $(s/w)\,2v/(1+v^2)^2\le0.65\,s/w$, which is below $1\le(1-q)^{-2}$ when $s\le1.5\,w$. So $J$ rises with $q$. A pair with a higher $\nu_i$ has a higher $a_i$, hence a lower $q_i$ and a lower $J$, and its weight falls faster in per cent. More wealth therefore moves weight from quick pairs to slow ones. Slow pairs have the larger $e^{-\nu_i\tau}$, so the pooled slope rises.
+\end{proof}
+In words: quick gaps pay correctors better, so correctors shrink them most, and the slow gaps are left to set the number. With $s=w$ and two pairs, $\nu=0.2$ and $\nu=1$, the pooled half-life goes from 2.1 years without correctors to 3.4 with very many, at the shortest lag. At a lag of one year it goes from 2.3 to 3.4. \computed{} No pair has changed its speed. This effect is far larger than what correctors do to the half-life of one pair, and it has the opposite sign.
+
+\begin{center}\small
+\begin{tabular}{@{}L{3.1cm}L{4.6cm}L{5.9cm}@{}}\toprule
+Disturbance & What it does to the half-life & What more correctors' money then seems to do \\ \midrule
+Errors in the gap & shortens it, more at short lags & shorten it, since the same error sits on a smaller gap \\[2pt]
+Short sample & shortens it, by half in 10 years of data on a true 2 years & little \\[2pt]
+Wealth that moves & unknown at short lags & unknown \\[2pt]
+Pooled pairs & weights slow pairs by their larger gaps & lengthen it, though no pair changes \\ \bottomrule
+\end{tabular}\end{center}
+
+\subsection{Reported shorter, lived longer}
+Another measure is the average time until a gap of a stated size has halved for the first time.
+\begin{proposition}[time to half]\label{vi:prop:halftime}
+Let $e=E(f)$ with $E$ continuous, rising, and $E(f)/f$ falling for $f>0$. From every start, and on every path of the mistake, the gap first reaches half its size no earlier than it would without correctors.
+\end{proposition}
+\begin{proof}
+Let the mistake start at $f_0$. Since $E(f)/f$ falls, $E(f_0/2)\ge\frac12E(f_0)$. So when the mistake first reaches $f_0/2$, the gap has at best just reached half its size.
+\end{proof}
+The condition holds with ample wealth, where $E$ is concave (Section~\ref{vi:sec:entry}). \proved{} For short wealth it is \derived{} when $s$ is much smaller than $w$, and \computed{} otherwise. That the time rises further with more money is \computed, with exceptions of at most $0.004/\nu$ near the size at which correctors come in.
+
+Propositions~\ref{vi:prop:halfbound} and~\ref{vi:prop:halftime} apply to the same market at the same time. With ample wealth the half-life that a clean regression reports is shorter than without correctors, and the time in which a large gap halves is longer. Neither number is wrong. The regression gives most weight to ordinary gaps, and the time to half starts from the one that was picked. A regression that uses only dates with large gaps goes over to the other side: in the example, with mistakes above 1.5 typical sizes, its rate is $0.70\nu$ with ample wealth and $\nu$ with almost none. \computed{} So it matters how the gaps of a study were chosen.
+
+The mix of sizes works inside one market too. When wealth in the example rises from $a=1$ to $a=3$, the regression rate at lag zero rises by $0.049\nu$. Gaps of a given size close more slowly on average, which contributes $-0.10\nu$, and there are more small ones, which contributes $+0.15\nu$. \computed{} (program \texttt{mix.py}).
+
+\Credit
+That no function of a normal process is more strongly correlated over time than the process itself is known. It is credited to \citet{gebelein1941} and \citet{lancaster1957}; we cite both from later papers and have not opened them. A bias from pooling series of unequal persistence is in \citet{imbs2005}, Propositions 1 and 2, who also connect the differences between goods with impediments to arbitrage. Its size is disputed by \citet{chenengel2005}, whom we know only from the abstract and from the reply.
+
+That one linear regression mixes small and large deviations is in \citet{obstfeldtaylor1997}. In their simulation (read in the working paper) the regression reports a half-life about twice the true one. This does not contradict Proposition~\ref{vi:prop:halfbound}. Their gap is a random walk inside a band and returns only to the edge of the band, so it is not a function of a mistake that fades as ours does, and `true' means the speed outside the band. In \citet{kondor2009}, Proposition 3, the half-life of the expected gap rises with the capital of the arbitrageurs. That is another kind of gap: it widens until it closes on a random day.
+
+We did not find in print that the half-life from a regression shows the persistence of the shock and not the money that corrects it, nor that a pooled half-life can move with that money while no pair changes, nor the limit for normal processes applied to price gaps. The searches were short, and several sources were read in part only.
+
+\Meaning
+A published regression half-life is weak evidence about correctors' money, in either direction. It is not evidence of $\nu$ alone either, since errors and short samples move it. A pooled half-life that became longer after money came in does not show that any gap closes more slowly. One that became shorter may show only that the gaps are now smaller next to the same errors. None of this says that published half-lives are wrong, or how large the disturbances are in any given study. That has to be worked out from its data. And all of it is about gaps held open by a mistake that moves without jumps and fades by itself.
+
+\subsection{What to report, and how to compare}
+\begin{enumerate}[nosep]
+\item Report the lag, the length of the sample and the frequency of the data, and whether a mean was estimated.
+\item Report the typical size of the gap and an estimate of the error in it. Give the rate at two or more lags. If it falls as the lag grows, errors are one likely reason.
+\item Say how the gaps were chosen: all dates, or only those after a large gap.
+\item Give the half-life pair by pair before pooling, and the weight that each pair gets.
+\item Beside the half-life give the average time to half from a stated size.
+\item To see what money did, compare the same pairs before and after, at the same size of gap, with the same lag and the same length of sample.
+\end{enumerate}

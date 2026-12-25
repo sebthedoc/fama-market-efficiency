@@ -1,0 +1,77 @@
+\section{More noise, and nothing else changes}\label{ke:sec:neutral}
+
+If uninformed people trade twice as much, does the price get worse? With costs in proportion to what is traded the answer is no: the informed trade twice as much too, and only their profits change. \Found\ has this for one trader ([B\,5.32] and [N14.1]). It holds for any number of traders and any news, and it is good to see what it rests on. $\sigma$ is the strength of the noise and $\vk$ a charge per unit of order.
+
+Let there be $n\ge1$ traders with any news, any information and private draws, provided that what they know besides the past flow does not depend on the scale of the flow. Trader $i$ pays $\psi_i(x_i)$ for the order rate $x_i$ and a fixed bill $f_i\ge0$ per unit of time. Payoffs are weighted integrals or long-run averages. For $s>0$ put
+\[
+ x_i^s=sx_i,\quad Q^s=sQ,\quad \mathfrak p^s(Q)=\mathfrak p(Q/s),\quad\psi_i^s(x)=s\,\psi_i(x/s),\quad f_i^s=sf_i .
+\]
+
+\begin{theorem}[noise neutrality]\label{as:thm:noise}
+\begin{enumerate}[label=(\roman*)]
+\item The map carries the market $(\sigma,\psi_i,f_i)$ to the market $(s\sigma,\psi_i^s,f_i^s)$. It keeps every price path, every error and what the public learns, multiplies all revenues, costs and profits by $s$, and is one to one on profiles, on Bayesian price rules and on equilibria.
+\item So the set of errors that can occur, in all profiles, in all profiles in which costs are covered, or in all equilibria, does not depend on $\sigma>0$ if $f_i=0$ and each $\psi_i$ is a proportional charge $\vk_i|x|$, or if each trader rents capacity in advance at a constant rate $k_i$ and may choose any amount.
+\item Among finite costs $\psi$ on the line with $\psi(0)=0$, only $\psi(x)=\vk_+x^++\vk_-x^-$, a charge for buying and one for selling, satisfies $\psi^s=\psi$ for all $s>0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) If $dQ=\sum x_i\,dt+\sigma\,dB$, then $dQ^s=\sum x_i^s\,dt+s\sigma\,dB$. $Q$ and $Q^s$ generate the same record, so conditional means are the same, and $\mathfrak p^s(Q^s)=\mathfrak p(Q)$. The payoff of $x_i'^s$ against $\mathfrak p^s$ and the other $x_j^s$ is $s$ times that of $x'_i$ against $\mathfrak p$ and the $x_j$, for every deviation $x_i'$. The inverse is the map for $1/s$.
+(ii) $\psi^s=\psi$ for a proportional charge. The cost $x^2/(2T)+kT$ becomes $x^2/(2sT)+k\,sT$, which is the cost of the capacity $sT$ at the same rate. (iii) Put $x=\pm s$ in $s\psi(x/s)=\psi(x)$.
+\end{proof}
+
+\emph{In plain words.} More noise lets informed traders trade more without being noticed, in the same proportion. If trading costs are proportional, everything grows together and the price is exactly as wrong as before. Only profits have changed.
+
+\emph{Limits.} The following carry a scale of their own. In each case the error depends on the ratio shown and on $\sigma$ only through it.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+what is fixed & ratio & more noise means\\
+\midrule
+bill $F$ & $F/\sigma$ & a larger set of errors at which bills are paid\\
+capacity $T$ & $T/\sigma$ & Gaussian news, one trader: a larger error\\
+ceiling $M$ on the order rate & $M/\sigma$ & $M/\sigma$ falls\\
+learning at the price $\chi$ per nat & $\chi/\sigma$ & a lower bound on the error that falls, if $T$ grows with $\sigma$\\
+cost $\kappa|x|^q$, $q>1$ & $\kappa\sigma^{q-1}$ & costs weigh more\\
+aversion $\gamma$ to risk (exponential) & $\gamma\sigma$ & risk weighs more\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row says that $\{V:W_\psi(V)\ge F\}$ grows, since $W_\psi$ is $\sigma$ times a function that does not depend on $\sigma$. The second follows from $W_T'(V)=0$, which reads $a\sigma T/\sqrt{\Sigma-2aV}=\sigma^2\Sigma/(2V^2)$: the left side divided by the right side increases in $V$ and in $T/\sigma$. The fourth is the bound $V\ge(\chi+\sigma^2/T)\,c(V)/(2\sigma^2)$ of Corollary~[N17.5]. What informed traders know must not depend on $\sigma$, the noise must not react to prices or charges, and the bills of the theorem include those for research. The theorem compares sets of errors; if there are several equilibria it does not say which one occurs at which $\sigma$. For profiles in which bills are paid out of revenue, entry does depend on $\sigma$.
+
+\emph{Beside the scaling law.} Theorem~[N14.1] also changes the units of value and of time. For Gaussian news and a proportional charge this leaves one number, $\vk/\sqrt{V_0}$. The three changes of unit rest on different things. The unit of orders, which is neutrality, needs only that costs are of degree one, and holds for all news. The unit of time needs that no other clock is present, such as a delay, batches or a deadline. The unit of value needs that the news keeps its shape: for news of another kind the shape remains as a further parameter. In \citet{kyle1985} the error does not depend on the noise either; there trading is free.
+
+\Use It says which kinds of cost make the amount of uninformed trade matter for accuracy: all that carry a scale of their own. The table lists the main ones; a proportional charge and capacity that can be rented in any amount carry none.
+
+\subsection{The error as a power of the charge}
+
+Let the news be Gaussian with $a>0$. Write $\varepsilon=\sqrt V$ for the typical error and $\varepsilon_0=\sqrt{V_0}$ for the typical error without informed trade.
+
+\begin{proposition}\label{as:prop:power}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Rent in advance.} Let one trader have the capacity that is best at the rent $k$, $2k<V_0$, and put $\vk=\sqrt{2k}$. In every equilibrium of the class of Corollary~[C7.2]
+\[
+ \varepsilon=\vk^{1/3}\,\varepsilon_0^{2/3} .
+\]
+Here $\vk$ is what the trader pays, for use and rent together, per unit of her root mean square order. Per unit of $\E|x|$ she pays $\sqrt{\pi/2}\,\vk$.
+\item \emph{A proportional charge $\vk$.} For $\vk^2\le\frac2{15}V_0$ every equilibrium of the class of Theorem~[CC.41] has
+\[
+ 0.21\,\vk^{1/3}\varepsilon_0^{2/3}\le\varepsilon\le1.61\,\vk^{1/3}\varepsilon_0^{2/3},
+\]
+where $\varepsilon^2$ is the lower or the upper limit of the average error. As $\vk/\varepsilon_0\to0$ the two numbers may be replaced by $0.57$ and $1.07$ (Theorem~[N3.2]), and by one number, $3^{-1/6}=0.833$, for equilibria with controlled tails (Theorem~[B\,5.96]).
+\item In (ii) let $\varepsilon$ and $\varepsilon'$ belong to equilibria at the charges $\vk<\vk'$ with the same $\varepsilon_0$. Then
+\[
+ \Bigl|\frac{\ln(\varepsilon'/\varepsilon)}{\ln(\vk'/\vk)}-\frac13\Bigr|\le\frac{2.02}{\ln(\vk'/\vk)} .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) is the root of equation (C2.1) of the core text. At the best capacity $T=c(V)/\vk\varepsilon$ and with $\E x^2=c(V)^2/V$ the cost is $c(V)\vk/\varepsilon=\vk(\E x^2)^{1/2}$. In equilibrium $x$ is normal for the linear rule, so $\E|x|=\sqrt{2/\pi}\,(\E x^2)^{1/2}$. (ii) Insert $k=\vk^2/2$ in $0.058\,(kV_0^2)^{1/3}\le V\le3.26\,(kV_0^2)^{1/3}$ and in $(0.477,1.639)\cdot(\vk^2V_0^2/3)^{1/3}$, and take roots. (iii) The ratio of the constants before rounding is $(3.26/0.058)^{1/2}<7.5$, and $\ln7.5<2.02$.
+\end{proof}
+
+So with rent in advance half the charge lowers the typical error by the factor $2^{-1/3}$, that is, by $21$ per cent. Half the rent $k$ lowers it by $11$ per cent. A charge of $5$ basis points and an uncorrected error of $5$ per cent give $1.1$ per cent. In terms of the news, $\varepsilon=(\vk\Sigma/(2a))^{1/3}$: volatility enters with the power $\frac23$ and persistence through $\varepsilon_0$ only.
+
+For the proportional charge, which is the usual one, the power $\frac13$ is proved as an order of magnitude and not as an elasticity between two nearby charges. By (iii) a comparison is informative only for charges that differ by a large factor. For half the charge (iii) alone does not even give the sign. By Theorem~[N14.1] the set of values of $\varepsilon/\varepsilon_0$ is a function of $\vk/\varepsilon_0$. So if there is one equilibrium error and it is smooth, its elasticities in $\vk$ and in $\varepsilon_0$ add up to one exactly, and it does not depend on $\sigma$. That the first is close to $\frac13$ for small charges is shown only for the constant in front, not for the derivative. Whether an equilibrium exists for Gaussian news and a proportional charge is open.
+
+The formula in (i) assumes that capacity is adjusted to the charge. If $T$ stays as it was when the rent changes, the error does not change at all. With a fixed bill, (i) also gives the error at which the largest bill can be paid; at smaller bills other errors are possible in profiles that are not equilibria of one trader.
+
+\Use It turns the cube-root law into statements about typical errors, which is how errors are usually quoted, and it says how far the power may be read as an elasticity.

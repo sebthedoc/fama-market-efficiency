@@ -1,0 +1,59 @@
+one market: change of regression rate split into change of rate at given size, and change of mix
+0.5 0.5 0.01 -> 0.1 total 0.0034 at given size 0.0004 mix 0.0024
+0.5 0.5 0.1 -> 0.3 total 0.0131 at given size -0.0027 mix 0.0167
+0.5 0.5 0.3 -> 1 total 0.0258 at given size -0.0250 mix 0.0498
+0.5 0.5 1 -> 3 total 0.0022 at given size -0.0015 mix 0.0045
+0.5 0.5 3 -> 1000000000.0 total 0.0000 at given size -0.0000 mix 0.0000
+1 0.5 0.01 -> 0.1 total 0.0010 at given size 0.0004 mix 0.0003
+1 0.5 0.1 -> 0.3 total 0.0029 at given size -0.0008 mix 0.0041
+1 0.5 0.3 -> 1 total 0.0139 at given size -0.0326 mix 0.0466
+1 0.5 1 -> 3 total 0.0492 at given size -0.1017 mix 0.1509
+1 0.5 3 -> 1000000000.0 total 0.0055 at given size -0.0088 mix 0.0144
+1 1 0.01 -> 0.1 total 0.0026 at given size 0.0008 mix 0.0017
+1 1 0.1 -> 0.3 total 0.0108 at given size -0.0010 mix 0.0118
+1 1 0.3 -> 1 total 0.0212 at given size -0.0167 mix 0.0371
+1 1 1 -> 3 total 0.0015 at given size -0.0022 mix 0.0030
+1 1 3 -> 1000000000.0 total 0.0000 at given size -0.0000 mix 0.0000
+2 1 0.01 -> 0.1 total 0.0007 at given size 0.0005 mix 0.0001
+2 1 0.1 -> 0.3 total 0.0039 at given size 0.0015 mix 0.0023
+2 1 0.3 -> 1 total 0.0275 at given size -0.0108 mix 0.0388
+2 1 1 -> 3 total 0.0665 at given size -0.1088 mix 0.1755
+2 1 3 -> 1000000000.0 total 0.0054 at given size -0.0080 mix 0.0133
+regression on gaps whose mistake is above z0 only (slope of expected change on size, through 0)
+0.5 0.5 0.01 [1.0, 0.984, 0.999, 1.0]
+0.5 0.5 0.3 [1.016, 0.879, 0.834, 0.901]
+0.5 0.5 1 [1.041, 0.847, 0.731, 0.656]
+0.5 0.5 3 [1.044, 0.847, 0.728, 0.644]
+0.5 0.5 1000000000.0 [1.044, 0.847, 0.728, 0.644]
+1 0.5 0.01 [1.0, 1.0, 1.0, 1.0]
+1 0.5 0.3 [1.004, 0.974, 0.988, 0.994]
+1 0.5 1 [1.018, 0.894, 0.923, 0.944]
+1 0.5 3 [1.067, 0.806, 0.706, 0.656]
+1 0.5 1000000000.0 [1.073, 0.805, 0.696, 0.618]
+1 1 0.01 [0.999, 0.993, 0.999, 1.0]
+1 1 0.3 [1.013, 0.902, 0.821, 0.888]
+1 1 1 [1.033, 0.88, 0.734, 0.643]
+1 1 3 [1.034, 0.88, 0.732, 0.635]
+1 1 1000000000.0 [1.034, 0.88, 0.732, 0.635]
+2 1 0.01 [1.0, 1.0, 1.0, 1.0]
+2 1 0.3 [1.004, 0.972, 0.991, 0.996]
+2 1 1 [1.032, 0.86, 0.904, 0.935]
+2 1 3 [1.099, 0.762, 0.651, 0.598]
+2 1 1000000000.0 [1.104, 0.762, 0.643, 0.565]
+two kinds pooled, nu=.2 and 1, same s, w=s, no bill: K, c1,c2, pooled rate, half-life years; each kind keeps its own rate
+1e-06 [1. 1.] 0.3333 2.08
+0.3 [0.9585 0.811 ] 0.3002 2.31
+1 [0.8688 0.531 ] 0.2556 2.71
+3 [0.667 0.256] 0.2229 3.11
+10 [0.346  0.0913] 0.211 3.29
+10000.0 [0.0005 0.0001] 0.2064 3.36
+J(c)=c/(1-c)+m^2/(m^2+c^2) increasing? smallest slope
+1.0 1.0000000300080003
+0.65 0.7436125947374503
+0.5 0.3581297389135967
+0.4 -0.07293905285682256
+0.3 -0.749820384174998
+simulation: s=w,k=.5
+a 0.1 regression rate short lag 0.9850 +- 0.0157, theory 1.0011; lag 1/nu: 0.9985 | time to half from 3: 0.5900 +- 0.0020, theory 0.5905
+a 1 regression rate short lag 1.0062 +- 0.0142, theory 1.0179; lag 1/nu: 1.0038 | time to half from 3: 0.6254 +- 0.0020, theory 0.6274
+a 1e+09 regression rate short lag 1.0629 +- 0.0117, theory 1.0726; lag 1/nu: 1.0258 | time to half from 3: 0.9148 +- 0.0028, theory 0.9087

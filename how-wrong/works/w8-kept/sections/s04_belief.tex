@@ -1,0 +1,452 @@
+\section{The shape of what the public believes}\label{ke:sec:belief}
+
+A trader who pays a proportional charge and follows a value that nobody else sees wants to keep her orders hard to forecast. In the setting below, a forecast can save her at most $12.9$ per cent of the charge at a given error, to leading order when the charge is small, ([N3.2]). One would like to know that it saves nothing: that hiding perfectly is best, to first order in the charge. This is open. The remark after that theorem ([N3.3]) names a way to it, through a function that depends on what the public believes. Here the way is made exact in three steps. The first says which function would do and proves that it would be enough. The second finds a candidate for it near the one belief that is critical, for beliefs with a bounded range. The third shows what a trader who does better than perfect hiding would have to do to the public's belief.
+
+None of this settles the question. Theorem~\ref{cxf:thm:ver} has a hypothesis that nobody has shown to hold. No search in print was made for this section.
+
+\subsection{Setting}\label{ke:sec:belief:set}
+There is one informed trader. The value has normal news, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a>0$ and $\mu_0\sim N(0,V_0)$, the noise in the flow is normal with strength one, and the charge is proportional to the size of the order: $\varkappa=\sqrt{2k}$ per unit, which is what capacity on demand at the rent $k$ costs. A strategy is an order rate $x$ that is progressive in a filtration $\mathcal G$ which carries $\mu_0$, private coins and independent Brownian motions $W$ (news) and $B$ (noise), with $\E\int_0^Hx^2dt<\infty$ for every $H$; the flow is $dQ=x\,dt+dB$ and $\cF_t$ is what the public has seen of $Q$ up to $t$. An \emph{admissible strategy} together with the price that is the best public estimate given the flow is called a \emph{profile}. $\cz=\sqrt\Sigma$ is the most that can be earned without the charge, $\Pi$ is the surplus of the trader in the long run, and
+\[
+ u=\Bigl(\frac{2k}{3V_0}\Bigr)^{1/3},\qquad V_*=uV_0 .
+\]
+The \emph{reference error} is $y=\mu-q$, where $q$ is the estimate of an observer who takes the flow for a flow without forecastable orders: $dq=-aq\,dt+dI$, $q_0=0$, with $I$ the innovation of the flow. The public estimate of $y$ is $\hat y=\E[y\mid\cF]=p-q$, where $\cF$ is the public record, and $\mathring x=x-\E[x\mid\cF]$ is the part of an order that the public did not expect. We write $\langle f\rangle_H$ for the mean over time and chance up to $H$, $r_H=\varkappa\langle|x|\rangle_H/\cz$ for the share of revenue that goes into charges, $V_H$ for the mean error up to $H$, $Y_H=\langle y^2\rangle_H$, and $M_2$ for the conditional second moment of $y$. Lengths are measured in $L=\sqrt{3V_*}$ and times in $L^2/\Sigma$. In these units $V_*=\frac13$ and $a=\frac32u$. $C$ stands for constants that may change from line to line.
+
+\subsection{A sufficient condition}
+
+In these units $r_H/u=\langle|x|\rangle_H$. For a law $f$ on $\mathbb R$ with a second moment, and a random order $x$ given jointly with $y\sim f$, write $\langle\cdot\rangle$ for the mean under this joint law, $\mathring x=x-\langle x\rangle$, and
+\[
+ \Gamma_g=\langle g(y)\mathring x\rangle-\langle g'(y)\rangle,\qquad \gamma_1=\Gamma_y,\quad\gamma_2=\Gamma_{y^2} .
+\]
+A \emph{cylindrical functional} is $\Phi(f)=h(\langle g_1\rangle,\dots,\langle g_n\rangle)$, where the $g_i$ are $C^2$ with bounded $g_i',g_i''$ and $h$ is $C^2$ with bounded first and second derivatives. For it put
+\[
+ \cL\Phi(f,x)=\sum_ih_i\,\langle g_i''-g_i'\mathring x\rangle+\tfrac12\sum_{i,j}h_{ij}\Gamma_{g_i}\Gamma_{g_j} .
+\]
+For $\eta>0$ let $\cPe$ be the set of laws with $|\langle y\rangle|\le\eta$ and $|\Var f-\frac13|\le\eta$.
+
+\begin{definition}\label{cxf:def}
+$\Phi$ is a \emph{certificate} at level $\lambda$ if there are $\eta>0$ and $A\ge0$ with
+\begin{equation}\label{cxf:eq:H}
+ \langle|x|\rangle+\cL\Phi(f,x)+A(\gamma_1^2+\gamma_2^2)\ \ge\ \lambda
+\end{equation}
+for all $f\in\cPe$ and all $x$ with $\langle x^2\rangle<\infty$ and finite $\gamma_2$.
+\end{definition}
+
+No convexity is assumed, but for large $x$ \eqref{cxf:eq:H} contains it in all directions that leave mean and variance alone. The linear functional $\langle\Psi\rangle/(1+M)$ of Theorem~[N3.2] is, up to an arbitrarily small loss and after smoothing, a certificate at level $\theta$, with $A=0$.
+
+\begin{theorem}[verification]\label{cxf:thm:ver}
+Suppose that for every $\lambda<1$ there is a certificate at level $\lambda$. Then for all $C_0>0$ there is $\omega(u)\to0$ such that every profile with $1-\Pi/\cz\le C_0u$ satisfies
+\[
+ \liminf_{H\to\infty}\Bigl[\frac{r_H}u-\Bigl(\frac{V_H}{V_*}\Bigr)^{-1/2}\Bigr]\ge-\omega(u).
+\]
+Consequently every profile has $\Pi/\cz\le1-(\frac32-o(1))u$, and every equilibrium and every $\epsilon$-equilibrium of the long-run game with $\epsilon=o(u\cz)$ has $\Pi=\cz-(\frac32+o(1))u\cz$ and
+$\liminf_HV_H,\limsup_HV_H=(1+o(1))(2kV_0^2/3)^{1/3}$. With certificates at one level $\lambda$ only, the first claim holds with $\lambda(V_H/V_*)^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+Let $\lambda<1$, with $\Phi,\eta,A$ as in the definition, and let $B$ bound $Y_H$ and $X_H=\langle|x|\rangle_H$ for large $H$. As $\Var$ of the belief averages to $V_H$, Theorem~[N3.2](i) and $X_H\le B$ give $V_H\ge v_0>0$, with $v_0$ depending on $C_0$ only. Let $N_s$ be the public variance of $y_s$, and fix
+$\zeta\in(0,1)$, $K>1$ and $T\ge1$.
+
+\emph{Windows.} On $\{M_2(s)\le K,\ N_s\ge\zeta\}$ let $\sigma=(3N_s)^{1/2}$, a number between $(3\zeta)^{1/2}$ and $(3K)^{1/2}$, and $\Phi_s(f)=\Phi$ of the image of $f$ under $y\mapsto(y-\hat y_s)/\sigma$. Let $\eta'>0$ be so small that, for all these $\sigma$, $|\hat y_r-\hat y_s|<\eta'$ and
+$|N_r-N_s|<\eta'$ imply that this image of the belief $f_r$ is in $\cPe$. Let $\tau\le s+T$ be the first time at which one of the two inequalities fails, or $s+T$. By Lemma~[B\,5.103] the average over $s$ of $\Pp(\tau<s+T)$ tends to $0$ as $H\to\infty$ and then $u\to0$, for fixed $K,\zeta,T,\eta'$.
+
+\emph{It\^o's formula.} By equation (5.57) of the book and its proof, for $g$ with bounded $g',g''$, $d\hat g=(\E[g''-g'\mathring x\mid\cF]-a\E[yg'\mid\cF])dt+\Gamma_g\,dI$, and $|\Gamma_g|\le C(1+\E[|\mathring x|\mid\cF]+\E[|y-\hat y||\mathring x|\mid\cF])$. For almost every $r$, almost surely, $\E[x_r^2\mid\cF_r]<\infty$, and $\E[y_r^4\mid\cF_r]<\infty$ because $\mu_r$ is Gaussian and $y_r-\mu_r$ is $\cF_r$-measurable. So $y_r^2\mathring x_r$ is conditionally integrable, $\gamma_2=\Gamma_{y^2}$ by localisation, and \eqref{cxf:eq:H} applies to the conditional law of $(y_r,x_r)$.
+If $\hat g$ is replaced by $\hat g-g(\hat y_s)$ no term changes. The stochastic integral is a local martingale; stop it at times $\tau_j\uparrow\tau$.
+Put $z=(y-\hat y_s)/\sigma$. Orders $\sigma x$ and time $\sigma^{-2}dt$ bring $z$ to the normal form with noise of unit size, so \eqref{cxf:eq:H}, multiplied by $\sigma^{-2}$, gives for $s\le r<\tau$
+\[
+ \sigma^{-1}\E[|x_r|\mid\cF_r]\,dr+d\Phi_s(f_r)+A'\bigl(\gamma_1^2+\gamma_2^2\bigr)dr\ \ge\ \lambda\sigma^{-2}dr-aC\,\E[|y_r|\mid\cF_r]\,dr+dM_r ,
+\]
+where now $\gamma_1,\gamma_2$ are the coefficients of $dI$ in $d\hat y$ and $dM_2$. The constants $A',C$ depend on $K,\zeta,\Phi,A$: the coefficients for $z$ and $z^2$ are linear combinations of $\gamma_1$ and $\gamma_2$, with bounded factors since $|\hat y_s|\le K^{1/2}$.
+
+\emph{The error terms.} The functional is Lipschitz: $|\Phi_s(f_{\tau_j})-\Phi_s(f_s)|\le C(1+\E[|y_{\tau_j}-\hat y_s|\mid\cF_{\tau_j}]+N_s^{1/2})$, and before $\tau$ the belief has a bounded second moment, so this is at most a constant $C$. Take means, let $j\to\infty$ (monotone convergence on the left, bounded terms on the right), and
+multiply by $\sigma$:
+\[
+ \E\Bigl[\int_s^{\tau}|x|dr\Bigm|\cF_s\Bigr]\ge\lambda(3N_s)^{-1/2}\E[\tau-s\mid\cF_s]-C-C\,\E\Bigl[\int_s^{\tau}\bigl(a|y|+\gamma_1^2+\gamma_2^2\bigr)dr\Bigm|\cF_s\Bigr].
+\]
+Before $\tau$, $M_2$ is at most a constant, so $\gamma_2^2\le C\gamma_2^2/(1+M_2)^2$. By Lemma~[B\,5.103] the last integral, averaged over $s$ and divided by $T$, tends to $0$ as $H\to\infty$, $u\to0$. This is where the motion of mean and variance is paid for.
+
+\emph{Small variances.} On $\{M_2(s)\le K,\,N_s<\zeta\}$ use the test function in the proof of Theorem~[N3.2] with $\Lambda=(2\zeta/w)^{1/2}$. It gives the same inequality for small $\eta'$ with a leading term of at least $\frac12\theta(6\zeta)^{-1/2}\E[\tau-s\mid\cF_s]$ and only the error terms of that proof.
+
+\emph{Average.} Let $t_H(v)=\lambda(3V_H)^{-1/2}(1-\frac{v-V_H}{2V_H})$, the tangent at $V_H$ of the convex function $\lambda(3v)^{-1/2}$. It lies below that function, and it is at most $\frac32\lambda(3v_0)^{-1/2}\le\frac12\theta(6\zeta)^{-1/2}$ if $\zeta$ is small. So in both cases the leading term is at least $t_H(N_s)\,\E[\tau-s\mid\cF_s]$ where $t_H(N_s)\ge0$. Integrate over
+$s\in[0,H-T]$ and divide by $TH$:
+\[
+ \begin{aligned}X_H\ge{}&\frac1H\int_0^{H-T}\E\,t_H(N_s)\,ds\\&-C'\Bigl(\frac1H\int_0^{H-T}\Pp(M_2(s)>K)ds+\frac1H\int_0^{H-T}\Pp(\tau<s+T)ds\Bigr)-\frac CT-o(1),\end{aligned}
+\]
+with $C'=\frac32(3v_0)^{-1/2}$. The first term on the right is $\lambda(3V_H)^{-1/2}$ up to $C'T/H$ and a term that is not negative, because $t_H$ is affine and decreasing in $N$, $\int_0^{H-T}\E N\le HV_H$. The average of $\Pp(M_2>K)$ is at most $B/K$. Let $H\to\infty$, $u\to0$, $T\to\infty$, $K\to\infty$ and, in the first claim, $\lambda\to1$. The other claims follow as in the proof of
+Theorem~[N3.2](ii),(iii) with $\theta=1$: $\frac12z+z^{-1/2}\ge\frac32$ with equality only at $z=1$; the lower bound on $\Pi$ is Theorem~[B\,5.73].
+\end{proof}
+
+The form with test functions of modulus one is a special case.
+
+\begin{lemma}\label{cxf:lem:P}
+Let $\Phi$ be cylindrical with first variation $\varphi_f=\sum h_ig_i$, and let there be numbers $c_f,d_f$, $|c_f|\le C$, such that $\psi_f=\varphi_f'+c_fy+d_f$ satisfies for all $f\in\cPe$
+\begin{equation}\label{cxf:eq:P}
+ |\psi_f|\le1\text{ on the support of }f,\quad \langle\psi_f\rangle=0,\quad \langle\psi_f'\rangle\ge\lambda,\quad \sum h_{ij}\Gamma_{g_i}\Gamma_{g_j}\ge-2A(\gamma_1^2+\gamma_2^2)
+\end{equation}
+for all $x$.
+Then $\Phi$ is a certificate at every level below $\lambda$.
+\end{lemma}
+\begin{proof}
+$\langle|x|\rangle\ge\langle x\psi_f\rangle=\langle\mathring x\psi_f\rangle=\langle\mathring x\varphi_f'\rangle+c_f(1+\gamma_1)$, and $\cL\Phi\ge\langle\varphi_f''\rangle-\langle\mathring x\varphi_f'\rangle-A(\gamma_1^2+\gamma_2^2)$ with $\langle\varphi_f''\rangle=\langle\psi_f'\rangle-c_f$. The sum is at least
+$\lambda+c_f\gamma_1-A(\gamma_1^2+\gamma_2^2)$, and $c_f\gamma_1\ge-A_1\gamma_1^2-C^2/(4A_1)$ with $A_1$ as large as we like.
+\end{proof}
+
+\subsection{What a smooth functional cannot do}
+
+Let $U$ be the uniform law on $[-1,1]$, of variance $\frac13$. It is the only law at which the static bound of Lemma~[B\,5.93] is attained, so it is the critical point. Call a function $\delta\in C_c^\infty(-1,1)$ \emph{admissible} if $\int\delta=\int y\delta=\int y^2\delta=0$.
+Then $U+\varepsilon\delta$ is a law with mean $0$ and variance $\frac13$ for small $|\varepsilon|$.
+
+\begin{theorem}[no smooth functional with test functions of modulus one]\label{cxf:thm:no}
+There is no family of continuous functions $\psi_f$, defined for the laws $f$ on $[-2,2]$ with a bounded density, mean $0$ and variance $\frac13$, such that
+\begin{enumerate}[label=(\alph*)]
+\item $|\psi_f|\le1$ on the support of $f$, $\int\psi_fdf=0$ and $-\int\psi_f\,df'\ge1$, where $f'$ is the derivative as a distribution, applied when $f$ is a step function near its jumps and smooth elsewhere;
+\item $\psi_{f_n}\to\psi_U$ uniformly on $[-2,2]$ if $f_n\to U$ in total variation;
+\item for admissible $\delta$, $\psi_{U+\varepsilon\delta}=\psi_U+\varepsilon\bigl(\partial_y\int K(\cdot,z)\delta(z)dz+c_\delta y+d_\delta\bigr)+o(\varepsilon)$ uniformly on $[-1,1]$, with a symmetric kernel $K$ for which $K,\partial_yK,\partial_zK,\partial_y\partial_zK$ are continuous and $\iint K\delta\delta\ge0$ for admissible $\delta$.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} Near the uniform law the test function must react to a small skewness of the belief. The reaction that is needed is the gradient of a functional that curves the wrong way, so that motion of the belief would help the trader and not hurt her.
+
+\begin{proof}
+\emph{Step 1: $\psi_U$ is the cubic.} At $f=U$ (a) reads $\frac12(\psi_U(1)-\psi_U(-1))\ge1$, so $\psi_U(\pm1)=\pm1$. For admissible $\delta$ and $f=U+\varepsilon\delta$ it reads
+\begin{equation}\label{cxf:eq:one}
+ \tfrac12\bigl(\psi_f(1)-\psi_f(-1)\bigr)-\varepsilon\int\psi_f\delta'\ge1 .
+\end{equation}
+The first term is at most $1$. Divide by $\varepsilon$ and let $\varepsilon\to0$ from both sides: $\int\psi_U\delta'=0$. This holds for all admissible $\delta$, so on $(-1,1)$ the derivative of $\psi_U$ is a quadratic polynomial $\varrho$. As $\psi_U(\pm1)=\pm1$ and $\int\psi_UdU=0$, it is even: $\varrho(y)=\alpha+\beta y^2$ with $\alpha+\frac\beta3=1$.
+As $\psi_U\le1$ on $[-1,1]$, $\varrho(1)\ge0$. Let $0<h<1$ and $\delta=\delta_{\rm in}+1_{[1,1+h]}$ with $\delta_{\rm in}\in C_c^\infty(-1,1)$ such that the moments of order $0,1,2$ of $\delta$ vanish. For small $\varepsilon>0$, (a) at $U+\varepsilon\delta$ gives in the limit
+$\int\varrho\,\delta_{\rm in}+\psi_U(1+h)-\psi_U(1)\ge0$. The second part is at most $0$, because $\psi_f(1+h)\le1$ gives $\psi_U(1+h)\le1$ in the limit, and $\int\varrho\,\delta_{\rm in}=-\int_1^{1+h}\varrho$. Let $h\to0$: $\varrho(1)\le0$. So $\varrho(1)=0$ and $\psi_U(y)=\frac12(3y-y^3)$ on $[-1,1]$.
+
+\emph{Step 2: the reaction.} Let $\delta$ be admissible, $P=\int K(\cdot,z)\delta(z)dz$ and $p=P'+c_\delta y+d_\delta$. From $\psi_{U+\varepsilon\delta}(1)\le1$ for both signs of $\varepsilon$, $p(1)=0$; in the same way $p(-1)=0$. From $\int\psi_fdf=0$ and Step~1,
+\[
+ \tfrac12\int_{-1}^1p\,dy=-\int\psi_U\delta=\tfrac12\int y^3\delta .
+\]
+For $G\in C^1[-1,1]$ let $\ell(G)=\frac12(G'(1)+G'(-1))-\frac12(G(1)-G(-1))$. It vanishes for $1,y,y^2$, and $\ell(y^3)=2$. Applied to $P$, which differs from a primitive of $p$ by a polynomial of degree two,
+\[
+ \ell(P)=0-\tfrac12\int_{-1}^1p\,dy=-\tfrac12\int y^3\delta .
+\]
+
+\emph{Step 3: the contradiction.} There are admissible $\delta_n$ with $\int G\delta_n\to\ell(G)$ for $G\in C^1[-1,1]$, uniformly on compact subsets of $C^1$: approximate the derivatives and values at $\pm1$ by smooth functions supported near $\pm1$ inside the interval, and correct the three moments by a multiple, tending to zero, of three fixed functions. By the continuity of $K$ and its derivatives
+\[
+ \lim_n\iint K\delta_n\delta_n=\lim_m\lim_n\iint K(y,z)\delta_n(y)\delta_m(z)\,dy\,dz=\lim_m\Bigl(-\tfrac12\int y^3\delta_m\Bigr)=-\tfrac12\,\ell(y^3)=-1 .
+\]
+This contradicts $\iint K\delta_n\delta_n\ge0$.
+\end{proof}
+
+\begin{note}[what remains]\label{cxf:rem:left}
+The theorem excludes \eqref{cxf:eq:P} with $\lambda=1$ for one functional that is smooth at $U$. It does not exclude levels $\lambda<1$ arbitrarily close to $1$; we expect that such functionals would have to become less and less smooth at $U$. It does not exclude \eqref{cxf:eq:H} either. There the modulus of $\psi_f$ may exceed one by a small amount $\varepsilon$, because an order that uses the excess moves the belief, and
+the It\^o term, which \eqref{cxf:eq:P} throws away, charges for that. Both are of order $\varepsilon^2$. This is a formal comparison. It suggests that \eqref{cxf:eq:H} is the condition to work with, and not the form in Remark~[N3.3].
+\end{note}
+
+\subsection{Freezing more moments}
+
+Lemma~[B\,5.103] freezes two moments. If $m$ moments are frozen, one can choose one test function for each vector of moments. Let $\theta(\mu)$ be the supremum of the $\lambda$ for which some $C^1$ function $\psi$ with a bounded derivative has $\int\psi'df\ge\lambda$ and $\sup|\psi-\int\psi df|\le1$ for all laws $f$ with moments
+$\mu=(0,\frac13,\mu_3,\dots,\mu_m)$. Let $\theta_2$ be the value for $m=2$.
+
+\begin{proposition}[tails undo the gain]\label{cxf:prop:tails}
+For every $m\ge3$, $\inf_\mu\theta(\mu)=\theta_2$, where $\mu$ ranges over the moment vectors of laws with bounded support. For $m=3$ the proof gives $\theta(0,\frac13,0)=\theta_2$.
+\end{proposition}
+\begin{proof}
+More moments leave fewer laws, so $\theta(\mu)\ge\theta_2$. Fix $A<\infty$ and let $\mathcal K_A$ be the set of laws on $[-A,A]$ with mean $0$ and variance $\frac13$. We show that there are vectors $\mu^R$ such that for large $R$ every $f\in\mathcal K_A$ is close, in the sense stated below, to a law $f^R$ with moments $\mu^R$. Let $\pi$ be the uniform
+law on $[-2,-1]\cup[1,2]$. Its moments of order $0,\dots,m$ are an interior point of the cone of moment vectors of positive measures on this set. So there is $r>0$ such that every vector within $r$ of it belongs to a positive measure there, which can be taken of the form $\pi$ plus a combination of fixed smooth functions, so with a density of bounded variation. Scale by $R$ and multiply by $R^{-5/2}$: the vector $c^R$ with
+$c^R_k=R^{k-5/2}\int y^kd\pi$ can be changed by any amounts of size at most $rR^{k-5/2}$ in the components $k$. For $k\ge3$ these amounts tend to infinity, while $c_0^R,c_2^R\to0$ and $c_1^R=0$. Given $f$, let $\tilde f=(1-c_0^R)$ times the image of $f$ under the dilation that makes the second moment equal to $\frac13-c_2^R$. The moments of $\tilde f$ of
+order $3,\dots,m$ are bounded by a constant $C_A$. Let $\mu^R_k=c_k^R$ for $k\ge3$. For large $R$ there is a positive measure on $R\le|y|\le2R$ with moments $c_k^R$ for $k\le2$ and $c_k^R-\int y^kd\tilde f$ for $k\ge3$. Call it $\tau$. Added to $\tilde f$ it gives $f^R$. The mass of $\tau$ tends to $0$,
+and so does the total variation of its density, uniformly in $f\in\mathcal K_A$.
+
+Suppose now that $\theta(\mu^R)>\lambda>\theta_2$ for large $R$, with functions $\psi_R$. Then $|\psi_R|\le2$ after subtracting a constant. Let $\rho_\epsilon$ be a fixed smooth even density on $[-1,1]$ with variance $\epsilon^2$ and with $\int|\rho_\epsilon'|+\int|\rho_\epsilon''|<\infty$, and let $s=(1-3\epsilon^2)^{1/2}$. For $f\in\mathcal K_A$ let $f_s$ be its image under
+$y\mapsto sy$. Then $g=f_s*\rho_\epsilon$ is in $\mathcal K_{A+1}$, exactly, and has a smooth density. Apply the construction above to $g$, with $A+1$ in place of $A$: $\int\psi_R'dg^R\ge\lambda$ and $|\psi_R-\int\psi_Rdg^R|\le1$. For fixed $\epsilon$ the densities of $g$ and of its dilation, whose factor tends to $1$, differ by a function whose integral and total
+variation tend to $0$ as $R\to\infty$, uniformly in $f$. As $|\psi_R|\le2$, an integration by parts gives $\int\psi_R'dg\ge\lambda-o(1)$ and $\int\psi_Rdg^R=\int\psi_Rdg+o(1)$. With $\chi_R=\psi_R*\rho_\epsilon$ this says
+$\int\chi_R'df_s\ge\lambda-o(1)$ and $|\psi_R-\int\chi_Rdf_s|\le1+o(1)$, and so $|\chi_R-\int\chi_Rdf_s|\le1+o(1)$.
+
+For fixed $\epsilon$ the first two derivatives of $\chi_R$ are bounded uniformly in $R$. Along a subsequence $\chi_R\to\chi$ in $C^1$ on compact sets, and $\int\chi'df_s\ge\lambda$, $|\chi-\int\chi df_s|\le1$ for all $f\in\mathcal K_A$. Taking a diagonal sequence we may assume this for all $A$. Laws of bounded support approximate all laws with mean $0$ and variance $\frac13$ weakly, so it
+holds for all of these. Put $\tilde\chi(y)=\chi(sy)$. Then $\int\tilde\chi'df=s\int\chi'df_s\ge s\lambda$ and $|\tilde\chi-\int\tilde\chi df|\le1$ for all laws $f$ with mean $0$ and variance $\frac13$. So $\theta_2\ge s\lambda$, and $\epsilon\to0$ gives $\theta_2\ge\lambda$, a contradiction.
+\end{proof}
+
+\begin{numres}[frozen moments]\label{cxf:num:mom}
+Floating point linear programs on a grid. At the moments of the uniform law $\theta(\mu)$ is $0.872$, $0.994$ and $1.000$ for $m=2,4,5$. In a small random search (mixtures of four smeared atoms on $[-3.2,3.2]$, twelve starts for each $m$) the least value was $0.991$ for $m=4$, $0.9985$ for $m=5$ and $1.000$ for $m=6$. This suggests that with a bounded range the constant tends to $1$ quickly, in line with Theorem~[B\,5.96].
+For $m=3$ the value at $\mu_3=0$ falls from $0.939$ to $0.899$ when the grid is widened from $[-3.2,3.2]$ to $[-6.4,6.4]$, and for $m=4$, $\mu_3=0$ it falls from $0.994$ to $0.960$ when $\mu_4$ grows from $0.20$ to $1.6$; at $\mu_4=4.1$ it is $1.06$, because on this grid the tail that carries $\mu_4$ takes a large part of the variance. This is the effect of Proposition~\ref{cxf:prop:tails}. A search is not a proof of a minimum.
+\end{numres}
+
+\subsection{Near the uniform law, and a search for better profiles}
+
+\begin{numres}[second order at the uniform law]\label{cxf:num:loc}
+Formal calculation, checked in floating point. Let the trader send orders only at $1+e_1$ and $-1-e_2$, and let $d_n$ be the deviation of the $n$-th moment from that of $U$. With $\alpha=e_1+e_2$, $\beta=e_1-e_2$ the volume is, to second order and apart from terms that are total drifts, $1+\frac38(\alpha^2+\beta^2)+\frac34\beta d_3$. It is below $1$ for $\beta$ between $-2d_3$ and $0$: a forecast does help
+at a skewed belief. But then $\gamma_4=\frac45\beta-4d_3\ne0$, so the fourth moment moves. With $\Phi=\langle\Psi\rangle+\frac12\sum_{n\ge4}K_nd_n^2$ the quadratic form in \eqref{cxf:eq:H}, cut off after the moments up to order $n_0$, is positive definite on orders of this form for suitable $K_n>0$; we found such coefficients for each $n_0\le8$. From $n_0=9$ on the numerical search was
+inconclusive. Section~\ref{so:sec} solves the problem for all orders at once, with a functional that is not diagonal in the moments.
+\end{numres}
+
+\begin{numres}[search]\label{cxf:num:search}
+Floating point. The public filter was simulated without mean reversion for $18$ rules: bands around the public mean whose two edges shift by $\pm\kappa m$, $m=\E[\psi_U\mid\cF]$, with $\kappa\in\{-1,-\frac12,0,\frac12,1,2\}$, without and with two kinds of short bursts that reveal the shape of the belief ($48$ paths of length $26$ each, common noise). The static bound for
+$\langle|x|\rangle(3V)^{1/2}$ is $1$. The least value was $0.9985$, with standard error $0.0024$, at $\kappa=2$ without bursts; the public mean moved there with $\langle\gamma_1^2\rangle=0.024$, which a nearly optimal profile cannot afford. All rules with bursts were above $1.14$. No rule is below the bound by more than one standard error. The error of the discretisation was not estimated; the rule $\kappa=0$ without bursts, whose exact value is $1$, gives $1.0072$. An earlier run with mean reversion was too noisy to decide: its least value was $0.970$, and no rule had a loss below that of $\kappa=0$ by more than $1.2$ standard errors. The class is small, and this is weak evidence only.
+\end{numres}
+
+\begin{note}[two states and the Gaussian game]\label{cxf:rem:two}
+The first-order gain of Theorem~[N3.6](ii) has no direct analogue here. There every belief is skewed and a stationary belief can stay so. Here a forecast saves charges only at a skewed belief, and the saving moves higher moments, which have no force that brings them back except far in the tails. A better profile would need a belief that keeps moving
+and whose higher moments, in units of $L$, are not bounded by a fixed sequence as in Corollary~[B\,5.97] when $u\to0$. We have neither constructed one nor excluded it.
+\end{note}
+
+\Use The first theorem turns an open question about all strategies into a search for one function of a belief. The second says where not to look: a function that is smooth at the critical belief, with test functions that never exceed one, cannot give the full constant. Both belong to the part of \Found\ on concealment (part N3).
+
+\subsection{Near the critical belief}\label{so:sec}
+
+The static bound is attained at the uniform law $U$ on $[-1,1]$, so there the certificate inequality \eqref{cxf:eq:H} has no room. This section solves it there at the level $1$ itself. One explicit functional satisfies the full inequality for all beliefs supported in $[-\frac32,\frac32]$ with mean $0$ and variance $\frac13$ in a small neighbourhood of $U$, whose size we do not compute, and for all orders.
+So at such a belief any momentary saving in charges is matched by an expected increase of $\Phi$, up to the terms in $\gamma_1$ and $\gamma_2$. This is not yet a statement about profiles: with bounded orders the noise carries the belief out of $[-\frac32,\frac32]$ at once. Beliefs far from $U$, unbounded tails and a moving mean and variance are not covered, so this is not yet a certificate in the sense of Definition~\ref{cxf:def}.
+
+Let $I=[-\frac32,\frac32]$. For a law $f$ on $I$ put $\delta=f-U$, $\delta(g)=\int g\,d\delta$, $d_n=\delta(y^n)$, and let $\mathrm{dist}(f,U)$ be the supremum of $|\delta(g)|$ over $g$ with $\|g\|_{C^2(I)}\le1$. For $\lambda\in\mathbb C$ let
+\[
+ g_\lambda(y)=e^{\lambda y}-1-\lambda y-\tfrac12\lambda^2y^2,\qquad D_\lambda=\delta(g_\lambda).
+\]
+Let $\Lambda$ be the union of the four rays $\arg\lambda\in\{\pm\frac\pi4,\pm\frac{3\pi}4\}$, with the measure $\nu(d\lambda)=|\lambda|^{-4}e^{-5|\lambda|}\,d|\lambda|$ on each. For $K_3,\tau>0$ let
+\begin{equation}\label{so:eq:Phi}
+ \Phi(f)=\int\tfrac12\bigl(3\tfrac{y^2}2-\tfrac{y^4}4\bigr)df+\tfrac12K_3d_3^2+\tfrac12d_4^2+\tfrac\tau2\int_\Lambda|D_\lambda|^2\nu(d\lambda).
+\end{equation}
+Since $\|g_\lambda\|_{C^2(I)}\le C|\lambda|^3e^{2|\lambda|}$, the integral converges, and the quadratic part is $\frac12\iint K\,d\delta\,d\delta$ with a smooth positive semidefinite kernel. $\cL\Phi$ is defined as in Section~\ref{ke:sec:belief}, with an integral over $\lambda$ in place of the sum; on $I$ no bound on test functions at infinity is needed.
+
+\begin{theorem}[the inequality at level $1$ near the uniform law]\label{so:thm:loc}
+There are $K_3,\tau,A,\rho>0$ such that for every law $f$ on $I$ with mean $0$, variance $\frac13$ and $\mathrm{dist}(f,U)\le\rho$, and every order $x$ with $\langle x^2\rangle<\infty$,
+\[
+ \langle|x|\rangle+\cL\Phi(f,x)+A(\gamma_1^2+\gamma_2^2)\ \ge\ 1 .
+\]
+\end{theorem}
+
+\emph{In plain words.} Suppose that the belief is almost uniform, has bounded support, and keeps its mean and variance. If the market can forecast some orders, the trader may save charges for a moment. The theorem says that this moves the higher moments of the belief, and that a fixed function of the belief rises by at least as much as she saves. It says nothing about beliefs far from the uniform one.
+
+\begin{proof}
+$C$ denotes constants that depend on nothing, $C_*$ constants that may depend on $K_3$ and $\tau$. Let $\psi(y)=\frac12(3y-y^3)$, so the linear part of $\Phi$ is $\langle\Psi\rangle$ with $\Psi'=\psi$. On $I$,
+\[
+ 1-\psi=\tfrac12(1-y)^2(2+y)\ge\tfrac14(1-y)^2,\qquad 1+\psi=\tfrac12(1+y)^2(2-y)\ge\tfrac14(1+y)^2 .
+\]
+
+\emph{Step 1: coordinates.} Let $X^\pm=x^\pm f$, $P=X^+(1)$, $N=X^-(1)$, $m=\langle x\rangle=P-N$, $S=P+N$, and
+\[
+ J=\int(1-\psi)dX^++\int(1+\psi)dX^-,
+\]
+\[
+ p=\int(y-1)dX^+,\quad q=-\int(y+1)dX^-,\quad\alpha=2(p+q),\quad\beta=2(p-q).
+\]
+The numbers $p,q$ measure how far beyond $\pm1$ the orders are sent. By Taylor's formula at $1$ and at $-1$, for $g\in C^2(I)$,
+\[
+ \langle gx\rangle=Pg(1)-Ng(-1)+pg'(1)+qg'(-1)+r_g,\qquad|r_g|\le2\|g\|_{C^2}J .
+\]
+For $g=y$ this gives $S=1+\gamma_1-\frac12\alpha$, and for $g=y^2$, with $r=r_{y^2}$, $|r|\le4J$, it gives $m=-\frac32\beta+\frac32(\gamma_2-r)$. Insert both, and $f=U+\delta$, in $\Gamma_g=\langle gx\rangle-m\langle g\rangle-\langle g'\rangle$. With
+\[
+ \ell(g)=\tfrac12\bigl(g'(1)+g'(-1)\bigr)-\tfrac12\bigl(g(1)-g(-1)\bigr),\ \
+ \kappa(g)=\tfrac14\bigl(g'(1)-g'(-1)\bigr)-\tfrac34\bigl(g(1)+g(-1)\bigr)+\tfrac32U(g)
+\]
+the result is
+\begin{equation}\label{so:eq:Gam}
+ \Gamma_g=\tfrac12\alpha\,\ell(g)+\beta\,\kappa(g)-\delta(g')+R_g,\qquad|R_g|\le C\|g\|_{C^2}\bigl(G+J+\rho|m|\bigr),\quad G=|\gamma_1|+|\gamma_2| .
+\end{equation}
+By Cauchy--Schwarz $p^2\le P\int(1-y)^2dX^+$ and $q^2\le N\int(1+y)^2dX^-$, so
+\begin{equation}\label{so:eq:ab}
+ \alpha^2+\beta^2=8(p^2+q^2)\le32\,SJ .
+\end{equation}
+
+\emph{Step 2: the left side.} As $\langle g''-g'\mathring x\rangle=-\Gamma_{g'}$, and $\langle\psi'\rangle=1$, $\langle\psi\rangle=-\frac12d_3$,
+\[
+ \langle|x|\rangle+\cL\langle\Psi\rangle=1+J-\tfrac12md_3 .
+\]
+This is exact. Let $T$ be the left side of the claim minus $1$. From $g_\lambda'=\lambda g_\lambda+\frac12\lambda^3y^2$ we get $\Gamma_{g_\lambda'}=\lambda\Gamma_\lambda+\frac12\lambda^3\gamma_2$, where $\Gamma_\lambda=\Gamma_{g_\lambda}$. So
+\begin{align}\label{so:eq:T}
+ T={}&J-\tfrac12md_3+K_3\bigl(-3d_3\gamma_2+\tfrac12\Gamma_{y^3}^2\bigr)+\bigl(-4d_4\Gamma_{y^3}+\tfrac12\Gamma_{y^4}^2\bigr)\\
+ &+\tau\int_\Lambda\Bigl(\tfrac12|\Gamma_\lambda|^2-\operatorname{Re}\bigl(\overline{D_\lambda}\lambda\Gamma_\lambda\bigr)-\tfrac12\gamma_2\operatorname{Re}\bigl(\overline{D_\lambda}\lambda^3\bigr)\Bigr)\nu(d\lambda)+A(\gamma_1^2+\gamma_2^2).\notag
+\end{align}
+By \eqref{so:eq:Gam}, since $\ell(y^3)=2$, $\kappa(y^4)=\frac45$, $\delta$ vanishes on polynomials of degree two, and $\delta(g_\lambda')=\lambda D_\lambda$,
+\[
+ \Gamma_{y^3}=\alpha+R_{y^3},\qquad\Gamma_{y^4}=\tfrac45\beta-4d_3+R_{y^4},\qquad\Gamma_\lambda=\sigma_\lambda-\lambda D_\lambda,\quad\sigma_\lambda=\tfrac12\alpha\ell(g_\lambda)+\beta\kappa(g_\lambda)+R_{g_\lambda}.
+\]
+
+\emph{Step 3: the exponential moments.} On $\Lambda$ the real part of $\lambda^2$ is $0$. So
+\begin{equation}\label{so:eq:ray}
+ \tfrac12|\Gamma_\lambda|^2-\operatorname{Re}(\overline{D_\lambda}\lambda\Gamma_\lambda)=\tfrac12|\lambda D_\lambda|^2+\tfrac12|\sigma_\lambda|^2-\operatorname{Re}(\overline{\lambda D_\lambda}\sigma_\lambda)-\operatorname{Re}(\overline{D_\lambda}\lambda\sigma_\lambda)\ge\tfrac14|\lambda D_\lambda|^2-\tfrac72|\sigma_\lambda|^2 .
+\end{equation}
+These squares control $d_4$:
+\begin{equation}\label{so:eq:d4}
+ d_4^2\le C\int_\Lambda|\lambda D_\lambda|^2\nu(d\lambda).
+\end{equation}
+For the proof let $Q$ be the closed square whose sides lie on the lines $\operatorname{Re}(\lambda w)=10|\lambda|$, $\lambda$ on one of the four rays. For $y\in I$ Cauchy's formula gives $y^4=\frac1{2\pi i}\oint_{\partial Q}\frac{w^4}{w-y}dw$. On the side that belongs to the ray of direction $e^{i\vartheta}$, $\operatorname{Re}(e^{i\vartheta}(w-y))\ge10-\frac32$,
+so $\frac1{w-y}=\int_0^\infty e^{-te^{i\vartheta}(w-y)}e^{i\vartheta}dt$. Hence $y^4=\int_\Lambda\varphi(\lambda)e^{\lambda y}d|\lambda|$ on $I$ with $|\varphi(\lambda)|\le Ce^{-10|\lambda|}$. As $\delta$ kills polynomials of degree two, $d_4=\int_\Lambda\varphi D_\lambda d|\lambda|$, and \eqref{so:eq:d4} is the Cauchy--Schwarz inequality, because
+$\int_0^\infty e^{-20t}\,t^{-2}\,t^4e^{5t}dt<\infty$.
+
+\emph{Step 4: small controls.} Let $J\le j_0\le1$ and $G\le1$. Then $S\le2+\frac12|\alpha|$ and \eqref{so:eq:ab} bound $|\alpha|,|\beta|,S$ by $C$, and $|m|\le C(|\beta|+G+J)$. So all $R_g$ satisfy
+\begin{equation}\label{so:eq:R}
+ |R_g|^2\le C\|g\|_{C^2}^2(G^2+j_0J+\rho^2\beta^2).
+\end{equation}
+(a) \emph{Odd part.} We have $-\frac12md_3=\frac34\beta d_3-\frac34(\gamma_2-r)d_3$. With $t=\frac45\beta-4d_3$, $\beta d_3=\frac15\beta^2-\frac14\beta t$, so
+\[
+ \tfrac34\beta d_3+\tfrac14t^2=\tfrac3{20}\beta^2-\tfrac3{16}\beta t+\tfrac14t^2\ge\tfrac1{10}\beta^2+\tfrac1{20}t^2\ge c_1(\beta^2+d_3^2),\qquad c_1>0 .
+\]
+And $\frac12\Gamma_{y^4}^2\ge\frac14t^2-\frac12R_{y^4}^2$.
+(b) \emph{Exponential moments.} By \eqref{so:eq:ray}, \eqref{so:eq:d4} and $|\sigma_\lambda|\le C\|g_\lambda\|_{C^2}(|\alpha|+|\beta|)+|R_{g_\lambda}|$, the $\tau$-term of \eqref{so:eq:T} is at least
+$c_2\tau d_4^2-C\tau(\alpha^2+\beta^2+G^2+j_0J)$. Fix $\tau\le1$ with $C\tau\le\frac14c_1$.
+(c) \emph{Even part.} $-4d_4\Gamma_{y^3}\ge-\frac12c_2\tau d_4^2-\frac{16}{c_2\tau}(\alpha^2+R_{y^3}^2)$ and $\frac12K_3\Gamma_{y^3}^2\ge\frac14K_3\alpha^2-\frac12K_3R_{y^3}^2$. Fix $K_3$ with $\frac14K_3\ge\frac{16}{c_2\tau}+c_1$.
+(d) \emph{The rest.} $|3K_3d_3\gamma_2|+\frac34|\gamma_2d_3|\le\frac14c_1d_3^2+C_*\gamma_2^2$ and $\frac34|rd_3|\le C\rho J$. Together, with \eqref{so:eq:R},
+\[
+ T\ge J(1-C_*j_0-C\rho)+(\tfrac12c_1-C_*\rho^2)\beta^2+\tfrac12c_1d_3^2+\tfrac12c_1\alpha^2+\tfrac12c_2\tau d_4^2+(\tfrac12A-C_*)G^2 .
+\]
+Fix $j_0$ with $C_*j_0\le\frac14$. Then $T\ge0$ for all small $\rho$ and all large $A$.
+
+\emph{Step 5: large controls.} Let $J>j_0$ or $G>1$, with $K_3,\tau,j_0$ fixed. All $|d_n|$, $n\le4$, are at most $C\rho$, and $|D_\lambda|\le\rho\|g_\lambda\|_{C^2}$. Completing squares in $\Gamma_{y^3}$ and $\Gamma_\lambda$, and dropping $\Gamma_{y^4}^2$, we see from \eqref{so:eq:T} that
+\[
+ T\ge J-C\rho|m|-C_*\rho^2-C_*G^2+\tfrac12AG^2 .
+\]
+By \eqref{so:eq:ab} and $S\le1+G+\frac12|\alpha|$, $|\alpha|+|\beta|\le C(1+G+J)$, so $|m|\le C(1+G+J)$. Hence $T\ge J(1-C\rho)-C_*\rho+(\frac12A-C_*)G^2$. For $A$ large and then $\rho$ small this is positive if $J>j_0$, and also if $G>1$.
+\end{proof}
+
+\begin{corollary}[the second-order problem]\label{so:cor:quad}
+For $\tau$ small and $K_3$ large, depending on $\tau$, the quadratic form of the second-order problem in Computed result~\ref{cxf:num:loc},
+\[
+ \tfrac38(\alpha^2+\beta^2)+\tfrac34\beta d_3+\cL_2 ,
+\]
+with $\cL_2$ the It\^o generator of the quadratic part of $\Phi$ in the variables $\alpha,\beta,\delta$ (that is, the terms with $K_3$, with $d_4$ and with $\tau$ in \eqref{so:eq:T}, taken at $R=0$ and $\gamma_1=\gamma_2=0$), is at least $c\bigl(\alpha^2+\beta^2+d_3^2+d_4^2+\int_\Lambda|\lambda D_\lambda|^2d\nu\bigr)$ with $c>0$, for all $\alpha,\beta\in\mathbb R$ and all distributions $\delta$ on $I$ that vanish on polynomials of degree two.
+\end{corollary}
+\begin{proof}
+Steps 3 and 4(a)--(c) with $R=0$. In Step~4(b) use half of the integral for $d_4$ and keep the other half. If the integral vanishes, the entire function $\lambda\mapsto D_\lambda$ is zero, so $\delta=0$. The form is therefore strictly positive unless $\alpha=\beta=0$ and $\delta=0$. They use only the finitely many moments and the numbers $D_\lambda$ of $\delta$. For a distribution of finite order $D_\lambda$ grows at most like a power of $|\lambda|$ times $e^{3|\lambda|/2}$, and is $O(|\lambda|^3)$ at $0$, so all integrals converge.
+\end{proof}
+
+\begin{proposition}[no polynomial works]\label{so:prop:poly}
+Let the quadratic part of $\Phi$ be $\frac12\sum_{3\le i,j\le n}K_{ij}d_id_j$ with a positive semidefinite matrix. Then the form of Corollary~\ref{so:cor:quad} takes negative values.
+\end{proposition}
+\begin{proof}
+Let the form be nonnegative and let $n$ be the largest index with $K_{nn}\ne0$; then $K_{ij}=0$ if $i>n$ or $j>n$. In the second-order dynamics $d_i$ has the drift $-i\Gamma_{y^{i-1}}$ and the coefficient $\Gamma_{y^i}=\frac12\alpha\ell(y^i)+\beta\kappa(y^i)-id_{i-1}$. So $d_n^2$ does not occur in the form, and all its cross terms vanish. If $n\ge5$, the coefficient of $d_nd_{n-2}$ is
+$n(n-1)K_{nn}\ne0$, since $d_n$ occurs only through $d_n\sum_jK_{nj}(-j\Gamma_{y^{j-1}})$. If $n=4$, the coefficient of $d_4\alpha$ is $-4K_{44}\ne0$. So $n=3$ or $K=0$, and at $\alpha=0$ the form is $\frac38\beta^2+\frac34\beta d_3$, which takes negative values.
+\end{proof}
+
+So no functional with the linear part of \eqref{so:eq:Phi} and a positive semidefinite quadratic part in finitely many moments solves the second-order problem, which fits the inconclusive search in Computed result~\ref{cxf:num:loc}. The exponents of $\Lambda$ matter: a term $|D_\lambda|^2$ alone, at $\alpha=\beta=0$, has the generator $(2\operatorname{Re}\lambda^2+|\lambda|^2)|D_\lambda|^2$, which is positive only for $|\arg(\pm\lambda)|<\frac\pi3$, and the exponentials on one line through $0$ do not represent $y^4$ on an interval.
+
+\begin{numres}[check]\label{so:num}
+With $K_3=10^6$ and $\tau=1$ the form of Corollary~\ref{so:cor:quad}, restricted to $d_3,\dots,d_N$, is positive definite for $N=8,16,30$ ($120$ digits, not interval arithmetic). The least constant in \eqref{so:eq:d4} is $1.98\cdot10^4$, $2.34\cdot10^4$, $2.42\cdot10^4$ for $N=8,20,30$. The left side of Theorem~\ref{so:thm:loc} was also computed from its definition, with $K_3=10^7$, $\tau=1$, $A=10^9$, for $300$ random pairs of a belief at distance of order $10^{-3}$ to $10^{-5}$ from $U$, all with polynomial densities on $[-1,1]$,
+and an order concentrated at finitely many points, including the orders that gain most at the current belief and very large orders. It was above $1$ in all of them. Beliefs with mass outside $[-1,1]$ were not tested, and the proof does not show that these values of $K_3$, $\tau$ and $A$ are admissible. The theorem does not rest on these computations.
+\end{numres}
+
+\begin{note}[relation to Theorem~\ref{cxf:thm:no}]\label{so:rem:no}
+There is no contradiction. The derivative of the first variation of \eqref{so:eq:Phi} may exceed one in modulus near $\pm1$ when $f\ne U$. The inequality holds because the It\^o term pays for the excess.
+\end{note}
+
+\begin{note}[what is missing for the constant $1$]\label{so:rem:miss}
+Three things. First, tails: $\Phi$ uses moments that need bounded support, and small masses far out change them. Second, small deviations of mean and variance from $0$ and $\frac13$: at such beliefs the level $1$ must be lowered slightly. Third, beliefs at a positive distance from $U$. For a single belief $f\ne U$ that is kept fixed there is room, because the static bound is then strict, but one functional has to serve all of them.
+\end{note}
+
+\Use Near the critical belief there is no room at all, so this was where the way could most easily have failed. It does not fail there for beliefs with a bounded range.
+
+\subsection{Who does better must keep the belief skewed}\label{nb:sec}
+
+Let $\Fc$ be the best surplus of a trader whose orders cannot be forecast, $\Fc=\cz(1-(\frac32+o(1))u)$. This section shows what a profile with a larger surplus must look like. If it beats $\Fc$ by a fixed share of the loss, then for a positive expected share of the time the public belief about the reference error is skewed by a fixed amount.
+In particular it stays at a fixed distance from the uniform law for a positive share of the time. No condition on tails is needed, and the slow motion of the public mean and variance is included. Whether such a profile exists remains open.
+
+The proof does not use Section~\ref{so:sec}. Near the uniform law one test function is almost enough, because its mean under the belief is almost zero. The difficulty is a trader who sends most of her orders in short bursts, during which the belief is far from uniform. A small convex functional of the Fourier coefficients of the belief makes such bursts useless.
+
+\subsubsection*{One periodic test function}
+
+Units and notation are those of Section~\ref{ke:sec:belief}. Fix an odd function $\psi\in C^2(\mathbb R)$ of period $6$ with $\psi(y)=\frac12(3y-y^3)$ for $|y|\le\frac98$, decreasing on $[\frac98,3]$ with $\psi'\ge\frac32(1-y^2)$ there, and $\psi(3)=0$, odd about the point $3$. It exists: the cubic falls from $\frac98$ to $3$ by more than $\psi(\frac98)$, so a slower descent to $0$ is possible. Then
+\begin{equation}\label{nb:eq:psi}
+ |\psi|\le1,\qquad \psi'(y)\ge\tfrac32(1-y^2)\quad\text{for all }y\in\mathbb R,\qquad \int\psi\,dU=0 .
+\end{equation}
+The second inequality holds with equality for $|y|\le\frac98$. For $3\le y\le\frac{39}8$ the slope is $\psi'(6-y)\ge\frac32(1-9)=-12\ge\frac32(1-y^2)$, and the same bound $-12$ holds for all larger $|y|$. For a law $f$ let $b(f)=|\int\psi\,df|$. It is zero for laws symmetric about $0$, and $b(f)\le\|\psi\|_{C^2}\,\mathrm{dist}(f,U)$, where the distance is taken over test functions with
+$\|g\|_{C^2(\mathbb R)}\le1$.
+
+\begin{theorem}[a functional that is bounded below for all orders]\label{nb:thm:cert}
+For every $\varepsilon\in(0,\frac14]$ and $\beta\in[0,1]$ there are $C_\varepsilon$, which does not depend on $\beta$, and a functional
+\[
+ \Phi(f)=\sum_{k=1}^n\Bigl(a_k\int\cos\omega_ky\,df+\tfrac w2\Bigl|\int e^{i\omega_ky}df\Bigr|^2\Bigr),\qquad\omega_k=\tfrac{\pi k}3,\quad w>0,
+\]
+such that for every law $f$ with a finite second moment and every order $x$ with $\langle x^2\rangle<\infty$
+\begin{align*}
+ \langle|x|\rangle+\cL\Phi(f,x)&\ge\frac1{1+\beta}-5\varepsilon&&\text{if }b(f)\le\beta\text{ and }\langle y^2\rangle\le\tfrac13+\varepsilon,\\
+ \langle|x|\rangle+\cL\Phi(f,x)&\ge-C_\varepsilon&&\text{always}.
+\end{align*}
+\end{theorem}
+\begin{proof}
+The Fej\'er means of $\psi$ are bounded by one in modulus, and they and their derivatives converge uniformly. So there is $\psi_\varepsilon=\sum_{k\le n}c_k\sin\omega_ky$ with $|\psi_\varepsilon|\le1$, $|\psi_\varepsilon-\psi|\le\varepsilon$ and $|\psi_\varepsilon'-\psi'|\le\varepsilon$ on $\mathbb R$. Put
+\[
+ \theta_0=\frac1{1+\beta+\varepsilon},\qquad a_k=-\theta_0\frac{c_k}{\omega_k},\qquad w=\varepsilon\Bigl(\sum_{k\le n}\omega_k^2\Bigr)^{-1},\qquad C_\varepsilon=\varepsilon+\frac1w\sum_{k\le n}c_k^2 .
+\]
+The linear part of $\Phi$ is $\theta_0\langle\Psi_\varepsilon\rangle$ with $\Psi_\varepsilon'=\psi_\varepsilon$. As $\langle g''-g'\mathring x\rangle=-\Gamma_{g'}$, it contributes $-\theta_0\Gamma_{\psi_\varepsilon}$ to $\cL\Phi$.
+
+Let $F_k=\langle e^{i\omega_ky}\rangle$ and $\Gamma_k=\Gamma_g$ for $g=e^{i\omega_ky}$. For this $g$, $g'=i\omega_kg$, so the drift of $F_k$ is $-i\omega_k\Gamma_k$. As $|F_k|\le1$,
+\begin{equation}\label{nb:eq:sq}
+ \cL\bigl(\tfrac12|F_k|^2\bigr)=\tfrac12|\Gamma_k|^2+\operatorname{Re}\bigl(\overline{F_k}(-i\omega_k\Gamma_k)\bigr)\ge\tfrac14|\Gamma_k|^2-\omega_k^2 .
+\end{equation}
+With the choice of $w$,
+\[
+ \langle|x|\rangle+\cL\Phi\ge\langle|x|\rangle-\theta_0\Gamma_{\psi_\varepsilon}+\tfrac w4\sum_{k\le n}|\Gamma_k|^2-\varepsilon .
+\]
+\emph{Second claim.} $\Gamma_{\psi_\varepsilon}=\sum c_k\operatorname{Im}\Gamma_k$ and $\theta_0\le1$, and $|c_k||\Gamma_k|\le\frac w4|\Gamma_k|^2+c_k^2/w$. The term $\langle|x|\rangle$ is not even needed.
+
+\emph{First claim.} $\Gamma_{\psi_\varepsilon}=\langle x(\psi_\varepsilon-\langle\psi_\varepsilon\rangle)\rangle-\langle\psi_\varepsilon'\rangle\le(1+\beta+\varepsilon)\langle|x|\rangle-\langle\psi_\varepsilon'\rangle$. By \eqref{nb:eq:psi}
+$\langle\psi_\varepsilon'\rangle\ge\frac32(1-\langle y^2\rangle)-\varepsilon\ge1-\frac52\varepsilon$. So the left side is at least $\theta_0(1-\frac52\varepsilon)-\varepsilon$, and $\theta_0\ge\frac1{1+\beta}-\varepsilon$.
+\end{proof}
+
+The second line is the point. A linear functional alone gives a lower bound only in terms of the volume $\langle|x|\rangle$ sent while the belief is skewed, and that volume need not be small when the time is short. Here the bound depends on the time only.
+
+\subsubsection*{Profiles}
+
+For a profile let $\hat y_r$ and $N_r$ be the public mean and variance of the reference error, $z_r=(y_r-\hat y_r)/(3N_r)^{1/2}$, and
+\[
+ b_r=\bigl|\E[\psi(z_r)\mid\cF_r]\bigr|,\qquad S_H(\beta)=\frac1H\int_0^H\Pp(b_r>\beta)\,dr .
+\]
+So $S_H(\beta)$ is the expected share of time in which the belief, brought to mean $0$ and variance $\frac13$, has a skewness above $\beta$, measured by $\psi$. (Almost surely $N_r>0$ for almost all $r$: where $N_r=0$ one has $\gamma_1=-1$, so the drift $-2aN_r-2\gamma_1-\gamma_1^2$ of $N$ is $1$, while the drift of a semimartingale vanishes almost everywhere on its zero set.)
+
+\begin{theorem}[charges and skewness of the belief]\label{nb:thm:prof}
+Let $C_0>0$. There is $C_1=C_1(C_0)$, and for all $0<\varepsilon\le\frac1{16}$ and $0\le\beta<\beta+\varepsilon\le1$ there are $C_2=C_2(C_0,\varepsilon)$ and $\omega(u)\to0$, such that every profile with $1-\Pi/\cz\le C_0u$ satisfies
+\[
+ \liminf_{H\to\infty}\Bigl[\frac{r_H}u-\frac1{1+\beta}\Bigl(\frac{V_H}{V_*}\Bigr)^{-1/2}+C_2S_H(\beta)\Bigr]\ge-C_1\varepsilon-\omega(u).
+\]
+\end{theorem}
+\begin{proof}
+We follow the proof of Theorem~\ref{cxf:thm:ver}, with $A=0$ and the functional of Theorem~\ref{nb:thm:cert} for $\varepsilon$ and $\beta+\varepsilon$ in place of $\beta$. As there, $V_H\ge v_0(C_0)>0$ for large $H$. Fix $\zeta\in(0,1)$, to be chosen as a function of $C_0$, and $K>1$, $T\ge1$, $\eta'>0$. Let $s\ge0$ and $\sigma=(3N_s)^{1/2}$. Let $\tau\in[s,s+T]$ be the first time
+with $|\hat y_r-\hat y_s|\ge\eta'$ or $|N_r-N_s|\ge\eta'$, and $s+T$ if there is none. By Lemma~[B\,5.103] the average of $\Pp(\tau<s+T)$ over $s$ tends to $0$ as $H\to\infty$ and then $u\to0$, for fixed $\eta',T$.
+
+\emph{Windows with $M_2(s)\le K$, $N_s\ge\zeta$.} For $s\le r<\tau$ let $z_r'=(y_r-\hat y_s)/\sigma$. Then $|z_r'-z_r|\le C(\zeta)\eta'(1+|z_r|)$ and $\E[|z_r|\mid\cF_r]\le1$. So for small $\eta'$, depending on $\varepsilon$ and $\zeta$, $\E[z_r'^2\mid\cF_r]\le\frac13+\varepsilon$, and since $\psi$ is Lipschitz, $b_r\le\beta$ implies that the conditional law of $z_r'$ has
+$b\le\beta+\varepsilon$. Let $\Phi_s$ be $\Phi$ of the conditional law of $z'$. Orders $\sigma x$ and time $\sigma^{-2}dt$ give $z'$ the normal form, up to the mean reversion. For almost all $r$, $\E[x_r^2\mid\cF_r]<\infty$. By equation (5.57) of the book, for bounded smooth functions, and Theorem~\ref{nb:thm:cert}, multiplied by $\sigma^{-2}$,
+\[
+ \sigma^{-1}\E[|x_r|\mid\cF_r]dr+d\Phi_s\ge\sigma^{-2}\Bigl(\frac1{1+\beta}-6\varepsilon-(1+C_\varepsilon)1_{\{b_r>\beta\}}\Bigr)dr-C\sigma^{-1}a\,\E[|y_r|\mid\cF_r]dr+dM_r
+\]
+with a local martingale $M$; we used $\frac1{1+\beta+\varepsilon}\ge\frac1{1+\beta}-\varepsilon$. $\Phi_s$ is bounded by a constant that depends on $\varepsilon$ only. Localise, take means, and multiply by $\sigma\in[(3\zeta)^{1/2},(3K)^{1/2}]$:
+\[
+ \begin{aligned}
+ \E\Bigl[\int_s^\tau|x|dr\Bigm|\cF_s\Bigr]\ge{}&\Bigl(\frac1{1+\beta}-6\varepsilon\Bigr)(3N_s)^{-1/2}\E[\tau-s\mid\cF_s]\\
+ &-\frac{1+C_\varepsilon}{(3\zeta)^{1/2}}\E\Bigl[\int_s^\tau1_{\{b_r>\beta\}}dr\Bigm|\cF_s\Bigr]-C_{\varepsilon,K}-C_\varepsilon'a\,\E\Bigl[\int_s^\tau|y|dr\Bigm|\cF_s\Bigr].
+\end{aligned}
+\]
+All integrals of $|x|$ here have finite means, because the profile has $\E\int_0^Hx^2dt<\infty$.
+
+\emph{Other windows and the average.} These two steps are those of Theorem~\ref{cxf:thm:ver}, with $\lambda=\frac1{1+\beta}-6\varepsilon>0$. For $N_s<\zeta$ the leading term is at least $\frac12\theta(6\zeta)^{-1/2}\E[\tau-s\mid\cF_s]$, and $\zeta=\zeta(v_0)$ is chosen so that this exceeds the tangent at $V_H$ of $v\mapsto\lambda(3v)^{-1/2}$. The new term, averaged over $s$ and divided by $T$, is at most $C_2S_H(\beta)$ with
+$C_2=(1+C_\varepsilon)(3\zeta)^{-1/2}$, which does not depend on $K$, $T$ or $\eta'$. The remaining errors vanish in the order $H\to\infty$, $u\to0$, $T\to\infty$, $K\to\infty$. Finally $6\varepsilon(3V_H)^{-1/2}\le6\varepsilon(3v_0)^{-1/2}=C_1\varepsilon$ and $r_H/u=\langle|x|\rangle_H$.
+\end{proof}
+
+\begin{corollary}[what a better profile must do]\label{nb:cor:away}
+Let $0\le\beta<\kappa$. There are $s=s(\kappa,\beta)>0$ and $u_0=u_0(\kappa,\beta)>0$ such that for $u\le u_0$ every profile with
+\[
+ \Pi\ \ge\ \cz\bigl(1-(\tfrac32-\kappa)u\bigr)
+\]
+satisfies $\liminf_{H\to\infty}S_H(\beta)\ge s$. In particular, for an expected share of the time of at least $s$, the normalised public belief is at a distance of more than $\beta/\|\psi\|_{C^2}$ from the uniform law, and from every law that is symmetric about $0$.
+\end{corollary}
+\begin{proof}
+By Theorem~[N3.2](ii) such profiles have $\kappa<0.14$ for small $u$; otherwise there is nothing to prove. So $\beta<1$. As in the proof of that part, with $z=V_H/V_*$ and Theorem~\ref{nb:thm:prof} for $C_0=\frac32$,
+\[
+ \begin{aligned}
+ \frac{1-\Pi_H/\cz}u\ge{}&\tfrac12z+\tfrac1{1+\beta}z^{-1/2}-C_1\varepsilon-C_2S_H(\beta)-\omega(u)-o_H(1)\\
+ \ge{}&\tfrac32(1+\beta)^{-2/3}-C_1\varepsilon-C_2S_H(\beta)-\omega(u)-o_H(1).
+ \end{aligned}
+\]
+By convexity $\frac32(1+\beta)^{-2/3}\ge\frac32-\beta$. Since $\Pi=\liminf_H\Pi_H$, the left side is at most $\frac32-\kappa+o_H(1)$. So $C_2S_H(\beta)\ge\kappa-\beta-C_1\varepsilon-\omega(u)-o_H(1)$. Choose $\varepsilon$ with $C_1\varepsilon\le\frac14(\kappa-\beta)$ and $u_0$ with $\omega\le\frac14(\kappa-\beta)$. The claim holds with
+$s=(\kappa-\beta)/(2C_2)$. It depends only on $\kappa-\beta$, and is the same for all profiles, price rules and $u\le u_0$. The last sentence follows because $\int\psi\,df=0$ for $f$ symmetric about $0$.
+\end{proof}
+
+\emph{In plain words.} A trader whose orders can partly be forecast can do better by a fixed share of the loss than one whose orders cannot only if the market often holds a lopsided view of the error in its price. A gain of a share $\kappa$ (in units of $u\cz$) needs a lopsidedness of almost $\kappa$ or more. Short episodes do not help, however many orders are sent in them.
+
+Corollary~[B\,5.97] gives another necessary condition: it concerns the moments of $y$ itself. Along a sequence $u\to0$, for every $C$ some bound $\langle y^{2j}\rangle\le C^{2j}(2j)!\,L^{2j}$ fails. The two conditions are proved separately, and a better profile has to meet both. Proposition~[B\,5.107] already bounds the gain near the uniform law, but under a condition on the volume sent while the belief is far from it. That condition is not needed here.
+
+\begin{note}[limits]\label{nb:rem:lim}
+(a) The corollary is about gains of a fixed share of the loss. A gain of order $o(u)$ is not covered. (b) The share $s$ is positive but the proof gives a very small value, since $C_\varepsilon$ is large. (c) No profile with $\kappa>0$ is known, and none is excluded. In the two-state game such profiles exist, and there the belief is skewed at almost all times.
+\end{note}
+
+\begin{note}[what is left]\label{nb:rem:left}
+For the constant $1$ it is now enough to consider profiles whose belief is skewed for a positive share of the time. Skewness alone does not help: if the belief does not move, the static bound of Lemma~[B\,5.93] applies to it. This suggests that the belief must be skewed and move at the same time. The skewness has no force that brings it back. For a belief on a bounded interval with fixed mean and variance the third moment has no drift,
+by equation (5.57) of the book with $g=y^3$, $a=0$ and $\gamma_2=0$. The last three sentences are formal, and they indicate why the argument of this section does not extend to skewed beliefs.
+\end{note}
+
+\begin{numres}[check]\label{nb:num}
+For one explicit $\psi$ of this kind, which is only $C^1$ at the joints, and its Fej\'er mean with $n=40$, where $\varepsilon=0.076$, both inequalities of Theorem~\ref{nb:thm:cert} were computed from the definitions for $20\,000$ random discrete laws and orders, among them very large orders. For the first, $\beta=\varepsilon$ was used. None was violated. The second inequality was never nearly attained, so its test is weak. The value of $C_\varepsilon$ is $2.4\cdot10^5$. Floating point; the proof does not rest on it.
+\end{numres}
+
+\Use It is an exact necessary condition for beating a trader who hides perfectly by a fixed share of the loss, and it can be checked for any strategy somebody proposes.

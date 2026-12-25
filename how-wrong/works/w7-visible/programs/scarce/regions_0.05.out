@@ -1,0 +1,9 @@
+chi/nu 0.05 no break
+ phi 0.4 x 1.26 | peak rate 1.000 at a=0.01 | ample from a=0.03 (formula 0.03), rate 0.810 | max risk S 1.00 | e falls in a: True
+ phi 0.7 x 2.21 | peak rate 1.025 at a=0.09 | ample from a=0.44 (formula 0.42), rate 0.557 | max risk S 1.04 | e falls in a: True
+ phi 1.0 x 3.16 | peak rate 1.086 at a=0.18 | ample from a=1.06 (formula 1.01), rate 0.465 | max risk S 1.11 | e falls in a: True
+ phi 1.5 x 4.74 | peak rate 1.271 at a=0.39 | ample from a=2.26 (formula 2.19), rate 0.391 | max risk S 1.29 | e falls in a: True
+ phi 2.0 x 6.32 | peak rate 1.563 at a=0.66 | ample from a=3.61 (formula 3.48), rate 0.352 | max risk S 1.55 | e falls in a: True
+ phi 3.0 x 9.49 | peak rate 2.475 at a=1.69 | ample from a=6.47 (formula 6.24), rate 0.308 | max risk S 2.36 | e falls in a: True
+ phi 4.0 x 12.65 | peak rate 3.689 at a=3.40 | ample from a=9.18 (formula 9.11), rate 0.283 | max risk S 3.41 | e falls in a: True
+ phi 5.0 x 15.81 | peak rate 5.000 at a=6.10 | ample from a=12.28 (formula 12.05), rate 0.266 | max risk S 4.59 | e falls in a: True

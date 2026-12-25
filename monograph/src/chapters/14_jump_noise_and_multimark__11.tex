@@ -100,8 +100,8 @@ $\partial_iK=\bigl(e_i\T\Pi^{-1}(\Gamma+\Pi^{-1})^{-1}u\bigr)^2
 a concave maximisation on a simplex. (2) Evaluate $y$ at the two corners:
 $\Pi=\operatorname{diag}(b_1,0)$ gives $y_1=1/(1+b_1\Gamma_{11})$,
 $y_2=b-\Gamma_{12}b_1y_1$; $\Pi=\operatorname{diag}(0,b_2)$ gives
-$y_2=b/(1+b_2\Gamma_{22})$, $y_1=1-\Gamma_{12}b_2y_2$. (3) As $\Pi\to\infty$,
-$y=\Pi^{-1}z+O(\|\Pi^{-1}\|^2)$; equalise $y_i^2/c_i$.
+$y_2=b/(1+b_2\Gamma_{22})$, $y_1=1-\Gamma_{12}b_2y_2$. (3) By (1), $K$ is nondecreasing in each $\pi_i$, so $K\le u\T z$ with $z=\Gamma^{-1}u$, and the split $\pi_i=B/(2c_i)$ shows that the maximum tends to $u\T z$. Both optimal precisions tend to infinity: if, say, $\pi_1\le p$ along a sequence $B\to\infty$, then $K\le u\T z-z_1^2/(p+(\Gamma^{-1})_{11})$ there, by the rank-one update of $\Gamma^{-1}$, which contradicts the limit because $z_1\ne0$. So both marks are bought for large $B$. As $\Pi\to\infty$,
+$y=\Pi^{-1}z+O(\|\Pi^{-1}\|^2)$; equalise $y_i^2/c_i$ and use the budget.
 \end{proof}
 
 \begin{proposition}[separate bonds]

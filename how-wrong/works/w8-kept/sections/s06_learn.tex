@@ -1,0 +1,280 @@
+\section{Rivals who have to learn}\label{ke:sec:learn}
+
+With rented capacity and many rivals who know the value for nothing, the error of the price is twice the rent (\Door, Theorem~B.2). This section asks what is added if each of them has to pay for what it knows. The first part is for many small rivals who believe that they do not move the price, the second for finitely many who may guess, threaten and hide. The last part says when more noise makes a price better and when worse.
+
+\subsection{Many small rivals}\label{rl:sec}
+
+The flow is $dQ=X\,dt+\sigma\,dB$, the price $p$ is the mean of the value $\mu$ given the public record, and all averages are long-run averages, which we assume to exist. The value has the variance rate $\Sigma$ and may revert. \emph{The traders know no part of the news before it happens} (condition (N2)), and the noise $B$ is independent of the news and of all coins used in learning (condition (N1)). So revenue is at most $\sigma\sqrt\Sigma$ (\WV, Theorem~3.1). With foresight this bound can fail, and with it the lower bounds in (ii) and (iii) below.
+
+A \emph{corrector} rents capacity up to $T_0$ at $k$ per unit, pays $x^2/(2T)$ for orders $x$, and buys a private record $Z_j$ of the news at $\kappa$ per nat. Each nat is paid for when it is bought, given what the corrector then knows: $r_j$ is the long-run rate of $\int I(\text{news};dZ_j\mid\text{public record and }Z_j\text{ up to }t)$, the limit of the sums over fine grids. Any way of learning is allowed. Correctors are \emph{price takers}: each takes the joint law of news and public record as given. In an \emph{equilibrium with free entry} each active corrector does what is best for it, and neither an active nor an idle one could earn more than zero.
+
+A \emph{lone observer} sees no market. For $y>0$ let
+\[
+ M(y)=\inf\,\{\,s+y\,r\,\},
+\]
+over all records of the news that do not foresee it, where $s$ is the error with which the record tells the value and $r$ its nats per unit of time. This is the least total of error and learning when a nat costs $y$. For $d\mu=\sqrt\Sigma\,dW$ the rate is at least $\Sigma/(2s)$ (Theorem~[B\,1.55]), with equality for steady data, so $M(y)=\sqrt{2y\Sigma}$.
+
+\begin{theorem}[rent and learning]\label{rl:thm:add}
+In every equilibrium with free entry in which somebody trades:
+\begin{enumerate}[label=(\roman*)]
+\item $V=2k+\min\{s+\frac{2\kappa}{T_0}r\}$, the least value over the records that a corrector can buy beside the public record.
+\item For news of any law
+\begin{equation}\label{rl:eq:two}
+ M\Bigl(\frac{2\kappa}{T_0}\Bigr)-\frac{\kappa\Sigma}{2kT_0}\ \le\ V-2k\ \le\ M\Bigl(\frac{2\kappa}{T_0}\Bigr).
+\end{equation}
+\item For $d\mu=\sqrt\Sigma\,dW$ put $\ell=\sqrt{\kappa\Sigma/T_0}$. Then
+\begin{equation}\label{rl:eq:gauss}
+ \max\Bigl\{2\ell-\frac{\ell^2}{2k},\ \min\{\ell,2k\}\Bigr\}\ \le\ V-2k\ \le\ 2\ell .
+\end{equation}
+\end{enumerate}
+None of these bounds contains the noise $\sigma$.
+\end{theorem}
+\begin{proof}
+(i) Let a corrector with the capacity $T$ know $\mu$ with the error $s_j$, and let $\mu_j$ be its estimate. It knows the price, so its best order is $T(\mu_j-p)$ and it earns $\frac T2(V-s_j)-kT-\kappa r_j$. Per unit of capacity this increases with $T$. So active correctors rent $T_0$. (One with less capacity earns zero only if $r_j=0$, and then $T_0$ earns zero too. Such correctors change nothing below if means are weighted by capacity.) The largest value over all records is zero, which is (i).
+
+(ii) \emph{Above.} A corrector may buy a record $Z$, made with coins of its own, that is good for the lone observer, and ignore the price when it estimates. Given the news, $Z$ is independent of the public record. So given the past of $Z$, each new piece of $Z$ tells at most as much about the news to one who also knows the public record, and the corrector pays at most what the lone observer pays.
+
+\emph{Below.} The public record together with $Z_j$ is a record that does not foresee the news. Its error is $s_j$. By the chain rule its rate is $i_j+r_j$, where $i_j$ is the rate at which the flow tells about the news, given what the corrector knows at each moment. So $s_j+\frac{2\kappa}{T_0}(i_j+r_j)\ge M$, and by (i) $V-2k\ge M-\frac{2\kappa}{T_0}i_j$. It remains to bound $i_j$. By Duncan's theorem with feedback, given the corrector's knowledge, $i_j\le\E X^2/(2\sigma^2)$. Let $g_j=V-s_j=\E(\mu_j-p)^2$, let $\cT$ be the active capacity and $m=\sum T_jg_j$ the revenue. By the Cauchy--Schwarz inequality $\E X^2\le\cT\sum T_jg_j=\cT m$. By (i) $g_j\ge2k$, so $\cT\le m/(2k)$. As $m\le\sigma\sqrt\Sigma$, $i_j\le\frac{m^2}{4k\sigma^2}\le\frac\Sigma{4k}$.
+
+(iii) The upper bound and the first lower bound are (ii). For the second let $\bar s,\bar g,\bar r$ be the means over the active correctors, weighted by capacity, and $y=2\kappa/T_0$. Now $\cT=m/\bar g$, so $i_j\le\Sigma/(2\bar g)$. As $i_j+r_j\ge\Sigma/(2s_j)$, Jensen's inequality gives $y\bar r\ge\ell^2(\frac1{\bar s}-\frac1{\bar g})$. By (i) $V-2k=\bar s+y\bar r$ and $\bar g=2k+y\bar r$. If $\bar s\ge\bar g$, then $V-2k\ge2k$. If $\bar s<\bar g$, then $V-2k\ge\bar s+\ell^2/\bar s-\ell^2/\bar g$. For $\bar g\ge\ell$ this is at least $2\ell-\ell^2/\bar g\ge\ell$. For $\bar g<\ell$ it decreases in $\bar s$ up to $\bar g$, so it is at least $\bar g\ge2k$.
+\end{proof}
+
+So the two prices add when learning is cheap beside the rent: for $\ell\ll k$ the error is $2k+2\ell$ up to $\ell^2/(2k)$. In general what a corrector reads from the price saves some learning, and the sum is a little smaller. For steady Gaussian signals of the value we computed the equilibrium (exact filter in discrete time, step to zero by extrapolation; signals of the value only, best against small changes of precision). Nats are counted when they are bought, as in the setting:
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}
+\hline
+$k/\ell$ & $0.77$ & $0.41$ & $0.24$ & $0.15$ & $0.05$\\\hline
+$(V-2k)/\ell$ & $1.96$ & $1.93$ & $1.89$ & $1.86$ & $1.77$\\
+lower bound in \eqref{rl:eq:gauss} & $1.35$ & $0.82$ & $0.48$ & $0.31$ & $0.09$\\\hline
+\end{tabular}
+\end{center}
+The second term is close to $2\ell$ even where the rent is small. That an equilibrium exists is seen in this computation and not proved.
+
+Three things differ from the law without learning. First, \emph{the news comes back}. Twice the rent is the same for all news, but $M$ is what it costs to follow this news. Second, \emph{size counts}. If a corrector may rent any amount, a larger one always beats a smaller one, because the bill for learning stays the same; the second term goes to zero with $1/T_0$, and in the end few are left and price taking fails. If size itself is costly, say $\frac\rho2T^2$ besides the rent, a middle size is best, and for $d\mu=\sqrt\Sigma\,dW$
+\[
+ V-2k\ \le\ \min_T\Bigl\{\rho T+2\sqrt{\kappa\Sigma/T}\Bigr\}=3(\rho\kappa\Sigma)^{1/3}.
+\]
+Third, \emph{the noise does not come back}. The number of correctors grows with it and each pays its own bill. So the bounds are the same at every noise, and they leave no room for an error that grows without limit at small or at large noise, as in Section~\ref{wn:sec}. In the Gaussian computation, with very many correctors, the error does not depend on the noise at all.
+
+\Use It separates two costs that are often put together. The rent of capacity comes back in the error as it is, twice, for any news. The cost of learning comes back in a way that depends on the news and on how much capacity shares one bill.
+
+\subsubsection*{Sharing a bill}
+Let $n$ correctors with the capacity $T_0$ each share the cost of one service, which learns what is best for them. The service acts like one corrector with the capacity $nT_0$. So Theorem~\ref{rl:thm:add} holds with $nT_0$ in place of $T_0$, and in the Gaussian case the second term is about $2\ell/\sqrt n$. Would a client gain by buying more in secret? For large strategic traders at small noise the answer is yes, and the shared service breaks (Section~[N26]). For price takers it is no.
+
+\begin{proposition}\label{rl:prop:secret}
+Let $n\ge1$ price takers share a service that is best for them. For any news and any way of learning, a client who secretly buys further information at $\kappa$ per nat loses at least the share $1-\frac1n$ of what it pays.
+\end{proposition}
+\begin{proof}
+Let the service leave the error $s$ at the rate $r$, and let the client reach $s'$ with $r'$ further nats, given the public record and the service. The service could have bought both, and since each nat is counted when it is bought, given the public record and the service, the client's part costs the same number of nats in either case. As the service is best, $s'+\frac{2\kappa}{nT_0}(r+r')\ge s+\frac{2\kappa}{nT_0}r$. So the client's gain $\frac{T_0}2(s-s')$ is at most $\kappa r'/n$.
+\end{proof}
+
+This is about price takers and holds for news of any law. Whether large traders who share a service buy in secret when the news is not normal is a different question and stays open.
+
+\subsubsection*{What this rests on}
+A corrector of fixed size $T_0$ is not infinitely small. Price taking is an idealisation, good when the number of correctors, at most $\sigma\sqrt\Sigma/(2kT_0)$, is large. If $\sigma\sqrt\Sigma<2kT_0$, not even one can use its full capacity and earn its rent, and the lone trader of Section~[N26] is the better picture. For finitely many strategic correctors who learn apart, Section~\ref{fw:sec} gives bounds that hold in every equilibrium, without price taking. That such an equilibrium exists is open.
+
+That the error of the price is the error of the informed plus a cost of correcting is in \citet{grossmanstiglitz1980} for one normal value, one kind of signal and price takers. In \citet[Theorem~10.6]{kyle1989} learning and capacity are one purchase, and the error in a large market is twice their price. Here they are two purchases, and only the first is free of the news. The principle behind (ii) is that what the public learns is paid for by effort, together with free entry.
+
+\subsection{Few rivals}\label{fw:sec}
+
+Section~\ref{rl:sec} takes rivals who believe that they do not move the market. Real rivals are finitely many. They see each other's trades in the price, can threaten each other, and would have to guess what the others know. We cannot compute such an equilibrium. But we need not. An outsider who comes in with a study of its own does not have to guess anything: it can ignore what others know and trade on its own estimate. If the market is noisy enough to hide it, nobody answers. What this outsider would earn limits the error in every equilibrium.
+
+\subsubsection*{Setting}
+The setting is that of the appendix on competition of \Door{}. The public draws are independent of the news, of $B$ and of the private draws taken together. Dates have the weight $w\ge0$, not increasing, with integral one, and $m$ is the longest expected remaining life of the market. The value is bounded, $|\mu|\le\bar\mu$. The flow is $dQ=X\,dt+\sigma\,dB$, and the price is a causal function of the flow and of public draws, equal to the mean of $\mu$ given them. $V$ is the weighted error, and $V>0$. Traders pay $x^2/(2T)$ for orders and the rent $kT$, chosen at the start, not seen by others and without chance.
+
+Learning is private. A trader buys a private record $Z$ at $\kappa$ per nat, and each nat is paid for when it is bought, given what the trader then knows, as in Section~\ref{rl:sec}. So the cost is $\kappa r$ with
+\[
+ r=\int_0^\infty w\,I(\text{news};dZ\mid\text{public record and }Z\text{ up to }t),
+\]
+the limit of the sums over fine grids. A lone observer has no public record, and its nats are counted in the same way. The choice of the next step may depend on everything seen. \emph{Nobody can learn any part of the news before it happens}: given the news up to now, all records up to now are independent of the later news (condition (N2)). The noise $B$ is independent of the news and of all coins used in learning, trading and pricing (condition (N1)). An equilibrium may use memory, threats and private randomness in orders and learning. After a deviation the others and the price follow their rules on the flow that arises.
+
+For $y>0$ let $M(y)$ be the least value, or the limit of values, of $s+yr$ over all records that a lone observer can buy without a market, with the weighted error $s$ and the weighted nats $r$. It is concave and does not decrease in $y$. Put
+\[
+ \theta(\eta)=\frac{2\sqrt2\,\bar\mu\sqrt m\,\eta}\sigma ,
+\]
+which measures how visible a trader with the capacity $\eta$ is (Theorem~B.3 of \Door{}).
+
+\subsubsection*{The bound}
+\begin{theorem}\label{fw:thm:main}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{An outsider.} In every equilibrium in which some potential trader stays out,
+\begin{equation}\label{fw:eq:up}
+ V-2k\ \le\ \inf_\eta\Bigl\{M\Bigl(\frac{2\kappa}\eta\Bigr)+2\,\theta(\eta)\,V\Bigr\},
+\end{equation}
+over all capacities $\eta$ that it could rent.
+\item \emph{$N$ potential traders, none of whom need stay out.} Let $T_{\min}$ be the least of their $N$ capacities; it is zero if one of them rents nothing. For every $\eta\ge T_{\min}$ that this trader could rent
+\[
+ \Bigl(1-\frac{T_{\min}}\eta\Bigr)(V-2k)\ \le\ M\Bigl(\frac{2\kappa}\eta\Bigr)+2\Bigl(1+\frac{T_{\min}}\eta\Bigr)\theta(\eta)\,V .
+\]
+\item \emph{A floor.} Let $d\mu=\alpha\,dt+dL$ with a martingale $L$ whose moves nobody foresees, and $\Gamma^2=\bar\mu^2w(0)+2\bar\mu\int w\,\E|\alpha|dt$. If some traders rent, with any strategies, in equilibrium or not, and each covers its costs, then the total capacity is at most $\sigma\Gamma/k$, so that $T_{\min}\le\sigma\Gamma/(kN)$. For an active trader with the capacity $T$
+\begin{equation}\label{fw:eq:down}
+ V-2k\ \ge\ M\Bigl(\frac{2\kappa}T\Bigr)-\frac{\kappa\Gamma^2}{2kT} .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+\emph{Two facts.} (a) If $\hat\mu$ is an estimate, $x=\eta(\hat\mu-p)$ gives on every path
+\begin{equation}\label{fw:eq:id}
+ x(\mu-p)-\frac{x^2}{2\eta}=\frac\eta2\bigl((\mu-p)^2-(\mu-\hat\mu)^2\bigr).
+\end{equation}
+(b) Let a record $Z$ be made from the news and from coins of its own, as the lone observer does it. Given the news and its own past, its next step is independent of the public record, even if the owner trades on $Z$. So the step tells at most as much, given both past records, as it tells given the past of $Z$ alone. The owner pays at most what the lone observer pays.
+
+(i) Let $\epsilon>0$, and let the outsider rent $\eta$, buy a record with $s+\frac{2\kappa}\eta r\le M+\epsilon$, let $\hat\mu$ be its estimate from $Z$ alone and order $\eta(\hat\mu-p)$. By (a) its pay is at least
+\[
+ \frac\eta2(V'-s)-k\eta-\kappa r ,
+\]
+where $V'$ is the error after it has come in, and $s$ is unchanged because it does not depend on the market. Under the law before the deviation its order would have the norm $\|\eta(\hat\mu-p)\|\le\eta(\sqrt V+\sqrt s)$. The step in the proof of Theorem~B.3 of \Door{} that begins with `A deviation is hard to notice' compares the two laws of news, coins and flow. The coins of the record can be taken as drawn in both. They are independent of $B$ by (N1), so $B$ remains a Brownian motion when the record is known. So it applies, with orders set to zero after a stopping time as there, and gives $V'\ge V-\theta(\eta)\sqrt V(\sqrt V+\sqrt s)$. The outsider earns nothing in equilibrium, so its pay would be at most zero:
+\[
+ V-2k\ \le\ s+\frac{2\kappa}\eta r+\theta(\eta)\bigl(V+\sqrt{Vs}\bigr).
+\]
+If $M\ge V$, \eqref{fw:eq:up} is trivial. Otherwise $s\le M+\epsilon\le V$ for small $\epsilon$, and \eqref{fw:eq:up} follows with $\epsilon\to0$.
+
+(ii) Let the trader with $T=T_{\min}$ order $x$ in equilibrium. By (a), with its best estimate for $\hat\mu$, it earns at most $\frac T2V-kT$, and not less than zero. So $\|x\|^2\le2T\int w\,\E[x(\mu-p)]\,dt\le2T\|x\|\sqrt V$, that is $\|x\|\le2T\sqrt V$. Let it deviate as the outsider in (i), giving up its old record. The change of the order has a norm of at most $\eta(\sqrt V+\sqrt s)+2T\sqrt V$. As in (i) the pay would be at least $\frac\eta2(V-2k)-\frac\eta2(s+\frac{2\kappa}\eta r)-\frac\eta2\theta(\eta)(2+\frac{2T}\eta)V$ if $s\le V$, and it is at most $\frac T2(V-2k)$. If $M\ge V$ the claim is trivial.
+
+(iii) Let $x_i$ and $T_i$ be the orders and capacities, $\cT=\sum T_i$, $C=\sum\|x_i\|^2/(2T_i)$, and $R$ the total revenue. As in Theorem~B.3(iii) of \Door{}, $R\le\sigma\Gamma$. Since all cover their costs, $C\le R-k\cT$. So $\cT\le\sigma\Gamma/k$. The public record and the record of trader $i$ together do not foresee the news. Their steps tell, one after the other, at most $r_i$ and what the flow adds. The flow adds at most $i=\|X\|^2/(2\sigma^2)$ in all, by Duncan's theorem given what is known before, with the private coins of others counted as noise. Now $\|X\|^2\le\cT\sum\|x_i\|^2/T_i=2\cT C\le2\cT(R-k\cT)\le\frac{R^2}{2k}$, so $i\le\Gamma^2/(4k)$ for every trader. Let $s_i$ be the error of trader $i$. By (a) it earns at most $\frac{T_i}2(V-s_i)-kT_i-\kappa r_i$. As this is not negative,
+\[
+ V-2k\ \ge\ s_i+\frac{2\kappa}{T_i}r_i\ \ge\ M\Bigl(\frac{2\kappa}{T_i}\Bigr)-\frac{2\kappa}{T_i}\,i .\qedhere
+\]
+\end{proof}
+
+\emph{In plain words.} The bound on the error has three parts: twice the rent, what a separate study costs per unit of capacity, and a part for the lack of rivals. The last is small if one trader can hide in the noise. The bound holds whatever the traders think about each other, because it never asks them.
+
+\subsubsection*{Capacity up to a given size}
+Let each trader rent at most $T_0$, and let somebody stay out. With $\theta_0=\theta(T_0)$, \eqref{fw:eq:up} and \eqref{fw:eq:down} give
+\begin{equation}\label{fw:eq:cap}
+ M\Bigl(\frac{2\kappa}{T_0}\Bigr)-\frac{\kappa\Gamma^2}{2kT_0}\ \le\ V-2k\ \le\ M\Bigl(\frac{2\kappa}{T_0}\Bigr)+2\theta_0V .
+\end{equation}
+(On the left $T_0$ may stand for $T$, because an active trader pays $r_i/T_i\ge r_i/T_0$.) These are the bounds of Theorem~\ref{rl:thm:add} with one more term. So price taking is no longer an assumption there, if $T_0\sqrt m$ is small beside $\sigma/\bar\mu$. By (ii) and (iii) it is not needed that somebody stays out if $N$ is large against $\sigma\Gamma/(kT_0)$, the number of traders of full size that the noise can feed. The floor holds for all strategies, which is more than Section~\ref{rl:sec} says.
+
+\subsubsection*{Capacity of any size}
+Now let a trader rent as much as it likes. A larger one spreads its bill for learning over more orders, but it is seen more easily. Thus the size that is best for an outsider is limited by the noise and not by a given number.
+
+\begin{corollary}\label{fw:cor:third}
+Suppose that $M(y)\le\Lambda\sqrt y$ for all $y>0$, that some potential trader stays out, and that every capacity can be rented. Then
+\[
+ V-2k\ \le\ 3\Bigl(\frac{2\sqrt2\,\bar\mu\sqrt m\,\Lambda^2\kappa\,V}{\sigma}\Bigr)^{1/3}\ =\ O(\sigma^{-1/3}).
+\]
+The condition holds for every bounded martingale whose variance grows at most at the rate $\Sigma$ per unit of time, with $\Lambda=\sqrt{2\Sigma}\,\bigl(1+\frac{\bar\mu^2w(0)}{2\Sigma}\bigr)$.
+\end{corollary}
+\begin{proof}
+Put $c=4\sqrt2\,\bar\mu\sqrt m\,V/\sigma$. The bracket in \eqref{fw:eq:up} is at most $\Lambda\sqrt{2\kappa}\,\eta^{-1/2}+c\,\eta$. With $b=\Lambda\sqrt{2\kappa}/2$ its least value is $3(b^2c)^{1/3}=3(\frac12\Lambda^2\kappa c)^{1/3}$. For the second claim let the observer buy $dY=\sqrt q\,\mu\,dt+dB'$ and use the estimate $d\hat\mu=\sqrt{\Sigma q}\,(q^{-1/2}dY-\hat\mu\,dt)$, started at the mean. The mean square $e_t$ of its error satisfies $\dot e\le2\Sigma-2\sqrt{\Sigma q}\,e$ and $e_0\le\bar\mu^2$. So $e_t\le\sqrt{\Sigma/q}+\bar\mu^2e^{-2\sqrt{\Sigma q}\,t}$, and as $w\le w(0)$, $s\le\sqrt{\Sigma/q}\,(1+\frac{\bar\mu^2w(0)}{2\Sigma})$. By Duncan's theorem $r\le\frac q2s$. With $q=2/y$ the sum $s+yr$ is at most $2s$, which is the claim.
+\end{proof}
+So without a limit on size more noise brings the error down to twice the rent. The extra error for separate learning, which stayed when size was given, goes away, because noise lets correctors grow. The extra error is at most of the order $\sigma^{-1/3}$. There is also a floor. An active trader has $T_i\le\sigma\Gamma/k$, so $\frac{2\kappa}{T_i}r_i\ge\frac{2\kappa k}{\sigma\Gamma}r_i$, and the last step of the proof of (iii) gives
+\begin{equation}\label{fw:eq:floor}
+ V-2k\ \ge\ M\Bigl(\frac{2\kappa k}{\sigma\Gamma}\Bigr)-\frac{\kappa\Gamma}{2\sigma} ,
+\end{equation}
+which is of the order $\sigma^{-1/2}$ if $M(y)$ is of the order $\sqrt y$ for small $y$. For news with $M(y)$ of the order $\sqrt y$, $V-2k$ lies between these two orders in every equilibrium in which somebody trades and somebody stays out. For two states $M(y)$ is at most of the order $y\ln(1/y)$ for small $y$: steady signals of strength $q$ leave an error of the order $(\ln q)/q$ at the order of $\ln q$ nats, and one takes $q=1/y$. So the upper bound falls faster, like $\sigma^{-1/2}$ up to a logarithm, as in the example below.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}
+\hline
+noise $\sigma$ & $10^2$ & $10^3$ & $10^4$ & $10^5$ & $10^6$ & $10^7$\\\hline
+upper bound for $V-2k$ & $0.116$ & $0.031$ & $0.0095$ & $0.0031$ & $0.0010$ & $0.0003$\\
+capacity of the outsider & $3.1$ & $14$ & $52$ & $182$ & $588$ & $2024$\\\hline
+\end{tabular}
+\end{center}
+\noindent Two states $\pm1$ with the switching rate $\frac12$, discount rate $\frac12$, $k=0.05$, $\kappa=0.02$, so $2k=0.1$. (For $M$ we take the best steady signal of the value, from the filter equation in floating point. This is at least $M$, so the upper bound stays valid.) The noise has to be large before the bound says much. For this example \eqref{fw:eq:floor} says nothing beyond $V\ge2k$.
+
+\subsubsection*{What fails, and what is open}
+\emph{Patience.} For $m\to\infty$ with everything else given the bounds say nothing. That is right: patient traders can uphold a larger error by threats, already when they know the value for free (\Door, appendix on competition).
+
+\emph{Existence.} The theorem speaks of every equilibrium and does not show that there is one. With separate learning we have no proof even for approximate equilibria. The floor, and the statement that an outsider would gain if \eqref{fw:eq:up} failed, need none.
+
+\emph{Number of traders.} The bounds do not say how many correctors are active. The best size of an outsider, of the order $\sigma^{2/3}$ in Corollary~\ref{fw:cor:third}, suggests a number of the order $\sigma^{1/3}$. This is a guess.
+
+\emph{Little noise.} If $\sigma$ is of the order $\bar\mu\sqrt m\,T_0$ or less, an outsider is seen and the bound is empty. There the lone trader of Section~[N26] is the only case that we can solve. Unbounded values, such as Brownian motion without end, are not covered.
+
+The proof joins two parts that are not new in kind: free entry, and the fact that a small player hidden by noise cannot be threatened, used in Theorem~B.3 of \Door{}. What is added is that the outsider can be given a study of its own, so that beliefs about beliefs drop out. No search in print was made for this step.
+
+\Use Bounds of the law `twice the rent and something for learning' are proved here without the assumption that traders ignore their own size, for every equilibrium with a bounded value. The upper bound has one more term. It is small if a trader can hide in the noise, and if nobody stays out also only if one of the traders is small. It is the finite form that \Door\ has for traders who know the value for nothing.
+
+\subsection{When is some noise best?}\label{wn:sec}
+
+Noise hides what is known, and noise pays those who know it. Does a price become more accurate with more noise, or less? Both, and which one wins is decided by the costs of the traders. More noise means more revenue, in proportion. If a bill stays the same while revenue grows, more noise helps. If a bill grows faster than revenue, more noise harms. If both kinds of bill are there, some middle amount of noise is best. If all bills grow just like revenue, noise does not matter. Four single cases are in \Found, after Theorem~[N24.2]. Here is the rule behind them.
+
+The value has the variance rate $\Sigma$ and does not revert, and the flow has the noise $\sigma$. \emph{The traders know no part of the news before it happens} (condition (N2)), the noise is independent of the news and of all that the traders know (condition (N1)), and the price is the best public estimate. Then revenue is at most $\sigma\sqrt\Sigma$ (\WV, Theorem~3.1). Without this condition the bound is false. If a random walk moves at whole dates and its steps are known one period ahead, orders exist that earn $1.48$ where the formula gives $1$. Every statement below that contains a number uses the condition.
+
+\begin{proposition}[which bill makes which side]\label{wn:prop:sides}
+Suppose that the error can be held at $V$ or less, at the noise $\sigma$, if and only if
+\begin{equation}\label{wn:eq:bill}
+ D(V)+\sigma\,A(V)+\sigma^2B(V)\ \le\ \sigma\sqrt\Sigma ,
+\end{equation}
+with $D,A,B\ge0$ continuous and not increasing in $V$. Let $V^*(\sigma)$ be the least such $V$, and $\infty$ if there is none.
+\begin{enumerate}[label=(\roman*)]
+\item If $D=B=0$, $V^*$ does not depend on the noise.
+\item If $B=0$, $V^*$ does not increase with the noise.
+\item If $D=0$, $V^*$ does not decrease with the noise.
+\item If $D,B>0$, then for every level $v$ the set $\{\sigma:V^*(\sigma)\le v\}$ is empty or a closed interval $[\sigma_-,\sigma_+]$ with $0<\sigma_-\le\sigma_+<\infty$. So $V^*$ first falls and then rises. If it is finite somewhere, its lowest value $v_0$ is the least $V$ with $A(V)+2\sqrt{D(V)B(V)}\le\sqrt\Sigma$. If $v_0>0$, it is taken only at $\sigma=\sqrt{D(v_0)/B(v_0)}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Divide by $\sigma$: $D(v)/\sigma+A(v)+\sigma B(v)\le\sqrt\Sigma$. As $D,A,B$ do not increase, this holds at $v$ if and only if $V^*(\sigma)\le v$. The left side is constant in (i), does not increase in $\sigma$ in (ii), and does not decrease in (iii). In (iv) it is strictly convex in $\sigma$ and tends to $\infty$ at both ends, and its least value over $\sigma$ is $A+2\sqrt{DB}$, at $\sqrt{D/B}$. By continuity equality holds at $v_0>0$, since otherwise a smaller $V$ would do. So the point is unique.
+\end{proof}
+
+The bill $D$, which noise does not change, can be a price per nat or a fee. The bill $B$ is the cost of orders on a capacity that is given: revenue at a given error needs orders in proportion to the noise, and their cost is quadratic. Rented capacity has a cost of the kind $A$, because capacity grows with the noise. If learning is paid by the nat and orders use a capacity that is given, the error is divided between what the traders do not know and what the public does not see. With the best division the condition is again \eqref{wn:eq:bill}, with $D=\frac{\kappa\Sigma}{2V}$, $A=\frac\Sigma V\sqrt{\kappa/T}$ and $B=\frac\Sigma{2TV}$.
+
+So a best amount of noise needs two things: a bill that noise does not raise, and a means of correcting that noise does not enlarge. Take away the first and noise only harms. Take away the second, by rent or by entry, and noise only helps or does nothing. A best amount of noise is therefore a matter of the short run, while capacity is given. When capacity has had time to come, these models give none: the error falls towards a limit, does not change, or stays between bounds that do not contain the noise.
+
+It also follows what a lowest point does \emph{not} show. It does not show that learning is paid by the nat. A fee does the same, and so do whole orders with free learning. To find the cause one has to change the costs, not the noise.
+
+\subsubsection*{Beside earlier work}
+Each single direction is in the literature. In \citet{grossmanstiglitz1980} the accuracy of the price does not change with noise while some traders but not all are informed (Theorem~4B there). In \citet{khorramithereze2026} it rises with noise, with strategic traders and free entry. They contrast this with \citet{verrecchia1982}, where it falls; we rely on their account. In \citet{davilaparlatore2021} a trading cost lowers accuracy when learning is a choice, and does not change it when investors are alike and learning is given. \citet{bloomfieldoharasaar2009} let people trade with and without uninformed traders in a laboratory; of this we have read the abstract only, which reports a direction and no turning point. We found no error with a lowest point at a middle amount of noise. This is a statement about what we could read, and \citet{kyle1989} on entry and \citet{verrecchia1982} are not fully part of it. So we make no claim to be first.
+
+\Use It tells beforehand, from the list of bills, whether more uninformed trade makes the least error that the bills allow smaller or larger. It belongs with the statements on noise in \Found\ and in \WIII.
+
+\subsection{One asset: a message can be passed on in full}\label{ke:sec:one}
+With many assets and values that revert, the slower of the two rates decides (Theorem~[N17.3]). Here there is one asset. The setting is that of Section~[N17]. In particular the value with all that is learned, the coins with the starting record, and the noise $B$ are independent of each other. Let $V_*(r)$ be the least error at the rates $r_K,r_T\le r$, over all starts. So $V_*(r)\ge v(r)$. Here $r_K$ is the rate at which the traders learn, in nats per unit of time, $r_T=X/(2\sigma^2)$ the largest rate at which orders with the mean square $X$ can tell the public anything, and $v(r)=\Sigma/(2(a+r))$ the least error with which the value can be followed at the rate $r$. What is learned may not react to the flow and may not run ahead of the news. The orders may react to the flow.
+
+The loss for one asset comes from an estimate that moves in infinitely fine steps. The public can follow it only with a second error. A message with finitely many digits has no such error, and one asset is enough to pass it on.
+
+\begin{lemma}[a message can be traded in full]\label{oa:lem:pass}
+Let $\theta$ be a message with countably many values and finite entropy $\mathsf H(\theta)$, known to the traders and independent of $B$ and of what the public knows at the start. For all $\tau,\epsilon>0$ there are orders on $[0,\tau]$ with $\E\int_0^\tau x^2dt\le2\sigma^2\mathsf H(\theta)$ after which the public names $\theta$ with an error probability below $\epsilon$. No orders do it with less than $2\sigma^2(\mathsf H(\theta)-o(1))$ as $\epsilon\to0$.
+\end{lemma}
+\begin{proof}
+Code $\theta$ by distinct numbers in $[0,1]$ and let $x=\beta(\theta-\E[\theta\mid\veF_t])$ with a constant $\beta$. The orders subtract what the public knows, so the public sees in effect $\beta\theta\,dt+\sigma\,dB$, and for $\beta\to\infty$ it learns $\theta$. As $x$ is a function of $\theta$ and the public record, the effort is exactly $2\sigma^2I(\theta;\veF_\tau)\le2\sigma^2\mathsf H(\theta)$ (Corollary~[B\,1.99]). The same corollary gives the converse, with $I(\theta;\veF_\tau)\to\mathsf H(\theta)$.
+\end{proof}
+
+\begin{theorem}[one asset]\label{oa:thm:one}
+Let $\kappa=\pi e/6$. For each $\delta>0$ with $r\delta>\frac12\ln\kappa$ let $\mathsf D$ solve $\mathsf D=\kappa e^{-2r\delta}\mathsf P$, $\mathsf P=e^{-2a\delta}\mathsf D+\Sigma\int_0^\delta e^{-2au}du$. Then
+\begin{equation}\label{oa:eq:one}
+ v(r)\ \le\ V_*(r)\ \le\ \inf_\delta\frac1\delta\int_0^\delta\Bigl(e^{-2au}\mathsf D+\Sigma\int_0^ue^{-2aw}dw\Bigr)du .
+\end{equation}
+For $a=0$ the right side is $\Sigma\delta\bigl((e^{2r\delta}/\kappa-1)^{-1}+\frac12\bigr)$, and its least value is $1.446\,v(r)$, rounded up.
+\end{theorem}
+\begin{proof}
+\emph{Learning.} At $k\delta$ the traders learn $M_k$, the number of the cell of width $\Delta$ in which $e_k=\mu_{k\delta}-e^{-a\delta}m_{k-1}$ falls. The grid is shifted by $u_k$, a sequence of numbers fixed in advance. Let $z_k$ be the middle of the cell and $m_k=e^{-a\delta}m_{k-1}+gz_k$. Suppose first that the $u_k$ are independent and uniform on $[0,\Delta)$. Then $z_k-e_k$ is uniform with variance $\Delta^2/12$ and independent of $e_k$. With $g=\mathsf P/(\mathsf P+\Delta^2/12)$ the stationary error after a message is $\mathsf D=\mathsf P\frac{\Delta^2/12}{\mathsf P+\Delta^2/12}$, with $\mathsf P$ as above. The entropy of $M_k$ given the shifts is $h(z_k)-\ln\Delta\le\frac12\ln\frac{2\pi e(\mathsf P+\Delta^2/12)}{\Delta^2}=\frac12\ln\frac{\kappa\mathsf P}{\mathsf D}$. Choose $\Delta$ so that this is $r\delta$. Run the recursion from the distant past. Given the shifts, the squared error and the entropy of $M_k$ are stationary ergodic functions of the shifts. By Birkhoff's theorem their time averages for almost every fixed sequence $u$ are the means just found. Fix such a $u$, and let the value start with the law that the stationary error has given $u$. Now the messages are functions of the value, so $r_K\le r$.
+
+\emph{Trading.} Right after $k\delta$ the traders send $\theta_k=(M_0,\dots,M_k)$ as in Lemma~\ref{oa:lem:pass}, in a time and with a remaining error as small as one wishes. The effort up to $k$ is $2\sigma^2I(\theta_k;\veF)\le2\sigma^2\sum_{j\le k}\mathsf H(M_j)$. So $r_T\le r$. Given the messages the flow is independent of $\mu$. Hence the public's error is that of the best estimate from the messages, plus the mean square of what is not yet understood, which is made small. Average over a period. The minimum for $a=0$ is a computation in the one variable $z=2r\delta$, and is $1.4452$ at $z=1.604$.
+\end{proof}
+So for one asset at equal rates the loss is at most 45 per cent if $a=0$ (and, by computation, for every $a>0$), against 61 per cent for bunched normal signals and 100 per cent for steady data. The learning half of the proof is known: a uniform quantiser with a random shift loses at most $\frac12\ln\kappa$ nats, or $0.255$ bits, a message \citep{derpichostergaard2012}. That feedback lets a short message through a Gaussian channel at the least energy per bit is known too \citep{polyanskiypoorverdu2011}. What the market adds is that orders which react to the price do this for any message of finite entropy, at its entropy.
+
+When the value reverts fast compared with the rates, the bound is attained to first order.
+
+\begin{proposition}[slow learning]\label{oa:prop:slow}
+Let $a>0$. As $r/a\to0$, $1-V_*(r)/V_0=\frac ra(1+o(1))$, which is the first order of $1-v(r)/V_0=r/(a+r)$.
+\end{proposition}
+\begin{proof}
+Start in the stationary law. At distant dates $k\delta$ learn only whether $\mu>L\sqrt{V_0}$, and pass this on. Let $\mathsf p$ be the probability of a yes, $\mathsf h(\mathsf p)$ its entropy, and let $\mathsf h(\mathsf p)=r\delta$. The message explains at least the share $\lambda\ge\mathsf pL^2$ of the variance at once and $\lambda e^{-2au}$ after a time $u$. The mean share is $\lambda\frac{1-e^{-2a\delta}}{2a\delta}=\frac ra\cdot\frac{\lambda}{2\mathsf h(\mathsf p)}(1-e^{-2a\delta})$. For $L\to\infty$, $\ln(1/\mathsf p)\sim L^2/2$ and $\mathsf h(\mathsf p)\le\mathsf p\ln(e/\mathsf p)$, so the lower limit of $\lambda/(2\mathsf h(\mathsf p))$ is at least $1$. As $r/a\to0$ choose $\delta$ with $r\delta\to0$ and $a\delta\to\infty$. The upper bound for the share is equation (N17.4) of the volume of new results.
+\end{proof}
+Steady data explain only about $(r/a)^2$ here. If one can learn little, one should learn that something large has happened. That such one-sided messages are efficient at low rates is known for a normal variable that is drawn afresh \citep{marconeuhoff2006}.
+
+\begin{proposition}[the bound is not attained]\label{oa:prop:not}
+Let $r_K,r_T$ be finite and positive. Let $m_t$ be the mean of $\mu_t$ given what is learned up to $t$, the coins and the starting record. No protocol for which the joint law of $(\mu_t-p_t,m_t-p_t,x_t)$ and of the public's belief about $\mu_t-p_t$ is the same at all times has $V=v(\min\{r_K,r_T\})$.
+\end{proposition}
+\begin{proof}
+Let $\mathcal Z$ be what is learned, the coins and the starting record. $B$ is independent of $\mathcal Z$ and $\mu$. Let $y=x-\E[x\mid\veF]$, $c=\E[ye\mid\veF]$, so $dp=-ap\,dt+\sigma^{-1}c\,dI$ with $dI=dB+\sigma^{-1}y\,dt$, and $\E c^2=\sigma^2(\Sigma-2aV)$, by the account of the variance (as in the proof of Theorem~[B\,1.84]).
+
+\emph{First case, $r_K<r_T$ and $V=v(r_K)$.} $V$ is the long-run mean of $\E(\mu-m)^2$, which is at least $v(r_K)$, plus $\E(m-p)^2$, which does not change in time. So $p=m$ almost everywhere, and the continuous path $p$ is a function of $\mathcal Z$. Given $\mathcal Z$ it is fixed and $B$ is a Brownian motion, so their covariation $\sigma^{-1}\int c\,dt$ is zero. Hence $c=0$ and $\Sigma=2aV$, so $V=V_0$ and $r_K=0$, a contradiction.
+
+\emph{Second case, $r_T\le r_K$ and $V=v(r_T)$.} Let $h_0$ be the mean entropy of the belief. Over a time $u$ the public gains at least $h(\mu_{t+u}\mid\veF_t)-h_0$ nats. By the entropy power inequality and convexity this is at least $\frac12\ln(e^{-2au}+2\pi e\,q_ue^{-2h_0})$, $q_u=\Sigma\int_0^ue^{-2aw}dw$. Let $u\to0$: $r_T\ge-a+\pi e\Sigma e^{-2h_0}\ge(\Sigma-2aV)/(2V)$, as $e^{2h_0}\le2\pi eV$. If $V=v(r_T)$, both are equalities, and the belief is normal with the fixed variance $V$ at almost all times. Then $\E c^2=\sigma^2(\Sigma-2aV)=2\sigma^2r_TV$, while $c^2\le V\,\E[y^2\mid\veF]$ and $\E x^2=2\sigma^2r_T$. So $y=(c/V)e$, and $c\ne0$ with positive probability. Where $c\neq0$, $\mu_t$ is a function of $\mathcal Z$ up to $t$ and the flow, that is of $(\mathcal Z,B)$. As $\mu_t$ has a density, $I(\mu;\mathcal Z,B)=\infty$. But on each horizon this is $I(\mu;\mathcal Y_H)$, which is finite.
+\end{proof}
+This does not say that $v(r)$ cannot be approached. For $a=0$ we know only $v(r)\le V_*(r)\le1.446\,v(r)$. Messages without a random shift, with exact updating of beliefs, gave about $1.43\,v(r)$ in a numerical search, so the closed form is not the exact value.
+
+\subsubsection*{Cost}
+Let $a=0$, $D=0$, $\mathsf A=\chi\sqrt\Sigma/(2\sigma)$ and $\mathsf B=\sigma\sqrt\Sigma/(2T)$, the floors when only learning or only trading costs something. For one asset Corollary~[N17.5] gives
+\begin{equation}\label{oa:eq:cost}
+ \mathsf A+\mathsf B\ \le\ V\qquad\text{for all learning, and}\qquad V=(\sqrt{\mathsf A}+\sqrt{\mathsf B})^2\ \le\ 2(\mathsf A+\mathsf B)
+\end{equation}
+is the least error with steady data that covers its costs: part (ii) of that corollary reads $\mathsf A/s+\mathsf B/(V-s)\le1$. If $\mathsf A\ge\mathsf B$ this is the least error for all learning, and if $\mathsf A<\mathsf B$ it is within a factor of $\frac32$ of it (Theorem~[N24.2]). So the first bound in \eqref{oa:eq:cost} is not the best one if $\mathsf A\ge\mathsf B$. Under the hypothesis of Proposition~\ref{oa:prop:not} it is not attained for finite positive $\chi,T$, because equality needs both rates at $(\Sigma-2aV)/(2V)$. Messages passed on in bursts do not help here. A burst teaches, but in the limit of short bursts it earns nothing, since revenue needs time. In a search over threshold messages that are traded gradually we found no error below the one for steady data at $\mathsf A=\mathsf B$. Whether another protocol does better for $\mathsf A<\mathsf B$ is open.
+
+\Use It says how much of the loss from learning through a price is due to steady streams of small signals, and not to the price: if the value does not revert and the two rates are equal, the error with one asset is at most 45 per cent above the least one with whole messages, and 100 per cent above it with steady data.

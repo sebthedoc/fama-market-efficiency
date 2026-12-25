@@ -1,0 +1,77 @@
+\section{Seeing the news before it comes}\label{ke:sec:foresight}
+
+The ceilings on revenue by the news in the other works need condition (N2): nobody trades on news before it happens. How much does it matter? \Found\ shows by an example ([N31.12]) that a trader who sees the value a little ahead can earn half as much again as the ceiling $\sigma\sqrt{\Sigma-2aV}$, and leaves open how much more is possible. The answer is that there is no limit, however short the foresight is, if trading is free.
+
+Here $\sigma$ is the strength of the noise, $\cz=\sigma\sqrt\Sigma$, $\cG$ is the public record, which is that of the flow $dQ=x\,dt+\sigma\,dB$ alone, with a Brownian motion $B$ independent of $\mu_0$ and $W$; the price is $p=\E[\mu\mid\cG]$, $e=\mu-p$, $V_H=H^{-1}\E\int_0^He^2dt$ and $m_H=H^{-1}\E\int_0^Hxe\,dt$.
+
+\begin{proposition}[foresight has no ceiling]\label{ce:prop:noceiling}
+Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, with $\mu_0$ normal or fixed, and independent of $W$, and let the trader see $\mu$ a time $d>0$ ahead. Let $0<V\le V_0$ ($V<\infty$ if $a=0$).
+\begin{enumerate}[label=(\roman*)]
+\item For every $N\ge1$ orders with bounded $\E x^2$ earn as nearly as one likes
+\[
+ \sigma\bigl(s_N\sqrt\Sigma+\sqrt{\Sigma-2aV}\bigr),\qquad s_1=\tfrac12,\qquad s_N\ge\frac{\ln N-1}\pi,
+\]
+at an error as close to $V$ as one likes. For $a=0$ and $N=1$ this is $1.5\,c_0$.
+\item In the class of Theorem~[N29.1] with this foresight, $c(V)=\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{The matrix.} Let $T$ be the $N\times N$ matrix with $1$ above the diagonal, $\frac12$ on it and $0$ below, and let $Ns_N$ be the sum of its singular values. If $T=USU'^{\top}$ is its singular value decomposition, the orthogonal matrix $b=-UU'^{\top}$ has $-\sum_{ij}T_{ij}b_{ij}=Ns_N$. For $N=1$ this is $b=-1$, $s_1=\frac12$. For a matrix $M$ of norm at most one $\sum T_{ij}M_{ij}\le Ns_N$. Take $M_{ij}=1/(\pi(j-i))$ for $i\ne j$ and $M_{ii}=0$. It is a section of the Toeplitz matrix with the symbol $\sum_{n\ne0}e^{in\theta}/(\pi n)=i(\pi-\theta)/\pi$ on $(0,2\pi)$, so its norm is at most one. Hence
+\[
+ Ns_N\ge\frac1\pi\sum_{n=1}^{N-1}\frac{N-n}n\ge\frac N\pi(\ln N-1).
+\]
+
+\emph{One block.} Fix $N$ and $0<\rho<1$. Take a block $[0,\omega]$ with $\omega\le d$, and $\delta=\omega/N$. Suppose that at its start the public belief about $\mu_0$ is normal with variance $V$, and that the public knows nothing about the news to come. Let $e_0$ be the error at the start and $\xi_j$ the increment of $W$ over the $j$-th part of the block, divided by $\sqrt\delta$. The trader knows $e_0,\xi_1,\dots,\xi_N$ from the start. For $\tau\ge0$ let
+\[
+ Z_i=k_ie_0+\sum_jb_{ij}\xi_j,\qquad k_i\text{ chosen such that }\operatorname{Cov}(Z_i,\mu_\omega)=\tau .
+\]
+This can be done, since $\operatorname{Cov}(e_0,\mu_\omega)=Ve^{-a\omega}\ne0$. With $\tau=O(\sqrt\omega)$ also $k=O(\sqrt\omega)$. The covariance matrix of $Z$ is $C=I+Vkk^\top=I+O(\omega)$. Put $\tilde Z=C^{-1/2}Z$: independent standard normal variables. Then $w_i=\operatorname{Cov}(\tilde Z_i,\mu_\omega)=\tau(1+O(\omega))$.
+
+In the $i$-th part she trades
+\[
+ x=\sigma\,\sqrt{\frac{1-\rho}\delta}\;\frac{\tilde Z_i-\E[\tilde Z_i\mid\cG_t]}{v_t},\qquad v_t=\operatorname{Var}(\tilde Z_i\mid\cG_t).
+\]
+By the filter $\dot v=-(1-\rho)/\delta$, so $v$ falls from $1$ to $\rho$, and $\E x^2=\sigma^2(1-\rho)/(\delta v)\le\sigma^2/(\delta\rho)$. The flow of this part tells of $\tilde Z_i$ only, and the other $\tilde Z_j$ are independent of it. So $\operatorname{Cov}(\tilde Z_i,\mu_t\mid\cG_t)=v_t\operatorname{Cov}(\tilde Z_i,\mu_t)$, and the revenue rate is exactly $\sigma\sqrt{(1-\rho)/\delta}\,\operatorname{Cov}(\tilde Z_i,\mu_t)$.
+
+\emph{The error returns to $V$.} At the end of the block the variance of $\mu_\omega$ is
+\[
+ V+(\Sigma-2aV)\frac{1-e^{-2a\omega}}{2a}-(1-\rho)\sum_iw_i^2
+\]
+(the fraction is $\omega$ if $a=0$). The sum is continuous in $\tau$, is $0$ at $\tau=0$, and is $N\tau^2(1+O(\omega))$. So for small $\omega$ there is a $\tau$ for which the variance is exactly $V$, and it has $(1-\rho)N\tau^2=(\Sigma-2aV)\omega\,(1+O(\omega))$. For $V=V_0$ it is $\tau=0$. The belief about $\mu_\omega$ is again normal, and the orders of the block did not use later news. So the next block can begin in the same state, and the part of the signals that was left untold does not pile up: all that it leaves is in the error at the end, which is $V$.
+
+Inside the block $\sqrt{\operatorname{Var}(\mu_t\mid\cG_t)}\le\sqrt V+O(\sqrt\omega)$. The variance is also at least $V-O(\sqrt\omega)$, because the unit signals have covariances $O(\sqrt\omega)$ with $\mu_t$.
+
+\emph{Revenue.} For $t$ in the $i$-th part, with the share $s$ of the part gone,
+\[
+ \operatorname{Cov}(\tilde Z_i,\mu_t)=w_i-\sqrt{\Sigma\delta}\,\Bigl(\sum_{j>i}b_{ij}+(1-s)b_{ii}\Bigr)+O(\omega).
+\]
+Integrate over $s$, sum over $i$ and divide by $\omega$. The revenue per unit of time is
+\[
+ \sigma\sqrt{1-\rho}\,\Bigl(\frac1{N\sqrt\delta}\sum_iw_i+\sqrt\Sigma\,s_N\Bigr)+O(\sqrt\omega),
+\]
+and with the size of $\tau$ found above this is
+\[
+ \sigma\sqrt{\Sigma-2aV}+\sigma\sqrt{1-\rho}\,\sqrt\Sigma\,s_N+O(\sqrt\omega).
+\]
+Fix $N$ and $\rho$, let $\omega\to0$, and then $\rho\to0$.
+
+\emph{Start.} If the variance at the start is below the wanted one, she waits. If it is above, she first trades on $e$ until it is reached. For $V=V_0$ and a variance at the start that is below $V_0$, for instance a value that is known, take $V_k\uparrow V_0$ in what follows. This proves (i).
+
+(ii) Use rules from (i) one after another, with $N_k\to\infty$, $\omega_k\to0$, $\rho_k\to0$ and errors within $\varepsilon_k\to0$ of $V$, each for a time so long that what came before, the change to the next rule and one unfinished block of the next rule do not count in the mean. Then $V_H\to V$ and $m_H\to\infty$. On every finite horizon $\E\int x^2<\infty$. The order is a causal function of the flow and of the trader's record, the record is independent of the noise, and the flow is the solution of a linear equation driven by the two. So the orders are allowed.
+\end{proof}
+
+\emph{In plain words.} She knows today what tomorrow's news will be, so she can sell the public a wrong impression that tomorrow's news will wipe out. Many such small deceptions fit into a short time, one inside the other, and the money adds up faster than the error does.
+
+A second reader computed one block with an exact filter, at $\rho=0.05$. The revenue was $1.4774$ against the limit $1.4873$ for $a=0$, $V=1$, $N=1$, and $1.8902$ against $1.9005$ for $N=4$. No search in print was made, and we do not call the result new.
+
+\Use It shows that condition (N2) carries the ceiling. Where some people know the news early, even by a moment, no bound of this kind can be read into a market in which trading costs nothing.
+
+\subsection{A public draw that is mixed into the orders}\label{ke:sec:draw}
+
+The next example concerns another condition. In \Found, Proposition~[N28.1](iv), the gain on a contract that pays $1$ or $0$ is at most $0.399\,S$ at even odds, where $S^2$ is the mean of the summed squared size of the noise. The size of the noise must there be independent of the outcome, of the noise itself, of all private records and of all public signals other than the flow and the size itself, taken together, and the price is the best forecast from the public record. The example shows that the words on public signals are needed.
+
+\emph{Example.} The outcome $X$ is $1$ or $0$ with equal chances, and there are two periods of length one. Let $c=0.56$, $s=1.07$, $P(n)=\Phi(n/s)$ for $|n|<c$, $P(n)=1$ for $n\ge c$ and $P(n)=0$ for $n\le-c$. Let $F_1$ and $F_0$ be the laws of a standard normal number $n$ given $X=1$ and given $X=0$, if $X=1$ has the probability $P(n)$. The correctors know $X$ and a private uniform number $U'$, and a uniform number $U$ is drawn in public. In period 1 the noise has the size $1$, and they steer the surprise in the flow to $\zeta=F_X^{-1}((U'+U)\bmod1)$. In period 2 the noise has the size $s$ if $|\zeta|<c$, and there is none otherwise. They steer the flow, with further private draws, so that at the end its surprise is positive exactly if $X=1$. For the public the flow is pure noise in both periods, until the outcome shows. The size of the noise is independent of $X$, of the noise in the flow and of all private draws, taken together, but not of these and $U$ together. The gain is $0.4348\,S$, and not at most $0.399\,S$.
+
+The public sees the flow, the size of the noise and $U$. The mean of $\int|x|\,dt$ is finite, as the proposition asks, and the mean of $\int x^2dt$ is not. With finite squares the value is approached and not reached. A second reader found $0.434844$ by quadrature and $0.4335$, with the error $0.0015$, by simulation.
+
+\Use It guards a condition in the bound for contracts that settle.

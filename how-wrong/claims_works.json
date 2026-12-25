@@ -1,0 +1,1286 @@
+{
+ "edition": "v43.0",
+ "works": {
+  "7": {
+   "title": "How long can a mistake last that everybody sees?",
+   "file": "how-wrong/how-long-can-a-mistake-last-v43.0.pdf",
+   "source": "how-wrong/works/w7-visible"
+  },
+  "8": {
+   "title": "Results kept from the workshop",
+   "file": "how-wrong/results-kept-from-the-workshop-v43.0.pdf",
+   "source": "how-wrong/works/w8-kept"
+  }
+ },
+ "scope": "The numbered statements of works 7 and 8, word for word in LaTeX. The other companion works and the record have no register.",
+ "evidence_classes": {
+  "proved": "a proof is given in the work, checked by an AI reader that had not written it; not human peer review and not checked in Lean",
+  "computed": "found by a program for the cases named; not a theorem",
+  "definition": "a definition",
+  "remark": "a remark; what it rests on is said in it"
+ },
+ "counts": {
+  "7": {
+   "proved": 36,
+   "definition": 1
+  },
+  "8": {
+   "proved": 60,
+   "remark": 11,
+   "definition": 3,
+   "computed": 14
+  }
+ },
+ "records": [
+  {
+   "id": "vi:thm:ceiling",
+   "work": 7,
+   "number": "4.1",
+   "kind": "theorem",
+   "title": "the ceiling",
+   "section": "Waiting costs",
+   "evidence": "proved",
+   "statement_latex": "Let a standing corrector have constant relative risk aversion $\\gamma>1$ and pay the share $\\chi$ of their wealth a year. \\begin{enumerate}[nosep,label=(\\alph*)] \\item If \\begin{equation}\\label{vi:eq:ceiling} \\chi\\ \\ge\\ \\frac{\\nu}{2(1+\\sqrt\\gamma)}, \\end{equation} the work does not pay, whatever the variance $\\vf$ of the gap, whatever the news and however long they can stay. \\item Without news the bound cannot be lowered. For every smaller bill the work pays if the stay is long enough, both for a known last day and for an exit by surprise at a constant rate. If $\\chi<\\nu/(4\\gamma)$, it pays without news for every length of stay. \\item Suppose that the whole gap is also paid out at a random date, which comes at the rate $d$ and depends on nothing else. This adds at most $d/(\\gamma-1)$ a year to what the work is worth. \\end{enumerate}"
+  },
+  {
+   "id": "vi:prop:news",
+   "work": 7,
+   "number": "4.2",
+   "kind": "proposition",
+   "title": "news",
+   "section": "Waiting costs",
+   "evidence": "proved",
+   "statement_latex": "For the same corrector and a known stay, the work is worth less the smaller $\\rho$ is, that is, the more news there is for a given movement of the gap. As the stay grows, its worth tends to \\begin{equation}\\label{vi:eq:Rrho} R(\\rho)=\\frac{\\nu}{2(\\gamma-1)}\\Bigl(\\sqrt{\\frac{\\gamma}{\\gamma-(\\gamma-1)\\rho}}-1\\Bigr), \\end{equation} and $R(1)$ is the ceiling in \\eqref{vi:eq:ceiling}. If the exit comes by surprise, every bill below $R(\\rho)$ is earned once the mean stay is long enough."
+  },
+  {
+   "id": "vi:prop:cara",
+   "work": 7,
+   "number": "4.3",
+   "kind": "proposition",
+   "title": "constant absolute risk aversion",
+   "section": "Waiting costs",
+   "evidence": "proved",
+   "statement_latex": "Let a standing corrector have constant absolute risk aversion $g$. \\begin{enumerate}[nosep,label=(\\alph*)] \\item \\emph{Known last day.} Without news and for a stay of length $H$ the work pays exactly if \\begin{equation}\\label{vi:eq:cara} gq<\\frac{\\nu^2H}{4}+\\frac{\\ln(1+\\nu H/2)}{2H}. \\end{equation} The right side does not contain $\\vf$ and grows with $H$ without bound. With news the bound is lower, and for long stays it tends to $\\tfrac12\\nu\\bigl(\\sqrt{1+s^2/w^2}-1\\bigr)$, which grows without bound with the variance of the gap. \\item \\emph{Exit by surprise} at the rate $1/T$, without news. The highest bill is \\begin{equation}\\label{vi:eq:surprise} gq=\\nu\\Bigl(\\sqrt{\\tfrac13\\ln(\\nu T)}+O(1)\\Bigr)\\qquad(\\nu T\\to\\infty). \\end{equation} \\item \\emph{Exit by surprise} with news. Every bill with $gq<\\tfrac12\\nu(\\sqrt{1+s^2/w^2}-1)$ is earned if $T$ is large enough. \\end{enumerate}"
+  },
+  {
+   "id": "vi:prop:pay",
+   "work": 7,
+   "number": "5.1",
+   "kind": "proposition",
+   "title": "the fall that pays",
+   "section": "Coming and going",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} Under the conditions above, in an equilibrium $g=\\chi$ wherever correctors are present and $g\\le\\chi$ elsewhere. With $\\kc=\\sqrt{2\\gamma\\chi}$ this reads \\begin{equation}\\label{vi:eq:entry} \\begin{aligned} \\mu&=\\kc\\sqrt{w^2+s^2E'^2} &&\\text{where correctors are present,}\\\\ E&=f\\ \\text{ and }\\ |\\mu|\\le\\kc\\sqrt{w^2+s^2E'^2} &&\\text{elsewhere.} \\end{aligned} \\end{equation} If this holds, no plan does better than staying out, however often it comes and goes and however large its positions are."
+  },
+  {
+   "id": "vi:prop:closed",
+   "work": 7,
+   "number": "5.2",
+   "kind": "proposition",
+   "title": "closed form",
+   "section": "Coming and going",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} Let $s=0$, $\\nu>0$, and put $f_0=h/(\\nu+d)$. There is exactly one continuous outcome with $0\\le E\\le f$. For $f\\le f_0$ nobody comes and $e=f$. For $f>f_0$ \\begin{equation}\\label{vi:eq:closed} e=\\frac h\\nu\\Bigl(1+\\ln\\frac{\\nu f}h\\Bigr)\\ (d=0),\\qquad e=\\frac hd\\Bigl[1-\\frac{\\nu}{\\nu+d}\\Bigl(\\frac{f_0}{f}\\Bigr)^{d/\\nu}\\Bigr]<\\frac hd\\ (d>0). \\end{equation}"
+  },
+  {
+   "id": "vi:thm:entry",
+   "work": 7,
+   "number": "5.3",
+   "kind": "theorem",
+   "title": "one edge",
+   "section": "Coming and going",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} Let $w>0$, $s>0$, $d=0$, $\\nu>0$, $\\chi>0$. There is exactly one equilibrium $e=E(f)$ with $E$ odd, $E'$ continuous and $0\\le E\\le f$ for $f>0$. Equation~\\eqref{vi:eq:q} has exactly one solution $\\hat q$ on $z\\ge0$ that stays positive and bounded, and \\[ E'(f)=\\min\\Bigl(1,\\frac ws\\sinh\\hat q(z)\\Bigr). \\] Correctors are present exactly beyond one size $f^\\ast\\ge0$ of the mistake. $E$ is concave for $f>0$, and its slope $E'(f)$ tends to zero as $f\\to\\infty$."
+  },
+  {
+   "id": "vi:cor:entry",
+   "work": 7,
+   "number": "5.4",
+   "kind": "corollary",
+   "title": "",
+   "section": "Coming and going",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} In the equilibrium of Theorem~\\ref{vi:thm:entry}: \\begin{enumerate}[nosep] \\item The edge is finite at every bill, and $f^\\ast\\le\\bar h/\\nu$. If $w/s\\le1/\\sinh\\hat q(0)$, some correctors are always present. \\item For $f\\ge\\bar h/\\nu$, $E\\le(\\bar h/\\nu)\\bigl(1+\\ln(\\nu f/\\bar h)\\bigr)$. \\item For large $f$, $E'\\approx\\kc w/(\\nu f)$. How fast the gap grows with the mistake is set far out by the news alone. \\item Without news the error vanishes at every bill: for fixed $f$, $E\\to0$ in proportion to $w$ as $w\\to0$. This needs free borrowing, since positions then grow without limit. \\end{enumerate}"
+  },
+  {
+   "id": "vi:prop:paid",
+   "work": 7,
+   "number": "5.5",
+   "kind": "proposition",
+   "title": "the value is paid, $d>0$",
+   "section": "Coming and going",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} Let $s>0$, $d>0$. In every equilibrium with $0\\le E\\le f$ and $E'$ continuous, $E$ is at most the formula \\eqref{vi:eq:closed} with $\\bar h$ in place of $h$. So $E<\\bar h/d$. And $E$ is concave for $f>0$. (That an equilibrium exists is not shown for this case.)"
+  },
+  {
+   "id": "vi:prop:twobills",
+   "work": 7,
+   "number": "5.6",
+   "kind": "proposition",
+   "title": "",
+   "section": "Coming and going",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} While no gap is open, nobody takes up the work exactly when $\\chi_0\\ge G(\\chi_1)$. $G$ does not rise with $\\chi_1$, $G(0)=\\nu/(2(1+\\sqrt\\gamma))$ is the ceiling of Section~\\ref{vi:sec:waiting}, and $G(\\chi_1)>0$ for every $\\chi_1$."
+  },
+  {
+   "id": "vi:prop:delay",
+   "work": 7,
+   "number": "5.7",
+   "kind": "proposition",
+   "title": "",
+   "section": "Coming and going",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} Let there be no news and nobody else, let $\\gamma>1$, and let the mistake follow \\eqref{vi:eq:fou}. Coming in costs a fixed share of wealth, or takes a time $L$ in which the bill is already paid, or both. Then at every bill a large enough gap brings a corrector in."
+  },
+  {
+   "id": "vi:thm:scarce",
+   "work": 7,
+   "number": "6.1",
+   "kind": "theorem",
+   "title": "short wealth, little borrowing",
+   "section": "When the correctors' wealth is short",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} for equation~\\eqref{vi:eq:lead}, any $\\gamma>0$. \\begin{enumerate}[nosep] \\item For $x\\le1$ nobody is in, and $r=1$. \\item Wealth is ample when $a\\ge x-1-\\ln x$. Then $y=1+\\ln x$ and $r=1/(1+\\ln x)$. \\item Wealth is short when $a<x-1-\\ln x$. Let $x_1>1$ solve $x_1-1-\\ln x_1=a$. Then \\begin{equation}\\label{vi:eq:scarceshort} y=\\frac{x+a\\ln x_1\\,(x_1/x)^{1/a}}{1+a},\\qquad \\frac{dr}{dT}=(1-r)\\Bigl(\\frac1a+r\\Bigr). \\end{equation} For $x>1$ always $r<1$. As $x\\to\\infty$, $r\\to1$ and $e/f\\to1/(1+a)$. \\item While wealth is short, more of it makes the gap smaller and the rate lower at the same mistake, and the time to half longer. The time from a given mistake to a gap of a given size is shorter, or the same if that size is reached where wealth is ample. Where wealth is ample, more of it changes nothing. \\end{enumerate}"
+  },
+  {
+   "id": "vi:thm:floor",
+   "work": 7,
+   "number": "6.2",
+   "kind": "theorem",
+   "title": "",
+   "section": "When the correctors' wealth is short",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} (Appendix~\\ref{vi:app:existence}). Let $\\gamma=1$. For all $f>0$ and $K>0$ there is an outcome $e=E(f,K)$, and in it $e$ falls with $K$. It is the only one in the class described there if there is no bill, and with a bill as long as $x\\le1+\\nu/\\chi$. In this outcome the gap falls in expectation by at least $h$ a year while correctors are in."
+  },
+  {
+   "id": "vi:thm:cap",
+   "work": 7,
+   "number": "7.1",
+   "kind": "theorem",
+   "title": "the map with a limit",
+   "section": "A limit on borrowing",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} for the equation of little borrowing, any $\\gamma>0$. For given $a$ and $c$ there is exactly one outcome. \\begin{enumerate}[nosep] \\item \\emph{Nobody is in} for $x\\le\\eta$: $y=x$, $r=1$. \\item \\emph{Wealth is ample} when $x>\\eta$ and $x-\\eta(1+\\ln(x/\\eta))\\le a\\min(c,1)$: $y=\\eta(1+\\ln(x/\\eta))$ and $r=1/(1+\\ln(x/\\eta))$. \\item \\emph{Wealth is short and the limit is free} only if $c>1$. Let $x_1-1-\\ln x_1=a$. The region is $x>x_1$ and \\begin{equation}\\label{vi:eq:border} x-\\ln x_1\\Bigl(\\frac{x_1}x\\Bigr)^{1/a}<(1+a)\\,c , \\end{equation} and there Theorem~\\ref{vi:thm:scarce} holds, with $r<1$. \\item \\emph{The limit binds on all} for all larger $x$. That is: beyond the ample region if $c\\le1$, and where \\eqref{vi:eq:border} fails if $c>1$. There \\begin{equation}\\label{vi:eq:capped} y=x-ac,\\qquad r=\\frac x{x-ac}>1 . \\end{equation} \\end{enumerate} The gap never rises with $K$. At the border of the fourth region the gap is continuous and the rate drops, from above $\\nu$ to below $\\nu$."
+  },
+  {
+   "id": "vi:prop:caphalf",
+   "work": 7,
+   "number": "7.2",
+   "kind": "proposition",
+   "title": "",
+   "section": "A limit on borrowing",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} for the same equation. Let the limit bind on all at the start, and let $B=ac$. \\begin{enumerate}[nosep] \\item If it still binds when the gap has halved, the time to half is $\\frac1\\nu\\ln\\frac{2x}{x+B}$, and more wealth makes it shorter. \\item If it does not, and $c\\le1$, more wealth makes it longer. So for $c\\le1$ and $x>2\\eta$ the life is shortest at the wealth for which $\\frac12(x+B)$ is exactly at the border. For $c\\le1$ and $x\\le2\\eta$ it is shortest without correctors. \\item From a given mistake to a gap of a given size, more wealth makes the time shorter, or leaves it as it is. \\end{enumerate}"
+  },
+  {
+   "id": "vi:prop:capexact",
+   "work": 7,
+   "number": "7.3",
+   "kind": "proposition",
+   "title": "",
+   "section": "A limit on borrowing",
+   "evidence": "proved",
+   "statement_latex": "\\proved{} Let the limit bind on all, let $e=E(f,K)$ be smooth, and let \\[ \\Lambda=\\cp(f-e)=\\frac{\\cp^2K}A<1 . \\] Then, with $D=f-e$, \\begin{equation}\\label{vi:eq:capexact} e=f-\\frac{\\cp K}A,\\qquad \\sigma=\\frac w{1-\\Lambda},\\qquad \\mu=\\frac{\\nu f-\\chi D}{1-\\Lambda}, \\end{equation} where $\\sigma$ is the yearly risk of one unit and $\\mu$ the expected yearly fall of the gap. The rate $\\mu/e$ is above $\\nu$ and rises with $K$ at a given $f$."
+  },
+  {
+   "id": "vi:prop:suddenplan",
+   "work": 7,
+   "number": "8.1",
+   "kind": "proposition",
+   "title": "no plan does better",
+   "section": "A mistake that can end at a stroke",
+   "evidence": "proved",
+   "statement_latex": "If the largest value of $G$ is at most $\\chi$ at all times, no plan of coming, going and changing the position gives a higher expected utility than staying out. The plan that is in only where the largest value is $\\chi$, with the position that attains it, gives the same. \\proved"
+  },
+  {
+   "id": "vi:prop:suddenopen",
+   "work": 7,
+   "number": "8.2",
+   "kind": "proposition",
+   "title": "fall while open, largest gap, entry",
+   "section": "A mistake that can end at a stroke",
+   "evidence": "proved",
+   "statement_latex": "Under the conditions above, let $B(z)=L(z)-(z-1)z^{-\\gamma}$. \\proved \\begin{enumerate}[nosep,label=(\\alph*)] \\item Where correctors are present and the gap is $e$, their position and the open fall are given by \\begin{equation}\\label{vi:eq:suddenopen} \\tfrac12\\gamma\\theta^2w^2=\\chi-\\lambda B(1+\\theta e),\\qquad \\mo(e)=\\gamma\\theta w^2-\\lambda e\\,(1+\\theta e)^{-\\gamma}. \\end{equation} \\item $\\mo'(e)=-\\lambda(1+\\theta e)^{-\\gamma}$. So the open fall is smaller for larger gaps, and $h-\\lambda e\\le\\mo(e)\\le h$. \\item If $\\chi<\\lambda/(\\gamma-1)$, or if $\\gamma\\le1$, there is a finite $\\ebar\\ge h/\\lambda$ with $\\mo(\\ebar)=0$. Otherwise $\\mo(e)>0$ for every $e$, and $\\mo(e)$ tends to $w\\sqrt{2\\gamma(\\chi-\\lambda/(\\gamma-1))}$ as $e$ grows. \\item Let $\\nu>0$. Nobody is in up to the size $f^\\ast$ at which $\\nu f^\\ast=\\mo(f^\\ast)$. It is finite at every bill and below $h/\\nu$. Beyond it $\\nu f\\,de/df=\\mo(e)$. The gap $e$ grows with $f$ and stays below $f$, and where $\\ebar$ is finite it tends to $\\ebar$ and never passes it. \\end{enumerate}"
+  },
+  {
+   "id": "vi:prop:suddentotal",
+   "work": 7,
+   "number": "8.3",
+   "kind": "proposition",
+   "title": "limit on the total fall",
+   "section": "A mistake that can end at a stroke",
+   "evidence": "proved",
+   "statement_latex": "Under the same conditions \\begin{equation}\\label{vi:eq:suddentotal} \\mt\\le\\sqrt{2\\gamma\\chi}\\,\\sqrt{w^2+\\lambda e^2} \\end{equation} at every gap, and $\\mt\\ge h$ where correctors are present. There the elasticity of $\\mt$ to the size of the gap is $1-\\gamma\\theta w^2/\\mt<1$. Where nobody is in, it is 1. \\proved"
+  },
+  {
+   "id": "vi:prop:suddenshort",
+   "work": 7,
+   "number": "8.4",
+   "kind": "proposition",
+   "title": "more wealth, while it is short",
+   "section": "A mistake that can end at a stroke",
+   "evidence": "proved",
+   "statement_latex": "For equation~\\eqref{vi:eq:suddenshort} with $\\nu>0$, more wealth of the correctors, as long as it is short, \\begin{enumerate}[nosep,label=(\\alph*)] \\item lowers $r$ at every size of the mistake, \\item lengthens the expected time, from a given mistake, until the gap is half of what it is then or ends at a stroke; this time stays below $1/\\lambda$, \\item shortens the expected time from a given mistake until the gap is down to a fixed size or ends at a stroke. If wealth is ample when that size is reached, it changes nothing. \\proved \\end{enumerate}"
+  },
+  {
+   "id": "vi:prop:suddenstill",
+   "work": 7,
+   "number": "8.5",
+   "kind": "proposition",
+   "title": "standing still",
+   "section": "A mistake that can end at a stroke",
+   "evidence": "proved",
+   "statement_latex": "Let $\\nu=0$ and let the conditions of Section~\\ref{vi:sec:suddenample} hold. Among the paths of the gap that are continuous and bounded until the stroke, and that depend on nothing but time, there is one only: $e=\\min(f,\\ebar)$, with $\\ebar=\\infty$ if $\\gamma>1$ and $\\chi\\ge\\lambda/(\\gamma-1)$. Its expected life is $1/\\lambda$, whatever the wealth. \\proved"
+  },
+  {
+   "id": "vi:prop:randomunique",
+   "work": 7,
+   "number": "9.1",
+   "kind": "proposition",
+   "title": "one outcome",
+   "section": "When the mistake moves at random",
+   "evidence": "proved",
+   "statement_latex": "Let $s>0$ and $d\\ge0$. There is at most one function $E$ with $0\\le E\\le f$ for $f>0$ that meets these conditions and is twice differentiable except at edges."
+  },
+  {
+   "id": "vi:prop:randomfall",
+   "work": 7,
+   "number": "9.2",
+   "kind": "proposition",
+   "title": "the fall of the gap",
+   "section": "When the mistake moves at random",
+   "evidence": "proved",
+   "statement_latex": "Let $d=0$. Where correctors are in, the expected yearly fall of the gap is $\\kc\\sqrt{w^2+s^2E'^2}$. It lies between $h$ and $\\kc\\sqrt{w^2+s^2}$ and tends to $h$ for large mistakes. If there is an edge $f_*>0$, the fall is $\\nu f_*$ just below it and $\\kc\\sqrt{w^2+s^2}>\\nu f_*$ just above it."
+  },
+  {
+   "id": "vi:prop:randomnobill",
+   "work": 7,
+   "number": "9.3",
+   "kind": "proposition",
+   "title": "no bill",
+   "section": "When the mistake moves at random",
+   "evidence": "proved",
+   "statement_latex": "Let $\\chi=0$ and let wealth be finite. Among the solutions of (\\ref{vi:eq:randomshort}) and (\\ref{vi:eq:randomG}) in which the gap is a fixed share of the mistake, $E=qf$ with $0<q<1$, and $G$ is quadratic with $G''\\ge0$, there is exactly one for each $a>0$. Its share $q$ is given by \\begin{equation}\\label{vi:eq:randomq} a=\\frac{1-q}q\\sqrt{1+\\frac{s^2q^2}{w^2}} . \\end{equation} The expected rate at which the gap closes is $\\nu$, at every size and for every amount of wealth."
+  },
+  {
+   "id": "vi:prop:halfbound",
+   "work": 7,
+   "number": "10.1",
+   "kind": "proposition",
+   "title": "never slower than the mistake",
+   "section": "What a published half-life does and does not say",
+   "evidence": "proved",
+   "statement_latex": "Let $f$ be in its stationary state and let $e$ be any function of $f$ alone, not constant, with finite variance and measured from its mean. In an unlimited sample without errors, $\\hat r(\\tau)\\ge\\nu$ at every lag $\\tau>0$. There is equality only if $e$ is proportional to $f$ measured from its mean."
+  },
+  {
+   "id": "vi:prop:halfwealth",
+   "work": 7,
+   "number": "10.2",
+   "kind": "proposition",
+   "title": "wealth that moves",
+   "section": "What a published half-life does and does not say",
+   "evidence": "proved",
+   "statement_latex": "Let $e=qf$ with $0\\le q\\le1$, where $q$ may depend on the correctors' wealth and on $f$ in any way that treats $f$ and $-f$ alike, and let the movements of wealth treat them alike too. Let $f$ and wealth together be Markov and in a stationary state that also treats $f$ and $-f$ alike. Then the slope at the lag $\\tau$ is at most $e^{-\\nu\\tau}\\,\\E[ef]/\\E[e^2]$, so that \\[ \\hat r(\\tau)\\ge\\nu-\\frac1\\tau\\ln\\frac{\\E[ef]}{\\E[e^2]} . \\]"
+  },
+  {
+   "id": "vi:prop:halfpool",
+   "work": 7,
+   "number": "10.3",
+   "kind": "proposition",
+   "title": "pooled pairs",
+   "section": "What a published half-life does and does not say",
+   "evidence": "proved",
+   "statement_latex": "Take several pairs that differ only in $\\nu$, not all alike, with the same $w$, $s\\le1.5\\,w$, $A$ and $\\gamma$, and independent mistakes. Correctors pay no bill, and the same wealth $K$ stands behind each pair, in the limit of Proposition~\\ref{vi:prop:randomnobill}. The gaps are measured without error. Then each pair has the regression rate $\\nu_i$ for every $K$, and the half-life from the pooled regression rises with $K$, at every lag."
+  },
+  {
+   "id": "vi:prop:halftime",
+   "work": 7,
+   "number": "10.4",
+   "kind": "proposition",
+   "title": "time to half",
+   "section": "What a published half-life does and does not say",
+   "evidence": "proved",
+   "statement_latex": "Let $e=E(f)$ with $E$ continuous, rising, and $E(f)/f$ falling for $f>0$. From every start, and on every path of the mistake, the gap first reaches half its size no earlier than it would without correctors."
+  },
+  {
+   "id": "vi:lem:drift",
+   "work": 7,
+   "number": "A.1",
+   "kind": "lemma",
+   "title": "",
+   "section": "Proofs for the section on waiting",
+   "evidence": "proved",
+   "statement_latex": "Under any plan the drift of $V^{-b}e^{\\psi(e)}$, divided by this quantity itself, is \\[ \\mathcal L\\psi+\\tfrac12b\\gamma\\sigma^2(\\theta-\\theta_\\psi)^2,\\qquad \\theta_\\psi=\\frac{\\nu e-s^2\\psi'}{\\gamma\\sigma^2}, \\] and that of $e^{-gG+\\psi(e)}$ is $\\mathcal L\\psi+\\frac12g^2\\sigma^2(n-n_\\psi)^2$ with $n_\\psi=(\\nu e-s^2\\psi')/(g\\sigma^2)$. If $\\psi$ also depends on the time $t$ left, $-\\partial_t\\psi$ is added."
+  },
+  {
+   "id": "vi:prop:known",
+   "work": 7,
+   "number": "A.2",
+   "kind": "proposition",
+   "title": "",
+   "section": "Proofs for the section on waiting",
+   "evidence": "proved",
+   "statement_latex": "Let the stay have the known length $H$ and start with wealth 1, or gain 0, at the gap $e_0$. Without the bill, every plan with $V\\ge0$ has $\\E[V_H^{-b}\\mid e_0]\\ge J(H,e_0)$, and one plan has equality. The same holds for $\\E[e^{-gG_H}\\mid e_0]$ among the plans described in the proof."
+  },
+  {
+   "id": "vi:lem:flat",
+   "work": 7,
+   "number": "A.3",
+   "kind": "lemma",
+   "title": "",
+   "section": "Proofs for the section on waiting",
+   "evidence": "proved",
+   "statement_latex": "Let $\\beta<1$ and let the exit come at the rate $1/T$, independent of the market. Every bill with $b\\chi<\\frac12\\nu\\bigl((1-\\beta)^{-1/2}-1\\bigr)$, or $gq$ in place of $b\\chi$, is earned if $T$ is large enough."
+  },
+  {
+   "id": "vi:lem:onlywhile",
+   "work": 7,
+   "number": "A.4",
+   "kind": "lemma",
+   "title": "",
+   "section": "Proofs for the section on waiting",
+   "evidence": "proved",
+   "statement_latex": "Let $\\gamma>1$, let there be no news, and let the bill $\\chi$ run only while a position is held. Then for every $\\chi$ there is a plan with which $\\E V_t^{-b}$ falls to zero exponentially, from every starting gap."
+  },
+  {
+   "id": "vi:def:class",
+   "work": 7,
+   "number": "B.1",
+   "kind": "definition",
+   "title": "the class",
+   "section": "Logarithmic utility: the full outcome exists",
+   "evidence": "definition",
+   "statement_latex": "We look for outcomes $e=E(\\fs,K)$ with the following properties. $E$ is continuous in $\\fs$. It is twice differentiable in $K$ and once in $\\fs$, with continuous derivatives, where correctors are present, and continuously differentiable wherever $\\fs>h$. $0<S<\\infty$. $|E|\\le C\\fs$ for some number $C$. And $u\\to0$ as $K\\to0$, uniformly for $\\fs$ in compact sets. If $u<0$, the pay has its sign: $M=-\\max(|Sq|,h)$ and $m=\\min(1,|Sq|/h)$."
+  },
+  {
+   "id": "vi:thm:existence",
+   "work": 7,
+   "number": "B.2",
+   "kind": "theorem",
+   "title": "",
+   "section": "Logarithmic utility: the full outcome exists",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[nosep,label=(\\alph*)] \\item \\emph{Without a bill} there is exactly one outcome in the class, for all $\\fs>0$ and $K>0$. \\item \\emph{With a bill} there is an outcome in the class for all $\\fs$ and $K$. It is the only one for \\begin{equation}\\label{vi:eq:uniq} x=\\frac{\\nu f}h\\le1+\\frac\\nu\\chi . \\end{equation} \\item In the outcome constructed here \\[ 1\\le\\frac\\sigma w=S\\le1+2\\fs^2(1+\\fs^2+8\\fs^4). \\] The gap falls with $K$, and so does the correctors' position per unit of wealth, at every $x$. The gap is convex in $K$, with a bill as long as \\eqref{vi:eq:uniq} holds. \\end{enumerate}"
+  },
+  {
+   "id": "vi:lem:bounds",
+   "work": 7,
+   "number": "B.3",
+   "kind": "lemma",
+   "title": "",
+   "section": "Logarithmic utility: the full outcome exists",
+   "evidence": "proved",
+   "statement_latex": "Each approximate solution has, for $\\fs\\ge\\fs_0$ and $n>2\\fs^2$, \\begin{enumerate}[nosep,label=(\\alph*)] \\item $0\\le u\\le\\fs$, and $u\\le\\fs-h$ with a bill; \\item $u_K\\ge0$, so $S\\ge1$; \\item $q\\le\\fs$; \\item $q_K\\le0$, that is $u_K\\le q$; \\item $Su_K\\le2\\fs Z_0$ with $Z_0=1+\\fs^2+8\\fs^4$, hence $S\\le1+2\\fs^2Z_0$. \\end{enumerate}"
+  },
+  {
+   "id": "vi:lem:lower",
+   "work": 7,
+   "number": "B.4",
+   "kind": "lemma",
+   "title": "",
+   "section": "Logarithmic utility: the full outcome exists",
+   "evidence": "proved",
+   "statement_latex": "For every $\\Phi$ there is $c>0$, dependent on $\\Phi$ and $\\chi$ but not on $n$, such that for $\\fs\\le\\Phi$ \\[ u\\ \\ge\\ c\\,\\alpha(\\fs)\\,g(K),\\qquad g(K)=\\frac K{1+2(K-1/n)^2}, \\] with $\\alpha=\\fs$ without a bill and $\\alpha=(\\fs-h)^2$ with one."
+  },
+  {
+   "id": "vi:lem:concave",
+   "work": 7,
+   "number": "B.5",
+   "kind": "lemma",
+   "title": "",
+   "section": "Logarithmic utility: the full outcome exists",
+   "evidence": "proved",
+   "statement_latex": "The constructed $u$ is concave in $K$ without a bill, and with a bill as long as \\eqref{vi:eq:uniq} holds."
+  },
+  {
+   "id": "vi:prop:share",
+   "work": 7,
+   "number": "C.1",
+   "kind": "proposition",
+   "title": "",
+   "section": "Above the ceiling: more than one outcome",
+   "evidence": "proved",
+   "statement_latex": "Take the limit of short patience, $\\nu T\\to0$, in which $\\Phi=1$ and $b$ is the mean of $E^2$. For every $b>0$ there is $u_0>0$ such that for each $u\\in(0,u_0)$ there is an outcome with $0<z<f$ for $f>0$. The share $q(u)$ of the mistake's variance that stays is positive and tends to $0$ as $u\\to0$. \\proved"
+  },
+  {
+   "id": "dec:thm:offer",
+   "work": 8,
+   "number": "1.1",
+   "kind": "theorem",
+   "title": "the sum for any convex cost",
+   "section": "The sum of causes for any cost of trading",
+   "evidence": "proved",
+   "statement_latex": "In every market as above \\begin{align*} \\av{\\psi^*(\\mu-p)}={}&\\underbrace{\\av{\\psi^*(\\mu-p)-\\psi^*(q-p)}}_{\\text{unknown}}+\\underbrace{\\sum\\tfrac{T_j}{\\cT}\\av{\\psi^*(q-p)-\\psi^*(q_j-p)}}_{\\text{divided}}\\\\ &+\\underbrace{k}_{\\text{rent}}+\\underbrace{\\frac\\Pi\\cT}_{\\text{kept}}+\\underbrace{\\sum\\tfrac{T_j}{\\cT}\\av{\\Delta(x_j/T_j,\\,q_j-p)}}_{\\text{held back}} . \\end{align*} The first two terms and the last are not negative. The first is independent of the price for all news, data and prices if and only if $\\psi^*$ is quadratic."
+  },
+  {
+   "id": "gs:rem:not",
+   "work": 8,
+   "number": "2.1",
+   "kind": "remark",
+   "title": "what is not assumed",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "remark",
+   "statement_latex": "The information of the agent does not appear. The action may use anything: private coins, the past, the future of the secret. The secret need not be Markov and may react to past actions and signals, to $a_t$ and $Y_t$ included when $\\theta_{t+1}$ is formed. If the law of $Y_t$, given $a_t$ and everything else up to date $t$, is $K(a_t,\\cdot)$, and $\\int\\varphi\\,dK(a,\\cdot)=a$ for every possible $a$, then \\eqref{gs:eq:unb} holds. In that case $a_t$ lies in the closed convex hull of the range of $\\varphi$, so it is bounded and the two integrability conditions in \\ref{gs:H4} hold by themselves. The order within a date matters: $\\theta_t$ is fixed, the terms are set from $\\mathcal F_t$, the agent acts, $Y_t$ is seen, and only then does the secret move."
+  },
+  {
+   "id": "gs:thm:A",
+   "work": 8,
+   "number": "2.2",
+   "kind": "theorem",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Assume \\ref{gs:H1} to \\ref{gs:H4}. For every $T\\ge1$ \\begin{equation}\\label{gs:eq:A} \\sum_{t=0}^{T-1}\\E[a_t\\cdot e_t]\\ \\le\\ s\\,\\sqrt{2\\sum_{t=0}^{T-1}V_t\\ \\Bigl(\\mathsf H(\\theta_0\\mid\\mathcal F_0)+\\sum_{t=0}^{T-2}h_t\\Bigr)} , \\end{equation} and $h_t\\le\\mathsf H(\\theta_{t+1}\\mid\\theta_t)$. Hence, if $\\frac1T\\sum_{t<T}V_t\\to V$ and $\\limsup\\frac1T\\sum_{t<T}h_t\\le h$, \\[ \\limsup_T\\frac1T\\sum_{t<T}\\E[a_t\\cdot e_t]\\le s\\sqrt{2Vh} . \\] If only $\\liminf\\frac1T\\sum_{t<T}V_t=V$ is known, the same holds for the lower limit of the mean gain."
+  },
+  {
+   "id": "gs:lem:one",
+   "work": 8,
+   "number": "2.3",
+   "kind": "lemma",
+   "title": "one date",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Drop the index $t$. Let $\\pi_i=\\Pp(\\theta=i\\mid\\mathcal F)$, let $P_i$ be the law of $Y$ given $\\mathcal F$ and $\\theta=i$ (for $\\pi_i>0$) and $\\bar P=\\sum_i\\pi_iP_i$ its law given $\\mathcal F$. With $I=\\E\\sum_i\\pi_iD(P_i\\|\\bar P)$, \\[ \\E[a\\cdot e]\\le s\\sqrt{2VI}\\qquad\\text{and}\\qquad I=\\mathsf H(\\theta\\mid\\mathcal F)-\\mathsf H(\\theta\\mid\\mathcal F\\vee\\sigma(Y)) . \\]"
+  },
+  {
+   "id": "gs:cor:fin",
+   "work": 8,
+   "number": "2.4",
+   "kind": "corollary",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Assume \\ref{gs:H1} and \\ref{gs:H2}. Let $b_t$ take values in a finite set $\\mathsf A$, let the law of $Y_t$ given $\\mathcal F_t$, $\\theta_t$ and $b_t$ be $K(b_t,\\cdot)$, and let the laws $K(b,\\cdot)$, $b\\in\\mathsf A$, be linearly independent as measures. The agent receives $u(b_t,\\theta_t)$ against the fair terms $\\hat u_t(b)=\\E[u(b,\\theta_t)\\mid\\mathcal F_t]$. Then there are bounded functions $\\varphi^b$ with $\\int\\varphi^b\\,dK(b',\\cdot)=\\mathbf 1_{\\{b=b'\\}}$, and Theorem~\\ref{gs:thm:A} holds for the gain $u(b_t,\\theta_t)-\\hat u_t(b_t)$ with \\[ V_t=\\E\\sum_{b\\in\\mathsf A}\\bigl(u(b,\\theta_t)-\\hat u_t(b)\\bigr)^2,\\qquad s=\\tfrac12\\max_{|w|=1}\\Bigl(\\sup_y\\sum_bw_b\\varphi^b(y)-\\inf_y\\sum_bw_b\\varphi^b(y)\\Bigr). \\]"
+  },
+  {
+   "id": "gs:lem:kappa",
+   "work": 8,
+   "number": "2.5",
+   "kind": "lemma",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\alph*)] \\item If \\eqref{gs:eq:osc} holds, $\\kappa=s^2$ is a reading constant. \\item If there are $\\mathcal F_t$-measurable $c_t$ with $\\int(w\\cdot(\\varphi_t-c_t))^2dP_{t,i}\\le\\varsigma^2|w|^2$ for all $i$ and $w$, then $\\kappa=\\varsigma^2$ is a reading constant. The function $\\varphi_t$ need not be bounded. \\item If $\\int\\exp(w\\cdot(\\varphi_t-\\int\\varphi_td\\bar P_t))\\,d\\bar P_t\\le\\exp(\\kappa_0|w|^2/2)$ for all $w$, then $\\kappa=\\kappa_0$ is a reading constant. \\end{enumerate}"
+  },
+  {
+   "id": "gs:thm:B",
+   "work": 8,
+   "number": "2.6",
+   "kind": "theorem",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Assume \\ref{gs:H1} to \\ref{gs:H3}, \\eqref{gs:eq:unb} with $\\E|a_t|<\\infty$ and $\\E|a_t\\cdot e_t|<\\infty$, and let $\\kappa$ be a reading constant. Let $N_T=\\sum_{t=0}^{T-1}\\Pp(\\theta_{t+1}\\ne\\theta_t)$ be the expected number of moves of the secret. For all $T\\ge1$ and $\\delta>0$ \\begin{equation}\\label{gs:eq:B} \\sum_{t=0}^{T-1}\\E[a_t\\cdot e_t]\\le\\sqrt{2\\kappa\\,\\sum_{t=0}^{T-1}\\bigl(V_t+\\delta\\mathsf D^2\\bigr)\\,\\Bigl(N_T\\ln\\bigl(1+\\tfrac n\\delta\\bigr)+(1+\\delta)\\ln n\\Bigr)} . \\end{equation}"
+  },
+  {
+   "id": "gs:thm:hf",
+   "work": 8,
+   "number": "2.7",
+   "kind": "theorem",
+   "title": "short periods",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Let the assumptions of Theorem~\\ref{gs:thm:B} hold with a reading constant $\\kappa\\le\\sigma^2/\\Delta$. Then for all $\\delta>0$ \\begin{equation}\\label{gs:eq:hf} \\Pi_H\\le\\sigma\\sqrt{2\\,(V_H+\\delta\\mathsf D^2)\\Bigl(\\nu_H\\ln\\bigl(1+\\tfrac n\\delta\\bigr)+\\frac{(1+\\delta)\\ln n}H\\Bigr)} . \\end{equation} The length $\\Delta$ does not appear. If along horizons $H\\to\\infty$ $V_H\\to V=u\\mathsf D^2>0$ and $\\limsup\\nu_H\\le\\nu$, then with $\\ell=\\max(1,\\ln\\frac1u)$ \\begin{equation}\\label{gs:eq:hfsimple} \\limsup\\Pi_H\\le\\sigma\\sqrt{2\\nu V\\Bigl(1+\\frac1\\ell\\Bigr)\\ln\\Bigl(1+\\frac{n\\ell}u\\Bigr)}=(1+o(1))\\,\\sigma\\sqrt{2\\nu V\\ln(1/V)}\\qquad(V\\to0), \\end{equation} and if $V=0$ the gain is at most zero. The condition on $\\kappa$ holds in these cases, for scalar actions $|a|\\le M$: \\begin{enumerate}[label=(\\alph*)] \\item \\emph{Gaussian}, $Y=a\\Delta+\\varsigma\\sqrt\\Delta\\,N(0,1)$: $\\sigma^2=\\varsigma^2+M^2\\Delta$. \\item \\emph{Poisson}, $Y$ a count with mean $(\\alpha+a)\\Delta$, $M\\le\\alpha$: $\\sigma^2=\\alpha+M+M^2\\Delta$. \\item \\emph{Any channel} in which, given $a$, $\\mathcal F_t$ and $\\theta_t$, some statistic $\\varphi(Y)$ has mean $a$ and variance at most $\\varsigma^2/\\Delta$: $\\sigma^2=\\varsigma^2+M^2\\Delta$. \\end{enumerate}"
+  },
+  {
+   "id": "gs:thm:match",
+   "work": 8,
+   "number": "2.8",
+   "kind": "theorem",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Let $T_0\\ge2$ be a number of periods, $\\tau=T_0\\Delta$ and $q=\\nu\\tau\\le\\frac1{16}$. Let the public see the signals and be told $\\theta$ at the dates $0,T_0,2T_0,\\dots$ The agent plays $0$ while $\\theta$ equals the last announced state, and otherwise the rate $m$ in the direction of the change of $g$, with \\[ m=\\min\\Bigl\\{M,\\ \\sigma_-\\sqrt{\\tfrac1{2\\tau}\\ln\\tfrac1q}\\Bigr\\}. \\] Then the long-run error and gain satisfy, with $\\bar q=\\frac{T_0-1}{2T_0}q$, \\[ (1-q-\\sqrt q)\\,\\bar q\\,\\mathsf D^2\\le V\\le\\bar q\\,\\mathsf D^2,\\qquad \\Pi\\ge(1-q-\\sqrt q)\\,m\\,\\bar q\\,\\mathsf D . \\]"
+  },
+  {
+   "id": "gs:cor:order",
+   "work": 8,
+   "number": "2.9",
+   "kind": "corollary",
+   "title": "exact order",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "In this setting let the channel also have a reading constant at most $\\sigma_+^2/\\Delta$. Let $\\Pi_*(V)$ be the largest long-run gain over all strategies and all public filtrations that contain the signals and are such that, given $\\mathcal F_t$, $\\theta_t$ and $a_t$, the law of $Y_t$ is still $K(a_t,\\cdot)$, with long-run error at most $V=u\\mathsf D^2$. There are absolute constants $c,C,u_0>0$ such that for $\\nu\\Delta\\le cu$ and $u\\le u_0$ \\[ c\\,\\min\\Bigl\\{\\frac{MV}{\\mathsf D},\\ \\sigma_-\\sqrt{\\nu V\\ln\\tfrac1u}\\Bigr\\}\\ \\le\\ \\Pi_*(V)\\ \\le\\ C\\,\\min\\Bigl\\{\\frac{MV}{\\mathsf D},\\ \\sigma_+\\sqrt{\\nu V\\ln\\tfrac1u}\\Bigr\\}. \\] The order is exact when $\\sigma_+/\\sigma_-$ is bounded. For the Poisson channel with $M\\le\\alpha/2$ and $\\alpha\\Delta\\le1$ both sides have the order $\\min\\{MV/\\mathsf D,\\sqrt{\\alpha\\nu V\\ln(1/u)}\\}$."
+  },
+  {
+   "id": "W8-2.10",
+   "work": 8,
+   "number": "2.10",
+   "kind": "remark",
+   "title": "the two conditions face each other",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "remark",
+   "statement_latex": "A reading with variance $\\varsigma^2/\\Delta$ under $K(0,\\cdot)$ forces $\\int(dK(a,\\cdot)/dK(0,\\cdot))^2dK(0,\\cdot)\\ge1+a^2\\Delta/\\varsigma^2$, by the Cauchy--Schwarz inequality. So the upper bound asks that an action can be read at a cost of order $1/\\Delta$, and the lower bound asks that it does not reveal more than that. A channel that meets both with $\\sigma_+$ and $\\sigma_-$ of the same order has the same law as Gaussian noise, up to constants. The announcements are used only to keep the strategy simple. For a public that sees the signals alone see Section~\\ref{gs:sec:sig}."
+  },
+  {
+   "id": "gs:prop:burst",
+   "work": 8,
+   "number": "2.11",
+   "kind": "proposition",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Let the public see a counting process with intensity $\\alpha+a_t$ in continuous time, where $a_t\\ge0$ is not bounded. Let $\\theta$ be a symmetric chain with states $0,1$ that changes at rate $\\nu$, let $g=\\mathsf D\\theta$, and let the agent gain at the rate $a_te_t$. For every $\\eta>0$ there are a public filtration that contains the counts and a strategy with $V\\le\\eta$ and long-run gain at least $(1-\\eta)\\nu\\mathsf D/2$."
+  },
+  {
+   "id": "W8-2.12",
+   "work": 8,
+   "number": "2.12",
+   "kind": "definition",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "definition",
+   "statement_latex": "The \\emph{two-level rule} with levels $a_0<a_1$ plays $a_1$ while $\\theta=1$ and $a_0$ while $\\theta=0$. Let $m=a_1-a_0$."
+  },
+  {
+   "id": "gs:lem:cost",
+   "work": 8,
+   "number": "2.13",
+   "kind": "lemma",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "\\eqref{gs:eq:infocost} holds \\begin{enumerate}[label=(\\alph*)] \\item for the Gaussian channel with $\\sigma_-=\\varsigma$; \\item for counts with mean $(\\alpha+a)\\Delta$, with $\\sigma_-^2=\\alpha+a_0$; \\item for every channel with $\\max\\{D(K_1\\|K_0),D(K_0\\|K_1)\\}\\le m^2\\Delta/(4\\sigma_-^2)$. \\end{enumerate}"
+  },
+  {
+   "id": "gs:thm:sig",
+   "work": 8,
+   "number": "2.14",
+   "kind": "theorem",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "There is a function $\\omega$ with $\\omega(u)\\to0$ as $u\\to0$, that depends on nothing else, such that every limit point $u$ of $V_H/\\mathsf D^2$ with $u\\le\\frac1{10}$, where $\\nu\\Delta\\le\\frac12$, satisfies \\begin{equation}\\label{gs:eq:pin} (1-\\omega(u))\\,\\frac{2\\sigma_-^2\\,\\nu}{m^2}\\ \\le\\ \\frac u{\\ln(1/u)}\\ \\le\\ (1+\\omega(u))\\,\\frac{2\\sigma_+^2\\,\\nu}{m^2} . \\end{equation} Along the same horizons the gain tends to $mu\\mathsf D\\ge(1-\\omega(u))\\,\\sigma_-\\sqrt{2\\nu V\\ln(1/u)}$. If $m^2/(\\sigma_+^2\\nu)\\to\\infty$ then $u\\to0$."
+  },
+  {
+   "id": "gs:cor:sig",
+   "work": 8,
+   "number": "2.15",
+   "kind": "corollary",
+   "title": "matching order without announcements",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Let \\eqref{gs:eq:infocost} hold for all pairs of levels in $[-M,M]$ with one $\\sigma_-$, and let $\\sigma_+^2/\\Delta$ be a reading constant for every strategy with rates in $[-M,M]$. Let $\\Pi_*^{\\rm sig}(V)$ be the largest gain at error at most $V=u\\mathsf D^2$ of a public that sees $\\theta_0$ and the signals alone. As $u\\to0$, with $\\sigma_+/\\sigma_-$ bounded and $4M^2\\ge(1+\\epsilon)\\,2\\sigma_+^2\\nu\\ln(1/u)/u$ for a fixed $\\epsilon>0$, \\[ (1-o(1))\\,\\frac{\\sigma_-^2}{\\sigma_+}\\sqrt{2\\nu V\\ln\\tfrac1u}\\ \\le\\ \\Pi_*^{\\rm sig}(V)\\ \\le\\ (1+o(1))\\,\\sigma_+\\sqrt{2\\nu V\\ln\\tfrac1u} . \\]"
+  },
+  {
+   "id": "gs:rem:golubev",
+   "work": 8,
+   "number": "2.16",
+   "kind": "remark",
+   "title": "fixed laws, and the exact constant for counts",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "remark",
+   "statement_latex": "Keep $\\Delta$, the levels and the laws $K_0,K_1$ fixed and let only $\\nu\\to0$. Then \\citet[Theorem~1]{golubev2000filtering} gives the error exactly to leading order, under a moment condition on the log-likelihood ratio that holds for Gaussian noise and for counts: \\[ u=(1+o(1))\\,\\frac12\\Bigl(\\frac1{I_{10}}+\\frac1{I_{01}}\\Bigr)\\nu\\ln\\frac1\\nu,\\qquad I_{ij}=\\frac{D(K_i\\|K_j)}\\Delta . \\] With \\eqref{gs:eq:exactgain} the gain of the two-level rule is then $mu\\mathsf D$ with this $u$. For counts $I_{ij}=\\lambda_i\\ln(\\lambda_i/\\lambda_j)-\\lambda_i+\\lambda_j$, $\\lambda_i=\\alpha+a_i$. As $2\\lambda_0\\le m^2/I_{ij}\\le2\\lambda_1$, this lies between the two sides of \\eqref{gs:eq:pin}, with $\\sigma_-^2=\\lambda_0$ and $\\sigma_+^2=\\lambda_1$ as in short periods. Theorem~\\ref{gs:thm:sig} is needed where that result does not reach: periods that shrink and levels that move together as the error falls, as in Theorem~\\ref{gs:thm:sharp}, and inequalities at a positive $\\nu$."
+  },
+  {
+   "id": "gs:prop:floor",
+   "work": 8,
+   "number": "2.17",
+   "kind": "proposition",
+   "title": "a floor for the signals alone",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Let the channel be the Poisson one in continuous time, $|a|\\le M<\\alpha$, let $\\theta$ be a Markov chain in the filtration $\\mathcal G$ of the agent, and let the public see $\\theta_0$ and the counts alone. Then for every strategy each limit point $u\\le\\frac1{10}$ of $V_H/\\mathsf D^2$ satisfies $\\displaystyle\\frac u{\\ln(1/u)}\\ge(1-\\omega(u))\\,\\frac{(\\alpha-M)\\,\\nu}{2M^2}$. In particular $V_H$ cannot tend to $0$."
+  },
+  {
+   "id": "gs:thm:count",
+   "work": 8,
+   "number": "2.18",
+   "kind": "theorem",
+   "title": "counts in continuous time",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Let $N$ be a counting process with $\\mathcal G$-intensity $\\alpha+a_t$, $|a_t|\\le M\\le\\alpha$, $a$ $\\mathcal G$-predictable. Let $\\theta$ be $\\mathcal G$-adapted, right-continuous, with values in a set of $n$ elements and a finite expected number of jumps, none of them at a time of a count. Let $\\mathcal F^N_t\\subset\\mathcal F_t\\subset\\mathcal G_t$, and let $g_t(i)$, $\\mathsf D$, $V_H$ and $N_H$ be as in Theorem~\\ref{gs:thm:B}, with integrals over $[0,H]$ in place of sums and with $N_H$ for the expected number of jumps up to $H$: $g_t(i)$ is $\\mathcal F$-predictable, $|g_t(i)-g_t(j)|\\le\\mathsf D$, $e=g_t(\\theta_t)-\\E[g_t(\\theta_t)\\mid\\mathcal F_t]$ and $V_H=\\frac1H\\E\\int_0^He^2dt$. Then for all $\\delta>0$ \\[ \\frac1H\\E\\int_0^Ha\\,e\\,dt\\le\\sqrt{2(\\alpha+M)\\,(V_H+\\delta\\mathsf D^2)\\,\\frac{N_H\\ln(1+n/\\delta)+(1+\\delta)\\ln n}H} . \\]"
+  },
+  {
+   "id": "gs:thm:sharp",
+   "work": 8,
+   "number": "2.19",
+   "kind": "theorem",
+   "title": "sharp constant",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "Let $\\theta$ be the symmetric chain with two states and rate $\\nu$, and let the public see a counting process with intensity $\\alpha+a_t$, $|a_t|\\le M\\le\\alpha$. Let $\\Pi_*(V)$ be the largest long-run gain at error at most $V=u\\mathsf D^2$, over all strategies and public filtrations as in Theorem~\\ref{gs:thm:count}. If $u\\to0$ while $M^2u/((\\alpha+M)\\,\\nu\\ln\\frac1u)\\to\\infty$, then \\begin{equation}\\label{gs:eq:sharpP} \\Pi_*(V)=(1+o(1))\\sqrt{2(\\alpha+M)\\,\\nu V\\ln\\tfrac1u}\\, . \\end{equation} The two-level rule with $a_1=M$, $a_0=M-m$, $m=(1+o(1))\\sqrt{2(\\alpha+M)\\nu\\ln(1/u)/u}$ attains it, and the public needs to see the counts alone. If instead $\\alpha$, $M$, $\\nu$ are fixed and $V$ is at most the error $V_M>0$ of the two-level rule with levels $\\pm M$, then $\\Pi_*(V)=2MV/\\mathsf D$ exactly."
+  },
+  {
+   "id": "gs:prop:meas",
+   "work": 8,
+   "number": "2.20",
+   "kind": "proposition",
+   "title": "",
+   "section": "How much a watched agent can gain from a secret",
+   "evidence": "proved",
+   "statement_latex": "For $|a_t|\\le M$ one has $V_t\\le W_t$ and \\[ \\frac1T\\sum_{t<T}\\E[a_t\\cdot(g_t(\\theta_t)-o_t)]\\le\\mathsf B(V)+M\\sqrt{W-V}, \\] where $V,W$ are the means of $V_t,W_t$ over $t<T$ and $\\mathsf B(V)$ is any of the bounds above."
+  },
+  {
+   "id": "cxf:def",
+   "work": 8,
+   "number": "3.1",
+   "kind": "definition",
+   "title": "",
+   "section": "The shape of what the public believes",
+   "evidence": "definition",
+   "statement_latex": "$\\Phi$ is a \\emph{certificate} at level $\\lambda$ if there are $\\eta>0$ and $A\\ge0$ with \\begin{equation}\\label{cxf:eq:H} \\langle|x|\\rangle+\\cL\\Phi(f,x)+A(\\gamma_1^2+\\gamma_2^2)\\ \\ge\\ \\lambda \\end{equation} for all $f\\in\\cPe$ and all $x$ with $\\langle x^2\\rangle<\\infty$ and finite $\\gamma_2$."
+  },
+  {
+   "id": "cxf:thm:ver",
+   "work": 8,
+   "number": "3.2",
+   "kind": "theorem",
+   "title": "verification",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "Suppose that for every $\\lambda<1$ there is a certificate at level $\\lambda$. Then for all $C_0>0$ there is $\\omega(u)\\to0$ such that every profile with $1-\\Pi/\\cz\\le C_0u$ satisfies \\[ \\liminf_{H\\to\\infty}\\Bigl[\\frac{r_H}u-\\Bigl(\\frac{V_H}{V_*}\\Bigr)^{-1/2}\\Bigr]\\ge-\\omega(u). \\] Consequently every profile has $\\Pi/\\cz\\le1-(\\frac32-o(1))u$, and every equilibrium and every $\\epsilon$-equilibrium of the long-run game with $\\epsilon=o(u\\cz)$ has $\\Pi=\\cz-(\\frac32+o(1))u\\cz$ and $\\liminf_HV_H,\\limsup_HV_H=(1+o(1))(2kV_0^2/3)^{1/3}$. With certificates at one level $\\lambda$ only, the first claim holds with $\\lambda(V_H/V_*)^{-1/2}$."
+  },
+  {
+   "id": "cxf:lem:P",
+   "work": 8,
+   "number": "3.3",
+   "kind": "lemma",
+   "title": "",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "Let $\\Phi$ be cylindrical with first variation $\\varphi_f=\\sum h_ig_i$, and let there be numbers $c_f,d_f$, $|c_f|\\le C$, such that $\\psi_f=\\varphi_f'+c_fy+d_f$ satisfies for all $f\\in\\cPe$ \\begin{equation}\\label{cxf:eq:P} |\\psi_f|\\le1\\text{ on the support of }f,\\quad \\langle\\psi_f\\rangle=0,\\quad \\langle\\psi_f'\\rangle\\ge\\lambda,\\quad \\sum h_{ij}\\Gamma_{g_i}\\Gamma_{g_j}\\ge-2A(\\gamma_1^2+\\gamma_2^2) \\end{equation} for all $x$. Then $\\Phi$ is a certificate at every level below $\\lambda$."
+  },
+  {
+   "id": "cxf:thm:no",
+   "work": 8,
+   "number": "3.4",
+   "kind": "theorem",
+   "title": "no smooth functional with test functions of modulus one",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "There is no family of continuous functions $\\psi_f$, defined for the laws $f$ on $[-2,2]$ with a bounded density, mean $0$ and variance $\\frac13$, such that \\begin{enumerate}[label=(\\alph*)] \\item $|\\psi_f|\\le1$ on the support of $f$, $\\int\\psi_fdf=0$ and $-\\int\\psi_f\\,df'\\ge1$, where $f'$ is the derivative as a distribution, applied when $f$ is a step function near its jumps and smooth elsewhere; \\item $\\psi_{f_n}\\to\\psi_U$ uniformly on $[-2,2]$ if $f_n\\to U$ in total variation; \\item for admissible $\\delta$, $\\psi_{U+\\varepsilon\\delta}=\\psi_U+\\varepsilon\\bigl(\\partial_y\\int K(\\cdot,z)\\delta(z)dz+c_\\delta y+d_\\delta\\bigr)+o(\\varepsilon)$ uniformly on $[-1,1]$, with a symmetric kernel $K$ for which $K,\\partial_yK,\\partial_zK,\\partial_y\\partial_zK$ are continuous and $\\iint K\\delta\\delta\\ge0$ for admissible $\\delta$. \\end{enumerate}"
+  },
+  {
+   "id": "cxf:rem:left",
+   "work": 8,
+   "number": "3.5",
+   "kind": "remark",
+   "title": "what remains",
+   "section": "The shape of what the public believes",
+   "evidence": "remark",
+   "statement_latex": "The theorem excludes \\eqref{cxf:eq:P} with $\\lambda=1$ for one functional that is smooth at $U$. It does not exclude levels $\\lambda<1$ arbitrarily close to $1$; we expect that such functionals would have to become less and less smooth at $U$. It does not exclude \\eqref{cxf:eq:H} either. There the modulus of $\\psi_f$ may exceed one by a small amount $\\varepsilon$, because an order that uses the excess moves the belief, and the It\\^o term, which \\eqref{cxf:eq:P} throws away, charges for that. Both are of order $\\varepsilon^2$. This is a formal comparison. It suggests that \\eqref{cxf:eq:H} is the condition to work with, and not the form in Remark~[N3.3]."
+  },
+  {
+   "id": "cxf:prop:tails",
+   "work": 8,
+   "number": "3.6",
+   "kind": "proposition",
+   "title": "tails undo the gain",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "For every $m\\ge3$, $\\inf_\\mu\\theta(\\mu)=\\theta_2$, where $\\mu$ ranges over the moment vectors of laws with bounded support. For $m=3$ the proof gives $\\theta(0,\\frac13,0)=\\theta_2$."
+  },
+  {
+   "id": "cxf:num:mom",
+   "work": 8,
+   "number": "3.7",
+   "kind": "computed result",
+   "title": "frozen moments",
+   "section": "The shape of what the public believes",
+   "evidence": "computed",
+   "statement_latex": "Floating point linear programs on a grid. At the moments of the uniform law $\\theta(\\mu)$ is $0.872$, $0.994$ and $1.000$ for $m=2,4,5$. In a small random search (mixtures of four smeared atoms on $[-3.2,3.2]$, twelve starts for each $m$) the least value was $0.991$ for $m=4$, $0.9985$ for $m=5$ and $1.000$ for $m=6$. This suggests that with a bounded range the constant tends to $1$ quickly, in line with Theorem~[B\\,5.96]. For $m=3$ the value at $\\mu_3=0$ falls from $0.939$ to $0.899$ when the grid is widened from $[-3.2,3.2]$ to $[-6.4,6.4]$, and for $m=4$, $\\mu_3=0$ it falls from $0.994$ to $0.960$ when $\\mu_4$ grows from $0.20$ to $1.6$; at $\\mu_4=4.1$ it is $1.06$, because on this grid the tail that carries $\\mu_4$ takes a large part of the variance. This is the effect of Proposition~\\ref{cxf:prop:tails}. A search is not a proof of a minimum."
+  },
+  {
+   "id": "cxf:num:loc",
+   "work": 8,
+   "number": "3.8",
+   "kind": "computed result",
+   "title": "second order at the uniform law",
+   "section": "The shape of what the public believes",
+   "evidence": "computed",
+   "statement_latex": "Formal calculation, checked in floating point. Let the trader send orders only at $1+e_1$ and $-1-e_2$, and let $d_n$ be the deviation of the $n$-th moment from that of $U$. With $\\alpha=e_1+e_2$, $\\beta=e_1-e_2$ the volume is, to second order and apart from terms that are total drifts, $1+\\frac38(\\alpha^2+\\beta^2)+\\frac34\\beta d_3$. It is below $1$ for $\\beta$ between $-2d_3$ and $0$: a forecast does help at a skewed belief. But then $\\gamma_4=\\frac45\\beta-4d_3\\ne0$, so the fourth moment moves. With $\\Phi=\\langle\\Psi\\rangle+\\frac12\\sum_{n\\ge4}K_nd_n^2$ the quadratic form in \\eqref{cxf:eq:H}, cut off after the moments up to order $n_0$, is positive definite on orders of this form for suitable $K_n>0$; we found such coefficients for each $n_0\\le8$. From $n_0=9$ on the numerical search was inconclusive. Section~\\ref{so:sec} solves the problem for all orders at once, with a functional that is not diagonal in the moments."
+  },
+  {
+   "id": "cxf:num:search",
+   "work": 8,
+   "number": "3.9",
+   "kind": "computed result",
+   "title": "search",
+   "section": "The shape of what the public believes",
+   "evidence": "computed",
+   "statement_latex": "Floating point. The public filter was simulated without mean reversion for $18$ rules: bands around the public mean whose two edges shift by $\\pm\\kappa m$, $m=\\E[\\psi_U\\mid\\cF]$, with $\\kappa\\in\\{-1,-\\frac12,0,\\frac12,1,2\\}$, without and with two kinds of short bursts that reveal the shape of the belief ($48$ paths of length $26$ each, common noise). The static bound for $\\langle|x|\\rangle(3V)^{1/2}$ is $1$. The least value was $0.9985$, with standard error $0.0024$, at $\\kappa=2$ without bursts; the public mean moved there with $\\langle\\gamma_1^2\\rangle=0.024$, which a nearly optimal profile cannot afford. All rules with bursts were above $1.14$. No rule is below the bound by more than one standard error. The error of the discretisation was not estimated; the rule $\\kappa=0$ without bursts, whose exact value is $1$, gives $1.0072$. An earlier run with mean reversion was too noisy to decide: its least value was $0.970$, and no rule had a loss below that of $\\kappa=0$ by more than $1.2$ standard errors. The class is small, and this is weak evidence only."
+  },
+  {
+   "id": "cxf:rem:two",
+   "work": 8,
+   "number": "3.10",
+   "kind": "remark",
+   "title": "two states and the Gaussian game",
+   "section": "The shape of what the public believes",
+   "evidence": "remark",
+   "statement_latex": "The first-order gain of Theorem~[N3.6](ii) has no direct analogue here. There every belief is skewed and a stationary belief can stay so. Here a forecast saves charges only at a skewed belief, and the saving moves higher moments, which have no force that brings them back except far in the tails. A better profile would need a belief that keeps moving and whose higher moments, in units of $L$, are not bounded by a fixed sequence as in Corollary~[B\\,5.97] when $u\\to0$. We have neither constructed one nor excluded it."
+  },
+  {
+   "id": "so:thm:loc",
+   "work": 8,
+   "number": "3.11",
+   "kind": "theorem",
+   "title": "the inequality at level $1$ near the uniform law",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "There are $K_3,\\tau,A,\\rho>0$ such that for every law $f$ on $I$ with mean $0$, variance $\\frac13$ and $\\mathrm{dist}(f,U)\\le\\rho$, and every order $x$ with $\\langle x^2\\rangle<\\infty$, \\[ \\langle|x|\\rangle+\\cL\\Phi(f,x)+A(\\gamma_1^2+\\gamma_2^2)\\ \\ge\\ 1 . \\]"
+  },
+  {
+   "id": "so:cor:quad",
+   "work": 8,
+   "number": "3.12",
+   "kind": "corollary",
+   "title": "the second-order problem",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "For $\\tau$ small and $K_3$ large, depending on $\\tau$, the quadratic form of the second-order problem in Computed result~\\ref{cxf:num:loc}, \\[ \\tfrac38(\\alpha^2+\\beta^2)+\\tfrac34\\beta d_3+\\cL_2 , \\] with $\\cL_2$ the It\\^o generator of the quadratic part of $\\Phi$ in the variables $\\alpha,\\beta,\\delta$ (that is, the terms with $K_3$, with $d_4$ and with $\\tau$ in \\eqref{so:eq:T}, taken at $R=0$ and $\\gamma_1=\\gamma_2=0$), is at least $c\\bigl(\\alpha^2+\\beta^2+d_3^2+d_4^2+\\int_\\Lambda|\\lambda D_\\lambda|^2d\\nu\\bigr)$ with $c>0$, for all $\\alpha,\\beta\\in\\mathbb R$ and all distributions $\\delta$ on $I$ that vanish on polynomials of degree two."
+  },
+  {
+   "id": "so:prop:poly",
+   "work": 8,
+   "number": "3.13",
+   "kind": "proposition",
+   "title": "no polynomial works",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "Let the quadratic part of $\\Phi$ be $\\frac12\\sum_{3\\le i,j\\le n}K_{ij}d_id_j$ with a positive semidefinite matrix. Then the form of Corollary~\\ref{so:cor:quad} takes negative values."
+  },
+  {
+   "id": "so:num",
+   "work": 8,
+   "number": "3.14",
+   "kind": "computed result",
+   "title": "check",
+   "section": "The shape of what the public believes",
+   "evidence": "computed",
+   "statement_latex": "With $K_3=10^6$ and $\\tau=1$ the form of Corollary~\\ref{so:cor:quad}, restricted to $d_3,\\dots,d_N$, is positive definite for $N=8,16,30$ ($120$ digits, not interval arithmetic). The least constant in \\eqref{so:eq:d4} is $1.98\\cdot10^4$, $2.34\\cdot10^4$, $2.42\\cdot10^4$ for $N=8,20,30$. The left side of Theorem~\\ref{so:thm:loc} was also computed from its definition, with $K_3=10^7$, $\\tau=1$, $A=10^9$, for $300$ random pairs of a belief at distance of order $10^{-3}$ to $10^{-5}$ from $U$, all with polynomial densities on $[-1,1]$, and an order concentrated at finitely many points, including the orders that gain most at the current belief and very large orders. It was above $1$ in all of them. Beliefs with mass outside $[-1,1]$ were not tested, and the proof does not show that these values of $K_3$, $\\tau$ and $A$ are admissible. The theorem does not rest on these computations."
+  },
+  {
+   "id": "so:rem:no",
+   "work": 8,
+   "number": "3.15",
+   "kind": "remark",
+   "title": "relation to Theorem~\\ref{cxf:thm:no}",
+   "section": "The shape of what the public believes",
+   "evidence": "remark",
+   "statement_latex": "There is no contradiction. The derivative of the first variation of \\eqref{so:eq:Phi} may exceed one in modulus near $\\pm1$ when $f\\ne U$. The inequality holds because the It\\^o term pays for the excess."
+  },
+  {
+   "id": "so:rem:miss",
+   "work": 8,
+   "number": "3.16",
+   "kind": "remark",
+   "title": "what is missing for the constant $1$",
+   "section": "The shape of what the public believes",
+   "evidence": "remark",
+   "statement_latex": "Three things. First, tails: $\\Phi$ uses moments that need bounded support, and small masses far out change them. Second, small deviations of mean and variance from $0$ and $\\frac13$: at such beliefs the level $1$ must be lowered slightly. Third, beliefs at a positive distance from $U$. For a single belief $f\\ne U$ that is kept fixed there is room, because the static bound is then strict, but one functional has to serve all of them."
+  },
+  {
+   "id": "nb:thm:cert",
+   "work": 8,
+   "number": "3.17",
+   "kind": "theorem",
+   "title": "a functional that is bounded below for all orders",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "For every $\\varepsilon\\in(0,\\frac14]$ and $\\beta\\in[0,1]$ there are $C_\\varepsilon$, which does not depend on $\\beta$, and a functional \\[ \\Phi(f)=\\sum_{k=1}^n\\Bigl(a_k\\int\\cos\\omega_ky\\,df+\\tfrac w2\\Bigl|\\int e^{i\\omega_ky}df\\Bigr|^2\\Bigr),\\qquad\\omega_k=\\tfrac{\\pi k}3,\\quad w>0, \\] such that for every law $f$ with a finite second moment and every order $x$ with $\\langle x^2\\rangle<\\infty$ \\begin{align*} \\langle|x|\\rangle+\\cL\\Phi(f,x)&\\ge\\frac1{1+\\beta}-5\\varepsilon&&\\text{if }b(f)\\le\\beta\\text{ and }\\langle y^2\\rangle\\le\\tfrac13+\\varepsilon,\\\\ \\langle|x|\\rangle+\\cL\\Phi(f,x)&\\ge-C_\\varepsilon&&\\text{always}. \\end{align*}"
+  },
+  {
+   "id": "nb:thm:prof",
+   "work": 8,
+   "number": "3.18",
+   "kind": "theorem",
+   "title": "charges and skewness of the belief",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "Let $C_0>0$. There is $C_1=C_1(C_0)$, and for all $0<\\varepsilon\\le\\frac1{16}$ and $0\\le\\beta<\\beta+\\varepsilon\\le1$ there are $C_2=C_2(C_0,\\varepsilon)$ and $\\omega(u)\\to0$, such that every profile with $1-\\Pi/\\cz\\le C_0u$ satisfies \\[ \\liminf_{H\\to\\infty}\\Bigl[\\frac{r_H}u-\\frac1{1+\\beta}\\Bigl(\\frac{V_H}{V_*}\\Bigr)^{-1/2}+C_2S_H(\\beta)\\Bigr]\\ge-C_1\\varepsilon-\\omega(u). \\]"
+  },
+  {
+   "id": "nb:cor:away",
+   "work": 8,
+   "number": "3.19",
+   "kind": "corollary",
+   "title": "what a better profile must do",
+   "section": "The shape of what the public believes",
+   "evidence": "proved",
+   "statement_latex": "Let $0\\le\\beta<\\kappa$. There are $s=s(\\kappa,\\beta)>0$ and $u_0=u_0(\\kappa,\\beta)>0$ such that for $u\\le u_0$ every profile with \\[ \\Pi\\ \\ge\\ \\cz\\bigl(1-(\\tfrac32-\\kappa)u\\bigr) \\] satisfies $\\liminf_{H\\to\\infty}S_H(\\beta)\\ge s$. In particular, for an expected share of the time of at least $s$, the normalised public belief is at a distance of more than $\\beta/\\|\\psi\\|_{C^2}$ from the uniform law, and from every law that is symmetric about $0$."
+  },
+  {
+   "id": "nb:rem:lim",
+   "work": 8,
+   "number": "3.20",
+   "kind": "remark",
+   "title": "limits",
+   "section": "The shape of what the public believes",
+   "evidence": "remark",
+   "statement_latex": "(a) The corollary is about gains of a fixed share of the loss. A gain of order $o(u)$ is not covered. (b) The share $s$ is positive but the proof gives a very small value, since $C_\\varepsilon$ is large. (c) No profile with $\\kappa>0$ is known, and none is excluded. In the two-state game such profiles exist, and there the belief is skewed at almost all times."
+  },
+  {
+   "id": "nb:rem:left",
+   "work": 8,
+   "number": "3.21",
+   "kind": "remark",
+   "title": "what is left",
+   "section": "The shape of what the public believes",
+   "evidence": "remark",
+   "statement_latex": "For the constant $1$ it is now enough to consider profiles whose belief is skewed for a positive share of the time. Skewness alone does not help: if the belief does not move, the static bound of Lemma~[B\\,5.93] applies to it. This suggests that the belief must be skewed and move at the same time. The skewness has no force that brings it back. For a belief on a bounded interval with fixed mean and variance the third moment has no drift, by equation (5.57) of the book with $g=y^3$, $a=0$ and $\\gamma_2=0$. The last three sentences are formal, and they indicate why the argument of this section does not extend to skewed beliefs."
+  },
+  {
+   "id": "nb:num",
+   "work": 8,
+   "number": "3.22",
+   "kind": "computed result",
+   "title": "check",
+   "section": "The shape of what the public believes",
+   "evidence": "computed",
+   "statement_latex": "For one explicit $\\psi$ of this kind, which is only $C^1$ at the joints, and its Fej\\'er mean with $n=40$, where $\\varepsilon=0.076$, both inequalities of Theorem~\\ref{nb:thm:cert} were computed from the definitions for $20\\,000$ random discrete laws and orders, among them very large orders. For the first, $\\beta=\\varepsilon$ was used. None was violated. The second inequality was never nearly attained, so its test is weak. The value of $C_\\varepsilon$ is $2.4\\cdot10^5$. Floating point; the proof does not rest on it."
+  },
+  {
+   "id": "sq:thm:prices",
+   "work": 8,
+   "number": "4.1",
+   "kind": "theorem",
+   "title": "the price of revenue and the price of effort",
+   "section": "Scores, quotes and what they can tell",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item $\\sqN_F(\\pi)\\,\\sqM_F(\\pi)\\ge\\Var_\\pi g$ for every $F$ and $\\pi$. For the logarithm $\\sqN=\\Var_\\pi g$ and $\\sqM=1$. \\item If $g$ has a range of length $\\mathsf D$, then $\\sup_\\pi\\sqN_F\\cdot\\sup_\\pi\\sqM_F\\ge\\mathsf D^2/4$. For the logarithm there is equality. The bound grows with the range. So if one score is chosen for each finite set of real values, there are no two numbers that bound the two prices for all the sets. \\item If the rate of improvement depends on $y$ only through the effort, with a constant factor, $F''_\\pi[\\pi y]=C\\sum_i\\pi_iy_i^2$ for all $\\pi$ and $y$, then $F(\\pi)=C\\sum_i\\pi_i\\ln\\pi_i$ plus an affine function. If $F''_\\pi[b]=2C(\\sum_ib_ig(i))^2$ for all $\\pi$ and $b$, where $F''$ may now vanish, then $F(\\pi)=C\\,\\hat g^2$ plus an affine function, that is, $F$ belongs to the squared error. \\end{enumerate}"
+  },
+  {
+   "id": "op:thm:P",
+   "work": 8,
+   "number": "4.2",
+   "kind": "theorem",
+   "title": "no fair bet beats the public's learning",
+   "section": "Scores, quotes and what they can tell",
+   "evidence": "proved",
+   "statement_latex": "For every fair list $\\E\\ln\\bet_v\\le I(v;\\veF_t\\mid\\veF_s)$, where the left side is well defined in $[-\\infty,\\infty)$ if the right side is finite. If $\\pi_t\\ll\\pi_s$ almost surely, equality holds for the fair list $\\bet_i=\\frac{d\\pi_t}{d\\pi_s}(i)$. Hence $I(v;\\veF_t\\mid\\veF_s)$, when finite, is the least number that no fair list beats. For dates $t_0<\\dots<t_n$ and lists $\\bet^j$ that are fair between $t_{j-1}$ and $t_j$, $\\sum_j\\E\\ln\\bet^j_v\\le I(v;\\veF_{t_n}\\mid\\veF_{t_0})$."
+  },
+  {
+   "id": "sq:prop:disc",
+   "work": 8,
+   "number": "4.3",
+   "kind": "proposition",
+   "title": "signals at given dates",
+   "section": "Scores, quotes and what they can tell",
+   "evidence": "proved",
+   "statement_latex": "In the setting and with the hypotheses of Theorem~\\ref{gs:thm:A} quote at date $t$, after the signal, $q_i=\\pi_i\\bet_i$, where $\\pi$ is the law of $\\theta_t$ given $\\mathcal F_t$, $e_i=g_t(i)-\\hat g_t$, \\[ \\bet_i=\\exp\\bigl(\\lambda\\,e_i\\cdot\\varphi_t(Y_t)-\\psi_i\\bigr),\\qquad\\psi_i=\\ln\\E\\bigl[e^{\\lambda e_i\\cdot\\varphi_t(Y_t)}\\mid\\mathcal F_t\\bigr]\\quad\\text{with }e_i\\text{ fixed}. \\] Then the posterior beats this quote, $\\E\\ln\\bet_{\\theta_t}\\le I(\\theta_t;Y_t\\mid\\mathcal F_t)$, and this gives $\\E[a_t\\cdot e_t]\\le s\\sqrt{2V_tI(\\theta_t;Y_t\\mid\\mathcal F_t)}$ and Theorem~\\ref{gs:thm:A}."
+  },
+  {
+   "id": "lq:thm",
+   "work": 8,
+   "number": "4.4",
+   "kind": "theorem",
+   "title": "the bound on learning at separate dates",
+   "section": "Scores, quotes and what they can tell",
+   "evidence": "proved",
+   "statement_latex": "Let $v_{t+1}=\\Phi v_t+\\xi_{t+1}$ in $\\mathbb R^d$, $t=0,1,\\dots$, with $\\Phi$ invertible, and let the public see $Y_t=x_t+u_t$ in $\\mathbb R^m$, $\\veF_{t+1}=\\veF_t\\vee\\sigma(Y_t)$. Suppose \\begin{enumerate}[label=(\\alph*)] \\item $u_t\\sim N(0,S)$, $S\\succ0$, is independent of $(\\veF_t,v_t,x_t)$, and $\\E|x_t|^2<\\infty$; \\item $\\xi_{t+1}\\sim N(0,Q)$, $Q\\succ0$, is independent of $\\veF_{t+1}\\vee\\sigma(v_t)$; \\item $\\E|v_0|^2<\\infty$, and $v_0$ has given $\\veF_0$ a density with finite mean entropy. \\end{enumerate} Let $U_t=\\E\\Cov(v_t\\mid\\veF_{t+1})$ be the error after the trade and $C_t=\\E\\Cov(x_t\\mid\\veF_t)$ the surprise in the orders. If their averages over $t<T$ converge to $U$ and $C$ along a sequence of $T$, then $U\\succ0$ and \\[ \\det\\bigl(\\Phi U\\Phi^\\top+Q\\bigr)\\ \\le\\ \\det U\\cdot\\det\\bigl(I+S^{-1}C\\bigr). \\] For one asset and one flow, with $\\Phi=\\alpha$, $Q=s^2$, $S=\\sigma^2$, this is $\\ C/\\sigma^2\\ge\\alpha^2-1+s^2/U$. Orders $x_t=\\beta(v_t-\\E[v_t\\mid\\veF_t])$ attain equality, for a normal $v_0$ and in the long run, for every length of the period."
+  },
+  {
+   "id": "op:def:class",
+   "work": 8,
+   "number": "4.5",
+   "kind": "definition",
+   "title": "affordability statement",
+   "section": "Scores, quotes and what they can tell",
+   "evidence": "definition",
+   "statement_latex": "An \\emph{affordability statement} is a statement that holds in every market in which the noise is independent of what the traders know, the price is the conditional mean given the public record, and every trader recovers in expectation what that trader pays. Nothing is assumed about what traders choose."
+  },
+  {
+   "id": "op:thm:three",
+   "work": 8,
+   "number": "4.6",
+   "kind": "theorem",
+   "title": "what does not follow",
+   "section": "Scores, quotes and what they can tell",
+   "evidence": "proved",
+   "statement_latex": "Consider the lot of Law~III with free trading, and an entry cost $k_{\\mathrm e}$ for each trader who enters. \\begin{enumerate}[label=(\\roman*)] \\item \\emph{The count.} For no $k_{\\mathrm e}\\in(\\pi_2(\\Delta),\\pi_1(\\Delta))$ does the statement that exactly one insider enters follow from quotes, the size of orders and the bills, even if solvency is required of each trader. If $k_{\\mathrm e}\\le\\frac12\\pi_1(\\Delta)$, the statement that at most one enters does not follow either. \\item \\emph{The share.} In continuous time, for no $k_{\\mathrm e}\\in(0,G_{\\max})$ does it follow that a sole solvent insider leaves the share $\\frac13$ of the initial variance. \\item \\emph{What does follow.} If $k_{\\mathrm e}>\\frac12\\pi_1(\\Delta)$ and the number of entrants is deterministic, at most one insider enters. \\end{enumerate}"
+  },
+  {
+   "id": "rl:thm:add",
+   "work": 8,
+   "number": "5.1",
+   "kind": "theorem",
+   "title": "rent and learning",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "In every equilibrium with free entry in which somebody trades: \\begin{enumerate}[label=(\\roman*)] \\item $V=2k+\\min\\{s+\\frac{2\\kappa}{T_0}r\\}$, the least value over the records that a corrector can buy beside the public record. \\item For news of any law \\begin{equation}\\label{rl:eq:two} M\\Bigl(\\frac{2\\kappa}{T_0}\\Bigr)-\\frac{\\kappa\\Sigma}{2kT_0}\\ \\le\\ V-2k\\ \\le\\ M\\Bigl(\\frac{2\\kappa}{T_0}\\Bigr). \\end{equation} \\item For $d\\mu=\\sqrt\\Sigma\\,dW$ put $\\ell=\\sqrt{\\kappa\\Sigma/T_0}$. Then \\begin{equation}\\label{rl:eq:gauss} \\max\\Bigl\\{2\\ell-\\frac{\\ell^2}{2k},\\ \\min\\{\\ell,2k\\}\\Bigr\\}\\ \\le\\ V-2k\\ \\le\\ 2\\ell . \\end{equation} \\end{enumerate} None of these bounds contains the noise $\\sigma$."
+  },
+  {
+   "id": "rl:prop:secret",
+   "work": 8,
+   "number": "5.2",
+   "kind": "proposition",
+   "title": "",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "Let $n\\ge1$ price takers share a service that is best for them. For any news and any way of learning, a client who secretly buys further information at $\\kappa$ per nat loses at least the share $1-\\frac1n$ of what it pays."
+  },
+  {
+   "id": "fw:thm:main",
+   "work": 8,
+   "number": "5.3",
+   "kind": "theorem",
+   "title": "",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item \\emph{An outsider.} In every equilibrium in which some potential trader stays out, \\begin{equation}\\label{fw:eq:up} V-2k\\ \\le\\ \\inf_\\eta\\Bigl\\{M\\Bigl(\\frac{2\\kappa}\\eta\\Bigr)+2\\,\\theta(\\eta)\\,V\\Bigr\\}, \\end{equation} over all capacities $\\eta$ that it could rent. \\item \\emph{$N$ potential traders, none of whom need stay out.} Let $T_{\\min}$ be the least of their $N$ capacities; it is zero if one of them rents nothing. For every $\\eta\\ge T_{\\min}$ that this trader could rent \\[ \\Bigl(1-\\frac{T_{\\min}}\\eta\\Bigr)(V-2k)\\ \\le\\ M\\Bigl(\\frac{2\\kappa}\\eta\\Bigr)+2\\Bigl(1+\\frac{T_{\\min}}\\eta\\Bigr)\\theta(\\eta)\\,V . \\] \\item \\emph{A floor.} Let $d\\mu=\\alpha\\,dt+dL$ with a martingale $L$ whose moves nobody foresees, and $\\Gamma^2=\\bar\\mu^2w(0)+2\\bar\\mu\\int w\\,\\E|\\alpha|dt$. If some traders rent, with any strategies, in equilibrium or not, and each covers its costs, then the total capacity is at most $\\sigma\\Gamma/k$, so that $T_{\\min}\\le\\sigma\\Gamma/(kN)$. For an active trader with the capacity $T$ \\begin{equation}\\label{fw:eq:down} V-2k\\ \\ge\\ M\\Bigl(\\frac{2\\kappa}T\\Bigr)-\\frac{\\kappa\\Gamma^2}{2kT} . \\end{equation} \\end{enumerate}"
+  },
+  {
+   "id": "fw:cor:third",
+   "work": 8,
+   "number": "5.4",
+   "kind": "corollary",
+   "title": "",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "Suppose that $M(y)\\le\\Lambda\\sqrt y$ for all $y>0$, that some potential trader stays out, and that every capacity can be rented. Then \\[ V-2k\\ \\le\\ 3\\Bigl(\\frac{2\\sqrt2\\,\\bar\\mu\\sqrt m\\,\\Lambda^2\\kappa\\,V}{\\sigma}\\Bigr)^{1/3}\\ =\\ O(\\sigma^{-1/3}). \\] The condition holds for every bounded martingale whose variance grows at most at the rate $\\Sigma$ per unit of time, with $\\Lambda=\\sqrt{2\\Sigma}\\,\\bigl(1+\\frac{\\bar\\mu^2w(0)}{2\\Sigma}\\bigr)$."
+  },
+  {
+   "id": "wn:prop:sides",
+   "work": 8,
+   "number": "5.5",
+   "kind": "proposition",
+   "title": "which bill makes which side",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "Suppose that the error can be held at $V$ or less, at the noise $\\sigma$, if and only if \\begin{equation}\\label{wn:eq:bill} D(V)+\\sigma\\,A(V)+\\sigma^2B(V)\\ \\le\\ \\sigma\\sqrt\\Sigma , \\end{equation} with $D,A,B\\ge0$ continuous and not increasing in $V$. Let $V^*(\\sigma)$ be the least such $V$, and $\\infty$ if there is none. \\begin{enumerate}[label=(\\roman*)] \\item If $D=B=0$, $V^*$ does not depend on the noise. \\item If $B=0$, $V^*$ does not increase with the noise. \\item If $D=0$, $V^*$ does not decrease with the noise. \\item If $D,B>0$, then for every level $v$ the set $\\{\\sigma:V^*(\\sigma)\\le v\\}$ is empty or a closed interval $[\\sigma_-,\\sigma_+]$ with $0<\\sigma_-\\le\\sigma_+<\\infty$. So $V^*$ first falls and then rises. If it is finite somewhere, its lowest value $v_0$ is the least $V$ with $A(V)+2\\sqrt{D(V)B(V)}\\le\\sqrt\\Sigma$. If $v_0>0$, it is taken only at $\\sigma=\\sqrt{D(v_0)/B(v_0)}$. \\end{enumerate}"
+  },
+  {
+   "id": "oa:lem:pass",
+   "work": 8,
+   "number": "5.6",
+   "kind": "lemma",
+   "title": "a message can be traded in full",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "Let $\\theta$ be a message with countably many values and finite entropy $\\mathsf H(\\theta)$, known to the traders and independent of $B$ and of what the public knows at the start. For all $\\tau,\\epsilon>0$ there are orders on $[0,\\tau]$ with $\\E\\int_0^\\tau x^2dt\\le2\\sigma^2\\mathsf H(\\theta)$ after which the public names $\\theta$ with an error probability below $\\epsilon$. No orders do it with less than $2\\sigma^2(\\mathsf H(\\theta)-o(1))$ as $\\epsilon\\to0$."
+  },
+  {
+   "id": "oa:thm:one",
+   "work": 8,
+   "number": "5.7",
+   "kind": "theorem",
+   "title": "one asset",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "Let $\\kappa=\\pi e/6$. For each $\\delta>0$ with $r\\delta>\\frac12\\ln\\kappa$ let $\\mathsf D$ solve $\\mathsf D=\\kappa e^{-2r\\delta}\\mathsf P$, $\\mathsf P=e^{-2a\\delta}\\mathsf D+\\Sigma\\int_0^\\delta e^{-2au}du$. Then \\begin{equation}\\label{oa:eq:one} v(r)\\ \\le\\ V_*(r)\\ \\le\\ \\inf_\\delta\\frac1\\delta\\int_0^\\delta\\Bigl(e^{-2au}\\mathsf D+\\Sigma\\int_0^ue^{-2aw}dw\\Bigr)du . \\end{equation} For $a=0$ the right side is $\\Sigma\\delta\\bigl((e^{2r\\delta}/\\kappa-1)^{-1}+\\frac12\\bigr)$, and its least value is $1.446\\,v(r)$, rounded up."
+  },
+  {
+   "id": "oa:prop:slow",
+   "work": 8,
+   "number": "5.8",
+   "kind": "proposition",
+   "title": "slow learning",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "Let $a>0$. As $r/a\\to0$, $1-V_*(r)/V_0=\\frac ra(1+o(1))$, which is the first order of $1-v(r)/V_0=r/(a+r)$."
+  },
+  {
+   "id": "oa:prop:not",
+   "work": 8,
+   "number": "5.9",
+   "kind": "proposition",
+   "title": "the bound is not attained",
+   "section": "Rivals who have to learn",
+   "evidence": "proved",
+   "statement_latex": "Let $r_K,r_T$ be finite and positive. Let $m_t$ be the mean of $\\mu_t$ given what is learned up to $t$, the coins and the starting record. No protocol for which the joint law of $(\\mu_t-p_t,m_t-p_t,x_t)$ and of the public's belief about $\\mu_t-p_t$ is the same at all times has $V=v(\\min\\{r_K,r_T\\})$."
+  },
+  {
+   "id": "rn:thm:close",
+   "work": 8,
+   "number": "6.1",
+   "kind": "theorem",
+   "title": "when a market closes",
+   "section": "When those who pay can leave",
+   "evidence": "proved",
+   "statement_latex": "Put $r=s(V)/\\sqrt\\Sigma\\in(0,1)$, so that $V=V_0(1-r^2)$, and \\begin{equation}\\label{rn:eq:T} \\mathcal T(r)=\\frac{R(\\sqrt\\Sigma\\,r)}{V_0(1-r^2)^2}. \\end{equation} \\begin{enumerate}[label=(\\roman*),nosep] \\item The open markets at the capacity $T$ are exactly the solutions $r$ of $\\mathcal T(r)=T$ with $D(\\sqrt\\Sigma\\,r)>0$. \\item Let $D$ be continuously differentiable where it is positive, with elasticity $\\varepsilon(\\ell)=-\\ell D'(\\ell)/D(\\ell)$. If \\begin{equation}\\label{rn:eq:el} \\varepsilon(\\sqrt\\Sigma\\,r)<\\frac{1+3r^2}{1-r^2}\\qquad\\text{for all }r\\in(0,1)\\text{ with }D(\\sqrt\\Sigma\\,r)>0, \\end{equation} there is at most one open market at each $T$, and it changes continuously with $T$. If the opposite strict inequality holds at one such $r$, there is a $T$ with at least two open markets, and the largest open volume, as a function of $T$, has a jump. \\item Suppose that the noise traders give up at a loss below $\\sqrt\\Sigma$: $D(\\ell)=0$ for $\\ell\\ge\\bar\\tau$ and $D(\\ell)>0$ for $\\ell<\\bar\\tau$, where $\\bar\\tau<\\sqrt\\Sigma$. Then there is a finite capacity $T_c=\\max\\mathcal T$. Open markets exist for $0<T\\le T_c$ and for no larger $T$. The largest open volume does not increase with $T$ and is positive at $T_c$: the market closes by a jump. Every open market has $V>V_0-\\bar\\tau^2/(2a)$. \\item For $D(\\ell)=\\sigma_0(1-\\ell/\\bar\\tau)^+$ with $\\bar\\tau<\\sqrt\\Sigma$ there are two open markets for $T<T_c$ and one at $T_c$. The last one has \\[ \\frac{\\bar\\tau}{\\sqrt\\Sigma}=\\frac{2r(1+r^2)}{1+3r^2},\\qquad \\frac\\sigma{\\sigma_0}=\\frac{1-r^2}{2(1+r^2)}<\\frac12 . \\] \\item If $D(\\sqrt\\Sigma)>0$, there is an open market at every $T>0$, and all open volumes tend to $D(\\sqrt\\Sigma)$ as $T\\to\\infty$. \\end{enumerate}"
+  },
+  {
+   "id": "ce:thm:eq",
+   "work": 8,
+   "number": "6.2",
+   "kind": "theorem",
+   "title": "equilibrium: a jump",
+   "section": "When those who pay can leave",
+   "evidence": "proved",
+   "statement_latex": "Let $a>0$. The open markets at the steepness $b$ are the solutions $\\sigma\\in(0,\\sigma_0)$ of \\[ b=\\mathcal B(\\sigma):=\\frac{\\sigma\\,S^{-1}(\\sigma)}{\\sqrt\\Sigma\\,r(\\sigma)} . \\] Let $\\kappa=\\lim_{\\sigma\\downarrow0}\\sigma S^{-1}(\\sigma)=\\lim zS(z)$, where $S^{-1}(\\sigma)$ is the $z$ with $S(z)=\\sigma$, and assume that the limit exists in $[0,\\infty]$. \\begin{enumerate}[label=(\\roman*),nosep] \\item If $\\kappa=\\infty$ there is an open market at every steepness. \\item If $\\kappa=0$, in particular if $S$ reaches zero at a finite impact, there is a finite $b_c=\\max\\mathcal B$. For $b>b_c$ no market is open. At $b_c$ the largest open volume is positive and the error is below $V_0$, so both jump. \\item If $0<\\kappa<\\infty$ the market closes at $b_c=\\sup\\mathcal B$. The largest open volume tends to zero as $b\\uparrow b_c$ if and only if $\\mathcal B<\\kappa/\\sqrt\\Sigma$ everywhere. Otherwise it jumps. \\item For $S(z)=(\\sigma_0-z)^+$ there are two open markets for $b<b_c$, one at $b_c$, none above. The last volume satisfies, with its $r$, \\[ \\frac{\\sigma}{\\sigma_0-\\sigma}=\\frac{2(1+r^2)}{1+3r^2},\\qquad\\text{so}\\qquad \\tfrac12\\sigma_0<\\sigma<\\tfrac23\\sigma_0, \\] and the error jumps by $V_0r^2$, from $V_0(1-r^2)$ to $V_0$. \\end{enumerate}"
+  },
+  {
+   "id": "ce:rem:zero",
+   "work": 8,
+   "number": "6.3",
+   "kind": "remark",
+   "title": "a value without mean reversion",
+   "section": "When those who pay can leave",
+   "evidence": "remark",
+   "statement_latex": "For $a=0$ the loss per unit is at most $\\sqrt\\Sigma$ and equals it at constant impact. Then $\\mathcal B=\\sigma S^{-1}(\\sigma)/\\sqrt\\Sigma$, and linear $S$ gives $b_c=\\sigma_0^2/(4\\sqrt\\Sigma)$ with the volume $\\sigma_0/2$ at the end. A lone trader with given capacity has no long-run equilibrium error here, because the net worth increases with the error without a maximum. So the statement for $a=0$ is about the volume, at any constant error."
+  },
+  {
+   "id": "ce:rem:loss",
+   "work": 8,
+   "number": "6.4",
+   "kind": "remark",
+   "title": "reaction to the loss instead of the impact",
+   "section": "When those who pay can leave",
+   "evidence": "remark",
+   "statement_latex": "If the volume falls with the loss per unit of volume, $\\sigma=\\sigma_0-b\\ell$, as for the hedgers of Proposition~2.3 of \\WIII{}, then $b=(\\sigma_0-\\sigma)/(\\sqrt\\Sigma\\,r(\\sigma))$. For $a=0$ this is a continuous fade at $b=\\sigma_0/\\sqrt\\Sigma$. For $a>0$ it is a jump: by \\eqref{ce:eq:r} $1-r$ is of the order $\\sqrt\\sigma$ for small $\\sigma$, so $b$ first rises above $\\sigma_0/\\sqrt\\Sigma$ and has its maximum at a positive volume."
+  },
+  {
+   "id": "ce:thm:bound",
+   "work": 8,
+   "number": "6.5",
+   "kind": "theorem",
+   "title": "what can be paid for: a fade without bills, an end with bills",
+   "section": "When those who pay can leave",
+   "evidence": "proved",
+   "statement_latex": "Let $S(z)=(\\sigma_0-z)^+$, let the trader commit to a rule, and let the noise traders look at their average loss: $\\lambda=m/\\sigma^2$, $m>0$. \\begin{enumerate}[label=(\\roman*),nosep] \\item Without bills, for every $b>0$ the errors $V<V_0$ at which $m\\ge X/(2T)$ is possible are exactly those with \\[ V\\ >\\ \\frac{b\\Sigma}{2(T\\sigma_0+ab)} . \\] For $a>0$ the right side rises continuously to $V_0$ as $b\\to\\infty$. So there is no critical steepness, for $a>0$ or $a=0$. \\item With bills $F>0$ nothing can be paid for if $b>\\frac{4\\sigma_0^3}{27F}$. If $a>0$ and some error can carry $F$ at a small $b$, there is a largest such $b$, and the errors that carry $F$ there are below a number less than $V_0$. \\end{enumerate}"
+  },
+  {
+   "id": "ke:prop:twomarkets",
+   "work": 8,
+   "number": "6.6",
+   "kind": "proposition",
+   "title": "noise that falls with the price impact",
+   "section": "When those who pay can leave",
+   "evidence": "proved",
+   "statement_latex": "Let very many small correctors rent capacity at the rate $k$, $0<2k<V_0$, with free entry, and let $L(k)$ be what the uninformed then lose per unit of noise. Let the size of the noise be the number $\\sigma=\\sigma_0-b\\bar\\lambda$, where $\\bar\\lambda$ is the mean price impact, $b>0$, and the correctors take $\\sigma$ as given. If $\\sigma_0^2>4bL(k)$ there are exactly two markets with trade, with the noise $\\frac12\\bigl(\\sigma_0\\pm\\sqrt{\\sigma_0^2-4bL(k)}\\bigr)$. If $\\sigma_0^2=4bL(k)$ there is one, with $\\sigma=\\sigma_0/2$, and if $\\sigma_0^2<4bL(k)$ there is none. The error is $2k$ in each."
+  },
+  {
+   "id": "ke:prop:several",
+   "work": 8,
+   "number": "6.7",
+   "kind": "proposition",
+   "title": "how strong the reaction must be with several traders",
+   "section": "When those who pay can leave",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*),nosep] \\item The critical elasticity of Theorem~\\ref{rn:thm:close}(ii), which is $\\frac{1+3r^2}{1-r^2}$ for one trader, becomes \\[ E_N(r)=\\frac{1+r^2}{1-r^2}+\\frac{2Nr^2}{\\bigl(N+(N-2)r^2\\bigr)\\bigl(N+(N-1)r^2\\bigr)}, \\] which falls strictly in $N$ to $\\frac{1+r^2}{1-r^2}$. \\item For $D=\\sigma_0(1-\\ell/\\bar\\tau)^+$, $\\bar r=\\bar\\tau/\\sqrt\\Sigma<1$ and $N\\to\\infty$ the market closes at \\[ r=\\frac{1-\\sqrt{1-\\bar r^2}}{\\bar r},\\qquad \\frac\\sigma{\\sigma_0}=\\frac{1-r^2}2,\\qquad \\mathcal T_c^\\infty=\\frac{\\sigma_0\\sqrt\\Sigma\\,r}{2V_0} . \\] \\end{enumerate}"
+  },
+  {
+   "id": "sc:prop:impact",
+   "work": 8,
+   "number": "6.8",
+   "kind": "proposition",
+   "title": "supply that reacts to impact",
+   "section": "When those who pay can leave",
+   "evidence": "proved",
+   "statement_latex": "Let $\\sigma=(\\sigma_0-b\\lambda)^+$ as in Theorem~\\ref{ce:thm:eq}(iv), and let $N$ equal traders share the capacity $\\mathcal T$. The largest steepness $b_c$ at which a market is open falls strictly in $N$. For every $N$ there are two open markets below $b_c$ and one at $b_c$, and the last volume is between $\\frac12\\sigma_0$ and $\\frac23\\sigma_0$."
+  },
+  {
+   "id": "as:thm:noise",
+   "work": 8,
+   "number": "7.1",
+   "kind": "theorem",
+   "title": "noise neutrality",
+   "section": "More noise, and nothing else changes",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item The map carries the market $(\\sigma,\\psi_i,f_i)$ to the market $(s\\sigma,\\psi_i^s,f_i^s)$. It keeps every price path, every error and what the public learns, multiplies all revenues, costs and profits by $s$, and is one to one on profiles, on Bayesian price rules and on equilibria. \\item So the set of errors that can occur, in all profiles, in all profiles in which costs are covered, or in all equilibria, does not depend on $\\sigma>0$ if $f_i=0$ and each $\\psi_i$ is a proportional charge $\\vk_i|x|$, or if each trader rents capacity in advance at a constant rate $k_i$ and may choose any amount. \\item Among finite costs $\\psi$ on the line with $\\psi(0)=0$, only $\\psi(x)=\\vk_+x^++\\vk_-x^-$, a charge for buying and one for selling, satisfies $\\psi^s=\\psi$ for all $s>0$. \\end{enumerate}"
+  },
+  {
+   "id": "as:prop:power",
+   "work": 8,
+   "number": "7.2",
+   "kind": "proposition",
+   "title": "",
+   "section": "More noise, and nothing else changes",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item \\emph{Rent in advance.} Let one trader have the capacity that is best at the rent $k$, $2k<V_0$, and put $\\vk=\\sqrt{2k}$. In every equilibrium of the class of Corollary~[C7.2] \\[ \\varepsilon=\\vk^{1/3}\\,\\varepsilon_0^{2/3} . \\] Here $\\vk$ is what the trader pays, for use and rent together, per unit of her root mean square order. Per unit of $\\E|x|$ she pays $\\sqrt{\\pi/2}\\,\\vk$. \\item \\emph{A proportional charge $\\vk$.} For $\\vk^2\\le\\frac2{15}V_0$ every equilibrium of the class of Theorem~[CC.41] has \\[ 0.21\\,\\vk^{1/3}\\varepsilon_0^{2/3}\\le\\varepsilon\\le1.61\\,\\vk^{1/3}\\varepsilon_0^{2/3}, \\] where $\\varepsilon^2$ is the lower or the upper limit of the average error. As $\\vk/\\varepsilon_0\\to0$ the two numbers may be replaced by $0.57$ and $1.07$ (Theorem~[N3.2]), and by one number, $3^{-1/6}=0.833$, for equilibria with controlled tails (Theorem~[B\\,5.96]). \\item In (ii) let $\\varepsilon$ and $\\varepsilon'$ belong to equilibria at the charges $\\vk<\\vk'$ with the same $\\varepsilon_0$. Then \\[ \\Bigl|\\frac{\\ln(\\varepsilon'/\\varepsilon)}{\\ln(\\vk'/\\vk)}-\\frac13\\Bigr|\\le\\frac{2.02}{\\ln(\\vk'/\\vk)} . \\] \\end{enumerate}"
+  },
+  {
+   "id": "ke:prop:round",
+   "work": 8,
+   "number": "8.1",
+   "kind": "proposition",
+   "title": "one round",
+   "section": "Markets with one round",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item \\emph{Orders sent before the price is known.} With free entry $V=\\sqrt{2kV_0}$ if all know the value and $2k<V_0$, and $V=\\sqrt{2kmV_0}$ if they know it in $m$ parts and $2km<V_0$. A lone trader who knows the value leaves $V=\\frac12(V_0+\\sqrt{2kV_0})$ if $2k<V_0$. \\item \\emph{Orders that depend on the price.} With free entry $V=2k$ if all know the value and $2k<V_0$, and in $m$ parts \\[ V(V-2k)=(m-1)\\,2k\\,V_0,\\qquad\\text{that is}\\qquad V=k+\\sqrt{k^2+(m-1)\\,2k\\,V_0}, \\] if this is below $V_0$. A lone trader leaves $V\\ge\\frac12V_0$, whatever her capacity is. \\end{enumerate}"
+  },
+  {
+   "id": "ke:num:round",
+   "work": 8,
+   "number": "8.2",
+   "kind": "computed result",
+   "title": "one round, and many",
+   "section": "Markets with one round",
+   "evidence": "computed",
+   "statement_latex": "At $2k/V_0=0.01$ the error $V/V_0$ is \\begin{center}\\small \\begin{tabular}{@{}lccc@{}}\\toprule orders & all know the value & 2 parts & 5 parts\\\\\\midrule sent before the price is known & 0.100 & 0.141 & 0.224\\\\ may depend on the price & 0.010 & 0.105 & 0.205\\\\\\bottomrule \\end{tabular} \\end{center} Now let the same value be traded in $n$ rounds, let orders be sent before the price of their round is known, let all know the value, and let capacity be rented for all rounds at the rent $k$ per round. With the error $V_t$ after round $t$, free entry reads: the mean over the rounds of $V_t^2/V_{t-1}$ is $2k$. The mean of $V_t$ over the rounds, divided by $2k$, is \\begin{center}\\small \\begin{tabular}{@{}lcccc@{}}\\toprule rounds & 1 & 10 & 100 & 1000\\\\\\midrule $2k=0.1\\,V_0$ & 3.16 & 1.56 & 1.09 & 1.01\\\\ $2k=0.01\\,V_0$ & 10 & 3.3 & 1.5 & 1.08\\\\\\bottomrule \\end{tabular} \\end{center}"
+  },
+  {
+   "id": "vp:prop:fixed",
+   "work": 8,
+   "number": "9.1",
+   "kind": "proposition",
+   "title": "fixed value",
+   "section": "Agreed rules in a model of learning from others",
+   "evidence": "proved",
+   "statement_latex": "Let $\\Sigma=0$. (i) In the market $\\tau\\sim(3\\tau_u\\tau_e^2t)^{1/3}$. (ii) \\emph{(Vives)} For fixed $\\rho>0$ the planner's $\\tau$ has the same asymptotic. (iii) Let $\\rho\\to0$. The discounted loss of the market is $\\sim\\Gamma(\\frac23)(3\\tau_u\\tau_e^2)^{-1/3}\\rho^{-2/3}$. That of the planner is between two multiples of $\\rho^{-1/2}$."
+  },
+  {
+   "id": "vp:thm:moves",
+   "work": 8,
+   "number": "9.2",
+   "kind": "theorem",
+   "title": "a value that moves",
+   "section": "Agreed rules in a model of learning from others",
+   "evidence": "proved",
+   "statement_latex": "Let $\\Sigma>0$ and let $\\Sigma/\\tau_u\\to0$ with $\\tau_e$ fixed. \\begin{enumerate}[label=(\\roman*)] \\item The market has one steady state, with $V\\sim\\bigl(\\Sigma/(\\tau_u\\tau_e^2)\\bigr)^{1/4}$, and a loss of the same size. \\item The least long-run mean loss over all announced $\\alpha(t)$ is $\\sim\\frac32\\bigl(2\\Sigma/(\\tau_u\\tau_e)\\bigr)^{1/3}$. A constant $\\alpha$ with $V=(2\\Sigma/(\\tau_u\\tau_e))^{1/3}$ attains it. \\end{enumerate} So announced rules change the order of the loss, from the power $\\frac14$ to the power $\\frac13$ of the news."
+  },
+  {
+   "id": "vp:prop:parts",
+   "work": 8,
+   "number": "9.3",
+   "kind": "proposition",
+   "title": "the same reduced form",
+   "section": "Agreed rules in a model of learning from others",
+   "evidence": "proved",
+   "statement_latex": "Let $\\mu=\\sum_{i\\le n}\\mu_i$ with independent parts of the constant variance $v_0$, and let group $i$ know $\\mu_i$ exactly. All use the rule: public forecast plus $n\\alpha(\\mu_i-\\E[\\mu_i\\mid\\mathcal F])$. Then loss and learning are those of \\eqref{vp:eq:loss} with \\[ \\frac1{\\tau_e}=n(n-1)v_0 . \\] This holds for a fixed value ($\\Sigma=0$), and for parts that return to their mean, with $\\dot V=\\Sigma-2aV-\\tau_u\\alpha^2V^2$."
+  },
+  {
+   "id": "vp:prop:ours",
+   "work": 8,
+   "number": "9.4",
+   "kind": "proposition",
+   "title": "Vives's rate in our market",
+   "section": "Agreed rules in a model of learning from others",
+   "evidence": "proved",
+   "statement_latex": "Let the $n$ parts be fixed normal numbers of variance $v_0$. Each kind of small trader has a given capacity $T$ and orders $q_i-p$ per unit. The flow is $dQ=X\\,dt+\\sz\\,dZ$. Then \\[ \\frac1V\\ \\sim\\ \\Bigl(\\frac{3\\,T^2t}{\\sz^2(n-1)^2v_0^2}\\Bigr)^{1/3}. \\]"
+  },
+  {
+   "id": "vp:thm:noisy",
+   "work": 8,
+   "number": "9.5",
+   "kind": "theorem",
+   "title": "agreed rules gain almost nothing",
+   "section": "Agreed rules in a model of learning from others",
+   "evidence": "proved",
+   "statement_latex": "Let $k\\to0$ with $\\Sigma,\\sz,s$ fixed. \\begin{enumerate}[label=(\\roman*)] \\item Among announced rules in which each trader sends one constant causal filter of her own record, less its public forecast, the least error that pays for itself satisfies \\[ V^3\\sim C_{\\mathrm{ann}}\\cdot2k\\,\\Sigma s^2,\\qquad C_{\\mathrm{ann}}=\\Bigl(\\frac{\\mathsf B(\\frac14,\\frac14)}{\\sqrt2\\,\\pi}\\Bigr)^3\\frac{\\mathsf B(\\frac14,\\frac32)}{2\\pi}=2.5880, \\] where $\\mathsf B$ is Euler's beta function. \\item Let each order be the best for the trader who sends it and let entry be free. To leading order in the private knowledge there is a stationary linear equilibrium with $V^3=C_{\\mathrm{eq}}\\cdot2k\\,\\Sigma s^2$ and $C_{\\mathrm{eq}}=\\frac{3\\sqrt3}2=2.5981$. \\end{enumerate} Both errors are of the order $k^{1/3}$. The agreed one is smaller by $0.13$ per cent."
+  },
+  {
+   "id": "vp:lem:closed",
+   "work": 8,
+   "number": "9.6",
+   "kind": "lemma",
+   "title": "the leading-order equations have a solution",
+   "section": "Agreed rules in a model of learning from others",
+   "evidence": "proved",
+   "statement_latex": "For every $V>0$ put $r=\\sqrt3/V$ and $\\kappa=r^3/2$. There is exactly one function $E$, analytic on a neighbourhood of the closed right half plane, with \\begin{equation}\\label{vp:eq:double} s'^2=\\frac{(E-r)^2(E+\\frac r2)}E,\\qquad E(s')\\sim s'\\quad(s'\\to\\infty). \\end{equation} It has no zeros there, and with $\\hat\\eta=(\\kappa V^2-\\kappa/E^2)/(1+Vs')$ and $\\hat c=\\hat\\eta/\\kappa$ all equations in the proof of Theorem~\\ref{vp:thm:noisy}(ii) hold."
+  },
+  {
+   "id": "vp:prop:unique",
+   "work": 8,
+   "number": "9.7",
+   "kind": "proposition",
+   "title": "the leading-order equations have one solution",
+   "section": "Agreed rules in a model of learning from others",
+   "evidence": "proved",
+   "statement_latex": "Let $V,\\kappa>0$, let $c$ be a real square integrable function on $(0,\\infty)$, $\\hat\\eta=\\kappa\\hat c$, and let $E$ be the outer function, positive on the positive half line, with $|E|^2=\\omega^2+|\\hat\\eta|^2$ on the axis. If the first equation of \\eqref{vp:eq:c} holds, then $\\kappa=\\frac{3\\sqrt3}{2V^3}$ and $E$ is the function of Lemma~\\ref{vp:lem:closed}. So for given $\\Sigma$, $\\sz$, $s$ and $k$ the leading-order equations, with one filter that is constant in time and the same for all, have exactly one solution."
+  },
+  {
+   "id": "ke:num:several",
+   "work": 8,
+   "number": "12.1",
+   "kind": "computed result",
+   "title": "several solutions",
+   "section": "One large corrector",
+   "evidence": "computed",
+   "statement_latex": "At $\\mathcal R_1=2$ only an active outcome was found. Above about $2.3$ there are three in which she does no worse than by not trading. At $\\mathcal R_1=2.5$, $d=0.001$ and $T=30$ they are \\begin{center}\\small \\begin{tabular}{@{}lcc@{}}\\toprule outcome & error $V$ & what it is worth to her\\\\\\midrule active & 27 & 0.576\\\\ nearly silent & 30 & 0.010\\\\ between the two & 0.38 & 0.194\\\\\\bottomrule \\end{tabular} \\end{center} Further solutions of the equations, in which the price falls when she buys, leave her worse off than not trading, so they are not equilibria. It is not claimed that these are all solutions: the search was from random starts."
+  },
+  {
+   "id": "ke:num:patience",
+   "work": 8,
+   "number": "12.2",
+   "kind": "computed result",
+   "title": "patience, when trading is free",
+   "section": "One large corrector",
+   "evidence": "computed",
+   "statement_latex": "Let $T\\to\\infty$. If noise trades are never undone, $\\nu=0$, the error goes towards zero at $\\mathcal R_1=1$ ($0.0010\\,S/d$ at $T=10^6$, falling like one over the root of $T$). At the other values tried it does not: \\begin{center}\\small \\begin{tabular}{@{}lcccccc@{}}\\toprule $\\mathcal R_1$ & 0.1 & 0.2 & 0.4 & 0.6 & 0.8 & 1.5\\\\\\midrule error over $S/d$ & 0.024 & 0.019 & 0.011 & 0.005 & 0.001 & 0.008\\\\\\bottomrule \\end{tabular} \\end{center} This is close to $0.03\\,(1-\\mathcal R_1)^2$ for $\\mathcal R_1$ up to $1$. If noise is undone, more is left. The error in units of $S/(\\nu+d)$ settles at \\begin{center}\\small \\begin{tabular}{@{}lcccc@{}}\\toprule $d/(\\nu+d)$ & 0.9 & 0.5 & 0.1 & 0.01\\\\\\midrule $\\mathcal R_1=1$ & 0.004 & 0.20 & 2.1 & 9.1\\\\ $\\mathcal R_1=0.2$ & 0.11 & 0.86 & 3.1 & 10.7\\\\\\bottomrule \\end{tabular} \\end{center}"
+  },
+  {
+   "id": "ke:prop:clocks",
+   "work": 8,
+   "number": "13.1",
+   "kind": "proposition",
+   "title": "mean and spread",
+   "section": "Two clocks",
+   "evidence": "proved",
+   "statement_latex": "\\begin{enumerate}[label=(\\roman*)] \\item Let $k(t)$ be the part of a piece of news that is not yet in the price a time $t$ after it happened. If errors far apart in time are uncorrelated, $V=s^2\\int_0^\\infty k\\,dt$. If $k$ falls from $1$ to $0$, it is the chance that a waiting time $T$ exceeds $t$, and \\[ V=s^2\\cdot\\text{mean of }T . \\] \\item Let in addition the price move only with news and with pushes, linearly and in a stationary way. Let the pushes be the noise of the flow, with the strength $\\sigma$ and independent of the news. Let $r(t)$ be the effect that a push still has after the time $t$, in units of $s/\\sigma$, and let it be integrable. Let $k$ fall from $1$ to $0$, and let $T$ have a finite variance. Then \\[ \\Bigl|\\int_0^\\infty r\\,dt\\Bigr|=\\text{standard deviation of }T . \\] If other things that are unrelated to both move the price too, the left side is at most the standard deviation. It can still be equal to it. \\end{enumerate}"
+  },
+  {
+   "id": "ke:num:clocks",
+   "work": 8,
+   "number": "13.2",
+   "kind": "computed result",
+   "title": "the same error, other lives",
+   "section": "Two clocks",
+   "evidence": "computed",
+   "statement_latex": "The mean of $T$ is $1$, and errors are variances in units of $s^2$. The last column is the typical error that one would read from the life of a push by $\\sqrt V=s\\sqrt{\\text{life}}$, divided by the true typical error. \\begin{center}\\small \\begin{tabular}{@{}lccc@{}}\\toprule how news enters & $V$ & life of a push & reading\\\\\\midrule at one speed & 1.00 & 1.00 & 1.0\\\\ in four stages, a smooth delay & 1.00 & 0.50 & 0.7\\\\ in fifty stages, nearly a fixed delay & 1.00 & 0.14 & 0.4\\\\ nine tenths fast, one tenth slowly & 1.00 & 3.95 & 2.0\\\\\\bottomrule \\end{tabular} \\end{center} The errors follow from part (i), the lives from part (ii). All four rows were computed again by a second reader."
+  },
+  {
+   "id": "ce:prop:noceiling",
+   "work": 8,
+   "number": "14.1",
+   "kind": "proposition",
+   "title": "foresight has no ceiling",
+   "section": "Seeing the news before it comes",
+   "evidence": "proved",
+   "statement_latex": "Let $d\\mu=-a\\mu\\,dt+\\sqrt\\Sigma\\,dW$ with $a\\ge0$, with $\\mu_0$ normal or fixed, and independent of $W$, and let the trader see $\\mu$ a time $d>0$ ahead. Let $0<V\\le V_0$ ($V<\\infty$ if $a=0$). \\begin{enumerate}[label=(\\roman*)] \\item For every $N\\ge1$ orders with bounded $\\E x^2$ earn as nearly as one likes \\[ \\sigma\\bigl(s_N\\sqrt\\Sigma+\\sqrt{\\Sigma-2aV}\\bigr),\\qquad s_1=\\tfrac12,\\qquad s_N\\ge\\frac{\\ln N-1}\\pi, \\] at an error as close to $V$ as one likes. For $a=0$ and $N=1$ this is $1.5\\,c_0$. \\item In the class of Theorem~[N29.1] with this foresight, $c(V)=\\infty$. \\end{enumerate}"
+  },
+  {
+   "id": "ke:prop:audit",
+   "work": 8,
+   "number": "15.1",
+   "kind": "proposition",
+   "title": "one smoothed test",
+   "section": "A test at a secret date",
+   "evidence": "proved",
+   "statement_latex": "Let $\\kappa_w=a+l_wb_w$, and let $X_u$ be normal with mean $0$ and variance $\\mathsf v(u)+\\tau^2$. Let $\\varphi$ be twice continuously differentiable with values in $[0,1]$, even, nondecreasing in $|d|$, and $M=\\sup(-\\varphi'')^+$ finite. Let $\\Delta=\\max_{v\\in I}(l_v-l_w)$, let $0<z<C$ and $0<\\theta<(2a)^{-1/2}$, and \\[ \\alpha=\\sup_{0<q\\le2Tz}\\frac{\\bigl[\\Delta\\bigl(\\frac12-a(\\theta-\\sqrt q/\\kappa_w)^2\\bigr)+z-C\\bigr]^+}{q/(2T)} . \\] Suppose that \\begin{enumerate}[label=(\\alph*),nosep] \\item $\\Delta/2\\le C$, \\item $\\sqrt{2Tz}\\le\\theta\\kappa_w$, \\item $\\alpha<1$, \\item with $T_e=T/(1-\\alpha)$, $T_ez\\lambda^2M<1$. \\end{enumerate} Then \\[ \\lim_H\\inf_{v\\in I}\\mathfrak D_H(v,C)\\ \\ge\\ z\\Bigl[\\E\\varphi(X_w)-\\max_{v\\in I}\\E\\varphi(X_v)\\Bigr]-\\frac{T_e\\,z^2\\lambda^2\\,\\E\\varphi'(X_w)^2}{2(1-T_e\\,z\\,\\lambda^2M)} . \\] The bond is $F=\\min\\{HC,\\,B_H^++Hz\\,\\varphi(Y_S-\\hat m_S)\\}$ for $S\\in[L,H-L]$, and $\\min\\{HC,B_H^+\\}$ otherwise. If $\\mathsf v(u)$ increases on $I$, the maximum is at the right end of $I$."
+  },
+  {
+   "id": "cp:num",
+   "work": 8,
+   "number": "16.1",
+   "kind": "computed result",
+   "title": "one asset and many, with a cap",
+   "section": "Tables behind printed sentences",
+   "evidence": "computed",
+   "statement_latex": "Here $a=\\sigma=1$ and $m$ is the revenue. A dash means that the error cannot be reached. \\begin{center}\\small \\begin{tabular}{@{}c|cc|cc|cc@{}}\\toprule & \\multicolumn{2}{c|}{least error} & \\multicolumn{2}{c|}{leak at $V=0.4$, $m=0$} & \\multicolumn{2}{c}{leak at $V=0.6$, $m=0$}\\\\ $M$ & one & many & one & many & one & many\\\\\\midrule 1 & 0.716 & 0.580 & -- & -- & -- & 0.4715\\\\ 2 & 0.440 & 0.062 & -- & 0.7992 & 0.4880 & 0.4715\\\\ 3 & 0.288 & 0.0005 & 0.8467 & 0.7992 & 0.4777 & 0.4715\\\\ 5 & 0.149 & $<10^{-9}$ & 0.8129 & 0.7992 & 0.4736 & 0.4715\\\\\\bottomrule \\end{tabular} \\end{center}"
+  },
+  {
+   "id": "ke:num:threshold",
+   "work": 8,
+   "number": "16.2",
+   "kind": "computed result",
+   "title": "excess over the steady rule",
+   "section": "Tables behind printed sentences",
+   "evidence": "computed",
+   "statement_latex": "The rent is $k=0.1$, $\\Sigma$ and the noise have size one, and the value returns at the rate $a=10\\lambda$. The table shows the surplus above that of the best steady linear rule, times $10^5$, with one standard error. \\begin{center}\\small \\begin{tabular}{@{}lccccc@{}}\\toprule $\\lambda$ & 0.003 & 0.006 & 0.013 & 0.015 & 0.025\\\\\\midrule fixed threshold & $-134.5$ (8.4) & $-120.3$ (7.3) & $-34.0$ (3.8) & $-0.1$ (4.9) & $158.3$ (5.6)\\\\ moving with the state & $77.5$ (11.8) & $188.5$ (8.4) & $354$ (12) & $451.9$ (8.6) & $542.5$ (6.9)\\\\\\bottomrule \\end{tabular} \\end{center} Two programs, written apart, agree on all ten values within $1.8$ joint standard errors. For the fixed threshold the sign at $\\lambda=0.015$ is undecided. The rules that move with the state are single rules with given parameters. They were not made as good as possible."
+  },
+  {
+   "id": "ke:num:moves",
+   "work": 8,
+   "number": "16.3",
+   "kind": "computed result",
+   "title": "numbers that restore the good state",
+   "section": "Tables behind printed sentences",
+   "evidence": "computed",
+   "statement_latex": "The speeds of coming and going are invented. People go by their present pay, and the public knows how many correctors there are. Costs are $g\\chi/\\nu$, time is in lives of a mistaken trade, and numbers are shares of the number in the good state. The second column is the tipping point between lasting states. The silence has lasted about ten lives. \\begin{center}\\small \\begin{tabular}{@{}cc|ccc|ccc@{}}\\toprule & tipping & \\multicolumn{3}{c|}{after silence, speed} & \\multicolumn{3}{c}{after a loss of people, speed}\\\\ cost & point & 0.1 & 1 & 10 & 0.1 & 1 & 10\\\\\\midrule 0.05 & 0.25 & 0.22 & 0.28 & 0.55 & 0.09 & 0.06 & 0.06\\\\ 0.10 & 0.41 & 0.40 & 0.48 & 0.87 & 0.34 & 0.28 & 0.25\\\\ 0.14 & 0.58 & 0.59 & 0.69 & none & 0.59 & 0.62 & 0.67\\\\ 0.17 & 0.89 & 0.94 & 2.08 & none & 0.91 & 0.96 & none\\\\\\bottomrule \\end{tabular} \\end{center} `None' means that no number that was tried was enough. The two programs differ by at most $0.01$. The next table has the least new cost that ends correction if the cost rises for good, as a share of the border beyond which no good state exists. \\begin{center}\\small \\begin{tabular}{@{}cccc@{}}\\toprule old cost & speed 0.1 & speed 1 & speed 10\\\\\\midrule 0.05 & never & 0.95 & 0.80\\\\ 0.10 & never & 0.97 to 0.98 & 0.85\\\\ 0.15 & never & 0.99 & 0.94\\\\\\bottomrule \\end{tabular} \\end{center}"
+  },
+  {
+   "id": "ke:num:step",
+   "work": 8,
+   "number": "16.4",
+   "kind": "computed result",
+   "title": "reading and true pay",
+   "section": "Tables behind printed sentences",
+   "evidence": "computed",
+   "statement_latex": "Continuous trading, $a=\\sigma=V_0=1$, the public sees the flow only, and the informed order $b(\\mu-p)$. The bound is $c(V)-r\\sigma\\sqrt\\Sigma$. \\begin{center}\\small \\begin{tabular}{@{}cccccc@{}}\\toprule $r$ & $b$ & $V$ & reading & true pay & bound\\\\\\midrule $-0.1$ & 1.3 & 0.7023 & 0.7716 & 0.9130 & 0.9130\\\\ $-0.3$ & 1.3 & 0.8058 & 0.6232 & 1.0475 & 1.0475\\\\ $-0.3$ & 100 & 0.0183 & 1.4012 & 1.8255 & 1.8255\\\\\\bottomrule \\end{tabular} \\end{center} The rule attains the bound if $bV_0\\ge-r\\sigma\\sqrt\\Sigma$, for $r=-0.3$ if $b\\ge0.424$. The last true pay is $1.29$ times $\\sigma\\sqrt\\Sigma=1.414$, the most that any informed trader can earn against unrelated noise."
+  },
+  {
+   "id": "ke:num:lives",
+   "work": 8,
+   "number": "16.5",
+   "kind": "computed result",
+   "title": "share of the first gain that was left",
+   "section": "Tables behind printed sentences",
+   "evidence": "computed",
+   "statement_latex": "The mean monthly return in years 1 to 20 after the year of publication, in per cent of the mean in the sample of the study, with one standard error. A hundred means that nothing was lost. \\begin{center}\\small \\begin{tabular}{@{}p{.62\\textwidth}cc@{}}\\toprule rule & known since & share left\\\\\\midrule shares that move little with the market, held with borrowed money & 1972 & $218\\pm86$\\\\ firms that buy back shares against firms that issue them & 1995 & $125\\pm53$\\\\ trends in futures, dated from the study of 1988 & 1988 & $95\\pm34$\\\\ cheap shares against dear ones & 1992 & $86\\pm29$\\\\ last month's losers against last month's winners & 1990 & $83\\pm20$\\\\ drift after reports of earnings & 1989 & $44\\pm14$\\\\ last year's winners against last year's losers & 1993 & $41\\pm50$\\\\ trends in futures, dated from the study of 2012 & 2012 & $32\\pm22$\\\\ shares that swing little & 2006 & $26\\pm40$\\\\ firms with little of their earnings in accruals & 1996 & $21\\pm18$\\\\ cheap countries against dear ones & 1997 & $14\\pm23$\\\\\\bottomrule \\end{tabular} \\end{center}"
+  }
+ ]
+}

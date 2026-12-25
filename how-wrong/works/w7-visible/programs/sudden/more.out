@@ -1,0 +1,5 @@
+w 0.25 la 0.2 position over its value at small gaps, at gaps .1 .2 .3: [0.99, 0.95, 0.91]
+w 0.05 la 0.1 position over its value at small gaps, at gaps .1 .2 .3: [0.9, 0.76, 0.65]
+border of ample wealth at x=8, l=0,.5,2: [4.92, 6.38, 7.5]
+w .25 la .5 gap 0.196 one-day skewness 2.55
+w .25 la .5 gap 0.100 one-day skewness 0.45

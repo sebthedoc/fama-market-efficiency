@@ -1,0 +1,235 @@
+\section{Coming and going}\label{vi:sec:entry}
+
+\Idea
+In Section~\ref{vi:sec:waiting} the bill runs whether or not there is a gap. Now let correctors look first. They come when they see a gap that pays, and they stop paying when they leave. A small gap does not pay, and they leave it alone. A large one draws them in, and they go on coming until the last one just gets the bill and the risk paid. From then on the gap falls by the amount that keeps them content, neither more nor less.
+
+This amount does not depend on the size of the gap, since a corrector's cost of being in does not depend on it either. So a large gap falls by a fixed number of points a year. A mistake that is left to itself falls by a fixed share. This is the whole difference: with correctors the gap is smaller, and in per cent of itself it closes more slowly.
+
+\Example
+Take the figures of Section~\ref{vi:sec:mapexample} and give the correctors as much wealth as they can use: $\nu=1$, $w=0.25$, $\gamma=3$, $\chi=0.01$. The fall that pays is 6.1 points a year.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Mistake & Gap & Fall, points a year & Rate$/\nu$ & Half after \\ \midrule
+5\% & 5.0\% & 5.0 & 1.00 & 8.3 months \\
+15\% & 11.6\% & 6.1 & 0.53 & 11.4 \\
+30\% & 15.9\% & 6.1 & 0.39 & 15.5 \\
+60\% & 20.1\% & 6.1 & 0.30 & 19.7 \\
+120\% & 24.3\% & 6.1 & 0.25 & 23.9 \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} from Proposition~\ref{vi:prop:closed} (\texttt{programs/entry/example.py}). Once correctors are in, twice the mistake adds 4.2 points to the gap, whatever the mistake was. And the larger such a mistake was, the longer the gap takes to halve.
+
+\subsection{The conditions}\label{vi:sec:entryconditions}
+\begin{enumerate}[nosep]
+\item The mistake moves continuously, and so does the gap. What happens if it can end at a stroke is said at the end of this section and in Section~\ref{vi:sec:sudden}.
+\item Each corrector's wealth is finite, but the wealth of all possible correctors together is without limit. With a finite total the results are an approximation, and Section~\ref{vi:sec:scarce} takes over.
+\item Borrowing is free. The position is $\sqrt{2\chi/\gamma}/\sigma$ times wealth, where $\sigma$ is the whole yearly risk of the bet. At $\gamma=3$, $\chi=2$ per cent and $\sigma=5$ per cent this is $2.3$. Section~\ref{vi:sec:cap} treats a limit.
+\item There is no fee per unit held, such as a price for borrowed shares. A fee of that kind adds in full to the yearly fall that pays.
+\item The mistake fades by itself, $\nu>0$. As $\nu\to0$ the size at which correctors enter goes to infinity, and nobody comes.
+\item Correctors are alike and small, and they come, go and trade at no cost, except in Sections~\ref{vi:sec:twobills} and~\ref{vi:sec:delay}.
+\end{enumerate}
+The mistake may move at random here:
+\begin{equation}\label{vi:eq:fou}
+df=-\nu f\,dt+s\,dB,\qquad \vf=\frac{s^2}{2\nu},
+\end{equation}
+where $B$ is a Brownian motion independent of the news $W$. The value may be paid as a flow at the rate $d\ge0$: somebody who holds one unit against the gap receives $d\,e$ a year. We look for a gap that is a function of the mistake, $e=E(f)$, with $0\le E(f)\le f$ for $f>0$ and $E(-f)=-E(f)$.
+
+\subsection{What a corrector asks for}
+One unit held against the gap earns on average $\mu$ a year, and the variance of its gain is $\Sigma$, where, for $f>0$,
+\begin{equation}\label{vi:eq:entrypay}
+\mu=-\tfrac12s^2E''+\nu fE'+dE,\qquad \Sigma=w^2+s^2E'^2 .
+\end{equation}
+A position of $\theta$ per unit of wealth, held for a short time, is worth the sure yearly gain $\theta\mu-\frac12\gamma\theta^2\Sigma$ before the bill. The best $\theta$ is $\theta^\ast=\mu/(\gamma\Sigma)$, and it gives $g=\mu^2/(2\gamma\Sigma)$.
+
+\begin{proposition}[the fall that pays]\label{vi:prop:pay}
+\proved{} Under the conditions above, in an equilibrium $g=\chi$ wherever correctors are present and $g\le\chi$ elsewhere. With $\kc=\sqrt{2\gamma\chi}$ this reads
+\begin{equation}\label{vi:eq:entry}
+\begin{aligned}
+\mu&=\kc\sqrt{w^2+s^2E'^2} &&\text{where correctors are present,}\\
+E&=f\ \text{ and }\ |\mu|\le\kc\sqrt{w^2+s^2E'^2} &&\text{elsewhere.}
+\end{aligned}
+\end{equation}
+If this holds, no plan does better than staying out, however often it comes and goes and however large its positions are.
+\end{proposition}
+\begin{proof}
+\emph{Why nothing is hedged.} Somebody who plans for a longer time might hold more or less than $\theta^\ast$ in order to insure against worse prospects later. Here prospects do not change. In every state almost all possible correctors are out, because those who are in hold a finite sum and the wealth of all is without limit. Staying out is worth the same in every state. All correctors are alike, so what one can expect is the same in every state too. Then only the present gain counts, $\theta^\ast$ is best, and its gain after the bill, $g-\chi$, must be zero where somebody is in and cannot be above zero anywhere.
+
+\emph{No plan does better.} Take any plan with the wealth $V$, $V_0=1$, that is in the bet at the times $O$. Let $V^\ast$ be the wealth of somebody who holds $\theta^\ast$ at exactly the same times and starts with 1. Write $Z$ for the Brownian motion that drives the gain of one unit. On $O$
+\[
+\frac{dV}{V}=\theta(\mu\,dt+\sqrt\Sigma\,dZ)-\chi\,dt,\qquad \frac{dV^\ast}{V^\ast}=\theta^\ast(\mu\,dt+\sqrt\Sigma\,dZ)-\chi\,dt ,
+\]
+and off $O$ nothing changes. By It\^o's formula the drift of $V(V^\ast)^{-\gamma}$, divided by the process itself, is on $O$
+\[
+\theta\mu-\chi-\gamma(\theta^\ast\mu-\chi)+\tfrac12\gamma(\gamma+1)\theta^{\ast2}\Sigma-\gamma\theta\theta^\ast\Sigma=(\gamma-1)(\chi-g),
+\]
+since $\mu=\gamma\theta^\ast\Sigma$ and $g=\frac12\gamma\theta^{\ast2}\Sigma$. The terms with $\theta$ have cancelled. Put $\Delta=\exp\bigl(-(\gamma-1)\int_O(\chi-g)\,dt\bigr)$. Then $N=\Delta V(V^\ast)^{-\gamma}$ has no drift and is positive, so it is a supermartingale and $\E N\le1$ at every later date. For the plan $\theta^\ast$ itself the same process is $N^\ast=\Delta(V^\ast)^{1-\gamma}$. Its volatility is bounded, because $\theta^{\ast2}\Sigma=2g/\gamma\le2\chi/\gamma$, so it is a martingale and $\E N^\ast=1$.
+
+Let $\gamma>1$. The function $v\mapsto v^{1-\gamma}$ is convex and lies above its tangent at $V^\ast$:
+\[
+V^{1-\gamma}\ge(V^\ast)^{1-\gamma}-(\gamma-1)(V^\ast)^{-\gamma}(V-V^\ast).
+\]
+Multiply by $\Delta\le1$ and take expectations: $\E V^{1-\gamma}\ge\E[\Delta V^{1-\gamma}]\ge\gamma\,\E N^\ast-(\gamma-1)\E N\ge1$. Somebody who stays out has exactly 1, and for $\gamma>1$ more is worse. For $\gamma<1$ the tangent lies above the function and $\Delta\ge1$, so the same steps give $\E V^{1-\gamma}\le1$. For $\gamma=1$ use $\ln V\le\ln V^\ast+V/V^\ast-1$ and $\E\ln V^\ast=\E\int_O(g-\chi)\,dt\le0$.
+\end{proof}
+In words: the square of gain over risk that a corrector asks for is twice the risk aversion times the bill. With $s=0$ and $d=0$ the fall that pays is $h=\kc w$. The depth $A$ and the wealth $K$ do not enter.
+
+For $s>0$ we also ask that $E'$ has no jump. At a jump the gap would pay a sum at moments whose total length is zero, and for such moments no bill is due.
+
+\subsection{The gap when the mistake only fades}
+\begin{proposition}[closed form]\label{vi:prop:closed}
+\proved{} Let $s=0$, $\nu>0$, and put $f_0=h/(\nu+d)$. There is exactly one continuous outcome with $0\le E\le f$. For $f\le f_0$ nobody comes and $e=f$. For $f>f_0$
+\begin{equation}\label{vi:eq:closed}
+e=\frac h\nu\Bigl(1+\ln\frac{\nu f}h\Bigr)\ (d=0),\qquad
+e=\frac hd\Bigl[1-\frac{\nu}{\nu+d}\Bigl(\frac{f_0}{f}\Bigr)^{d/\nu}\Bigr]<\frac hd\ (d>0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Where correctors are present, \eqref{vi:eq:entry} says $\nu fE'=h-dE$. Where they are not, $E=f$, and one unit earns $(\nu+d)f$, which may not exceed $h$. So nobody can be absent on an interval beyond $f_0$.
+
+\emph{Below $f_0$ nobody is in.} Suppose $E(f_1)<f_1$ for some $f_1<f_0$. As long as correctors are present below $f_1$,
+\[
+(f-E)'=1-\frac{h-dE}{\nu f}\le1-\frac{h-df}{\nu f}<0,
+\]
+because $E\le f<f_0$. So $f-E$ grows as $f$ decreases, and correctors stay present all the way down. But near zero $E'\ge h/(2\nu f)$, whose integral has no limit. Then $E$ falls below zero, which is excluded.
+
+\emph{Beyond $f_0$ they are in.} By continuity $E(f_0)=f_0$. From there the equation has one solution, \eqref{vi:eq:closed}. It stays below $f$, since its slope $(h-dE)/(\nu f)$ is below 1 at every point beyond $f_0$ where $E=f$, so it cannot return to $f$ from below.
+\end{proof}
+With $d=0$ the gap falls along a straight line with the slope $h$ until it is $h/\nu$, and then it fades at the rate $\nu$. Its proportional rate $h/e$ is below $\nu$ until then. If the value is paid, the gap can never pass $h/d$, however large the mistake.
+
+The bound $0\le E$ is needed. Without it $E=C+(h/\nu)\ln f$ with a smaller constant $C$ meets every other condition, and in it the error runs to minus infinity.
+
+\subsection{A mistake that moves at random}\label{vi:sec:entryrandom}
+Let $s>0$ and $d=0$, and put
+\[
+z=\frac f{\sqrt{\vf}},\qquad k=2\sqrt{\frac{\gamma\chi}\nu},\qquad E'=\frac ws\sinh q .
+\]
+Then $\sqrt{w^2+s^2E'^2}=w\cosh q$. Put this into \eqref{vi:eq:entry}, divide by $w\cosh q$ and pass from $f$ to $z$. What is left is
+\begin{equation}\label{vi:eq:q}
+\frac{dq}{dz}=z\tanh q-k .
+\end{equation}
+The ratio $w/s$ has dropped out.
+
+\begin{theorem}[one edge]\label{vi:thm:entry}
+\proved{} Let $w>0$, $s>0$, $d=0$, $\nu>0$, $\chi>0$. There is exactly one equilibrium $e=E(f)$ with $E$ odd, $E'$ continuous and $0\le E\le f$ for $f>0$. Equation~\eqref{vi:eq:q} has exactly one solution $\hat q$ on $z\ge0$ that stays positive and bounded, and
+\[
+E'(f)=\min\Bigl(1,\frac ws\sinh\hat q(z)\Bigr).
+\]
+Correctors are present exactly beyond one size $f^\ast\ge0$ of the mistake. $E$ is concave for $f>0$, and its slope $E'(f)$ tends to zero as $f\to\infty$.
+\end{theorem}
+\begin{proof}
+\emph{(i) Three kinds of solutions.} Take a solution with $q>0$ at some point. If $q'=0$ there, then $q''=\tanh q>0$. So once $q'\ge0$, $q'$ stays positive from then on. Then $\tanh q$ stays away from zero, $q'$ grows without limit, and $q$ grows like $z^2/2$. If instead $q$ reaches zero, then $q'=-k$ there, $q$ becomes negative, and from then on $q'<-k$: it falls without limit. The third kind stays positive and falls for ever.
+
+\emph{(ii) The third kind exists.} Look at the value $p=q(0)>0$. For large $p$ the solution turns upward: $q\ge p-kz$, so at $z=2k$ we have $\tanh q>\frac12$ and $q'>0$. For $p<2k/3$ it reaches zero before $z=1$, since $\tanh q\le q\le p$ gives $q(1)\le p-k+p/2<0$. Both sets of $p$ are open. The half-line is connected, so some $p$ belongs to neither.
+
+\emph{(iii) It is unique.} Let $q_1<q_2$ be two of them. Then $(q_2-q_1)'=z(\tanh q_2-\tanh q_1)>0$, so their distance does not shrink. But each falls to a limit, and the limit is zero, because with a positive limit $z\tanh q-k$ would grow. So the distance goes to zero, a contradiction. Call the solution $\hat q$. It is bounded and decreasing.
+
+\emph{(iv) Where correctors are.} They are present on the open set where $E<f$. There $E'=(w/s)\sinh q$ for a solution $q$ of \eqref{vi:eq:q}. At an end of an interval of this set, other than zero, $E=f$ and $E'=1$, that is $q=b:=\operatorname{arsinh}(s/w)$. Suppose such an interval $(\alpha,\beta)$ had an end $\beta<\infty$. If $\alpha>0$, $q$ is $b$ at both ends. If $\alpha=0$, then $q(0)\le b$, since $E\le f$. By (i) $q$ can only fall and then rise, or only rise, so $q\le b$ with strict sign somewhere. Then $E'\le1$ and $E(\beta)-E(\alpha)<\beta-\alpha$, although $E=f$ at both ends. So there is at most one interval, and it goes to infinity. There is one, because with nobody in, a unit would earn $\nu f$, more than any fixed amount for large $f$.
+
+\emph{(v) Which solution.} On the unbounded interval $q$ cannot be of the first kind: $E'$ would grow like $\exp(z^2/2)$, against $E\le f$. It cannot be of the second, for $E$ would fall below zero. So $q=\hat q$. If $\hat q(0)\le b$, the interval starts at $0$, because a start at $\alpha>0$ needs $\hat q(\alpha)=b$. If $\hat q(0)>b$, it cannot start at 0, and $\hat q$ falls through $b$ exactly once, at $z^\ast$. So $f^\ast=z^\ast\sqrt{\vf}$.
+
+\emph{(vi) It is an equilibrium.} By construction $E'\le1$, so $0\le E\le f$, and $E'$ is continuous and does not rise, so $E$ is concave. By (iii) $\hat q$ tends to zero, and with it $E'$. At the edge $\hat q'<0$ gives $z^\ast\tanh b<k$. With $\tanh b=s/\sqrt{w^2+s^2}$ this is
+\begin{equation}\label{vi:eq:edge}
+\nu f^\ast\le\bar h:=\kc\sqrt{w^2+s^2}.
+\end{equation}
+So below the edge a unit earns $\nu f\le\bar h$, and staying away is right.
+\end{proof}
+
+So for ample wealth, $d=0$ and a mistake that moves at random the outcome exists, it is concave in the mistake, and a very large mistake adds almost nothing to the gap when it grows further.
+
+\begin{corollary}\label{vi:cor:entry}
+\proved{} In the equilibrium of Theorem~\ref{vi:thm:entry}:
+\begin{enumerate}[nosep]
+\item The edge is finite at every bill, and $f^\ast\le\bar h/\nu$. If $w/s\le1/\sinh\hat q(0)$, some correctors are always present.
+\item For $f\ge\bar h/\nu$, $E\le(\bar h/\nu)\bigl(1+\ln(\nu f/\bar h)\bigr)$.
+\item For large $f$, $E'\approx\kc w/(\nu f)$. How fast the gap grows with the mistake is set far out by the news alone.
+\item Without news the error vanishes at every bill: for fixed $f$, $E\to0$ in proportion to $w$ as $w\to0$. This needs free borrowing, since positions then grow without limit.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The first is \eqref{vi:eq:edge} and (v). For the second, $E''\le0$ in \eqref{vi:eq:entry} gives $\nu fE'\le\kc\sqrt{w^2+s^2E'^2}\le\bar h$. Integrate from $\bar h/\nu$, where $E\le\bar h/\nu$. For the third, $\hat q$ falls to zero. It is always below $k$, since $\hat q'<0$. Suppose it is below $k-\epsilon$ at some large $z$. Its derivative $\tanh\hat q+z\hat q'/\cosh^2\hat q$ is then negative, because $\tanh\hat q<k/z$ and $\hat q'<-\epsilon$. So it stays below $k-\epsilon$, and $\hat q$ reaches zero at a finite place, which is excluded. So $z\tanh\hat q\to k$, $\hat q\approx k/z$ and $E'\approx(w/s)k/z$. For the fourth, $E\le(w/s)\int_0^f\sinh\hat q$, and $\hat q$ as a function of $z$ does not contain $w$, and $z$ does not either.
+\end{proof}
+
+\begin{proposition}[the value is paid, $d>0$]\label{vi:prop:paid}
+\proved{} Let $s>0$, $d>0$. In every equilibrium with $0\le E\le f$ and $E'$ continuous, $E$ is at most the formula \eqref{vi:eq:closed} with $\bar h$ in place of $h$. So $E<\bar h/d$. And $E$ is concave for $f>0$. (That an equilibrium exists is not shown for this case.)
+\end{proposition}
+\begin{proof}
+Write $\mathcal H(u)=\kc\sqrt{w^2+s^2u^2}$, so that $\mathcal H\le\bar h$ for $0\le u\le1$. Let $\bar E$ be the formula with $\bar h$ and $\bar f_0=\bar h/(\nu+d)$ its edge. $\bar E$ is concave with a slope of at most 1, so beyond $\bar f_0$
+\[
+-\tfrac12s^2\bar E''+\nu f\bar E'+d\bar E\ \ge\ \bar h\ \ge\ \mathcal H(\bar E').
+\]
+Suppose $\delta=E-\bar E$ is positive somewhere. It is not positive up to $\bar f_0$, where $\bar E=f$. Beyond $\bar f_0$ correctors are present everywhere: where $E=f$ and $E'=1$, one unit would earn $(\nu+d)f>\bar h$ with $E''=0$, and with $E''>0$ the gap would pass $f$. If $\delta$ has a positive maximum, then $E'=\bar E'<1$ and $E''\le\bar E''$ there. Correctors are present there, since $E'=1$ where $E=f$. So \eqref{vi:eq:entry} holds with the sign of equality, and the difference of the two lines gives $d\,\delta\le0$, a contradiction. If $\delta$ has no maximum, it rises for ever from some point on, with $\delta\ge\delta_0>0$. As $\mathcal H$ has slope at most $\kc s$, there $\frac12s^2\delta''\ge(\nu f-\kc s)\delta'+d\,\delta_0$. Then $\delta'$ grows like $\exp(\nu f^2/s^2)$, against $E\le f$.
+
+For concavity put $u=E'$ where correctors are present and differentiate \eqref{vi:eq:entry}: $-\frac12s^2u''+\nu fu'+(\nu+d)u=\mathcal H'(u)u'$. At a positive local maximum of $u$ the left side would be positive and the right side zero. So there is none, and in the same way no negative local minimum. At the start $u'\le0$: at an edge because $E\le f$ and $u=1$, and at $f=0$ because $-\frac12s^2u'(0)=\mathcal H(u(0))>0$. If $u$ turned upward later at a positive value, it could never turn down again. Then either $E$ would grow without limit, against $E<\bar h/d$, or $u$ would come back to 1 with $E=f$, which the argument in step (iv) above excludes. If $u$ fell below zero it could never turn up, and $E$ would become negative. So $u$ does not rise.
+\end{proof}
+
+\emph{How much is left.} The table gives the typical size of the gap that is left, and the share of time in which correctors are present, both in per cent, for $\gamma=3$, $d=0$ and free borrowing. All cases are illustrations. \computed{} (\texttt{programs/entry/entry.py}).
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Kind, news, typical mistake $\sqrt{\vf}$ & $\nu$ & bill 1\% & 2\% & 3.4\% \\ \midrule
+Whole market, 16\%, 30\% & 0.1 & 28 / 30 & 30 / 6 & 30 / 1 \\
+the same, mistake 100\% & 0.1 & 42 / 100 & 73 / 68 & 90 / 31 \\
+the same, mistake 30\% & 0.23 & 16 / 100 & 23 / 70 & 27 / 38 \\
+Single share, 25\%, 50\% & 0.2 & 28 / 100 & 40 / 61 & 46 / 30 \\
+Single share, 25\%, 30\% & 1 & 5 / 100 & 7 / 100 & 10 / 100 \\
+Pair, own noise 5\%, 30\% & 0.2 & 6 / 100 & 9 / 100 & 16 / 98 \\
+Pair, own noise 5\%, 10\% & 0.2 & 6 / 100 & 8 / 61 & 9 / 30 \\ \bottomrule
+\end{tabular}\end{center}
+A simulation of the third row at a bill of 2 per cent agrees with Proposition~\ref{vi:prop:pay}. Over three years the best plan is worth $-0.08\pm0.09$ per cent after the bill, where the theory says 0. Positions $1.6$ times as large give $-1.8$, half as large $-1.1$, and coming in at $0.6$ of the edge $-1.0$ (\texttt{programs/entry/mc.py}).
+
+\subsection{Two bills}\label{vi:sec:twobills}
+Between Section~\ref{vi:sec:waiting} and this one lies a corrector who pays $\chi_0$ all the time and $\chi_1$ more while holding, and who cannot come back after giving up. Let there be no news and nobody else, so that $e=f$, let $\gamma>1$ and let patience have no end. Write $G(\chi_1)$ for the best sure rate of growth before $\chi_0$ is paid.
+
+\begin{proposition}\label{vi:prop:twobills}
+\proved{} While no gap is open, nobody takes up the work exactly when $\chi_0\ge G(\chi_1)$. $G$ does not rise with $\chi_1$, $G(0)=\nu/(2(1+\sqrt\gamma))$ is the ceiling of Section~\ref{vi:sec:waiting}, and $G(\chi_1)>0$ for every $\chi_1$.
+\end{proposition}
+\begin{proof}
+The first statement is the definition of $G$, $G(0)$ is Section~\ref{vi:sec:waiting}, and a higher $\chi_1$ makes no plan better. That $G>0$ is Lemma~\ref{vi:lem:onlywhile}: hold $\theta=\nu e/(\gamma s^2)$ only at gaps of more than $2\sqrt{\gamma\chi_1/\nu}$ typical sizes. In each such moment the position earns more than the bill, and the gap comes back to such sizes again and again.
+\end{proof}
+Somebody who is already inside at a large gap may stay until it has closed, also at a higher $\chi_0$. The statement is about taking up the work while there is nothing to do.
+
+With $b=\gamma-1$ the value of $G$ is found by joining two known functions smoothly at the gap $z=Z$ where the corrector comes in: ${}_1F_1(-bG/(2\nu);\frac12;z^2/2)$ below, and $[e^{z^2/(4\gamma)}D_p(z\gamma^{-1/4})]^\gamma$ with $p=(\frac12+b(\chi_1+G)/\nu)/\sqrt\gamma-\frac12$ above, where $D_p$ is the parabolic cylinder function. The place $Z$ follows from $(Z/2-j)^2=\gamma\chi_1/\nu$, with $j$ the slope of the logarithm of either function at $Z$. We derived this joining and confirmed it with a second computation on a grid; a proof that it is optimal is not given here. For $\gamma=3$, with bills in units of the ceiling $G(0)$ and gaps in units of the typical gap, \computed{} (\texttt{programs/entry/entry.py}):
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Extra bill while holding, $\chi_1$ & 0 & 0.5 & 1 & 1.5 & 2 & 4 \\ \midrule
+Largest waiting bill, $G$ & 1 & 0.63 & 0.40 & 0.24 & 0.15 & 0.018 \\
+Comes in at a gap of & 0 & 0.67 & 1.02 & 1.33 & 1.61 & 2.52 \\ \bottomrule
+\end{tabular}\end{center}
+If a corrector can leave and return at no cost, $\chi_0$ never has to be paid while waiting, and the results above hold with the bill $\chi_0+\chi_1$.
+
+\subsection{A cost or a delay of entry}\label{vi:sec:delay}
+\begin{proposition}\label{vi:prop:delay}
+\proved{} Let there be no news and nobody else, let $\gamma>1$, and let the mistake follow \eqref{vi:eq:fou}. Coming in costs a fixed share of wealth, or takes a time $L$ in which the bill is already paid, or both. Then at every bill a large enough gap brings a corrector in.
+\end{proposition}
+\begin{proof}
+It is enough to name one plan that beats staying out. Pay the entry cost and the bill from now on, wait for $L$, then hold $\theta=\nu e/(\gamma s^2)$ for one year and stop. Let $b=\gamma-1$ and $z=e/\sqrt{\vf}$. By the change of measure in the proof of Lemma~\ref{vi:lem:onlywhile}, now with the plan in during that year only,
+\[
+\E V^{-b}=C\,\E_Q\exp\Bigl(-\frac{b\nu}{4\gamma}\int_L^{L+1}z_t^2\,dt\Bigr),
+\]
+where $C$ contains the entry cost and the bill for $L+1$ years and does not depend on the gap. If the gap now is $z_0$, then $z_t$ is $z_0$ times a positive function of time plus a Gaussian part that does not contain $z_0$. As $|z_0|\to\infty$ the integral goes to infinity in probability, so the expectation goes to zero. For $|z_0|$ large enough it is below $1/C$, and $\E V^{-b}<1$.
+\end{proof}
+So a cost or a delay gives a threshold in the \emph{size} of the gap, not a ceiling on the bill. With such costs the yearly fall may exceed $\kc\sigma$, since those who are in must earn back what the entry cost them. The threshold itself grows a little faster than $e^{\nu L}$. For the delay, upper bounds from the best plan of a fixed length, for $\gamma=3$ and in units of the typical gap, are, \computed{} (\texttt{programs/entry/entry.py}):
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Bill over the ceiling & $\nu L=0$ & 0.5 & 1 & 2 \\ \midrule
+1.05 & 1.5 & 3.0 & 6.0 & 21 \\
+2 & 2.1 & 4.9 & 9.7 & 32 \\
+4 & 3.0 & 7.3 & 14 & 48 \\ \bottomrule
+\end{tabular}\end{center}
+If the gap is normally distributed, it is above 3 typical sizes for 0.3 per cent of the time and in practice never above 6. So the ceiling of Section~\ref{vi:sec:waiting} has practical force where the skill to correct takes about as long to build as the gap takes to fade, $\nu L$ near 1 or more, and must be paid for in quiet times. Where outsiders can come in quickly it has none. \argued
+
+\subsection{If the gap can also end at a stroke}\label{vi:sec:entrystroke}
+Let the gap end at a random moment that comes at the rate $\lambda$, let wealth be ample and $\gamma>1$. Three things change. If the mistake fades too, $\nu>0$, correctors still come at every bill, but the straight line goes: beyond the size at which they enter, the fall while the gap is open is smaller for larger gaps (Section~\ref{vi:sec:sudden}). If the mistake does not fade, $\nu=0$, the best sure gain is below $\lambda/(\gamma-1)$ at every size of the gap. Nobody ever comes when $\chi\ge\lambda/(\gamma-1)$, with or without news.
+
+The third concerns a delay. If the bill is paid during the delay $L$, then nobody comes at any size of the gap when
+\begin{equation}\label{vi:eq:delaystroke}
+\lambda\int_0^Le^{((\gamma-1)\chi-\lambda)t}\,dt\ \ge\ 1 .
+\end{equation}
+\proved{} Let the gap end at the time $t<L$. Then the corrector has paid the bill until $t$ and earned nothing, so $V^{1-\gamma}=e^{(\gamma-1)\chi t}$. The left side of \eqref{vi:eq:delaystroke} is the part of $\E V^{1-\gamma}$ that comes from such endings. What comes after $L$ adds something positive, whatever the gain. So the sum is above 1, the value of staying out. At $\gamma=3$ and $\lambda=0.1$ this needs a delay of 15 years at a bill of 2 per cent and of 12 years at 3.4 per cent.
+
+\Credit
+\citet{tuckmanvila1992} showed that holding costs let prices stray where no riskless profit can be made; we know the article from its abstract only. In two working papers of the same authors, of 1991 and 1993, which we read in part, a corrector with a holding cost takes a position only if the mispricing is large enough, so that small shocks are left alone. The band is theirs. Their model has a fixed amount of risk-bearing and a last day. The rule that the square of gain over risk is twice the risk aversion times a cost is in substance in \citet{garleanupedersen2018}, as the condition under which investors are indifferent between an informed manager and none, in a model with one period. \citet{cochranesaarequejo2000} bound the ratio of gain to risk by assumption; we know their paper from its abstract and from \citet{bjorkslinko2006}. In \citet{oehmke2009} entry is paid once and gaps close in proportion. We did not find in print a gap that falls by a fixed amount a year, the edge $h/(\nu+d)$ under free entry, the logarithm, or the ceiling read as a cost of waiting. These are results of a search by topic, author and title, and the sources were mostly read in part.
+
+\Meaning
+Free coming and going removes the ceiling. It does not make prices right. With $h$ of six points a year and a mistake that lives for years, what is left can be large.
+
+The results separate two costs that are easily confused. The bill of a period in the bet sets the slope of the fall. The bill of being ready in quiet times decides whether anybody is there. To tell which one matters in a market one would measure, apart from prices, what a desk costs when there is nothing to do and how long it takes to set one up, against $1/\nu$. The two also differ in what they predict. If the bill runs only while in, the number of correctors rises and falls with the gap and large gaps fall by a fixed amount a year. If it runs all the time, their number is steady and gaps fade in proportion. \argued
+
+Not solved are the equilibrium when entry costs a sum, the equilibrium with a waiting bill and other correctors present, a payment of the value on one random day, and existence for $d>0$ with a random mistake.

@@ -1,0 +1,91 @@
+\section{Two limits of older markets}\label{ke:sec:wang}
+
+In \citet{wang1993} informed and uninformed investors trade a share for ever, both fear risk, and noise in the supply hides what the informed know. In \citet{campbellkyle1993} everybody is informed. How far are the markets of \WIII\ from these? \WIII\ and \Door\ say in one sentence that the first becomes ours in a limit, and give the error in the second to first order. The derivations are here. They are derivations with computed checks, made by two readers apart from each other, and not proofs that every equilibrium of one market goes to one of the other.
+
+\subsection{When the market of Wang becomes ours}
+Let the dividend rate be $D$ with $dD=(\Pi-\varkappa D)\,dt+\sigma_D\,dw_1$, where $\Pi$ is known to the informed only and returns to its mean at the rate $a$. Let the supply of shares be $1+\Theta$, where the noise $\Theta$ dies out at the rate $\nu$, and let $i$ be the rate of interest. By his Theorem~3.1 the hidden part of the discounted dividends is $\mu=\Pi/((i+\varkappa)(i+a))$, up to a constant. Let $S$ be its variance rate. The dividend is then a public record of $\mu$ with the noise $\tau=\sigma_D/((i+\varkappa)(i+a))$. Put $d=\sqrt S/\tau$.
+
+\emph{What a share earns.} Let $e$ be the error of the public's estimate of $\mu$, and $h$ the speed at which the public corrects it. If the uninformed do not fear risk, the price is the public's estimate of the discounted dividends, and a share earns
+\[
+ (i+a+h)\,e\,dt+(\text{chance part of the change of the public's estimate})+\tau(i+a)\,dw_1 .
+\]
+The last term, the risk of the cash dividend, has the variance rate $S(i+a)^2/d^2$. In the market of \WIII, Theorem~8.1, a share earns the change of the price and nothing else. So one needs the following.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.5\textwidth}p{.42\textwidth}@{}}\toprule
+to get & one needs\\\midrule
+a gain from the change of the price only, no payment while waiting & $i\to0$ and $a\to0$\\
+no risk of the cash dividend & $i+a$ small against $d$\\
+a value without return to a mean & $a\to0$\\
+the joint risk aversion $G$ of the holders per unit of wealth & $G$ held fixed; in his market it is $i$ times the aversion over consumption\\
+no premium in the price, and a public that sees the total of informed holdings and noise & the risk aversion of the uninformed $\to0$\\\bottomrule
+\end{tabular}
+\end{center}
+
+As the fear of the uninformed vanishes, the weights of $\mu$ and $\Theta$ in the price go to zero, but their ratio does not. So the total is still seen in the limit. At exactly zero fear the price by itself tells nothing new, and one must assume that the total is seen, as \WIII\ does.
+
+With these limits, taken with $S$ and $\tau$ held fixed, the filter of the public and the equation for the best holding become those of \WIII. The outcome was compared by numbers. Here $\sigma$ is the strength of the noise $\Theta$, $Q=G\sigma\sqrt S/\nu$ measures risk, and the error is in units of $S/\nu$.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$d$ and $Q$ & market of \WIII & Wang, all small: first program & second program\\\midrule
+$0.05$, $0.5$ & 0.1332 & 0.1332 & 0.1332\\
+$0.05$, $1$ & 0.6615 & 0.6614 & 0.6614\\
+$0.05$, $1.5$ & 2.383 & 2.384 & 2.385\\
+$0.02$, $1$ & 0.6658 & 0.6658 & 0.6660\\\bottomrule
+\end{tabular}
+\end{center}
+The limit is reached late: with the fear of the uninformed and the interest both at $0.1$, the errors are between $10$ and $49$.
+
+\emph{What the limit covers.} It covers the setting and the case with a signal from outside. It does not cover the border at $Q=2$ or lasting silence. Those appear only if the signal is made to vanish as well, after the other limits.
+
+\emph{Each condition is needed.} At $d=0.3$ and $Q=1$ the market of \WIII\ has the error $0.5405$. If all is taken to its limit except one thing, the error is as follows.
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}\toprule
+what is not taken to its limit & error\\\midrule
+the interest stays at $0.1$ & 0.615\\
+the aversion of the uninformed stays at $0.1$ & 0.568\\
+the rate of return to the mean stays at $0.1$ & 0.664\\
+the rate of return to the mean stays at $0.5$ & 0.873\\
+the aversion over consumption is held at $1$, interest $0.3$ & 0.115\\
+the same, interest $0.1$ & 0.0051\\
+the same, interest $0.01$ & 0.00005\\\bottomrule
+\end{tabular}
+\end{center}
+All entries but the second were computed again by another reader. The second was only compared with the output on record.
+
+\emph{One outcome while there is a signal.} In the market of \WIII, with a fixed group, linear steady outcomes and uninformed who do not fear risk, there is exactly one outcome for every $Q$ if $d>0$. Let $S=\sigma=\nu=1$ and let $r$ be the share of its surprise that the price takes from the flow. The two conditions of that market are $h(h-r)=(1-r)d^2$ for the speed $h$ of the public's correction and
+\[
+ Q^2=4\,\frac hr\,(1+h)\,\frac{1-r}{(1+r)^2} .
+\]
+With $y=h/r$ the first is $r^2y(y-1)=(1-r)d^2$, so $y$ falls in $r$. Also $h\ge r$, so $dh/dr=(h-d^2)/(2h-r)\le1$, and $(1+h)(1-r)/(1+r)$ falls too. So the right side falls from infinity to $0$ as $r$ goes from $0$ to $1$, and takes each value once. As $d\to0$ the error stays finite only for $Q<2$, where it is $2Q^2/(4-Q^2)$. For $Q>2$ it grows like $\frac Sd\sqrt{1-4/Q^2}$, the same order as that of silence, $S/d$.
+
+\Use It tells a reader who knows \citet{wang1993} what is his and what is ours, and under which conditions.
+
+\subsection{If everybody is informed}
+Now all know the value. A share pays its dividends, and money costs the interest $i$. The supply noise $\Theta$ has the strength $\sigma$, dies out at the rate $\nu$ and is independent of the news. $S$ counts all news about discounted dividends, $G$ is the risk aversion per unit of wealth ($i$ times the aversion over consumption), and the number of people does not grow. The mean supply adds a constant discount to the price. The error here is the variance around it.
+
+\emph{Derivation.} Up to a constant the price is the value less $\lambda\Theta$. A share earns $\lambda(\nu+i)\Theta\,dt+\sqrt S\,dW-\lambda\sigma\,dB$. Take $J=-\exp(-GW-\frac12\kappa\Theta^2-\text{const})$ for the worth of the wealth $W$. The best consumption turns the terms in $W$ into interest on the exponent, and the best holding is
+\[
+ x=\frac{\lambda(\nu+i)+\kappa\lambda\sigma^2}{G(S+\lambda^2\sigma^2)}\,\Theta .
+\]
+The Bellman equation and $x=\Theta$ give
+\begin{equation}\label{ke:eq:all}
+ \kappa(\kappa\sigma^2+2\nu+i)=G^2(S+\lambda^2\sigma^2),\qquad G(S+\lambda^2\sigma^2)=\lambda(\nu+i+\kappa\sigma^2).
+\end{equation}
+In units with $S=\sigma=\nu=1$, so that $G=Q$, and with $x>0$ now written for $\kappa$ (the other root has $-\kappa>2\nu/\sigma^2$, and then the mean of $e^{-\kappa\Theta^2/2}$ is not finite), division of the two gives $\lambda=\dfrac{x(x+2+i)}{Q(x+1+i)}$. Insert this in the first:
+\begin{equation}\label{ke:eq:allQ}
+ Q^2=\frac{x(x+2+i)\,\bigl[(1+i)^2+ix\bigr]}{(x+1+i)^2},
+\end{equation}
+because $(x+1+i)^2-x(x+2+i)=(1+i)^2+ix$.
+
+\emph{One price.} Let $A=(1+i)^2+ix$. Then $Q^2=A\bigl(1-A/(x+1+i)^2\bigr)$. $A$ rises in $x$ and $A/(x+1+i)^2$ falls, so $Q^2$ rises. For $i>0$ it has no upper limit, so there is one price of this kind for every $Q$. For $i=0$ it is $x(x+2)/(x+1)^2<1$: a lasting price needs $Q<1$.
+
+\emph{Little risk.} For small $Q$, $\lambda=Q/(1+i)$, and $\Theta$ has the variance $\sigma^2/(2\nu)$. In full units $\lambda=GS/(\nu+i)$, and the error is
+\[
+ \frac{G^2S^2\sigma^2}{2\nu(\nu+i)^2} .
+\]
+For $i=\nu$ this is the number in \WIII, Theorem~7.3(i). At $i=1$ and $Q=0.1$, $0.3$, $1.1$ the exact errors are $0.00125$, $0.0114$ and $0.185$.
+
+We did not find \eqref{ke:eq:allQ} stated in the two articles, but it follows easily from their equations.
+
+\Use It shows that a number that divides markets with a lasting price from those without one is, at zero interest, not special to hidden values, and where the error of risk in \WIII\ comes from in the older markets.

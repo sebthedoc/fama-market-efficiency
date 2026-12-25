@@ -1,0 +1,6 @@
+limit on gain over yearly risk at gamma=3, bill 3.4 per cent: 0.45
+discount 12.5: gain 8.6 a year, s.e. 1.8, gain/risk 1.26
+discount 17.5: gain 11.2 a year, s.e. 2.5, gain/risk 1.22
+discount 22.5: gain 23.8 a year, s.e. 3.5, gain/risk 1.94
+discount 27.5: gain 31.2 a year, s.e. 7.1, gain/risk 1.52
+discount 32.5: gain 41.6 a year, s.e. 11.5, gain/risk 1.67

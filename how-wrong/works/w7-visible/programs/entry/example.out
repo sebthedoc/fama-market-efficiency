@@ -1,0 +1,8 @@
+h 6.12 edge 6.12
+mistake 5% gap 5.0% fall a year 5.0 points, rate/nu 1.00, half after 8.3 months
+mistake 15% gap 11.6% fall a year 6.1 points, rate/nu 0.53, half after 11.4 months
+mistake 30% gap 15.9% fall a year 6.1 points, rate/nu 0.39, half after 15.5 months
+mistake 60% gap 20.1% fall a year 6.1 points, rate/nu 0.30, half after 19.7 months
+mistake 120% gap 24.3% fall a year 6.1 points, rate/nu 0.25, half after 23.9 months
+stroke 0.1 a year, bill 0.020: nobody comes if the delay is 15.3 years or more
+stroke 0.1 a year, bill 0.034: nobody comes if the delay is 12.1 years or more

@@ -10,7 +10,7 @@
  },
  "counts": {
   "known": 158,
-  "ours": 80,
+  "ours": 81,
   "argued": 2,
   "open": 36
  },
@@ -401,7 +401,7 @@
    "mark": "ours",
    "section": "2.5",
    "section_title": "What the account does not say",
-   "statement": "But a cost on each trade of a lone trader works weakly on the error, only through its cube root: if the charge is $2k$ per unit, not too large, the mean squared error in the long run lies between $0.058$ and $3.26$ times $(kV_0^2)^{1/3}$ in every equilibrium of the class studied.",
+   "statement": "But a cost on each trade of a lone trader works weakly on the error, only through its cube root: if the charge is $\\sqrt{2k}$ per unit, not too large, the mean squared error in the long run lies between $0.058$ and $3.26$ times $(kV_0^2)^{1/3}$ in every equilibrium of the class studied.",
    "place": "Core, Theorem CC.41, for normal news; the lower number rests on a computation with error bounds, and whether such an equilibrium exists is open; as the charge goes to zero the two numbers can be replaced by $0.41$ and $1.44$ , New results, Theorem N3.2"
   },
   {
@@ -2179,6 +2179,14 @@
    "section_title": "What we cannot explain",
    "statement": "How fast correctors come. In every theorem here this is missing, and in the one simulation that has it (Section 5.3) the speeds are invented. It would decide whether an error lasts for weeks or for years, and how a market gets from one lasting state to the other (Section 5.3). Slow money is a known subject.",
    "source": "Duffie 2010, abstract"
+  },
+  {
+   "id": "ours-081",
+   "mark": "ours",
+   "section": "10",
+   "section_title": "What we cannot explain",
+   "statement": "If a mistake does not fade but ends at one stroke on a day that nobody knows, nobody comes above some bill, even if it is paid only while a position is held. And if a gap can end at such a stroke, and correctors must pay for a time before they can hold anything, nobody comes if that time is long enough.",
+   "place": "How long can a mistake last that everybody sees?, Theorem 4.1, Proposition 8.5 and Section 5.7, for a constant relative risk aversion above 1"
   },
   {
    "id": "argued-001",

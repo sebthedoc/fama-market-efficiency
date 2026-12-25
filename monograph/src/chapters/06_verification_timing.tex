@@ -831,8 +831,8 @@ connect the computed enclosures to the objects of Definitions~\ref{vt:st:5}
 and~\ref{vt:st:18} are proved after Certificate~\ref{vt:st:22} for its upper bound,
 and in Appendix~\ref{rq:ch} for Certificates~\ref{vt:st:23}, \ref{vt:st:24}
 and~\ref{vt:st:25}. The reduction of the three-pole lower bound in
-Certificate~\ref{vt:st:22} is implemented in the generating program and is not
-reproduced as a proof. The
+Certificate~\ref{vt:st:22} is proved in \emph{Results kept from the workshop}, section
+\emph{A test at a secret date}. The
 generating programs are distributed with this edition
 (Table~\ref{tab:vt:shipped}); Remark~\ref{vt:st:26} states which of them have been
 rerun from the distributed copies and which rest on recorded runs.
@@ -1190,7 +1190,7 @@ the program on the $800$ tiles (Remark~\ref{rq:rem:25}).
 \caption{Interval checks: the program that recomputes each enclosure
 (the generator), as distributed with this edition, and the status of its
 most recent run from the distributed copy. A rerun confirms the computed values.
-The reductions are proved in the text, except for the three-pole lower bound.}\label{tab:vt:shipped}
+The reductions are proved in the text, and the one for the three-pole lower bound in \emph{Results kept from the workshop}.}\label{tab:vt:shipped}
 \small
 \begin{tabular}{@{}p{0.28\linewidth}p{0.36\linewidth}p{0.29\linewidth}@{}}
 \toprule
@@ -1252,9 +1252,9 @@ exact rational checker in the \texttt{lean} directory &
  lower bound $0.0073977$ of Certificate~\ref{ob:num:bench}) have been
  recomputed from the distributed generators. The programs certify
  numerics, not analytic theorems. The reduction of the three-state bound is
- written out after the certificate. The three-pole lower bound implements
- its best-response reduction inside the generator without a written
- prose proof, while Certificate~\ref{ob:num:bench} encloses the
+ written out after the certificate. The reduction that the program for
+ the three-pole lower bound uses is proved in \emph{Results kept from the workshop},
+ section \emph{A test at a secret date}, while Certificate~\ref{ob:num:bench} encloses the
  right-hand side of Theorem~\ref{ob:thm:main} (proved in
  Appendix~\ref{app:secret_audit}), taking that theorem as given and
  enclosing $\operatorname{erf}$ by a positive-term series with an
@@ -1382,6 +1382,5 @@ first-order ceiling of Theorem~\ref{cb:thm:ceil}. (g) The sign of
 Theorem~\ref{vt:st:9} for deviations whose conditional variance has a martingale
 part; for those without one it is Theorem~\ref{cb:thm:causal}, and
 Corollary~\ref{cb:cor:deflation} shows that the smoothing variance can
-fall while the payoff rises. (h) A written proof of the reduction that
-the program for the three-pole lower bound of Certificate~\ref{vt:st:22} implements.
+fall while the payoff rises.
 \par\endgroup

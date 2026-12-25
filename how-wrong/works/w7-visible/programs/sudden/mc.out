@@ -1,0 +1,4 @@
+w,g,chi,la,nu 0.25 3 0.02 0.1 0.2 f0 2.0 years 3.0 paths 400000
+position x 1 sure gain a year 0.00001 +- 0.00011
+position x 0.5 sure gain a year -0.00427 +- 0.00005
+position x 1.6 sure gain a year -0.00593 +- 0.00017

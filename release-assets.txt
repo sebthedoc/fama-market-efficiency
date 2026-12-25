@@ -6,6 +6,8 @@ how-wrong/when-correction-stops-v42.0.pdf
 how-wrong/what-helps-v42.0.pdf
 how-wrong/who-wins-v42.0.pdf
 how-wrong/when-the-terms-change-v42.0.pdf
+how-wrong/how-long-can-a-mistake-last-v43.0.pdf
+how-wrong/results-kept-from-the-workshop-v43.0.pdf
 how-wrong/the-record-v42.0.pdf
 monograph/the-price-of-being-right-v41.0.pdf
 monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf

@@ -1,0 +1,58 @@
+\section{Tests, and what failed}\label{vi:sec:tests}
+
+\subsection{Large gaps should fall by a fixed amount a year. In funds they do not}\label{vi:sec:funds}
+Section~\ref{vi:sec:entry} says that with free entry, ample wealth and no limit on borrowing a large gap cannot be \emph{expected} to fall by more than $\sqrt{2\gamma\chi}$ times the yearly risk of the bet, and that it falls by just this much while correctors are in. A candle burns like that: so many centimetres an hour, however long it is. Most models in print, and most regressions, have gaps close by a fixed share.
+
+The bound itself is not ours. That no position may earn more than a given multiple of its risk was put to use by \citet{cochranesaarequejo2000}, and a multiple that comes from cost and risk aversion is in substance in \citet[eqs.~22 and~23]{garleanupedersen2018}. What we added is the reading as a shortest expected life, today's gap divided by the largest yearly fall, and a test.
+
+We froze the prediction before collecting any figures. The inputs were $\gamma=3$ and bills of 1 to 3.4 per cent, so that the multiple is at most $0.45$. Two parts could be scored.
+\begin{itemize}[nosep]
+\item \emph{The fixed amount.} The yearly gain on closing gaps should hardly grow with their size: elasticity below one half. Closing by a fixed share means an elasticity of one.
+\item \emph{The upper limit.} The mean gain should be at most $0.45$ times the yearly risk. This would count as refuted if two kinds of gap broke it by more than two standard errors.
+\end{itemize}
+The kind with the best printed figures is closed-end funds: 462 funds in the United States and Canada that were alive in June 2001, followed from 1985 to 2001, sorted by the size of the discount \known{\citealp{flynn2005}, Table IV}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Discount & Gain a year & Standard error & Gain over yearly risk \\ \midrule
+10 to 15\% & 8.6\% & 1.8 & 1.26 \\
+15 to 20\% & 11.2\% & 2.5 & 1.22 \\
+20 to 25\% & 23.8\% & 3.5 & 1.94 \\
+25 to 30\% & 31.2\% & 7.1 & 1.52 \\
+30 to 35\% & 41.6\% & 11.5 & 1.67 \\ \bottomrule
+\end{tabular}\end{center}
+Our arithmetic from the monthly means and spreads of the table, months taken as independent, before trading costs (\texttt{programs/tests/funds.py}). The risk is that of each group's own monthly return.
+
+The elasticity of the gain to the size of the gap is $1.41\pm0.16$ over all discounts and premia of 10 per cent and more. By the rule fixed beforehand the fixed amount is \emph{refuted} in this kind. The upper limit is not refuted by the letter, since that takes two kinds and we found one, but funds are far above it before costs. Costs do not seem to rescue the first part. The same paper gives bid-ask spreads of 1.3 per cent of the price at the usual discount and 2.3 per cent at discounts of 29 to 30 per cent, which grows much less than in proportion.
+
+There are limits to this. It is one working paper that was never published in a journal, as far as we know. Funds that were later opened or wound up had been taken out of the sample, so sudden ends are missing from both gain and risk. One might hope that this excuses the prediction. It does not. By Section~\ref{vi:sec:sudden}, if gaps can end at a stroke and wealth is ample, the fall while they stay open should, beyond the size at which correctors enter, be \emph{smaller} for larger gaps, not larger. Short wealth or a binding limit would make large gaps fall faster, but nothing in the papers we read says that funds' correctors were short of either, and an excuse found after the result counts for nothing. We conclude that the candle should not be put forward as a law of real gaps.
+
+\subsection{The map does not settle a disagreement in print}\label{vi:sec:placing}
+Printed models seem to disagree on whether more capital lengthens or shortens the life of a gap. We wrote down a rule for placing models on the map by their assumptions alone, and then placed four.
+
+\begin{center}\small
+\begin{longtable}{@{}L{3.2cm}L{5.6cm}L{1.7cm}L{3.5cm}@{}}\toprule
+Model & What it assumes & Place & What it says on speed \\ \midrule\endhead
+\citet{kondor2009} & Without correctors the gap is constant; it ends at a stroke on a random day & outside & more capital, longer half-life \\[2pt]
+\citet{xiong2001} & The mistake fades on average, logarithmic utility, no limit on borrowing & inside & no sign stated in the parts we read \\[2pt]
+\citet{grombvayanos2002} & Constant gap (the case of certainty), payment on a known day & outside & no sign found \\[2pt]
+\citet{oehmke2009} & Constant gap, payment on a known day, no risk, trading fast is costly & outside & more correctors, faster \\ \bottomrule
+\end{longtable}\end{center}
+The rule asked for at least two models inside with opposite signs. There is one, and it states no sign. So the map does \emph{not} explain the disagreement. That Kondor's sign agrees with our third region is no success, since the mechanism is another one.
+
+The table shows something simpler. The two papers that state a sign change different things. Kondor raises the total \emph{capital} of correctors who take prices as given. Oehmke raises the \emph{number} of correctors who compete and whose trading moves the price; capital does not appear. How much money there is and how many rivals share it are two questions, and each may have its own sign. This is our reading of two papers and no theorem.
+
+\subsection{Sorting the money by kind did not work}\label{vi:sec:kinds}
+Before the map we tried another rule. Some who bet against a gap hold the bet and need to be paid for its risk. Others convert the dear thing into the cheap one, as an issuer does who sells new shares. We conjectured that more money of the first kind lengthens the life of a gap and more of the second shortens it. The first half can be proved in a small model, but its core was already in print for dealers \known{\citealp{hendershottmenkveld2014}}. As a rule for real cases it fails in two ways. What decides is not the label but how the positions of everybody else respond to the gap. And the evidence leans against it: short sellers are holders by that rule, and in Taiwan prices were corrected downward much more slowly when short selling was banned in 2008 than in the freer months before \known{\citealp{chanlinyeh2025}}. That comparison is between a crisis and a quieter time, so it is weak, but it does not help the rule.
+
+\subsection{What would test the map}\label{vi:sec:whattest}
+The following was fixed before we looked for any figures. First place the case from accounts and rules, without the speed. Is some of the wealth that could come idle? Is all the allowed borrowing used? Then let the correctors' wealth rise for a reason outside this gap.
+\begin{itemize}[nosep]
+\item \emph{Nobody in, or wealth ample.} Neither the size nor the rate moves.
+\item \emph{Wealth short, no limit binding, little borrowing.} The gap is smaller and the rate lower. With $\nu e^2/(\gamma w^2)$ below $0.1$ at the highest $\nu$ that the case allows, no rise of the rate by more than a small share, $\tfrac43\nu e^2/(\gamma w^2)$ of $\nu$.
+\item \emph{The limit binds on all, before and after.} The gap is smaller and the rate higher, nearly in inverse proportion, so that the fall in \emph{points} a year stays about the same. This is refuted if the size falls by more than two standard errors and the rate does not rise.
+\item \emph{A tighter limit, wealth unchanged.} If the limit already binds on all, the gap grows and the rate falls. If wealth is ample under a tight limit ($c<1$), the gap grows and the rate rises.
+\end{itemize}
+The accounts of those who are in do not tell the last two cases apart, though the signs are opposite. One must also know whether wealth stays outside, or whether the size of the gap moves when outside wealth comes.
+
+A clean case needs the change to come from outside, the right to trade to stay as it was, no payment day near, and a rate measured before and after with its error. It should follow the same pairs and compare them at the same size, for the reasons in Section~\ref{vi:sec:half}. We expect that no published case meets all this, and we have not found one. That closed-end funds close about in proportion to size is no evidence for the map: we knew it before the predictions were written.

@@ -10,7 +10,7 @@ Everybody also has a private mistake of typically 30 per cent. With a hundred eq
 
 \Statement
 \begin{assumption}[demand and correction]\label{cr:ass:demand}
-There is one security. Investor $i$ demands $c_i\varepsilon_i$, where $c_i=Aw_i$ is the money that they expose to their mistake and $A>0$ is the total. Correctors absorb the net mistaken demand $D=\sum_ic_i\varepsilon_i$ up to the amount $K\ge0$. Each unit that is left over moves the price by $\lambda>0$, so the price is off by $\lambda(|D|-K)^+$.
+There is one security. Investor $i$ demands $c_i\varepsilon_i$, where the fixed number $c_i=Aw_i$ is the money that they expose to their mistake and $A>0$ is the total. Correctors absorb the net mistaken demand $D=\sum_ic_i\varepsilon_i$ up to the amount $K\ge0$. Each unit that is left over moves the price by $\lambda>0$, so the price is off by $\lambda(|D|-K)^+$.
 \end{assumption}
 
 The \emph{gap} of the population is the expected size of the visible error, $\Gap=\lambda\,\E(|D|-K)^+$. For a tolerance $\delta$ we say that the population prices \emph{within $\delta$} if $\Gap\le\delta$.
@@ -43,7 +43,31 @@ The two statements about $\delta$ follow. $\Floor$ depends on $B$ through $|B|$,
 \end{proof}
 \lean{in full, within Assumption~\ref{cr:ass:demand}}
 
-The upper bound needs two parts of Assumption~\ref{cr:ass:demand}: demand is linear in the mistake, and the money of each investor is fixed. In words: a gap that is flat until the correctors' money is used up, and then climbs, is a convex function. Noise that averages zero can only raise the expected value of such a function. So private mistakes never help the crowd below its floor.
+Both bounds need two parts of Assumption~\ref{cr:ass:demand}: demand is linear in the mistake, and the money of each investor is fixed. In words: a gap that is flat until the correctors' money is used up, and then climbs, is a convex function. Noise that averages zero can only raise the expected value of such a function. So private mistakes never help the crowd below its floor.
+
+\emph{If the price does not move in proportion.} The lower bound needs one thing more, that no unit that is left over moves the price by less than the units before it. In the theorem all units move it by the same amount. Let the size of the gap be $h(D)=\psi\bigl((|D|-K)^+\bigr)$ instead, where $\psi:[0,\infty)\to[0,\infty)$ is continuous, does not decrease and has $\psi(0)=0$. Put $\Gap_\psi=\E h(D)$ and $\Floor_\psi(B)=\E h(Bf)$. The theorem is the case $\psi(x)=\lambda x$.
+
+\begin{lemma}[other responses of the price]\label{cr:lem:response}
+Let $\varepsilon_i$, $c_i$, $B$, $K$ and $\bar\sigma$ be as in Theorem~\ref{cr:thm:comp}.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\psi$ is convex, $\Gap_\psi\ge\Floor_\psi(B)$ for every $N$ and all weights. If $\psi$ is not convex, some population that satisfies the conditions has $\Gap_\psi<\Floor_\psi(B)$.
+\item Take populations with the same $A$, $B$, $\bar\sigma$ and $K$ and the same law of $f$, and let $H(w)\to0$. Then $\liminf\Gap_\psi\ge\Floor_\psi(B)$, also if $\Floor_\psi(B)=\infty$.
+\item If $\psi$ is concave, $\Floor_\psi(B)$ is finite and $|\Gap_\psi-\Floor_\psi(B)|\le\psi\bigl(A\bar\sigma\sqrt{H(w)}\bigr)$. For $\psi(x)=\lambda\sqrt x$ this margin is $\lambda(A\bar\sigma)^{1/2}H(w)^{1/4}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $D=Bf+S$ with $S=\sum_ic_iu_i$. Then $\E[S\mid f]=0$ and $\E S^2\le A^2\bar\sigma^2H(w)$.
+
+(a) If $\psi$ is convex, so is $h$, because $\psi$ does not decrease and $(|x|-K)^+$ is convex. The conditional Jensen inequality gives $\E[h(Bf+S)\mid f]\ge h(Bf)$. If $\psi$ is not convex, it breaks the midpoint inequality somewhere, since it is continuous: there are $m>0$ and $d>0$ with $m-d\ge K$ and $h(m)>\frac12\bigl(h(m+d)+h(m-d)\bigr)$. Take one investor with $c_1=1$ and $\beta_1=m$, let $f$ be $1$ or $-1$ and $u_1$ be $d$ or $-d$, with equal chances and independent of each other. As $h$ is even, $\Gap_\psi=\frac12\bigl(h(m+d)+h(m-d)\bigr)<h(m)=\Floor_\psi(m)$.
+
+(b) $\E S^2\to0$ and the law of $f$ is fixed, so $Bf+S$ tends in law to $Bf$. As $h$ is continuous and not negative, $\E h(Bf)\le\liminf\E h(Bf+S)$.
+
+(c) A concave $\psi$ that does not decrease and has $\psi(0)=0$ satisfies $\psi(x+y)\le\psi(x)+\psi(y)$, so $|\psi(x)-\psi(y)|\le\psi(|x-y|)$. And $(|x|-K)^+$ changes by at most $|x-y|$. So $|h(D)-h(Bf)|\le\psi(|S|)$. Jensen's inequality for the concave $\psi$ and the Cauchy--Schwarz inequality give $\E\psi(|S|)\le\psi(\E|S|)\le\psi(A\bar\sigma\sqrt{H(w)})$. A concave $\psi$ lies below a line, so $\Floor_\psi(B)$ is finite.
+\end{proof}
+
+An example shows what a small crowd can do. There are no correctors, $\psi(x)=\lambda\sqrt x$ and $A=1$, the shared mistake is $1$ or $-1$, and each of $N$ equal investors adds a private mistake of $1$ or $-1$, all with equal chances and independent. The floor formula gives $\lambda$. A single investor demands $2$ or $0$ in size, and the expected gap is $0.707\lambda$. With 2, 10 and 100 investors it is $0.854\lambda$, $0.986\lambda$ and $0.999\lambda$ (exact sums).
+
+So number does not remove a shared mistake in the limit of many small holders, whatever the shape of a continuous response. In a small crowd private mistakes can hide a part of it, if later units move the price less than earlier ones. `Many' means here that $H(w)$ is small: a million people of whom one holds half of the money are not many. The money behind the mistake and its size must also stay fixed as people join. And the response is that to the whole demand that is left over. Whether a response that was measured on single orders holds for it is a separate question. The lemma rests on well-known inequalities, and we claim nothing new in it.
 
 \subsection{Three ways in which a crowd can grow}
 

@@ -1,0 +1,10 @@
+s=w k=.5 a 0.01 rate lag 0 1.000 lags .3,1: [1.0, 1.0] noise .1: [1.03, 1.01] noise .2: [1.13, 1.04] share w1 1.0000
+s=w k=.5 a 0.3 rate lag 0 1.004 lags .3,1: [1.001, 1.0] noise .1: [1.05, 1.02] noise .2: [1.19, 1.06] share w1 0.9996
+s=w k=.5 a 1 rate lag 0 1.018 lags .3,1: [1.008, 1.003] noise .1: [1.11, 1.03] noise .2: [1.39, 1.12] share w1 0.9964
+s=w k=.5 a 3 rate lag 0 1.067 lags .3,1: [1.04, 1.02] noise .1: [1.21, 1.07] noise .2: [1.69, 1.21] share w1 0.9778
+s=w k=.5 a 1e+09 rate lag 0 1.073 lags .3,1: [1.044, 1.023] noise .1: [1.22, 1.08] noise .2: [1.71, 1.22] share w1 0.9747
+smallest w1 over short and ample cases 0.9636850782842831 2/pi 0.6366197723675814
+clip at c: corr^2 with f, smallest 0.6369583729616679 rising in c True ln(pi/2) 0.4515827052894548
+pooled half-life K 1e-06 [np.float64(2.08), np.float64(2.34), np.float64(2.55)]
+pooled half-life K 1 [np.float64(2.71), np.float64(2.9), np.float64(3.03)]
+pooled half-life K 10000.0 [np.float64(3.36), np.float64(3.39), np.float64(3.41)]

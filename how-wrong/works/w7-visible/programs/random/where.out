@@ -1,0 +1,22 @@
+ample 0.0 2.182851919558633e-15
+0.01 8.700000000000001 0.0029151878834330347 8.661227974429565
+0.1 8.700000000000001 0.020802380475554827 8.315351480356297
+1 8.700000000000001 0.006017755186273455 5.331178242683187
+3 0.0 4.742540556551107e-14 -4.742540556551107e-14
+10 0.0 9.800814099287792e-17 -9.800814099287792e-17
+0.01 (0.1, 0.3) rise of E 0.0 at 0.0 edges [np.float64(1.25), np.float64(1.24)] half at 1.5 [np.float64(0.4727), np.float64(0.4762)]
+   without hedging: rise 0.0
+0.01 (0.3, 1) rise of E 0.012404613182018132 at 1.62 edges [np.float64(1.24), np.float64(1.31)] half at 1.5 [np.float64(0.4762), np.float64(0.4721)]
+   without hedging: rise 0.0
+0.01 (1, 3) rise of E 0.002842313625296633 at 2.19 edges [np.float64(1.31), np.float64(1.32)] half at 1.5 [np.float64(0.4721), np.float64(0.4717)]
+   without hedging: rise 0.0
+0.01 (3, 10) rise of E 1.7008089159276096e-08 at 3.0100000000000002 edges [np.float64(1.32), np.float64(1.32)] half at 1.5 [np.float64(0.4717), np.float64(0.4717)]
+   without hedging: rise 0.0
+0.005 (0.1, 0.3) rise of E 0.0 at 0.0 edges [np.float64(1.245), np.float64(1.235)] half at 1.5 [np.float64(0.4727), np.float64(0.4762)]
+   without hedging: rise 0.0
+0.005 (0.3, 1) rise of E 0.012390379720209399 at 1.62 edges [np.float64(1.235), np.float64(1.31)] half at 1.5 [np.float64(0.4762), np.float64(0.4721)]
+   without hedging: rise 0.0
+0.005 (1, 3) rise of E 0.00284998987284224 at 2.185 edges [np.float64(1.31), np.float64(1.315)] half at 1.5 [np.float64(0.4721), np.float64(0.4717)]
+   without hedging: rise 0.0
+0.005 (3, 10) rise of E 1.7019387232863892e-08 at 3.0100000000000002 edges [np.float64(1.315), np.float64(1.315)] half at 1.5 [np.float64(0.4717), np.float64(0.4717)]
+   without hedging: rise 1.3693357558963726e-10

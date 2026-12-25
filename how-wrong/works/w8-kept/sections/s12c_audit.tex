@@ -1,0 +1,51 @@
+\section{A test at a secret date}\label{ke:sec:audit}
+
+\Found\ asks how much a deposit can do against a trader who follows another rule than the agreed one, if the value is looked at once, at a date that the trader does not know. It gives two lower bounds for what such a bond achieves. Both numbers come from programs. For the better one, $0.0073977$, the step from the market to the program is proved there. For the earlier one, $0.0048387$, it is proved here.
+
+The setting and all letters that are not explained are those of \Found: the single bond of Definition~[B\,8.18], with Assumption~[B\,8.4] at every $v$ in the compact interval $I$, and the kernel, $L=(\log H)/r_*$, $\mathsf v(u)$ and $\lambda$ of Section~[B\,8.21.2]. Units are such that $\Sigma=\sigma=1$. $\mathfrak D_H(v,C)$ is the gain per unit of time from a bond of the size $C$. $Y_S$ is the look at the value at the secret date $S$, with an error of the size $\tau$, $\hat m_S$ the smoothed estimate from the flow, and $B_H$ the charge on the flow in Proposition~[B\,8.7].
+
+\begin{proposition}[one smoothed test]\label{ke:prop:audit}
+Let $\kappa_w=a+l_wb_w$, and let $X_u$ be normal with mean $0$ and variance $\mathsf v(u)+\tau^2$. Let $\varphi$ be twice continuously differentiable with values in $[0,1]$, even, nondecreasing in $|d|$, and $M=\sup(-\varphi'')^+$ finite. Let $\Delta=\max_{v\in I}(l_v-l_w)$, let $0<z<C$ and $0<\theta<(2a)^{-1/2}$, and
+\[
+ \alpha=\sup_{0<q\le2Tz}\frac{\bigl[\Delta\bigl(\frac12-a(\theta-\sqrt q/\kappa_w)^2\bigr)+z-C\bigr]^+}{q/(2T)} .
+\]
+Suppose that
+\begin{enumerate}[label=(\alph*),nosep]
+\item $\Delta/2\le C$,
+\item $\sqrt{2Tz}\le\theta\kappa_w$,
+\item $\alpha<1$,
+\item with $T_e=T/(1-\alpha)$, $T_ez\lambda^2M<1$.
+\end{enumerate}
+Then
+\[
+ \lim_H\inf_{v\in I}\mathfrak D_H(v,C)\ \ge\ z\Bigl[\E\varphi(X_w)-\max_{v\in I}\E\varphi(X_v)\Bigr]-\frac{T_e\,z^2\lambda^2\,\E\varphi'(X_w)^2}{2(1-T_e\,z\,\lambda^2M)} .
+\]
+The bond is $F=\min\{HC,\,B_H^++Hz\,\varphi(Y_S-\hat m_S)\}$ for $S\in[L,H-L]$, and $\min\{HC,B_H^+\}$ otherwise. If $\mathsf v(u)$ increases on $I$, the maximum is at the right end of $I$.
+\end{proposition}
+\begin{proof}
+Let $\hat e=x-b_wy$, $q=H^{-1}\int_0^H\hat e^2dt$ and $\bar b=B_H^+/H$. All error terms $o(1)$ are uniform in $v\in I$ and in the strategy $x$.
+
+\emph{Step 1, the agreed rule.} Under it the mean of $\bar b$ is at most a constant times $H^{-1/2}$, by Proposition~[B\,8.7](iii), and Lemma~[B\,8.86](1) gives the law of the residual. So $\E_0F/H\le z\,\E\varphi(X_v)+o(1)$.
+
+\emph{Step 2, any rule.} By Theorem~[B\,8.6] and $B_H\le B_H^+$, with the gain $g_H(x)$ of the rule $x$ over the agreed one,
+\[
+ G(v)-g_H(x)+\E_xF/H\ \ge\ \E\Bigl[\frac q{2T}-\bar b+\frac FH\Bigr]+o(1) .
+\]
+The terms left out are bounded by a constant over $H$.
+
+\emph{Step 3, large departures.} Let $q>2Tz$. By Proposition~[B\,8.7](i) and (a), $\bar b\le\Delta/2\le C$, so $F/H\ge\bar b$, and the bracket is at least $z$. This is at least $z\varphi$ less anything that is not negative.
+
+\emph{Step 4, small departures.} Let $q\le2Tz$. Then $F/H\ge\bar b+z\varphi-(\bar b+z-C)^+$ if $S\in[L,H-L]$. At the other dates, a share $2L/H$ of all, $F/H=\bar b$, and the bracket is $q/(2T)\ge q/(2T_e)$. The state $U$ of that proposition responds to $\hat e$ with the transfer function $1/(\kappa_w+i\omega)$, whose largest size is $1/\kappa_w$. So the root of the time mean of $U^2$ is at least $\theta-\sqrt q/\kappa_w$ on the event that its reference part is at least $\theta$. The probability of this event tends to $1$, uniformly in $x$, because the reference part does not depend on $x$, its mean square tends to $1/(2a)>\theta^2$, and its covariances fall off exponentially. Off the event all terms are bounded. By (b) $\theta-\sqrt q/\kappa_w$ is not negative, so its square may be used in Proposition~[B\,8.7], and $\bar b\le\Delta\bigl(\frac12-a(\theta-\sqrt q/\kappa_w)^2\bigr)^+$. By the choice of $\alpha$ the excess $(\bar b+z-C)^+$ is at most $\alpha q/(2T)$. If the bound on $\bar b$ is negative, $\bar b=0$, and the excess is zero because $z<C$. So the bracket of step 2 is at least $q/(2T_e)+z\varphi$.
+
+\emph{Step 5, the test.} $S$ and the error of the look are independent of the path, so the mean over $S$ is a mean over time. By Lemma~[B\,8.87] the departure moves the residual by a function $D_t$ whose time mean square is at most $\lambda_H^2q$, with $\lambda_H\to\lambda$. Let $X$ be the residual under the reference rule $x=b_wy$, with the error of the look added. By Taylor's formula $\varphi(X-D)\ge\varphi(X)-\varphi'(X)D-\frac12MD^2$. The least value over $D$ of
+\[
+ \frac{D^2}{2T_e\lambda^2}+z\Bigl(\varphi-\varphi'D-\tfrac12MD^2\Bigr)\qquad\text{is}\qquad z\varphi-\frac{T_e\,z^2\lambda^2\varphi'^2}{2(1-T_e\,z\,\lambda^2M)},
+\]
+by (d). For large $H$ the same holds with $\lambda_H$ in the place of $\lambda$. The least value depends on $X$ alone, and it is a bounded continuous function of $X$, because $\varphi'^2\le2M$. The law of $X$ at the dates in $[L,H-L]$ tends to that of $X_w$.
+
+\emph{Step 6.} Subtract step 1. The limit exists by Corollary~[B\,8.65](3). As $\varphi$ rises in $|d|$, $\E\varphi(X_v)$ rises with the variance.
+\end{proof}
+
+At the benchmark of \Found, with $C=0.05$ and $I=[0.18,0.22]$, take $\varphi(d)=1-(1+0.9979371\,t-0.0828788\,t^2+0.1066464\,t^3)e^{-t}$ with $t=4.7078932\,d^2$, $z=0.03814174$, $\theta=1.29099$, $\lambda=0.47221$, and the kernel with $c_0=0.9398037$, $r_0=0.2971308$, $c_1=1.9785417$, $r_1=4.4986304$, $c_2=-0.9845646$, $r_2=2.0912523$. The program checks (b) to (d) in interval arithmetic and gives $0.00483867$ as a lower bound for the right side. Condition (a) reads $0.0427\le0.05$. Two readers evaluated the formula in floating point, each with a program of their own, and found $0.00483869$. The number rests on the program, together with this proof.
+
+\Use It supplies the proof to which \Found\ refers for the earlier bound. The bound itself has been overtaken by the better one there.

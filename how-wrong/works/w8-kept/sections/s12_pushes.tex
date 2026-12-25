@@ -1,0 +1,46 @@
+\section{Two clocks}\label{ke:sec:clocks}
+
+When somebody buys for no reason, the price is pushed up and comes back after a while. It is tempting to read the error of the price from the time this takes. For the simplest rule of trading the reading is right (\WV, Proposition~12.1). In general it is not. There are two clocks: the time that news takes to enter the price, and the time that a push takes to leave it. The error goes with the mean of the first. The life of a push shows its spread.
+
+Let the value be a random walk with the variance $s^2$ per unit of time, let the price $p$ be fair, that is, the best estimate from what is public, and let $e=\mu-p$.
+
+\begin{proposition}[mean and spread]\label{ke:prop:clocks}
+\begin{enumerate}[label=(\roman*)]
+\item Let $k(t)$ be the part of a piece of news that is not yet in the price a time $t$ after it happened. If errors far apart in time are uncorrelated, $V=s^2\int_0^\infty k\,dt$. If $k$ falls from $1$ to $0$, it is the chance that a waiting time $T$ exceeds $t$, and
+\[
+ V=s^2\cdot\text{mean of }T .
+\]
+\item Let in addition the price move only with news and with pushes, linearly and in a stationary way. Let the pushes be the noise of the flow, with the strength $\sigma$ and independent of the news. Let $r(t)$ be the effect that a push still has after the time $t$, in units of $s/\sigma$, and let it be integrable. Let $k$ fall from $1$ to $0$, and let $T$ have a finite variance. Then
+\[
+ \Bigl|\int_0^\infty r\,dt\Bigr|=\text{standard deviation of }T .
+\]
+If other things that are unrelated to both move the price too, the left side is at most the standard deviation. It can still be equal to it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) A fair price has $\E[e_tp_t]=0$, so $V=\E[e_t\mu_t]$. The value at $t$ is its value at $t-u$ and the news since then, and the news of a moment at the distance $t'$ has the covariance $s^2k(t')$ with $e_t$. So $V=s^2\int_0^uk+\E[e_t\mu_{t-u}]$, and $\E[e_t\mu_{t-u}]=\E[e_te_{t-u}]$, because $\E[e_tp_{t-u}]=0$. Let $u\to\infty$. (ii) The changes of a fair price are uncorrelated and have the variance $s^2$ per unit of time. Let $\varphi$ be the characteristic function of $T$ and $R$ the Fourier transform of $r$. The news contributes $s^2|\varphi(\omega)|^2$ to the spectral density of the changes and the pushes $s^2\omega^2|R(\omega)|^2$, so
+\[
+ |\varphi(\omega)|^2+\omega^2|R(\omega)|^2=1 .
+\]
+As $\omega\to0$, $|\varphi(\omega)|^2=1-\omega^2\operatorname{Var}T+o(\omega^2)$, which gives $R(0)^2=\operatorname{Var}T$. Further movements add a term that is not negative on the left.
+\end{proof}
+
+\begin{numres}[the same error, other lives]\label{ke:num:clocks}
+The mean of $T$ is $1$, and errors are variances in units of $s^2$. The last column is the typical error that one would read from the life of a push by $\sqrt V=s\sqrt{\text{life}}$, divided by the true typical error.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+how news enters & $V$ & life of a push & reading\\\midrule
+at one speed & 1.00 & 1.00 & 1.0\\
+in four stages, a smooth delay & 1.00 & 0.50 & 0.7\\
+in fifty stages, nearly a fixed delay & 1.00 & 0.14 & 0.4\\
+nine tenths fast, one tenth slowly & 1.00 & 3.95 & 2.0\\\bottomrule
+\end{tabular}
+\end{center}
+The errors follow from part (i), the lives from part (ii). All four rows were computed again by a second reader.
+\end{numres}
+
+The rows are possible in equilibrium if trading is free: with the price $\frac s\sigma Q$, where $Q$ is the flow, every steady strategy that trades at a finite rate and knows no news and no noise before it happens earns exactly $s\sigma$. They need one trader who knows both the value and the noise.
+
+So the life of a push does not tell the error. In a model with the same volatility and the same error, a push can live $0.14$, $1$ or $4$ times as long as news takes on average to enter the price. That an error, a volatility and the time it takes to disappear are tied by a square root is due to \citet{kyleobizhaeva2016}. A search for earlier work on pushes did not cover the statement with two clocks, so nothing is said here about whether it is known.
+
+\Use It says what data on fading pushes can and cannot show. They give a floor for the error (\WV, Theorem~12.2), and no ceiling.

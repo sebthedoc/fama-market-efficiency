@@ -1,0 +1,76 @@
+\section{Markets with one round}\label{ke:sec:round}
+
+The laws of the other works are about trading that goes on. In a laboratory, in an auction, or before a result is announced, there may be a single round. Are the laws the same? It depends on one thing: whether an order may depend on the price at which it is filled. In a market of one round with free entry of traders who all know the value, $V=2k$ holds if orders may depend on the price. If they are sent before the price is known, $V=\sqrt{2kV_0}$.
+
+\subsection*{Setting}
+The value $\mu$ is normal with mean $0$ and variance $V_0$. The uninformed order $\sigma z$ with a normal $z$ that is independent of all else. The price is $p=\E[\mu\mid\text{the flow}]$, and $V=\E(\mu-p)^2$. An order $x$ costs $x^2/(2T)$, and capacity $T$ costs $kT$. Rules are linear. `Free entry' means that there are very many small traders, that each takes the way the price is made as given, that nobody earns more than the rent, and that those who trade earn it. `In $m$ parts' means that $\mu$ is the sum of $m$ independent parts of equal variance and that each trader knows one. A lone trader takes the rule of the price as given, and rents what is best for her.
+
+\begin{proposition}[one round]\label{ke:prop:round}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Orders sent before the price is known.} With free entry $V=\sqrt{2kV_0}$ if all know the value and $2k<V_0$, and $V=\sqrt{2kmV_0}$ if they know it in $m$ parts and $2km<V_0$. A lone trader who knows the value leaves $V=\frac12(V_0+\sqrt{2kV_0})$ if $2k<V_0$.
+\item \emph{Orders that depend on the price.} With free entry $V=2k$ if all know the value and $2k<V_0$, and in $m$ parts
+\[
+ V(V-2k)=(m-1)\,2k\,V_0,\qquad\text{that is}\qquad V=k+\sqrt{k^2+(m-1)\,2k\,V_0},
+\]
+if this is below $V_0$. A lone trader leaves $V\ge\frac12V_0$, whatever her capacity is.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Let $\varrho=1-V/V_0$. By linearity $\E[p\mid\mu]=\varrho\mu$. A trader who knows the part $\mu_i$, of variance $V_0/m$, expects the gap $\E[\mu-p\mid\mu_i]=(1-\varrho)\mu_i=\mu_iV/V_0$, since the other parts have mean zero and all parts enter the flow with the same weight. (Free entry makes them do so. With the weight $\beta_i$ of part $i$ in the flow and the price $\lambda$ times the flow, every part must earn the same, so $(1-\lambda\beta_i)^2$ is the same for all, and $\beta_i$ has the sign of $1-\lambda\beta_i$. Hence $\lambda\beta_i<1$ for all if $\lambda>0$. If $\lambda<0$, all $\lambda\beta_i>1$, and then $\sum_i\lambda\beta_i(1-\lambda\beta_i)<0$, which no best estimate allows.) Her best order is $T$ times this, and it earns $\frac T2\cdot\frac{V^2}{V_0^2}\cdot\frac{V_0}m$ on average. Free entry makes this $kT$, so $V^2=2kmV_0$. Let a lone trader order $x=b\mu$, and let the price be $\lambda$ times the flow. With the best capacity use and rent together cost $\sqrt{2k\E x^2}=b\sqrt{2kV_0}$. She earns $bV_0-\lambda b^2V_0-b\sqrt{2kV_0}$, which is largest where $2\lambda bV_0=V_0-\sqrt{2kV_0}$. As $\lambda b=\varrho$, $V=V_0(1-\varrho)=\frac12(V_0+\sqrt{2kV_0})$.
+
+(ii) A trader who sees the price orders $T(q_i-p)$, where $q_i$ is her estimate given her part and the price. She earns $\frac T2\E(q_i-p)^2=\frac T2(V-V_i)$ with $V_i=\E(\mu-q_i)^2$. Free entry gives $V-V_i=2k$. If all know the value, $V_i=0$. In $m$ parts all parts again enter the flow with the same weight. For let $v=V_0/m$, let $c_i$ be the weights, $C=\sum c_i$ and $S=v\sum c_i^2+\sigma^2$. Each $c_i$ has the sign of $1-c_iCv/S$. So none is negative: for the $n$ negative ones $c_iCv>S$, and the sum over them gives $v(\sum|c_i|)^2>nS>nv\sum c_i^2$, against the Cauchy--Schwarz inequality. The gain per capacity from part $i$ is $\frac v2(1-c_iCv/S)^2/(1-c_i^2v/S)$. Set equal to $k$, this is a quadratic equation for $c_i$. If two different positive roots were in use, their sum would be at most $C$, which gives $C^2v\ge(2-2k/v)S>S$. But then the larger root exceeds $S/(Cv)$, where the trader would order against what she knows. So the price is worth a signal of $\mu$ with a precision $I$, and $1/V=1/V_0+I$. She takes her part out and estimates the rest, which has the variance $\frac{m-1}mV_0$, from the same signal:
+\[
+ \frac1{V_i}=\frac m{(m-1)V_0}+I=\frac1V+\frac1{(m-1)V_0} .
+\]
+Hence $V-V_i=\dfrac{V^2}{(m-1)V_0+V}=2k$. A lone trader who sees the price knows $z$ too. Against the price $\lambda(x+\sigma z)$ her best order is $x=c(\mu-\lambda\sigma z)$ with $c=1/(2\lambda+1/T)$. The price is the best estimate, so $\varrho=\E[p\mu]/V_0=\lambda c<\frac12$.
+\end{proof}
+
+\begin{numres}[one round, and many]\label{ke:num:round}
+At $2k/V_0=0.01$ the error $V/V_0$ is
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+orders & all know the value & 2 parts & 5 parts\\\midrule
+sent before the price is known & 0.100 & 0.141 & 0.224\\
+may depend on the price & 0.010 & 0.105 & 0.205\\\bottomrule
+\end{tabular}
+\end{center}
+Now let the same value be traded in $n$ rounds, let orders be sent before the price of their round is known, let all know the value, and let capacity be rented for all rounds at the rent $k$ per round. With the error $V_t$ after round $t$, free entry reads: the mean over the rounds of $V_t^2/V_{t-1}$ is $2k$. The mean of $V_t$ over the rounds, divided by $2k$, is
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+rounds & 1 & 10 & 100 & 1000\\\midrule
+$2k=0.1\,V_0$ & 3.16 & 1.56 & 1.09 & 1.01\\
+$2k=0.01\,V_0$ & 10 & 3.3 & 1.5 & 1.08\\\bottomrule
+\end{tabular}
+\end{center}
+\end{numres}
+
+So if all know the value, the two kinds of orders agree when there are many rounds. In parts, even orders that depend on the price leave an error of the order $\sqrt{V_0}$ in one round, where trading that goes on leaves $V_0^{1/3}$ (\WII, Theorem~4.1).
+
+\emph{Which market leaves the least, when trading goes on?} The same comparison for lasting trade needs only laws of the other works. Free entry of traders who all know the value always leaves the least, $2k$. At a small rent a lone trader leaves the most, $V^3\approx2kV_0^2$, against $V^3\approx\frac{27}4(m-1)^2k^2V_0$ for $m$ parts. With many parts or a dear rent it is the other way round: to leading order $m$ parts leave more than one lone trader if
+\[
+ (m-1)^2>\frac{16}{27}\cdot\frac{V_0}{2k} .
+\]
+
+The exact rent from which $m$ equal parts leave more than one lone trader follows from the closed form in \WII, Theorem~4.6, for normal news and linear steady rules.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$m$ & 2 & 3 & 5 & 10 & 20\\\midrule
+$2k/V_0$, exact & 0.2589 & 0.1031 & 0.0325 & 0.0071 & 0.0017\\
+to leading order & none & 0.148 & 0.037 & 0.0073 & 0.0016\\\bottomrule
+\end{tabular}
+\end{center}
+The same closed form shows how good the formula for a small rent is. The local powers are those with which $V$ goes with $k$ and with $V_0$, and they are $\frac23$ and $\frac13$ in the limit.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+ & \multicolumn{2}{c}{$m=2$} & \multicolumn{2}{c}{$m=10$}\\
+$2k/V_0$ & exact over formula & local powers & exact over formula & local powers\\\midrule
+0.05 & 1.23 & 0.71, 0.29 & 0.96 & 0.61, 0.39\\
+0.02 & 1.19 & 0.71, 0.29 & 0.99 & 0.64, 0.36\\
+0.002 & 1.10 & 0.69, 0.31 & 1.01 & 0.67, 0.33\\\bottomrule
+\end{tabular}
+\end{center}
+For two parts the powers are visible at realistic rents, although the constant is up to $30$ per cent off.
+
+No search in print was made for this section.
+
+\Use It is what somebody needs who wants to try the laws with people in a room or with a single auction. It says that $2k$ can be tested there only if orders may depend on the price, or if there are many rounds and the error is averaged over them. It belongs beside the law for knowledge in parts in \WII.

@@ -1,0 +1,11 @@
+h 0.0612  x 4.899  position that just pays the bill 0.327  ample from a = 2.310
+no cap                   a 0.0 gap 30.0% rate/nu 1.00 half after 8.3 months
+no cap                   a 0.3 gap 23.1% rate/nu 0.99 half after 8.9 months
+no cap                   a 1.0 gap 17.3% rate/nu 0.74 half after 14.2 months
+no cap                   a 2.0 gap 15.9% rate/nu 0.44 half after 15.5 months
+no cap                   a 5.0 gap 15.9% rate/nu 0.39 half after 15.5 months
+cap 0.65 times wealth    a 0.0 gap 30.0% rate/nu 1.00 half after 8.3 months
+cap 0.65 times wealth    a 0.3 gap 26.3% rate/nu 1.14 half after 7.1 months
+cap 0.65 times wealth    a 1.0 gap 17.8% rate/nu 1.69 half after 13.7 months
+cap 0.65 times wealth    a 2.0 gap 15.9% rate/nu 0.44 half after 15.5 months
+cap 0.65 times wealth    a 5.0 gap 15.9% rate/nu 0.39 half after 15.5 months

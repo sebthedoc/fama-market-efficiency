@@ -1,0 +1,156 @@
+\section{Scores, quotes and what they can tell}\label{ke:sec:scores}
+
+Several bounds in \Found\ are proved in the same way. Somebody quotes a forecast, the forecast is scored, and the true conditional law does at least as well as the quote. With the squared error as the score this gives bounds on revenue, and with the logarithm it gives bounds on learning. This section collects what belongs to that way of proving: what each score charges for revenue and for effort, a second proof for the bound of Section~\ref{ke:sec:watched}, the bound on learning for several assets at separate dates, and one law that cannot be proved in this way.
+
+\subsection{What a score charges for revenue and for effort}
+
+Let the secret $v$ have $n\ge2$ possible values $i$, let $g(i)$ be the value of the asset that goes with it, and let the public see the flow $dQ=x\,dt+\sz\,dB$ and nothing else. Let $\pi_i$ be the public's probability of $i$, $I$ the innovation of the flow, $\hat g=\sum_i\pi_ig(i)$ the price, $e_i=g(i)-\hat g$, and $\Var_\pi g=\sum_i\pi_ie_i^2$. A \emph{score} rewards a forecast $\pi$ by $F(\pi)$ on average, if the forecast is right, where $F$ is convex. For the logarithm $F(\pi)=\sum_i\pi_i\ln\pi_i$, and for the squared error $F(\pi)=\hat g^2-\sum_i\pi_ig(i)^2$.
+
+Let $F$ be a twice continuously differentiable function on the laws with all $\pi_i>0$, and write $F''_\pi[b]$ for its second derivative in the direction $b$, $\sum_ib_i=0$. Suppose $F''_\pi[b]>0$ for $b\ne0$. If the secret is fixed, the public sees only the flow, and $x_i$ is the mean order given the public record and $v=i$, then the belief moves by $d\pi_i=\sz^{-1}\pi_iy_i\,dI$ with $y_i=x_i-\sum_k\pi_kx_k$. So the score improves at the rate $\frac1{2\sz^2}F''_\pi[\pi y]$, where $\pi y=(\pi_iy_i)$. In the same terms the revenue is $\sum_i\pi_iy_ie_i$ and the effort that the secret explains is $\sum_i\pi_iy_i^2$. For $g$ not constant define the prices
+\[
+ \sqN_F(\pi)=\sup_{b\ne0}\frac{(\sum_ib_ie_i)^2}{F''_\pi[b]},\qquad\sqM_F(\pi)=\sup_{y\ne0,\ \sum\pi_iy_i=0}\frac{F''_\pi[\pi y]}{\sum_i\pi_iy_i^2}.
+\]
+The first is the least $\sqN$ with $(\text{revenue})^2\le2\sz^2\,\sqN\cdot(\text{rate of improvement})$, and the second the least $\sqM$ with $(\text{rate of improvement})\le\sqM\cdot(\text{effort})/(2\sz^2)$.
+
+\begin{theorem}[the price of revenue and the price of effort]\label{sq:thm:prices}
+\begin{enumerate}[label=(\roman*)]
+\item $\sqN_F(\pi)\,\sqM_F(\pi)\ge\Var_\pi g$ for every $F$ and $\pi$. For the logarithm $\sqN=\Var_\pi g$ and $\sqM=1$.
+\item If $g$ has a range of length $\mathsf D$, then $\sup_\pi\sqN_F\cdot\sup_\pi\sqM_F\ge\mathsf D^2/4$. For the logarithm there is equality. The bound grows with the range. So if one score is chosen for each finite set of real values, there are no two numbers that bound the two prices for all the sets.
+\item If the rate of improvement depends on $y$ only through the effort, with a constant factor, $F''_\pi[\pi y]=C\sum_i\pi_iy_i^2$ for all $\pi$ and $y$, then $F(\pi)=C\sum_i\pi_i\ln\pi_i$ plus an affine function. If $F''_\pi[b]=2C(\sum_ib_ig(i))^2$ for all $\pi$ and $b$, where $F''$ may now vanish, then $F(\pi)=C\,\hat g^2$ plus an affine function, that is, $F$ belongs to the squared error.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} A way of scoring forecasts turns money and effort into one currency, the improvement of the score. A good price for money makes a bad price for effort. With the logarithm an hour of effort has the same price whatever the public believes, and the price of money depends on how uncertain the public is. With the squared error it is the other way round.  The bound on profit that uses only the variance of the news comes from the squared error, and the bound on accuracy that uses only effort from the logarithm.
+
+\begin{proof}
+(i) Take $y=e$, $b=\pi e$. Then $\sum_ib_ie_i=\sum_i\pi_ie_i^2=\Var_\pi g=:U$. So $U^2\le\sqN_FF''_\pi[\pi e]\le\sqN_F\sqM_FU$. For $F=\sum\pi_i\ln\pi_i$, $F''_\pi[b]=\sum_ib_i^2/\pi_i$. This gives $\sqM=1$, and $\sqN=U$ by the Cauchy--Schwarz inequality, with equality at $b=\pi e$. (ii) Let $\pi$ approach the law with mass $\frac12$ at a smallest and a largest value. Then $U\to\mathsf D^2/4$. (iii) The difference of $F$ and the stated function has a vanishing second derivative on a convex set, so it is affine.
+\end{proof}
+
+In \Found\ `Law~II' is the bound on accuracy by effort. For the squared error $F''_\pi[b]=2(\sum_ib_ig(i))^2$ is not strictly positive, but the two suprema over $b$ and $y$ with a positive denominator, or numerator, are $\sqN=\frac12$ and $\sqM=2U$, so its product is $U$ too. This shows what fails in the two-state chain of Proposition~[N11.8]. There the squared error gives $\Sigma-2aV\le\sz^{-2}\E[U_tY_t^2]$, with $U_t$ and $Y_t^2$ the variance and the effort given the public record. Law~II would need $\E[U_tY_t^2]\le\E U_t\,\E Y_t^2$. In the chain effort is spent when the public is uncertain, the two move together, and the inequality is false by any factor.
+
+In convex-analytic terms this is the familiar trade-off between strong convexity and smoothness, measured against two different potentials. The case of equality for effort is the relation between flow costs and posterior-separable costs \citep{morrisstrack2019}. A search found (i) to (iii) known in substance, so the theorem is a translation and not a discovery.
+
+\Use It explains why \Found\ needs two scores: the bound on profit and the bound on accuracy cannot be read from one score with fixed prices for all sets of values. It answers for finite sets of values a question that \Record\ leaves open.
+
+\subsection{A second proof for signals at given dates}\label{ke:sec:second}
+
+The bound of Theorem~\ref{gs:thm:A} can also be proved by a quote. The tool is an old one \citep{kelly1956,barroncover1988}. Let $\cF_s\subset\cF_t$ be the public information at two dates, $v$ a secret with values in a standard Borel space, $\pi_s$ and $\pi_t$ its regular conditional laws, and $I(v;\cF_t\mid\cF_s)$ what the public learns about it. A list of bets $\bet_i\ge0$, one for each value of the secret, whose payments are known to the public at $t$ (they are functions of $\cF_t$ and of $i$, jointly measurable), is \emph{fair} if
+\begin{equation}\label{op:eq:fair}
+ \E\Bigl[\int\bet_i\,\pi_s(di)\,\Big|\,\cF_s\Bigr]\le1 .
+\end{equation}
+
+\begin{theorem}[no fair bet beats the public's learning]\label{op:thm:P}
+For every fair list $\E\ln\bet_v\le I(v;\veF_t\mid\veF_s)$, where the left side is well defined in $[-\infty,\infty)$ if the right side is finite. If $\pi_t\ll\pi_s$ almost surely, equality holds for the fair list $\bet_i=\frac{d\pi_t}{d\pi_s}(i)$. Hence $I(v;\veF_t\mid\veF_s)$, when finite, is the least number that no fair list beats. For dates $t_0<\dots<t_n$ and lists $\bet^j$ that are fair between $t_{j-1}$ and $t_j$, $\sum_j\E\ln\bet^j_v\le I(v;\veF_{t_n}\mid\veF_{t_0})$.
+\end{theorem}
+\begin{proof}
+Let the information be finite. Then $\pi_t\ll\pi_s$ almost surely. Let $\varrho=d\pi_t/d\pi_s$, jointly measurable. Then $\varrho(v)>0$ almost surely and, by conditioning on $\veF_t$,
+\[
+ \E\frac{\bet_v}{\varrho(v)}=\E\int_{\{\varrho>0\}}\frac{\bet_i}{\varrho(i)}\,\pi_t(di)\le\E\int\bet_i\,\pi_s(di)\le1 .
+\]
+So $\E\ln^+(\bet_v/\varrho(v))\le1$, and Jensen's inequality gives $\E\ln(\bet_v/\varrho(v))\le0$. As $\ln\varrho(v)$ is integrable, because its negative part has mean at most $\mathrm e^{-1}$, the claim follows. The list $\varrho$ satisfies \eqref{op:eq:fair} with equality and wins the information. The last claim is the chain rule $I(v;\veF_{t_n}\mid\veF_{t_0})=\sum_jI(v;\veF_{t_j}\mid\veF_{t_{j-1}})$.
+\end{proof}
+
+\begin{proposition}[signals at given dates]\label{sq:prop:disc}
+In the setting and with the hypotheses of Theorem~\ref{gs:thm:A} quote at date $t$, after the signal, $q_i=\pi_i\bet_i$, where $\pi$ is the law of $\theta_t$ given $\mathcal F_t$, $e_i=g_t(i)-\hat g_t$,
+\[
+ \bet_i=\exp\bigl(\lambda\,e_i\cdot\varphi_t(Y_t)-\psi_i\bigr),\qquad\psi_i=\ln\E\bigl[e^{\lambda e_i\cdot\varphi_t(Y_t)}\mid\mathcal F_t\bigr]\quad\text{with }e_i\text{ fixed}.
+\]
+Then the posterior beats this quote, $\E\ln\bet_{\theta_t}\le I(\theta_t;Y_t\mid\mathcal F_t)$, and this gives $\E[a_t\cdot e_t]\le s\sqrt{2V_tI(\theta_t;Y_t\mid\mathcal F_t)}$ and Theorem~\ref{gs:thm:A}.
+\end{proposition}
+\begin{proof}
+Each $\bet_i$ has conditional mean one, so $\sum_i\pi_i\bet_i$ has mean one, and the first claim is Theorem~\ref{op:thm:P}. By Hoeffding's lemma and \eqref{gs:eq:osc} $\psi_i\le\lambda e_i\cdot\bar\varphi+\frac12\lambda^2s^2|e_i|^2$ with $\bar\varphi=\E[\varphi_t(Y_t)\mid\mathcal F_t]$. By \eqref{gs:eq:unb} $\E[e_t\cdot\varphi_t(Y_t)]=\E[a_t\cdot e_t]$, and $\E[e_t\cdot\bar\varphi]=0$. So $\lambda\E[a_t\cdot e_t]-\frac12\lambda^2s^2V_t\le I(\theta_t;Y_t\mid\mathcal F_t)$. With one $\lambda$ for all dates, or the best $\lambda$ for each, the sum over dates is as in Theorem~\ref{gs:thm:A}.
+\end{proof}
+
+\Use It is a check of Theorem~\ref{gs:thm:A} by another road, and it shows that this bound belongs to the same family as the bounds in continuous time.
+
+\subsection{The bound on learning, by quotes alone}
+
+For one asset the next theorem is in \WV, Proposition~3.4, and in continuous time it is there for several assets in \Found\ (Theorem~[B\,1.59]). Kept here is the form for several assets and several flows at separate dates. Its proof uses one sentence.
+
+\begin{equation}\label{lq:eq:P}
+ \parbox{0.85\linewidth}{\emph{Whoever forecasts from a record scores, on average and in logarithms, at least as well with the conditional density as with any other density computed from that record.}}
+\end{equation}
+
+This is Gibbs' inequality: if $\pi$ is the conditional density and $q$ another one computed from the record, $\E\ln(q(v)/\pi(v))\le0$, where the mean always exists in $[-\infty,0]$. It holds in every market and by itself says nothing about any of them. The content is in the choice of the forecaster, of what is forecast, and of the quote, and in the hypotheses on noise and news.
+
+\begin{theorem}[the bound on learning at separate dates]\label{lq:thm}
+Let $v_{t+1}=\Phi v_t+\xi_{t+1}$ in $\mathbb R^d$, $t=0,1,\dots$, with $\Phi$ invertible, and let the public see $Y_t=x_t+u_t$ in $\mathbb R^m$, $\veF_{t+1}=\veF_t\vee\sigma(Y_t)$. Suppose
+\begin{enumerate}[label=(\alph*)]
+\item $u_t\sim N(0,S)$, $S\succ0$, is independent of $(\veF_t,v_t,x_t)$, and $\E|x_t|^2<\infty$;
+\item $\xi_{t+1}\sim N(0,Q)$, $Q\succ0$, is independent of $\veF_{t+1}\vee\sigma(v_t)$;
+\item $\E|v_0|^2<\infty$, and $v_0$ has given $\veF_0$ a density with finite mean entropy.
+\end{enumerate}
+Let $U_t=\E\Cov(v_t\mid\veF_{t+1})$ be the error after the trade and $C_t=\E\Cov(x_t\mid\veF_t)$ the surprise in the orders. If their averages over $t<T$ converge to $U$ and $C$ along a sequence of $T$, then $U\succ0$ and
+\[
+ \det\bigl(\Phi U\Phi^\top+Q\bigr)\ \le\ \det U\cdot\det\bigl(I+S^{-1}C\bigr).
+\]
+For one asset and one flow, with $\Phi=\alpha$, $Q=s^2$, $S=\sigma^2$, this is $\ C/\sigma^2\ge\alpha^2-1+s^2/U$. Orders $x_t=\beta(v_t-\E[v_t\mid\veF_t])$ attain equality, for a normal $v_0$ and in the long run, for every length of the period.
+\end{theorem}
+
+\emph{In plain words.} Three forecasters are enough. The public forecasts the flow, and a normal forecast does no better than its own. Somebody who sees the orders forecasts the flow at least as well as somebody who only knows the value. So a trade can teach no more than its size allows. And somebody who is shown tomorrow's value forecasts today's value, at least as well as by the straight line that a statistician would draw. So the news undoes what was learned at least as fast as it would for a normal law. In the long run the two must balance.
+
+\begin{proof}
+Let $\pi_t$, $\pi_t^+$ be the densities of $v_t$ given $\veF_t$ and given $\veF_{t+1}$, and $\ent_t=-\E\ln\pi_t(v_t)$, $\ent_t^+=-\E\ln\pi_t^+(v_t)$.
+
+\emph{1. A trade teaches at most what its size allows.} Let $f_v$ be the density of $Y_t$ given $\veF_t$ and $v_t$, $f$ the one given $\veF_t$, and $n(\cdot;S)$ the centred normal density. Given $\veF_t$, $v_t$ and $x_t$ the density of $Y_t$ is $n(\cdot-x_t;S)$. By Bayes' rule $\pi_t^+(v_t)/\pi_t(v_t)=f_v(Y_t)/f(Y_t)$. By \eqref{lq:eq:P} for the forecaster who knows $\veF_t$, $v_t$, $x_t$, and for the quote $f_v$,
+\[
+ \E\ln f_v(Y_t)\le\E\ln n(u_t;S)=-\tfrac12\ln\det(2\pi\mathrm eS).
+\]
+By \eqref{lq:eq:P} for the public, and for the normal quote with the mean $\E[x_t\mid\veF_t]$ and the covariance $S+\Cov(x_t\mid\veF_t)$,
+\[
+ \E\ln f(Y_t)\ge-\tfrac12\,\E\ln\det\bigl(2\pi\mathrm e\,(S+\Cov(x_t\mid\veF_t))\bigr).
+\]
+So $0\le\ent_t-\ent_t^+\le\frac12\E\ln\det(I+S^{-1}\Cov(x_t\mid\veF_t))\le\frac12\ln\det(I+S^{-1}C_t)$, as $\ln\det$ is concave. The first inequality is \eqref{lq:eq:P} for the public after the trade and the quote $\pi_t$. In particular $\ent_t^+$ is finite if $\ent_t$ is.
+
+\emph{2. The news undoes learning at least at the normal rate.} Fix $t$ and write $v=v_t$, $v'=v_{t+1}$, $\xi=\xi_{t+1}$. By (b) the joint density of $(v,v')$ given $\veF_{t+1}$ is $\pi_t^+(v)\,n(v'-\Phi v;Q)=\pi_{t+1}(v')\,r(v\mid v')$, where $r$ is the density of $v$ for a forecaster who knows $\veF_{t+1}$ and $v'$. Hence
+\[
+ \ent_{t+1}=\ent_t^++\tfrac12\ln\det(2\pi\mathrm eQ)+\E\ln r(v\mid v').
+\]
+Let $m$, $K$ be the mean and the covariance of $v$ given $\veF_{t+1}$. $K$ is positive definite, since the entropy is finite. Quote the normal density with the mean $m+K\Phi^\top(\Phi K\Phi^\top+Q)^{-1}(v'-\Phi m)$ and the covariance $R=K-K\Phi^\top(\Phi K\Phi^\top+Q)^{-1}\Phi K$. The error of this mean has the covariance $R$ given $\veF_{t+1}$, whatever the law of $v$ is, and $\det R=\det K\det Q/\det(\Phi K\Phi^\top+Q)$. So \eqref{lq:eq:P} gives $\E\ln r(v\mid v')\ge-\frac12\E\ln\det(2\pi\mathrm eR)$, and
+\[
+ \ent_{t+1}-\ent_t^+\ge\E\,\varphi(K),\qquad\varphi(K)=\tfrac12\ln\frac{\det(\Phi K\Phi^\top+Q)}{\det K} .
+\]
+The function $\varphi$ is convex (Lemma~[B\,1.53]), so the right side is at least $\varphi(U_t)$. Also $\ent_{t+1}\le\frac12\ln\det(2\pi\mathrm e(\Phi U_t\Phi^\top+Q))$, by \eqref{lq:eq:P} with a normal quote for $v'$ and concavity. So all $\ent_t$ are finite.
+
+\emph{3. The balance.} Sum over $t\le T-2$:
+\[
+ \sum_{t\le T-2}\varphi(U_t)\le\ent_{T-1}-\ent_0+\sum_{t\le T-2}\tfrac12\ln\det(I+S^{-1}C_t).
+\]
+Since $U_{T-2}$ is at most $T-1$ times the average of the $U_t$, $\ent_{T-1}$ is at most of order $\ln T$. Divide by $T$, use Jensen's inequality on both sides, and let $T\to\infty$: $\varphi(U)\le\frac12\ln\det(I+S^{-1}C)$. As $\varphi$ tends to infinity at singular matrices, $U\succ0$. For the linear rule with one asset let $W=\alpha^2U+s^2$ be the stationary error before the trade. Then $U=W\sigma^2/(\beta^2W+\sigma^2)$ and $C=\beta^2W$, so $1+C/\sigma^2=W/U=\alpha^2+s^2/U$.
+\end{proof}
+
+Step~2 is Lemma~[B\,1.52], the known fact that Gaussian noise is the worst \citep{diggavicover2001}, and its proof there is the same linear forecast. As a bound of causal rate distortion the theorem goes back to \citet{gorbunovpinsker1974}. So no step is new.
+
+\Use It says how much several prices together can tell, for given sizes of the orders, when trades come at separate dates. It is the form to use for simulations and for markets with auctions.
+
+\subsection{What such arguments cannot show}
+
+\begin{definition}[affordability statement]\label{op:def:class}
+An \emph{affordability statement} is a statement that holds in every market in which the noise is independent of what the traders know, the price is the conditional mean given the public record, and every trader recovers in expectation what that trader pays. Nothing is assumed about what traders choose.
+\end{definition}
+
+Everything that is proved with quotes, bets, the size of orders and the bills of the traders is of this kind. To show that a statement does not follow, it is enough to exhibit one such market in which it fails. The \emph{lot of Law~III} is this market: one fact, normal with the variance $\Sigma_0$, is announced after an exponential time with the rate $\nu$. Until then auctions are held at steps of length $\Delta$, with independent normal noise of the variance $\sz^2\Delta$ in each, trading is free, and $\pi_n(\Delta)$ is the profit of each of $n$ insiders who know the fact. In continuous time a sole insider can earn at most $G_{\max}=\sz\sqrt{\Sigma_0/(2\nu)}$. Law~III says that exactly one insider enters if the cost of entry is between $\pi_2(\Delta)$ and $\pi_1(\Delta)$, and that this insider leaves a third of the variance at the announcement, in the limit $\Delta\to0$.
+
+\begin{theorem}[what does not follow]\label{op:thm:three}
+Consider the lot of Law~III with free trading, and an entry cost $k_{\mathrm e}$ for each trader who enters.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{The count.} For no $k_{\mathrm e}\in(\pi_2(\Delta),\pi_1(\Delta))$ does the statement that exactly one insider enters follow from quotes, the size of orders and the bills, even if solvency is required of each trader. If $k_{\mathrm e}\le\frac12\pi_1(\Delta)$, the statement that at most one enters does not follow either.
+\item \emph{The share.} In continuous time, for no $k_{\mathrm e}\in(0,G_{\max})$ does it follow that a sole solvent insider leaves the share $\frac13$ of the initial variance.
+\item \emph{What does follow.} If $k_{\mathrm e}>\frac12\pi_1(\Delta)$ and the number of entrants is deterministic, at most one insider enters.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) The market without entrants satisfies every bound from quotes, from the size of orders and from the bills, and its number of insiders is zero. So ``exactly one'' does not follow for any $k_{\mathrm e}$. If $k_{\mathrm e}\le\frac12\pi_1(\Delta)$, let one profile be that of the sole insider and in the other let two traders with the same knowledge each send half of that order. The total order, the news and the public record have the same joint law, so every fair list, every winning and everything the public learns are the same. The total profit is $\pi_1(\Delta)$ in both, and in the second each trader earns $\frac12\pi_1(\Delta)\ge k_{\mathrm e}$. Two enter. Both examples are in Proposition~[B\,1.93](i). The one without entrants shows only that solvency does not make anybody enter; the informative one is that with two.
+
+(ii) For $\gamma>0$ let $u_t=\sqrt{\gamma\Sigma_0}\,e^{-\gamma t/2}$. As in the proof of Proposition~[B\,1.93](i), a linear profile with a Gaussian value has the error path $V'=-u^2$ and the profit
+\[
+ \sz\int_0^\infty e^{-\nu t}u_t\,dt=\frac{\sz\sqrt{\gamma\Sigma_0}}{\nu+\gamma/2},
+\]
+which is continuous in $\gamma$ and equals $G_{\max}=\sz\sqrt{\Sigma_0/(2\nu)}$ at $\gamma=2\nu$. For $\gamma\ne2\nu$ close to $2\nu$ the profit exceeds $k_{\mathrm e}$, while the share left at the announcement is $\nu/(\nu+\gamma)\ne\frac13$. This is a sole and solvent insider.
+
+(iii) This is Proposition~[B\,1.91], which rests on the batch inequality.
+\end{proof}
+
+Most of this is in \Found\ already (Propositions~[B\,1.93] and~[B\,1.91]). What is kept is part (ii): there the share is shown not to follow at a small cost of entry, here at every cost below $G_{\max}$.
+
+\Use It marks the border of the method. Whoever wants the number of traders, or the share they leave, has to use what traders want, and not only what they can afford.

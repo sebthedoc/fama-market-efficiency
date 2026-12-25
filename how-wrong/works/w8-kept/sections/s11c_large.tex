@@ -1,0 +1,42 @@
+\section{One large corrector}\label{ke:sec:large}
+
+\WIII\ (Section~8) finds that one large corrector whom everybody knows may correct if some truth comes from outside, but leaves a large error. With a weak public signal and high risk it finds several solutions and does not sort them. Here is what computation says with no signal, where positions are paid at the value: which solutions there are, and what is left when trading becomes free. For noise that is never undone, \WIII\ (Section~7) already has a row of that kind. All of it is computed, for linear orders in a steady state, and not proved.
+
+The value wanders with the variance rate $S$, the noise has the strength $\sigma$ and is undone at the rate $\nu$, and positions are paid at the value at the rate $d$. An order costs $x^2/(2T)$, and gains are counted at the market price. The risk is measured by $\mathcal R_1=g\sigma\sqrt S/(\nu+d)$. The public knows that she is there. She knows the value, the public sees the flow of orders only, and the price is its best forecast. Units are such that $S=\sigma=\nu+d=1$.
+
+\begin{numres}[several solutions]\label{ke:num:several}
+At $\mathcal R_1=2$ only an active outcome was found. Above about $2.3$ there are three in which she does no worse than by not trading. At $\mathcal R_1=2.5$, $d=0.001$ and $T=30$ they are
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+outcome & error $V$ & what it is worth to her\\\midrule
+active & 27 & 0.576\\
+nearly silent & 30 & 0.010\\
+between the two & 0.38 & 0.194\\\bottomrule
+\end{tabular}
+\end{center}
+Further solutions of the equations, in which the price falls when she buys, leave her worse off than not trading, so they are not equilibria. It is not claimed that these are all solutions: the search was from random starts.
+\end{numres}
+
+\emph{Where her income comes from.} If $u$ is her hidden position and $e$ the gap, her income before costs is $\E[xe]=\sigma\sqrt S-\nu\,\E[eu]$. In the active outcome $\E[eu]<0$: she is long when the price is too high. So a large part of her pay comes from holding a position that the price follows, and not from correcting. The worth is also fragile. With her orders fixed, the mean of $e^{-2gW}$ over her gains $W$ is infinite in the active outcome at $\mathcal R_1=2$, $2.5$ and $3$, and at $\mathcal R_1=1$ with $d=0.1$.
+
+\begin{numres}[patience, when trading is free]\label{ke:num:patience}
+Let $T\to\infty$. If noise trades are never undone, $\nu=0$, the error goes towards zero at $\mathcal R_1=1$ ($0.0010\,S/d$ at $T=10^6$, falling like one over the root of $T$). At the other values tried it does not:
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$\mathcal R_1$ & 0.1 & 0.2 & 0.4 & 0.6 & 0.8 & 1.5\\\midrule
+error over $S/d$ & 0.024 & 0.019 & 0.011 & 0.005 & 0.001 & 0.008\\\bottomrule
+\end{tabular}
+\end{center}
+This is close to $0.03\,(1-\mathcal R_1)^2$ for $\mathcal R_1$ up to $1$. If noise is undone, more is left. The error in units of $S/(\nu+d)$ settles at
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$d/(\nu+d)$ & 0.9 & 0.5 & 0.1 & 0.01\\\midrule
+$\mathcal R_1=1$ & 0.004 & 0.20 & 2.1 & 9.1\\
+$\mathcal R_1=0.2$ & 0.11 & 0.86 & 3.1 & 10.7\\\bottomrule
+\end{tabular}
+\end{center}
+\end{numres}
+
+In \citet{chauvayanos2008} one informed trader who is in no hurry leaves an error that vanishes when trading becomes ever more frequent. Their result returns in our market only if noise is never undone and $\mathcal R_1=1$, as far as computed. The undoing of noise is one thing that separates the models. It is not the only one, since a small floor remains without it unless $\mathcal R_1=1$. The patience effect itself is theirs.
+
+\Use It belongs to the open question in \WIII\ about one large corrector at high risk, and says how her case differs from the patient monopolist of the literature.

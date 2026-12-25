@@ -1,0 +1,72 @@
+A. check of m: formula against direct search
+(0.2, 0.25, 3, 0.02, 0.5) m -0.00170206 direct -0.00170206
+(0.2, 0.25, 3, 0.02, 0.03) m 0.08133969 direct 0.08133969
+(1.0, 0.25, 3, 0.02, 0.03) m 0.06898875 direct 0.06898875
+(0.1, 0.05, 3, 0.02, 0.2) m 0.00218534 direct 0.00218534
+(0.3, 0.25, 1, 0.02, 0.5) m -0.08596307 direct -0.08596307
+(0.3, 0.25, 0.5, 0.02, 0.5) m -0.10476334 direct -0.10476334
+B. w=.25,g=3,chi=.02,nu=.2: h=0.0866 h/nu=0.433
+la 0 edge 0.433 largest gap inf h/la inf
+   gap [0.1, 0.2, 0.4, 0.699, 0.999, 1.492, 2.489] 
+   fall while open [0.02, 0.04, 0.08, 0.0866, 0.0866, 0.0866, 0.0866] 
+   total fall [0.02, 0.04, 0.08, 0.0866, 0.0866, 0.0866, 0.0866] 
+   position/its value at small gaps [0, 0, 0, 1.0, 1.0, 1.0, 1.0]
+la 0.03 edge 0.387 largest gap inf h/la 2.887
+   gap [0.1, 0.2, 0.4, 0.66, 0.908, 1.295, 2.027] 
+   fall while open [0.02, 0.04, 0.0772, 0.0731, 0.07, 0.0662, 0.0614] 
+   total fall [0.023, 0.046, 0.0892, 0.0929, 0.0972, 0.1051, 0.1222] 
+   position/its value at small gaps [0, 0, 0.976, 0.951, 0.926, 0.89, 0.833]
+la 0.05 edge 0.361 largest gap 12.917 h/la 1.732
+   gap [0.1, 0.2, 0.398, 0.632, 0.848, 1.171, 1.743] 
+   fall while open [0.02, 0.04, 0.071, 0.0646, 0.0598, 0.054, 0.0461] 
+   total fall [0.025, 0.05, 0.0909, 0.0962, 0.1022, 0.1125, 0.1332] 
+   position/its value at small gaps [0, 0, 0.961, 0.924, 0.89, 0.842, 0.769]
+la 0.1 edge 0.307 largest gap 1.735 h/la 0.866
+   gap [0.1, 0.2, 0.385, 0.56, 0.706, 0.899, 1.172] 
+   fall while open [0.02, 0.04, 0.0562, 0.0459, 0.0385, 0.0297, 0.0188] 
+   total fall [0.03, 0.06, 0.0946, 0.1019, 0.1091, 0.1196, 0.136] 
+   position/its value at small gaps [0, 0, 0.929, 0.88, 0.839, 0.787, 0.721]
+la 0.25 edge 0.207 largest gap 0.445 h/la 0.346
+   gap [0.1, 0.2, 0.309, 0.368, 0.401, 0.427, 0.442] 
+   fall while open [0.02, 0.04, 0.0226, 0.0125, 0.0071, 0.0028, 0.0005] 
+   total fall [0.045, 0.09, 0.0997, 0.1044, 0.1072, 0.1096, 0.1109] 
+   position/its value at small gaps [0, 0, 0.885, 0.852, 0.834, 0.819, 0.811]
+la 0.5 edge 0.131 largest gap 0.196 h/la 0.173
+   gap [0.1, 0.168, 0.189, 0.194, 0.195, 0.196, 0.196] 
+   fall while open [0.02, 0.011, 0.0027, 0.0007, 0.0002, 0.0, 0.0] 
+   total fall [0.07, 0.0951, 0.0971, 0.0977, 0.0978, 0.0978, 0.0978] 
+   position/its value at small gaps [0, 0.917, 0.9, 0.896, 0.895, 0.895, 0.895]
+la 1 edge 0.075 largest gap 0.092 h/la 0.087
+   gap [0.087, 0.092, 0.092, 0.092, 0.092, 0.092, 0.092] 
+   fall while open [0.0042, 0.0002, 0.0, 0.0, 0.0, 0.0, 0.0] 
+   total fall [0.0915, 0.092, 0.092, 0.092, 0.092, 0.092, 0.092] 
+   position/its value at small gaps [0.949, 0.944, 0.944, 0.944, 0.944, 0.944, 0.944]
+la 2 edge 0.040 largest gap 0.045 h/la 0.043
+   gap [0.045, 0.045, 0.045, 0.045, 0.045, 0.045, 0.045] 
+   fall while open [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] 
+   total fall [0.0892, 0.0892, 0.0892, 0.0892, 0.0892, 0.0892, 0.0892] 
+   position/its value at small gaps [0.971, 0.971, 0.971, 0.971, 0.971, 0.971, 0.971]
+C. greatest total expected fall over all la with m>=0, in units of h, as function of z=gap*sqrt(chi)/w
+ g 0.5 {0.02: 1.01, 0.05: 1.024, 0.1: 1.047, 0.2: 1.089, 0.4: 1.162, 1: 1.338, 2: 1.562, 5: 2.037}
+ g 1 {0.02: 1.014, 0.05: 1.034, 0.1: 1.067, 0.2: 1.129, 0.4: 1.241, 1: 1.528, 2: 1.928, 5: 2.899}
+ g 2 {0.02: 1.02, 0.05: 1.049, 0.1: 1.096, 0.2: 1.185, 0.4: 1.353, 1: 1.805, 2: 2.486, 5: 4.34}
+ g 3 {0.02: 1.024, 0.05: 1.06, 0.1: 1.118, 0.2: 1.229, 0.4: 1.438, 1: 2.021, 2: 2.929, 5: 5.516}
+ g 5 {0.02: 1.031, 0.05: 1.077, 0.1: 1.152, 0.2: 1.297, 0.4: 1.574, 1: 2.363, 2: 3.638, 5: 7.405}
+ g 10 {0.02: 1.044, 0.05: 1.109, 0.1: 1.215, 0.2: 1.421, 0.4: 1.821, 1: 2.994, 2: 4.943, 5: 10.844}
+   the same over kappa*sigma_total, sigma_total^2=w^2+la e^2
+ g 1 [1.0, 0.999, 0.995, 0.983, 0.951, 0.859, 0.759, 0.625]
+ g 3 [1.0, 0.997, 0.99, 0.971, 0.927, 0.828, 0.748, 0.666]
+ g 5 [0.999, 0.996, 0.986, 0.961, 0.91, 0.812, 0.742, 0.681]
+D. gaps against the limit, chi=.02, g=3: gap, w, h, largest total fall, shortest expected life g/h and with the new limit
+0.3 0.25 h 0.0866 M 0.1035 ratio 1.196 life 3.46 -> 2.90
+0.2 0.1 h 0.0346 M 0.0456 ratio 1.317 life 5.77 -> 4.38
+0.1 0.05 h 0.0173 M 0.0228 ratio 1.317 life 5.77 -> 4.38
+0.3 0.05 h 0.0173 M 0.0325 ratio 1.878 life 17.32 -> 9.22
+1.0 0.25 h 0.0866 M 0.1389 ratio 1.604 life 11.55 -> 7.20
+E. skewness of one-day gains (252 days) and one-year book risk ratio at the largest gap
+w 0.25 la 0.5 largest gap 0.196 daily skew there 2.55, at half of it 0.43 position ratio 0.895
+w 0.25 la 0.1 largest gap 1.735 daily skew there 37.83, at half of it 20.27 position ratio 0.609
+w 0.05 la 0.5 largest gap 0.039 daily skew there 2.55, at half of it 0.43 position ratio 0.895
+w 0.05 la 0.2 largest gap 0.119 daily skew there 13.72, at half of it 3.67 position ratio 0.771
+F. total fall against sqrt(2 g chi (w^2+la e^2)): largest ratio over 20000 random cases (g .2-12, la 0-5, e 0-3, chi .001-.2, w .02-.5)
+  largest 1.000000; smallest total fall over h 1.000000

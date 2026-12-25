@@ -1,0 +1,422 @@
+\section{How much a watched agent can gain from a secret}\label{ke:sec:watched}
+
+Somebody knows a secret and acts on it, and others watch the acts through some noisy channel. What they learn takes the secret away. How much can the agent gain, if the watchers' estimate is as good as it is? For a market with normal noise in continuous time the answer is in \WV, Proposition~3.3: the gain is at most of the order of the square root of the error times the news. This section has the same for other channels: alarms, counts of sales, any signal from which an act can be read without bias. It works in periods first and then lets the periods get short. It says what a channel must be like for the bound to hold, shows by examples what cannot be dropped, and shows that the bound has the right order and, for counts and a secret with two values, the right constant.
+
+The argument is known. \citet{minrusso2023} bound the regret of a learner by the entropy rate of a changing best action, after \citet{russo2016}. What is added is that the error of the watchers stays in the bound, that the secret may react to what is seen, and the form for short periods.
+
+In this section $\sigma$, $\sigma_-$, $\sigma_+$ and $\varsigma$ measure how noisy a channel is, $\nu$ is the rate at which the secret moves, and logarithms are natural.
+
+\subsection{Setting}\label{gs:sec:disc}
+
+Everything lives on one probability space. Logarithms are natural and $0\ln0=0$. Dates are $t=0,1,2,\dots$.
+
+\begin{enumerate}[label=(H\arabic*)]
+\item\label{gs:H1} \emph{Secret.} $\theta_t$ is a random variable with values in a finite set $\mathsf S$ with $n$ elements.
+\item\label{gs:H2} \emph{Public record.} $Y_t$ has values in a standard Borel space. $\mathcal F_0\subset\mathcal F_1\subset\cdots$ are $\sigma$-fields with $\mathcal F_t\vee\sigma(Y_t)\subset\mathcal F_{t+1}$. So $\mathcal F_t$ is what the public knows \emph{before} it sees $Y_t$. The public forgets nothing and may see other things too.
+\item\label{gs:H3} \emph{Worth and fair terms.} $g_t(i)$, $i\in\mathsf S$, are $\mathcal F_t$-measurable with values in $\mathbb R^m$ and $\E|g_t(\theta_t)|^2<\infty$. Write $\hat g_t=\E[g_t(\theta_t)\mid\mathcal F_t]$, $e_t=g_t(\theta_t)-\hat g_t$ and $V_t=\E|e_t|^2$.
+\item\label{gs:H4} \emph{Action and unbiased reading.} $a_t$ is a random vector in $\mathbb R^m$ with $\E|a_t|<\infty$ and $\E|a_t\cdot e_t|<\infty$. There are a jointly measurable $\varphi_t(\omega,y)\in\mathbb R^m$, $\mathcal F_t$-measurable in $\omega$, and a number $s\ge0$ with
+\begin{gather}
+ \E[\varphi_t(Y_t)\mid\mathcal F_t\vee\sigma(\theta_t)]=\E[a_t\mid\mathcal F_t\vee\sigma(\theta_t)],\label{gs:eq:unb}\\
+ \sup_y w\cdot\varphi_t(y)-\inf_y w\cdot\varphi_t(y)\le2s|w|\qquad(w\in\mathbb R^m).\label{gs:eq:osc}
+\end{gather}
+\end{enumerate}
+The gain at date $t$ is $a_t\cdot e_t$. Let
+\[
+ \mathsf H(\theta\mid\mathcal F)=\E\Bigl[-\sum_i\Pp(\theta=i\mid\mathcal F)\ln\Pp(\theta=i\mid\mathcal F)\Bigr],\qquad
+ h_t=\mathsf H\bigl(\theta_{t+1}\mid\mathcal F_{t+1}\vee\sigma(\theta_t)\bigr).
+\]
+
+\begin{note}[what is not assumed]\label{gs:rem:not}
+The information of the agent does not appear. The action may use anything: private coins, the past, the future of the secret. The secret need not be Markov and may react to past actions and signals, to $a_t$ and $Y_t$ included when $\theta_{t+1}$ is formed. If the law of $Y_t$, given $a_t$ and everything else up to date $t$, is $K(a_t,\cdot)$, and $\int\varphi\,dK(a,\cdot)=a$ for every possible $a$, then \eqref{gs:eq:unb} holds. In that case $a_t$ lies in the closed convex hull of the range of $\varphi$, so it is bounded and the two integrability conditions in \ref{gs:H4} hold by themselves. The order within a date matters: $\theta_t$ is fixed, the terms are set from $\mathcal F_t$, the agent acts, $Y_t$ is seen, and only then does the secret move.
+\end{note}
+
+\subsection{The bound by entropy}
+
+\begin{theorem}\label{gs:thm:A}
+Assume \ref{gs:H1} to \ref{gs:H4}. For every $T\ge1$
+\begin{equation}\label{gs:eq:A}
+ \sum_{t=0}^{T-1}\E[a_t\cdot e_t]\ \le\ s\,\sqrt{2\sum_{t=0}^{T-1}V_t\ \Bigl(\mathsf H(\theta_0\mid\mathcal F_0)+\sum_{t=0}^{T-2}h_t\Bigr)} ,
+\end{equation}
+and $h_t\le\mathsf H(\theta_{t+1}\mid\theta_t)$. Hence, if $\frac1T\sum_{t<T}V_t\to V$ and $\limsup\frac1T\sum_{t<T}h_t\le h$,
+\[
+ \limsup_T\frac1T\sum_{t<T}\E[a_t\cdot e_t]\le s\sqrt{2Vh} .
+\]
+If only $\liminf\frac1T\sum_{t<T}V_t=V$ is known, the same holds for the lower limit of the mean gain.
+\end{theorem}
+
+This is an information-ratio bound in which one factor is not thrown away. For short periods Theorem~\ref{gs:thm:B} is the useful one.
+
+\begin{lemma}[one date]\label{gs:lem:one}
+Drop the index $t$. Let $\pi_i=\Pp(\theta=i\mid\mathcal F)$, let $P_i$ be the law of $Y$ given $\mathcal F$ and $\theta=i$ (for $\pi_i>0$) and $\bar P=\sum_i\pi_iP_i$ its law given $\mathcal F$. With $I=\E\sum_i\pi_iD(P_i\|\bar P)$,
+\[
+ \E[a\cdot e]\le s\sqrt{2VI}\qquad\text{and}\qquad I=\mathsf H(\theta\mid\mathcal F)-\mathsf H(\theta\mid\mathcal F\vee\sigma(Y)) .
+\]
+\end{lemma}
+\begin{proof}
+Let $\alpha_i=\E[a\mid\mathcal F,\theta=i]$, $\bar\alpha=\sum_i\pi_i\alpha_i$ and $e_i=g(i)-\hat g$. As $\sum_i\pi_ie_i=0$,
+\[
+ \E[a\cdot e\mid\mathcal F]=\sum_i\pi_i\,\alpha_i\cdot e_i=\sum_i\pi_i(\alpha_i-\bar\alpha)\cdot e_i ,\qquad
+ (\alpha_i-\bar\alpha)\cdot e_i=\int e_i\cdot\varphi\,d(P_i-\bar P),
+\]
+by \eqref{gs:eq:unb}. A function with range of length at most $2s|e_i|$ has integrals under two laws that differ by at most $2s|e_i|$ times their total variation distance $\sup_B|P_i(B)-\bar P(B)|$, and by Pinsker's inequality this distance is at most $\sqrt{D(P_i\|\bar P)/2}$. So each term is at most $s|e_i|\sqrt{2D(P_i\|\bar P)}$. The Cauchy--Schwarz inequality over $i$ with weights $\pi_i$ and then over $\omega$ gives the first claim, since $\E\sum_i\pi_i|e_i|^2=V$. For the second, $\Pp(\theta=i\mid\mathcal F\vee\sigma(Y))=\pi_i\frac{dP_i}{d\bar P}(Y)$ by Bayes' rule. All entropies are at most $\ln n$, so they can be subtracted.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gs:thm:A}]
+Let $\mathcal E_t=\mathsf H(\theta_t\mid\mathcal F_t)$ and let $I_t$ be the $I$ of Lemma~\ref{gs:lem:one} at date $t$. More conditioning lowers entropy, and the entropy of $\theta_{t+1}$ is at most that of the pair $(\theta_t,\theta_{t+1})$. So
+\[
+ \mathcal E_{t+1}\le\mathsf H(\theta_t\mid\mathcal F_{t+1})+h_t\le\mathsf H(\theta_t\mid\mathcal F_t\vee\sigma(Y_t))+h_t=\mathcal E_t-I_t+h_t .
+\]
+Sum over $t\le T-2$ and use $I_{T-1}\le\mathcal E_{T-1}$: $\sum_{t<T}I_t\le\mathcal E_0+\sum_{t\le T-2}h_t$. The lemma and the Cauchy--Schwarz inequality over dates give \eqref{gs:eq:A}. The rest follows on dividing by $T$, along a subsequence for the last claim.
+\end{proof}
+
+\subsection{What cannot be dropped}
+
+In all examples $Y_t$ is binary or $Y_t=a_t$, so $s$ is finite whenever a reading exists.
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{The entropy must not condition on what the agent knows.} Let $\theta_t$ be independent fair bits, all known to the agent at date $0$, $g=\theta$, $a_t=2\theta_t-1$ and $Y_t=a_t$. The gain is $\frac12$ at each date. The entropy of $\theta_{t+1}$ given the agent's information is $0$, and a bound with this entropy would be false. The right value is $h_t=\ln2$, and with $s=1$, $V=\frac14$ the bound is $0.589$.
+\item \emph{The public must remember.} Let $\theta$ be one fair bit that never changes, $a_t=2\theta-1=Y_t$, and let $\mathcal F_t$ be trivial for all $t$, against \ref{gs:H2}. The gain is $\frac12$ for ever and $h=0$.
+\item \emph{Terms must be fair.} With terms $o_t$ that are public but not $\hat g_t$, a constant action earns $a\cdot\E(\hat g_t-o_t)$ with no secret at all.
+\item \emph{A reading must exist.} Let there be three actions $1,2,3$ whose signal laws satisfy $K_2=\frac12(K_1+K_3)$, and one fair bit $\theta$ that never changes. The agent plays $2$ if $\theta=0$, and $1$ or $3$ with equal chance if $\theta=1$. The law of the record does not depend on $\theta$. If the right guess is worth $1$, that is $u(2,0)=u(1,1)=u(3,1)=1$ and $u=0$ otherwise, the gain over fair terms is $\frac12$ for ever, although $h=0$ and the three laws may all be different.
+\end{enumerate}
+
+\Use The theorem is the version of the ceiling in \WV\ for markets or other settings with separate dates and any channel from which an act can be read without bias within a bounded range. The four examples show why the entropy, the memory of the public, the fair terms and the reading are needed.
+
+\subsection{Finitely many actions}
+
+\begin{corollary}\label{gs:cor:fin}
+Assume \ref{gs:H1} and \ref{gs:H2}. Let $b_t$ take values in a finite set $\mathsf A$, let the law of $Y_t$ given $\mathcal F_t$, $\theta_t$ and $b_t$ be $K(b_t,\cdot)$, and let the laws $K(b,\cdot)$, $b\in\mathsf A$, be linearly independent as measures. The agent receives $u(b_t,\theta_t)$ against the fair terms $\hat u_t(b)=\E[u(b,\theta_t)\mid\mathcal F_t]$. Then there are bounded functions $\varphi^b$ with $\int\varphi^b\,dK(b',\cdot)=\mathbf 1_{\{b=b'\}}$, and Theorem~\ref{gs:thm:A} holds for the gain $u(b_t,\theta_t)-\hat u_t(b_t)$ with
+\[
+ V_t=\E\sum_{b\in\mathsf A}\bigl(u(b,\theta_t)-\hat u_t(b)\bigr)^2,\qquad s=\tfrac12\max_{|w|=1}\Bigl(\sup_y\sum_bw_b\varphi^b(y)-\inf_y\sum_bw_b\varphi^b(y)\Bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+The linear functionals $f\mapsto\int f\,dK(b,\cdot)$ on bounded measurable functions are linearly independent, since a measure that integrates every bounded function to zero is zero. Finitely many linearly independent functionals have a dual family, which is $(\varphi^b)$. Take $m=|\mathsf A|$, $a_t=(\mathbf 1_{\{b_t=b\}})_b$ and $g_t(i)=(u(b,i))_b$. Then $a_t\cdot e_t=u(b_t,\theta_t)-\hat u_t(b_t)$, and \ref{gs:H3}, \ref{gs:H4} hold.
+\end{proof}
+
+\Use It gives a condition under which an act that can only be `this or that' can be read from the signals at all, and it replaces the condition of a reading by one on the laws of the signals, which can be checked.
+
+\subsection{The bound by the number of moves}
+
+The entropy $h_t$ of one step is large when steps are short: if the secret moves with probability $\nu\Delta$ in a period of length $\Delta$, then $h_t/\Delta$ is of order $\nu\ln(1/\Delta)$. A shifted entropy removes this. Let $\mathsf D_t=\max_{i,j}|g_t(i)-g_t(j)|\le\mathsf D$ with a constant $\mathsf D$.
+
+A number $\kappa\ge0$ is called a \emph{reading constant} if at every date, for all laws $Q\ll\bar P_t$ that are mixtures of the conditional laws $P_{t,i}$ of $Y_t$ given $\mathcal F_t$ and $\theta_t=i$,
+\begin{equation}\label{gs:eq:kappa}
+ \Bigl|\int w\cdot\varphi_t\,d(Q-\bar P_t)\Bigr|\le|w|\sqrt{2\kappa\,D(Q\|\bar P_t)}\qquad(w\in\mathbb R^m).
+\end{equation}
+
+\begin{lemma}\label{gs:lem:kappa}
+\begin{enumerate}[label=(\alph*)]
+\item If \eqref{gs:eq:osc} holds, $\kappa=s^2$ is a reading constant.
+\item If there are $\mathcal F_t$-measurable $c_t$ with $\int(w\cdot(\varphi_t-c_t))^2dP_{t,i}\le\varsigma^2|w|^2$ for all $i$ and $w$, then $\kappa=\varsigma^2$ is a reading constant. The function $\varphi_t$ need not be bounded.
+\item If $\int\exp(w\cdot(\varphi_t-\int\varphi_td\bar P_t))\,d\bar P_t\le\exp(\kappa_0|w|^2/2)$ for all $w$, then $\kappa=\kappa_0$ is a reading constant.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is Pinsker's inequality as before. (c) For $\eta>0$ the Donsker--Varadhan inequality gives $\eta\int w\cdot\varphi\,d(Q-\bar P)\le D(Q\|\bar P)+\eta^2\kappa_0|w|^2/2$; take the best $\eta$. (b) Let $q,p$ be densities of $Q,\bar P$ with respect to a common measure, $p_r=(1-r)p+rq$ and $f=w\cdot(\varphi-c)$. Taylor's formula for $u\ln u$ gives $D(Q\|\bar P)=\int_0^1(1-r)\int\frac{(q-p)^2}{p_r}\,dr$. The law with density $p_r$ is a mixture of the $P_{t,i}$, so $\int f^2p_r\le\varsigma^2|w|^2$ and
+\[
+ \Bigl(\int f(q-p)\Bigr)^2\le\varsigma^2|w|^2\int\frac{(q-p)^2}{p_r} .
+\]
+Multiply by $1-r$ and integrate over $r$: $\frac12(\int f(q-p))^2\le\varsigma^2|w|^2D(Q\|\bar P)$.
+\end{proof}
+
+\begin{theorem}\label{gs:thm:B}
+Assume \ref{gs:H1} to \ref{gs:H3}, \eqref{gs:eq:unb} with $\E|a_t|<\infty$ and $\E|a_t\cdot e_t|<\infty$, and let $\kappa$ be a reading constant. Let $N_T=\sum_{t=0}^{T-1}\Pp(\theta_{t+1}\ne\theta_t)$ be the expected number of moves of the secret. For all $T\ge1$ and $\delta>0$
+\begin{equation}\label{gs:eq:B}
+ \sum_{t=0}^{T-1}\E[a_t\cdot e_t]\le\sqrt{2\kappa\,\sum_{t=0}^{T-1}\bigl(V_t+\delta\mathsf D^2\bigr)\,\Bigl(N_T\ln\bigl(1+\tfrac n\delta\bigr)+(1+\delta)\ln n\Bigr)} .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\epsilon=\delta/n$ and $\Phi(\pi)=\sum_i(\pi_i+\epsilon)\ln(\pi_i+\epsilon)$ on the probability vectors on $\mathsf S$. $\Phi$ is convex. As $\sum_i(\pi_i+\epsilon)=1+\delta$, its values lie between $(1+\delta)\ln\frac{1+\delta}n$ and $(1+\delta)\ln(1+\delta)$, so they differ by at most $(1+\delta)\ln n$. Let $\pi_t$, $\pi_t'$ be the conditional laws of $\theta_t$ given $\mathcal F_t$ and given $\mathcal F_t\vee\sigma(Y_t)$.
+
+\emph{Learning.} Fix $t$ and drop it. $\pi'_i=\pi_iL_i(Y)$ with $L_i=dP_i/d\bar P$, and $L_i:=1$, $P_i:=\bar P$ if $\pi_i=0$. Let $Q_i=(\pi_iP_i+\epsilon\bar P)/(\pi_i+\epsilon)$. Its density with respect to $\bar P$ is $(\pi_iL_i+\epsilon)/(\pi_i+\epsilon)$, so
+\[
+ J:=\E[\Phi(\pi')-\Phi(\pi)\mid\mathcal F]=\sum_i(\pi_i+\epsilon)D(Q_i\|\bar P).
+\]
+Also $(\pi_i+\epsilon)\int\varphi\,d(Q_i-\bar P)=\pi_i\int\varphi\,d(P_i-\bar P)=\pi_i(\alpha_i-\bar\alpha)$, with the notation of Lemma~\ref{gs:lem:one}. By \eqref{gs:eq:kappa} and the Cauchy--Schwarz inequality
+\[
+ \E[a\cdot e\mid\mathcal F]=\sum_i(\pi_i+\epsilon)\int e_i\cdot\varphi\,d(Q_i-\bar P)\le\sqrt{2\kappa J\sum_i(\pi_i+\epsilon)|e_i|^2}\le\sqrt{2\kappa J\,\bigl(\E[|e|^2\mid\mathcal F]+\delta\mathsf D^2\bigr)} ,
+\]
+since $|e_i|\le\mathsf D$ for every $i$.
+
+\emph{Moves.} Let $\pi''_t$ be the conditional law of $\theta_t$ given $\mathcal F_{t+1}$. By convexity $\E\Phi(\pi''_t)\ge\E\Phi(\pi'_t)$. Let $r_{ij}=\Pp(\theta_t=i,\theta_{t+1}=j\mid\mathcal F_{t+1})$. The tangent of $\Phi$ at $\pi''_t$ gives
+\[
+ \Phi(\pi_{t+1})-\Phi(\pi''_t)\ge\sum_j(\pi_{t+1,j}-\pi''_{t,j})\ln(\pi''_{t,j}+\epsilon)=\sum_{i\ne j}r_{ij}\ln\frac{\pi''_{t,j}+\epsilon}{\pi''_{t,i}+\epsilon}\ge-\ln\Bigl(1+\frac1\epsilon\Bigr)\sum_{i\ne j}r_{ij} .
+\]
+
+\emph{Sum.} With $J_t$ the mean of $J$ at date $t$, $\sum_{t<T}J_t\le\E\Phi(\pi_T)-\E\Phi(\pi_0)+N_T\ln(1+n/\delta)$. The Cauchy--Schwarz inequality over $\omega$ and over dates ends the proof.
+\end{proof}
+
+The move after the last date is never used: if the sum stops after the learning at date $T-1$, the same proof gives \eqref{gs:eq:B} with $N_{T-1}$ in place of $N_T$.
+
+Theorem~\ref{gs:thm:A} is sharper when the secret moves often or in a way the public can foresee. Theorem~\ref{gs:thm:B} is the one that survives short periods. In both the secret may react to the record.
+
+\Use This is the form of the ceiling that counts how often the secret moves. The case of normal noise in continuous time is \WV, Proposition~3.3(ii).
+
+\subsection{Upper bound: every channel with a reading of finite cost}
+
+Let periods have length $\Delta$. In one period the agent gains $\Delta\,a_t\cdot e_t$, so $a_t$ is a rate, and $\mathcal F_t$, $\theta_t$, $Y_t$, $g_t$ are as before. For a horizon $H=T\Delta$ put
+\[
+ \Pi_H=\frac1T\sum_{t<T}\E[a_t\cdot e_t],\qquad V_H=\frac1T\sum_{t<T}V_t,\qquad \nu_H=\frac1H\sum_{t<T}\Pp(\theta_{t+1}\ne\theta_t).
+\]
+$\nu_H$ is the mean number of moves of the secret per unit of time.
+
+\begin{theorem}[short periods]\label{gs:thm:hf}
+Let the assumptions of Theorem~\ref{gs:thm:B} hold with a reading constant $\kappa\le\sigma^2/\Delta$. Then for all $\delta>0$
+\begin{equation}\label{gs:eq:hf}
+ \Pi_H\le\sigma\sqrt{2\,(V_H+\delta\mathsf D^2)\Bigl(\nu_H\ln\bigl(1+\tfrac n\delta\bigr)+\frac{(1+\delta)\ln n}H\Bigr)} .
+\end{equation}
+The length $\Delta$ does not appear. If along horizons $H\to\infty$ $V_H\to V=u\mathsf D^2>0$ and $\limsup\nu_H\le\nu$, then with $\ell=\max(1,\ln\frac1u)$
+\begin{equation}\label{gs:eq:hfsimple}
+ \limsup\Pi_H\le\sigma\sqrt{2\nu V\Bigl(1+\frac1\ell\Bigr)\ln\Bigl(1+\frac{n\ell}u\Bigr)}=(1+o(1))\,\sigma\sqrt{2\nu V\ln(1/V)}\qquad(V\to0),
+\end{equation}
+and if $V=0$ the gain is at most zero. The condition on $\kappa$ holds in these cases, for scalar actions $|a|\le M$:
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Gaussian}, $Y=a\Delta+\varsigma\sqrt\Delta\,N(0,1)$: $\sigma^2=\varsigma^2+M^2\Delta$.
+\item \emph{Poisson}, $Y$ a count with mean $(\alpha+a)\Delta$, $M\le\alpha$: $\sigma^2=\alpha+M+M^2\Delta$.
+\item \emph{Any channel} in which, given $a$, $\mathcal F_t$ and $\theta_t$, some statistic $\varphi(Y)$ has mean $a$ and variance at most $\varsigma^2/\Delta$: $\sigma^2=\varsigma^2+M^2\Delta$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Divide \eqref{gs:eq:B} by $T$ and use $2\kappa/T\le2\sigma^2/H$. This is \eqref{gs:eq:hf}. Take $\delta=u/\ell$ for \eqref{gs:eq:hfsimple}, and $\delta\to0$ if $V=0$, since $\delta\ln(1+n/\delta)\to0$. (c) is Lemma~\ref{gs:lem:kappa}(b) with $c=0$: the second moment is at most $\varsigma^2/\Delta+M^2$. (b) is a case of (c) with $\varphi=Y/\Delta-\alpha$. (a) Given $\mathcal F_t$, $Y/\Delta$ is the sum of $a$, whose range has length at most $2M$, and of independent normal noise with variance $\varsigma^2/\Delta$. By Hoeffding's lemma Lemma~\ref{gs:lem:kappa}(c) holds with $\kappa_0=\varsigma^2/\Delta+M^2$.
+\end{proof}
+
+No blocks are needed, and nothing is assumed about how the secret moves apart from the number of its moves. In particular the secret need not be Markov, so $\theta$ may be the worth $g$ itself whenever the worth takes finitely many values. The secret may react to the record at once.
+
+Entropy bounds that survive short periods are known for a secret that never changes: \citet{faingold2020} obtains payoff bounds in reputation games when the length of a period and the discount rate tend to zero, in terms of the relative entropy per unit of time, for Poisson and Gaussian signals among others. What the present bound has besides is the renewal of the secret, the factor $V$ and an explicit rate, not the absence of $\Delta$.
+
+\Use It shows that the ceiling does not depend on the clock of the market, and it covers counts, for instance a public number of sales. In continuous time with normal noise the same bound is \WV, Proposition~3.3(ii). There the secret may also react to the noise and to the flow.
+
+\subsection{The order is right, for every channel with bounded information cost}
+
+Let $\theta$ have two states, let $g$ differ by $\mathsf D>0$ between them, and let $\theta$ change with probability $\nu\Delta$ in each period, independently of the past and of the signals. Rates $a\in[-M,M]$ are allowed, and the law of $Y_t$ given everything up to date $t$ is $K(a_t,\cdot)$. Suppose
+\begin{equation}\label{gs:eq:cost}
+ \int\Bigl(\frac{dK(a,\cdot)}{dK(0,\cdot)}\Bigr)^2dK(0,\cdot)\le e^{a^2\Delta/\sigma_-^2}\qquad(|a|\le M).
+\end{equation}
+For the Gaussian channel this is an equality with $\sigma_-=\varsigma$, and for the Poisson channel with $\sigma_-^2=\alpha$.
+
+\begin{theorem}\label{gs:thm:match}
+Let $T_0\ge2$ be a number of periods, $\tau=T_0\Delta$ and $q=\nu\tau\le\frac1{16}$. Let the public see the signals and be told $\theta$ at the dates $0,T_0,2T_0,\dots$ The agent plays $0$ while $\theta$ equals the last announced state, and otherwise the rate $m$ in the direction of the change of $g$, with
+\[
+ m=\min\Bigl\{M,\ \sigma_-\sqrt{\tfrac1{2\tau}\ln\tfrac1q}\Bigr\}.
+\]
+Then the long-run error and gain satisfy, with $\bar q=\frac{T_0-1}{2T_0}q$,
+\[
+ (1-q-\sqrt q)\,\bar q\,\mathsf D^2\le V\le\bar q\,\mathsf D^2,\qquad \Pi\ge(1-q-\sqrt q)\,m\,\bar q\,\mathsf D .
+\]
+\end{theorem}
+
+\begin{proof}
+Look at one block, start its clock at $0$, and condition on the announced state $i$. Let $j$ be the other state, $q_r=\Pp(\theta_r=j)=\frac12(1-(1-2\nu\Delta)^r)$ and $p_r$ the public probability of $\theta_r=j$ before $Y_r$ is seen. In period $r$ the mean of $a\cdot e$ is $m\mathsf D\,\E[\mathbf 1_{\{\theta_r=j\}}(1-p_r)]=m\mathsf D(q_r-\E p_r^2)$, and the mean of $|e|^2$ is $\mathsf D^2(q_r-\E p_r^2)$.
+
+Let $R_0$ be the law of the first $r$ signals if all actions are $0$, $R$ their true law and $R_j$ their law given $\theta_r=j$. $R_j$ is a mixture, over the paths of $\theta$, of laws $R_w$ in which the actions are a fixed sequence $w$ of zeros and $\pm m$. By \eqref{gs:eq:cost}, $\int(dR_w/dR_0)^2dR_0\le e^{m^2\tau/\sigma_-^2}\le q^{-1/2}$, and by convexity the same holds for $R_j$. With probability at least $1-q$ there is no change up to $r$, so $R\ge(1-q)R_0$. As $p_r=q_r\,dR_j/dR$ and $q_r\le q$,
+\[
+ \E p_r^2=q_r^2\int\Bigl(\frac{dR_j}{dR}\Bigr)^2dR\le\frac{q_r^2}{1-q}q^{-1/2}\le\frac{\sqrt q}{1-q}\,q_r .
+\]
+By Bonferroni's inequality $r\nu\Delta(1-q)\le q_r\le r\nu\Delta$. So $q_r-\E p_r^2\ge r\nu\Delta(1-q-\sqrt q)$, and the mean of $r\nu\Delta$ over $r=0,\dots,T_0-1$ is $\bar q$.
+\end{proof}
+
+\begin{corollary}[exact order]\label{gs:cor:order}
+In this setting let the channel also have a reading constant at most $\sigma_+^2/\Delta$. Let $\Pi_*(V)$ be the largest long-run gain over all strategies and all public filtrations that contain the signals and are such that, given $\mathcal F_t$, $\theta_t$ and $a_t$, the law of $Y_t$ is still $K(a_t,\cdot)$, with long-run error at most $V=u\mathsf D^2$. There are absolute constants $c,C,u_0>0$ such that for $\nu\Delta\le cu$ and $u\le u_0$
+\[
+ c\,\min\Bigl\{\frac{MV}{\mathsf D},\ \sigma_-\sqrt{\nu V\ln\tfrac1u}\Bigr\}\ \le\ \Pi_*(V)\ \le\ C\,\min\Bigl\{\frac{MV}{\mathsf D},\ \sigma_+\sqrt{\nu V\ln\tfrac1u}\Bigr\}.
+\]
+The order is exact when $\sigma_+/\sigma_-$ is bounded. For the Poisson channel with $M\le\alpha/2$ and $\alpha\Delta\le1$ both sides have the order $\min\{MV/\mathsf D,\sqrt{\alpha\nu V\ln(1/u)}\}$.
+\end{corollary}
+
+\begin{proof}
+\emph{Above.} The second term is Theorem~\ref{gs:thm:hf}: the function of $V$ in \eqref{gs:eq:hfsimple} increases up to a constant for $u\le u_0$. For the first, given $\mathcal F_t$ the mean gain is the covariance of $a_t$ with a variable of two values, $\mathsf D\,\pi(1-\pi)(\alpha_1-\alpha_2)\le2M\mathsf D\,\pi(1-\pi)$, and $\E|e|^2=\mathsf D^2\pi(1-\pi)$. \emph{Below.} Choose $T_0=\lfloor2u/(\nu\Delta)\rfloor$, so $q\le2u$, $q\ge u$ and $V\le u\mathsf D^2$ in Theorem~\ref{gs:thm:match}. Its gain is at least $\frac18mu\mathsf D$ for small $u_0$ and $T_0\ge2$, and $\sigma_-\sqrt{\ln(1/q)/(2\tau)}\,u\mathsf D\ge c\,\sigma_-\sqrt{\nu u\ln(1/u)}\,\mathsf D$. For the Poisson channel $\sigma_+^2=\alpha+M+M^2\Delta\le2\alpha$.
+\end{proof}
+
+\begin{note}[the two conditions face each other]
+A reading with variance $\varsigma^2/\Delta$ under $K(0,\cdot)$ forces $\int(dK(a,\cdot)/dK(0,\cdot))^2dK(0,\cdot)\ge1+a^2\Delta/\varsigma^2$, by the Cauchy--Schwarz inequality. So the upper bound asks that an action can be read at a cost of order $1/\Delta$, and the lower bound asks that it does not reveal more than that. A channel that meets both with $\sigma_+$ and $\sigma_-$ of the same order has the same law as Gaussian noise, up to constants. The announcements are used only to keep the strategy simple. For a public that sees the signals alone see Section~\ref{gs:sec:sig}.
+\end{note}
+
+\Use An upper bound may be far from what can be reached. This shows that ours is not, for a secret with two states, a public that may be told things, and any channel whose signals neither hide an act too well nor give it away.
+
+\subsection{What fails: rare events and unbounded intensity}
+
+\begin{proposition}\label{gs:prop:burst}
+Let the public see a counting process with intensity $\alpha+a_t$ in continuous time, where $a_t\ge0$ is not bounded. Let $\theta$ be a symmetric chain with states $0,1$ that changes at rate $\nu$, let $g=\mathsf D\theta$, and let the agent gain at the rate $a_te_t$. For every $\eta>0$ there are a public filtration that contains the counts and a strategy with $V\le\eta$ and long-run gain at least $(1-\eta)\nu\mathsf D/2$.
+\end{proposition}
+
+\begin{proof}
+The public is told $\theta$ at the times $k\tau$. After the announcement $\theta=1$ the agent does nothing in the block. After the announcement $\theta=0$ she uses the intensity $a=m$ from the first change in the block until the first count after it, or until the block ends or the state changes back. Then $V\le\mathsf D^2\nu\tau$. The gain rate $m(\mathsf D-\hat g)$ in the burst is never negative. While the block has had no count, the public probability of the state $1$ is at most $\nu\tau/(1-\nu\tau)$, because having no count has its largest probability on paths without a change, and these have probability at least $1-\nu\tau$. A background count or a second change within the block has a probability of at most $(\alpha+\nu)\tau$. The expected integral of $a$ over the burst is the probability that the burst ends with a count caused by $a$, which tends to $1$ as $m\to\infty$ if the change comes before the end of the block. So a first change from an announced $0$ earns at least $\mathsf D(1-\frac{\nu\tau}{1-\nu\tau})(1-(\alpha+\nu)\tau)-o(1)$ as $m\to\infty$. The state $0$ is announced half of the time in the long run, and then a block has a change with probability $\nu\tau(1-O(\nu\tau))$. Let $m\to\infty$ and then $\tau\to0$.
+\end{proof}
+
+Here the action can be read without bias, by the count minus $\alpha\tau$. What is missing is a bound on the variance of the reading. So a reading with variance of order $1/\Delta$ is not a technical condition. If one act can be done at once and leaves only one count, each change of the secret can be used once before anybody could know, however accurate the public is on average. With normal noise this cannot happen: the bound in \WV, Proposition~3.3(ii), has no limit on the actions.
+
+\Use It is the warning that belongs to the ceiling: with single, countable events a cap on the rate of acting is needed, and for the flow with normal noise it is not.
+
+\subsection{A public that sees the signals alone}\label{gs:sec:sig}
+
+In this section $\theta$ is a symmetric chain with states $0,1$, $g=g_0+\mathsf D\theta$, and $\theta$ moves independently of the noise and of all actions. Write $u=V/\mathsf D^2$ and $\mathsf h(p)=-p\ln p-(1-p)\ln(1-p)$. The question is how much an agent can earn when the public has nothing but the signals.
+
+The error that signals alone leave is largely known. For observation laws that stay fixed the small-rate error is known \citep{khasminskii1996filtering,golubev2000filtering}. We give it uniformly in the channel, and use it to show that the upper bound on gains is attained in order. The strategy is very simple.
+
+\begin{definition}
+The \emph{two-level rule} with levels $a_0<a_1$ plays $a_1$ while $\theta=1$ and $a_0$ while $\theta=0$. Let $m=a_1-a_0$.
+\end{definition}
+
+For every public filtration its gain is a multiple of its error: with $\pi=\Pp(\theta=1\mid\mathcal F)$,
+\begin{equation}\label{gs:eq:exactgain}
+ \E[a\,e\mid\mathcal F]=m\,\mathsf D\,\pi(1-\pi)=\frac m{\mathsf D}\,\E[e^2\mid\mathcal F],\qquad\text{so}\quad \Pi_H=\frac{m}{\mathsf D}V_H .
+\end{equation}
+So an upper bound for the gain is an upper bound for the error of this rule, and what the public must learn gives a lower bound. Together they fix the error, with no analysis of the filter.
+
+\subsubsection*{General channels in short periods}
+
+$\theta$ changes with probability $\nu\Delta$ per period, the law of $Y_t$ given everything up to date $t$ is $K(a_t,\cdot)$, and $\mathcal F_t=\sigma(\theta_0,Y_0,\dots,Y_{t-1})$. For a pair of levels write $K_i=K(a_i,\cdot)$, $K_p=pK_1+(1-p)K_0$, and suppose that there are $\sigma_-,\sigma_+>0$ such that $\sigma_+^2/\Delta$ is a reading constant for the rule and
+\begin{equation}\label{gs:eq:infocost}
+ p\,D(K_1\|K_p)+(1-p)\,D(K_0\|K_p)\le p(1-p)\,\frac{m^2\Delta}{2\sigma_-^2}\qquad(0<p<1).
+\end{equation}
+
+\begin{lemma}\label{gs:lem:cost}
+\eqref{gs:eq:infocost} holds
+\begin{enumerate}[label=(\alph*)]
+\item for the Gaussian channel with $\sigma_-=\varsigma$;
+\item for counts with mean $(\alpha+a)\Delta$, with $\sigma_-^2=\alpha+a_0$;
+\item for every channel with $\max\{D(K_1\|K_0),D(K_0\|K_1)\}\le m^2\Delta/(4\sigma_-^2)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The left side $J$ is the information of $Y$ about a state with prior $p$, and for every law $Q$ it is at most $pD(K_1\|Q)+(1-p)D(K_0\|Q)$. (a) Take $Q$ normal with the mean $(pa_1+(1-p)a_0)\Delta$. (c) Take $Q=K_0$ and $Q=K_1$: $J\le\min\{p,1-p\}\max\{\cdot\}$ and $\min\{p,1-p\}\le2p(1-p)$. (b) Let the count be that of a Poisson process on $[0,\Delta]$ with intensity $\lambda_i=\alpha+a_i$. The information grows at the rate $\E[p_s\phi(\lambda_1)+(1-p_s)\phi(\lambda_0)-\phi(\bar\lambda_s)]$ with $\phi(x)=x\ln x$, the posterior $p_s$ and $\bar\lambda_s=p_s\lambda_1+(1-p_s)\lambda_0$. As $\phi''\le1/\lambda_0$ on $[\lambda_0,\lambda_1]$, this is at most $\E[p_s(1-p_s)]m^2/(2\lambda_0)$, and $\E[p_s(1-p_s)]\le p(1-p)$.
+\end{proof}
+
+\begin{theorem}\label{gs:thm:sig}
+There is a function $\omega$ with $\omega(u)\to0$ as $u\to0$, that depends on nothing else, such that every limit point $u$ of $V_H/\mathsf D^2$ with $u\le\frac1{10}$, where $\nu\Delta\le\frac12$, satisfies
+\begin{equation}\label{gs:eq:pin}
+ (1-\omega(u))\,\frac{2\sigma_-^2\,\nu}{m^2}\ \le\ \frac u{\ln(1/u)}\ \le\ (1+\omega(u))\,\frac{2\sigma_+^2\,\nu}{m^2} .
+\end{equation}
+Along the same horizons the gain tends to $mu\mathsf D\ge(1-\omega(u))\,\sigma_-\sqrt{2\nu V\ln(1/u)}$. If $m^2/(\sigma_+^2\nu)\to\infty$ then $u\to0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Right.} By \eqref{gs:eq:exactgain} and \eqref{gs:eq:hfsimple}, $mu\mathsf D\le\sigma_+\mathsf D\sqrt{2\nu u(1+\frac1\ell)\ln(1+\frac{2\ell}u)}$. Square and divide. This inequality holds for all $u$, and it forces $u\to0$ if $m^2/(\sigma_+^2\nu)\to\infty$.
+
+\emph{Left.} Let $L=\ln(1/u)$, let $k$ be the least integer with $k\nu\Delta\ge u\sqrt L$, and $\tau=k\Delta$. At every date $t\ge1$ the last possible move gives $\pi(1-\pi)\ge\nu\Delta(1-\nu\Delta)$, so $u\ge\nu\Delta(1-\nu\Delta)$ and $\nu\Delta\le1.2\,u$. Hence $\nu\tau=(1+O(L^{-1/2}))u\sqrt L$. Look at a block of $k$ periods from $t$ to $t'$. Given $\mathcal F_t$, the signals of the block depend on the path of $\theta$, and by the chain rule their information about this path is the sum of the informations $I_r$ of $Y_r$ about $\theta_r$ given $\mathcal F_r$. So
+\[
+ \sum_{r=t}^{t'-1}I_r\ \ge\ I(\theta_{t'};\mathcal F_{t'}\mid\mathcal F_t)=\mathsf H(\theta_{t'}\mid\mathcal F_t)-\mathsf H(\theta_{t'}\mid\mathcal F_{t'})\ \ge\ \mathsf h(p_\tau)-\E\,\mathsf h(\pi_{t'}),
+\]
+with $p_\tau=\frac12(1-(1-2\nu\Delta)^k)\in[\nu\tau(1-\nu\tau),\nu\tau]$. The entropy $\mathsf h(\pi)$ is a concave increasing function $G$ of $\pi(1-\pi)$, because its derivative with respect to $\pi(1-\pi)$ is $\frac1{1-2\pi}\ln\frac{1-\pi}\pi$, which decreases in $\pi<\frac12$. Also $G(w)=w\ln(1/w)+O(w)$. Average over all blocks and over the $k$ positions of their starts. Per unit of time the information is at most $um^2/(2\sigma_-^2)$ in the limit, by \eqref{gs:eq:infocost}, and at least
+\[
+ \frac{p_\tau\ln(1/p_\tau)-G(u)}\tau\ \ge\ \nu(1-\nu\tau)\ln\frac1{\nu\tau}-\nu\,\frac{uL+O(u)}{u\sqrt L}(1+o(1))=\nu L\,(1-O(L^{-1/2}\,)) ,
+\]
+since $\ln\frac1{\nu\tau}=L-\frac12\ln L+o(1)$. This is the left inequality. Insert it in $mu\mathsf D$.
+\end{proof}
+
+\begin{corollary}[matching order without announcements]\label{gs:cor:sig}
+Let \eqref{gs:eq:infocost} hold for all pairs of levels in $[-M,M]$ with one $\sigma_-$, and let $\sigma_+^2/\Delta$ be a reading constant for every strategy with rates in $[-M,M]$. Let $\Pi_*^{\rm sig}(V)$ be the largest gain at error at most $V=u\mathsf D^2$ of a public that sees $\theta_0$ and the signals alone. As $u\to0$, with $\sigma_+/\sigma_-$ bounded and $4M^2\ge(1+\epsilon)\,2\sigma_+^2\nu\ln(1/u)/u$ for a fixed $\epsilon>0$,
+\[
+ (1-o(1))\,\frac{\sigma_-^2}{\sigma_+}\sqrt{2\nu V\ln\tfrac1u}\ \le\ \Pi_*^{\rm sig}(V)\ \le\ (1+o(1))\,\sigma_+\sqrt{2\nu V\ln\tfrac1u} .
+\]
+\end{corollary}
+\begin{proof}
+Above: Theorem~\ref{gs:thm:hf}. Below: take levels with $m^2=(1+\eta)2\sigma_+^2\nu\ln(1/u)/u$, $\eta\to0$ slowly. As $w/\ln(1/w)$ increases, the right side of \eqref{gs:eq:pin} shows that the error $u'$ of the rule is at most $u$, and the left side that $u'\ge(1-o(1))(\sigma_-/\sigma_+)^2u$. The gain is $mu'\mathsf D$.
+\end{proof}
+
+\begin{note}[fixed laws, and the exact constant for counts]\label{gs:rem:golubev}
+Keep $\Delta$, the levels and the laws $K_0,K_1$ fixed and let only $\nu\to0$. Then \citet[Theorem~1]{golubev2000filtering} gives the error exactly to leading order, under a moment condition on the log-likelihood ratio that holds for Gaussian noise and for counts:
+\[
+ u=(1+o(1))\,\frac12\Bigl(\frac1{I_{10}}+\frac1{I_{01}}\Bigr)\nu\ln\frac1\nu,\qquad I_{ij}=\frac{D(K_i\|K_j)}\Delta .
+\]
+With \eqref{gs:eq:exactgain} the gain of the two-level rule is then $mu\mathsf D$ with this $u$. For counts $I_{ij}=\lambda_i\ln(\lambda_i/\lambda_j)-\lambda_i+\lambda_j$, $\lambda_i=\alpha+a_i$. As $2\lambda_0\le m^2/I_{ij}\le2\lambda_1$, this lies between the two sides of \eqref{gs:eq:pin}, with $\sigma_-^2=\lambda_0$ and $\sigma_+^2=\lambda_1$ as in short periods. Theorem~\ref{gs:thm:sig} is needed where that result does not reach: periods that shrink and levels that move together as the error falls, as in Theorem~\ref{gs:thm:sharp}, and inequalities at a positive $\nu$.
+\end{note}
+
+So the announcements of Theorem~\ref{gs:thm:match} are not needed. For normal noise in continuous time and two states this is known from the book, with the exact constant ([B\,4.186] and [B\,7.5]). The condition on $M$ cannot be dropped, as the next statement shows.
+
+\begin{proposition}[a floor for the signals alone]\label{gs:prop:floor}
+Let the channel be the Poisson one in continuous time, $|a|\le M<\alpha$, let $\theta$ be a Markov chain in the filtration $\mathcal G$ of the agent, and let the public see $\theta_0$ and the counts alone. Then for every strategy each limit point $u\le\frac1{10}$ of $V_H/\mathsf D^2$ satisfies $\displaystyle\frac u{\ln(1/u)}\ge(1-\omega(u))\,\frac{(\alpha-M)\,\nu}{2M^2}$. In particular $V_H$ cannot tend to $0$.
+\end{proposition}
+\begin{proof}
+The information about $\theta_r$ that the counts bring at time $r$ has the rate $\E[\pi\phi(\lambda_1)+(1-\pi)\phi(\lambda_0)-\phi(\bar\lambda)]$, where $\lambda_i$ is the mean intensity given $\mathcal F_r$ and $\theta_r=i$. It is at most $\E[\pi(1-\pi)](2M)^2/(2(\alpha-M))$. By the Markov property in $\mathcal G$, given $\mathcal F_r$ and $\theta_r$ the later path of $\theta$ is independent of the counts up to $r$ and of the next count, so the information about $\theta_{t'}$ is at most that about $\theta_r$. The rest is as in Theorem~\ref{gs:thm:sig}. If $V_H\to0$ along some horizons, the block inequality with a fixed $\tau$ gives $0\ge\mathsf h(p_\tau)$, a contradiction.
+\end{proof}
+
+\Use Corollary~\ref{gs:cor:sig} says that the public need not be told anything for the ceiling to be reached in order. Proposition~\ref{gs:prop:floor} says what bounded acts and counts can never do when the public sees nothing but the counts: keep the error as small as one likes. A search by topic found the error of such rules for fixed laws (the two works cited above), but not the floor.
+
+\subsubsection*{The sharp constant for counts}
+
+\begin{theorem}[counts in continuous time]\label{gs:thm:count}
+Let $N$ be a counting process with $\mathcal G$-intensity $\alpha+a_t$, $|a_t|\le M\le\alpha$, $a$ $\mathcal G$-predictable. Let $\theta$ be $\mathcal G$-adapted, right-continuous, with values in a set of $n$ elements and a finite expected number of jumps, none of them at a time of a count. Let $\mathcal F^N_t\subset\mathcal F_t\subset\mathcal G_t$, and let $g_t(i)$, $\mathsf D$, $V_H$ and $N_H$ be as in Theorem~\ref{gs:thm:B}, with integrals over $[0,H]$ in place of sums and with $N_H$ for the expected number of jumps up to $H$: $g_t(i)$ is $\mathcal F$-predictable, $|g_t(i)-g_t(j)|\le\mathsf D$, $e=g_t(\theta_t)-\E[g_t(\theta_t)\mid\mathcal F_t]$ and $V_H=\frac1H\E\int_0^He^2dt$. Then for all $\delta>0$
+\[
+ \frac1H\E\int_0^Ha\,e\,dt\le\sqrt{2(\alpha+M)\,(V_H+\delta\mathsf D^2)\,\frac{N_H\ln(1+n/\delta)+(1+\delta)\ln n}H} .
+\]
+\end{theorem}
+\begin{proof}
+Let $\lambda_i(t)$ be the mean of $\alpha+a_t$ given $\mathcal F_{t-}$ and $\theta_{t-}=i$, $\bar\lambda=\sum_i\pi_i\lambda_i$, $\epsilon=\delta/n$ and $\Phi$ as before. $\mathbf 1_{\{\theta=i\}}$ and $N$ have no common jumps. So, by integration by parts for $\mathbf 1_{\{\theta=i\}}N$ and projection on $\mathcal F$, the $\mathcal F$-martingale part of $\pi_i$ has the predictable covariation $\pi_i(\lambda_i-\bar\lambda)\,dt$ with $N-\int\bar\lambda$. This says that the mean of $\pi_i$ after a count, given $\mathcal F_{t-}$ and a count at $t$, is $\pi_i\lambda_i/\bar\lambda$. Outside the counts the compensated drift is $-\pi_i(\lambda_i-\bar\lambda)$. By convexity, further information and other jumps only add to $\E\Phi$. Besides the moves, $\E\Phi(\pi)$ therefore grows at least at the mean rate of
+\[
+ j=\bar\lambda\Bigl[\Phi\Bigl(\Bigl(\frac{\pi_i\lambda_i}{\bar\lambda}\Bigr)_i\Bigr)-\Phi(\pi)\Bigr]-\sum_i\pi_i(\lambda_i-\bar\lambda)\ln(\pi_i+\epsilon)=\sum_i(\pi_i+\epsilon)\,\mathsf k(\mu_i,\bar\lambda),\qquad \mu_i=\frac{\pi_i\lambda_i+\epsilon\bar\lambda}{\pi_i+\epsilon},
+\]
+with $\mathsf k(\mu,\lambda)=\mu\ln\frac\mu\lambda-\mu+\lambda$; the last step uses $\sum_i(\pi_i+\epsilon)(\mu_i-\bar\lambda)=0$. All $\mu_i$ and $\bar\lambda$ are at most $\alpha+M$, so $\mathsf k(\mu_i,\bar\lambda)\ge(\mu_i-\bar\lambda)^2/(2(\alpha+M))$ by Taylor's formula. The moves are bounded as before. The mean gain given $\mathcal F$ is
+\[
+ \sum_i\pi_i(\lambda_i-\bar\lambda)e_i=\sum_i(\pi_i+\epsilon)(\mu_i-\bar\lambda)e_i\le\sqrt{2(\alpha+M)\,j\,(\E[e^2\mid\mathcal F]+\delta\mathsf D^2)} .
+\]
+Use the Cauchy--Schwarz inequality over time.
+\end{proof}
+
+\begin{theorem}[sharp constant]\label{gs:thm:sharp}
+Let $\theta$ be the symmetric chain with two states and rate $\nu$, and let the public see a counting process with intensity $\alpha+a_t$, $|a_t|\le M\le\alpha$. Let $\Pi_*(V)$ be the largest long-run gain at error at most $V=u\mathsf D^2$, over all strategies and public filtrations as in Theorem~\ref{gs:thm:count}. If $u\to0$ while $M^2u/((\alpha+M)\,\nu\ln\frac1u)\to\infty$, then
+\begin{equation}\label{gs:eq:sharpP}
+ \Pi_*(V)=(1+o(1))\sqrt{2(\alpha+M)\,\nu V\ln\tfrac1u}\, .
+\end{equation}
+The two-level rule with $a_1=M$, $a_0=M-m$, $m=(1+o(1))\sqrt{2(\alpha+M)\nu\ln(1/u)/u}$ attains it, and the public needs to see the counts alone. If instead $\alpha$, $M$, $\nu$ are fixed and $V$ is at most the error $V_M>0$ of the two-level rule with levels $\pm M$, then $\Pi_*(V)=2MV/\mathsf D$ exactly.
+\end{theorem}
+\begin{proof}
+\emph{First claim.} The upper bound is Theorem~\ref{gs:thm:count} with $\delta=u/\ln\frac1u$. For the rule, Theorem~\ref{gs:thm:sig} holds in continuous time with the same proof, the information rate at time $r$ being at most $\E[\pi_r(1-\pi_r)]m^2/(2(\alpha+M-m))$. So $\sigma_+^2=\alpha+M$ and $\sigma_-^2=\alpha+M-m$. By assumption $m=o(M)$, so $m\le2M$ and $\sigma_-/\sigma_+\to1$. Now use Corollary~\ref{gs:cor:sig}.
+
+\emph{Second claim.} Given $\mathcal F$, the gain is $\mathsf D\,\pi(1-\pi)(\alpha_1-\alpha_0)\le2M\mathsf D\,\pi(1-\pi)$, with equality for the levels $\pm M$. So $\Pi\le2MV/\mathsf D$. Let long stretches of time in which $\theta$ is announced continuously alternate with stretches without announcements. The mean error can then be made equal to any $V\le V_M$, and \eqref{gs:eq:exactgain} holds throughout.
+\end{proof}
+
+\emph{Reading.} At very small error the bounded actions bind, and the gain is proportional to $V$. The information bound rules at values of $u=V/\mathsf D^2$ that are small but large compared with $((\alpha+M)/M^2)\,\nu\ln(1/u)$. There the constant is that of Gaussian noise with the variance rate $\alpha+M$, not $\alpha$: the agent does best to act at the largest intensity in one state and slightly below it in the other, since a given difference is hardest to see where the count is largest. The common part of the action is public and earns nothing. With a charge on $|a|$ it would cost $\varkappa M$ per unit of time, so \eqref{gs:eq:sharpP} is a result without a charge. For general channels Corollary~\ref{gs:cor:sig} has the sharp constant whenever $\sigma_+/\sigma_-\to1$. The lower bound rests on the error of the two-level rule, whose leading term for fixed laws is that of \citet{golubev2000filtering}. Related limits are known for covert communication over Poisson channels \citep{wang2021poisson}; we are not aware of the constant $\sqrt{2(\alpha+M)}$ for a gain under an error bound.
+
+\Use These two give the ceiling for a market in which the public sees single trades and not a smooth flow, with the best constant for two states.
+
+\subsection{If the public's estimate is not measured directly}
+
+The bounds use the error $V$ of the best public estimate $\hat g$, and the gain is counted against $\hat g$. In practice one sees a rating or forecast $o_t$ that the public uses. Let $W_t=\E|g_t(\theta_t)-o_t|^2$ for a public $o_t$, that is, $o_t$ is $\mathcal F_t$-measurable.
+
+\begin{proposition}\label{gs:prop:meas}
+For $|a_t|\le M$ one has $V_t\le W_t$ and
+\[
+ \frac1T\sum_{t<T}\E[a_t\cdot(g_t(\theta_t)-o_t)]\le\mathsf B(V)+M\sqrt{W-V},
+\]
+where $V,W$ are the means of $V_t,W_t$ over $t<T$ and $\mathsf B(V)$ is any of the bounds above.
+\end{proposition}
+
+\begin{proof}
+$W_t=V_t+\E|\hat g_t-o_t|^2$ by orthogonality. The payoff is $\E[a_t\cdot e_t]+\E[a_t\cdot(\hat g_t-o_t)]$. Use the Cauchy--Schwarz inequality.
+\end{proof}
+
+So a measured $W$ is always an upper bound for $V$, and $\mathsf B(W)$ bounds the gain \emph{from the secret} (the bounds increase in $V$ once minimised over $\delta$). It does not bound the whole payoff if the rating wastes public information: the term $M\sqrt{W-V}$ is a gain that needs no secret. That the rating is efficient can be tested, since $g-o$ must then be uncorrelated with everything in the public record.
+
+\Use Whoever wants to apply a ceiling of this kind to data has a rating or a price and not the best public estimate. This says what the ceiling still means then.
+
+\subsection{Monitoring and evasion}
+
+A plant has equipment that is in order ($\theta=0$) or broken ($\theta=1$). On each day the operator complies ($a=0$) or evades ($a=1$). Evading is worth $\theta$: it saves the repair cost, set to $1$ per day, only when the equipment is broken. An alarm sounds with probability $p_0$ on a day of compliance and $p_1>p_0$ on a day of evasion. The inspector keeps the record of alarms. A reading is $\varphi=(Y-p_0)/(p_1-p_0)$, so $s=1/(2(p_1-p_0))$. Let the state change with probability $\chi$ per day, with $\mathsf h(\chi)=-\chi\ln\chi-(1-\chi)\ln(1-\chi)$. The operator may delay repairs in answer to alarms, as long as the mean number of changes per day stays at most $\chi$. For two states and $\chi\le\frac12$ the mean entropy of a day's change is then at most $\mathsf h(\chi)$, since $\mathsf h$ is concave. The mean daily saving splits as
+\[
+ \E[a\theta]=\E[\bar a\,\hat g]+\E[a(\theta-\hat g)],\qquad \E[a(\theta-\hat g)]\le\min\Bigl\{V,\ \frac{\sqrt{2V\mathsf h(\chi)}}{2(p_1-p_0)}\Bigr\},
+\]
+where $\bar a$ is the probability of evasion and $\hat g$ the probability of broken equipment, both from the inspector's record. The first term is what evasion would save if it were done at the same publicly expected rate but without regard to the state. The second is what the operator gains by choosing the days.
+
+\emph{Measuring.} Full audits on days drawn at random, independently of the record, show $\theta$. The mean of $(\theta-r)^2$ over audited days, where $r$ is the inspector's stated probability before the audit, estimates $W\ge V$. The operator must not know the audit days in advance. An audit result may enter the record, and the bounds hold with it in the record. The rates $p_0,p_1$ come from tests of the alarm, and $\chi$ from repair logs.
+
+\emph{Numbers.} Let $p_0=0.1$, $p_1=0.7$, $\chi=0.002$. Then $s=0.83$ and $\mathsf h=0.0144$.
+\begin{center}
+\begin{tabular}{lllll}
+\hline
+$V$ & $0.02$ & $0.05$ & $0.1$ & $0.2$\\
+\hline
+Theorem~\ref{gs:thm:A} & $0.0200$ & $0.0317$ & $0.0448$ & $0.0633$\\
+Theorem~\ref{gs:thm:B}, long run, best $\delta$ & $0.0204$ & $0.0297$ & $0.0390$ & $0.0503$\\
+no theorem ($V$ itself) & $0.02$ & $0.05$ & $0.1$ & $0.2$\\
+\hline
+\end{tabular}
+\end{center}
+At $V=0.1$ timing is worth at most $3.9$ per cent of a daily repair cost per day, against $10$ per cent without the theorem. Below $V=2s^2\mathsf h=0.02$ the information bound adds nothing. The bound says nothing about the first term, so it does not say that evasion is rare. It says that choosing the days, beyond what the record already suggests, is worth little. Evasion that the inspector already expects is not bounded.
+
+The inputs are invented for illustration, and these are bounds, not estimates.

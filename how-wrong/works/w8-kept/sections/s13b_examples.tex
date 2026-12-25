@@ -1,0 +1,80 @@
+\section{Examples and numbers beside the other works}\label{ke:sec:examples}
+
+These are small results. Each belongs to one place in another work. Each was computed or derived again by a second reader, unless a line says otherwise.
+
+\subsection{Capacity by lot and by timetable}
+In \WIII, Theorem~6.1, capacity is rented in one amount for all time, not drawn by lot. The words matter.
+
+\emph{A lot.} Let $a=\frac12$, $\Sigma=V_0=\sigma=1$ and $k=0.05$. A coin is thrown at the start. With one side a corrector rents and keeps the error $0.8$, with the other nobody rents and the error is $1$. The mean error is $0.9$. The revenue is $0.224$ on average and the costs are $0.079$, and all else is handed back. So the payers lose $0.079$, while the bound for capacity that is not drawn by lot says $0.105$. If they give up at the loss $L=0.09$, this market is open at the error $0.9$, below the $0.925$ of the theorem.
+
+\emph{When a lot is no better.} \WIV, Theorem~8.2, excludes lots in its setting. If $L>2\sqrt{ak}$ a lot does not change the best errors there: only the ends $0$ and $2\sqrt{ak}$ of the cost to the payers matter for a lot, and both can be had without one. If $L$ is smaller a lot can be better, because it brings the mean cost to payers below $L$ while each fixed amount that corrects costs $L$ or more. For $a=\frac12$, $\Sigma=V_0=1$, $k=0.05$, $L=0.158$, a gain of $1$ for each unit of volume and price below $L$, and the weight $2.4\cdot0.316$ on the error, the best fixed amount gives the total $-0.601$. A lot that gives the error $V_0/2$ with the chance $0.49$, and else no renting, costs the payers $0.155$ and gives $-0.570$.
+
+\emph{A timetable.} \Found\ (Theorem~4.29 of the book) proves that with a timetable of capacity, public and fixed in advance, traders who only have to cover their bills can go below $2k$. A computed example: let $2k=1$ and $V_0=10$. The error is held at $2.25$ for the time $200$. Then come $2600$ short bursts of capacity, each as long as $0.0001$, which keep it between $0.05$ and $0.3$. And so on. The mean error is $0.66$, and $0.041$ is left after trading and rent.
+
+\subsection{Drawing in public does not help}
+\WVI, Theorem~4.7, treats a value with two levels and capacity that is hired by the public record, at most $C$ at a time. Its equilibria may use public draws that react to the flow. Let the draws instead be independent of the news and of the noise, taken together, or let there be none. Then an equilibrium with the limit $C$ exists only if the equation for the price has a solution that is a function of the noise path alone, called a strong solution, and then no draws are needed.
+
+\emph{Why.} The public expects no net order. So for the public the flow is $\sigma$ times a Brownian motion. Given all the draws, the price is a function of the past of this motion. That is a strong solution, and it needs no draws. Whether one exists for this equation stays open here.
+
+\subsection{How the cheapest teacher moves the opinion}
+For a value of $1$ or $-1$ that turns at the rate $\frac12$, \WVI\ says in words that the cheapest way to keep the error $V$ is to hold the public's opinion at one strength and to turn it seldom when it points the right way and soon when it points the wrong way. Let $r=\sqrt{1-V}$ be the strength. The rates of turning are
+\[
+ \frac12\cdot\frac{1-r}{1+r}\quad\text{when it is right},\qquad \frac12\cdot\frac{1+r}{1-r}\quad\text{when it is wrong},
+\]
+and no others keep the strength. What the public learns is then $r\operatorname{artanh}r$ nats per unit of time, the least possible. At $V=0.4$ the rates are $0.064$ and $3.94$, and $11$ per cent of the turns mislead. It is a limit, since a price that moves with the flow is continuous and cannot jump.
+
+\subsection{Joining all the parts}
+\WII, Section~10, has a table of what one trader earns who buys all parts of the knowledge while nobody notices, as a share of what the noise traders pay. Two more entries are, in the linear market of that work and as long as the others do not react: $0.723$ for a hundred parts at a small rent, and for two parts $0.1164$ at a rent of $2k/V_0=0.18$. Her gain is the others' loss. With two parts and a small rent, their revenue falls from the whole pool to $0.61$ of it while their bills stay as they were. With a hundred parts they keep only $0.046$.
+
+\subsection{Very small stakes}
+\WVI, Section~6, has a formula for the error when correctors fear risk a little: $V\approx2k+\Sigma\sqrt{2gk/a^3}$, to leading order for small $gk/a$ and small $k/V_0$. Its table ends at $g=0.001$. In the steady state with $k=0.02$ and $a=V_0=1$, where $g$ is a person's risk aversion times her stake, two more rows are
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+$g$ & $V/(2k)$ computed & formula\\\midrule
+$10^{-4}$ & 1.101 & 1.100\\
+$10^{-5}$ & 1.032 & 1.032\\\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Programs that learn, by the size of the group}
+\WIII, Section~10, gives ranges for one program that is replaced by a trader who answers best, or joined by one. The entries say how many times the earlier pay of a program the newcomer earns. The others do not react. The first range is for the middle tuning, the one in brackets for all five.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+programs & one replaced & one added\\\midrule
+2 & 1.15 to 1.37 (1.04 to 1.58) & 0.57 to 0.82 (0.42 to 1.05)\\
+3 & 1.23 to 1.52 (1.08 to 1.70) & 0.68 to 0.98 (0.46 to 1.17)\\
+5 & 1.33 to 1.77 (1.15 to 2.31) & 0.76 to 1.25 (0.57 to 1.79)\\
+10 & 1.71 to 2.41 (1.35 to 3.65) & 1.17 to 1.90 (0.81 to 3.16)\\\bottomrule
+\end{tabular}
+\end{center}
+If the programs go on learning, one that replaces a program in a group of ten earns about $1.5$ to $4.4$ times as much, and one that is added $1.5$ to $4.2$ times. Two settings of this last case were run again with new random numbers and the same program. The rest was run once.
+
+\subsection{The band, outside the band}
+The numerical check of the equilibrium with a band in \Found, [B\,5.149], prints the largest error of the function $w$ inside the band. Over the whole interval $[-3L,3L]$ on which the problem was solved, with $2401$ points, it is $1.9\cdot10^{-2}$, $6.7\cdot10^{-3}$ and $1.4\cdot10^{-1}$ for the three columns.
+
+\subsection{Pushes and the gap of the whole market}
+Section~\ref{ke:sec:clocks} says that the life of a push does not tell the error. Here is how far off the rule is that the error is the volatility times the square root of the life of a push, in the model of \WIII, Section~7. Correctors fear risk, the bill is $2$ per cent a year at a risk aversion of $3$, and $500$ portfolios share the budget. The value of the whole market moves by $15$ per cent a year, and the sizes of the mistaken trade are assumed, not fitted. All numbers are typical gaps of the whole market in per cent.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+truth pays after & true gap & rule, lasting part & rule, first effect one & floor from pushes\\\midrule
+1 year & 2.6 & 15.2 & 7.5 & 2.60\\
+2 years & 5.3 & 21.9 & 12.7 & 5.23\\
+4 years & 10.9 & 31.9 & 21.9 & 10.6\\\bottomrule
+\end{tabular}
+\end{center}
+The rule is used in two ways: with the life of a push counted from the part of it that lasts, and with its first effect counted as one. The floor is that of \WV, Theorem~12.2. If the market stood alone and bore the whole bill, the true gaps would be $2.64$, $5.36$ and $11.06$.
+
+\subsection{Mistakes that are alike}
+\WIII, Theorem~7.4(iii), says that if anybody may join and the mistakes in one portfolio grow, its error rises and that of every other falls. An illustration has $500$ equal stocks, a fixed amount of mistaken trade in each, a bill of $2$ per cent and truth after four years. The entries are typical errors in per cent, first of the market and then of a stock's own part.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+correlation of mistakes & anybody may join & fixed group\\\midrule
+0 & 5.3, 0.67 & 1.0, 0.13\\
+0.05 & 10.3, 0.27 & 5.0, 0.12\\
+0.28 & 10.9, 0.11 & 10.9, 0.11\\
+0.9 & 11.1, 0.02 & 17.5, 0.04\\\bottomrule
+\end{tabular}
+\end{center}
+Once the market has nearly the whole budget, more likeness cannot make it noticeably worse if anybody may join. Only relative prices still move. The structure is close to known work \citep{garleanupedersen2022}, and nothing is claimed here.
+
+\Use These numbers show how much some conditions and some rounded sentences in the other works carry.

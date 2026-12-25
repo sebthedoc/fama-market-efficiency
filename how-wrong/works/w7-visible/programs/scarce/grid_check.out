@@ -1,0 +1,10 @@
+phi 0.7 grid 141 peak 1.0247 at a 0.09 ample rate 0.5572 max S 1.0378
+phi 0.7 grid 281 peak 1.0247 at a 0.09 ample rate 0.5572 max S 1.0379
+phi 1.0 grid 141 peak 1.0860 at a 0.18 ample rate 0.4648 max S 1.1054
+phi 1.0 grid 281 peak 1.0860 at a 0.19 ample rate 0.4648 max S 1.1055
+phi 2.0 grid 141 peak 1.5645 at a 0.67 ample rate 0.3516 max S 1.5540
+phi 2.0 grid 281 peak 1.5635 at a 0.67 ample rate 0.3516 max S 1.5536
+phi 3.0 grid 141 peak 2.4807 at a 1.65 ample rate 0.3077 max S 2.3579
+phi 3.0 grid 281 peak 2.4737 at a 1.65 ample rate 0.3077 max S 2.3549
+phi 5.0 grid 141 peak 5.0580 at a 6.05 ample rate 0.2659 max S 4.6005
+phi 5.0 grid 281 peak 4.9891 at a 6.05 ample rate 0.2659 max S 4.5849

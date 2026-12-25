@@ -1,0 +1,91 @@
+\section{When the mistake moves at random}\label{vi:sec:random}
+
+\Idea
+So far the mistake has faded along a path that everybody knows. Real mistakes do not. The crowd that pushed the price too high may come back tomorrow, or leave sooner than it seemed. Does the picture hold when the mistake has a will of its own?
+
+Mostly it does. A corrector is now also paid for the risk that the mistake grows, and this risk is largest while the gap follows the mistake closely, that is, while the gap is small. Large gaps still fall by a nearly fixed amount a year. What is new is at the small end. If there is a size at which correctors come in, the gap falls faster the moment they do, and slower only further out. So the same correctors shorten the life of small gaps and lengthen the life of large ones. Which of the two one sees depends on how one measures. That is the subject of Section~\ref{vi:sec:half}.
+
+\Example
+The numbers are invented. A mistake fades at 20 per cent a year ($\nu=0.2$). News and the mistake's own shocks each have a risk of 10 per cent a year. Left alone, the mistake is then typically 16 per cent in size. Correctors have the risk aversion 3, pay 1.7 per cent of their wealth a year while they are in, and have wealth without limit. They come in at a gap of about 10 per cent. Just below that size the gap falls by about 2 points a year, and just above it by 4.5. A mistake of 47 per cent shows as a gap of 30. That gap falls by about 3.3 points a year, while the mistake alone would fall by 9.5. On average it takes 4.4 years until the gap has halved, against 3.0 if nobody corrects. \computed{} (programs \texttt{check.py} and \texttt{scarce.py} in \texttt{programs/random/}).
+
+\subsection{The setting}
+The mistake now follows
+\begin{equation}\label{vi:eq:ou}
+df=-\nu f\,dt+s\,dB,\qquad \vf=\frac{s^2}{2\nu},
+\end{equation}
+where the Brownian motion $B$ is independent of the news $W$. The gap is a function of the mistake, $e=E(f)$, with $E(-f)=-E(f)$ and $0\le E(f)\le f$ for $f>0$. The yearly risk of the bet is $\sigma$, with $\sigma^2=w^2+s^2E'(f)^2$. As before $h=\kc w$, $\kc=\sqrt{2\gamma\chi}$, $x=\nu f/h$ and $a=\nu K/(\gamma Aw^2)$. In this section and the next, $z=f/\sqrt{\vf}$ is the mistake in units of its typical size, and $k=2\sqrt{\gamma\chi/\nu}$. The mistake moves continuously, correctors are alike, they come and go freely, there is no limit on borrowing and no fee per unit held.
+
+\subsection{Ample wealth}
+Section~\ref{vi:sec:entry} shows what free coming and going demands when the possible correctors have wealth without limit. Where they are in, the expected fall of the gap and the payment of the value, at the rate $d\ge0$, together just pay bill and risk:
+\begin{equation}\label{vi:eq:randomample}
+-\tfrac12s^2E''+\nu fE'+dE=\kc\sqrt{w^2+s^2E'^2},
+\end{equation}
+and where nobody is in, $E=f$ and the left side is at most the right side. At an edge between the two, $E'$ is continuous.
+
+\begin{proposition}[one outcome]\label{vi:prop:randomunique}
+Let $s>0$ and $d\ge0$. There is at most one function $E$ with $0\le E\le f$ for $f>0$ that meets these conditions and is twice differentiable except at edges.
+\end{proposition}
+\begin{proof}
+Measure $f$ and $E$ in units of $\sqrt{\vf}$ and time in units of $1/\nu$. Then (\ref{vi:eq:randomample}) reads
+\[ -E''+zE'+\tfrac d\nu E=k\sqrt{(w/s)^2+E'^2}, \]
+and the right side changes by at most $k|E_1'-E_2'|$ when $E_1'$ is replaced by $E_2'$. Let $E_1$, $E_2$ be two outcomes and suppose that $\Delta=E_1-E_2$ is positive somewhere. Define $\psi$ by $\psi(0)=0$ and $\psi'(z)=\exp\bigl(\tfrac12z^2-(k+1)z\bigr)$. It grows faster than $z$, while $\Delta\le z$. So for small $\delta>0$ the function $\Delta-\delta\psi$, which is zero at $z=0$, has a positive maximum at some $z>0$. There $\Delta>0$, hence $E_2<E_1\le z$, and correctors are in under $E_2$: the equation holds for $E_2$, and for $E_1$ it holds with $\le$. At the maximum $\Delta'=\delta\psi'$ and $\Delta''\le\delta\psi''$. If the point is an edge of $E_1$, the second derivative jumps there, and the same holds for the derivative from either side. Subtracting the two relations and leaving out $\frac d\nu\Delta\ge0$ gives
+\[ 0\ge-\Delta''+z\Delta'-k|\Delta'|\ge\delta\bigl(-\psi''+z\psi'-k\psi'\bigr)=\delta\psi'>0, \]
+since $\psi''=(z-k-1)\psi'$. This is a contradiction. With the roles exchanged, $E_1=E_2$.
+\end{proof}
+For $d=0$ the outcome exists and is concave for $f>0$ (Section~\ref{vi:sec:entry}). For $d>0$ existence should follow from the usual theorems for problems with an obstacle. \argued
+
+\begin{proposition}[the fall of the gap]\label{vi:prop:randomfall}
+Let $d=0$. Where correctors are in, the expected yearly fall of the gap is $\kc\sqrt{w^2+s^2E'^2}$. It lies between $h$ and $\kc\sqrt{w^2+s^2}$ and tends to $h$ for large mistakes. If there is an edge $f_*>0$, the fall is $\nu f_*$ just below it and $\kc\sqrt{w^2+s^2}>\nu f_*$ just above it.
+\end{proposition}
+\begin{proof}
+By It\^o's formula the expected yearly fall of $E(f)$ is $-\frac12s^2E''+\nu fE'$, which is the left side of (\ref{vi:eq:randomample}). Since $E$ is concave, $E'$ falls from at most $1$, and it tends to $0$ (Section~\ref{vi:sec:entry}). This gives the bounds and the limit. Below the edge $E=f$, and the fall is $\nu f$. At the edge $E'=1$, so just above it the fall is $\kc\sqrt{w^2+s^2}$, and this equals $\nu f_*-\frac12s^2E''\ge\nu f_*$. Suppose the two were equal. Then $E''=0$ just above the edge. Differentiating (\ref{vi:eq:randomample}) once there, with $u=E'$, $u=1$ and $u'=0$, gives $\frac12s^2u''=\nu u>0$. So $E'$ would exceed $1$ beyond the edge, against $E\le f$.
+\end{proof}
+
+The edge need not exist. When $s=w$ there is one only for $k$ above about $0.67$. With a smaller bill correctors are always in, at every size of the mistake. \computed{} (program \texttt{disturb.py}). When $s$ is small there is an edge, and to first order
+\begin{equation}\label{vi:eq:randomedge}
+\frac{\nu f_*}{h}=1-\frac{s^2}{4w^2}\Bigl(\frac{\nu}{\gamma\chi}-2\Bigr).\quad\derived
+\end{equation}
+So randomness brings correctors in earlier when $\nu>2\gamma\chi$, and later otherwise.
+
+\subsection{Short wealth}
+When all who can come are in, the gap must pay them for the whole of $D=f-e$. We take the limit in which correctors are very cautious: $\gamma$ is large while $K/\gamma$ and $\gamma\chi$ stay fixed. Then each holds little, and their wealth $K$ stands still over the life of a gap. One new thing does not vanish in this limit. A bet against the gap gains when the mistake shrinks, and that is when the prospects of a corrector get worse. So the bet insures them against their own loss of prospects, and they take it for less pay. Let $G(f)/\gamma$ be the value of these prospects, as a sure gain in the logarithm of wealth. Where correctors are in,
+\begin{equation}\label{vi:eq:randomshort}
+-\tfrac12s^2E''+\nu fE'+s^2E'G'=P,\qquad P=\max\Bigl(\kc\sigma,\ \frac{\gamma A(f-E)\sigma^2}{K}\Bigr),
+\end{equation}
+and elsewhere $E=f$. The first entry in the maximum is ample wealth, the second short wealth. The prospects solve
+\begin{equation}\label{vi:eq:randomG}
+\tfrac12s^2G''-\nu fG'-\tfrac12s^2G'^2+\Bigl(\frac{P^2}{2\sigma^2}-\gamma\chi\Bigr)^{+}=\text{constant},\qquad G'(0)=0,
+\end{equation}
+where the bracket is counted only where correctors are in. That this is the right limit is \derived. At $\gamma=3$ it is an approximation: for $k=1$ and ample wealth the logarithm of a corrector's wealth moves by about 24 per cent, one standard deviation, in the time $1/\nu$.
+
+\emph{The border.} Wealth is ample, to first order in $s^2$, when
+\begin{equation}\label{vi:eq:randomborder}
+a\ \ge\ (x-1-\ln x)\Bigl(1+\frac{s^2}{2w^2x^2}\Bigr)+\frac{s^2}{8w^2}\Bigl(\frac{\nu}{\gamma\chi}-2\Bigr)\Bigl(1-\frac1{x^2}\Bigr).\quad\derived
+\end{equation}
+At $s=0$ this is the border of Section~\ref{vi:sec:scarce}.
+
+\emph{Derivation of (\ref{vi:eq:randomedge}) and (\ref{vi:eq:randomborder}).} With $y=\nu e/h$ as a function of $x$, equation (\ref{vi:eq:randomample}) for $d=0$ is $-\frac{\nu s^2}{2h^2}y''+xy'=\sqrt{1+(s^2/w^2)y'^2}$. At $s=0$, $y'=1/x$. Putting this into the small terms gives $y'=1/x+\epsilon/x^3$ with $\epsilon=\frac{s^2}{2w^2}-\frac{\nu s^2}{2h^2}=-\frac{s^2}{4w^2}\bigl(\frac{\nu}{\gamma\chi}-2\bigr)$. The edge is where $y'=1$, that is $x_*=1+\epsilon$, and integration from there gives $y=1+\ln x+\frac\epsilon2(1-x^{-2})$. Wealth is ample as long as $\gamma A(f-E)\sigma^2/K\le\kc\sigma$, which is $a\ge(x-y)\sqrt{1+(s^2/w^2)y'^2}$. Expanding gives (\ref{vi:eq:randomborder}). What lies beyond the border acts back only through a layer of the width $s^2/(\nu f)$ next to it. There it changes $y'$ by an amount of the order $s^2$ and $y$ by the order $s^4$, and the border contains $y'$ only multiplied by $s^2$. The term with $G'$ is of the order $s^4$ there, because the bracket in (\ref{vi:eq:randomG}) starts from zero at the border.
+
+Both formulas need $s^2/w^2$ and $s^2\nu/(w^2\gamma\chi)$ well below 1. In a case where the full equations give $a=0.1$ at the border, the formula gives $0.101$ when the second number is $0.16$, but $0.126$ when it is 1. Outside that range the full equations must be solved. For $s=w$ and $k=1$, the wealth $a=0.1$, $1$ and $3$ is ample up to $x=1.47$, $2.80$ and $5.44$, against $1.52$, $3.15$ and $5.75$ without randomness. \computed{} (program \texttt{border.py}).
+
+\begin{proposition}[no bill]\label{vi:prop:randomnobill}
+Let $\chi=0$ and let wealth be finite. Among the solutions of (\ref{vi:eq:randomshort}) and (\ref{vi:eq:randomG}) in which the gap is a fixed share of the mistake, $E=qf$ with $0<q<1$, and $G$ is quadratic with $G''\ge0$, there is exactly one for each $a>0$. Its share $q$ is given by
+\begin{equation}\label{vi:eq:randomq}
+a=\frac{1-q}q\sqrt{1+\frac{s^2q^2}{w^2}} .
+\end{equation}
+The expected rate at which the gap closes is $\nu$, at every size and for every amount of wealth.
+\end{proposition}
+\begin{proof}
+Put $E=qf$ and $G=\frac12gf^2$. Then $\sigma^2=w^2+s^2q^2$ is constant, and (\ref{vi:eq:randomshort}) gives $P=pf$ with $p=q(\nu+s^2g)$. The terms with $f^2$ in (\ref{vi:eq:randomG}) give $\nu g+\frac12s^2g^2=p^2/(2\sigma^2)$, or $(\nu+s^2g)^2=\nu^2+s^2p^2/\sigma^2$. With $\nu+s^2g=p/q$ this is $p^2\bigl(q^{-2}-s^2\sigma^{-2}\bigr)=\nu^2$. Since $\sigma^2-s^2q^2=w^2$, we get $p=\nu q\sigma/w$. The other condition is $p=\gamma A(1-q)\sigma^2/K$. Equating the two gives (\ref{vi:eq:randomq}). The logarithm of its right side has the derivative
+\[ -\frac1{1-q}-\frac1q+\frac{s^2q}{w^2+s^2q^2}<0, \]
+since the last term is below $1/q$. So the right side falls from $\infty$ to $0$ as $q$ goes from 0 to 1, and there is one $q$ for each $a$. The expected yearly fall of $qf$ is $\nu qf$.
+\end{proof}
+Without a bill, then, money makes gaps smaller and changes no speed at all.
+
+With a bill, more wealth lowers the rate at which large gaps close, from $\nu$ to about $h/e$, and raises the rate of small ones. \computed{} (programs \texttt{scarce.py}, \texttt{signs.py}). There is a small exception near the edge. There more wealth can make the gap slightly larger, by one per cent of a typical mistake at $s=2w$ and $k=2$, because the insurance that drew correctors in loses value when others are rich. \computed{} (program \texttt{where.py}).
+
+\Credit
+Correctors who trade against a mistake that returns to its mean at random, with wealth that limits them, are in \citet{xiong2001}. That a bet can be worth holding because it insures against worse prospects is long known in the theory of portfolio choice \citep{merton1973}. Existence for $d=0$ and the form of the outcome with ample wealth are in Section~\ref{vi:sec:entry}. We made no separate search in print for the border with randomness or for (\ref{vi:eq:randomq}), so nothing is said here about whether they are known.
+
+\Meaning
+Randomness does not overturn the map, but it takes away its simplest use. Without randomness one could ask whether money speeds up `the' gap. Now the answer has the size of the gap in it. It also does not follow that the outcome is unique in every case: with short wealth, a bill, and $s$ near $w$, neither existence nor uniqueness is proved. \open{} Nor is anything here shown for wealth that moves fully with gains and losses, for large borrowing, for a limit on borrowing, or for mistakes that jump.

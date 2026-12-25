@@ -1,0 +1,148 @@
+\section{A mistake that can end at a stroke}\label{vi:sec:sudden}
+
+\Idea
+Some gaps do not only fade. A fund is wound up, two papers with the same rights are turned into one, and the gap is gone from one day to the next. Nobody knows the day beforehand. What does this chance do to correctors, and through them to the gap?
+
+It is one more reason to be in the bet. Part of the pay now comes on the day of the stroke, and the bigger the gap, the bigger that part. So correctors ask for less from the slow fall in the meantime. They come earlier, at smaller gaps, and they push a large gap down so far that it hardly falls any more while it is open. If money is ample and the bill is low enough, there is a size that no gap can pass, however large the mistake behind it: at that size the hope of the stroke alone pays for bill and risk.
+
+This may look like a way around the speed limit of Section~\ref{vi:sec:entry}, and it is not. The hope of a stroke comes with a risk, since the pay arrives all at once or not at all. If that risk is counted, the old limit holds for the whole expected fall, slow part and stroke together.
+
+\Example
+Take $\gamma=3$, a bill of 2 per cent, news of $w=0.25$ and a mistake that fades at $\nu=0.2$ a year. Then $h=0.087$. The mistake can also end at a stroke, at the rate $\lambda$ a year, so that $\lambda=0.25$ means a stroke once in four years on average. The last three columns are for a mistake of $f=0.8$. Wealth is ample.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+ & Correctors & Largest & Gap when & Expected fall a year & The same, \\
+$\lambda$ & enter at & gap $\ebar$ & $f=0.8$ & while open, $\mo$ & stroke counted, $\mt$ \\ \midrule
+0 & 0.43 & none & 0.70 & 8.7\% & 8.7\% \\
+0.1 & 0.31 & 1.74 & 0.56 & 4.6\% & 10.2\% \\
+0.25 & 0.21 & 0.45 & 0.37 & 1.3\% & 10.4\% \\
+0.5 & 0.13 & 0.20 & 0.19 & 0.1\% & 9.8\% \\ \bottomrule
+\end{tabular}\end{center}
+\computed{} (\texttt{programs/sudden/ample.py}). In the last row a mistake of 80 per cent shows as a gap of 19, and that gap stands almost still. Somebody who watches it for a year sees nothing happen and may conclude that no correctors are there. In truth they hold it down, and they wait for the stroke.
+
+\subsection{Ample wealth}\label{vi:sec:suddenample}
+The setting is that of Section~\ref{vi:sec:setting}, with one addition: at the rate $\lambda>0$ mistake and gap drop to zero together and do not come back. The conditions of this subsection are that the wealth of possible correctors is ample, that there is no limit on borrowing and no fee per unit held, that the stroke goes in the correctors' favour and takes the whole gap, and that the mistake has no randomness of its own.
+
+Let $\mo$ be the yearly fall of the gap while it is open and $\mt=\mo+\lambda e$ the total expected fall. A corrector who holds $\theta$ per unit of wealth has their wealth multiplied by $z=1+\theta e$ when the stroke comes. In sure terms, before the bill, the position earns
+\begin{equation}\label{vi:eq:suddenG}
+G(\theta)=\theta\mo-\tfrac12\gamma\theta^2w^2+\lambda L(1+\theta e),\qquad L(z)=\frac{1-z^{1-\gamma}}{\gamma-1}\quad(\ln z\text{ if }\gamma=1).
+\end{equation}
+With ample wealth staying out is worth the same at all times. Correctors come until being in is worth no more. So the largest value of $G$ is $\chi$ where correctors are present and at most $\chi$ where they are not.
+
+\begin{proposition}[no plan does better]\label{vi:prop:suddenplan}
+If the largest value of $G$ is at most $\chi$ at all times, no plan of coming, going and changing the position gives a higher expected utility than staying out. The plan that is in only where the largest value is $\chi$, with the position that attains it, gives the same. \proved
+\end{proposition}
+\begin{proof}
+Let $\gamma>1$ and let a plan with wealth $V$, $V_0=1$, be in the bet on the times $O$. Let $V^\ast$ be the wealth of the plan that is in at the same times and always holds the position $\theta^\ast$ at which $G$ is largest, and let $g\le\chi$ be that largest value. Write $z^\ast=1+\theta^\ast e$. Since $G$ is concave,
+\begin{equation}\label{vi:eq:suddenfoc}
+\mo+\lambda e\,(z^\ast)^{-\gamma}=\gamma\theta^\ast w^2 .
+\end{equation}
+Consider $V(V^\ast)^{-\gamma}$. On $O$ its expected relative growth, stroke included, is
+\[
+\theta\mo-\chi-\gamma(\theta^\ast\mo-\chi)+\tfrac12\gamma(\gamma+1)\theta^{\ast2}w^2-\gamma\theta\theta^\ast w^2+\lambda\bigl[(1+\theta e)(z^\ast)^{-\gamma}-1\bigr].
+\]
+The terms with $\theta$ add up to $\theta$ times the difference of the two sides of~\eqref{vi:eq:suddenfoc}, which is zero. So the growth is the same for every $\theta$. For $\theta=\theta^\ast$ it is the growth of $(V^\ast)^{1-\gamma}$, which is $(\gamma-1)(\chi-g)$. Outside $O$ nothing moves. With $R=\exp\bigl((\gamma-1)\int_O(\chi-g)\,dt\bigr)\ge1$, the process $V(V^\ast)^{-\gamma}/R$ is positive and has no drift, so its mean is at most 1. The mean of $(V^\ast)^{1-\gamma}/R$ is exactly 1, since $\theta^\ast$ and $z^\ast$ are bounded. The function $v^{1-\gamma}$ is convex and lies above its tangent at $V^\ast$:
+\[
+V^{1-\gamma}\ge\gamma(V^\ast)^{1-\gamma}-(\gamma-1)V(V^\ast)^{-\gamma}.
+\]
+Dividing by $R$ and taking means gives $\E V^{1-\gamma}/R\ge\gamma-(\gamma-1)=1$, hence $\E V^{1-\gamma}\ge1$. With $\gamma>1$ a larger mean of $V^{1-\gamma}$ is a lower utility, and staying out gives 1. If the plan is in only where $g=\chi$ and holds $\theta^\ast$, then $R=1$ and the mean is 1.
+
+For $\gamma<1$ the drift of $V^{1-\gamma}$ is $(1-\gamma)(G(\theta)-\chi)V^{1-\gamma}\le0$, and a positive process with such a drift has a mean of at most 1. For $\gamma=1$ the first argument gives $\E V/V^\ast\le1$, so $\E\ln V\le\E\ln V^\ast\le0$.
+\end{proof}
+In a simulation the best plan earned $0.00001\pm0.00011$ a year after the bill, half its position $-0.0043$ and 1.6 times its position $-0.0059$ \computed{} (\texttt{mc.py}, $\gamma=3$).
+
+\begin{proposition}[fall while open, largest gap, entry]\label{vi:prop:suddenopen}
+Under the conditions above, let $B(z)=L(z)-(z-1)z^{-\gamma}$. \proved
+\begin{enumerate}[nosep,label=(\alph*)]
+\item Where correctors are present and the gap is $e$, their position and the open fall are given by
+\begin{equation}\label{vi:eq:suddenopen}
+\tfrac12\gamma\theta^2w^2=\chi-\lambda B(1+\theta e),\qquad \mo(e)=\gamma\theta w^2-\lambda e\,(1+\theta e)^{-\gamma}.
+\end{equation}
+\item $\mo'(e)=-\lambda(1+\theta e)^{-\gamma}$. So the open fall is smaller for larger gaps, and $h-\lambda e\le\mo(e)\le h$.
+\item If $\chi<\lambda/(\gamma-1)$, or if $\gamma\le1$, there is a finite $\ebar\ge h/\lambda$ with $\mo(\ebar)=0$. Otherwise $\mo(e)>0$ for every $e$, and $\mo(e)$ tends to $w\sqrt{2\gamma(\chi-\lambda/(\gamma-1))}$ as $e$ grows.
+\item Let $\nu>0$. Nobody is in up to the size $f^\ast$ at which $\nu f^\ast=\mo(f^\ast)$. It is finite at every bill and below $h/\nu$. Beyond it $\nu f\,de/df=\mo(e)$. The gap $e$ grows with $f$ and stays below $f$, and where $\ebar$ is finite it tends to $\ebar$ and never passes it.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Equation~\eqref{vi:eq:suddenfoc} is the second formula. It gives $\theta\mo=\gamma\theta^2w^2-\lambda(z-1)z^{-\gamma}$, and putting this into $G(\theta)=\chi$ gives the first. We have $B'(z)=\gamma(z-1)z^{-\gamma-1}$, so $B$ rises from 0, to $1/(\gamma-1)$ if $\gamma>1$ and without limit if $\gamma\le1$. Hence for each $e$ exactly one $\theta>0$ fits. As $e$ grows, $\theta$ falls and $z$ rises.
+
+(b) Along the solution the largest value of $G$ stays at $\chi$. Since $\theta$ is the best position, a small change of it does not count, and a change of $e$ must satisfy $\theta\mo'+\lambda\theta z^{-\gamma}=0$. At $e=0$ the formulas give $\mo=h$. Finally $z^{-\gamma}\le1$.
+
+(c) From (a), $\theta\mo=2\bigl(\chi-\lambda P(z)\bigr)$ with $P(z)=L(z)-\tfrac12(z-1)z^{-\gamma}$. This $P$ rises, since $P'(z)=\tfrac12z^{-\gamma}\bigl(1+\gamma(z-1)/z\bigr)>0$, and it has the same limits as $B$. If $\chi/\lambda$ lies below this limit, $\theta$ falls to zero as $e$ grows and $z$ rises to the root of $B(z)=\chi/\lambda$. There $P>B=\chi/\lambda$, so $\mo$ has become negative before, and by (b) it passed zero once, at an $\ebar\ge h/\lambda$. Now let $\gamma>1$ and $\chi\ge\lambda/(\gamma-1)$. As $e$ grows, $z$ grows without limit. If $\chi>\lambda/(\gamma-1)$, then $\theta$ tends to a positive number, given by the first formula with $B=1/(\gamma-1)$, and the last term of $\mo$ is $\lambda(z-1)z^{-\gamma}/\theta$, which vanishes. If the two sides are equal, $\theta$ is of the order $z^{(1-\gamma)/2}$ and so is $\mo$, which tends to zero from above.
+
+(d) The product $\nu f$ rises from 0, and $\mo(f)$ falls from $h$, so they meet once, below $h/\nu$. Before that the mistake's own fall is less than what correctors ask, $G<\chi$, and nobody comes. Beyond it the fall of the gap, $\nu f\,de/df$, must be $\mo(e)$. There $de/df\le\nu f^\ast/(\nu f)<1$, so $e<f$. While $\mo(e)>0$ the gap grows with $f$. It cannot settle below $\ebar$, since then $de/df$ would stay above a constant over $f$, whose sum has no limit. It does not reach $\ebar$, which is itself a solution.
+\end{proof}
+
+\begin{proposition}[limit on the total fall]\label{vi:prop:suddentotal}
+Under the same conditions
+\begin{equation}\label{vi:eq:suddentotal}
+\mt\le\sqrt{2\gamma\chi}\,\sqrt{w^2+\lambda e^2}
+\end{equation}
+at every gap, and $\mt\ge h$ where correctors are present. There the elasticity of $\mt$ to the size of the gap is $1-\gamma\theta w^2/\mt<1$. Where nobody is in, it is 1. \proved
+\end{proposition}
+\begin{proof}
+For $u\ge0$ we have $u-\tfrac12\gamma u^2\le L(1+u)\le u$. The two sides of the first inequality agree at $u=0$ together with their first two derivatives, and the third derivative of $L$ is positive. Hence $\theta\mt-\tfrac12\gamma\theta^2(w^2+\lambda e^2)\le G(\theta)\le\theta\mt-\tfrac12\gamma\theta^2w^2$ for $\theta\ge0$. The largest value of the left side is $\mt^2/(2\gamma(w^2+\lambda e^2))$ and may not exceed $\chi$. The largest value of the right side is $\mt^2/(2\gamma w^2)$ and is at least $\chi$ where correctors are present. For the elasticity use $\mt'=\lambda(1-z^{-\gamma})$ from Proposition~\ref{vi:prop:suddenopen}(b) and the formula for $\mo$. Where nobody is in, $\mt=(\nu+\lambda)f$ and $e=f$.
+\end{proof}
+The square root in~\eqref{vi:eq:suddentotal} is the whole yearly risk of one unit of the bet, with the stroke counted. If strokes take only a part of the gap, the first inequality still holds, by the same proof. If something can jump \emph{against} the correctors, the proof fails. With $\sigma^2=w^2+\lambda e^2$ the quotient $e/(\sigma\sqrt{2\gamma\chi})$ is therefore again a shortest expected life of today's gap $e$. But whoever measures risk only on gaps that are still open does not see the stroke and finds a limit that is too tight.
+
+\subsection{Short wealth}\label{vi:sec:suddenscarce}
+Now let the correctors own $K$ together, with little borrowing, so that $\theta e$ is small and $K$ stays put while the gap is open. To leading order the chance of a stroke then acts like a payment at the rate $\lambda$ \derived. With $x$, $y$ and $a$ as in Section~\ref{vi:sec:setting} and $\ell=\lambda/\nu$, the gap obeys, once correctors are in,
+\begin{equation}\label{vi:eq:suddenshort}
+x\frac{dy}{dx}+\ell y=\max\Bigl(1,\frac{x-y}{a}\Bigr),\qquad y=x\ \text{ up to }\ x_0=\frac1{1+\ell}.
+\end{equation}
+The left side is the total expected fall in units of $h$. On the right stands what correctors ask: 1 if wealth is ample, more if all of them are in and carry more than they would choose. While wealth is ample,
+\[
+y=\frac1\ell-\frac{(x/x_0)^{-\ell}}{\ell(1+\ell)}\quad(1+\ln x\text{ if }\ell=0),\qquad\text{as long as } a\ge x-y .
+\]
+At $x=8$ this takes $a=4.9$ without a stroke, $6.4$ for $\ell=0.5$ and $7.5$ for $\ell=2$ (\texttt{more.py}). The nearer the stroke, the more wealth it takes to be ample. Let $r$ be the rate of closing of an open gap over $\nu$.
+
+\begin{proposition}[more wealth, while it is short]\label{vi:prop:suddenshort}
+For equation~\eqref{vi:eq:suddenshort} with $\nu>0$, more wealth of the correctors, as long as it is short,
+\begin{enumerate}[nosep,label=(\alph*)]
+\item lowers $r$ at every size of the mistake,
+\item lengthens the expected time, from a given mistake, until the gap is half of what it is then or ends at a stroke; this time stays below $1/\lambda$,
+\item shortens the expected time from a given mistake until the gap is down to a fixed size or ends at a stroke. If wealth is ample when that size is reached, it changes nothing. \proved
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+While wealth is ample $dy/dx$ falls from 1 at $x_0$, so $x-y$ rises, and it reaches $a$ at one point $x_a$, which is larger for larger $a$. The rate is $r=(x/y)\,dy/dx=1/y-\ell$, which falls from 1. Beyond $x_a$ put $q=x/y$. Then $r=(q-1)/a-\ell$ and $dq/d\ln x=q(1-r)$, hence
+\[
+\frac{dr}{d\ln x}=(1-r)\Bigl(\frac1a+\ell+r\Bigr).
+\]
+So $r$ starts below 1 and rises towards 1, $dy/dx=r/q$ is below 1, $x-y$ goes on rising, and wealth stays short.
+
+(a) Take $a_1<a_2$. Up to $x_{a_2}$ the larger wealth is ample and its rate falls, while the rate for $a_1$ has risen since $x_{a_1}$, where the two were equal. After $x_{a_2}$ the two curves cannot meet, since at a meeting the one for $a_1$ would have the larger slope.
+(b) The mistake fades in the same way whatever the wealth. The gap has halved after the time $T$ at which the sum of $\nu r$ over time is $\ln2$. A lower $r$ at every $x$ makes $T$ longer, and the expected time is $(1-e^{-\lambda T})/\lambda$.
+(c) The right side of~\eqref{vi:eq:suddenshort} is not larger for larger $a$, and the start is the same. So $y$ at given $x$ is lower, strictly beyond $x_{a_1}$, and a fixed size is met at a larger $x$, that is, earlier. Up to $x_{a_1}$ both gaps are the same.
+\end{proof}
+With more borrowing the first sign can turn. With $K$ held still and $\gamma=3$ or 5, the open rate first rises with wealth and then falls. The largest of the five cases that we ran is $1.45\nu$, which is no bound. With logarithmic utility and wealth that moves, $\lambda=0.5\nu$, $\chi=0.05\nu$ and $\fs=1$, the rate is $1.04$, $1.11$, $1.22$, $0.78$ and $0.24\nu$ at $a=0.03$, $0.1$, $0.3$, $1$ and $3$. At $\fs=5$ and $a=10$ it is $6.4\nu$, and $8.9\nu$ for $\lambda=2\nu$. The gap itself fell with wealth in every case \computed{} (\texttt{short.py}, \texttt{logfull.py}).
+
+\subsection{If the stroke is the only end, the gap stands still}\label{vi:sec:suddenstill}
+Let $\nu=0$: the mistake stays as it is until the stroke. One might think that correctors then grind the gap down little by little. With ample wealth they do not.
+
+\begin{proposition}[standing still]\label{vi:prop:suddenstill}
+Let $\nu=0$ and let the conditions of Section~\ref{vi:sec:suddenample} hold. Among the paths of the gap that are continuous and bounded until the stroke, and that depend on nothing but time, there is one only: $e=\min(f,\ebar)$, with $\ebar=\infty$ if $\gamma>1$ and $\chi\ge\lambda/(\gamma-1)$. Its expected life is $1/\lambda$, whatever the wealth. \proved
+\end{proposition}
+\begin{proof}
+Where $0<e<f$ correctors are present and $e'=-\mo(e)$. Suppose first that $e$ is below $\min(f,\ebar)$ at some time. Then $\mo(e)>0$, and by Proposition~\ref{vi:prop:suddenopen}(b) it grows as $e$ falls, so $e$ passes zero. Below zero the same traders still hold $A(f-e)>0$, and now the stroke would cost them. From $L(1+u)\le u$, which holds for negative $u$ too, the total pay is at least $h$, so $\mo\ge h-\lambda e>h$: the path falls without limit. Suppose next that $e$ is above $f$. Then somebody holds the opposite bet and loses at the stroke. By the same inequality the gap must \emph{rise} by at least $h+\lambda e$ a year, again without limit. Suppose last that $\ebar<e<f$. Then $\mo(e)<0$, the gap widens faster and faster and reaches $f$. It cannot go back, since just below $f$ it rises. It cannot go beyond $f$, by the case before. And it cannot stay, since nobody would hold anything while a stroke alone pays more than the bill, so that all would want in. What is left is $e=\min(f,\ebar)$. There the gap can stay: at $\ebar$ those who are in are just paid, and at $f\le\ebar$ nobody wants in. Only the stroke ends it.
+\end{proof}
+Continuous outside noise, on which all traders might act together, changes nothing \argued: the pay needed grows only in proportion to the strength of the noise, and the mean distance from the resting place would still grow until it broke the bound. Jumps of the gap on some outside signal are not excluded.
+
+The life $1/\lambda$ says something only here. If the mistake also fades it never quite reaches zero, so the gap may be tiny long before the stroke, and Proposition~\ref{vi:prop:suddenshort} is the answer.
+
+If wealth is short and held still, the gap can also stand still, at a wider level. For $\gamma=1$ there is one such level; for other $\gamma$ we have not shown it. If wealth is short and moves, with logarithmic utility, the gap \emph{widens} on average while it is open, by at most $0.27\lambda e$ a year in the cases that we ran \computed{} (\texttt{standing.out}).
+
+\Credit
+A limit of the form~\eqref{vi:eq:suddentotal} is in print. \citet{bjorkslinko2006} bound the expected return per unit of total risk, jumps included \known{working paper version, Theorem~3.1}. In the parts of that version that we read we did not find the level $\sqrt{2\gamma\chi}$, derived from the bill of a corrector with power utility. There the level is chosen by the modeller. A level that comes from cost and risk aversion has a forerunner too, named in Section~\ref{vi:sec:funds}.
+
+A gap that is constant without correctors and ends at a stroke on a random day is the setting of \citet{kondor2009}, and there the outcome is another one. Kondor's correctors are risk neutral, their capital is limited, and there is no risk from news. Below a largest level of capital a positive gap must \emph{widen} as long as it is open, to pay those who wait \known{Proposition~1}. A constant positive gap cannot be, because without possible losses capital limits nobody (p.~639). A small cost of holding rules out the outcome with no gap at all, and with that cost the gap rises to a top level and stays there \known{Proposition~2}. The widening rests on a relative risk aversion below one and is absent with logarithmic utility (p.~645). Here risk from news and the bill limit what each corrector holds, and so the gap can stand still. Our own widening under short wealth was found with logarithmic utility, so it has another source. The outcomes differ too. The half-life of Kondor's expected gap rises with capital, without bound \known{Proposition~3}. Here, with ample wealth, it is $\ln2/\lambda$ whatever the capital. We read pages 634 to 639, 642 and 645.
+
+\Meaning
+\emph{How the kinds can be told apart} \argued. Two signs do not need the speed of the slow fall.
+\begin{itemize}[nosep]
+\item \emph{Lopsided gains.} If gaps end at a stroke, the daily gains of a corrector are skewed: their third moment is $\lambda e^3$ a year, against zero for a mistake that only fades and smooth news. With $w=0.25$ and $\lambda=0.5$ the skewness of one-day gains is about $2.5$ at a gap of 20 per cent and $0.45$ at 10 (\texttt{more.py}). This tells the \emph{kind} of closing, but it needs the closing itself: the sample must keep the gaps that ended, and at $\lambda=0.5$ there is one such event per gap in two years. News can jump too, but those jumps should not grow with the gap.
+\item \emph{Risk taken.} With ample wealth, correctors take the same risk $\theta w$ at every gap if the mistake only fades, and less at larger gaps if it can end at a stroke. This needs their holdings, not prices. The effect is modest. At gaps of 10, 20 and 30 per cent the position is $0.99$, $0.95$ and $0.91$ of that at small gaps for $w=0.25$ and $\lambda=0.2$, and $0.90$, $0.76$ and $0.65$ for $w=0.05$ and $\lambda=0.1$ (\texttt{more.py}). A flat position does not prove that the mistake only fades, since a limit on borrowing that binds gives it too, and short wealth gives the opposite sign.
+\end{itemize}
+A position with $\theta w>\sqrt{2\chi/\gamma}$ still shows that wealth is short, since by~\eqref{vi:eq:suddenopen} nobody goes beyond it when wealth is ample. A smaller one no longer shows that wealth is ample.
+
+What the section does not say: it does not explain why a mistake ends at a stroke, and it takes $\lambda$ as known to all and constant. A gap that stands still is no sign that nobody corrects it. Nor does a chance of a sudden end save the prediction that failed in closed-end funds (Section~\ref{vi:sec:funds}), because with ample wealth it makes the open fall of large gaps smaller, not larger. Open are a mistake that also moves at random, a limit on borrowing, wealth that moves when $\gamma\ne1$, and the proof that an outcome exists when wealth is short.

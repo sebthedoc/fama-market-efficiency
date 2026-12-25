@@ -1,0 +1,23 @@
+cap 0.650 c 1.99 x 4.90 cap binds up to a=1.06 pay 6.1 points a year
+  a 0.30 gap 26.3% rate 1.14 half 7.0 months (cap, at half: short)
+  a 1.00 gap 17.8% rate 1.68 half 13.6 months (cap, at half: ample)
+  a 1.06 gap 17.1% rate 1.76 half 14.3 months (cap, at half: ample)
+  a 1.06 gap 17.1% rate 0.71 half 14.4 months (short, at half: ample)
+  a 2.00 gap 15.9% rate 0.44 half 15.5 months (short, at half: ample)
+  a 5.00 gap 15.9% rate 0.39 half 15.5 months (ample, at half: ample)
+cap 0.163 c 0.50 x 4.90 cap binds up to a=3.88 pay 7.7 points a year
+  a 0.30 gap 29.1% rate 1.03 half 8.0 months (cap, at half: cap)
+  a 1.00 gap 26.9% rate 1.11 half 7.3 months (cap, at half: ample)
+  a 3.88 gap 18.1% rate 1.66 half 14.2 months (cap, at half: ample)
+  a 3.89 gap 18.1% rate 0.42 half 14.2 months (ample, at half: ample)
+  a 2.00 gap 23.9% rate 1.26 half 9.7 months (cap, at half: ample)
+  a 5.00 gap 18.1% rate 0.42 half 14.2 months (ample, at half: ample)
+x 10
+ c 0.5 border a=12.30 rate 2.60 to 0.32
+  halfway leaves the cap at a=6.64 (time over ln2: 0.587); shortest at a=6.63 (0.587); ample 2.22
+ c 2 border a=3.23 rate 2.83 to 0.57
+  halfway leaves the cap at a=1.86 (time over ln2: 0.544); shortest at a=1.86 (0.544); ample 2.38
+ c 4 border a=1.35 rate 2.17 to 0.87
+  halfway leaves the cap at a=0.45 (time over ln2: 0.761); shortest at a=0.57 (0.749); ample 2.38
+c=2 a=2 x=4: (2.386294361119891, 0.41905978419640516, 'ample')  c=.5 a=3 x=4: (2.7039385122571016, 0.4622886187439845, 'ample')
+bound on 1/(1-Lambda), cap 10, w .05, nu .2, f .3, gamma 1: 2.40
