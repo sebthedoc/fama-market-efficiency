@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.0, 25 December 2026
+## v53.0, 25 December 2026, 18:55:46 UTC
 
 Edition v53.0 prints what published studies say for and against our results, chapter by chapter, and corrects a corollary that was false as printed in one case.
 
