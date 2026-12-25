@@ -15,7 +15,7 @@ Also corrected:
 
 - Book, Part 8, the reduction behind Certificate 8.25. The last sentence, on what still rests on the program, left out a premise that the same passage names: a gap of relative size about 10 to the power of minus 48 in one test, which no proof closes.
 - *How wrong can a price be?*, Chapter 3: a multiplier of 9 was called the largest we found. It is not. It is a high figure that we chose for a sum.
-- *The same thing at two prices*: the gap of Palm and 3Com was at least 43 per cent of the price, and not at least 44. The sum gives 43.6.
+- *The same thing at two prices*: the gap of Palm and 3Com was at least 43 per cent of the price of the Palm shares, and not at least 44. The sum gives 43.6.
 - *Prices that move without a reason*, two places: one of two figures side by side is not adjusted for risk, and a study that was compared with another covers 1985 to 2015. The text now says both.
 - *How investors err*, the section on our own theory: it now says where the multiplier of 9 in our sum comes from. It is one standard error above a published estimate of 7.1, and nobody's estimate.
 
@@ -67,5 +67,5 @@ arXiv ([arXiv:2612.40434](https://arxiv.org/abs/2612.40434)) holds the earlier e
 | `the-price-of-being-right-v41.0-part9.pdf` | 56 | 733,748 | `10b50f930b1818c2a94790972b73861b3936f6e2dfbe254017f97958d2d14d60` |
 
 Registers: `how-wrong/claims.json` (278 entries).
-The version DOI of v45.0 is `10.5281/zenodo.25628110`; Zenodo assigns that of v46.0 after the release. The concept DOI
+The version DOI of v45.0 is `10.5281/zenodo.25628110`, that of v46.0 is `10.5281/zenodo.25628494`. The concept DOI
 `10.5281/zenodo.25565264` resolves to the latest archived edition.
