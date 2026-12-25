@@ -2,7 +2,7 @@
 
 This is the monograph of the project, *The Price of Being Right*: one text in fourteen chapters that follow the life of a wrong price. What would a right price be, what keeps prices right, how do they go wrong, why are they not corrected, how large does the error get, how long does it last, and what helps?
 
-It is never finished. Each chapter has the same four parts: the question, what is known from others, what we add, and what is open. In a written chapter every statement is to say whether it is known, ours or open.
+It might never be finished. Each chapter has the same four parts: the question, what is known from others, what we add, and what is open. In a written chapter every statement is to say whether it is known, ours or open.
 
 The chapters are being put together out of older texts, one at a time. Two are written as one text each: [1, Introduction](introduction/), and [4, What keeps prices right](what-keeps-right/). The pages of the other twelve tell what the chapter is about, what is known, what we add and what is open, and which older texts to read until it is written. If you read one text only, read [*How wrong can a price be?*](introduction/background/how-wrong-can-a-price-be.pdf). If you come with a question of your own, look in [From a question to a page](QUESTIONS.md): questions with a short answer each and the place to read.
 
