@@ -271,7 +271,7 @@ The text is [why-correction-fails.pdf](why-correction-fails.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.8, 26 December 2026. New is a background text, *Can more correction keep a price wrong?* In a model, correctors who sell only while the bet pays can keep a small error alive for as long as their money lasts, where the error would have ended in one boom and bust without them. Nothing in it has been measured. We searched a second time for studies on our result that better correction can end in none. One study was added. It cannot tell, and the studies still speak against the use of that result.
+Edition v53.8, 25 December 2026. New is a background text, *Can more correction keep a price wrong?* In a model, correctors who sell only while the bet pays can keep a small error alive for as long as their money lasts, where the error would have ended in one boom and bust without them. Nothing in it has been measured. We searched a second time for studies on our result that better correction can end in none. One study was added. It cannot tell, and the studies still speak against the use of that result.
 
 ## Background texts
 

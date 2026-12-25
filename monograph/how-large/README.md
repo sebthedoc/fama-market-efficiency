@@ -228,7 +228,7 @@ The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source i
 
 ## What changed last
 
-Edition v53.8, 26 December 2026. We searched a second time for studies on our result about dearer correcting and the size of the error. Two studies were added. Neither can tell, and no verdict changed: the studies still speak against the result.
+Edition v53.8, 25 December 2026. We searched a second time for studies on our result about dearer correcting and the size of the error. Two studies were added. Neither can tell, and no verdict changed: the studies still speak against the result.
 
 ## Background texts
 

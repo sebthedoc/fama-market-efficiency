@@ -215,7 +215,7 @@ The text is [what-keeps-prices-right.pdf](what-keeps-prices-right.pdf). Its sour
 
 ## What changed last
 
-Edition v53.8, 26 December 2026. We searched a second time for studies on the worth of knowledge that goes stale (Section 4.3.12) and again found none that measures it. That result of ours stays untested.
+Edition v53.8, 25 December 2026. We searched a second time for studies on the worth of knowledge that goes stale (Section 4.3.12) and again found none that measures it. That result of ours stays untested.
 
 ## Background texts
 

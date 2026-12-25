@@ -222,7 +222,7 @@ The text is [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.8, 26 December 2026. We searched a second time for studies on our result about taking back the last change. One study was added. It cannot tell, and the studies still speak against the use of that result.
+Edition v53.8, 25 December 2026. We searched a second time for studies on our result about taking back the last change. One study was added. It cannot tell, and the studies still speak against the use of that result.
 
 ## Background texts
 

@@ -128,7 +128,7 @@ The text is [open-questions.pdf](open-questions.pdf). Its source is `chapter.tex
 
 ## What changed last
 
-Edition v53.8, 26 December 2026. Section 14.11 counts four more studies, found when four of our results were searched a second time. None of the four can tell, and no verdict changed.
+Edition v53.8, 25 December 2026. Section 14.11 counts four more studies, found when four of our results were searched a second time. None of the four can tell, and no verdict changed.
 
 ## Background texts
 
