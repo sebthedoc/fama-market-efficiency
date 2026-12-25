@@ -2,95 +2,52 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-4667 items, 5925 records.
+4686 items, 6015 records.
 
 | State | Items |
 |---|---:|
-| verified | 3053 |
+| verified | 3112 |
 | withdrawn | 14 |
 | not found in the published text | 708 |
-| repaired, wording only | 71 |
+| repaired, wording only | 72 |
 | repaired, not read again | 512 |
 | partial | 120 |
-| changed | 70 |
-| repair | 33 |
-| failed | 21 |
+| changed | 27 |
+| repair | 34 |
+| failed | 22 |
 | open | 65 |
 
 ## changed
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
-| `cg:lem:bound` | Gaussian completeness: repair confirmed | proof-read | 2026-12-24 22:22 | claude-opus-5-6 | pass | 2 |
-| `cg:thm:main` | Gaussian completeness: verdict after repairs | proof-read | 2026-12-24 22:22 | claude-opus-5-6 | pass | 3 |
-| `cl:lem:rank` | Rank lemma | proof-read | 2026-12-24 20:49 | claude-opus-5-6 | pass | 1 |
-| `cl:thm:order` | Order of the gain | proof-read | 2026-12-24 20:49 | claude-opus-5-6 | pass | 1 |
-| `cl:thm:sdp` | Rational spectra: the exact law | proof-read | 2026-12-24 20:49 | claude-opus-5-6 | pass | 1 |
-| `cl:thm:upper` | Upper bound | proof-read | 2026-12-24 20:49 | claude-opus-5-6 | pass | 1 |
-| `cm:thm:gap` | Completeness: no gap, repair read | proof-read | 2026-12-24 21:48 | claude-opus-5-6 | pass | 2 |
-| `cm:thm:main` | Completeness: main theorem | proof-read | 2026-12-24 21:20 | claude-opus-5-6 | pass | 1 |
-| `cm:thm:quadn` | Completeness: quadratic cost, finitely many states | proof-read | 2026-12-24 21:48 | claude-opus-5-6 | pass | 1 |
-| `cr:thm:push` | Theorem on the push | proof-read | 2026-12-25 07:20 | not recorded | pass | 1 |
-| `cx:prop:total` | Count by exchange: total proposition | proof-read | 2026-12-24 21:34 | claude-opus-5-6 | pass | 1 |
-| `ds:thm:main` | Discounted saddle: main theorem | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 1 |
-| `el:thm:levy` | Effort law: Lévy news | proof-read | 2026-12-24 21:16 | claude-opus-5-6 | pass | 1 |
-| `fd:thm:comp` | Floor dichotomy: the comparison theorem | proof-read | 2026-12-24 21:14 | claude-opus-5-6 | pass | 1 |
-| `fd:thm:gauss` | Floor dichotomy for Gaussian worths | proof-read | 2026-12-24 21:14 | claude-opus-5-6 | pass | 1 |
-| `fe:rem:eq` | Remark on the equilibrium | own-derivation | 2026-12-24 13:00 | not recorded | pass | 1 |
-| `fp:thm:rate` | Fair prices: rate theorem | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 1 |
-| `fs:cor:C` | Flat score: corollary part (iv) | proof-read | 2026-12-24 21:37 | claude-opus-5-6 | pass | 2 |
-| `fs:thm:cube` | Flat score: cube-root law | proof-read | 2026-12-24 21:32 | claude-opus-5-6 | pass | 1 |
-| `gh:lem:shift` | Shift lemma | proof-read | 2026-12-24 13:26 | not recorded | pass | 1 |
-| `il:thm:jump` | Finitely many values: repair read | proof-read | 2026-12-24 20:49 | claude-opus-5-6 | pass | 2 |
-| `jc:cor:none` | No floor corollary | own-derivation | 2026-12-24 14:23 | not recorded | pass | 1 |
-| `jc:thm:main` | Several informed traders | own-derivation | 2026-12-24 14:23 | not recorded | pass | 1 |
-| `je:thm:main` | Main theorem: approximate equilibria and floor | own-derivation | 2026-12-24 14:07 | not recorded | pass | 2 |
-| `jl:num:floor` | Numerical floor table | own-derivation | 2026-12-24 14:02 | not recorded | pass | 1 |
-| `jl:prop:low` | Lower bound for the trader | proof-read | 2026-12-24 14:03 | not recorded | pass-with-changes | 2 |
-| `jl:thm:main` | Floor for news that jumps (director) | proof-read | 2026-12-24 17:24 | not recorded | pass | 3 |
-| `jo:thm:jumps` | Other news with jumps | own-derivation | 2026-12-24 14:23 | not recorded | pass | 1 |
-| `jv:num:count` | Table of floors by counting | numbers | 2026-12-24 14:20 | not recorded | pass | 1 |
-| `kh:lem:apriori` | A priori bounds | proof-read | 2026-12-24 14:27 | not recorded | pass | 1 |
-| `kl:cor:cost` | Learning law: cost corollary | proof-read | 2026-12-24 21:58 | claude-opus-5-6 | pass | 1 |
-| `kl:prop:bunch` | Learning law: bunching proposition | proof-read | 2026-12-24 21:58 | claude-opus-5-6 | pass | 1 |
-| `kl:thm:prod` | Learning law: product theorem | proof-read | 2026-12-24 21:58 | claude-opus-5-6 | pass | 1 |
-| `lb:cor:var` | Variance corollary | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
-| `lb:thm:B` | Learning theorem B | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
-| `lb:thm:effort` | Effort theorem, betting inequality, bridge, entropy half, coin, variance half | own-derivation | 2026-12-24 12:30 | not recorded | pass | 3 |
-| `lb:thm:main` | Rebuilt learning section: main theorem | own-derivation | 2026-12-24 12:30 | not recorded | pass | 1 |
-| `lb:thm:two` | Two-half statement | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
-| `ls:prop:rep` | Representation proposition | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
-| `ls:thm:ent` | Entropy theorem | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
-| `ls:thm:free` | Free theorem | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
-| `oc:num` | One clock: numerical results | numbers | 2026-12-24 21:42 | not recorded | pass | 1 |
-| `oc:thm:main` | One clock: main theorem | proof-read | 2026-12-24 21:42 | not recorded | pass | 1 |
-| `ol:prop:limits` | Two-state counterexample (ii) | own-derivation | 2026-12-24 12:04 | not recorded | pass | 2 |
-| `ol:thm:chain` | One law: chain theorem | own-derivation | 2026-12-24 12:04 | not recorded | pass | 1 |
-| `ol:thm:indep` | Changed independence proposition | proof-read | 2026-12-24 12:19 | not recorded | pass | 2 |
-| `pa:prop:demand` | Demand proposition | proof-read | 2026-12-24 21:26 | claude-opus-5-6 | pass | 1 |
-| `pa:prop:join` | Joining always pays something | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass | 1 |
-| `pa:thm:law` | The law for knowledge in parts | proof-read | 2026-12-25 07:00 | claude-opus-5-6 | pass | 1 |
-| `rk:thm:cara` | Risk: constant risk aversion | proof-read | 2026-12-24 22:07 | claude-opus-5-6 | pass | 1 |
-| `rv:lem:forget` | Rivalry: forgetting lemma | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
-| `rv:thm:many` | Rivalry: many traders | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
-| `sa:thm:mirror` | Sponsor, mirror equilibria | proof-read | 2026-12-24 21:42 | claude-opus-5-6 | pass | 1 |
-| `sg:thm:back` | Return theorem with fixes F1 to F8 | own-derivation | 2026-12-24 14:10 | not recorded | pass-with-changes | 4 |
-| `sl:thm:many` | Derivation of H(v) for secret purchases, proof of part (i) | proof-read | 2026-12-24 22:41 | claude-opus-5-6 | pass | 2 |
-| `sx:thm:comp` | Several traders exact: comparative statics | proof-read | 2026-12-24 22:11 | claude-opus-5-6 | pass | 1 |
-| `sx:thm:eq` | Several traders exact: equilibrium | proof-read | 2026-12-24 22:11 | claude-opus-5-6 | pass | 1 |
-| `sy:cor:saddle` | Saddle: corollary | proof-read | 2026-12-24 21:09 | claude-opus-5-6 | pass | 1 |
-| `sy:thm:eq` | Saddle: repair read | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 2 |
-| `sy:thm:id` | Saddle: repair read | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 2 |
-| `tc:cor:news` | Total cost: corollary on news | proof-read | 2026-12-24 21:59 | claude-opus-5-6 | pass | 1 |
-| `tc:prop:above` | Total cost: above the square | proof-read | 2026-12-24 21:59 | claude-opus-5-6 | pass | 1 |
-| `tc:thm:quad` | Total cost: quadratic bill | proof-read | 2026-12-24 21:59 | claude-opus-5-6 | pass | 1 |
-| `vf:prop:jumps` | New constants: orders that jump | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass-with-changes | 2 |
-| `vf:thm:main` | Main theorem for orders of finite variation | own-derivation | 2026-12-24 12:55 | not recorded | pass | 1 |
-| `vf:thm:sharp` | New constants for orders of finite variation: sharp bound | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass-with-changes | 2 |
-| `wa:cor:small` | Small-error corollary | own-derivation | 2026-12-24 13:59 | not recorded | pass | 2 |
-| `wa:prop:block` | Watched agent: block proposition and wa:lem:A | own-derivation | 2026-12-24 13:59 | not recorded | pass | 1 |
-| `wa:rem:fair` | Fairness remark | own-derivation | 2026-12-24 13:59 | not recorded | pass | 1 |
-| `wk:thm:main` | Main theorem of the watched agent | proof-read | 2026-12-24 17:24 | not recorded | pass | 2 |
+| `fe:rem:eq` | Changed parts of fe:rem:eq | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `jc:cor:none` | Changed parts of jc:cor:none | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `jc:thm:main` | Changed parts of jc:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `je:thm:main` | Changed parts of je:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `jl:num:floor` | Changed parts of jl:num:floor | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `jl:prop:low` | Changed parts of jl:prop:low | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `jl:thm:main` | Changed parts of jl:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 4 |
+| `jo:thm:jumps` | Changed parts of jo:thm:jumps | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `jv:num:count` | Changed parts of jv:num:count | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `lb:cor:var` | Changed parts of lb:cor:var | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `lb:thm:B` | Changed parts of lb:thm:B | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `lb:thm:effort` | Changed parts of lb:thm:effort | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 4 |
+| `lb:thm:main` | Changed parts of lb:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `lb:thm:two` | Changed parts of lb:thm:two | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `ls:prop:rep` | Changed parts of ls:prop:rep | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `ls:thm:ent` | Changed parts of ls:thm:ent | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `ls:thm:free` | Changed parts of ls:thm:free | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `oc:num` | Changed parts of oc:num | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `ol:prop:limits` | Changed parts of ol:prop:limits | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `ol:thm:chain` | Changed parts of ol:thm:chain | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `vf:prop:jumps` | Changed parts of vf:prop:jumps | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `vf:thm:main` | Changed parts of vf:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `vf:thm:sharp` | Changed parts of vf:thm:sharp | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `wa:cor:small` | Changed parts of wa:cor:small | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `wa:prop:block` | Changed parts of wa:prop:block | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `wa:rem:fair` | Changed parts of wa:rem:fair | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `wk:thm:main` | Changed parts of wk:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 
 ## failed
 
@@ -106,6 +63,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `oi:rem:fit` | What fits: capacity rented in advance | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 1 |
 | `pa:thm:sum` | Work 2: the sum, setting | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 2 |
 | `rg:thm:cost` | Costs, part (ii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 2 |
+| `rk:thm:cara` | Changed parts of rk:thm:cara | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | fail | 2 |
 | `tc:prop:exp` | What the growth of the information rate sorts, parts (iii) and (iv) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 2 |
 | `wi:prop:low` | Work 5: a lower limit from earnings | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | fail | 4 |
 | `working:f5-phenomena/gaps/CANDLE.md` | Upper limit on how fast a visible gap can close | own-derivation | 2026-12-25 10:44 | claude-opus-5-6 | fail | 2 |
@@ -1032,6 +990,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 |---|---|---|---|---|---|---:|
 | `book/opening-lot` | Book and Part 1: the capacity contract in words | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
 | `ce:prop:noceiling` | Foresight has no ceiling | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 3 |
+| `cr:ass:demand` | Work 1, assumption on money and demand | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass-with-changes | 1 |
 | `door/ch04-no-such-floor` | Chapter 4: the sentence on one corrector and the floor | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
 | `gp:thm:committed` | Laws I and IV from one quote, part (iii) | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 3 |
 | `new-results/sentences-fixed-capacity` | New results: sentences on fixed capacity | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
@@ -1643,6 +1602,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `s13/dealer-credit` | Dealer: credits and novelty sentence | source-check | 2026-12-24 22:10 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s16/several-exact-novelty` | Several traders exact: novelty | source-check | 2026-12-24 22:11 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s9/completeness-gauss-credit` | Credits and novelty of the Gaussian theorem | source-check | 2026-12-24 22:12 | claude-opus-5-6 | pass-with-changes | 1 |
+| `sg:thm:back` | Changed parts of sg:thm:back | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 5 |
 | `source:Greenwood-Thesmar-2011` | Credit to Greenwood and Thesmar 2011 | source-check | 2026-12-25 00:40 | claude-opus-5-6 | pass-with-changes | 1 |
 | `source:albagli2015` | Albagli 2015, holders with finite lives | source-check | 2026-12-25 07:44 | claude-opus-5-6 | partial | 1 |
 | `source:precedent-closed-form-knowledge-in-parts` | Search for a precedent of the closed form behind 1.19 | source-check | 2026-12-25 00:52 | claude-opus-5-6 | partial | 1 |
@@ -2479,6 +2439,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cf:lem:pi` | Lemma on Pi | own-derivation | 2026-12-24 11:10 | not recorded | pass | 1 |
 | `cf:rem:const` | Constants remark | own-derivation | 2026-12-24 11:10 | not recorded | pass | 1 |
 | `cf:thm:dep` | Theorem for dependent profiles | own-derivation | 2026-12-24 11:10 | not recorded | pass | 1 |
+| `cg:lem:bound` | Changed parts of cg:lem:bound | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `cg:lem:chain` | Gaussian completeness: chain lemma, repair read | proof-read | 2026-12-24 22:22 | claude-opus-5-6 | pass | 2 |
 | `cg:lem:convex` | Gaussian completeness: repair confirmed | proof-read | 2026-12-24 22:22 | claude-opus-5-6 | pass | 2 |
 | `cg:lem:erg` | Discounted values are at most the best long-run mean, uniformly in the start | own-derivation | 2026-12-25 11:06 | claude-opus-5-6 | pass | 1 |
@@ -2490,6 +2451,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cg:prop:two` | Two-state profile | own-derivation | 2026-12-24 11:22 | not recorded | pass | 2 |
 | `cg:thm:convex` | Convex case | own-derivation | 2026-12-24 11:22 | not recorded | pass | 1 |
 | `cg:thm:gap` | Gaussian completeness: repair confirmed | proof-read | 2026-12-24 22:22 | claude-opus-5-6 | pass | 3 |
+| `cg:thm:main` | Changed parts of cg:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 4 |
 | `cg:thm:rep` | Reputation example | own-derivation | 2026-12-24 11:22 | not recorded | pass | 1 |
 | `ch:lem:burst` | Correction with full force is cheap (Lemma 4.4) | proof-read | 2026-12-25 08:13 | claude-opus-5-6 | pass | 3 |
 | `ch:prop:short` | Both cases proved: fixed dates, and dates from the record with no accumulation at 0; the text says what is not | proof-read | 2026-12-25 10:45 | claude-sonnet-5-6 | pass | 3 |
@@ -2503,12 +2465,16 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ck:thm:main` | Lower bound with restarts | own-derivation | 2026-12-24 12:13 | not recorded | pass | 1 |
 | `cl:cor:dual` | Dual form of the bound | proof-read | 2026-12-24 20:59 | claude-opus-5-6 | pass | 1 |
 | `cl:lem:mmse` | Door Appendix B: the first lemma | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 4 |
+| `cl:lem:rank` | Changed parts of cl:lem:rank | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `cl:prop:costs` | Proposition B.5(i): neither who rents nor how much is drawn by lot | proof-read | 2026-12-25 11:27 | claude-opus-5-6 | pass | 6 |
 | `cl:prop:exist` | Competition: such profiles exist | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass | 4 |
 | `cl:thm:finite` | Competition: finitely many rivals | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass | 4 |
 | `cl:thm:jd` | A diffusion with jumps | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
 | `cl:thm:law` | Theorem B.2(iii): neither who rents nor how much is drawn by lot | proof-read | 2026-12-25 11:27 | claude-opus-5-6 | pass | 5 |
+| `cl:thm:order` | Changed parts of cl:thm:order | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `cl:thm:power` | Power tails | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
+| `cl:thm:sdp` | Changed parts of cl:thm:sdp | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `cl:thm:upper` | Changed parts of cl:thm:upper | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `cl:thm:zero` | The value at zero error | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
 | `closed-economy/ce:thm:bound` | Closed economy: committed correctors bound and both remarks | proof-read | 2026-12-24 22:27 | claude-opus-5-6 | pass | 1 |
 | `cluster-floor/counterexample` | Cluster floor (4): the counterexample law | numbers | 2026-12-20 02:10 | not recorded | pass | 1 |
@@ -2527,7 +2493,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cm:lem:value` | Completeness: value lemma, repair read | proof-read | 2026-12-24 21:48 | claude-opus-5-6 | pass | 2 |
 | `cm:r31-repairs` | Completeness: the seven repairs of R31 | proof-read | 2026-12-24 21:48 | claude-opus-5-6 | pass | 1 |
 | `cm:thm:dual` | Completeness: two-state dual, repair read | proof-read | 2026-12-24 21:48 | claude-opus-5-6 | pass | 2 |
+| `cm:thm:gap` | Changed parts of cm:thm:gap | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `cm:thm:main` | Changed parts of cm:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `cm:thm:quad` | Completeness: quadratic theorem, repair read | proof-read | 2026-12-24 21:48 | claude-opus-5-6 | pass | 2 |
+| `cm:thm:quadn` | Changed parts of cm:thm:quadn | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `cm:thm:set` | Completeness: set theorem and lemmas | proof-read | 2026-12-24 21:20 | claude-opus-5-6 | pass | 1 |
 | `cn:cap` | Capacity proposition | proof-read | 2026-12-24 22:26 | not recorded | pass | 1 |
 | `cn:charge` | Charge per order | proof-read | 2026-12-24 22:26 | not recorded | pass | 1 |
@@ -2597,6 +2566,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cq:thm:capjump` | Caps: jumps | proof-read | 2026-12-24 22:31 | claude-opus-5-6 | pass | 2 |
 | `cq:thm:even` | Evenness, part (ii), the converse | proof-read | 2026-12-24 22:56 | not recorded | pass | 2 |
 | `cq:thm:noise` | Consequences: window of noise | proof-read | 2026-12-24 22:31 | claude-opus-5-6 | pass | 2 |
+| `cr:ass:inside` | Work 1, assumption for coverage | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
+| `cr:ass:risk` | Work 1, assumption on correctors who bear risk | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `cr:cor:capital` | Corollary on capital (work 1, Section 6) | proof-read | 2026-12-25 07:16 | not recorded | pass | 1 |
 | `cr:cor:twofold` | No free gain, and wrong prices | own-derivation | 2026-12-25 11:05 | claude-opus-5-6 | pass | 4 |
 | `cr:lem:floor` | Lemma on the floor of likeness (work 1) | proof-read | 2026-12-25 07:16 | not recorded | pass | 1 |
@@ -2643,6 +2614,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cr:thm:front` | Front theorem | own-derivation | 2026-12-24 11:52 | not recorded | pass | 1 |
 | `cr:thm:imposs` | Impossibility theorem | proof-read | 2026-12-25 07:16 | not recorded | pass | 1 |
 | `cr:thm:prove` | How much one error can prove | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
+| `cr:thm:push` | Changed parts of cr:thm:push | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `cr:thm:resale` | The price of the right to resell | own-derivation | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `cr:thm:risk` | The floor with correctors who bear risk | own-derivation | 2026-12-25 11:05 | claude-opus-5-6 | pass | 3 |
 | `cr:thm:tests` | No test on returns certifies a price (work 1) | proof-read | 2026-12-25 07:20 | not recorded | pass | 2 |
@@ -2666,6 +2638,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cw:prop:speed` | Competition: speed bound | own-derivation | 2026-12-24 12:23 | not recorded | pass | 1 |
 | `cx:lem:count` | Count by exchange: counting lemma | proof-read | 2026-12-24 21:34 | claude-opus-5-6 | pass | 1 |
 | `cx:prop:race` | Count by exchange: race proposition | proof-read | 2026-12-24 21:34 | claude-opus-5-6 | pass | 1 |
+| `cx:prop:total` | Changed parts of cx:prop:total | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `cx:prop:total-countbyexchange` | Copy in the core text of cx:prop:total | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
+| `cx:thm:conv-countbyexchange` | Copy in the core text of cx:thm:conv | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
+| `cx:thm:two-countbyexchange` | Copy in the core text of cx:thm:two | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `cxf:lem:P` | Convex functional: repairs read | proof-read | 2026-12-24 20:45 | claude-opus-5-6 | pass | 2 |
 | `cxf:num` | Convex functional: repairs read | proof-read | 2026-12-24 20:45 | claude-opus-5-6 | pass | 2 |
 | `cxf:prop:tails` | Convex functional: repairs read | proof-read | 2026-12-24 20:45 | claude-opus-5-6 | pass | 2 |
@@ -2684,6 +2660,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `de:thm:dealer` | Dealer: dealer theorem, with its definition | proof-read | 2026-12-24 22:10 | claude-opus-5-6 | pass | 1 |
 | `de:thm:ld` | Dealer: large-deviation theorem | proof-read | 2026-12-24 22:10 | claude-opus-5-6 | pass | 1 |
 | `de:thm:move` | Dealer: movement theorem | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
+| `de:thm:move-dealer` | Copy in the core text of de:thm:move | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
+| `de:thm:pay-dealer` | Copy in the core text of de:thm:pay | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `dec/dec:prop:data` | Decomposition: data proposition | proof-read | 2026-12-24 22:49 | claude-opus-5-6 | pass | 1 |
 | `dec/dec:prop:gauss` | Decomposition: Gaussian shares | proof-read | 2026-12-24 22:49 | claude-opus-5-6 | pass | 1 |
 | `dec/dec:thm:contract` | Contracts theorem, parts (b) to (d) with the new argument | proof-read | 2026-12-24 22:56 | claude-opus-5-6 | pass | 2 |
@@ -2746,6 +2724,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `dq:thm:exist` | Existence theorem for the two-state game | own-derivation | 2026-12-24 11:43 | not recorded | pass | 1 |
 | `dq:thm:limit` | Limit theorem | own-derivation | 2026-12-24 11:43 | not recorded | pass | 1 |
 | `dq:thm:silence` | Silence theorem and dq:rem:wait | own-derivation | 2026-12-24 11:43 | not recorded | pass | 1 |
+| `ds:thm:main` | Changed parts of ds:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `dx:cor:exact` | The law for knowledge in parts, Appendix C | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `dx:cor:shape` | Appendix C: old news is played down | proof-read | 2026-12-25 00:52 | claude-opus-5-6 | pass | 1 |
 | `dx:lem:cbf` | Appendix C: complete Bernstein lemma | proof-read | 2026-12-25 00:52 | claude-opus-5-6 | pass | 2 |
@@ -2786,7 +2765,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `el:cor:floor` | Effort law: the floor corollary | proof-read | 2026-12-24 21:16 | claude-opus-5-6 | pass | 1 |
 | `el:prop:two` | Effort law: two states | proof-read | 2026-12-24 21:16 | claude-opus-5-6 | pass | 1 |
 | `el:prop:waste` | Effort law: waste proposition | proof-read | 2026-12-24 21:16 | claude-opus-5-6 | pass | 1 |
-| `el:thm:diff` | Law II for news with a diffusive part: joint independence | proof-read | 2026-12-25 11:27 | claude-opus-5-6 | pass | 2 |
+| `el:thm:diff` | Changed parts of el:thm:diff | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `el:thm:diff-effortlaw` | Copy in the core text of el:thm:diff | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
+| `el:thm:levy` | Changed parts of el:thm:levy | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `empirical-shocks/theorem1.2` | Extension 5A, Theorem 1.2: fixed-fee reversal and costly index | proof-read | 2026-12-19 20:01 | not recorded | pass | 1 |
 | `empirical-shocks/theorem1.3` | Extension 5A, Theorem 1.3: difference-in-differences separation | proof-read | 2026-12-19 20:01 | not recorded | pass | 1 |
 | `empirical-shocks/theorem3.1` | Extension 5A, Theorem 3.1: disclosure shock | proof-read | 2026-12-19 20:01 | not recorded | pass | 1 |
@@ -2825,6 +2806,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `fd:prop:guard` | Guard proposition | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
 | `fd:prop:two` | Two-source proposition | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
 | `fd:rem:iou` | Remark on the Ornstein-Uhlenbeck case | proof-read | 2026-12-24 21:14 | claude-opus-5-6 | pass | 1 |
+| `fd:thm:comp` | Changed parts of fd:thm:comp | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `fd:thm:gauss` | Changed parts of fd:thm:gauss | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `fe:lem:w` | Value function lemma | own-derivation | 2026-12-24 13:00 | not recorded | pass | 1 |
 | `fe:rem:mr` | Remark on mean reversion | own-derivation | 2026-12-24 13:00 | not recorded | pass | 1 |
 | `fe:thm:mr` | Print passages in exact_band_equilibrium (changes only) | own-derivation | 2026-12-24 13:03 | not recorded | pass | 2 |
@@ -2851,11 +2834,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `fl:thm:C` | Theorem fl:thm:C: one-ratio law | proof-read | 2026-12-24 16:24 | not recorded | pass | 1 |
 | `fm:lem:span` | Finitely many scores: span lemma | proof-read | 2026-12-24 21:24 | claude-opus-5-6 | pass | 1 |
 | `fm:prop:can` | Finitely many scores: what lists can do | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
+| `fm:thm:main-finitelymanyscores` | Copy in the core text of fm:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `fp:lem:zero` | Fair prices: zero-charge lemma | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 1 |
 | `fp:prop:every` | Proposition fp:prop:every: every equilibrium | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 1 |
 | `fp:prop:half` | Fair prices: remarks and propositions | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 1 |
 | `fp:prop:one` | Proposition fp:prop:one: one period, noise seen | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 1 |
 | `fp:rem:coin` | Remark fp:rem:coin: shading in general | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 1 |
+| `fp:thm:rate` | Changed parts of fp:thm:rate | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `fp:thm:rate-fairprices` | Copy in the core text of fp:thm:rate | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `fr:cor:exp` | Corollary fr:cor:exp: balance, pathwise and in expectation | proof-read | 2026-12-24 16:21 | not recorded | pass | 2 |
 | `fr:lem:conv` | Lemma fr:lem:conv: Gaussian convolutions with a finite second moment | proof-read | 2026-12-24 16:21 | not recorded | pass | 2 |
 | `fr:lem:verify` | Lemma fr:lem:verify: from convolution structure to filter regularity | proof-read | 2026-12-24 16:21 | not recorded | pass | 2 |
@@ -2863,12 +2849,16 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `fr:thm:benes` | Theorem fr:thm:benes: Bene\v{s} filter | proof-read | 2026-12-24 16:21 | not recorded | pass | 2 |
 | `fr:thm:jump` | Theorem fr:thm:jump: jumps with a Gaussian factor | proof-read | 2026-12-24 16:21 | not recorded | pass | 3 |
 | `fr:thm:mix` | Theorem fr:thm:mix: Gaussian mixture prior | proof-read | 2026-12-24 16:21 | not recorded | pass | 2 |
+| `fs:cor:C` | Changed parts of fs:cor:C | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `fs:cor:C-flatscore` | Copy in the core text of fs:cor:C | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `fs:lem:C` | Flat score: lemma that (C) is equivalent to (N2) and (N3) | proof-read | 2026-12-24 21:37 | claude-opus-5-6 | pass | 1 |
 | `fs:lem:cert` | Flat score: lemmas | proof-read | 2026-12-24 21:32 | claude-opus-5-6 | pass | 1 |
 | `fs:lem:large` | Lemma fs:lem:large: large errors | proof-read | 2026-12-24 21:32 | claude-opus-5-6 | pass | 1 |
 | `fs:lem:score` | Scores that are flat for small errors: three elementary facts | own-derivation | 2026-12-25 11:06 | claude-opus-5-6 | pass | 1 |
 | `fs:lem:small` | Lemma fs:lem:small: small errors | proof-read | 2026-12-24 21:32 | claude-opus-5-6 | pass | 1 |
 | `fs:prop:frontvar` | Flat score: variance-only frontier | proof-read | 2026-12-24 21:37 | claude-opus-5-6 | pass | 1 |
+| `fs:thm:cube` | Changed parts of fs:thm:cube | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `fs:thm:cube-flatscore` | Copy in the core text of fs:thm:cube | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `fs:thm:jump` | Flat score: jump theorem | proof-read | 2026-12-24 21:32 | claude-opus-5-6 | pass | 1 |
 | `fv:cor:bounds` | Corollary fv:cor:bounds: bounds that carry over | proof-read | 2026-12-24 16:42 | not recorded | pass | 2 |
 | `fv:def:game` | Print passages: new definition | own-derivation | 2026-12-24 13:03 | not recorded | pass | 1 |
@@ -2892,6 +2882,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ge:thm:part` | Existence for the partial record | own-derivation | 2026-12-24 11:33 | not recorded | pass | 1 |
 | `ge:thm:relax` | Followers' payoff | proof-read | 2026-12-24 11:46 | not recorded | pass | 2 |
 | `general-cost/table` | Table of the general cost section | numbers | 2026-12-24 22:34 | claude-opus-5-6 | pass | 1 |
+| `gh:lem:shift` | Changed parts of gh:lem:shift | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `gh:num:gauss` | Numerical result gh:num:gauss | numbers | 2026-12-24 17:37 | not recorded | pass | 1 |
 | `gh:prop:lower` | F2: reflection together with the flow | own-derivation | 2026-12-24 14:27 | not recorded | pass | 2 |
 | `gh:prop:shift` | The common shift | proof-read | 2026-12-24 13:26 | not recorded | pass | 1 |
@@ -2943,6 +2934,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `il:prop:chain` | Chaining bound | proof-read | 2026-12-24 20:23 | claude-opus-5-6 | pass | 1 |
 | `il:prop:hol` | Hölder worths | proof-read | 2026-12-24 20:23 | claude-opus-5-6 | pass | 1 |
 | `il:thm:ito` | Ito worths | proof-read | 2026-12-24 20:23 | claude-opus-5-6 | pass | 1 |
+| `il:thm:jump` | Changed parts of il:thm:jump | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `il:thm:low` | The lower bound: repair read | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 3 |
 | `il:thm:rough` | Rough Gaussian worths: the formula fails completely | proof-read | 2026-12-24 20:23 | claude-opus-5-6 | pass | 1 |
 | `il:thm:smooth` | Smooth Gaussian worths: repair read | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 3 |
@@ -3030,10 +3022,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `kept:ke:sec:wang` | Two limits of older markets: the sentence on r and the opening of the proof | source-check | 2026-12-25 11:19 | claude-sonnet-5-6 | pass | 1 |
 | `kept:s09_round-two-tables` | One round: the two tables of exact rents and errors with their introducing sentences | source-check | 2026-12-25 11:19 | claude-sonnet-5-6 | pass | 1 |
 | `kh:cor:burst` | Burst corollary | proof-read | 2026-12-24 14:22 | not recorded | pass | 2 |
+| `kh:lem:apriori` | Changed parts of kh:lem:apriori | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `kh:prop:band` | Neutrality condition near the band | proof-read | 2026-12-24 13:37 | not recorded | pass | 1 |
 | `kh:prop:burst` | Burst example | proof-read | 2026-12-24 13:37 | not recorded | pass | 1 |
 | `kh:prop:cont` | No continuous version | proof-read | 2026-12-24 13:37 | not recorded | pass | 1 |
 | `kh:rem:close` | Remark on closure | proof-read | 2026-12-24 13:37 | not recorded | pass | 1 |
+| `kl:cor:cost` | Changed parts of kl:cor:cost | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `kl:prop:bunch` | Changed parts of kl:prop:bunch | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `kl:thm:prod` | Changed parts of kl:thm:prod | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `lb:cor:batch` | Batch corollary | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
 | `lb:cor:ent` | Entropy half for rho >= 0 | own-derivation | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 3 |
 | `lb:cor:excess` | Excess corollary | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
@@ -3046,6 +3042,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ld:prop:var` | Proposition ld:prop:var: variance representation and decomposition | proof-read | 2026-12-24 15:59 | not recorded | pass | 1 |
 | `ld:thm:add` | Theorem ld:thm:add: value of any access schedule | proof-read | 2026-12-24 15:59 | not recorded | pass | 1 |
 | `ld:thm:sign` | Theorem ld:thm:sign: sign theorem | proof-read | 2026-12-24 15:59 | not recorded | pass | 1 |
+| `le:cor:set-largesterror` | Copy in the core text of le:cor:set | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `le:lem:acc` | Lemma le:lem:acc | proof-read | 2026-12-24 21:34 | claude-opus-5-6 | pass | 1 |
 | `le:lem:risk` | Largest error: risk lemma | proof-read | 2026-12-24 21:34 | claude-opus-5-6 | pass | 1 |
 | `le:lem:tan` | Largest error: tangent lemma | proof-read | 2026-12-24 21:34 | claude-opus-5-6 | pass | 1 |
@@ -3256,6 +3253,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `lv:thm:ver` | Theorem lv:thm:ver: verification | proof-read | 2026-12-24 15:59 | not recorded | pass | 1 |
 | `ma:lem:cont` | Continuity lemma | proof-read | 2026-12-24 22:52 | claude-opus-5-6 | pass | 2 |
 | `ma:lem:jumps` | Jumps lemma | proof-read | 2026-12-24 22:52 | claude-opus-5-6 | pass | 1 |
+| `ma:thm:ladder-attempt` | Copy in the core text of ma:thm:ladder | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
+| `ma:thm:sep-attempt` | Copy in the core text of ma:thm:sep | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `md:thm:tail` | Theorem md:thm:tail: Student-\(t\) near infinite variance | proof-read | 2026-12-24 17:12 | not recorded | pass | 2 |
 | `mh:lem:fin` | Finite games | own-derivation | 2026-12-24 13:42 | not recorded | pass | 1 |
 | `mh:rem:game` | Remark mh:rem:game | proof-read | 2026-12-24 13:42 | not recorded | pass | 1 |
@@ -3318,6 +3317,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `ob:num:bench` | Benchmark number 0.0073977 | program-run | 2026-12-24 17:04 | not recorded | pass | 1 |
 | `ob:thm:gen` | General watched-agent theorem | own-derivation | 2026-12-24 11:52 | not recorded | pass | 1 |
 | `ob:thm:main` | Theorem ob:thm:main: two-account bond | proof-read | 2026-12-23 22:34 | not recorded | pass | 2 |
+| `oc:thm:main` | Changed parts of oc:thm:main | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `oi:prop:code` | Code proposition | proof-read | 2026-12-24 22:19 | claude-opus-5-6 | pass | 1 |
 | `oi:prop:point` | Point proposition | proof-read | 2026-12-24 22:19 | claude-opus-5-6 | pass | 1 |
 | `oi:thm:main/example-1.48` | The example that earns 1.48 with foresight | proof-read | 2026-12-25 11:35 | claude-opus-5-6 | pass | 4 |
@@ -3325,6 +3325,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `oi:thm:two` | Two states: table of the gap | proof-read | 2026-12-24 22:19 | claude-opus-5-6 | pass | 1 |
 | `ol:cor:convex` | Convex-cost corollary | own-derivation | 2026-12-24 12:18 | not recorded | pass | 1 |
 | `ol:thm:convex` | Convex-cost theorem | own-derivation | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
+| `ol:thm:indep` | Changed parts of ol:thm:indep | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `op:thm:P` | No fair bet beats the public's learning | proof-read | 2026-12-24 20:22 | claude-opus-5-6 | pass | 1 |
 | `op:thm:long` | The converse holds in the long run with Gaussian news | proof-read | 2026-12-24 20:22 | claude-opus-5-6 | pass | 1 |
 | `op:thm:lot` | The converse holds for a Gaussian lot | proof-read | 2026-12-24 20:22 | claude-opus-5-6 | pass | 1 |
@@ -3337,9 +3338,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `pa:lem:rate` | What an error costs in information and what it can pay | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `pa:lem:rent` | Rent and capacity | proof-read | 2026-12-25 07:00 | claude-opus-5-6 | pass | 2 |
 | `pa:prop:coin` | Price of accuracy: the public coin | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
+| `pa:prop:demand` | Changed parts of pa:prop:demand | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `pa:prop:entry` | What free entry fixes (Proposition 3.1) | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass | 2 |
 | `pa:prop:eta` | Proposition on eta | proof-read | 2026-12-24 21:26 | claude-opus-5-6 | pass | 1 |
 | `pa:prop:few` | Few rivals, and the paragraphs on the size of the terms | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 4 |
+| `pa:prop:join` | Changed parts of pa:prop:join | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `pa:prop:joined` | Joined forecasts, and the sentences elsewhere that quote it | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 2 |
 | `pa:prop:least` | Least-error proposition | proof-read | 2026-12-24 21:26 | claude-opus-5-6 | pass | 1 |
 | `pa:prop:noisyall` | No linear rule changes the order | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 4 |
@@ -3355,6 +3358,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `pa:thm:drift` | Drift of the price | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `pa:thm:finite` | Finitely many scores: sufficiency | proof-read | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 2 |
 | `pa:thm:floor` | A price for each piece | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 3 |
+| `pa:thm:law` | Changed parts of pa:thm:law | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `pa:thm:low` | A bound for all rules (knowledge in parts) | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 4 |
 | `pa:thm:none` | No finite error, apart from an odd case | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `patience/pc:eq:id` | Patience: identity | proof-read | 2026-12-24 22:41 | claude-opus-5-6 | pass | 1 |
@@ -3768,9 +3772,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `rn:thm:V1` | A corrector who counts on the reaction | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 4 |
 | `rn:thm:pay` | Theorem 2.2 | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass | 2 |
 | `rn:thm:tax` | Theorem 2.1 | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass | 2 |
+| `rv:lem:forget` | Changed parts of rv:lem:forget | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `rv:num:two` | Computed table for two traders | numbers | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
 | `rv:prop:error` | Rivalry: error | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
 | `rv:thm:gauss` | Rivalry: Gaussian formulas | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
+| `rv:thm:many` | Changed parts of rv:thm:many | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `rv:thm:rent` | Rivalry: rented capacity | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
 | `s3/second_order-claims` | Second order: repair read | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 2 |
 | `s41:efficient-error-text` | Work 4: text and table around the best error | numbers | 2026-12-25 11:05 | claude-opus-5-6 | pass | 3 |
@@ -3792,6 +3798,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sa:thm:adapted` | Theorem sa:thm:adapted | proof-read | 2026-12-23 20:50 | not recorded | pass | 1 |
 | `sa:thm:duality` | Theorem sa:thm:duality: strong duality | proof-read | 2026-12-23 20:50 | not recorded | pass | 1 |
 | `sa:thm:identity` | Theorem sa:thm:identity: mispricing identity | proof-read | 2026-12-23 20:50 | not recorded | pass | 1 |
+| `sa:thm:mirror` | Changed parts of sa:thm:mirror | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `sa:thm:saddle` | Theorem sa:thm:saddle | proof-read | 2026-12-23 20:50 | not recorded | pass | 1 |
 | `sa:thm:small` | Theorem sa:thm:small | proof-read | 2026-12-23 20:50 | not recorded | pass | 1 |
 | `sa:thm:upper` | Theorem sa:thm:upper: upper bound from the invisible family | proof-read | 2026-12-23 20:50 | not recorded | pass | 1 |
@@ -3811,6 +3818,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sg:lem:cont` | Continuity lemma | own-derivation | 2026-12-24 14:00 | not recorded | pass | 1 |
 | `sg:lem:mix` | Lemma on mixed rules | own-derivation | 2026-12-24 14:10 | not recorded | pass | 3 |
 | `sg:thm:exist` | Existence theorem | own-derivation | 2026-12-24 14:00 | not recorded | pass | 1 |
+| `sl:thm:many` | Changed parts of sl:thm:many | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `so:cor:quad` | Second order: repairs read | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 2 |
 | `so:num` | Second order: repair read | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 2 |
 | `so:prop:poly` | Second order: repairs read | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 2 |
@@ -3829,6 +3837,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sq:thm:rev` | Density quote: revenue theorem | proof-read | 2026-12-24 20:55 | claude-opus-5-6 | pass | 1 |
 | `sr:lem:density` | Lemma sr:lem:density: density of a square integrable strategy | proof-read | 2026-12-24 16:27 | not recorded | pass | 3 |
 | `st:cor:phase` | Corollary phase | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass | 2 |
+| `st:cor:same` | Work 3, copy of jf:cor:same | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `st:lem:above` | Lemma above | proof-read | 2026-12-25 07:23 | claude-opus-5-6 | pass | 1 |
 | `st:lem:add` | Pay adds up over independent portfolios | proof-read | 2026-12-25 07:16 | not recorded | pass | 2 |
 | `st:lem:budget` | Lemma budget | proof-read | 2026-12-25 07:23 | claude-opus-5-6 | pass | 1 |
@@ -3890,9 +3899,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `sx:cor:cheap` | Corollary sx:cor:cheap: cheap trading | proof-read | 2026-12-24 22:11 | claude-opus-5-6 | pass | 1 |
 | `sx:cor:many` | Several traders exact: corollaries | proof-read | 2026-12-24 22:11 | claude-opus-5-6 | pass | 1 |
 | `sx:prop:free` | Several traders exact: free trading | proof-read | 2026-12-24 22:11 | claude-opus-5-6 | pass | 1 |
+| `sx:thm:comp` | Changed parts of sx:thm:comp | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `sx:thm:eq` | Changed parts of sx:thm:eq | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `sy:cor:saddle` | Changed parts of sy:cor:saddle | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `sy:prop:batch` | Saddle: repair read | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 2 |
 | `sy:prop:lr` | Saddle: long-run proposition | proof-read | 2026-12-24 21:09 | claude-opus-5-6 | pass | 1 |
 | `sy:prop:quad` | Saddle: quadratic proposition | proof-read | 2026-12-24 21:09 | claude-opus-5-6 | pass | 1 |
+| `sy:thm:eq` | Changed parts of sy:thm:eq | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
+| `sy:thm:id` | Changed parts of sy:thm:id | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 3 |
 | `sy:thm:val` | Saddle: repair read | proof-read | 2026-12-24 21:30 | claude-opus-5-6 | pass | 2 |
 | `t2-nonrival/2a-counterexample-X8` | Info sellers t2: counterexample X8' and the repaired bound | proof-read | 2026-12-20 13:17 | not recorded | pass | 1 |
 | `t2-nonrival/2a-flow-NR` | Info sellers t2: flow M1 never needs (NR) | proof-read | 2026-12-20 13:17 | not recorded | pass | 1 |
@@ -3905,7 +3919,10 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `t3-analysts/3a(iv)` | Analysts t3, 3a (iv): closed forms | proof-read | 2026-12-20 13:17 | not recorded | pass | 1 |
 | `t3-analysts/3a-sign` | Analysts t3, 3a: sign condition and corollaries | proof-read | 2026-12-20 13:17 | not recorded | pass | 1 |
 | `t3-analysts/3c(b)` | Analysts t3, 3c (b): Pythagoras and the class algebra, given (a) | proof-read | 2026-12-20 13:17 | not recorded | pass | 1 |
+| `tc:cor:news` | Changed parts of tc:cor:news | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
+| `tc:prop:above` | Changed parts of tc:prop:above | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `tc:prop:burst` | Burst proposition | proof-read | 2026-12-24 22:22 | claude-opus-5-6 | pass | 1 |
+| `tc:thm:quad` | Changed parts of tc:thm:quad | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 2 |
 | `theorem-QC/JD.2-class` | Revision 7: JD.2 is level alpha on the bounded class | proof-read | 2026-12-19 09:21 | not recorded | pass | 2 |
 | `theorem-QC/PE(a)` | Theorem PE (a): repair of the class and the maximin value | proof-read | 2026-12-18 18:25 | not recorded | pass | 2 |
 | `theorem-QC/PE(b)` | Theorem PE (b): the minimal span | proof-read | 2026-12-18 17:49 | not recorded | pass | 1 |
@@ -4625,9 +4642,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `wa:rem:chain` | Remark wa:rem:chain: the threshold method for chains | proof-read | 2026-12-24 16:08 | not recorded | pass | 2 |
 | `wa:thm:diff` | Diffusion theorem | own-derivation | 2026-12-25 11:15 | claude-sonnet-5-6 | pass | 3 |
 | `wh:cor:levy` | Corollary ee:cor:levy | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass | 2 |
+| `wh:cor:pay` | Work 4, copy of as:cor:pay | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `wh:cor:who` | Corollary ee:cor:who | proof-read | 2026-12-25 06:43 | claude-opus-5-6 | pass | 2 |
 | `wh:lem:toll` | The toll is the least cost | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 3 |
 | `wh:prop:fund` | Example of a fund paying out (band) | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass | 1 |
+| `wh:prop:gain` | Work 4, copy of as:prop:gain | proof-read | 2026-12-25 11:34 | claude-opus-5-6 | pass | 1 |
 | `wh:prop:none` | A bounded wage: what is earned when nothing is paid out | own-derivation | 2026-12-25 11:35 | claude-opus-5-6 | pass | 2 |
 | `wh:prop:report` | The exit | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `wh:prop:ruin` | Ruin and time | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
