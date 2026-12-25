@@ -213,7 +213,7 @@ The [ledger](verification/ledger/README.md) is a file to which records are added
 
 Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.
 
-Many records have no fingerprint: <!--n:ck_unmarked-->4,324<!--/n--> of the <!--n:ledger_records-->9,114<!--/n-->, nearly all of them entered from older reports. Of the <!--n:ledger_verified-->4,543<!--/n--> items that count as verified, <!--n:ck_unmarked_verified-->2,251<!--/n--> have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another <!--n:ck_private_verified-->288<!--/n--> the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.
+Many records have no fingerprint: <!--n:ck_unmarked-->4,324<!--/n--> of the <!--n:ledger_records-->9,114<!--/n-->, nearly all of them entered from older reports. Of the <!--n:ledger_verified-->4,542<!--/n--> items that count as verified, <!--n:ck_unmarked_verified-->2,251<!--/n--> have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another <!--n:ck_private_verified-->288<!--/n--> the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.
 
 The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.
 
@@ -235,12 +235,12 @@ Not every record is a new check. At least <!--n:ck_follow-->1,317<!--/n--> are f
 
 | State | Meaning | Items |
 |---|---|---:|
-| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed. | <!--n:ledger_verified-->4,543<!--/n--> |
+| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed. | <!--n:ledger_verified-->4,542<!--/n--> |
 | `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->715<!--/n--> |
 | `partial` | Only a part was checked. | <!--n:ck_state_partial-->111<!--/n--> |
 | `repaired, wording only` | The words were changed as asked. | <!--n:ck_state_repaired_wording_only-->99<!--/n--> |
 | `repaired, not read again` | The change is in the text, and nobody has read it. | <!--n:ck_state_repaired_not_read_again-->4<!--/n--> |
-| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->22<!--/n--> |
+| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->23<!--/n--> |
 | `repair` | A change was asked for and has not been followed up. | <!--n:ck_state_repair-->10<!--/n--> |
 | `open` | The fault is still there, or nobody has found out. | <!--n:ck_state_open-->13<!--/n--> |
 | `failed` | A bad verdict that has not been followed up. | <!--n:ck_state_failed-->3<!--/n--> |

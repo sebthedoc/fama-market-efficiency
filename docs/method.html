@@ -33,8 +33,8 @@ agents on a custom orchestration harness. Research leads coordinated sub-swarms 
 counterexamples, ran high-precision numerics, formalized results in Lean 4, surveyed the literature and refereed one another.
 Agent refereeing is not human peer review.</p>
 <p>Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and
-Codex families. The work up to edition v40.1 took <!--n:runs_before-->15,425<!--/n--> agent runs and about <!--n:tokens_before-->15.3 billion<!--/n--> tokens. Since then, up to <!--n:work_until-->25 December 2026<!--/n-->, it took <!--n:runs_since-->4,865<!--/n--> runs and about <!--n:tokens_since-->8.1 billion<!--/n--> tokens,
-counted by program from the logs of one computer, so this is a lower bound.</p>
+Codex families. The work up to edition v40.1 took <!--n:hours_before-->35,800<!--/n--> hours of agent time and about <!--n:tokens_before-->15.3 billion<!--/n--> tokens. In all, up to <!--n:count_time-->25 December 2026 at 17:20:48 UTC<!--/n-->, it has taken <!--n:count_hours-->36,011<!--/n--> hours and about <!--n:tokens_all-->24.0 billion<!--/n--> tokens. What came after v40.1 is
+counted by program, the tokens from the logs of one computer, so they are a lower bound.</p>
 <p>Verification: proofs in prose, <!--n:lean_lines-->75,918<!--/n--> lines of Lean 4 in <!--n:lean_files-->136<!--/n--> modules for algebraic and finite-state cores, interval certificates,
 and programs under <code>verification/</code>. Empirical raw data and extraction pipelines are not distributed.</p>
 <p>Long runs of the compiled programs in <code>verification/generators/v400_fc_bifurcation/</code>, repeated on other machines (macOS): <code>bracket.py</code>, <code>bracket2.py</code>, <code>confirm.py</code>, <code>optimise.py</code>, <code>refine.py</code> and <code>summarise.py</code> ran to the end and reproduce the saved output, apart from run times, the order of lines in <code>bracket2.py</code>, <code>confirm.py</code> and <code>optimise.py</code>, and differences in the last digits of a floating-point number in four lines of <code>optimise.py</code> (relative size below 1e-15).</p>

@@ -3,23 +3,24 @@
  "before": {
   "runs": 15425,
   "tokens": "about 15.3 billion",
-  "lean_lines": 72953
+  "lean_lines": 72953,
+  "agent_hours": 35800
  },
  "since": "2026-12-24T07:40:45+00:00",
- "until": "2026-12-25T16:37:13+00:00",
- "sessions": 299,
- "runs": 4865,
- "tokens": 8089732114,
+ "until": "2026-12-25T17:20:47+00:00",
+ "sessions": 391,
+ "runs": 5095,
+ "tokens": 8659580095,
  "tokens_by_kind": {
-  "input": 80212,
-  "cache_write": 319065738,
-  "cache_read": 7714426459,
-  "output": 56159705
+  "input": 87072,
+  "cache_write": 344512090,
+  "cache_read": 8255114644,
+  "output": 59866289
  },
  "counted": {
-  "at": "2026-12-25T16:37:13+00:00",
+  "at": "2026-12-25T17:20:48+00:00",
   "lean_lines": 75918,
-  "ledger_verified": 4510,
-  "agent_hours": 36002
+  "ledger_verified": 4542,
+  "agent_hours": 36011
  }
 }

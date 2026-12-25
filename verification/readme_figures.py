@@ -157,8 +157,8 @@ def figures():
         'lean_files': files, 'lean_lines': format(lines, ','), 'lean_declarations': format(decls, ','),
         'ledger_items': format(len(items), ','), 'ledger_records': format(sum(map(len, items.values())), ','),
         'ledger_verified': format(sum(ledger.state(r) == 'verified' for r in items.values()), ','),
-        'runs_before': format(work['before']['runs'], ','), 'tokens_before': work['before']['tokens'].removeprefix('about '), 'lean_before': format(work['before']['lean_lines'], ','),
-        'work_until': day(work['until']), 'runs_since': format(work['runs'], ','), 'tokens_since': '%.1f billion' % (work['tokens'] / 1e9),
+        'tokens_before': work['before']['tokens'].removeprefix('about '), 'lean_before': format(work['before']['lean_lines'], ','),
+        'hours_before': format(work['before']['agent_hours'], ','),
     }
     c = work.get('counted')
     if c:   # the first paragraph
@@ -166,9 +166,9 @@ def figures():
         if not datetime.timedelta(0) <= at - until <= datetime.timedelta(hours=1):
             sys.exit('work.json: "counted" is not of the same moment as the count of runs and tokens; count both again')
         before = float(re.search(r'[\d.]+(?= billion)', work['before']['tokens']).group())
-        f.update(count_runs=format((work['before']['runs'] + work['runs']) // 1000 * 1000, ','), count_tokens='%.0f billion' % (before + work['tokens'] / 1e9),
+        f.update(tokens_all='%.1f billion' % (before + work['tokens'] / 1e9), count_tokens='%.0f billion' % (before + work['tokens'] / 1e9),
                  count_lean=format(c['lean_lines'], ','), count_verified=format(c['ledger_verified'], ','),
-                 count_time='%s at %s UTC' % (day(at.astimezone(datetime.timezone.utc).isoformat()), at.astimezone(datetime.timezone.utc).strftime('%H:%M')))
+                 count_time='%s at %s UTC' % (day(at.astimezone(datetime.timezone.utc).isoformat()), at.astimezone(datetime.timezone.utc).strftime('%H:%M:%S')))
         if 'agent_hours' in c:
             f['count_hours'] = format(c['agent_hours'], ',')
     rows = site_pages.rows()

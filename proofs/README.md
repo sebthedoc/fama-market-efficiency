@@ -124,4 +124,4 @@ The research, proof checking and empirical work took place in an intensive, arou
 
 Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and Codex families.
 
-The work up to `v40.1` took 15,425 agent runs and about 15.3 billion tokens, and gave 72,953 lines of Lean 4.
+The work up to `v40.1` took about 35,800 hours of agent time and about 15.3 billion tokens, and gave 72,953 lines of Lean 4.
