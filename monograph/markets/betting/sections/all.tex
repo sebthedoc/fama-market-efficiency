@@ -1,0 +1,123 @@
+\section{The question}\label{vt:sec:question}
+
+In American horse races from 1992 to 2001, a dollar put on every horse at odds of 100 to 1 or longer brought back about 39 cents, and a dollar on every favourite about 94.5 cents \known{\citealp{snowbergwolfers2010}}. That looks like a wrong price, and in one respect it is a clean case. A bet ends, everyone sees what it paid, the outcome does not depend on the price (with exceptions, such as a fixed match), and for a race or a match it has little to do with the state of the economy. Yet none of these figures is the size of an error. Each has the track's cut in it: a dollar staked at random lost 23 cents. What shows that the prices are not the chances is the \emph{spread}, since at right chances long shots and favourites would return about the same. And one lost ticket shows nothing, because a single result may be surprise. So are the odds right, how would one know, and who could act against them if they are not?
+
+We have no theorem made for betting. What we contribute is an ordering of what others have published. We say of each figure whether it shows a bias on average, a gap between two prices, a movement or no error. We read the old dispute, taste or mistake, by the definition of Chapter~1: a bias that comes from a liking for long odds is no error, as far as the liking is shown apart from the price, and one that comes from misjudged chances is (Section~2.5.3). And we say which of our own results touch betting, and where their conditions fail.
+
+In the words of the field, the question is whether betting markets are \emph{efficient}, which in the first place means \emph{calibrated}: of the things priced at a chance of one in ten, about one in ten should happen. The best known failure is the \emph{favourite--longshot bias}, noticed at the track in 1949 \known{Griffith, as told by \citealp{ottavianisorensen2008}}: bets on unlikely winners lose more than bets on likely ones. Its reason is disputed, and so is whether markets on elections forecast better than other means.
+
+\section{What is the value?}\label{vt:sec:value}
+
+A bet pays a named sum if something happens and nothing if it does not. Its value is the chance that it happens, given what is public, times what it then pays, discounted for time and for risk, with what those who may bet like or dislike about a risk (Chapter~1). For a race next hour there is nothing to discount. A contract on an election a year ahead ties up money for a year, and there the discount matters. That pay for risk plays no part is also less sure for elections and economic releases than for sport \known{\citealp{wolferszitzewitz2004}}.
+
+The payment is seen soon. The chance is never seen: one result is one draw. So a price has to be turned into a chance first, and how this is done depends on the way the bet is taken. The sums here are invented.
+
+\emph{The bookmaker} names odds. Odds of 4 in the decimal way of writing them return 4 units for each unit staked if the bet wins, the stake included. Offer a football match at 1.80 for the home side, 3.60 for the draw and 4.50 for the away side. The inverses are 0.556, 0.278 and 0.222, and they add up to 1.056. The excess, about 5.6 per cent, is the bookmaker's \emph{margin}. Shrinking the three in proportion gives 0.526, 0.263 and 0.211. This is a choice: a bookmaker who loads the margin on long odds makes the long shot look likelier than it is.
+
+\emph{The shared pool}, or \emph{parimutuel}, runs most horse racing. All stakes go into one pool, the organiser takes a cut, and the winners share the rest. Let 1{,}000 be bet, 100 of it on one horse, with a cut of 19 per cent, about what North American tracks in one large study took \known{\citealp{gandhiserranopadial2015}}. If the horse wins, its 100 units share 810. The horse has 10 per cent of the money, but the bet breaks even only if it wins 12.3 per cent of the time.
+
+\emph{The exchange} lets bettors trade with each other at prices they post, and takes a commission, usually on the winnings. At odds of 4 with a commission of 5 per cent a winning unit returns 3.85, so the bet breaks even at a chance of 26.0 per cent and not 25. On a market on events a contract that pays 1 and costs 0.62 is read as a chance of 62 per cent.
+
+A cut and a commission are fees, announced and measured apart from the price, and by the definition such a fee in a bettor's average loss is no error. A bookmaker's margin is different. It is read off the odds themselves, and how it is spread over the outcomes is not known.
+
+\emph{How many bets a test needs.} One tests the chances by collecting many bets at about the same price and counting how often they won, or by staking one unit on each and seeing what comes back. Long shots need far more bets than favourites, because their results scatter more. To tell a return that is 20 per cent short of fair from luck takes about 100 bets at fair odds of 2 and about 4{,}900 at fair odds of 50. To find a gap of 1 per cent takes about 40{,}000 and 2 million \ours{own arithmetic, from the standard deviation of one return and a gap of about twice the scatter of the average}. The bets must also be independent, and often they are not: a million trades on a few dozen events hold the information of a few dozen events. One study of event markets therefore treats all contracts linked to one vote as one group \known{\citealp{pageclemen2013}}.
+
+\section{What is disputed?}\label{vt:sec:disputed}
+
+\emph{Is the bias everywhere?} Table~\ref{vt:tab:where} says no. The American shape also appears in 2.7 million starts from Australia and 380{,}000 from Great Britain \known{\citealp{snowbergwolfers2010}}. Older studies did not find it in Hong Kong \known{\citealp{buschehall1988}, not opened by us}. So the bias is common and is no law of betting.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{0.28\linewidth}p{0.38\linewidth}p{0.26\linewidth}@{}}
+\hline
+Market & Sample & Long shots \\
+\hline
+US horse pools \citep{snowbergwolfers2010} & 5.6 million starts, 1992--2001 & cost too much \\
+North American pools \citep{gandhiserranopadial2015} & 1.46 million starts, 2003--2006 & cost too much \\
+Hong Kong \citep{buschehall1988} & pools & not found \\
+Japan \citep{hanyu2026}, preprint & central association races, 2004--2023 & cost too much \\
+European football \citep{franck2010} & 5{,}478 matches, 2004--2007 & at bookmakers yes, on an exchange much less \\
+Betfair football \citep{whelan2025}, working paper & over 200{,}000 matches, 2022--2024 & none in last prices before kick-off on average; marked in the second half \\
+Intrade \citep{pageclemen2013} & 1{,}787 markets, 2002--2007 & far from the end, most in politics \\
+Kalshi \citep{buergidengwhelan2026}, working paper & 2021 to April 2025 & cost too much \\
+\hline
+\end{tabular}
+\caption{Where long shots have and have not been found to cost too much. In the football study of 2022--2024, those who accept offered prices already lose more on long shots before kick-off.}\label{vt:tab:where}
+\end{table}
+
+\emph{Taste or mistake?} A lost 61 cents can mean two things. Bettors may like a small chance of a large win and pay for it knowing the odds (a \emph{taste}). Or they may think that a chance of 1 per cent is 2 per cent (a \emph{mistake}). Simple bets to win cannot tell the two apart, and bets naming the first horses in order can. On about 200{,}000 races with such bets (fewer for the first three) the mistake fits better: for bets on the first two it was closer in 58 per cent of cases, and for bets on the first three in 71 per cent \known{\citealp{snowbergwolfers2010}}. But at long odds neither story explains the prices well, by the authors' own word the weighting that they call a mistake can be read as a preference, and the test rests on bettors not working out a combined bet as one simple bet. A comparison of bets with options puts the weight on a kind of preference (Section~3.3.1; \known{\citealp{moskowitzvasudevan2020}}).
+
+There are more than two candidates. A survey lists seven, among them bettors who disagree and can stake only limited amounts, a bookmaker protecting itself against insiders, a cut too large for informed bettors to correct the price, and informed bettors who bet at the last minute, and judges that these are hard to tell apart \known{\citealp{ottavianisorensen2008}; the model of the bookmaker is that of \citealp{shin1991}}. Some of them need no error of judgement that all bettors share. By the definition what they leave is still error where it rests on some bettors misjudging the chances, although the crowd may be right on average \ours{our reading}; Section~5.5.2 has a model of this kind for a thing of which there is a given number. Where bettors care only about money, hold beliefs scattered around the true chances and can stake only so much, there are always some who think a very unlikely horse better than it is, and their money keeps its price from falling as far as it should. Fitted to 1.46 million starts, this explains the data better than differing tastes for risk or one bettor with distorted chances, with about 72 per cent of bettors close to correct and 28 per cent widely scattered \known{\citealp{gandhiserranopadial2015}, working version of 2012}. In the version that we read, that model was not tried on combined bets, and the authors of the study above, writing earlier, hold that their test on such bets counts also against explanations through differing beliefs, private knowledge or limits to arbitrage, if bettors judge a combination as one simple bet.
+
+Each answer has something against it. A taste for long odds cannot explain why pools in Hong Kong differ, unless tastes differ, a mistake has to explain why bettors do not learn, and disagreement rests on how beliefs are spread, which is not observed directly. Late money can also imitate the rest: in data simulated from a model with informed late bettors, a model of distorted chances fitted best, although no distortion had been put in \known{\citealp{hanyu2026}, preprint}. A later study of American racing that lets bettors differ in their preferences finds that expected utility fits very poorly and that the weighting of chances matters \known{\citealp{chiappori2019}, abstract only}. We judge the fact firm in American and British horse racing and in some bookmaker markets, and the reason open.
+
+\emph{Do markets on events know better?} The longest record is from the Iowa Electronic Markets, a small university market with stakes of 5 to 500 dollars. Over five presidential elections from 1988 to 2004 the market was closer to the final vote than 964 national polls 74 per cent of the time, with an average error of 1.82 points against 3.37 \known{\citealp{bergnelsonrietz2008}, working draft; the authors help run the market}. But raw polls say how people would vote today and not who will win. Polls discounted for the time left beat the market's prices over the same elections \known{\citealp{eriksonwlezien2008}, abstract only}, while in 2008 prices of another market, Intrade, corrected for their long shot bias did better than corrected polls in single states, significantly for the presidency and not for the Senate, while uncorrected prices fell behind the polls in the second half of the campaign \known{\citealp{rothschild2009}}. For 2024 the studies we read mostly favour the markets and are not of one mind \known{\citealp{cutting2025}; \citealp{cranestrumpf2026}; \citealp{saiegh2024}; all unpublished}. One election is one draw.
+
+\section{What moves the price away?}\label{vt:sec:moves}
+
+\emph{What bettors want or believe.} This is the dispute of Section~\ref{vt:sec:disputed}. Of it, what comes from misjudged chances is an error by the definition, and what comes from a taste is not.
+
+\emph{Following the last result} (Section~5.2.1). In bets on four American team sports, prices move from the opening to the close towards recent form, and the outcome on average takes the move back: clearly in basketball and American football, not clearly over all bets together, and not at all in baseball \known{\citealp{moskowitz2021}}.
+
+\emph{The seller of the bet.} A bookmaker need not set the price that balances the bets. In American football a bet on the favourite wins only if the favourite wins by more than a named number of points. In a prize contest at one online bookmaker, the picks leaned heavily to the favourite or the visiting team. Over 4{,}793 games from 1980 to 2001 the favourites covered the named number in only 48.2 per cent. The author concludes that the bookmaker shades its lines towards the popular side, about as far as it can without making a simple rule such as always backing the underdog pay, although betting against visiting favourites did pay a little \known{\citealp{levitt2004}}.
+
+\emph{Waiting.} A buyer of a likely event must put up more money than a buyer of an unlikely one and gets it back only at the end. This pushes prices towards one half. Across all horizons on Intrade a price of 0.20 went with an event happening 15.3 per cent of the time and a price of 0.80 with 87.4 per cent. More than 100 days from the end in politics the figures were 10.9 and 92.8. Near the end prices were reasonably close to the frequencies \known{\citealp{pageclemen2013}}. A later study of 353 million trades on Kalshi and Polymarket finds political prices pressed towards one half at nearly all horizons, on Kalshi also close to the end, and weather prices at short horizons leaning the other way \known{\citealp{le2026}, preprint}. A far-off price is partly a chance and partly the price of waiting.
+
+\emph{Pushing on purpose.} In an experiment on a market with a token currency of its own, a push of 5 points, up or down by lot, was still there by a little over half after 60 days \known{\citealp{rasoolyrozzi2025}, preprint}. An older survey reported that known attempts on event markets had little effect except for a short time, and that thin markets are more exposed \known{\citealp{wolferszitzewitz2004}}.
+
+\section{Who can correct it?}\label{vt:sec:correct}
+
+Suppose somebody knows that the favourite is priced too low. Unlike somebody who thinks a share too dear and holds none, they need borrow nothing: they bet on the favourite, or on an exchange against the long shot. Three things stand in the way.
+
+\emph{The charge.} The cut is two things, to be kept apart. In what a bettor loses on average it is a fee and no error. To somebody who would correct a bias it is a \emph{bill}: it tells why the bias stays and does not make it any smaller. A pool that keeps a fifth of the stakes pays a bet only on a horse whose chance is more than a quarter above its share of the money \ours{arithmetic}. In American racing the favourites are underbet, but not by enough: they still lose \known{\citealp{snowbergwolfers2010}}. A bias smaller than the margin can stay for good, because nobody gains by betting against it (Section~6.2.2), and it is as large as before. This is also that study's answer to why the prices stay. An earlier survey of more than 50{,}000 races did report gains of about 4 to 5 per cent on the very shortest odds, reckoned with a cut of about 15 per cent, and partly because nearly all American tracks guarantee a smallest payment; such horses are rare \known{\citealp{thalerziemba1988}}, and the later study finds no gain in any of its data. Yet the most successful professional teams are reported to have gained close to a billion dollars over several years with models of their own, and rebates have since lowered the cut for large bettors from 13--30 per cent to about 11 to 13 \known{\citealp{ziemba2020}, the account of a participant}.
+
+\emph{The other side.} A bookmaker need not take the bet. Large British operators had in 2024 cut the stakes of, closed or barred 4.31 per cent of 14.9 million active accounts. Of the restricted accounts 46.8 per cent were in profit, against 25.4 per cent of all, figures that count accounts and not people \known{\citealp{rhodes2025}}. The restricted are more often winners, though half are not. A rule that bet where one bookmaker offered much more than the average of up to 32 returned 3.5 per cent on past odds, the size of the difference needed being chosen on those odds, and 6.2 per cent on 672 bets with paper and real money, which by the authors' count luck would give one time in eleven. The bookmakers then began to limit their accounts \known{\citealp{kaunitz2017}, preprint}. So single bookmakers were sometimes wrong, and the gain was hard to collect. On an exchange nobody turns a winner away, but a bet needs somebody to take it.
+
+\emph{Money and waiting.} Money tied up to the end earns nothing, and a single stake is small beside a large pool. Some markets cap the stake, at 500 dollars in Iowa and 850 per contract on PredictIt in 2016 \known{\citealp{cranestrumpf2026}, preprint}, while on Kalshi one trader may now have 7 million dollars at risk in one market \known{\citealp{diercks2026}, working paper}.
+
+\emph{Who loses, and do the winners correct?} Most bettors lose, which the cut alone would predict. On Polymarket the accounts in profit can be counted one by one, and a few take most of it (Chapter~10). A second study, which tries to take luck out, finds that market makers and accounts whose results cannot be put down to luck, fewer than 3.5 per cent of 1.72 million, took over 30 per cent of the gains, and concludes that the skilled ones moved prices towards the outcome while the majority did not \known{\citealp{gomezcram2026}, working paper, read only in a summary}. A few informed accounts may then be enough to keep prices close to right. How much further from the truth prices are because winners are turned away, we did not find measured \open.
+
+\section{How large and how long?}\label{vt:sec:size}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}p{0.39\linewidth}p{0.28\linewidth}p{0.25\linewidth}@{}}
+\hline
+What was measured & Figure & What it is \\
+\hline
+US races 1992--2001, lost per dollar staked: long shots, favourites, a random bet & 61, 5.5 and 23 cents & returns with the cut in them; the spread shows a bias on average, none of them is the size of an error \\
+Polymarket, contracts under 10 cents and at 90 or more & lose 19.3 and earn 0.83 cents per dollar & returns; the first is so uncertain that zero is not excluded \\
+Intrade, all horizons, price and how often it happened & 0.20 and 15.3\,\%; 0.80 and 87.4\,\% & a gap on average between price and frequency; part of it may be the price of waiting \\
+American football favourites against the spread, 1980--2001 & covered in 48.2\,\% of games & a bias on average; smaller than the charge, so it can stay \\
+Football, bookmakers and exchange, squared miss for a home win & 0.2235 and 0.2221 & a gap between two forecasts, small \\
+The same event on two exchanges, 2012 & over 5 points apart on 64 of 85 days, peak 23 & an error in at least one of two prices, as far as the two contracts paid the same \\
+Recent form in team sports & prices move towards it and on average move back; not clearly over all bets together & a movement \\
+Kalshi and economists, headline inflation on the day of release & average miss about 7 against 8 basis points & no error shown \\
+\hline
+\end{tabular}
+\caption{What the figures on bets are. Sources: \citealp{snowbergwolfers2010}, \citealp{polymarketflb2026} (preprint), \citealp{pageclemen2013}, \citealp{levitt2004}, \citealp{franck2010}, \citealp{rothschildpennock2014}, \citealp{moskowitz2021}, \citealp{diercks2026} (working paper). The last column is our reading.}\label{vt:tab:what}
+\end{table}
+
+Table~\ref{vt:tab:what} holds no size of the error of one price. What bets give is the average error of a class of prices, and only after the fee is set apart. Even the sign can be fragile: on Polymarket it changes with the way contracts are weighted and grouped \known{\citealp{polymarketflb2026}, preprint}.
+
+The gap of 2012 comes nearest to an error that could be seen while it stood. Trading cost 3 points on average and at most 6, and on most days the gap was over 5. By the definition at least one of the two prices was wrong, as far as the two contracts paid the same. Trading costs, currencies and the small sums that could be placed were bills and limits of those who would close the gap: they tell why it stood and do not make it any less of an error (Section~6.2.2). The risk that an exchange fails is different, since it belongs to what a contract on that exchange is worth, and how much of the gap it explains we have not found measured \ours{our reading}. A cautious estimate of what could have been earned in the last months is 15{,}000 to 20{,}000 dollars \known{\citealp{rothschildpennock2014}}. One trader seems to have held one price up; whether that explains the gap is disputed.
+
+Near the end of an event, well-run markets are about as good as the best simple alternatives, and whether they are better is open. Since 2022 Kalshi's forecasts of the central bank's rate, prices and jobs were about as good as those of professionals \known{\citealp{diercks2026}, a preliminary staff paper}. A market can forecast well and still charge too much for long odds.
+
+How long do the errors last? A single one ends with its event. The pattern does not: in American racing it has been stable since 1949 \known{\citealp{snowbergwolfers2010}}. Where a simple rule was followed over time it has worn down. Betting on American football home underdogs would have won 58.1 per cent of bets in 1973 to 1979, 52.5 in 1981 to 1996 and 53.5 in 2002 to 2011, where 52.4 is needed to break even \known{\citealp{szalkowskinelson2012}, preprint; the older figures as they report them}.
+
+\section{What ends it?}\label{vt:sec:ends}
+
+The result does, within days for a race or a match and after months for an election far ahead. It pays whoever held the right side, and does not end the habit that made the price, since the next race brings new bets. So a known day makes a bias visible and does not by itself remove it. Where the bias is a mistake, a lower charge or more money allowed to bet against it could narrow it \ours{our reading}.
+
+\section{What of our own applies, and what is open}\label{vt:sec:ours}
+
+One of our results reaches bets, and it says little that is new. A price whose next step nobody can foresee from public information, and which ends at what is paid, is the best public estimate all along \ours{\WI, the proposition on a price that ends at the value}. So where there is no discount and no liking for the bet, a steady bias must show itself as a gain or a loss that can be foreseen beyond the fee, which is how it was measured. It needs a price at each date up to the day, as on an exchange, while the odds of a pool are fixed only when betting closes. It does not say why long odds are the dear ones; we have no result for that. Our limits on how far a cost of holding lets a price stand from value assume a cost that runs with time, and the track's cut is paid once, so they do not apply \ours{our reading}. Chapter~7 uses the two-exchange gap of 2012 as one of ten cases for a rule of size that we could not confirm (Section~7.3.12).
+
+What carries over to shares is narrow. Prices formed by many people with money at stake can be close to right and still wrong in a steady direction, and the error survives where the cost of trading against it is larger than the error. That is the argument of \emph{limits to arbitrage} \known{\citealp{shleifervishny1997}}, seen with outcomes that nobody can dispute. It does not show that any share price is wrong. A share never ends, and pay for risk is far more in the way. Betting shows that the pieces of the argument exist, and it is weak evidence about their size elsewhere.
+
+Open are, above all:
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \emph{Taste or mistake.} We found no study that tests all the explanations against each other on the same data.
+\item \emph{Why pools differ.} Why older studies found no dear long shots in Hong Kong is not settled by anything we read.
+\item \emph{The new exchanges.} Much of what is known comes from preprints of 2025 and 2026, on one election and one or two platforms. We did not find a published study that sets their sports contracts after fees beside bookmakers on the same matches; we searched only in part.
+\item \emph{Markets against adjusted polls,} over many elections.
+\end{itemize}

@@ -5,147 +5,199 @@
  },
  "findings/from-the-works/results-kept-from-the-workshop.pdf": {
   "pages": 78,
-  "sha256": "eea358b6dac25583870e489471ef241be924cc6f70c1beb6897b494e13fcb65d"
+  "sha256": "b328ac0373b248b9c73be8ef3864169d1cfaa9f1eb01b670a063d3ede31cf1e1"
  },
  "monograph/fast-moves/background/prices-that-move-without-a-reason.pdf": {
   "pages": 27,
-  "sha256": "d2459dfda2de15bd5017f725d655e5497ae2b1d39ca23f0fcecd84011b62e8d1"
+  "sha256": "756ab690eebc6271d8eb9fd9e75c77b80c122cffce4cb6d7504c0abd7aa45cf3"
+ },
+ "monograph/fast-moves/fast-moves-without-news.pdf": {
+  "pages": 15,
+  "sha256": "0c6c0c6b415bd7588f9b7ed4f9e61c9a58d6541d5e6c10db002e150a7c08d400"
  },
  "monograph/going-wrong/background/a-billion-investors.pdf": {
   "pages": 90,
-  "sha256": "4d51d2f467e06938283e8a0f7de3598ff341d783f91762f6ac20e0489c10472a"
+  "sha256": "9294547899013f8e5081b254ac2866bd8d2ce28c633bc769cfd853a5147913a9"
  },
  "monograph/going-wrong/background/absurd-prices.pdf": {
   "pages": 28,
-  "sha256": "d2b564875e04e67396c2b49c9c984869c1f317854559973f1dad4ff6f193c3d0"
+  "sha256": "13b16af225e21d5ec055812d5aabde4ed3385dccd592afda165f89576c1d1d90"
  },
  "monograph/going-wrong/background/how-a-story-moves-a-price.pdf": {
   "pages": 19,
-  "sha256": "41c411d5a51be4853ed2bcb96baa57c9dd49889de712276d5b9b7e41fda3879b"
+  "sha256": "01b778b9d301f62f55cc96e70e57c0cae89e147ab2fc436a9cfdea312354d720"
  },
  "monograph/going-wrong/background/how-investors-err.pdf": {
   "pages": 25,
-  "sha256": "6d77dde77ed48887dde74a11af2d2297cfd5636c84f51eae40c4a8ab3e55ec09"
+  "sha256": "79ffa03cf3630ff75d68e51cbe45f2001765ba21cf7cacea2114fdf16ee8d2db"
  },
  "monograph/going-wrong/background/what-trading-does-to-a-price.pdf": {
   "pages": 24,
-  "sha256": "a036b66ee826719306ef63815ca491eb0402fd16ba8470e532bcda442faa5386"
+  "sha256": "4b7db0f69ff2b2d0ddff008fa9bdcb16b0c6ae351076b6b815f35f3623cfc6bf"
  },
  "monograph/going-wrong/how-prices-go-wrong.pdf": {
-  "pages": 24,
-  "sha256": "5d388ee39762e83c28d23a323361cbb0e7f6f3b5798500e8bd17a6bba08e1952"
+  "pages": 23,
+  "sha256": "8605e675e7eec034665256fdeefc98c2edb4f4808d3388b7aff5e69bc33ea79b"
  },
  "monograph/how-large/background/when-the-terms-change.pdf": {
   "pages": 75,
-  "sha256": "140664c13daa9c28fe01195325b49c5df5e2866c7b83a9d41c5dd72dd7a9ce19"
+  "sha256": "252d4084420a98bc87ede5e62d9158d0ab8fda9cbe9b30ce96c88c3c4e023f8b"
  },
  "monograph/how-large/the-size-of-the-error.pdf": {
-  "pages": 31,
-  "sha256": "95bedd6b6dd74a036cc7d1868bc081f52e7513cb169cd5a46364e21c34992496"
+  "pages": 30,
+  "sha256": "245aced15ec2772779cec5b322a0704c4cb4f53e57dc0af415a1014dafc2384a"
  },
  "monograph/how-long/background/how-long-can-a-mistake-last.pdf": {
   "pages": 59,
-  "sha256": "043b4fe4ea2d38c2744ecdd8903d6ce023d02ff2f1d57a51b978523aa40b695b"
+  "sha256": "2924ad208e7ce87d97d3f7d8b6aa240bf796c2f3ef660b631984953f70f6313e"
  },
  "monograph/how-long/how-long-errors-last.pdf": {
   "pages": 28,
-  "sha256": "889b05d7706d55640414e51f99be7bd86a4801206747eaef3e6aa58f92b3c6d1"
+  "sha256": "fe0e5a4ec61e232197ce7763142b59a7e26c155d220b2a13e934aa3479d6fc2f"
  },
  "monograph/introduction/background/how-wrong-can-a-price-be.pdf": {
   "pages": 72,
-  "sha256": "3960ba293252bfd85bc4fa1286393d83d8a2308fa99e2d91ae07124d3b1c621b"
+  "sha256": "ab0b2226268f3233c6ff7cd46f6868010b52d3ad2e1424fd3f3469de9585ec40"
  },
  "monograph/introduction/introduction.pdf": {
-  "pages": 19,
-  "sha256": "d858246cd9c83929f12bb24a0126cd690fc220220b83b03de3dacd8ecb8a0268"
+  "pages": 22,
+  "sha256": "3245596fdfbb8b5a50e9681c82cf1574124091495fb871f1a23810c37bd5cac3"
  },
  "monograph/learning/background/do-markets-learn.pdf": {
   "pages": 19,
-  "sha256": "35699500bbdcb790661d3736bd0bd105b5c77af9df19890e16872226054e4685"
+  "sha256": "aee6e47001b81d42288ef0db13a5c1c9060bf71c978442c32e430bf9bad71a5d"
+ },
+ "monograph/learning/learning.pdf": {
+  "pages": 18,
+  "sha256": "2543ebf401e6f6d07f7df6f72dac03a43d132b98165f5831e227dd9f4c683bde"
  },
  "monograph/markets/background/markets-side-by-side.pdf": {
   "pages": 45,
-  "sha256": "9ca8edd1969ee28a4f501a208bec4ac6d667d5e7a6739463083ce57bfd371b33"
+  "sha256": "b803818c42629a264614a563887842dd4c4edfcc28c6351008aa805d2e71a8ac"
  },
  "monograph/markets/betting/background/do-bettors-get-the-odds-right.pdf": {
   "pages": 14,
-  "sha256": "b440a786f876df721cfeb1532a1097c23dab91b94eaa20e8739b5cc50f476d61"
+  "sha256": "c1fb2783f22631a82c635d78f72a8e5c9bc28896ab044091f77cf0a43400468f"
+ },
+ "monograph/markets/betting/betting-and-prediction-markets.pdf": {
+  "pages": 9,
+  "sha256": "faeff797a667c99b94b33e8afadd80bb8f6851924a824075e975c097a8ba53a7"
+ },
+ "monograph/markets/bonds/government-and-corporate-bonds.pdf": {
+  "pages": 9,
+  "sha256": "7e8d64bdc3de637932cc58a4c1be6416f42296660cd8c61c98f0bb8bc1042274"
  },
  "monograph/markets/commodities/background/what-is-a-barrel-worth.pdf": {
   "pages": 18,
-  "sha256": "b54a5e22224562203707fc6458c37ec5788376773d1a93cdd1312059253c11b9"
+  "sha256": "166ffa47116b8c27f506bd6e8d08ea2e13d890e45059185d82402ae48d00c666"
+ },
+ "monograph/markets/commodities/commodities.pdf": {
+  "pages": 9,
+  "sha256": "4532bfee00d975d4198462ac4e042abd0f0f1c9a0affd492f6d083906ef90669"
  },
  "monograph/markets/crypto-assets/background/what-is-a-coin-worth.pdf": {
   "pages": 17,
-  "sha256": "89db8cf4826ad043e336abaefe19011243ce08bbd6473531ea8255d1b2396364"
+  "sha256": "13c01cf3a21a07acaa92f418ccc2f7dfce4b9c8330dc47fdb9d13b3b1488f793"
+ },
+ "monograph/markets/crypto-assets/crypto-assets.pdf": {
+  "pages": 9,
+  "sha256": "ac19d6aced4378acc6027de8bf359ca0d51b1904405fdd638586ac83dcaa3dc3"
  },
  "monograph/markets/currencies/background/why-do-exchange-rates-move.pdf": {
   "pages": 15,
-  "sha256": "068120b5c5f4da3fc9fc81cd62d5cb815e7f8c5302e6ba7ea6e7536260466ef1"
+  "sha256": "f9146d257f340cc4cb9a95456c949375c276d9bc30e9a08c68de52e516371142"
+ },
+ "monograph/markets/currencies/currencies.pdf": {
+  "pages": 10,
+  "sha256": "7c4f45a28249fd4b9892d18bb9cd7382fd59884440b4653d75cca5be61dd0877"
+ },
+ "monograph/markets/different-markets.pdf": {
+  "pages": 10,
+  "sha256": "ea3270df24fa158b9eb1bff5196859f0ec6d60fe992e8dbc93e9f8cf5d09b92c"
+ },
+ "monograph/markets/houses/houses.pdf": {
+  "pages": 8,
+  "sha256": "51645d6fb96b9e176a22e3b96b0ed03ac270c222e8785049e9c015a0ff8a0f62"
  },
  "monograph/markets/options/background/can-an-option-be-too-dear.pdf": {
   "pages": 14,
-  "sha256": "b6e3376a49c7134c2e7de53f8ce03cd41cc5de3ff243125370385a4e92b6f412"
+  "sha256": "062d6b7cc0ae2e0c9b0431322d945aeedcb7c424b98a57690989974ddd35d58a"
+ },
+ "monograph/markets/options/options.pdf": {
+  "pages": 9,
+  "sha256": "7eceb321975565e19a79dc0b2f41062e1faa9c3d96c33c0da9f556b44d7da336"
+ },
+ "monograph/markets/private-firms/private-firms.pdf": {
+  "pages": 4,
+  "sha256": "372c0de94e16d2ea6815c7db51e3dacaec3db98671edb5a7cda483899b3d4f4f"
+ },
+ "monograph/markets/shares/shares.pdf": {
+  "pages": 6,
+  "sha256": "d2e44a4ef59326ce83dcbd0940f8eb3e3712e5f45f5eb5049fc957902f7a51a9"
  },
  "monograph/not-corrected/background/hard-to-beat-and-still-wrong.pdf": {
   "pages": 57,
-  "sha256": "f342585fd509dc3050247ad1041e239f0a56cd36bc89da2fb88aba0f78ca8e45"
+  "sha256": "414c97de2d1d832c41e36bb352852eb4dac1cd1c4465ec34417663f6b9a3b000"
  },
  "monograph/not-corrected/background/when-correction-stops.pdf": {
   "pages": 85,
-  "sha256": "4527a031070908634b935a5add192ba128f24785933a1e15e17f36a4bba387e5"
+  "sha256": "6812c98c8864ad8875339079c45ff16f3db7e63cfd9344e90c030c92821818fa"
  },
  "monograph/not-corrected/why-correction-fails.pdf": {
   "pages": 30,
-  "sha256": "edb696614a70d1aad6acc0037eaf1b2e7609e04f2d0edc56fac8e5f461701538"
+  "sha256": "243bca3cc096f7a1c2e937a6350d524736b43b425b9cee44404a836a4b716489"
  },
  "monograph/open/background/the-record.pdf": {
   "pages": 63,
-  "sha256": "f13860c806096c6d80e235fd585fd3aa6daddbd3f8352d646a9f0c4a29ab7857"
+  "sha256": "eb5dcaf88e7fc0727e44957e53e474ea045153f312ac47ab470991cba5861ca2"
  },
  "monograph/right-price/background/pay-for-risk-or-a-mistake.pdf": {
   "pages": 41,
-  "sha256": "9fdb7000ce40eb7efaf348c2bf5addeeaba005e5761ee7b497a75666305b6d6c"
+  "sha256": "5312fbb613f3c488cb6fc8c0c291e9d54c7ea2a537b99a4b5be99e3afa0f8811"
  },
  "monograph/right-price/the-right-price.pdf": {
   "pages": 25,
-  "sha256": "e6158084ed21920ac40e276b826de011c83145ef701d4aef6462ab61d14c8e77"
+  "sha256": "61cb2235484fcaf8b4b89e044da9c32550747d49f5e7f86d9850a6c75c8bf65b"
  },
  "monograph/seeing-wrong/background/the-same-thing-at-two-prices.pdf": {
   "pages": 24,
-  "sha256": "27984dbc1b622cf5a516b76d325f39f0774d35ff057694a15ac16646c9a4413f"
+  "sha256": "32834035ad98c4fb37b65b51d28bf66301aa7f93932a3618a6990fa3849aa6df"
  },
  "monograph/seeing-wrong/seeing-a-wrong-price.pdf": {
-  "pages": 23,
-  "sha256": "5d381ee70cc6e5fbdcad0f54055f64ea02c847de4d7df09b2957b31865c5ec97"
+  "pages": 22,
+  "sha256": "278bc604d85045c86bc5dee8489b6fa101838310725b0907f5aee62a2095f5be"
  },
  "monograph/what-helps/background/what-helps.pdf": {
   "pages": 37,
-  "sha256": "6fea79bfce0f61032bee6b9c8f909fdb153820b8c2974c4dd2af0cd9b76422f9"
+  "sha256": "ea98fc0d01fbe46e2e5b551dac42b0d8b7b443e309ad7508acfea5ccd0c9d889"
  },
  "monograph/what-keeps-right/background/whose-money-corrects-a-price.pdf": {
   "pages": 30,
-  "sha256": "5165fa65ec5dee154447ae54f67042969c096ff080bba3de73902d82a2008e20"
+  "sha256": "22b77847f1adee0c3be8295d5adf7d1eb107d3c2b7b64ab1df09c0cdbd493980"
  },
  "monograph/what-keeps-right/what-keeps-prices-right.pdf": {
   "pages": 32,
-  "sha256": "27187b6b29f67b1c39f759eab97bb913c70a2df604a97a46e001b154ce756de1"
+  "sha256": "fddc66896d4b350c43b0cbd3533d01a7e1aa33d913ba3fa451c5bb28f8b99e1c"
  },
  "monograph/who-pays/background/who-wins.pdf": {
   "pages": 48,
-  "sha256": "09ee9f5b3bc0d0dabc9cfb61354ec39181cce21d1782f9c10fc1c6cacac605bb"
+  "sha256": "38144e913c6d8c70c3c451eabac723eb4f745c78a8ad6434c5382b64e8b07b32"
+ },
+ "monograph/who-pays/winners-and-losers.pdf": {
+  "pages": 13,
+  "sha256": "eb8708688869ac352cff95ff6a8e54b16ce7be22e774bf234348d1b20fabeab6"
  },
  "proofs/core-text/the-core-text.pdf": {
   "pages": 91,
-  "sha256": "4b126053a7f230708eaab306d48aa134fd358306684d02de9ad54e9bd5a4fb58"
+  "sha256": "a0d49e4d65573c350a3eefc31daedceb804f1bbc3d4c8430a88f331da24ece09"
  },
  "proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf": {
   "pages": 43,
-  "sha256": "d460e1a1814fb61e709d0a1c72689a2bc2ccbcc8fa4e185e529f9772fe5bf272"
+  "sha256": "cfe062d5bbda79ccdaff827fd884e485d8205031e2e795049bc00bf01262d08b"
  },
  "proofs/new-results/the-new-results.pdf": {
   "pages": 222,
-  "sha256": "81b20e2a29ebbcd44a3725b0ee8b9f189932ff4d417a9ad21a99858c1e1833bb"
+  "sha256": "65df6be7dae134501580e42b38fe8ddea08eb33b61863b445749268c8b3f4371"
  },
  "proofs/parts/the-theory-part-1-the-four-laws.pdf": {
   "pages": 220,

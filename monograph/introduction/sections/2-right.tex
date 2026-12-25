@@ -1,0 +1,51 @@
+\section{What is a right price?}\label{i:sec:right}
+
+Such a theory must first say what it means by a wrong price. The same price can be right for you and wrong for somebody who knows more. So the first question is: wrong against which information?
+
+\subsection{The definition}\label{i:sec:definition}
+
+A share, a bond or a house is a claim to later payments: dividends, interest, rent. Nobody knows for certain what they will be. What one can have is information about them. So a price can be right only with respect to some information, and the definition has to name it.
+
+\begin{quote}
+A price is \emph{right} relative to a stated set of information if it equals the value that this information justifies: the expected value, given that information, of what the claim will pay its holder, discounted for time and for risk.
+\end{quote}
+
+That value is called the \emph{fundamental value}, given the information, and the \emph{error} of a price is its distance from it.
+
+\subsection{An example, and a formula}\label{i:sec:example}
+
+A firm will be wound up in a year. If it wins a case in court its owners will get 126 for each share, and if it loses they will get 84. Everybody can read in the papers that the chances are even. The outcome has nothing to do with the rest of the economy, and money lent safely earns 5 per cent. (The numbers are invented.)
+
+The expected payment is 105. A risk of this kind can be made small by holding many different things, so it earns no extra pay, and the discount is that of a safe loan. The right price, relative to what the papers say, is $105/1.05=100$.
+
+\emph{Other information.} A lawyer spends a month with the files and finds that the chance of winning is three in four. Given what the lawyer knows, the expected payment is $\tfrac34\cdot126+\tfrac14\cdot84=115.5$, and the right price is 110. Nothing about the firm has changed. A price of 100 is right relative to what is public and 10 too low relative to what the lawyer knows.
+
+\emph{Another risk.} Now let the payment depend on the economy and not on a court: 126 in good times and 84 in bad ones, again with even chances. The share pays least just when its owners need money most, and holding other things as well helps little, since they do badly at the same time. Suppose that people therefore ask for 12 per cent a year before they will hold it. The right price is then $105/1.12$, or about 94, although the expected payment is the same.\footnote{In the terms of formula~(\ref{i:eq:right}) below, one unit of money is then worth about 0.65 today if it comes in good times and 1.25 if it comes in bad ones. On average this is $1/1.05$, as it must be when a safe loan earns 5 per cent. With these factors the claim is worth $\tfrac12\cdot0.65\cdot126+\tfrac12\cdot1.25\cdot84$, which is 93.75 before rounding.} The yearly gain that people ask for, here 12 per cent, is the \emph{required return}. What it has above the safe 5 per cent is the \emph{risk premium}.
+
+\emph{How it turns out.} The case is lost, and somebody who bought at 100 gets 84. Was the price wrong? It was not. Relative to all that the public could know, 100 was right, and it would have been right if the case had been won. An outcome that nobody could foresee is a \emph{surprise}. It shows no error, just as a throw of the dice does not show that the odds were wrong. A right price can turn out badly, and a wrong one can turn out well.
+
+\emph{The same in letters}, for those who want them; the rest of the chapter also says in words what it needs from here. The value at the date $t$, given the information $I$, is
+\begin{equation}\label{i:eq:right}
+V_t(I)=\E\Bigl[\,\sum_{s=1}^{\infty} m_{t,t+s}\,D_{t+s}\;\Big|\;I_t\Bigr].
+\end{equation}
+If $P_t$ is the price today, it is right relative to $I$ if $P_t=V_t(I)$, and its error is $P_t-V_t(I)$. In the formula $D_{t+s}$ is what the claim pays its holder $s$ years from now, after fees and with services counted in, such as living in one's house or being able to sell at any time. $I_t$ is the \emph{information set}: everything that is taken as known today. $\E[\,\cdot\mid I_t]$ is the expected value, the average over all that may happen, each case weighted by how likely it is in the light of $I_t$. And $m_{t,t+s}$ is the \emph{discount factor}: what one unit of money, paid $s$ years from now, is worth today. It is mostly below one, because people prefer money now to money later. It also depends on what the world is like when the money comes. A payment that arrives when everybody is short of money is worth more than one that arrives when all are well off, and this is how risk enters.
+
+\subsection{What the definition depends on}\label{i:sec:depends}
+
+\emph{Whose information?} The example shows that one price can be right and wrong at the same time, for two sets of information. To say `the price is wrong' without naming the information is to say nothing definite. The information must also settle how likely each outcome is. For the case in court that is simple, since the papers give the chances. For a new industry the same record can support more than one judgement, and then the value is a range and not a number.
+
+\emph{Which discount?} With a free choice of discount nearly every price can be called right: as long as prices leave no profit without risk, some discount factor fits them all \citep[p.~1067]{cochrane2011}. So \emph{the discount must be stated apart from the price that is judged}. We take the one that people who may hold the claim would ask for if none of them were mistaken, forced to trade or merely absent, with the wealth and the feelings about risk that they have today. What is asked on top of this because only a few buyers are at hand is then part of the error, although some would call such a price right. This discount is not printed anywhere. Mostly it must be estimated, and then the value is no better than the estimate. So whoever tests whether prices are right tests a model of the required return along with them. This is the \emph{joint hypothesis problem}, and Section~\ref{i:sec:joint} is about it. In a few cases it is not needed. If a ticket that can never pay more than 10 is sold for 12, or if two claims with the same payments have two prices and the same people can hold either at no cost, then something is wrong whatever people think of risk. Chapter~2 takes up these cases, and the reasons for the condition on the discount.
+
+\emph{Resale does not count.} The value is what the claim pays, and not what somebody else may give for it. If everybody pays 12 for something worth 10, because everybody rightly expects to sell it for more next year, nobody is mistaken, and the price is still wrong. Such a \emph{bubble} is possible in models where new buyers keep coming \citep[pp.~1071 to~1072]{tirole1985}. So an \emph{error} is a distance and a \emph{mistake} is a belief, and one can be there without the other.
+
+\emph{The benchmark of this monograph.} When we call a price wrong without saying more, the information is what is public, and the discount is the one just described. Where the information is what somebody holds in private, we say so. In our own models the value is mostly computed with no interest and no pay for risk, which keeps the sums short. That is an assumption about those models and not about real markets, and each chapter says where it matters.
+
+\subsection{Efficient markets}\label{i:sec:efficient}
+
+The field asks whether prices are right under the name of efficiency, and we need to know that we mean the same thing. `A market in which prices always ``fully reflect'' available information is called ``efficient''\,' \citep[p.~383]{fama1970}. Eugene Fama asked it for three sets of information: past prices, everything that is obviously public, and also what only some investors have (the \emph{weak}, \emph{semi-strong} and \emph{strong} forms, the first and the last credited to Harry Roberts, pp.~383 and~388). To make `fully reflect' testable he put it in terms of the returns to be expected at a given risk (p.~384). For a given discount, and apart from bubbles, this comes to the same as our definition: a market is efficient with respect to some information if its prices are right relative to it. Our word \emph{fundamental value} is the field's too \citep[p.~1054]{barberisthaler2003}. We use the last two sets, because an error against each stays for a different reason (Section~\ref{i:sec:errors}). Chapter~2 tells this in full.
+
+\subsection{What a right price does not show}\label{i:sec:converse}
+
+A price can be nearly impossible to beat and still be wrong. In an example from one of our models each trader is ahead of the price by 1 per cent, and the price is wrong by 7.1 per cent relative to what they know together (Section~\ref{i:sec:addhidden}). So whether anybody can beat the price is one question, and whether it is right is another. This monograph is about the second. We measure the distance between price and value, and not what traders earn, and we ask how large that distance can be when nobody earns more than their costs.
+
+The two questions are often taken for one, because in one direction the step is safe. If a price is right, for a given discount, nobody who knows only what it contains can forecast that it will bring more than that discount asks for, or less. Paul Samuelson proved this, first for futures and then for shares \citep{samuelson1965,samuelson1973}. The step back does not hold. Shiller called it a `logical error' \citep[p.~459]{shiller1984}, and Nicholas Barberis and Richard Thaler say that `no free lunch' does not imply that `prices are right' \citep[p.~1055]{barberisthaler2003}. The two can come apart when it costs something to know, to act or to wait. The next section is about these costs.

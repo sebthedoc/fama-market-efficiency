@@ -2,6 +2,22 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v51.2, 25 December 2026
+
+Edition v51.2 has a new Introduction, four more chapters of the monograph, 9, 10, 11 and 13, each written as one text, and a new version of Chapter 4. It has no new theorems.
+
+- New version: Chapter 1, *Introduction* (22 pages). It is written anew. It defines a right price, says how information gets into a price, tells hidden errors from visible ones, and lists what we add and what remains open. The first version stays in edition v51.1.
+- New version: Chapter 3, *Seeing a wrong price* (22 pages). Only a pointer has changed: the evidence on how much of a published rule survives is now in Chapter 11.
+- New version: Chapter 4, *What keeps prices right* (32 pages). The first page now says what the chapter adds and under which conditions, before it tells the answers of the field. Friedman's own exception is told. The sentence on what we add to the result of twice the capacity cost now says that it is an equality for many small correctors and a lower limit for all strategies.
+- New version: Chapter 7, *The size of the error* (30 pages). Only a pointer has changed: the two betting markets are now treated in Chapter 13.
+- New text: Chapter 9, *Fast moves without news* (15 pages). It sets out five readings of a sudden move for which no announcement is found, and says which of them is an error. It brings an ordering of the work of others and no new finding about sudden moves.
+- New text: Chapter 10, *Winners and losers* (13 pages). It keeps the accounts of who gains and who pays when a price is wrong. We add, in models and where the price is right relative to public information, a limit on what all who know can earn together, on average and before costs. It has not been tested, and with published numbers the limit for contracts that pay one dollar or nothing rules out very little.
+- New text: Chapter 11, *Learning* (18 pages). It asks whether errors get smaller over time and whether the same ones return. We add a way of reading the findings, which is no result (learning needs evidence, and evidence on a shared mistake comes slowly), and two statements about markets with no correctors.
+- New text: Chapter 13, *Different markets* (10 pages, and 73 in its 9 parts). It stands as one text: a comparison and nine parts, from shares and houses to options and bets, each of which can be read alone. It sorts 66 published figures by what they show. By our count eight set two prices for the same payments side by side, so that at least one is wrong as far as the two claims are equal, and 48 show no error by themselves. It gives no ranking of the markets by their errors.
+- Chapter 2 now points to Section 1.2.2 for the formula of the value, where it stands in the new Introduction.
+- The list of contents of every chapter now shows sections only, so that the text begins on the first page.
+- *The same thing at two prices* (Section 1) now says that the count of parent firms worth less than their share in another firm does not subtract the parent's own debts. So a parent may rightly be worth less.
+
 ## v51.1, 25 December 2026, 16:02:07 UTC
 
 Edition v51.1 has two more chapters of the monograph, 2 and 3, each written as one text. It has no new theorems.

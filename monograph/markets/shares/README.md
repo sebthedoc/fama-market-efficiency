@@ -1,12 +1,16 @@
 # Shares
 
-What makes a share wrong, who can correct it, and what ends the error?
+When can one say that the price of a share is wrong?
+
+Text: Written.
 
 This is a part of Chapter 13, [Different markets](../).
 
-## What to read today
+## Read
 
-This part is not yet written as one text. Until it is, read these sections of the older texts, in this order.
+The part: [shares.pdf](shares.pdf). Its source is `chapter.tex` with `sections/`, and its literature is in `sources.bib`.
+
+Older texts on the same subject, with further detail:
 
 - [*Markets side by side*](../background/markets-side-by-side.pdf), Section 3.1
 

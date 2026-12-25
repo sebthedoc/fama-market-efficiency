@@ -1,28 +1,28 @@
 \documentclass[11pt,a4paper]{article}
 \input{common/preamble}
+\input{common/edition}
 \renewcommand{\thesection}{1.\arabic{section}}
 \renewcommand{\thetable}{1.\arabic{table}}\renewcommand{\thefigure}{1.\arabic{figure}}
-\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.6em}\setlength{\cftsubsecindent}{2.6em}\setlength{\cftsubsecnumwidth}{3.6em}
-\title{Introduction\\[4pt]\large Chapter 1 of \emph{The Price of Being Right}}
-\author{Sebastian Sonntag}
-\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v50.1}
+\renewcommand{\theequation}{1.\arabic{equation}}
+\usepackage{placeins}\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.6em}\setlength{\cftsubsecindent}{2.6em}\setlength{\cftsubsecnumwidth}{3.6em}
 \AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.25}}
-\begin{document}\maketitle
-\setcounter{tocdepth}{2}\tableofcontents
-% The argument: why the question matters (nothing of ours)
-\input{sections/a_aim}
-\input{sections/b_wrong}
-\input{sections/c_houses}
-\input{sections/d_jobs}
-\input{sections/e_savers}
-\input{sections/d_size}
-\input{sections/g_neither}
-\input{sections/h_against}
-\input{sections/i_weigh}
-% The answers in short, and how to read the chapters
-\input{sections/j_questions}
-\input{sections/k_answers}
-\input{sections/l_reading}
-\input{sections/s10_sources}
-\bibliographystyle{plainnat}\bibliography{sources}
+\setlength{\cftbeforesecskip}{0pt}
+\begin{document}
+\begin{center}{\LARGE Introduction}\\[4pt]{\large Chapter 1 of \emph{The Price of Being Right}}\\[8pt]Sebastian Sonntag\\[2pt]{\small Edition \TheEdition{} of \TheDate; text last changed in v51.2}\end{center}
+\begin{quote}\small
+What drives market prices towards the right value, and why can they still stay wrong for a long time? For errors that only some people can see we prove, in models, how much error must remain to pay those who correct it; how a price can be nearly impossible to beat and still be clearly wrong, relative to what its traders know together; and how better means of correction can bring correction to an end. For errors that everybody can see we show why neither the number of investors nor the size of a gap need put an end to them. Nobody can yet say beforehand how large a real error will be or how long it will last.
+\end{quote}
+\setcounter{tocdepth}{1}\tableofcontents
+\input{sections/1-aim}
+\input{sections/2-right}
+\input{sections/3-information}
+\input{sections/4-errors}
+\input{sections/5-know}
+\input{sections/6-matters}
+\input{sections/7-field}
+\FloatBarrier
+\input{sections/8-adds}
+\input{sections/9-chapters}
+\bibliographystyle{plainnat}{\small\setlength{\bibsep}{3pt}\bibliography{sources}}
+{\footnotesize\input{own-works}}
 \end{document}

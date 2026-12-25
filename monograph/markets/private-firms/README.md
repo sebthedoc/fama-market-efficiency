@@ -1,12 +1,16 @@
 # Private firms
 
-What is known about prices of firms that are not traded every day?
+What is a firm worth that no market prices, and is the reported figure wrong?
+
+Text: Written.
 
 This is a part of Chapter 13, [Different markets](../).
 
-## What to read today
+## Read
 
-This part is not yet written as one text. Until it is, read these sections of the older texts, in this order.
+The part: [private-firms.pdf](private-firms.pdf). Its source is `chapter.tex` with `sections/`, and its literature is in `sources.bib`.
+
+Older texts on the same subject, with further detail:
 
 - [*Markets side by side*](../background/markets-side-by-side.pdf), Section 3.8
 

@@ -6,20 +6,20 @@
   "lean_lines": 72953
  },
  "since": "2026-12-24T07:40:45+00:00",
- "until": "2026-12-25T15:59:16+00:00",
- "sessions": 297,
- "runs": 4616,
- "tokens": 7847416185,
+ "until": "2026-12-25T16:37:13+00:00",
+ "sessions": 299,
+ "runs": 4865,
+ "tokens": 8089732114,
  "tokens_by_kind": {
-  "input": 77854,
-  "cache_write": 313386260,
-  "cache_read": 7478806953,
-  "output": 55145118
+  "input": 80212,
+  "cache_write": 319065738,
+  "cache_read": 7714426459,
+  "output": 56159705
  },
  "counted": {
-  "at": "2026-12-25T17:59:41+02:00",
+  "at": "2026-12-25T16:37:13+00:00",
   "lean_lines": 75918,
-  "ledger_verified": 4502,
-  "agent_hours": 35998
+  "ledger_verified": 4510,
+  "agent_hours": 36002
  }
 }

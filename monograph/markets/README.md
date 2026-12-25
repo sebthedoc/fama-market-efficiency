@@ -1,10 +1,10 @@
 # 13. Different markets
 
-How does the same account look in shares, houses, bonds, currencies, commodities, options, crypto-assets, betting and private firms?
+Can one theory of wrong prices hold for shares, houses, bets, coins and oil?
 
 How settled is the answer? *Uneven.* Some markets are well studied and others hardly at all. We have found no defensible ranking of markets by the size of their errors. Ours: the same questions put to nine kinds of markets.
 
-Text: In preparation.
+Text: Written.
 
 ## Its place in the whole
 
@@ -16,19 +16,23 @@ The markets differ in what can be checked. A bet is settled, an option has parts
 
 ## What we add
 
-A comparison of markets by six questions, twelve cases, most of them with a size, and a grade for how sure each is, and for each market a note on which of our results could apply.
+A sorting, and no new theorem. The nine parts have 66 rows of figures of the kind that is quoted when a price is called wrong. By our count eight of them set two prices for the same payments side by side, so that at least one price is wrong as far as the two claims give their holders the same. One is a price that jumped and fell back while nothing was learned. Two show a bias on average over many bets, and seven are errors only by an estimate or a model. The other 48 show no error by themselves. We chose the figures, and a reader may sort some of them otherwise. For each market we also say which of our results comes nearest, if any, and what is missing. For none have we shown that it holds. Two were held against published figures: one could not be confirmed, and one was refuted for closed-end funds.
 
 ## What is open
 
-- Which markets have the largest errors. No ranking can be defended today.
-- Reviews of bonds and of houses at the depth of the others.
-- Our own account applied to the five new markets.
+- Whether the errors of two markets can be measured on one scale. In the works that we have read we found no ranking of these markets by how far prices are from value.
+- Whether errors stand because the value is not known, or because those who know cannot act.
+- Whether mistakes in different markets rise and fall together.
+- Whether any of these markets has hidden errors, and how large.
+- What private firms are worth, measured against a value that does not start from the firm's own last price.
 
-## What to read today
+## Read
 
-This chapter is not yet written as one text. Until it is, these sections of the older texts tell it, in this order. Sources and the conditions of each statement stand there.
+The comparison: [different-markets.pdf](different-markets.pdf). The nine parts, each of which can be read alone: [Shares](shares/), [Houses](houses/), [Government and corporate bonds](bonds/), [Private firms](private-firms/), [Currencies](currencies/), [Crypto-assets](crypto-assets/), [Commodities](commodities/), [Options](options/), [Betting and prediction markets](betting/). The source of each is `chapter.tex` with `sections/`, and its literature is in `sources.bib`.
 
-| Part | Read |
+Older texts on the same subjects, with further detail:
+
+| Subject | Text |
 |---|---|
 | What the markets have in common, and where they differ | [*Markets side by side*](background/markets-side-by-side.pdf), Sections 1 and 2, 8.3 |
 | [Famous cases](cases/) | [*The record*](../open/background/the-record.pdf), Sections 1.1 to 1.13; the part "The cases on one page" |

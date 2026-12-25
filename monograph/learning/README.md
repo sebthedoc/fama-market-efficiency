@@ -4,7 +4,7 @@ Do errors get smaller over time, and do the same ones return?
 
 How settled is the answer? *Disputed.* In the United States, published trading rules earn less after publication; elsewhere this is disputed. Whether large errors become rarer over time is not known. Ours: a model in which the error does not die out as long as new mistaken money arrives.
 
-Text: In preparation.
+Text: Written.
 
 ## Its place in the whole
 
@@ -12,21 +12,24 @@ If markets learnt from their errors, the earlier chapters would describe a passi
 
 ## What is known
 
-Learning can mean four things: the mistaken lose their money, people change, rules that everybody knows stop paying, and prices come to say more. The first is slow: in one calibrated model it takes a century or more until the mistaken have lost half of their share, unless their mistake is very large. People often take their own luck for skill. In the United States published trading rules earned 58 per cent less after publication; in other countries the fall is disputed. In the laboratory bubbles shrink when the same people play again, and can return when conditions change. In one study a steady flow of new people kept them going.
+Learning can mean four things: the mistaken lose their money, people change, rules that everybody knows stop paying, and prices come to say more. Finding out a growth rate or a risk is a fifth, and it is no error. The first is slow: in one calibrated model it takes a century or more until the mistaken have lost half of their share, unless their mistake is very large. People often take their own luck for skill. In the United States published trading rules earned less after publication (58 per cent less in one study); in other countries the fall is disputed, and how much of it comes from readers of the research is not firm. At short horizons prices have become quicker; years ahead they seem to say more about large firms, by most but not all measures, and not clearly about small ones. In the laboratory bubbles shrink when the same people play again, and a steady flow of newcomers keeps them from dying out.
 
 ## What we add
 
-In a model without correctors, if new mistaken money arrives steadily, the error does not go to zero. It settles at a size set by the intake. And in a market where the price is an average of opinions, the shift of money from losers to winners cannot carry the price outside the range of the opinions present. If all are too high, the price stays too high.
+Little here is ours. One thing is a way of reading the findings, and no result: learning needs evidence, and evidence comes at very different speeds. Evidence is needed and is not enough. Two statements are for markets with no correctors in which the price is an average of opinions. Moving money from the worse opinions to the better ones cannot carry the price outside the range of the opinions present. And in a simple model where new mistaken money keeps arriving and every position is closed at the public value after one period, an error of a settled size stays, up in one period and down in another. The model does not follow who gains what the mistaken lose.
 
 ## What is open
 
 - How fast the people who remember the last bubble are replaced.
-- How much of a known pattern will survive, said when it is published.
+- How much of a known rule will survive, said when it is published.
 - Whether the great errors return because people forget, or because the conditions return.
+- Whether the intake of new mistaken money can be measured in one market.
 
-## What to read today
+## Read
 
-This chapter is not yet written as one text. Until it is, these sections of the older texts tell it, in this order. Sources and the conditions of each statement stand there.
+The chapter: [learning.pdf](learning.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
+
+The chapter was put together from these sections of older texts, where the proofs and further detail stand.
 
 | Part | Read |
 |---|---|

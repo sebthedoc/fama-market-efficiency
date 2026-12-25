@@ -1,0 +1,16 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\input{common/edition}
+\renewcommand{\thesection}{13.\arabic{section}}
+\renewcommand{\thetable}{13.\arabic{table}}\renewcommand{\thefigure}{13.\arabic{figure}}
+\usepackage{tocloft}\setlength{\cftsecnumwidth}{2.8em}\setlength{\cftbeforesecskip}{1pt}
+\title{Different markets\\[4pt]\large Chapter 13 of \emph{The Price of Being Right}}
+\author{Sebastian Sonntag}
+\date{Edition \TheEdition{} of \TheDate; text last changed in v51.2}
+\AtBeginEnvironment{tabular}{\renewcommand{\arraystretch}{1.2}}
+\begin{document}\maketitle
+\setcounter{tocdepth}{1}\tableofcontents
+\input{sections/all}
+\bibliographystyle{plainnat}\bibliography{sources}
+\input{own-works}
+\end{document}
