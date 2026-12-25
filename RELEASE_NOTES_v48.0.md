@@ -59,5 +59,5 @@ arXiv ([arXiv:2612.40434](https://arxiv.org/abs/2612.40434)) holds the earlier e
 | `the-price-of-being-right-v41.0-part9.pdf` | 56 | 733,748 | `10b50f930b1818c2a94790972b73861b3936f6e2dfbe254017f97958d2d14d60` |
 
 Registers: `how-wrong/claims.json` (278 entries).
-The version DOI of v47.0 is `10.5281/zenodo.25628728`; Zenodo assigns that of v48.0 after the release. The concept DOI
+The version DOI of v47.0 is `10.5281/zenodo.25628728`, that of v48.0 is `10.5281/zenodo.25628939`. The concept DOI
 `10.5281/zenodo.25565264` resolves to the latest archived edition.
