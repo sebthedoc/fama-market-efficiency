@@ -1,8 +1,6 @@
 # The Price of Being Right, edition v53.5 (25 December 2026)
 
-*Correction, 25 December 2026, with v53.6.* This note says that eight verdicts changed. That is wrong: 18 did, all on accounts of others, two on whole accounts and 16 on single studies. Left out are ten single studies in Chapter 9. The note of v53.6 names them.
-
-Edition v53.5 first tells what speaks against us. Of 29 forecasts of ours on newer ideas that are settled by now, none came out for us. The edition also changes eight verdicts on accounts of others, corrects places that said too much, and adds one section with two theorems of our own. No theorem that was in print is withdrawn, but one gets a condition that was missing in its words.
+Edition v53.5 first tells what speaks against us. Of 29 forecasts of ours on newer ideas that are settled by now, none came out for us. The edition also changes 18 verdicts on accounts of others, two on whole accounts and 16 on single studies, corrects places that said too much, and adds one section with two theorems of our own. No theorem that was in print is withdrawn, but one gets a condition that was missing in its words.
 
 What became of our forecasts (Section 14.11). They were written down, by our own records, before the searches for studies that were to test them. Four fell, all on few or weak figures:
 
@@ -21,6 +19,11 @@ On two whole accounts, in Chapter 9, from *speaks against* to *mixed*, by a rule
 - Large orders as the source of very large moves.
 
 The rule is that doubt may not help us, also where an account of others is judged. Read harshly, the studies would still speak against both. Of 24 accounts of others, studies now speak against 5 and are mixed on 12, where it was 7 and 10.
+
+On ten single studies, in Chapter 9, all of them now *mixed*:
+
+- Seven no longer speak against an account, by the same rule: Gilder, Shackleton and Taylor (2014), Chan (2003), Kudryavtsev (2021), Savor (2012), Farmer and Lillo (2004), Sato and Kanazawa (2025), and Amromin and Sharpe (2014).
+- Three no longer support one: Carvalho, Klagge and Moench (2011), Barber and others (2022), and Rambaldi, Pennesi and Lillo (2015).
 
 On six single studies, in Section 13.8. No verdict on a whole account changes there.
 
@@ -130,3 +133,5 @@ arXiv ([arXiv:2612.40434](https://arxiv.org/abs/2612.40434)) holds the earlier e
 Registers: `releases/claims/`.
 The version DOI of v53.4 is `10.5281/zenodo.25641356`, that of v53.5 is `10.5281/zenodo.25641742`. The concept DOI
 `10.5281/zenodo.25565264` resolves to the latest archived edition.
+
+Corrected on 25 December 2026, after the release: this note and its title first said that eight verdicts had changed, and left out the ten single studies in Chapter 9. The texts of the edition were right.

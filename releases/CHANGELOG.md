@@ -33,7 +33,7 @@ What changed, chapter by chapter:
 
 ## v53.5, 25 December 2026, 21:45:06 UTC
 
-Edition v53.5 first tells what speaks against us. Of 29 forecasts of ours on newer ideas that are settled by now, none came out for us. The edition also changes eight verdicts on accounts of others, corrects places that said too much, and adds one section with two theorems of our own. No theorem that was in print is withdrawn, but one gets a condition that was missing in its words.
+Edition v53.5 first tells what speaks against us. Of 29 forecasts of ours on newer ideas that are settled by now, none came out for us. The edition also changes 18 verdicts on accounts of others, two on whole accounts and 16 on single studies, corrects places that said too much, and adds one section with two theorems of our own. No theorem that was in print is withdrawn, but one gets a condition that was missing in its words.
 
 What became of our forecasts (Section 14.11). They were written down, by our own records, before the searches for studies that were to test them. Four fell, all on few or weak figures:
 
@@ -52,6 +52,11 @@ On two whole accounts, in Chapter 9, from *speaks against* to *mixed*, by a rule
 - Large orders as the source of very large moves.
 
 The rule is that doubt may not help us, also where an account of others is judged. Read harshly, the studies would still speak against both. Of 24 accounts of others, studies now speak against 5 and are mixed on 12, where it was 7 and 10.
+
+On ten single studies, in Chapter 9, all of them now *mixed*:
+
+- Seven no longer speak against an account, by the same rule: Gilder, Shackleton and Taylor (2014), Chan (2003), Kudryavtsev (2021), Savor (2012), Farmer and Lillo (2004), Sato and Kanazawa (2025), and Amromin and Sharpe (2014).
+- Three no longer support one: Carvalho, Klagge and Moench (2011), Barber and others (2022), and Rambaldi, Pennesi and Lillo (2015).
 
 On six single studies, in Section 13.8. No verdict on a whole account changes there.
 
@@ -83,6 +88,8 @@ What changed, chapter by chapter:
 - New version: Chapter 13, *Different markets*. Sections 13.8 and 13.10, as above.
 - New version: Chapter 14, *Open questions*. Section 14.11, as above.
 - New background text: *Two accounts for the least error*, with Chapter 7.
+
+Corrected on 25 December 2026, after the release: this note and its title first said that eight verdicts had changed, and left out the ten single studies in Chapter 9. The texts of the edition were right.
 
 ## v53.4, 25 December 2026, 21:21:09 UTC
 
