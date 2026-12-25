@@ -1,0 +1,37 @@
+\section{Can rates be forecast?}\label{sec:forecast}
+\citet{meeserogoff1983} gave the models of the 1970s every help. They let them use the money supplies, incomes and interest rates that later came true, and asked them for the exchange rate one to twelve months ahead. Then they compared the errors with those of a forecast that needs no model: no change. The models lost (Table~\ref{tab:mr}).
+
+\begin{table}[ht]\centering\small
+\caption{Typical size of the error of forecasts twelve months ahead, in per cent (root mean squared error of logs, times 100). Forecasts from November 1976 to June 1981. From \citet{meeserogoff1983}, Table 1.}\label{tab:mr}
+\begin{tabular}{lccc}\toprule
+Rate & No change & Best of three models & Forward rate\\\midrule
+Dollar and mark & 12.98 & 15.69 & 12.60\\
+Dollar and yen & 18.31 & 18.55 & 18.95\\
+Dollar and pound & 9.96 & 13.66 & 11.62\\
+Dollar, weighted by trade & 8.65 & 9.80 & 14.24\\\bottomrule
+\end{tabular}\end{table}
+
+No change does not forecast well. Its error for the yen was 18 per cent over a year. The others were no better.
+
+\subsection*{What later work found}
+\emph{Months ahead.} \citet{rossi2013}, after going through some thirty years of studies and testing the main models again, concludes that it depends: on the variable, the horizon, the period and the test. The most promising variables at short horizons are those in the rules by which central banks set interest (inflation and output) and a country's net foreign assets. At one month the first gave gains for some currencies by a lenient test, which asks whether a model holds any information; by the strict test, which asks whether its errors were smaller, she found none. Gains were ``occasional and short-lived''. Whether new methods change this is disputed. \citet{filippou2026} let ten economic variables, joined with six measures of the state of world markets, forecast ten dollar rates one month ahead from 1995 to September 2020, with methods that guard against chance fits. Their mean squared error was 1.9 per cent smaller than that of no change, which is about 0.9 per cent of the typical size of an error, the measure of Table~\ref{tab:mr} and of the gains over years below \ours{arithmetic}. The lenient test accepts the difference as real, and the gain was clearest in times of stress such as 2008. They work with rates at the end of the month. \citet{kilic2025} gave a flexible learning method the same two sets of variables for eight dollar rates. On average over the currencies it did worse than no change at every length of training data, with gains for single currencies (the Australian dollar, the franc and the yen).
+
+\emph{Years ahead.} Here there is more. \citet{eichenbaum2021} use one variable, the real exchange rate. In a country whose central bank steers inflation, prices in shops stay on course, so a real rate that is too high has to come down through the currency. For five countries against the dollar (Australia, Canada, Norway, Sweden, Switzerland; quarterly, 1973 to 2007) the errors out of sample were 23 per cent smaller than those of no change at four years and 45 per cent smaller at seven. With the years to 2016 added the gains are 14 and 28 per cent, and with Japan as well 11 and 23 (draft of October 2017). Where the rate is pegged, the return comes through prices instead, as the argument says.
+
+\emph{The same month.} \citet{engelwu2025} ask a different question: do rates move \emph{with} the variables of theory? For seven dollar rates from 1999 to August 2023, interest rates, inflation, trade balances and measures of risk and of the demand for safe dollars, all of the same month, account for 24 to 38 per cent of monthly changes. For 1973 to 1998 the share was 5 to 14 per cent. They put the change down to central banks whose promise of low inflation came to be believed. This is an account of moves that have happened, not a forecast, as they say themselves.
+
+\subsection*{Why ``no change'' is hard to beat}
+It need not mean that rates have nothing to do with the economy. If the rate is a sum of all later fundamentals $f$, with weight $b$ on the future,
+\[ s_t = (1-b)\sum_{j\ge 0} b^{\,j}\, \E_t f_{t+j} , \]
+and $b$ is close to one while $f$ has lasting changes, then almost everything known about the future is in the rate already, and $s$ moves nearly like a random walk \citep{engelwest2005}. Their test turns the question round: rates should then help to forecast fundamentals. For the dollar against six currencies from 1974 to 2001 they did, modestly and not for all: in 12 of 24 tests for four of the countries at the 10 per cent level, and in none for Canada and Britain, while tests the other way found almost nothing. The authors warn that there are other readings, for instance that central banks set money by watching the rate, and that this is no evidence that rates can be forecast (working paper of 2003).
+
+Nor does it show that the market is right. \citet{rossi2013} notes that the success of no change does not prove the market efficient. An error that lasts for years is also almost invisible in monthly changes.
+
+\subsection*{What speaks against each claim}
+\emph{Against the gains over years.} A sample of 35 years holds only five separate spans of seven years, and fewer that test a forecast: in \citet{eichenbaum2021} the first ten years only train the rule, and the first forecast over seven years starts around 1990, so that the years tested up to 2007 hold about two and a half such spans \ours{arithmetic}. The currencies, all against one dollar, move partly together. An earlier success over long horizons weakened when the sample was extended \citep{rossi2013}. In \citet{eichenbaum2021} the gain at seven years shrinks by over a third when nine years are added, from 45 to 28 per cent. They call this a mild deterioration and give no reason for it at that place. But they had left out the years from 2008, and Japan, from the start, because short interest rates were at or near the lowest they can go and they wanted a time in which central banks acted by much the same rules. For the sample to 2007 chance is rejected at the 1 per cent level from five years on; we did not find such a test for the longer sample in the draft. They also note that one of their tests has little power.
+
+\emph{Against averages.} Data that are averages over a month or a quarter have changes that look forecastable even when the daily rate is a pure random walk. \citet{mccarthysnudden2025} show that the usual comparison, with last month's average, is too easy: last month's final day is a much better forecast. For two-country rates most of the apparent gains go away with it. Both \citet{eichenbaum2021} and \citet{engelwu2025} work with averages. We did not find either result redone with end-of-period rates by others.
+
+\emph{Against the fit within the month.} It fails for the yen and the franc (8 and 11 per cent, with some signs the wrong way), and variables such as risk measures are themselves market prices that may move for the same unseen reason as the currency.
+
+That no model beats no change by much within a year is among the firmest findings in the field: it has stood for four decades. That none beats it at all is no longer agreed. That the real rate helps over several years is supported by good work on few independent observations.

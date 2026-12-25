@@ -6,14 +6,14 @@
   "lean_lines": 72953
  },
  "since": "2026-12-24T07:40:45+00:00",
- "until": "2026-12-25T12:41:05+00:00",
- "sessions": 273,
- "runs": 3616,
- "tokens": 6603574377,
+ "until": "2026-12-25T13:04:50+00:00",
+ "sessions": 278,
+ "runs": 3675,
+ "tokens": 6697043395,
  "tokens_by_kind": {
-  "input": 65362,
-  "cache_write": 268042292,
-  "cache_read": 6286991269,
-  "output": 48475454
+  "input": 66376,
+  "cache_write": 273299411,
+  "cache_read": 6374591609,
+  "output": 49085999
  }
 }

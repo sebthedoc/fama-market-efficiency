@@ -82,13 +82,13 @@
     "\\expandafter\\def\\csname wp@six\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/when-the-terms-change-v42.0.pdf}{\\nolinkurl{how-wrong/when-the-terms-change-v42.0.pdf}}.}"
    ],
    [
-    "On a shelf of their own, \\emph{What others have found}, stand fourteen reviews of published work. They hold no new results of ours. The first page of the shelf leads from 32 questions to the review and the section that answer them: \\href{https://github.com/sebthedoc/the-price-of-being-right/tree/main/what-others-have-found}{\\nolinkurl{what-others-have-found}}.",
+    "On a shelf of their own, \\emph{What others have found}, stand fifteen reviews of published work. They hold no new results of ours. The first page of the shelf leads from 33 questions to the review and the section that answer them: \\href{https://github.com/sebthedoc/the-price-of-being-right/tree/main/what-others-have-found}{\\nolinkurl{what-others-have-found}}.",
     "On a shelf of their own, \\emph{What others have found}, stand ten reviews of published work. They hold no new results of ours. The first page of the shelf leads from 28 questions to the review and the section that answer them: \\href{https://github.com/sebthedoc/the-price-of-being-right/tree/main/what-others-have-found}{\\nolinkurl{what-others-have-found}}."
    ]
   ],
   "how-wrong/crystal.tex": [
    [
-    "\\input{works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v42.0, corrected in v42.1, v42.2, v43.0, v44.0, v45.0 and v46.0, 25 December 2026}"
    ]
   ],
@@ -106,7 +106,7 @@
   ],
   "how-wrong/works/w1-crowd/main.tex": [
    [
-    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v45.0}",
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v42.0, corrected in v42.1, v42.2, v43.0, v44.0 and v45.0, 25 December 2026}"
    ]
   ],
@@ -130,7 +130,7 @@
   ],
   "how-wrong/works/w5-winners/main.tex": [
    [
-    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v44.0}",
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v42.0, corrected in v42.1, v43.0 and v44.0, 25 December 2026}"
    ]
   ],
@@ -154,7 +154,7 @@
   ],
   "what-others-have-found/sources/absurd-prices/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v44.0, extended in v48.0 and corrected in v49.0, 25 December 2026}"
    ]
   ],
@@ -172,7 +172,7 @@
   ],
   "what-others-have-found/sources/do-markets-learn/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v45.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v45.0, 25 December 2026}"
    ]
   ],
@@ -184,43 +184,43 @@
   ],
   "what-others-have-found/sources/how-investors-err/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v47.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v44.0, corrected in v46.0 and extended in v47.0, 25 December 2026}"
    ]
   ],
   "what-others-have-found/sources/markets-side-by-side/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v45.0, extended in v46.0 and v48.0 and corrected in v49.0, 25 December 2026}"
    ]
   ],
   "what-others-have-found/sources/pay-for-risk-or-a-mistake/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v44.0, extended in v49.0, 25 December 2026}"
    ]
   ],
   "what-others-have-found/sources/prices-that-move-without-a-reason/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v44.0, corrected in v46.0 and v49.0, 25 December 2026}"
    ]
   ],
   "what-others-have-found/sources/the-same-thing-at-two-prices/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v46.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v44.0, corrected in v46.0, 25 December 2026}"
    ]
   ],
   "what-others-have-found/sources/what-is-a-barrel-worth/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v49.0, 25 December 2026}"
    ]
   ],
   "what-others-have-found/sources/what-is-a-coin-worth/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v49.0, 25 December 2026}"
    ]
   ],
@@ -232,7 +232,7 @@
   ],
   "what-others-have-found/sources/whose-money-corrects-a-price/main.tex": [
    [
-    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.1}",
     "\\date{Edition v45.0, extended in v46.0 and v47.0 and corrected in v49.0, 25 December 2026}"
    ]
   ],

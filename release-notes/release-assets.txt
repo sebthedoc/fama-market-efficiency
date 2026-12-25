@@ -23,6 +23,7 @@ what-others-have-found/what-is-a-coin-worth.pdf
 what-others-have-found/what-is-a-barrel-worth.pdf
 what-others-have-found/can-an-option-be-too-dear.pdf
 what-others-have-found/do-bettors-get-the-odds-right.pdf
+what-others-have-found/why-do-exchange-rates-move.pdf
 monograph/the-theory-as-one-book.pdf
 monograph/core-text/the-core-text.pdf
 monograph/new-results/the-new-results.pdf

@@ -1,0 +1,39 @@
+\section{Who trades, and who corrects?}\label{sec:who}
+In April 2025 currencies worth about 9.5 trillion dollars changed hands every day. Dealers among themselves made 47 per cent of it, other financial firms 49 (hedge funds and trading firms 8, public bodies such as central banks 1.4), and firms outside finance, those that import and export, under 5 \citep[shares: \ours{arithmetic}]{bis2025}.
+
+\subsection*{Buying moves the rate}
+\citet{evanslyons2002}, here from a draft of 1999, counted, for 89 days in 1996, how many trades between dealers were started by a buyer and how many by a seller. This balance, the \emph{order flow}, went with 64 per cent of the daily changes of the mark against the dollar and 45 per cent of those of the yen. The gap in interest alone explained under 1 per cent. Net buying of one billion dollars went with a rise of the dollar of about 0.54 per cent.
+
+Over a quarter the price of a push is lower. \citet{camanho2022} follow 7,940 share funds from 1999 to 2015. When foreign shares have risen, funds sell some of them and bring money home. A net flow of about 7.1 billion dollars (5.3 with controls) goes with a change of the dollar of 1 per cent in the quarter; this is the authors' figure for the United States at the size of funds at the end of 2014, and they ask for caution with it.
+
+Against this: trades may follow the rate instead of moving it. Evans and Lyons argue that this cannot be most of it, but they have four months, and no customers' trades. Their gain in forecasting (errors at one day 34 per cent smaller for the mark and 20 per cent for the yen \ours{arithmetic}) uses the order flow of the same day, so it is not a forecast one could trade on. And what makes people buy is left open: it may be news in many small private pieces, or it may be nothing to do with value.
+
+\subsection*{The other side can hold only so much}
+\citet{gabaixmaggiori2015} turn this into a model. Trade between two countries makes some people need dollars and others yen, at different times. Financiers stand between them. Because their capacity to bear risk is limited, they ask for an expected gain, and more of it the more they must hold. One number, $\Gamma$, says how short capacity is: at $\Gamma=0$ it has no limit. Let $e_0$ be the price of a yen in dollars today and $e_1$ later, $\iota_0$ and $\iota_1$ the demand for yen from trade at the two dates (in dollars), and $f$ an extra wish today to swap yen for dollars that is undone later. With no interest,
+\[ e_0=\frac{(1+\Gamma)\,\iota_0+\E\iota_1-\Gamma f}{2+\Gamma},\qquad
+\E e_1=\frac{\iota_0+(1+\Gamma)\,\E\iota_1+\Gamma f}{2+\Gamma}. \]
+
+Take $\iota_0=\E\iota_1=100$ and $f=10$ (Table~\ref{tab:gamma}). With endless capacity the extra wish moves nothing. With $\Gamma=1$ the yen drops to 96.7 and is expected to climb to 103.3, a gain of 6.9 per cent for those who took the other side. With almost no capacity it drops to 90. Nothing about trade has changed. The rate stands 3.3 per cent below what trade alone would give, and is expected to stand 3.3 per cent above it later; the climb from 96.7 to 103.3 is the 6.9 per cent that pays the holder. (The sum also takes it that Japan spends one yen on American goods at each date, as the model does in its simplest form.)
+
+\begin{table}[ht]\centering\small
+\caption{The price of the yen in the model of \citet{gabaixmaggiori2015}. Demand from trade is 100 at both dates in the first two rows, and 110 today and 90 later in the third. \ours{Arithmetic.}}\label{tab:gamma}
+\begin{tabular}{L{7.6cm}ccc}\toprule
+ & $\Gamma=0$ & $\Gamma=1$ & $\Gamma$ very large\\\midrule
+Extra wish for dollars of 10: yen today & 100 & 96.7 & 90\\
+\quad the same: yen expected later & 100 & 103.3 & 110\\
+America borrows, no extra wish: yen today & 100 & 103.3 & 110\\\bottomrule
+\end{tabular}\end{table}
+
+The last row shows a second result. If America buys more than it sells today and pays later, someone must hold its debt. When capacity shrinks, the borrower's currency falls, with no news about trade. The model also gives the carry trade its pay: a gap in interest survives because few can lean against it, and the trade loses when capacity shrinks. A test agrees in part. In data to 2021, when the ten largest dealer banks came under strain, currencies of countries in debt abroad fell more \citep{deboereichler2025}. The effect was clear in emerging markets and not significant for the ten main currencies.
+
+\citet{itskhokimukhin2021} put a market of this kind into a full model of two economies. One disturbance, a changing demand for foreign bonds that has nothing to do with return, carries over 90 per cent of the variation of the rate, while trade, output and inflation hardly notice. The known puzzles then appear together.
+
+What speaks for limited capacity is the end of fixed rates in 1973. Between the years 1960--1971 and 1973--1989 the standard deviation of currency changes for six large countries against the dollar rose from about 2 to 10--12 per cent, and that of inflation, output and consumption did not change comparably \citep{itskhokimukhin2025}. Models in which the rate moves because the economy does cannot easily give this. Nor can the model just described as it stands: the authors show in the later paper that a disturbance of a fixed size from outside does not fit the change of 1973 either. What fits is a version in which those who take the other side dare to hold more when the rate is calm, so that a promise of calm by itself shrinks the effect of the disturbance. This is shown in a model set to match the data, not measured on traders.
+
+Against them: capacity is not observed directly, and its limit is assumed. The disturbance is not observed either. \citet{itskhokimukhin2021} say that several stories behind it, pay for risk and mistaken beliefs among them, give much the same rates. So the model tells us where the movement arises, not whether it is an error.
+
+\subsection*{Can central banks correct?}
+In the model, yes, when private capacity is short: the bank is then one more holder. In daily data for 33 countries and the years 1995 to 2011, buying and selling by floating countries got the direction right in 61 per cent of cases, against 48 on days without it \citep{fratzscher2019}. The same study finds that calming a rate succeeds more often, and that moving its level takes large sums and open words. The effect of secret operations is small, by the abstract of a study we did not read further: in Bank of England archives from the time of fixed rates after the war, buying pounds worth 1 per cent of the money supply raised the pound by 4 to 5 hundredths of a per cent \citep{naefweber2021}. Banks choose when to act, which makes all such figures hard to read. They can also keep others away or draw them in: in the model of \citet{jeannerose2002} noisy traders come because the rate is volatile, and a promise of calm that is believed can keep them out at little cost.
+
+\subsection*{How firm is this?}
+That net buying goes with the rate, and by how much, has been found by day and by quarter. That limited capacity shapes the rate has a clear theory, the evidence of 1973, and mixed tests. Who among the traders pushes the rate away from value, and who pushes it back, is answered in part. \citet{menkhoff2016} had the daily trades of the customers of one large dealer from 2001 to May 2011, in four groups. For nine main currencies, what long-term investment managers bought rose and stayed up. What funds that trade often bought rose and fell back. What individuals bought fell for a while, and what firms outside finance bought left no lasting mark. The authors read the first as knowledge of value and the second as pressure on the price. It is one dealer, the forecast fades within three days, and a lasting rise is a sign of knowledge and not a proof of it.

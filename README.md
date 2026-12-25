@@ -25,7 +25,7 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 > **Why we publish continuously.** Research now moves faster than articles that are written once and then closed. So this work is run like open source: the texts, the proofs, the programs and the record of checks are public, anybody can take part, and the text is corrected and extended all the time. Each numbered [release](https://github.com/sebthedoc/the-price-of-being-right/releases) is frozen, so it can be cited while the work goes on. [Why we think this is a good idea, and what it does not solve](https://sebthedoc.github.io/the-price-of-being-right/open-science.html)
 
-> Latest edition: <!--n:edition-->v49.0<!--/n-->, <!--n:date-->25 December 2026<!--/n--> ([what changed](release-notes/)). The work goes on every day, so the texts here are newer than any copy elsewhere.
+> Latest edition: <!--n:edition-->v49.1<!--/n-->, <!--n:date-->25 December 2026<!--/n--> ([what changed](release-notes/)). The work goes on every day, so the texts here are newer than any copy elsewhere.
 
 ## Where to read
 
@@ -35,7 +35,7 @@ If you read one thing, read [*How wrong can a price be?*](how-wrong/how-wrong-ca
 |---|---|---|
 | [`how-wrong/`](how-wrong/) | *How wrong can a price be?*, <!--n:works-->eight<!--/n--> shorter works, each on a part of the question, and a record of cases and failed ideas | you want our answer |
 | [`monograph/`](monograph/) | the theory with full proofs: nine parts, a core text as the short way through, and newer results | you want the mathematics |
-| [`what-others-have-found/`](what-others-have-found/) | <!--n:reviews-->fourteen<!--/n--> reviews of published work, with a guide from <!--n:guide_questions-->32<!--/n--> questions | you want to know what was known before |
+| [`what-others-have-found/`](what-others-have-found/) | <!--n:reviews-->fifteen<!--/n--> reviews of published work, with a guide from <!--n:guide_questions-->33<!--/n--> questions | you want to know what was known before |
 
 The LaTeX of each text stands beside it. The other folders hold what stands behind the texts: [`lean/`](lean/) and [`verification/`](verification/) (machine-checked proofs, programs and the ledger of checks), [`docs/`](docs/) (the [web site](https://sebthedoc.github.io/the-price-of-being-right/)), [`reviews/`](reviews/) (evaluations of earlier editions by AI) and [`release-notes/`](release-notes/).
 
@@ -55,8 +55,8 @@ AI agents do the research, the proofs, the checking and the writing under the di
 
 | | Up to the monograph on arXiv | Since then, up to <!--n:work_until-->25 December 2026<!--/n--> |
 |---|---:|---:|
-| Agent runs | <!--n:runs_before-->15,425<!--/n--> | <!--n:runs_since-->3,616<!--/n--> |
-| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_since-->6.6 billion<!--/n--> |
+| Agent runs | <!--n:runs_before-->15,425<!--/n--> | <!--n:runs_since-->3,675<!--/n--> |
+| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_since-->6.7 billion<!--/n--> |
 | Lines of Lean | <!--n:lean_before-->72,953<!--/n--> | <!--n:lean_lines-->75,918<!--/n--> in all |
 
 The first column covers 14 to 24 December 2026. The second is counted by program at each edition, from the logs of one computer, so it is a lower bound. Lines of Lean are those of the <!--n:lean_files-->136<!--/n--> modules in [`lean/`](lean/), with comments and blank lines.

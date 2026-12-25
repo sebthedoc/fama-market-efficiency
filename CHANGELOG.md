@@ -2,6 +2,59 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v49.1, 25 December 2026
+
+Edition v49.1 corrects what was wrong in public: figures and two statements in five reviews, and figures in *How wrong can a price be?* and in the companion work *Who wins, and what can be seen from outside*. In five more reviews sources were compared with later or printed versions. There is also one new review.
+
+### What was wrong
+
+We had taken figures from drafts and working papers. The printed articles, or the authors' last versions, have other figures. We have now compared those whose later version we could open; the lists of sources say which works are still known to us only from a draft. Most of the changes are small and no conclusion of a review turns round, but two statements were wrong (heavy trading as a sign of a crash, and which signs still count once it is allowed for that eleven were tried), and the evidence on such signs is somewhat stronger than we said.
+
+| Where | We said, up to v49.0 | Right |
+|---|---|---|
+| *Absurd prices*: which signs separate the sharp rises that ended in a crash from the others, once it is allowed for that eleven signs were tried | three do; share issuance and the price-to-earnings ratio do not; only acceleration passes the strictest test | six do, share issuance and the price-to-earnings ratio among them; on the strictest test the article says three in one place and only acceleration in another |
+| *Pay for risk, or a mistake?*: heavy trading as a sign of a crash | it helps to tell which rises crash | it does not, by the article's own tables, although its abstract names it |
+| *Absurd prices*: how far the opinion of investors follows past returns and the price level (Gallup survey) | 41.8 and 13.0 | 89.2 and 26.0 |
+| *Absurd prices*: returns after the largest rises of American industries (125 and 150 per cent) | -5 and -10 per cent in the next year, -17 and -13 over two years, from the working paper | not wrong for the working paper, but the article prints them only net of the riskless rate or of the market: net of the riskless rate -11 and -17, and -30 and -28; only the -17 is clearly different from zero |
+| *Absurd prices*: what the authors say of very large rises | their finding of no low return "must be substantially tempered" | it "must be tempered", and the evidence is marginal |
+| *How investors err*: how much more return people expect after a rise of 20 per cent | about 2.1 points | about 1.8 points, by the authors' own sum (their printed coefficients give about 2.0) |
+| *How wrong can a price be?*, Chapter 3, and *How investors err*: how strongly a rise feeds itself (it runs away at 1), if three tenths of the market follow and if all do | 0.05 and 0.17; by differences between people 0.16 and 0.5, or 0.27 and 0.89 after a correction | 0.04 and 0.15; 0.14 and 0.45, or 0.23 and 0.76 |
+| The same two texts: the highest of these figures, with a multiplier of 9 | 1.6 | 1.4 |
+| *Absurd prices*: the range of these figures | 0.05 to 0.9 | 0.04 to 0.75 |
+| *How wrong can a price be?*, Chapter 8, *Who wins, and what can be seen from outside* and *Do markets learn?*: people in Taiwan who traded within the day | about 360,000 a year | about 450,000 a year |
+| The first two of these texts: how many of them gained in a year | about 13 per cent, without saying of whom | about 20 per cent of those who traded more than a small sum |
+| All three texts: how many could be expected to gain again | about 1,000 | between 1,000 and 4,000, depending on the commission assumed; still fewer than one in a hundred |
+| *Do markets learn?*: what the best 500 of them gained and the losers of the year before lost, in hundredths of a per cent a day | 28.1 and 34.2 | 37.9 and 28.9 at the lowest commission; at the highest the best 500 gained 24.1 |
+| *Prices that move without a reason*: the safe rate in a well-known model | 1 per cent | 0.94 per cent |
+
+In *Absurd prices* the measures of clearness (t-statistics) changed too: in the table of signs by at most 0.3, for the survey from 11.7 and 3.4 to 13.1 and 4.1. *Markets side by side* now says that a test on 272 areas stands in the draft of January 2022 and is gone from that of October. *Do markets learn?* now says that the end of the slow reaction to earnings news holds when the surprise is measured against analysts' forecasts; measured against the earnings of a year before, a drift of two to five days remains in the smallest firms.
+
+### What else is in it
+
+New, in `what-others-have-found/`:
+
+- *Why do exchange rates move?* (15 pages) asks what a currency could be worth, whether rates can be forecast, why currencies with high interest paid so well, who moves a rate and who corrects it, and when a rate was plainly wrong; the clearest cases are promised rates that ended.
+
+The shelf now holds fifteen reviews, 360 pages in all, and its guide leads from 33 questions. They hold no new results of ours.
+
+Reviews that changed:
+
+- *Pay for risk, or a mistake?* (41 pages): heavy trading is no longer named among the signs that tell which rises crash, and the returns after the largest rises are named as returns above the riskless rate.
+- *How investors err* (25 pages, was 26): the figures on what people expect after a rise, and the sums made from them, follow the printed article.
+- *The same thing at two prices* (24 pages): the printed versions of two studies, on the mood of small investors and on discounts of bitcoin, were compared, and the notes on what was read say so.
+- *Absurd prices* (28 pages): the returns after large rises, the signs of a crash and the survey figures follow the printed articles, and a laboratory result on two causes together is told with its uncertainty.
+- *Prices that move without a reason* (27 pages, was 26): three sources were compared with the printed articles; one figure changed.
+- *Whose money corrects a price?* (30 pages): one source was compared with the manuscript that the journal accepted.
+- *Markets side by side* (45 pages, was 44): four sources were compared with later or printed versions, and the review says that one test it tells is gone from the later draft.
+- *What is a coin worth?* (17 pages): its main source on returns and discounts is now named as the printed review article, with the authors' own estimates marked as theirs.
+- *What is a barrel worth?* (18 pages): a study of how long price shocks last was read and is told, and so is the court's opinion on silver in 1980, which we had not been able to open; the jury's verdict itself we did not read.
+- *Do markets learn?* (19 pages): the figures on day traders in Taiwan follow the authors' later version, and the passage on earnings news now gives a limit from the study itself, of which more was read.
+
+Corrected in our own works: *How wrong can a price be?* (Chapters 3 and 8 and the last section), *Who wins, and what can be seen from outside* and *A billion investors* (one reference).
+
+What has been read and when, and, where it was recorded, by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
+
 ## v49.0, 25 December 2026
 
 Edition v49.0 has four new reviews, one extended and four corrected on the shelf *What others have found*. The shelf now holds fourteen reviews, 344 pages in all. They hold no new results of ours. In our own works only title pages, file names and the number of reviews changed.

@@ -1,37 +1,38 @@
 # What others have found
 
-Fourteen reviews of published work on prices that stay wrong, 344 pages in all. They stand on a shelf of their own so that nobody takes them for results of ours.
+Fifteen reviews of published work on prices that stay wrong, 360 pages in all. They stand on a shelf of their own so that nobody takes them for results of ours.
 
 What to know before reading:
 
-- They hold no new results of ours. Ten of them have a section near the end on our own theory, which says how it fits and where it is silent; the four on coins, commodities, options and betting have none.
+- They hold no new results of ours. Ten of them have a section near the end on our own theory, which says how it fits and where it is silent; the five on coins, commodities, options, betting and currencies have none.
 - In each review at least two sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version. Every figure was looked up at its place in the source, except a few that we know only from a summary, from another work that reports them, or from an earlier check.
-- AI wrote the reviews, under the direction of the author, and AI checked them. The part on the literature was read by a second AI reader who had not written it, the section on our theory, where there is one, was compared with our works by another, and in the ten earlier reviews most of the statements "we did not find" were checked by somebody other than their writer. In the four on coins, commodities, options and betting a second reader looked for missing works, but did not search again for each such statement. No human referee has examined them.
+- AI wrote the reviews, under the direction of the author, and AI checked them. The part on the literature was read by a second AI reader who had not written it, the section on our theory, where there is one, was compared with our works by another, and in the ten earlier reviews most of the statements "we did not find" were checked by somebody other than their writer. In the five on coins, commodities, options, betting and currencies a second reader looked for missing works, but did not search again for each such statement. No human referee has examined them.
 
 If you know a work that is missing, or a sentence that does not say what its source says, please open an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues).
 
-## The fourteen, in the order in which a reader needs them
+## The fifteen, in the order in which a reader needs them
 
 | Review | Pages | Question |
 |---|---:|---|
 | [*Pay for risk, or a mistake?*](pay-for-risk-or-a-mistake.pdf) | 41 | When may a price be called wrong? |
-| [*How investors err*](how-investors-err.pdf) | 26 | Which way, and how far, are people wrong? |
+| [*How investors err*](how-investors-err.pdf) | 25 | Which way, and how far, are people wrong? |
 | [*How a story moves a price*](how-a-story-moves-a-price.pdf) | 19 | How does a mistake come to be shared? |
 | [*What trading does to a price*](what-trading-does-to-a-price.pdf) | 24 | How far does buying move a price, and does it stay? |
 | [*The same thing at two prices*](the-same-thing-at-two-prices.pdf) | 24 | Where can an error be seen without doubt, and what closes it? |
 | [*Absurd prices*](absurd-prices.pdf) | 28 | How do the largest errors begin, stay and end? |
-| [*Prices that move without a reason*](prices-that-move-without-a-reason.pdf) | 26 | How much movement has no known cause? |
+| [*Prices that move without a reason*](prices-that-move-without-a-reason.pdf) | 27 | How much movement has no known cause? |
 | [*Whose money corrects a price?*](whose-money-corrects-a-price.pdf) | 30 | Who can act on a wrong price, and what stops them? |
-| [*Markets side by side*](markets-side-by-side.pdf) | 44 | How do ten kinds of markets differ in their errors? |
+| [*Markets side by side*](markets-side-by-side.pdf) | 45 | How do ten kinds of markets differ in their errors? |
 | [*What is a coin worth?*](what-is-a-coin-worth.pdf) | 17 | Can one say what a crypto coin is worth, and whether its price is wrong? |
 | [*What is a barrel worth?*](what-is-a-barrel-worth.pdf) | 18 | What sets the price of oil, grain or metal, and when is it plainly odd? |
 | [*Can an option be too dear?*](can-an-option-be-too-dear.pdf) | 14 | When is an option too dear, and against what? |
 | [*Do bettors get the odds right?*](do-bettors-get-the-odds-right.pdf) | 14 | Are betting odds right, and what do they teach about other prices? |
+| [*Why do exchange rates move?*](why-do-exchange-rates-move.pdf) | 15 | What moves an exchange rate, and can one say that it is wrong? |
 | [*Do markets learn?*](do-markets-learn.pdf) | 19 | Who leaves, who learns, and do prices get better? |
 
 ## From a question to a page
 
-These fourteen reviews collect what others have found out about prices that stay wrong. They contain no new result of ours, only small sums and checks, which are marked. Ten of them have a section near the end on how our own theory fits, and where it says nothing; the four on coins, commodities, options and betting have none. Each can be read alone. Section numbers are those printed in the texts.
+These fifteen reviews collect what others have found out about prices that stay wrong. They contain no new result of ours, only small sums and checks, which are marked. Ten of them have a section near the end on how our own theory fits, and where it says nothing; the five on coins, commodities, options, betting and currencies have none. Each can be read alone. Section numbers are those printed in the texts.
 
 | If you ask | Short answer | Read |
 |---|---|---|
@@ -60,13 +61,14 @@ These fourteen reviews collect what others have found out about prices that stay
 | When is an option too dear, and against what? | It depends on what it is held against. Against other prices in the same market: rarely on large indices, and on single shares by about the cost of borrowing the share. Against what it later paid: puts on the American share index cost far more than they returned from 1987 to about 2010, without that alone showing anyone to be wrong; a working paper finds that the part beyond their exposure to the index has since largely gone. Against what it should cost: only with a model of what should be | *Can an option be too dear?* |
 | What sets the price of oil, grain or metal, and when is it plainly odd? | Use, supply and the cost of keeping stocks tie today's price to later ones, and explain sharp rises when stocks run low; they do not fix the level. Most studies read find little lasting effect of index money on it. A price is plainly odd when it is far from what goods, room and use can support that day. In the three famous cases (silver in 1980, oil below zero in 2020, nickel in 2022) some traders had to act whatever the price; the oil and nickel prices lasted hours, silver took months. Whether the price was also wrong was disputed for silver and nickel | *What is a barrel worth?* |
 | Are betting odds right, and what do they teach about other prices? | Often close, but wrong in a steady direction in many places: in American horse races long shots cost far too much, and elsewhere the error is smaller, absent or of another shape. Markets on elections and economic releases are, near the end, about as good as the best simple alternatives; whether they are better is open. The lesson for other prices is narrow: a wrong price can stay where betting against it costs more than the error. It does not show that any particular share price is wrong | *Do bettors get the odds right?* |
+| What moves an exchange rate, and can one say that it is wrong? | Buying and selling moves it from day to day; over years prices of goods and policy pull on it, weakly in any one year; for the months between there is no agreement. Up to a year ahead, a guess of no change is very hard to beat. A floating rate can seldom be shown to be wrong, because estimates of its value have wide margins. The clearest cases are promised rates that ended, and of the three told here only Argentina has an estimate of the value itself, made after the end | *Why do exchange rates move?* |
 | Does easy credit cause a boom? | Easier credit can raise the prices of houses, and that is well supported; by how much depends on how easy it is to build. For shares the cleanest measurement we found is from China. Whether the higher price was a wrong one these studies do not measure. How much of a whole boom it caused is disputed. Rises fed by credit go with larger damage afterwards | *Markets side by side*, Section 4 |
 | Are prices made wrong on purpose? | Sometimes: there are court cases, mostly in thinly traded markets, and schemes in which small investors lost much. How much of the error in the level of a large market is made on purpose is hardly known: the nearest we found is a draft with an estimate for misstated accounts, and for trading and talk we found no study | *Markets side by side*, Section 5 |
 | Can a state keep a whole market from going wrong? | Limits on loans, taxes on trades and higher interest rates have been studied, with mixed results. None of the works read measures whether a rule brought prices nearer to a value fixed outside them | *Markets side by side*, Section 6 |
 | Do people learn from their losses? | Those who lose quit more often, though many stay. People react to their own gains and losses, but mostly as if luck were skill, and it is disputed whether practice makes them better | *Do markets learn?*, Sections 2 and 3 |
 | Do markets learn, so that errors die out? | In part. Published patterns have faded in the United States. In theory money moves to those who are right only under conditions, and in calibrated models slowly. Newcomers can undo what others have learnt; how fast they replace them has not been measured in a real market, as far as we found | *Do markets learn?*, Sections 2, 4 and 7 |
 | Do prices tell more than they used to? | For large firms prices forecast earnings better than before over some horizons. For small firms one study finds the opposite, and other measures answer another question | *Do markets learn?*, Section 5 |
-| What does the theory of this project add, and where is it silent? | It is one section in each review but the four on coins, commodities, options and betting | The section *How this joins our own theory* |
+| What does the theory of this project add, and where is it silent? | It is one section in each review but the five on coins, commodities, options, betting and currencies | The section *How this joins our own theory* |
 
 ## Files
 

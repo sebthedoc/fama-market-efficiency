@@ -1,6 +1,26 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v49.0`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `release-notes/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v49.1`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `release-notes/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v49.1
+
+- Figures that we had taken from drafts were wrong; if you quoted one of them, use the right one:
+  - *Absurd prices*: which signs separate the sharp rises that ended in a crash from the others, once it is allowed for that eleven signs were tried: we said: three do; share issuance and the price-to-earnings ratio do not; only acceleration passes the strictest test. Right: six do, share issuance and the price-to-earnings ratio among them; on the strictest test the article says three in one place and only acceleration in another.
+  - *Pay for risk, or a mistake?*: heavy trading as a sign of a crash: we said: it helps to tell which rises crash. Right: it does not, by the article's own tables, although its abstract names it.
+  - *Absurd prices*: how far the opinion of investors follows past returns and the price level (Gallup survey): we said: 41.8 and 13.0. Right: 89.2 and 26.0.
+  - *Absurd prices*: returns after the largest rises of American industries (125 and 150 per cent): we said: -5 and -10 per cent in the next year, -17 and -13 over two years, from the working paper. Right: not wrong for the working paper, but the article prints them only net of the riskless rate or of the market: net of the riskless rate -11 and -17, and -30 and -28; only the -17 is clearly different from zero.
+  - *Absurd prices*: what the authors say of very large rises: we said: their finding of no low return "must be substantially tempered". Right: it "must be tempered", and the evidence is marginal.
+  - *How investors err*: how much more return people expect after a rise of 20 per cent: we said: about 2.1 points. Right: about 1.8 points, by the authors' own sum (their printed coefficients give about 2.0).
+  - *How wrong can a price be?*, Chapter 3, and *How investors err*: how strongly a rise feeds itself (it runs away at 1), if three tenths of the market follow and if all do: we said: 0.05 and 0.17; by differences between people 0.16 and 0.5, or 0.27 and 0.89 after a correction. Right: 0.04 and 0.15; 0.14 and 0.45, or 0.23 and 0.76.
+  - The same two texts: the highest of these figures, with a multiplier of 9: we said: 1.6. Right: 1.4.
+  - *Absurd prices*: the range of these figures: we said: 0.05 to 0.9. Right: 0.04 to 0.75.
+  - *How wrong can a price be?*, Chapter 8, *Who wins, and what can be seen from outside* and *Do markets learn?*: people in Taiwan who traded within the day: we said: about 360,000 a year. Right: about 450,000 a year.
+  - The first two of these texts: how many of them gained in a year: we said: about 13 per cent, without saying of whom. Right: about 20 per cent of those who traded more than a small sum.
+  - All three texts: how many could be expected to gain again: we said: about 1,000. Right: between 1,000 and 4,000, depending on the commission assumed; still fewer than one in a hundred.
+  - *Do markets learn?*: what the best 500 of them gained and the losers of the year before lost, in hundredths of a per cent a day: we said: 28.1 and 34.2. Right: 37.9 and 28.9 at the lowest commission; at the highest the best 500 gained 24.1.
+  - *Prices that move without a reason*: the safe rate in a well-known model: we said: 1 per cent. Right: 0.94 per cent.
+- New: `what-others-have-found/why-do-exchange-rates-move.pdf`, 15 pages: it asks what a currency could be worth, whether rates can be forecast, why currencies with high interest paid so well, who moves a rate and who corrects it, and when a rate was plainly wrong; the clearest cases are promised rates that ended.
+- All ten reviews that changed and the other changes are named in `release-notes/RELEASE_NOTES_v49.1.md`.
 
 ## New in v49.0
 
@@ -38,9 +58,9 @@
 
 ## New and corrected in v45.0
 
-- New: three more reviews in `what-others-have-found/`, which with the four of v49.0 now holds fourteen, 344 pages. `what-others-have-found/README.md` leads from 32 questions to the review and the section that answer them. As with the first seven, credit a finding to the work that the review cites, not to this project. In each review at least two sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version. Every figure was looked up at its place in the source, except a few that we know only from a summary, from another work that reports them, or from an earlier check. Written and checked by AI.
+- New: three more reviews in `what-others-have-found/`, which with the four of v49.0 and the one of v49.1 now holds fifteen, 360 pages. `what-others-have-found/README.md` leads from 33 questions to the review and the section that answer them. As with the first seven, credit a finding to the work that the review cites, not to this project. In each review at least two sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version. Every figure was looked up at its place in the source, except a few that we know only from a summary, from another work that reports them, or from an earlier check. Written and checked by AI.
 - `what-others-have-found/whose-money-corrects-a-price.pdf`: "Whose money corrects a price?", 30 pages.
-- `what-others-have-found/markets-side-by-side.pdf`: "Markets side by side", 44 pages.
+- `what-others-have-found/markets-side-by-side.pdf`: "Markets side by side", 45 pages.
 - `what-others-have-found/do-markets-learn.pdf`: "Do markets learn?", 19 pages.
 - Numerical results 5.154 and 5.156 of the book were false as printed up to `v44.0`: the mean state starts from minus the cosine that was printed. The figures in the table are unchanged. No theorem rests on them.
 
@@ -48,12 +68,12 @@
 
 - New: `what-others-have-found/`, "What others have found", seven reviews of published work, 163 pages. `what-others-have-found/README.md` leads from twenty questions to the review and the section that answer them. The reviews hold no new results of this project: credit a finding to the work that the review cites, not to this project. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. Written and checked by AI.
 - `what-others-have-found/pay-for-risk-or-a-mistake.pdf`: "Pay for risk, or a mistake?", 41 pages.
-- `what-others-have-found/how-investors-err.pdf`: "How investors err", 26 pages.
+- `what-others-have-found/how-investors-err.pdf`: "How investors err", 25 pages.
 - `what-others-have-found/how-a-story-moves-a-price.pdf`: "How a story moves a price", 19 pages.
 - `what-others-have-found/what-trading-does-to-a-price.pdf`: "What trading does to a price", 24 pages.
 - `what-others-have-found/the-same-thing-at-two-prices.pdf`: "The same thing at two prices", 24 pages.
 - `what-others-have-found/absurd-prices.pdf`: "Absurd prices", 28 pages.
-- `what-others-have-found/prices-that-move-without-a-reason.pdf`: "Prices that move without a reason", 26 pages.
+- `what-others-have-found/prices-that-move-without-a-reason.pdf`: "Prices that move without a reason", 27 pages.
 - New: `docs/open-science.html`, on why the work is published continuously. Cite an edition by its number, date and version DOI, since a file can keep its name while its text is corrected.
 - Theorem 5.184 of the book is right, but its short form in the introduction of the same section left out a condition and was false as printed up to `v43.0`. Quote the theorem.
 - Proposition 4.49 of the book: the clause on random posteriors was unclear, and false in the reading of its own proof. The conclusion stands.

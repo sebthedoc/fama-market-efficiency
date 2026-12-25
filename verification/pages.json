@@ -5,55 +5,55 @@
  },
  "how-wrong/a-billion-investors.pdf": {
   "pages": 89,
-  "sha256": "0f275b1ea5c366f496dbc1a3c72e3c4e0b09e99fb9e8be9d039bad977f1ffcfd"
+  "sha256": "f25ff04c6ccdefee4547c8d2b4154cadcac422a86bb87bf2e593486af25bb9a0"
  },
  "how-wrong/hard-to-beat-and-still-wrong.pdf": {
   "pages": 57,
-  "sha256": "5d2118507d6b6a27f44ee437967057f9f5552df78ab41fca8b504d318768c7e0"
+  "sha256": "92770477b87fd2e395fdcb0990fb2f324ba0fa674f108684001e5e73c07c2c68"
  },
  "how-wrong/how-long-can-a-mistake-last.pdf": {
   "pages": 59,
-  "sha256": "bc9a4d657f936d5e46d522a519f47ba5e603f8d11b13deee475cd51835bfefa1"
+  "sha256": "698e304f7a6cdeb90401f2569d183ee95b5ee52a04f6895463c537ad62e4462a"
  },
  "how-wrong/how-wrong-can-a-price-be-appendices.pdf": {
   "pages": 43,
-  "sha256": "d30ac28afabd25ef41db320c2bf4dd6d9cb1d965d953643022e91ea3bd95fba4"
+  "sha256": "7989c7c11db137b16d66b2d67a410ccbf5dff3bc279d0761046853f52a0f3e8b"
  },
  "how-wrong/how-wrong-can-a-price-be.pdf": {
   "pages": 72,
-  "sha256": "d216ecee17950c868b789c75a7a0763e4213e41d2c4b5b94798047c9cebfaa29"
+  "sha256": "cca7e6aec70c6787f7f93a48d248bb3cddacff4ad479f9d824abf1c3436a0309"
  },
  "how-wrong/results-kept-from-the-workshop.pdf": {
   "pages": 78,
-  "sha256": "1321031b3ba7d62bd036f29420adfe401612dc860e9db2352c3dd9234b2eb545"
+  "sha256": "a7645c9ee677ad85b66f5aa6e4c6c4127598282144236b8d4d86402a93cff6e7"
  },
  "how-wrong/the-record.pdf": {
   "pages": 63,
-  "sha256": "c50e1bf9f1315fd80ede61ec30d60e7f79966a3adcc561c3e481d6a8b62a0c62"
+  "sha256": "f20091fd2be5d8fc83042ca0d6201ada5e265555df816c1b1ae4a0bf532f5b58"
  },
  "how-wrong/what-helps.pdf": {
   "pages": 37,
-  "sha256": "e41b2e5726256d8613b0e00202095ad3232a95a4bbc694068718b51328c703b7"
+  "sha256": "77549a5fe44aaccf936d18b330fa36dfd8b666f3c4525ce5a4f3f58fc8861406"
  },
  "how-wrong/when-correction-stops.pdf": {
   "pages": 84,
-  "sha256": "6d7d240dd6ab1d6ab425177edcc088cd751452191b6c45b8e89cf33dc63e05af"
+  "sha256": "e780f33dd817116ae85453a6a7a519a5df6bc6b51e0e23afd6254e80c4f6986a"
  },
  "how-wrong/when-the-terms-change.pdf": {
   "pages": 75,
-  "sha256": "d9e8dcfeca72caaa8667f2780c062eb84a9d8b1d371d162f527d568c8c460989"
+  "sha256": "52f9eb484cc56a4e2339fbe99d0de431ea0dc40b94eb1e5bda135057681d4217"
  },
  "how-wrong/who-wins.pdf": {
   "pages": 47,
-  "sha256": "5a18692a551f8c9a1b36755524b2e0e3bb9affc921e65af80225f9171bf0d965"
+  "sha256": "d5f460de913e088197bb9a2ca05952d6ad6092127250de4f1c52a391e7459ea4"
  },
  "monograph/core-text/the-core-text.pdf": {
   "pages": 91,
-  "sha256": "bd5593779d6fdc034b59ccb26704ca7be81c56c4ce7b3d3413bf096618e9aca6"
+  "sha256": "40d3ff9181a0e21060b71c3f1b0972ba682790832cdd757a6dc3b8f6ef939294"
  },
  "monograph/new-results/the-new-results.pdf": {
   "pages": 222,
-  "sha256": "b178d0cf06373b1096541754001706a874ebbfe226d3ac955f56e9c9aa54585b"
+  "sha256": "5e49023a9b2096a515a3db02c380507ea632f3e6bd53d2da17b06fb3d2be345a"
  },
  "monograph/parts/the-theory-part-1-the-four-laws.pdf": {
   "pages": 220,
@@ -97,58 +97,62 @@
  },
  "what-others-have-found/absurd-prices.pdf": {
   "pages": 28,
-  "sha256": "f847bc8ec22c97adc7c0653a994359b68dbc3c00314260e1f79c02e3fe4640ca"
+  "sha256": "876cebd05a01051ab7fa0d6a8603af168f8528d09bae63a70ae4569c08d878db"
  },
  "what-others-have-found/can-an-option-be-too-dear.pdf": {
   "pages": 14,
-  "sha256": "0c28ff23960153c8181c0a5b3cf12a88f4cf09291c0c94a5ede7f8a7015ac3dd"
+  "sha256": "50a751fd28de78ab5c6469e9c10add1737ed629647f283829d6961dec461d57e"
  },
  "what-others-have-found/do-bettors-get-the-odds-right.pdf": {
   "pages": 14,
-  "sha256": "c0da0338b44877209f4bd564679326a3fdf2f1fc98873af907500445cdd33112"
+  "sha256": "bb8a22e522a9996f0083f86f94bf25f416b94346063e0492d38b7442968cf16d"
  },
  "what-others-have-found/do-markets-learn.pdf": {
   "pages": 19,
-  "sha256": "cf8c3fb5ba8f663636ebfc4eaa775dca02bc06c7c7f104a5f88f43b833e60ed2"
+  "sha256": "17abc50fa550c204fd17342abd94d0d16dbbc7be7f75ac52b6ed015692f4b770"
  },
  "what-others-have-found/how-a-story-moves-a-price.pdf": {
   "pages": 19,
-  "sha256": "f43897a128044747677e7e68aa9d1ce489b44c83179bd669a04b9d786afb9be1"
+  "sha256": "64d01314081fd0dd7fb996d7fac1f757386e67636147268fbcd44421bb2a7e11"
  },
  "what-others-have-found/how-investors-err.pdf": {
-  "pages": 26,
-  "sha256": "880160af7b44a53f6e8169a9db20756c843a4a8a0642200b5ea5df8f8d76c4bc"
+  "pages": 25,
+  "sha256": "af591f6269741fbb00357f12e675b2a3d7164e1f2713d9c5fd30645ff47d81b7"
  },
  "what-others-have-found/markets-side-by-side.pdf": {
-  "pages": 44,
-  "sha256": "15b9b50b284ccd76696e703913586a94313a4b5a20ddac61084b946f10e8a339"
+  "pages": 45,
+  "sha256": "e8cbbf1f802b7128f06ce69cd14709e5f883337c8600c64c9835194678042dd1"
  },
  "what-others-have-found/pay-for-risk-or-a-mistake.pdf": {
   "pages": 41,
-  "sha256": "af8f3e684e92491a6992f1e53c0e3ac8801dc2ab3545d4ec060efe286838a613"
+  "sha256": "c144ab22c668de3c7ac414f10e827b11e6c7ac0dddb077dee600cf1f9ba236c0"
  },
  "what-others-have-found/prices-that-move-without-a-reason.pdf": {
-  "pages": 26,
-  "sha256": "1ad85b3b5898607c41a279356029764ec80de56c6b542c8e541537e7a5682207"
+  "pages": 27,
+  "sha256": "2c0d8bb149143e3c6d18a46cac7979c103ca0fc524d2066465e724f30298cecb"
  },
  "what-others-have-found/the-same-thing-at-two-prices.pdf": {
   "pages": 24,
-  "sha256": "36488687f593791b1c86d8bb4f2bbbba1ef1f362e0f423b5a445b109b51f2d72"
+  "sha256": "e6989ffe65902ac40d8913523e637ebeb701ec2a6bdab14beacaf4f63184be53"
  },
  "what-others-have-found/what-is-a-barrel-worth.pdf": {
   "pages": 18,
-  "sha256": "375eb525a4f9d50a3371dced7a5d1e2b57b1a465a161fa0461ad333d20381d09"
+  "sha256": "5bdf31cfb6bdcbe982e5fc99e600f1d8a5ef589a1a45c39ac0268fa3a918fc95"
  },
  "what-others-have-found/what-is-a-coin-worth.pdf": {
   "pages": 17,
-  "sha256": "8d12580255d647e58b464a570639ee336893167b0c0688cbe16b0167c0ec97e5"
+  "sha256": "496a15515c849167818663cbca74dbf96f413166c8d511a0684926f081d7cf85"
  },
  "what-others-have-found/what-trading-does-to-a-price.pdf": {
   "pages": 24,
-  "sha256": "935343c5551fcde431e5afdf78f5bc3a607501ee43c1c476e8db7c7174752330"
+  "sha256": "975c8469e7a24b9b17d6032e0c4d178d660c3efcf662092163f562c6906c6e33"
  },
  "what-others-have-found/whose-money-corrects-a-price.pdf": {
   "pages": 30,
-  "sha256": "85084db3d2c376a13330081c1c141cb5cad09bebf966a7a6d763ef6f0befc6ab"
+  "sha256": "8160020faf5036f488445b68ba6764196e6e385a18785f37dfc3c86547b664e1"
+ },
+ "what-others-have-found/why-do-exchange-rates-move.pdf": {
+  "pages": 15,
+  "sha256": "0ec1446dd95430e9373246b9a4326013b36cc38232ed2fd0b2917ca343b1a722"
  }
 }
