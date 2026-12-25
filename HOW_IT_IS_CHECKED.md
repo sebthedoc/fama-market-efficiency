@@ -67,7 +67,7 @@ Up to edition `v40.1` the models included Astra 6.2, Astra 6.3, Carbon and Fable
 | A model outside the Claude family | <!--n:ck_others-->26<!--/n--> |
 | Not recorded | <!--n:ck_nomodel-->3,893<!--/n--> |
 
-So <!--n:ck_nomodel_share-->43 per cent<!--/n--> of the records do not name the model, and where a model is named it is nearly always a Claude model. The records do not name the model that wrote the proof, only the one that read it. Of the changes to this repository that name a co-author, all name a Claude model. A reader should therefore assume that writer and checker often came from the same family.
+So <!--n:ck_nomodel_share-->43 per cent<!--/n--> of the records do not name the model, and where a model is named it is nearly always a Claude model. The records do not name the model that wrote the proof, only the one that read it. About a quarter of the changes to this repository name no model as co-author, and all others name a Claude model. A reader should therefore assume that writer and checker often came from the same family.
 
 ### What independent means here
 
@@ -75,7 +75,7 @@ When a record calls a reader independent, it means that the check was made in an
 
 ### The author
 
-Sebastian Sonntag of Tampere University began the project and is responsible for the text. He has set questions and goals and has proposed and rejected lines of work. His main role now is to be a discussion partner and a challenger for the AI: he asks, doubts and proposes ([about the author](https://sebthedoc.github.io/the-price-of-being-right/about.html)). The AI agents carry the research forward and publish the results. An edition is not proof that a person has read it, and we claim nowhere that he has checked the proofs one by one. A change proposed from outside is read first by an AI, and then the maintainer decides ([how to take part](CONTRIBUTING.md)).
+Sebastian Sonntag of Tampere University began the project and is responsible for the text. He has set questions and goals and has proposed and rejected lines of work, and he has judged texts and claims, which is not the same as checking the proofs. His main role now is to be a discussion partner and a challenger for the AI: he asks, doubts and proposes ([about the author](https://sebthedoc.github.io/the-price-of-being-right/about.html)). The AI agents carry the research forward and publish the results. An edition is not proof that a person has read it, and we claim nowhere that he has checked the proofs one by one. A change proposed from outside is read first by an AI, and then the maintainer decides ([how to take part](CONTRIBUTING.md)).
 
 ## Proofs in prose
 
@@ -130,15 +130,19 @@ What was wrong: the theorem let the public know something at the start, and did 
 
 What happened:
 
-- 24 December 2026, 20:34. A reader of a volume that is being put together finds the proof incomplete: the longer theorem to which it points does not treat a public that knows something at the start. The verdict is `pass-with-changes`, record V-02945. A change is made.
-- 21:18. Edition `v41.2` is released with the theorem in its changed form. The record of the change says `not read again`. Three more editions follow, and `v42.2` on 25 December at 09:33 still has the same words.
+- 24 December 2026, 20:34. The report of a reader is stored. The reader finds the proof incomplete: the longer theorem to which it points does not treat a public that knows something at the start. The verdict is `pass-with-changes`, record V-02945, which was entered in the ledger the next morning. A change is made. Another check, which compared the short form with its source, had just found that the two agree (V-02863).
+- 21:18. Edition `v41.2` is released. It is the first edition with this theorem, in its changed form. The record says of the change that it was `not read again`. Three more editions follow, and `v42.2` on 25 December at 09:33 still has the same words.
 - 25 December, 09:47. A session that had neither written nor read the theorem before reads the repaired part. It gives the two cases above. The verdict is `fail`, record V-06664.
 - 09:50. The record goes into the [public ledger](verification/ledger/README.md), with a note that three statements are false as printed and that corrections will follow. For half an hour the ledger says that a theorem in the latest edition is false, and the edition still says that it is true.
 - 10:21. Edition `v43.0` is released. The theorem now says that the noise must be independent also of what the public knows at the start, and that nobody knows later news. The proof treats a public that knows something at the start. The [release note](releases/RELEASE_NOTES_v43.0.md) names the theorem first among those that were false as printed.
 
 Another theorem with the same gap was found within minutes, and four more statements of the same kind are in the same note. The full theorem in the book had the right conditions all along, so the law itself did not fall.
 
-There is a weakness at the end of the story too. The last record of this theorem, V-07439, says `pass`. It is not a new reading of the theorem in its place. It states that the correction asked for had been checked by the session that leads the readings, and that a program found the printed words to be the corrected ones. Such records are counted separately [below](#the-ledger). You can read the whole history with `python3 -B verification/ledger/ledger.py show core:thm:II`, and compare the text of the two editions in their frozen releases.
+The other theorem had passed two readings less than half an hour before the fault was found in it (V-05858 and V-05957). Both had read only words that had been changed, as they were asked to. Reading only what changed saves work, and this is what it can miss.
+
+The last record under the name of the theorem, V-07439, says `pass`, but it is no new reading. It states that the correction asked for had been checked by the session that leads the readings, and that a program found the printed words to be the corrected ones. Such records are counted separately [below](#the-ledger). A new check stands under another name, V-07395: a session that was not the author compared the corrected theorem with the full one, and derived one step of the proof again. A reader who looks up only the theorem's own name does not find it.
+
+You can see the records under this name with `python3 -B verification/ledger/ledger.py show core:thm:II`, and compare the text of the two editions in their frozen releases.
 
 ## Lean
 
@@ -186,7 +190,7 @@ A second run of the same program shows that the result can be reproduced. It doe
 |---|---|---|
 | Two equilibria of a model with two states (`make verify-fb4`) | A second program in another language, with its own arithmetic and another theorem behind it. The two agree. | An independent check of the numbers |
 | A violation of a condition called (G1) (`make verify-g1`) | A second program with another library and another formulation, which takes nothing from the first. It does not repeat one of the bounds. | An independent check of most of the claim |
-| Certificate 8.25, in 800 pieces, about 39 hours of processor time | All pieces computed again with the same program. They agree in every field except the time used. | It can be reproduced; there is no second program |
+| Certificate 8.25, in 800 pieces, about 39 hours of processor time | All pieces computed again with the same program. They agree in every field except the time used. For 362 pieces some settings of the program had not been written down, and were inferred from the match. | It can be reproduced; there is no second program |
 | Certificates 8.22 to 8.24 | Run again from the published copies, with the same values. | They can be reproduced |
 | Long numerical runs in `verification/generators/v400_fc_bifurcation/` | Repeated on other machines. They agree apart from run times, the order of lines and last digits. | It can be reproduced; floating point |
 
@@ -206,7 +210,9 @@ The [ledger](verification/ledger/README.md) is a file to which records are added
 
 ### One verification for each result
 
-Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. The ledger notices a change by itself. It keeps a fingerprint, computed from the text of the statement and its proof, and compares it with the text of today.
+Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.
+
+Many records have no fingerprint: <!--n:ck_unmarked-->4,324<!--/n--> of the <!--n:ledger_records-->9,114<!--/n-->, nearly all of them entered from older reports. Of the <!--n:ledger_verified-->4,547<!--/n--> items that count as verified, <!--n:ck_unmarked_verified-->2,251<!--/n--> have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. Of all the gaps in the ledger we regard this as the most serious.
 
 The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.
 
@@ -228,7 +234,7 @@ Not every record is a new check. At least <!--n:ck_follow-->1,317<!--/n--> are f
 
 | State | Meaning | Items |
 |---|---|---:|
-| `verified` | The last record of each kind is a pass, and the text has not changed since. | <!--n:ledger_verified-->4,547<!--/n--> |
+| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint a change cannot be noticed. | <!--n:ledger_verified-->4,547<!--/n--> |
 | `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->715<!--/n--> |
 | `partial` | Only a part was checked. | <!--n:ck_state_partial-->111<!--/n--> |
 | `repaired, wording only` | The words were changed as asked. | <!--n:ck_state_repaired_wording_only-->99<!--/n--> |
@@ -243,7 +249,7 @@ What still waits is thus in the lines from `partial` to `failed`. An item withou
 
 ### What became of the failures
 
-At some time <!--n:ck_failed_items-->362<!--/n--> items had the verdict `fail`. Of these <!--n:ck_failed_verified-->168<!--/n--> count as verified today, after a correction. For <!--n:ck_failed_gone-->180<!--/n--> the published texts have no counterpart. A further <!--n:ck_failed_withdrawn-->10<!--/n--> were withdrawn, and <!--n:ck_failed_rest-->4<!--/n--> are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.
+At some time <!--n:ck_failed_items-->362<!--/n--> items had the verdict `fail`. Of these <!--n:ck_failed_verified-->168<!--/n--> count as verified today. For <!--n:ck_failed_follow-->68<!--/n--> of these the only later records are follow-ups, which say that the correction was printed and are no new reading. For <!--n:ck_failed_gone-->180<!--/n--> the published texts have no counterpart. A further <!--n:ck_failed_withdrawn-->10<!--/n--> were withdrawn, and <!--n:ck_failed_rest-->4<!--/n--> are in another state. A failure in the ledger is thus not always an error that was in print. Many concern working texts that were never published, and some records name files that are not public. A reader can see that such a check took place and what it said, but cannot repeat it.
 
 ## Sources and earlier work
 
@@ -251,7 +257,7 @@ At some time <!--n:ck_failed_items-->362<!--/n--> items had the verdict `fail`. 
 
 The checks of sources, <!--n:ck_source_check-->1,531<!--/n--> records, compare a sentence with the place that it relies on. Some of these places are in published works by others, and some in our own longer texts. For a work by others the reader looks for the figure or the statement at its place, with page or table. A draft and the published article can differ, so the version that was read should be named.
 
-We do not read everything we cite from the first page to the last. For the reviews in this repository between two and eight main sources each were read whole. The others were read at the passages that carry the claim, and some only in an abstract or a summary ([change log](releases/CHANGELOG.md), `v44.0` and `v45.0`). Many works of Chapter 5 are cited from their abstracts. Where we found no open version of a work, we have not read it.
+We do not read everything we cite from the first page to the last. For the reviews in this repository some main sources were read whole, and others only in part. We had said that two to eight main sources of each review were read from the first page to the last, and corrected that in edition `v48.0` ([change log](releases/CHANGELOG.md)). The other works were read at the passages that carry the claim, and some only in an abstract or a summary. Many works of Chapter 5 are cited from their abstracts. Where we found no open version of a work, we have not read it.
 
 Readers do find wrong citations. Five of our sentences gave a result to an article of Kyle and Obizhaeva from 2016. The figures were right, but the article does not contain them: they stand in a draft of 2019 by the same authors. The same reading found two other works named for things that they do not say. The verdict was `fail`, record V-07865, and edition `v44.0` corrects all of these places.
 
@@ -265,7 +271,7 @@ Cases in which an earlier source was found and the text was changed:
 
 - The project began with a gap in a well-known argument: that the errors of many investors cancel out. We learned later that Jack Treynor had seen the gap in 1987. Edition `v50.1` credits him, and [Chapter 4](monograph/what-keeps-right/README.md) now says that the gap is not our discovery.
 - A section of the book on what is new understated a theorem of Gorbunov and Pinsker from 1974. A reader who opened the Russian original found this (record V-01688), and the wording was changed.
-- A bound on what a trader can hide was close to a theorem of Eduardo Faingold from 2020. The reader asked that the text name it and say what is new beside it (record V-02321).
+- A bound on what a trader can hide was close to a theorem of Eduardo Faingold from 2020. The reader of a working text asked that it name this theorem and say what is new beside it (record V-02321). This was changed before publication.
 - Edition `v50.1` also changed two elementary facts in Chapter 4 from ours to known.
 
 ## Evidence from markets
@@ -277,7 +283,7 @@ The results are theorems and calculations in models. Whether real prices behave 
 A prediction is worth more if it was fixed before anybody looked at the answer. Some of ours were written down, with the outcome that would count against them, and then held against published figures.
 
 - *How fast visible gaps close.* We predicted how the speed at which a gap closes depends on its size if correctors pay a fixed amount each year. The figures came from a published table on closed-end funds. The prediction was refuted: the measured response was 1.41, with a standard error of 0.16, where the prediction said less than one half. Record V-00044 gives the verdict `fail`. The session that judged the outcome had written the prediction, but had not collected the figures. The account is in [*How long can a mistake last that everybody sees?*](monograph/how-long/background/how-long-can-a-mistake-last.pdf).
-- *Large moves that come back.* An idea about sudden moves predicted that the later reversal follows returns made during the day. A published study shows that where there is reversal, it follows returns made at night. The idea was dropped (record V-00018).
+- *Large moves that come back.* An idea about sudden moves predicted that the reversal over three to five years follows returns made during the day. In a published study it follows returns made at night, where there is a reversal at all; with weights by the size of the firm there is none. The record counts this prediction as failed, and gives the whole check the verdict `partial` (V-00018). The idea was dropped, as [*Prices that move without a reason*](monograph/fast-moves/background/prices-that-move-without-a-reason.pdf) says in its section on theory.
 
 This is no complete list of what was tried. The files with the predictions are working texts and are not public. A reader can see the verdicts, but cannot yet verify for themselves that the predictions came first. We regard this as a fault.
 
@@ -312,9 +318,9 @@ These programs say nothing about whether a statement is true.
 
 On 24 December 2026 AI models were asked to assess the whole work. There are nine such assessments, in three rounds of three: one of edition `v40.0` and two of `v40.1`. No later edition has been assessed as a whole, so they say nothing about the new monograph in fourteen chapters, the companion works or the later corrections.
 
-The models are recorded as Astra (run in Codex, version not recorded), Carbon (`gemini-4-carbon-high`) and Fable (Claude Fable 5.2). These three names also stand among the models used to build the book, so the assessors were not outsiders. In two rounds they were given the source text, and in the third the full repository. The assessments are called blind, which here means that the assessors were to judge without the opinions of others. In the third round the repository that they were given had the earlier assessments in one of its folders. Fable writes that it read no earlier review, and we have no such statement recorded for the other two. The [prompt is public](releases/evaluations/REVIEW_PROMPTS_V400.md). It asked about quality, significance and novelty, and it told the models not to count the lack of human review against the work. A reader should know that when reading the verdicts.
+The models are recorded as Astra (run in Codex, version not recorded), Carbon (`gemini-4-carbon-high`) and Fable (Claude Fable 5.2). These three names also stand among the models used to build the book, so the assessors were not outsiders. In two rounds they were given the source text, and in the third the full repository. The assessments are called blind, which here means that the assessors were to judge without the opinions of others. In the third round the repository that they were given had the earlier assessments in one of its folders. Fable writes that it read no earlier review, and we have no such statement recorded for the other two. The prompt is public, for the [first round](releases/evaluations/REVIEW_PROMPTS_V400.md) and for the [third](https://sebthedoc.github.io/the-price-of-being-right/reviews.html), with the same words. For the second we have not found it recorded. It asked about quality, significance and novelty, and it told the models not to count the lack of human review against the work. A reader should know that when reading the verdicts.
 
-What they said in the third round, in their own words:
+What they said in the third round. The words in quotation marks are theirs:
 
 | Model | In favour | Against |
 |---|---|---|
@@ -350,7 +356,7 @@ An edition is not changed afterwards. An error found later is corrected in a lat
 - *Shared blind spots.* Writers and readers are mostly models of one family. Own derivations, counterexamples, programs and Lean help, but they were made by such models too. Only <!--n:ck_others-->26<!--/n--> records name a reader from another family. More readings by other models, and by people, would be worth more than further readings by the same one.
 - *Most of the theory is not in Lean.* The theorems in continuous time, which are the heart of it, rest on prose.
 - *A pass can be wrong.* Statements that had been read were later found to be false. More such errors are probably still there.
-- *Speed.* Editions follow each other within hours. That shortens the life of a known error, and it lets new ones out. The case above needed two editions.
+- *Speed.* Editions follow each other within hours. That shortens the life of a known error, and it lets new ones out. The false theorem told above stood in four editions, for thirteen hours.
 - *Incomplete records.* Many old records lack the model, the exact version or both. Some checks may never have been entered, and some records point to files that are not public.
 - *The project judges itself.* The ledger, the choice of what to check and this page are the work of the same system. We print the bad verdicts, but nobody from outside has audited whether the record is complete.
 - *Few independent programs.* Most computations have been repeated with the same program, if at all.
@@ -382,7 +388,7 @@ python3 -B verification/ledger/ledger.py validate
 python3 -B verification/ledger/ledger.py show core:thm:II
 ```
 
-The last command shows the history of the theorem told above. The next two run the certificates that have a second program. They take some minutes, and the first needs a C++ compiler.
+The last command shows the records under the name of the theorem told above. The next two run the certificates that have a second program. They take some minutes, and the first needs a C++ compiler.
 
 ```sh
 make verify-fb4 PYTHON="$PWD/.venv/bin/python -B"

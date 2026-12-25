@@ -226,6 +226,15 @@ def take_part(edition):
     return NAV.sub(lambda m: menu('take-part.html'), s)
 
 
+def labelled(table):
+    """A phone does not show the headings of a table: with three columns or more, each cell after the first says what it is."""
+    heads = re.findall(r'<th>(.*?)</th>', table[0])
+    if len(heads) < 3:
+        return table[0]
+    return re.sub(r'<tr>(<td>.*?)</tr>', lambda r: '<tr>%s</tr>' % ''.join(
+        '<td>%s%s</td>' % ('<span class="phone-label">%s: </span>' % heads[i] if i else '', c) for i, c in enumerate(re.findall(r'<td>(.*?)</td>', r[1]))), table[0])
+
+
 def own_page(source, edition):
     """A page of docs/ from a file of its own (OWN). A heading has the address that GitHub gives it, so that [text](#heading) works in both."""
     name, title, tells = OWN[source]
@@ -239,7 +248,7 @@ def own_page(source, edition):
             seen.add(at)
             s = s.replace('>', ' id="%s">' % at, 1)
         out.append(s)
-    body = '\n'.join(out)
+    body = re.sub(r'<table class="stack">.*?</table>', labelled, '\n'.join(out), flags=re.S)
     lost = [x for x in re.findall(r'href="#([^"]+)"', body) if x not in seen]
     if lost:
         sys.exit('%s: no heading has this address: #%s' % (source, lost[0]))

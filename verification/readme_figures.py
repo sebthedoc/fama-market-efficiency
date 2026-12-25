@@ -105,6 +105,11 @@ def checks(items, ledger, claims):
              ck_nomodel_share='%.0f per cent' % (100 * sum(model(r) == 'not-recorded' for r in rs) / len(rs)),
              ck_only_follow=format(sum(ledger.state(v) == 'verified' and all(follow(r) or saved(r) for r in v) for v in items.values()), ','))
     failed = [v for v in items.values() if any(r['verdict'] == 'fail' for r in v)]
+    printed = lambda r: any(t.get('sha256') for t in r['targets'])
+    f['ck_unmarked'] = n(lambda r: not printed(r))
+    f['ck_unmarked_verified'] = format(sum(ledger.state(v) == 'verified' and not any(map(printed, ledger.latest(v))) for v in items.values()), ',')
+    last_fail = lambda v: max(r['when'] for r in v if r['verdict'] == 'fail')
+    f['ck_failed_follow'] = format(sum(ledger.state(v) == 'verified' and all(map(follow, (r for r in v if r['when'] > last_fail(v)))) for v in failed), ',')
     f['ck_failed_items'] = format(len(failed), ',')
     for key, state in (('verified', 'verified'), ('gone', 'not found in the published text'), ('withdrawn', 'withdrawn')):
         f['ck_failed_' + key] = format(sum(ledger.state(v) == state for v in failed), ',')
