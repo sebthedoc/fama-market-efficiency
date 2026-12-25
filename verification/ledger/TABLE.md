@@ -2,17 +2,17 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-2453 items, 3177 records.
+2453 items, 3207 records.
 
 | State | Items |
 |---|---:|
-| verified | 1359 |
+| verified | 1375 |
 | withdrawn | 130 |
 | repaired, wording only | 70 |
-| repaired, not read again | 565 |
+| repaired, not read again | 547 |
 | partial | 78 |
 | changed | 110 |
-| repair | 40 |
+| repair | 42 |
 | failed | 35 |
 | open | 66 |
 
@@ -365,6 +365,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `st:thm:pattern` | The whole can be silent while the parts are corrected | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | pass-with-changes | 3 |
 | `st:thm:seen` | Entry that sees the reaction | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | pass-with-changes | 4 |
 | `w2/s9-stable-range` | Work 2, section 9: the range where divided knowledge lasts | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass-with-changes | 2 |
+| `w3/known-number-wording` | Wording on a learned number of correctors, work 3 and door | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass-with-changes | 2 |
+| `w3/s12_together` | Together section: the large table and the text | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass-with-changes | 2 |
 | `w3/s7_risk/outcomes-not-linear` | A floor for outcomes that are not linear | proof-read | 2026-12-25 10:27 | claude-opus-5-6 | pass-with-changes | 2 |
 | `w6/terms-of-reference` | Work 6: terms of reference | proof-read | 2026-12-25 10:14 | claude-opus-5-6 | pass-with-changes | 1 |
 | `working:f5-phenomena/bubbles/INPUTS_FOR_THE_LIMIT.md` | Published figures against the limit on new shares | source-check | 2026-12-25 10:32 | claude-opus-5-6 | pass-with-changes | 2 |
@@ -699,7 +701,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `pq:thm:ceiling` | Floor under a capacity ceiling | proof-read | 2026-12-24 11:07 | not recorded | pass-with-changes | 1 |
 | `pq:thm:zero` | Zero floor for unbounded capacity | proof-read | 2026-12-24 11:07 | not recorded | pass-with-changes | 1 |
 | `program:flat_interval` | Interval verification of the flat-score constants | program-run | 2026-12-24 21:32 | claude-opus-5-6 | pass-with-changes | 1 |
-| `program:how-wrong/works/w3-stops/intro.py` | Saved run of works/w3-stops/intro.py | program-run | 2026-12-25 09:16 | not recorded | pass | 2 |
 | `program:lean/Crowd/Statements.lean` | program:lean/Crowd/Statements.lean: changed sentences read once (v42.0) | proof-read | 2026-12-25 10:37 | claude-sonnet-5-6 | pass | 2 |
 | `record/a_cases/table` | Record, first reading of a changed claim: a_cases/table | source-check | 2026-12-25 10:36 | claude-sonnet-5-6 | pass | 2 |
 | `record/capped-numbers` | Table and caps of the capped section | numbers | 2026-12-24 22:45 | not recorded | pass-with-changes | 1 |
@@ -738,7 +739,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `s45/joining-pool-unit` | Joining unseen: what noise traders pay as unit and ceiling | proof-read | 2026-12-24 23:08 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s45/joining-positive-limit` | Joining unseen: that the limit is positive | own-derivation | 2026-12-24 23:08 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s45/joining-threshold` | Joining unseen: the threshold numbers | numbers | 2026-12-24 23:08 | claude-opus-5-6 | pass-with-changes | 1 |
-| `s63:known-number-learned` | Result: a public that must learn the number of correctors from the flow | own-derivation | 2026-12-25 07:22 | claude-opus-5-6 | pass-with-changes | 1 |
+| `s63:known-number-learned` | A public that must learn the number of correctors | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `s9/rem:lot` | Second attempt: remark on the lot | proof-read | 2026-12-24 21:01 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s9/thm:master` | Second attempt: master theorem and corollary | proof-read | 2026-12-24 21:01 | claude-opus-5-6 | pass-with-changes | 1 |
 | `s9/thm:sep` | Second attempt: separation theorem | proof-read | 2026-12-24 21:01 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -853,34 +854,17 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w2/s7-announced-paragraph` | Paragraph for Section 7: the power two thirds is the price of each trader doing what is best for her alone | proof-read | 2026-12-25 07:30 | not recorded | pass-with-changes | 1 |
 | `w2/settings-public-start` | Settings of Sections 7 and 8 of work 2 on what the public may know at the start | proof-read | 2026-12-25 08:25 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w2/vives-comparison` | Planner against market in the model of Vives and in ours (the statements of r168) | proof-read | 2026-12-25 07:44 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/coldread` | Cold reading of work 3 (80 pages) | proof-read | 2026-12-25 07:48 | claude-opus-5-6 | pass-with-changes | 2 |
-| `w3/known-number-wording` | Paragraph "What the public must know" and door Section 5.3 on a learned number of correctors | proof-read | 2026-12-25 07:22 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/payers-sections/wording` | Sentences on '2k or nothing' and the three cases, Sections 3 to 5 and table | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/places` | Work 3: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s10-noise-conditions` | Work 3, Section 10: conditions (N1) and (N2) | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s10_jumps/quoted-results` | Quoted public results 5.31, 5.35, 5.36, 5.39, 6.1, 6.2, 6.7, 6.11, 6.12, 6.15, CC.40 | source-check | 2026-12-25 07:23 | claude-opus-5-6 | partial | 1 |
-| `w3/s10_jumps/wording` | Plain text on existence of equilibrium and quoted theorems | proof-read | 2026-12-25 07:23 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s11_rivals/learning-programs` | Work 3: the ranges on learning programs | numbers | 2026-12-25 08:21 | claude-opus-5-6 | pass-with-changes | 2 |
-| `w3/s11_rivals/table-of-settings` | Table of settings in Section 10 | proof-read | 2026-12-25 08:00 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s11_rivals/wording` | Sentences outside theorems on rivals, abstract and s12 rows | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s12_together` | Together section of work 3: the large table | proof-read | 2026-12-25 07:06 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s12_together/cheaper-capacity` | Remark on cheaper capacity and the borders | proof-read | 2026-12-25 08:00 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s12_together/moves` | Sentences on movement between states (s12 and Ch. 5 text) | proof-read | 2026-12-25 07:21 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s12_together/status-table` | Status list and table in 12.4 | proof-read | 2026-12-25 08:15 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s1_intro` | Introduction and abstract of work 3 (first frame) | proof-read | 2026-12-25 07:06 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s2_pay/how-paid` | Sentence in Section 2 on how the corrector is paid; sentences in 1.1 | proof-read | 2026-12-25 07:47 | not recorded | pass-with-changes | 1 |
-| `w3/s3_close/tipping-point-sentence` | Tipping point sentence of Section 3 | proof-read | 2026-12-25 07:47 | not recorded | pass-with-changes | 1 |
-| `w3/s7_risk/few-rivals-sum` | Note: few rivals, errors of risk and rivalry add | program-run | 2026-12-25 08:15 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s7_risk/fixed-stake` | Note: fixed stake and value returning to its mean | own-derivation | 2026-12-25 08:15 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s7_risk/meaning` | Meaning of Section 7 (risk) | proof-read | 2026-12-25 07:16 | not recorded | pass-with-changes | 1 |
-| `w3/s7_risk/visible-no-top` | Note: visible error, pay has no top | own-derivation | 2026-12-25 08:15 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s8_border/conditions` | Conditions in Section 8 (large correctors, few persons, example) | proof-read | 2026-12-25 07:16 | not recorded | pass-with-changes | 1 |
-| `w3/s8_border/rent-and-speed` | Computation: rent and finite speed of trading | program-run | 2026-12-25 08:15 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s8_border/silence-limit` | Statement (ii) of the theorem on silence: limit it to steady linear outcomes (condition to add) | proof-read | 2026-12-25 07:16 | not recorded | pass-with-changes | 1 |
-| `w3/s8_border/without-fear-of-risk` | Without fear of risk: silence with a holding cost | own-derivation | 2026-12-25 08:15 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s8_border/wrong-belief` | Computation: public with a wrong belief | own-derivation | 2026-12-25 08:15 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s9_again` | Section 9: how correction starts again | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass-with-changes | 1 |
-| `w3/s9_again/what-one-would-see` | Table 'What one would see' | proof-read | 2026-12-25 07:47 | not recorded | pass-with-changes | 1 |
+| `w3/payers-sections/wording` | Sentences on 2k or nothing and the last corrector | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s12_together/moves` | Movement between the states | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s3_close/tipping-point-sentence` | Tipping point sentence of Section 3 | own-derivation | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s7_risk/few-rivals-sum` | Few rivals: two errors add | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s7_risk/fixed-stake` | Note on a fixed stake | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s7_risk/meaning` | Meaning and conditions of Section 7 | own-derivation | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s8_border/conditions` | Section 8: rent, few persons, one large corrector | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s8_border/rent-and-speed` | Section 8: rent and finite speed together | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s8_border/silence-limit` | Theorem st:thm:silence(ii): steady linear outcomes | own-derivation | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s8_border/without-fear-of-risk` | Section 8: silence without fear of risk | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s8_border/wrong-belief` | Section 8: public with a wrong belief | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w4/abstract` | Abstract, introduction and section claims of work 4 | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w4/coldread` | Cold read of 'What helps' (work 4) | proof-read | 2026-12-25 07:19 | claude-opus-5-6 | pass-with-changes | 1 |
 | `w4/places` | Work 4: places for proofs | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass-with-changes | 1 |
@@ -1912,6 +1896,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `program:how-wrong/works/w2-parts/noisy.py` | Saved run of works/w2-parts/noisy.py | program-run | 2026-12-25 09:16 | not recorded | pass | 1 |
 | `program:how-wrong/works/w2-parts/norevert.py` | Saved run of works/w2-parts/norevert.py | program-run | 2026-12-25 09:16 | not recorded | pass | 1 |
 | `program:how-wrong/works/w2-parts/sum.py` | Saved run of works/w2-parts/sum.py | program-run | 2026-12-25 09:16 | not recorded | pass | 1 |
+| `program:how-wrong/works/w3-stops/intro.py` | Introductory example of work 3 | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 3 |
 | `program:how-wrong/works/w3-stops/moment.py` | Saved run of works/w3-stops/moment.py | program-run | 2026-12-25 09:16 | not recorded | pass | 2 |
 | `program:how-wrong/works/w3-stops/payers.py` | Saved run of works/w3-stops/payers.py | program-run | 2026-12-25 09:16 | not recorded | pass | 1 |
 | `program:how-wrong/works/w3-stops/risk.py` | Saved run of works/w3-stops/risk.py | program-run | 2026-12-25 09:16 | not recorded | pass | 2 |
@@ -2305,11 +2290,26 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `w2/a_noisy-start` | Appendix A of work 2: linear forecasts and the public start | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 1 |
 | `w2/sym-rule-public-start` | Best constant rule: whether the public start is forgotten | proof-read | 2026-12-25 08:25 | claude-opus-5-6 | pass | 1 |
 | `w2/sym-rule-public-start-reread` | Best constant rule: whether the public start is forgotten | proof-read | 2026-12-25 08:34 | claude-opus-5-6 | pass | 1 |
+| `w3/coldread` | Cold reading of work 3: repaired sentences | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 3 |
 | `w3/examples` | Numbers of the examples and tables of work 3 | numbers | 2026-12-25 07:48 | claude-opus-5-6 | pass | 1 |
 | `w3/new-letters` | Four statements with renamed letters (rn:prop:hedge, st:prop:rise, st:lem:id, st:lem:pun) | proof-read | 2026-12-25 07:47 | not recorded | pass | 1 |
+| `w3/places` | Places for proofs in work 3 | source-check | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s10-noise-conditions` | Section 10: conditions (N1) and (N2) | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s10_jumps/quoted-results` | Quoted results in Section 10 | source-check | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s10_jumps/wording` | Sentences in Section 10 on existence and quoted theorems | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s11_rivals/learning-programs` | Ranges on learning programs | numbers | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 3 |
+| `w3/s11_rivals/table-of-settings` | Table of settings of Section 10 | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s11_rivals/wording` | Sentences outside theorems on rivals | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s12_together/cheaper-capacity` | Which failure is nearest | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s12_together/status-table` | How far the results have been checked | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s1_intro` | Introduction: what is found | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s2_pay/how-paid` | How the corrector is paid; the three sentences | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w3/s7/closed-form-moment-by-moment` | Closed form for risk charged moment by moment | proof-read | 2026-12-25 07:16 | not recorded | pass | 1 |
+| `w3/s7_risk/visible-no-top` | Visible error: no top for the pay | own-derivation | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w3/s7_risk/who-pays` | Who pays the corrector (Sections 7 and 8) | own-derivation | 2026-12-25 08:00 | claude-opus-5-6 | pass | 1 |
 | `w3/s8_border/border-one-eighth` | Border 1/8 for correctors judged at every moment | own-derivation | 2026-12-25 07:47 | not recorded | pass | 1 |
+| `w3/s9_again` | Section 9: how correction starts again | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
+| `w3/s9_again/what-one-would-see` | Table What one would see | proof-read | 2026-12-25 10:38 | claude-sonnet-5-6 | pass | 2 |
 | `w4/can-it-be-milked` | Can it be milked? | proof-read | 2026-12-25 10:33 | claude-opus-5-6 | pass | 2 |
 | `w4/examples` | Printed numbers in the examples of work 4 | numbers | 2026-12-25 07:19 | claude-opus-5-6 | pass | 1 |
 | `w4/r131-repairs` | Repairs asked by the earlier reading r131 (F1-F3, P1, P2) | proof-read | 2026-12-25 07:13 | claude-opus-5-6 | pass | 1 |
