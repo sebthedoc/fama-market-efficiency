@@ -2,16 +2,16 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5256 items, 7857 records.
+5256 items, 7861 records.
 
 | State | Items |
 |---|---:|
-| verified | 4240 |
+| verified | 4246 |
 | withdrawn | 14 |
 | not found in the published text | 708 |
 | repaired, wording only | 81 |
 | repaired, not read again | 4 |
-| partial | 121 |
+| partial | 115 |
 | repair | 11 |
 | failed | 5 |
 | open | 72 |
@@ -881,11 +881,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `bayes-lot/R.6-gamma-le-1` | Scope boundary $\gamma\le 1$ | proof-read | 2026-12-19 20:01 | not recorded | partial | 1 |
 | `cluster2-floor/m2pt-numeric` | Cluster2 floor: the numeric floor m_2pt at least m_n (not proved) | proof-read | 2026-12-20 02:10 | not recorded | partial | 1 |
 | `cu:thm:both` | Changed cu:thm:both | own-derivation | 2026-12-24 12:15 | not recorded | partial | 2 |
-| `dc/slow-reversion` | Own observation: error tends to infinity as reversion vanishes | own-derivation | 2026-12-24 22:42 | not recorded | partial | 1 |
 | `door/facts-not-reopened` | Door: sources not reopened by this reader | source-check | 2026-12-25 07:24 | not recorded | partial | 1 |
 | `dy:thm:frontier` | Timetable of capacity: the floor 2k is gone (read against our statements) | proof-read | 2026-12-25 07:26 | not recorded | partial | 1 |
 | `fh:num:edge` | Numerical result fh:num:edge | numbers | 2026-12-24 17:37 | not recorded | partial | 1 |
-| `gl:prop:noexact` | No exact equilibrium with a trader of positive size | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 5 |
 | `ji:thm:exist` | Theorem ji:thm:exist: existence | proof-read | 2026-12-24 16:39 | not recorded | pass | 3 |
 | `kl:rem:fees` | Remark kl:rem:fees: fees and gains | proof-read | 2026-12-24 21:58 | claude-opus-5-6 | partial | 1 |
 | `lean:audit/aksioomat-rerun` | Axiom print rerun over the built Fama modules | lean | 2026-12-20 11:27 | not recorded | partial | 1 |
@@ -899,7 +897,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `mru:lem:viol` | Lemma mru:lem:viol: what a violation forces | lean | 2026-12-24 11:30 | not recorded | partial | 1 |
 | `new-results/least-rate-claims` | Public new results and core text: search for the old wide claim | source-check | 2026-12-25 08:22 | claude-opus-5-6 | partial | 1 |
 | `numbers:hard-threshold-excess` | Sign of the excess for the hard threshold rule (M5) | numbers | 2026-12-25 00:59 | claude-opus-5-6 | partial | 1 |
-| `oi:thm:main` | One inequality: part (iii) without the condition that the ceiling is finite | own-derivation | 2026-12-25 11:05 | claude-opus-5-6 | pass | 4 |
 | `pa:lem:cbf` | Restatement: conditions beside the full version | source-check | 2026-12-25 12:04 | claude-opus-5-6 | pass | 2 |
 | `paper:arXiv:2611.10574v1#theorem-G-to-zero` | arXiv 2611.10574: with infinite memory of flow the inferred kernel G falls to 0 as k^-(1-γ)/2, whether or not true impact decays | proof-read | 2026-12-25 09:30 | claude-opus-5-6 | partial | 1 |
 | `prior-art: Sharpe hurdle from a fixed cost` | prior-art: Sharpe hurdle from a fixed cost | source-check | 2026-12-25 09:38 | claude-sonnet-5-6 | partial | 1 |
@@ -917,9 +914,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `prop-S/L3` | Theorem L3, the annealed bound for every lot path | proof-read | 2026-12-19 14:16 | not recorded | partial | 1 |
 | `prop-S/Reg-MMinf` | (Reg) in the M/M/∞ example | proof-read | 2026-12-19 14:16 | not recorded | partial | 1 |
 | `prop-S/remark3` | Remark 3: (U) suffices; finite families and Markov lot states "work the same way" | proof-read | 2026-12-19 13:16 | claude-opus-5-5 | partial | 1 |
-| `record/capped-orders` | Own result on capped orders in the two-state case | own-derivation | 2026-12-24 22:26 | claude-opus-5-6 | partial | 1 |
 | `record/condition-h-covering` | Own covering computation of (H) for 0.1153 <= k < 1/2 | program-run | 2026-12-24 23:00 | not recorded | partial | 1 |
-| `record/sticky-equilibrium` | Own construction of an exact equilibrium for two values with public draws | own-derivation | 2026-12-24 22:41 | not recorded | partial | 1 |
 | `source:Blough-1992` | Blough 1992 on the power of unit root tests | source-check | 2026-12-25 00:40 | claude-opus-5-6 | partial | 1 |
 | `strategic/CARA-open` | CARA threshold (open) | proof-read | 2026-12-19 23:23 | not recorded | partial | 1 |
 | `strategic/S6` | Remark S6 formulas (not asked, checked in passing) | proof-read | 2026-12-19 10:32 | not recorded | partial | 1 |
@@ -940,7 +935,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `wi:thm:dealer` | Restatement: conditions beside the full version | source-check | 2026-12-25 12:04 | claude-opus-5-6 | pass | 2 |
 | `working:f5-phenomena/bubbles/birth/REPORT.md` | Start of a gap with steady sales, and a pool that grows | own-derivation | 2026-12-25 09:28 | Claude Opus 5.6 | partial | 1 |
 | `working:f5-phenomena/theory/CANDIDATE_J2.md#statement-2` | Steady market, entry before seeing: a gap lives at most three times as long as its push | proof-read | 2026-12-25 09:25 | not recorded | partial | 1 |
-| `working:r134#stronger-foresight` | Stronger text: no finite greatest revenue with foresight of even news | own-derivation | 2026-12-25 07:00 | not recorded | partial | 1 |
 
 ## repair
 
@@ -2357,6 +2351,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `cxf:prop:tails` | Convex functional: repairs read | proof-read | 2026-12-24 20:45 | claude-opus-5-6 | pass | 2 |
 | `cxf:thm:no` | Convex functional: repairs read | proof-read | 2026-12-24 20:45 | claude-opus-5-6 | pass | 2 |
 | `cxf:thm:ver` | Convex functional: repairs read | proof-read | 2026-12-24 20:45 | claude-opus-5-6 | pass | 2 |
+| `dc/slow-reversion` | Own observation: error tends to infinity as reversion vanishes | source-check | 2026-12-25 12:37 | claude-sonnet-5-6 | pass | 2 |
 | `dc/table-m2` | Table row m = 2 | numbers | 2026-12-24 22:42 | not recorded | pass | 1 |
 | `dc:cor:overlap` | Overlap corollary and number m | proof-read | 2026-12-24 22:42 | not recorded | pass | 1 |
 | `dc:prop:entry` | What free entry fixes | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 4 |
@@ -2770,6 +2765,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `gl:cor:band` | Everything on demand | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 3 |
 | `gl:cor:finite` | How small, how long | proof-read | 2026-12-25 10:28 | claude-opus-5-6 | pass | 4 |
 | `gl:prop:level` | What follows for the error | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 5 |
+| `gl:prop:noexact` | No exact equilibrium with a trader of positive size | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 5 |
 | `gl:rem:know` | Remark gl:rem:know | proof-read | 2026-12-24 22:34 | claude-opus-5-6 | pass | 1 |
 | `gl:thm:entry` | Free entry | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 5 |
 | `gl:thm:gibbs` | A random walk, any cost (Theorem 3.6) | proof-read | 2026-12-25 08:16 | claude-opus-5-6 | pass | 3 |
@@ -3514,6 +3510,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `oi:prop:two` | Repaired part of oi:prop:two | proof-read | 2026-12-25 11:47 | claude-opus-5-6 | pass | 2 |
 | `oi:rem:fit` | What fits: capacity rented in advance | proof-read | 2026-12-25 12:33 | claude-opus-5-6 | pass | 2 |
 | `oi:thm:gauss` | Repaired part of oi:thm:gauss | proof-read | 2026-12-25 11:47 | claude-opus-5-6 | pass | 2 |
+| `oi:thm:main` | One inequality: part (iii) without the condition that the ceiling is finite | own-derivation | 2026-12-25 11:05 | claude-opus-5-6 | pass | 4 |
 | `oi:thm:main/example-1.48` | The example that earns 1.48 with foresight | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 6 |
 | `oi:thm:main/iii-any-V` | One inequality, part (iii) with c(V) infinite allowed | proof-read | 2026-12-25 10:02 | claude-opus-5-6 | pass | 1 |
 | `oi:thm:many` | Many assets do not close the gap | proof-read | 2026-12-25 11:58 | claude-opus-5-6 | pass | 2 |
@@ -3961,6 +3958,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `record/a_cases/twins` | Record case: twin shares | source-check | 2026-12-25 07:11 | claude-sonnet-5-6 | pass | 1 |
 | `record/a_cases/warrants` | Record, first reading of a changed claim: a_cases/warrants | source-check | 2026-12-25 11:05 | claude-opus-5-6 | pass | 3 |
 | `record/capped-numbers` | Table and caps of the capped section | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
+| `record/capped-orders` | Own result on capped orders in the two-state case | source-check | 2026-12-25 12:37 | claude-sonnet-5-6 | pass | 2 |
 | `record/cases-opening` | Record, first reading of a changed claim: cases-opening | proof-read | 2026-12-25 11:05 | claude-opus-5-6 | pass | 3 |
 | `record/coldread` | Record, first reading of a changed claim: coldread | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 7 |
 | `record/dead_false/floor-size` | Record, first reading of a changed claim: dead_false/floor-size | numbers | 2026-12-25 12:24 | claude-opus-5-6 | pass | 5 |
@@ -4002,6 +4000,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `record/q3/price-without-payment` | Record, first reading of a changed claim: q3/price-without-payment | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 4 |
 | `record/q3/right-to-be-paid` | Record, first reading of a changed claim: q3/right-to-be-paid | proof-read | 2026-12-25 12:24 | claude-opus-5-6 | pass | 4 |
 | `record/q3/theory-passed-a-test` | Record, first reading of a changed claim: q3/theory-passed-a-test | proof-read | 2026-12-25 10:36 | claude-sonnet-5-6 | pass | 2 |
+| `record/sticky-equilibrium` | Own construction of an exact equilibrium for two values with public draws | source-check | 2026-12-25 12:37 | claude-sonnet-5-6 | pass | 2 |
 | `record/v411-assembly` | Repaired words of record/v411-assembly | proof-read | 2026-12-25 12:21 | claude-opus-5-6 | pass | 2 |
 | `record/v411-release-tree` | New results: what is computer-assisted | source-check | 2026-12-25 12:22 | claude-opus-5-6 | pass | 2 |
 | `release/v42.2-note` | Release note of v42.2: sentences that state a fact | proof-read | 2026-12-25 11:29 | claude-opus-5-6 | pass | 2 |
@@ -5227,6 +5226,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `working:r102-read-joining#c4-C3` | C3: Joining all parts: 0.1164, 0.723, others keep 0.61 | numbers | 2026-12-25 11:03 | claude-opus-5-6 | pass | 1 |
 | `working:r105-read-silence#c4-C7` | C7: One large known corrector with a little outside truth | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 2 |
 | `working:r107-read-pushes#c4-C8` | C8: Table of market gaps | numbers | 2026-12-25 11:03 | claude-opus-5-6 | pass | 1 |
+| `working:r134#stronger-foresight` | Stronger text: no finite greatest revenue with foresight of even news | source-check | 2026-12-25 12:37 | claude-sonnet-5-6 | pass | 2 |
 | `working:r146-read-w5#public-draw` | Row D12: a public random draw breaks the old bound | own-derivation | 2026-12-25 10:52 | claude-opus-5-6 | pass | 1 |
 | `working:r156-read-dynamics#c4-C9` | C9: Second table: longer silence, one critical length, no return with a small inflow | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 2 |
 | `working:r161-fixed-capacity#c4-D13` | D13: Capacity drawn by lot: the example | numbers | 2026-12-25 11:03 | claude-opus-5-6 | pass | 1 |
