@@ -1,0 +1,43 @@
+A. The printed bisection, in exact rational arithmetic
+PASS  start brackets lie on the increasing branches
+PASS  Q_2 decreases for r >= 1/4
+PASS  interval  0  [ 0/16, 1/16]  bound > 3/100  bound 0.032809346
+PASS  interval  1  [ 1/16, 2/16]  bound > 3/100  bound 0.037764722
+PASS  interval  2  [ 2/16, 3/16]  bound > 3/100  bound 0.043809794
+PASS  interval  3  [ 3/16, 4/16]  bound > 3/100  bound 0.051277913
+PASS  interval  4  [ 4/16, 5/16]  bound > 3/100  bound 0.060638965
+PASS  interval  5  [ 5/16, 6/16]  bound > 3/100  bound 0.072571794
+PASS  interval  6  [ 6/16, 7/16]  bound > 3/100  bound 0.088086915
+PASS  interval  7  [ 7/16, 8/16]  bound > 3/100  bound 0.108741497
+PASS  interval  8  [ 8/16, 9/16]  bound > 3/100  bound 0.137037179
+PASS  interval  9  [ 9/16,10/16]  bound > 3/100  bound 0.177205077
+PASS  interval 10  [10/16,11/16]  bound > 3/100  bound 0.236876468
+PASS  interval 11  [11/16,12/16]  bound > 3/100  bound 0.331018832
+PASS  interval 12  [12/16,13/16]  bound > 3/100  bound 0.492523600
+PASS  interval 13  [13/16,14/16]  bound > 3/100  bound 0.806632243
+PASS  interval 14  [14/16,15/16]  bound > 3/100  bound 1.561551099
+PASS  interval 15  [15/16,16/16]  bound > 3/100  bound 4.417263723
+      smallest of the sixteen bounds: 0.032809346
+A2. The same fact on 256 intervals, in ball arithmetic
+PASS  d/dq ln(pi_1/pi_2) > 3/100 on all 256 intervals  smallest lower bound 0.063655171
+PASS  pi_1/pi_2 increases along q = 1/64,...,63/64 (no derivative used)
+B. The crossing of pi_dev and pi_2
+PASS  limit at q -> 0 is 3/(4 sqrt 2) and is < 1  [0.530330085889911 +/- 3.57e-16]
+PASS  pi_dev/pi_2 > 1 at nu Delta = 1/64  [5.08892546458 +/- 2.34e-12]
+PASS  pi_dev/pi_2 > 1 at nu Delta = 0.33837041337611065  [5.37294e-17 +/- 3.71e-23]
+PASS  pi_dev/pi_2 < 1 at nu Delta = 0.33837041337611075  [-7.48586e-17 +/- 4.45e-23]
+      so nu Delta* rounds to the printed 0.3383704133761107
+NOTE  nu Delta* = [0.338370413376110691784145463338 +/- 3.34e-31]
+PASS  its digits begin 0.33837041337611069
+      One crossing only: r/(1+sqrt(2(1-r))) increases in r, r_1 increases in q, and pi_1/pi_2 increases by A.
+C. Printed values for one incumbent
+PASS  pi_dev/pi_1 at Delta = 2^-2 rounds to 0.445  [0.445010003 +/- 6.39e-11]
+PASS  pi_dev/pi_1 at Delta = 2^-4 rounds to 0.627  [0.627136902 +/- 1.76e-10]
+PASS  pi_dev/pi_1 at Delta = 2^-6 rounds to 0.782  [0.782431731 +/- 3.95e-10]
+PASS  pi_dev/pi_1 at Delta = 2^-10 rounds to 0.939  [0.939481384 +/- 3.03e-10]
+PASS  pi_dev/pi_1 at Delta = 2^-16 rounds to 0.992  [0.992218077 +/- 2.95e-10]
+PASS  pi_dev/pi_1 at Delta = 2^-20 rounds to 0.998  [0.998048783 +/- 2.79e-10]
+PASS  pi_dev/pi_1 at D = 1/8  rounds to 0.535575  [0.535575114371 +/- 3.15e-14]
+PASS  pi_dev/pi_2 at D = 1/8  rounds to 1.609181  [1.60918105732 +/- 4.74e-12]
+PASS  pi_dev/pi_2 at D = 1/64 rounds to 5.088925  [5.08892546458 +/- 2.34e-12]
+ALL PASS

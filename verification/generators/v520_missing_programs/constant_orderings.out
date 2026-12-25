@@ -1,0 +1,24 @@
+PASS  g_2 increases on [1/3, 5/9]: Q_2 > 0 at both ends and concave
+PASS  0 < g_2 < 1 at both ends of [0.35, 0.53]
+A. The six enclosures
+PASS  D_2max         in [0.187486498195, 0.187486498196]  [0.187486498195490949969895366964 +/- 2.48e-31]
+PASS  pi_2max        in [0.288313650418, 0.288313650420]  [0.288313650418694977638661002238 +/- 4.13e-31]
+PASS  f_2 at D_2max  in [0.275767560949, 0.275767560951]  [0.275767560950003850281975895221 +/- 4.76e-31]
+PASS  f_1 at D_2max  in [0.498298027476, 0.498298027478]  [0.498298027476590815679284568018 +/- 2.08e-31]
+PASS  D_cross        in [0.244703538988, 0.244703538989]  [0.244703538988403573905599847321 +/- 4.88e-31]
+PASS  f_2 at D = 1/2 in [0.522558449889, 0.522558449891]  [0.522558449889583993523657566540 +/- 1.15e-31]
+PASS  D_2max again without a derivative: pi_2 at a middle point exceeds pi_2 on both sides
+PASS     so the peak lies in the printed interval  [0.18748649819549095 +/- 3.54e-18]
+PASS     and its height too  [0.2883136504186950 +/- 3.80e-17]
+B. The six orderings
+PASS  0 < D_2max  [0.187486498195 +/- 4.91e-13]
+PASS  D_2max < D_cross  gap [0.0572170407929 +/- 1.27e-14]
+PASS  D_cross < D_rate  gap [0.195983254521 +/- 3.68e-13]
+PASS  D_rate < 1/2  gap [0.0593132064902 +/- 2.85e-14]
+PASS  f_2(D_2max) < 1/3, gap > 0.057565  gap [0.0575657723833 +/- 2.95e-14]
+PASS  f_1(D_2max) < f_2(1/2)  gap [0.0242604224130 +/- 6.83e-15]
+C. The closed form of D_rate
+PASS  root of -ln r_2 = 2D found by bisection is sqrt 2 - 1  [0.4142135623730950488016887 +/- 2.43e-26]
+PASS  D there is ln(1+sqrt 2)/2
+PASS  digits 0.4406867935097715...  [0.4406867935097715126163047 +/- 3.76e-26]
+ALL PASS

@@ -1,0 +1,9 @@
+A. The word of N = 81
+PASS  N = 81, degree 80, J = 75
+PASS  6 roots inside, 74 outside, none on the circle  (6, 74)
+B. Words with one and with two runs
+PASS  U = J for the 26 words +^a
+PASS  U = J for the 676 words (+^a,-,+^b)
+C. All short words
+PASS  U = J for all 510 words with 2 <= N <= 9
+ALL PASS
