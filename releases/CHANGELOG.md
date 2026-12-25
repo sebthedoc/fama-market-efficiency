@@ -2,6 +2,21 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v50.1, 25 December 2026
+
+Edition v50.1 corrects what we said about our own formula for the size of an error, one figure that we had taken from a draft, and one limit that we had stated too widely. It has no new results.
+
+- The formula for the size of an error (*How wrong can a price be?*, Section 9.6; *Who wins?*, Section 14). We had held it against ten published cases and called it a failure. Three of the ten should not have been counted: for them we used the formula for hidden errors, but their published sizes were found by means of public information, and a hidden error cannot be found in that way if the required return is as assumed. So none of the ten cases tests the formula for hidden errors, and it is not confirmed. The seven other cases test the formula for visible errors. It came within a factor of three in five of them and the naive cost rule in four, which is too little to tell the two apart, and it gives no reliable size. The tables and the old scores stand as they were printed.
+- For the same reason *When correction stops* (Section 7) and *The record* no longer say that published figures speak against our split of hidden errors between the whole market and single shares. The split is untested too.
+- The same section on the formula now prints the form that was used for one of its rows, says how costs that are paid once were counted, gives the inputs of two rows, and says that two rows are in points and not in per cent.
+- *A billion investors*, Section 12: how alike people's trades are is an upper limit on how alike their mistakes are only for mistakes that show in trades as they arise. About a mistake that people have long held in common it says nothing. Earlier editions left this condition out.
+- *How investors err*: the range for how far one dollar put into the American stock market moves its value came from a draft of 2020. The version of June 2021 (NBER Working Paper 28967) has 3.5 to 8, not 3.5 to 9. In our example prices then rise by 1.7 to 3.9 per cent, not 1.7 to 4.4. On the figure that compares two different people the rise is about 5 to 12 per cent, not 5 to 14, and 9 to 20 after the correction for error in the answers, not 9 to 23.
+- *A billion investors* (Sections 3 and 13) and Chapter 4, *What keeps prices right*: Hong and Page (2004) no longer stands as a source for what we say about averages of guesses. That article is about groups of people who solve problems. The source is now Krogh and Vedelsby (1995), and the sentences say exactly which error is meant.
+- An earlier source was found, and it is now credited in both texts: Jack Treynor (1987).
+- Chapter 1, the page of Chapter 7 and the abstracts of *How wrong can a price be?* and *Who wins?* say the same about the formula as the corrected sections.
+- New version: Chapter 4, *What keeps prices right* (28 pages). It now says what a right price is: right relative to stated information, and to a discount for time and for risk. It uses the terms of the field by name. In Section 4.3.13 it now says that the cost of holding comes on top of the return that people require anyway; without that, the lower limit of 90.3 would be a right price and no error. It also says plainly that the shared mistake and the hidden error are two problems in two models, and it lists the background works that it names. It now credits Jack Treynor, who wrote in 1987 that market efficiency is a premise and not a conclusion, and that shared errors do not cancel. No theorem, table or number has changed.
+- Chapter 1, *Introduction*, is being rewritten. Its first version does not say what a right price is, or how information gets into prices, and an introduction to this subject has to. The front page does not recommend it for now; it stays where it is until the new text comes.
+
 ## v50.0, 25 December 2026
 
 Edition v50.0 puts the repository in a new order. It has no new results, and the words of the older texts are those of v49.1, apart from title pages and from addresses of files that two texts print.

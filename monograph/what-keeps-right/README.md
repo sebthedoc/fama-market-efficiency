@@ -2,7 +2,7 @@
 
 Who corrects prices, what pays them, and what does that pay limit?
 
-State: Written as one text and read once by another AI than its writer; no human referee has read it. For errors that everybody can see it tells the pay case by case; one rule for all cases is missing.
+State: Written as one text and read once by another AI than its writer; no human referee has read it. The opening is being rewritten. For errors that everybody can see it tells the pay case by case; one rule for all cases is missing.
 
 ## Its place in the whole
 
@@ -10,7 +10,7 @@ A price that is wrong should bring its own cure. This chapter tells why that is 
 
 ## What is known
 
-There are two reasons to trust a price. Mistakes of many people cancel, and whoever sees a wrong price can earn by correcting it. Fama gave both in 1965. Grossman and Stiglitz showed in 1980 that prices cannot be perfectly right if knowledge costs money, because then nobody would be paid for finding it out. Correcting is done with somebody's money: that of funds, whose clients may leave; of short sellers who publish what they found; and of the firm itself, which can sell shares when they are dear.
+A price is right relative to some information if it equals what that information leads one to expect of the later payments, discounted for time and for risk. There are two reasons to trust a price. Mistakes of many people cancel, and whoever sees a wrong price can earn by correcting it. Fama gave both in 1965. Grossman and Stiglitz showed in 1980 that prices cannot be perfectly right if knowledge costs money, because then nobody would be paid for finding it out. Correcting is done with somebody's money: that of funds, whose clients may leave; of short sellers who publish what they found; and of the firm itself, which can sell shares when they are dear.
 
 ## What we add
 

@@ -10,7 +10,7 @@
  },
  "counts": {
   "known": 158,
-  "ours": 82,
+  "ours": 83,
   "argued": 2,
   "open": 36
  },
@@ -2149,10 +2149,18 @@
    "statement": "The powers in them run from $-1.7$ to $0.32$ , against $\\frac13$ to $1$ in the laws. That is no confirmation. It is no refutation either, because the studies report only one part of the cost. So on this point our laws are untested."
   },
   {
+   "id": "ours-081",
+   "mark": "ours",
+   "section": "9.6",
+   "section_title": "A formula for size that we could not confirm",
+   "statement": "There it came within a factor of three in five cases and the cost rule in four, and the typical miss is 2.9 against 4.3 if large misses count for more, and 2.3 against 3.4 if all count alike.",
+   "place": "computed from the table"
+  },
+  {
    "id": "open-035",
    "mark": "open",
    "section": "9.6",
-   "section_title": "Where our formula failed",
+   "section_title": "A formula for size that we could not confirm",
    "statement": "What seemed to hold up for visible values, with two exceptions (the bonds and the Germany Fund), was the order.",
    "note": "our own reading, not checked a second time"
   },
@@ -2160,7 +2168,7 @@
    "id": "known-157",
    "mark": "known",
    "section": "9.6",
-   "section_title": "Where our formula failed",
+   "section_title": "A formula for size that we could not confirm",
    "statement": "If entry is free, and very many small traders all know the value and rent without being seen, the error is exactly that large, as long as it is below $V_0$ (Appendix, Theorem B.2). This needs no knowledge of the value. It does not get around the old difficulty that one cannot test a price without a model of what is fair.",
    "source": "Fama 1991"
   },
@@ -2168,7 +2176,7 @@
    "id": "open-036",
    "mark": "open",
    "section": "9.6",
-   "section_title": "Where our formula failed",
+   "section_title": "A formula for size that we could not confirm",
    "statement": "For an upper limit one must see the value itself at some later time.",
    "note": "our short argument has not had a second reader; the thought is close to Summers 1986"
   },
@@ -2181,7 +2189,7 @@
    "source": "Duffie 2010, abstract"
   },
   {
-   "id": "ours-081",
+   "id": "ours-082",
    "mark": "ours",
    "section": "10",
    "section_title": "What we cannot explain",
@@ -2189,7 +2197,7 @@
    "place": "How long can a mistake last that everybody sees?; the result has not been tested"
   },
   {
-   "id": "ours-082",
+   "id": "ours-083",
    "mark": "ours",
    "section": "10",
    "section_title": "What we cannot explain",

@@ -67,7 +67,7 @@ The monograph follows the life of a wrong price in fourteen chapters. They are b
 
 If you read one text, read [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->72<!--/n--> pages). If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v50.0<!--/n-->, <!--n:date-->25 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. It stays there as it was; everything after it, corrections too, is here.
+Latest edition: <!--n:edition-->v50.1<!--/n-->, <!--n:date-->25 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. It stays there as it was; everything after it, corrections too, is here.
 
 ## What has been checked
 
