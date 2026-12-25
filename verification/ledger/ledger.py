@@ -15,10 +15,11 @@ Look before you verify. An item that is verified and has not changed since is no
 States: verified; changed (verified, but the text or program is no longer the same); repair (the verdict asked for
 a change and no later record confirms it); failed; none. The ledger only grows: a record is not edited, a
 later one is added. Only the standard library is used."""
-import datetime, functools, hashlib, json, pathlib, re, sys
+import datetime, functools, hashlib, json, os, pathlib, re, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+WORK = os.environ.get('FAMA_WORKING')   # the unpublished working repository, for targets marked repo: working
 BOOK = HERE / 'ledger.jsonl'
 KINDS = {'proof-read', 'own-derivation', 'program-run', 'lean', 'source-check', 'numbers', 'build'}
 VERDICTS = {'pass', 'pass-with-changes', 'partial', 'fail'}
@@ -30,9 +31,9 @@ def records():
 
 
 @functools.lru_cache(None)
-def fingerprint(path, label=None):
+def fingerprint(path, label=None, repo=None):
     """SHA-256 of a file, or of the statement with this label and the proof that follows it, spaces evened out."""
-    p = ROOT / path
+    p = (pathlib.Path(WORK) if repo == 'working' else ROOT) / path
     if not p.is_file():
         return None
     if not label:
@@ -66,7 +67,9 @@ def state(rs):
     if last['verdict'] in ('pass-with-changes', 'partial'):
         return 'repair'
     for t in last['targets']:
-        if t.get('sha256') and fingerprint(t['file'], t.get('label')) != t['sha256']:
+        if t.get('repo') == 'working' and not WORK:
+            continue   # cannot be compared from here
+        if t.get('sha256') and fingerprint(t['file'], t.get('label'), t.get('repo')) != t['sha256']:
             return 'changed'
     return 'verified'
 

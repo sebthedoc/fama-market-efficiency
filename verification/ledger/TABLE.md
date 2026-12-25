@@ -4,7 +4,22 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | State | Items |
 |---|---:|
+| failed | 1 |
+| repair | 2 |
 | verified | 8 |
+
+## failed
+
+| Item | What | Kind | Last verified | By | Verdict | Records |
+|---|---|---|---|---|---|---:|
+| `working:f5-phenomena/gaps/CANDIDATE.md` | G1: holders lengthen a gap, converters shorten it | proof-read | 2026-12-25 09:22 | Claude Opus (as assigned; exact version not recorded) | fail | 1 |
+
+## repair
+
+| Item | What | Kind | Last verified | By | Verdict | Records |
+|---|---|---|---|---|---|---:|
+| `working:f4-visible/ATTACK.md#holders-who-follow-the-price` | More correctors' money shortens a gap's life if a > phi omega and lengthens it if a < phi omega | own-derivation | 2026-12-25 09:26 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
+| `working:f4-visible/PAPER.md` | What a patient corrector is paid against a visible fading gap | proof-read | 2026-12-25 09:22 | Claude Opus (as assigned; exact version not recorded) | pass-with-changes | 1 |
 
 ## verified
 

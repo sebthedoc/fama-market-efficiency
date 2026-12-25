@@ -30,7 +30,7 @@ done for the whole package each time and is recorded once per edition.
 | `by` | `model`, and if known `harness`, `role` and whether the reader was another than the author; "not recorded" where nobody wrote it down |
 | `verdict` | `pass`, `pass-with-changes`, `partial` or `fail` |
 | `statements` | everything that the verification said, in short sentences |
-| `targets` | files (and labels) with their fingerprint at that time |
+| `targets` | files (and labels) with their fingerprint at that time; `repo: working` marks a working text that is not published here, which is compared only if `FAMA_WORKING` names its directory |
 | `version` | edition or commit that was verified |
 | `backfilled` | true if the record was written later from an older report |
 
