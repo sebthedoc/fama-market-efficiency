@@ -1,11 +1,11 @@
 # What others have found
 
-Ten reviews of published work on prices that stay wrong, 243 pages in all. They stand on a shelf of their own so that nobody takes them for results of ours.
+Ten reviews of published work on prices that stay wrong, 263 pages in all. They stand on a shelf of their own so that nobody takes them for results of ours.
 
 What to know before reading:
 
 - They hold no new results of ours. Our own theory has one section near the end of each review, which says how it fits and where it is silent.
-- The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. The last section of each review says how far each source was read.
+- In each review at least three sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version; four works, cited in two of the reviews, are still missing from it. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check.
 - AI wrote the reviews, under the direction of the author, and AI checked them. The part on the literature was read by a second AI reader who had not written it, the section on our theory was compared with our works by another, and most of the statements "we did not find" were checked by somebody other than their writer. No human referee has examined them.
 
 If you know a work that is missing, or a sentence that does not say what its source says, please open an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues).
@@ -19,10 +19,10 @@ If you know a work that is missing, or a sentence that does not say what its sou
 | [*How a story moves a price*](how-a-story-moves-a-price-v44.0.pdf) | 19 | How does a mistake come to be shared? |
 | [*What trading does to a price*](what-trading-does-to-a-price-v44.0.pdf) | 24 | How far does buying move a price, and does it stay? |
 | [*The same thing at two prices*](the-same-thing-at-two-prices-v44.0.pdf) | 24 | Where can an error be seen without doubt, and what closes it? |
-| [*Absurd prices*](absurd-prices-v44.0.pdf) | 24 | How do the largest errors begin, stay and end? |
+| [*Absurd prices*](absurd-prices-v44.0.pdf) | 28 | How do the largest errors begin, stay and end? |
 | [*Prices that move without a reason*](prices-that-move-without-a-reason-v44.0.pdf) | 26 | How much movement has no known cause? |
 | [*Whose money corrects a price?*](whose-money-corrects-a-price-v45.0.pdf) | 30 | Who can act on a wrong price, and what stops them? |
-| [*Markets side by side*](markets-side-by-side-v45.0.pdf) | 28 | How do ten kinds of markets differ in their errors? |
+| [*Markets side by side*](markets-side-by-side-v45.0.pdf) | 44 | How do ten kinds of markets differ in their errors? |
 | [*Do markets learn?*](do-markets-learn-v45.0.pdf) | 19 | Who leaves, who learns, and do prices get better? |
 
 ## From a question to a page
@@ -53,7 +53,7 @@ These ten reviews collect what others have found out about prices that stay wron
 | Who can correct a wrong price, and why do they not? | Many act with borrowed money, with the money of clients, or under a contract. Past results, rules on borrowing and contracts set how much they have, and several kinds of it have been seen to shrink when the gap widens. A bet on a fall also needs a borrowed share, and the fee for it can eat the whole gain. Firms that sell their own shares, and investors who force a change in the claim itself, have been seen to do more as it widens, where the claim can be made or changed. We found no count of the money ready against one given wrong price, taken before and apart from it | *Whose money corrects a price?*, Sections 2 to 9 |
 | In which markets are errors largest or longest? | We give no order. Errors are measured most cleanly where the value is known from outside, as with two claims to the same payments or a bet that ends. For the level of a whole market in houses, currencies, commodities or crypto the size of the error depends on a model of value | *Markets side by side*, Sections 2 and 3 |
 | Does easy credit cause a boom? | Easier credit can raise the prices of houses, and that is well supported; by how much depends on how easy it is to build. For shares the cleanest measurement we found is from China. Whether the higher price was a wrong one these studies do not measure. How much of a whole boom it caused is disputed. Rises fed by credit go with larger damage afterwards | *Markets side by side*, Section 4 |
-| Are prices made wrong on purpose? | Sometimes: there are court cases, mostly in thinly traded markets, and schemes in which small investors lost much. We found no study of how much of the error in the level of a large market is made on purpose | *Markets side by side*, Section 5 |
+| Are prices made wrong on purpose? | Sometimes: there are court cases, mostly in thinly traded markets, and schemes in which small investors lost much. How much of the error in the level of a large market is made on purpose is hardly known: the nearest we found is a draft with an estimate for misstated accounts, and for trading and talk we found no study | *Markets side by side*, Section 5 |
 | Can a state keep a whole market from going wrong? | Limits on loans, taxes on trades and higher interest rates have been studied, with mixed results. None of the works read measures whether a rule brought prices nearer to a value fixed outside them | *Markets side by side*, Section 6 |
 | Do people learn from their losses? | Those who lose quit more often, though many stay. People react to their own gains and losses, but mostly as if luck were skill, and it is disputed whether practice makes them better | *Do markets learn?*, Sections 2 and 3 |
 | Do markets learn, so that errors die out? | In part. Published patterns have faded in the United States. In theory money moves to those who are right only under conditions, and in calibrated models slowly. Newcomers can undo what others have learnt; how fast they replace them has not been measured in a real market, as far as we found | *Do markets learn?*, Sections 2, 4 and 7 |

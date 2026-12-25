@@ -1,6 +1,12 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v47.0`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`, that of `v42.2` `10.5281/zenodo.25626102`, that of `v43.0` `10.5281/zenodo.25626873`, that of `v44.0` `10.5281/zenodo.25627623`, that of `v45.0` `10.5281/zenodo.25628110`, that of `v46.0` `10.5281/zenodo.25628494`, that of `v47.0` `10.5281/zenodo.25628728`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v48.0`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`, that of `v42.2` `10.5281/zenodo.25626102`, that of `v43.0` `10.5281/zenodo.25626873`, that of `v44.0` `10.5281/zenodo.25627623`, that of `v45.0` `10.5281/zenodo.25628110`, that of `v46.0` `10.5281/zenodo.25628494`, that of `v47.0` `10.5281/zenodo.25628728`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## New in v48.0
+
+- Extended: `what-others-have-found/absurd-prices-v44.0.pdf`, 28 pages: it now explains when a price can stand above value although nobody errs, with a worked example, the conditions that rule it out, and the tests, none of which settles whether such a bubble was there.
+- Extended: `what-others-have-found/markets-side-by-side-v45.0.pdf`, 44 pages: it now treats houses, bonds, prices made wrong on purpose and policy for whole markets at length: what each study measured, on which sample, and what speaks against it; most of the evidence on houses is American and from one cycle, and the evidence that a rule brought a price nearer to its value is thin.
+- Corrected: The first page of the shelf, the README, `llms.txt` and the site page said that the main sources of each review, "two to eight of them", were read from first page to last. That was out of date already in `v47.0`: *How investors err* then had more such sources, and some main sources of other reviews were read only in part. The pages now give a number that holds for all ten reviews and point to the list of sources at the end of each.
 
 ## New in v47.0
 
@@ -15,9 +21,9 @@
 
 ## New and corrected in v45.0
 
-- New: three more reviews in `what-others-have-found/`, which now holds ten, 243 pages. `what-others-have-found/README.md` leads from 28 questions to the review and the section that answer them. As with the first seven, credit a finding to the work that the review cites, not to this project. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. Written and checked by AI.
+- New: three more reviews in `what-others-have-found/`, which now holds ten, 263 pages. `what-others-have-found/README.md` leads from 28 questions to the review and the section that answer them. As with the first seven, credit a finding to the work that the review cites, not to this project. In each review at least three sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version; four works, cited in two of the reviews, are still missing from it. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. Written and checked by AI.
 - `what-others-have-found/whose-money-corrects-a-price-v45.0.pdf`: "Whose money corrects a price?", 30 pages.
-- `what-others-have-found/markets-side-by-side-v45.0.pdf`: "Markets side by side", 28 pages.
+- `what-others-have-found/markets-side-by-side-v45.0.pdf`: "Markets side by side", 44 pages.
 - `what-others-have-found/do-markets-learn-v45.0.pdf`: "Do markets learn?", 19 pages.
 - Numerical results 5.154 and 5.156 of the book were false as printed up to `v44.0`: the mean state starts from minus the cosine that was printed. The figures in the table are unchanged. No theorem rests on them.
 
@@ -29,7 +35,7 @@
 - `what-others-have-found/how-a-story-moves-a-price-v44.0.pdf`: "How a story moves a price", 19 pages.
 - `what-others-have-found/what-trading-does-to-a-price-v44.0.pdf`: "What trading does to a price", 24 pages.
 - `what-others-have-found/the-same-thing-at-two-prices-v44.0.pdf`: "The same thing at two prices", 24 pages.
-- `what-others-have-found/absurd-prices-v44.0.pdf`: "Absurd prices", 24 pages.
+- `what-others-have-found/absurd-prices-v44.0.pdf`: "Absurd prices", 28 pages.
 - `what-others-have-found/prices-that-move-without-a-reason-v44.0.pdf`: "Prices that move without a reason", 26 pages.
 - New: `docs/open-science.html`, on why the work is published continuously. Cite an edition by its number, date and version DOI, since a file can keep its name while its text is corrected.
 - Theorem 5.184 of the book is right, but its short form in the introduction of the same section left out a condition and was false as printed up to `v43.0`. Quote the theorem.
@@ -112,7 +118,7 @@
 ## Where files are
 
 - `monograph/src/`, `monograph/front/`, `monograph/build.py` the source; `monograph/the-price-of-being-right-v41.0.pdf` the complete book; `monograph/parts/` the nine parts.
-- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`, `RELEASE_NOTES_v42.2.md`, `RELEASE_NOTES_v43.0.md`, `RELEASE_NOTES_v44.0.md`, `RELEASE_NOTES_v45.0.md`, `RELEASE_NOTES_v46.0.md`, `RELEASE_NOTES_v47.0.md`.
+- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`, `RELEASE_NOTES_v42.2.md`, `RELEASE_NOTES_v43.0.md`, `RELEASE_NOTES_v44.0.md`, `RELEASE_NOTES_v45.0.md`, `RELEASE_NOTES_v46.0.md`, `RELEASE_NOTES_v47.0.md`, `RELEASE_NOTES_v48.0.md`.
 - `lean/` the Lean tree (`modules/`, `cited/`, `v380_cores/`, `v390_cores/`, `v400_cores/`, `v410_cores/`).
 - `verification/generators/` programs and saved outputs; `v410_*` for the sections new in v41.0, `v411_*` and `v412_*` for the core text and the new results.
 

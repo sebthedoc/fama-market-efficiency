@@ -2,6 +2,22 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v48.0, 25 December 2026
+
+Edition v48.0 has two reviews extended on the shelf *What others have found*, and one sentence about the shelf corrected. The shelf still holds ten reviews, 263 pages in all. They hold no new results of ours. The book and our own works are as in v47.0.
+
+Extended, in the folder `what-others-have-found/`:
+
+- *Absurd prices* (28 pages, was 24) now explains when a price can stand above value although nobody errs, with a worked example, the conditions that rule it out, and the tests, none of which settles whether such a bubble was there.
+- *Markets side by side* (44 pages, was 28) now treats houses, bonds, prices made wrong on purpose and policy for whole markets at length: what each study measured, on which sample, and what speaks against it; most of the evidence on houses is American and from one cycle, and the evidence that a rule brought a price nearer to its value is thin.
+
+Corrected:
+
+- The first page of the shelf, the README, `llms.txt` and the site page said that the main sources of each review, "two to eight of them", were read from first page to last. That was out of date already in `v47.0`: *How investors err* then had more such sources, and some main sources of other reviews were read only in part. The pages now give a number that holds for all ten reviews and point to the list of sources at the end of each.
+
+What has been read and when, and, where it was recorded, by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
+
 ## v47.0, 25 December 2026
 
 Edition v47.0 has two reviews extended on the shelf *What others have found*. The shelf still holds ten reviews, 243 pages in all. They hold no new results of ours. The book and our own works are as in v46.0.

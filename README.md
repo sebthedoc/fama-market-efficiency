@@ -25,7 +25,7 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 > **Why we publish continuously.** Research now moves faster than articles that are written once and then closed. So this work is run like open source: the texts, the proofs, the programs and the record of checks are public, anybody can take part, and the text is corrected and extended all the time. Each numbered [release](https://github.com/sebthedoc/the-price-of-being-right/releases) is frozen, so it can be cited while the work goes on. [Why we think this is a good idea, and what it does not solve](https://sebthedoc.github.io/the-price-of-being-right/open-science.html)
 
-> Edition `v47.0` (25 December 2026), with two reviews extended ([note](RELEASE_NOTES_v47.0.md)): a text of 72 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts) and the core text of 91 pages are as in `v46.0`, the 222 pages of new results as in `v43.0`. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> Edition `v48.0` (25 December 2026), with two reviews extended and one sentence about them corrected ([note](RELEASE_NOTES_v48.0.md)): a text of 72 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts) and the core text of 91 pages are as in `v46.0`, the 222 pages of new results as in `v43.0`. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
 
@@ -76,9 +76,9 @@ reading, and they have no claims register. The 125 numbered statements of the tw
 [`how-wrong/claims_works.json`](how-wrong/claims_works.json). No human referee has examined any of them. Their sources and check scripts are in
 [`how-wrong/works/`](how-wrong/works/).
 
-What others have found. A shelf of its own, [`what-others-have-found/`](what-others-have-found/), holds ten reviews of published work (243 pages). They have no new results of ours.
+What others have found. A shelf of its own, [`what-others-have-found/`](what-others-have-found/), holds ten reviews of published work (263 pages). They have no new results of ours.
 Its first page leads from 28 questions, such as "Can the same thing have two prices?", to the review and the section that answer them. AI wrote and checked the reviews.
-The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check.
+In each review at least three sources were read whole or in their main text, mostly without their online appendices; its last section says which. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. The list of sources at the end of each review says how far each work was read, and in which version; four works, cited in two of the reviews, are still missing from it. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check.
 
 The proofs were written and checked by AI systems under the direction of the author, who is responsible for
 the text. In the text of 72 pages and its appendices, each was checked by a reader other than its own author except one short proof, which is marked; a few steps also with the proof checker Lean.
@@ -274,7 +274,7 @@ cd lean && lake exe cache get && lake build
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
 | [`what-others-have-found/`](what-others-have-found/) | Ten reviews of published work, with a guide and their LaTeX sources. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v47.0`, with a copy of the complete book. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v48.0`, with a copy of the complete book. |
 
 ## How this was done
 
