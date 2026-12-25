@@ -1,0 +1,60 @@
+\section{How small the error can be made, and who pays}\label{s:sec:least}
+
+Table~\ref{s:tab:bills} says what each kind of bill leaves of a hidden error. This section asks what is the least that any arrangement can leave. The question has two accounts. One belongs to those who correct: what they earn must cover what they pay. The other belongs to those who are corrected: whatever reaches the correctors, somebody has to lose. Each account sets a floor under the error, and the two floors need different conditions.
+
+The market is that of Section~4.3.5. The value moves with news of any kind, and only correctors see them. The public sees the total of all orders, and that total also holds the orders of people who trade for other reasons, the payers. Orders are placed at a rate, so many for each unit of time, and those of the payers are noise of the constant size $s$, independent of the news. Each corrector hires one amount of capacity for the whole time, at $k$ for each unit of time, and trading twice as fast costs four times as much. Nobody minds risk. $V$ is the mean square of the gap between price and value, on average over the time, and $V_0$ is what it would be if nobody corrected.
+
+\subsection{The correctors' account}
+
+Section~4.3.6 has the first floor. If the correctors live on what they gain at the price, and leave nothing about their capacity to chance, then $V\ge2k$. No strategy comes below it. One may ask whether chance could help. Suppose that a lot is drawn at the start: with some outcomes many correctors come and the price is very good, with others few come and earn a lot, and the gains of the second kind pay the bills of the first. It does not help, if three conditions hold.
+
+\begin{theorem}[a lot does not lower the first floor]\label{s:thm:lot}
+Let a lot that everybody sees be drawn once, at the start, independent of the news and of the noise, and let each outcome fix the capacities for the whole time and the rules of trading. Suppose that
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(a)] in every outcome the price is the best estimate that the public can make from what it sees,
+\item[(b)] the correctors receive only what they gain at the price: no fee and no subsidy, from anybody, and
+\item[(c)] their gains cover their bills on average over the lot and the time.
+\end{enumerate}
+If $V_0>2k$, the mean of $V$ over the lot is at least $2k$, for news of any kind and any number of correctors, over a life of given or discounted length; in the long run it is so if the news is steady.
+\end{theorem}
+
+The reason is one line. In every outcome what is left to the correctors after their bills is at most $\frac{T^*}{2}(V-2k)$, where $T^*$ is the capacity that free entry would bring. The same straight line serves for all outcomes, so gains above it in one cannot pay for losses below it in another. The competitive market of Section~4.3.6 reaches the floor. If $V_0\le2k$, nobody can trade and cover the bills, and the error stays $V_0$. The whole proof is in the background text.
+
+Each condition is needed. Without (a) the statement is false: a price that is off by a fixed amount in one rare outcome can hand the correctors as much as they like, and whoever quotes that price pays for it. Without (b) it is false as well: if the payers are charged a fee, and correctors get $f$ from it for each unit of capacity, free entry leaves $2(k-f)$. If the lot is drawn again and again, that is the same as capacity that changes in time, and there Section~4.3.6 has told that the bills can be covered at a smaller error. And if the lot is a secret, we have the floor only in the long run, and for a lot that can be told in a finite number of bits.
+
+\subsection{The payers' account}
+
+Now let money reach the correctors in any way, by the price or by fees. The first floor is gone. Another takes its place, and it rests on information alone. A price that stays within $V$ of the value must learn about the news at some least rate. Call it $R(V)$: the least information about the news per unit of time that a price with the error $V$ can live on. It is zero at $V_0$ and grows as $V$ falls. All that the price learns comes through the orders, and orders that stand out from the noise cost something.
+
+\begin{theorem}[what the payers must lose]\label{s:thm:payers}
+Let each corrector hire capacity for the whole time, with no lot, and let the public learn about the news only from the total of the orders. The correctors know neither the noise nor the news before it comes. Let the price follow any rule, and let there be any number of correctors with any strategies.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item[(i)] The bills of all correctors together are at least $2s\sqrt{k\,R(V)}$ per unit of time.
+\item[(ii)] If their receipts, gains and fees together, cover these bills, and only the payers pay in, then the payers lose at least $2s\sqrt{k\,R(V)}$ per unit of time.
+\item[(iii)] If moreover the payers bear at most $Ls$ per unit of time, then $R(V)\le L^2/(4k)$, which keeps $V$ above a floor. If all pay runs through the price, that price is the best public estimate and each corrector covers their own bills, both floors hold, and the larger one counts.
+\end{enumerate}
+\end{theorem}
+
+For news that is one normally distributed value returning to its usual level, $R(V)$ is in proportion to $V_0/V-1$, and everything can be worked out. There, in the long run, (i) is met exactly by correctors who trade in proportion to the error, at every $V$ between zero and $V_0$, if they keep to a rule that is announced beforehand. So is (ii): for $V$ below $2k$ with a fee that closes the gap in their account, and for $V$ between $2k$ and $V_0$ by a timetable, known to the public, by which they trade against the error for a part of the time, pushing the price away from the value, and so gain no more than their bills. We do not say that such rules are an equilibrium. For news of other kinds we do not know whether the least bill can be reached. With a lot, the smallest loss can be lower: for this news it is so when $V$ is more than half of $V_0$. And where correctors can hire capacity at the very moment of use, or can tell the public what they know without trading, no such bound holds.
+
+\subsection*{An example with numbers}
+Let the public alone be wrong by 30 per cent, and let the capacity cost be such that a typical error of 9 per cent just pays it. The news is of the normal kind above. The numbers are invented. If the correctors live on the price alone, 9 per cent is the least error (Section~4.3.6, and Theorem~\ref{s:thm:lot} if a lot is drawn). The payers then lose a certain sum; call it 100. Now let fees be paid too. A typical error of 4.5 per cent becomes possible, and the payers must lose at least 207. If they are to lose no more than 50, the error cannot be less than 16 per cent (Table~\ref{s:tab:least}). For a value that wanders and never returns the rule is simpler still: the least typical error is in inverse proportion to what the payers bear.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{7.2cm}rrrr@{}}\toprule
+Typical error, in per cent & 4.5 & 9 & 16 & 18 \\ \midrule
+Least that the payers lose, 9 per cent being 100 & 207 & 100 & 50 & 42 \\
+Can correctors live on the price alone? & no & just & yes & yes \\ \bottomrule
+\end{tabular}
+\caption{The two accounts side by side, for a normally distributed value that returns to its usual level, when the public alone is wrong by 30 per cent and a typical error of 9 per cent just pays the capacity cost. Typical errors are roots of mean squares. Invented numbers \ours{our arithmetic from Theorem~\ref{s:thm:payers}}.}\label{s:tab:least}
+\end{table}
+
+\subsection*{What it means, and what it does not}
+A price can be made better than free entry makes it, but not for nothing: somebody who does not correct has to lose more. In this market a good price is a thing that is bought, and the second floor is its least cost. It does not say who should pay. It is also a floor for one kind of cost. If trading costs grow more slowly than the square of the pace, the least bill can be zero. If people outside the market pay for accuracy, only part (i) is left. And nothing here has been measured: we know of no figure for the capacity cost in a real market, and price and orders alone cannot show how large the error is.
+
+\subsection*{What was known, and by whom}
+That prices cannot be fully right when information costs something is due to Sanford Grossman and Joseph Stiglitz \known{\citealp{grossmanstiglitz1980}}. That there is a trade-off between accuracy and what the uninformed lose is in print. Sylvain Carr\'e, Pierre Collin-Dufresne and Franck Gabriel have the whole frontier in one market: one informed trader, one round, a value and a noise that are each uniformly distributed, and penalties on trading as the only tool. There the mean square error is at least one third, which is the error without trading, less what the noise traders lose, as long as that loss is at most one sixth \known{\citealp[Theorem~6]{carrecollindufresnegabriel2022}}. Umut \c{C}etin finds, for a value of any law and one trader who pays for the square of the pace, that the loss of the noise traders is the error that is left divided by the cost of the pace, in equilibrium \known{\citealp{cetin2025}}. The second floor extends these to news that goes on, to any number of traders and any strategies, and to a capacity that has to be hired. The step from information to orders is an inequality of Kadota, Zakai and Ziv \known{\citealp{kadotazakaiziv1971}, read for its conditions}. From it our bound follows in a few lines. For normally distributed news it is also known, without a cost of capacity, that telling by the gap is the cheapest way \known{\citealp{liptser1974}; \citealp{ihara1975}, in part}.
+
+For the first floor the nearest is Albert Kyle's result on a large auction: with free entry of traders who fear risk and pay for what they learn about one normally distributed value, the error that is left does not depend on the noise \known{\citealp[Theorem~10.6]{kyle1989}}. The first floor for all strategies, with or without a lot, was not found in print in what we opened. The floor under a lot rests on an inequality about telling the same news through noise in two ways. Without feedback it follows from known results \known{\citealp{palomarverdu2006}, in part; \citealp{guoshamaiverdu2005}}. With feedback we have not seen it stated. That was a search and not a proof of absence. These works, which may have it, were not opened in full: Admati and Pfleiderer (1986, 1990), Peress, Dierker and Luque on markets, and the book of Ihara and the chapter of Liptser and Shiryaev on telling a signal with feedback.
+
+The proofs were written by an AI and read once in full by another run of the same AI, with no human check; one part of a lemma, on the values of $R$, was only compared with its sources, and the papers of others were taken as they stand \ours{\emph{Two accounts for the least error}, in the folder \path{background} of this chapter, whose Theorems~1, 2, 2' and~3 are behind Theorem~\ref{s:thm:payers} and Theorems~4 and~5 behind Theorem~\ref{s:thm:lot}; the cost side of the second floor and the floor without a lot were ours before, \Door{} \emph{Appendices}, Theorem~B.2, and New results, Section~N29}.

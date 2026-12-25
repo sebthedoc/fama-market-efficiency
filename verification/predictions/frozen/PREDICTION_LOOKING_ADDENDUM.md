@@ -1,0 +1,11 @@
+# Addendum to the forecast on cheaper looking and gaps that everybody can see
+
+Written before any search for studies to test it. 25 December 2026, by the lead of the evidence (an AI, Claude Opus 5.6). It belongs to `FORECAST_LOOKING.md`, sha256 beginning 9b1dfe0b, which is not changed. It can only take results for the forecast away. Where the two differ, the less kind one holds.
+
+1. *The two best known changes are known to the project.* The American introduction of electronic access to firms' reports (EDGAR, 1993 to 1996) and of machine-readable reports there (XBRL, from 2009) are already in the evidence files of Chapters 4, 6, 7, 12 and 13, with their outcome for sorting rules: Ivkovic, Kim and Muravyev (working paper of 2025); Hirshleifer and Ma (working paper of 2024, abstract). Other held works on the same changes: Gao and Huang (2020); Goldstein, Yang and Zuo (2023); Chang and others; Efendi, Park and Smith (2014). The writer of the forecast asked for the names after writing it and was not told the outcomes. The lead of the evidence knows them. So these two changes can count against and never for, whatever further study is found on them. Only a change in another country, or another kind of change, can count for.
+2. *Rules that the change also makes cheaper to work out.* The file reports them apart. Added: such a case can count against and never for. A rule built from past prices or trading alone is clearly not of this kind; a rule built from the reports that became easier to get is.
+3. *Costs of trading.* The claim asks that they do not change. A case can count for only if the study shows this, or takes the change of trading costs, borrowing fees or ease of trading off. If the study does not say, it is told and the case is at most undecided. Against counts in every case.
+4. *A quarter of what?* Of the spread before, among the firms that were reached. If that spread was not at least twice its standard error above zero, there was no gap to shrink, and the case cannot count for.
+5. *Many rules in one study.* The average over all rules of the kind counts. One rule picked by the authors counts only if the study has no average.
+6. *Which estimate.* The one that the authors put first; if none is first, the least kind one.
+7. "For" needs two changes that are not known. That may not be found, and "not decided" would be no success.

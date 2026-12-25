@@ -2,6 +2,59 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.5, 25 December 2026
+
+Edition v53.5 first tells what speaks against us. Of 29 forecasts of ours on newer ideas that are settled by now, none came out for us. The edition also changes eight verdicts on accounts of others, corrects places that said too much, and adds one section with two theorems of our own. No theorem that was in print is withdrawn, but one gets a condition that was missing in its words.
+
+What became of our forecasts (Section 14.11). They were written down, by our own records, before the searches for studies that were to test them. Four fell, all on few or weak figures:
+
+- Lasting gaps are ended at a yearly chance that can be counted beforehand.
+- New units, issued because a thing is dear, explain how fast its gap closes.
+- Where finding out is dearer, prices move more at the news while the slow drift afterwards stays.
+- Limits on home loans by the income of the buyer slow house prices more than limits by the value of the home.
+
+Of a fifth, two parts fell while its main claim was not tested. The other 24 have no outcome: 20 could not be tested, and four stayed undecided. That is no support, and in twelve of these 24 the figures that we did find lean against us. The page of predictions now tells of three more outcomes: whether the manager keeps the assets when a British investment trust ends by a merger (not tested), whether others of a firm's kind that had risen do worse after a surprise about it (undecided, with one study that can be read as a case against), and whether gaps that everybody can see shrink when it gets cheaper to look into a firm (not decided, leaning against us).
+
+Verdicts that changed, all of them on accounts of others and none on a result of ours.
+
+On two whole accounts, in Chapter 9, from *speaks against* to *mixed*, by a rule that we made after the outcomes were known:
+
+- Too few on the other side as the source of fast moves.
+- Large orders as the source of very large moves.
+
+The rule is that doubt may not help us, also where an account of others is judged. Read harshly, the studies would still speak against both. Of 24 accounts of others, studies now speak against 5 and are mixed on 12, where it was 7 and 10.
+
+On six single studies, in Section 13.8. No verdict on a whole account changes there.
+
+- Two studies no longer count as support for the account that rests on middlemen short of capital: Manconi, Massa and Yasuda (2012), and Lewis, Longstaff and Petrasek (2021). Both are now mixed.
+- Two no longer count as support for the account that errors stand because too little is known: Ivković, Kim and Muravyev (2025), and Chen, Kelly and Wu (2020). Both are now mixed, so no study that we found shows this cleanly.
+- Two no longer count against the account that the return people ask for moves in all markets together: Greenwood and Hanson (2013), now mixed, and Baron and Xiong (2017), now cannot tell. We now call the evidence on this account divided.
+
+Said too much, or without a source, in v53.4:
+
+- Section 13.10: the limit to how far a price can stay away also needs that the money of those who know the value never runs out. The condition was not written down. The new words are not in the ledger of readings yet.
+- Section 13.8 and the page on evidence said that betting against certain shares was as hard as before. That had no source and is taken out.
+- Section 11.1 said more than the model shows. Where newcomers bring an old mistake from outside, a part of it stays for good, and not all of it.
+- Sections 6.4.2, 6.6 and 6.7: what day traders in Taiwan did is told more exactly. Those who had lost gave up hardly more often than those who had won, which counts against using our result on correction that drives away its payers.
+- Section 7.3.12: we now say that we remembered the direction of one finding when we wrote the prediction that it was held against.
+- Chapter 5: a laboratory study in which prices did not follow the average mistake (Camerer 1987) is told more exactly.
+
+New:
+
+- *How small a hidden error can be made, and who pays* (Section 7.7, with the background text *Two accounts for the least error*). In one model of a market two floors lie under an error that only a few can see. If correctors live on what they gain at the price, the error cannot be less than free entry leaves, and drawing a lot does not help. If fees may be paid too, the error can be smaller, but then those who trade for other reasons must lose more, and there is a least sum for each accuracy.
+- What it does not show. Each floor has conditions of its own, and the section names cases where it fails. Nothing in it is measured. The trade-off between accuracy and what the uninformed lose was in print before, in other markets, and the section names the works. The proofs were written by an AI and read once by another run of the same AI, and no human referee has read them.
+
+What changed, chapter by chapter:
+
+- New version: Chapter 5, *How prices go wrong*. The section on evidence, as above.
+- New version: Chapter 6, *Why correction fails*. Sections 6.4.2, 6.6 and 6.7, as above.
+- New version: Chapter 7, *The size of the error*. Section 7.7 is new and last, so no section number changes. Sections 7.3.5 and 7.3.12 tell of two forecasts.
+- New version: Chapter 9, *Fast moves without news*. The two verdicts, and in Sections 9.2 and 9.4 a figure that now has its wide margin beside it.
+- New version: Chapter 11, *Learning*. One sentence in Section 11.1.
+- New version: Chapter 13, *Different markets*. Sections 13.8 and 13.10, as above.
+- New version: Chapter 14, *Open questions*. Section 14.11, as above.
+- New background text: *Two accounts for the least error*, with Chapter 7.
+
 ## v53.4, 25 December 2026, 21:21:09 UTC
 
 Edition v53.4 is small: Chapter 13 has a new last section, with a theorem of our own. No other theorem and no figure of the monograph changes.

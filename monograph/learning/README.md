@@ -155,7 +155,7 @@ The text is [learning.pdf](learning.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. New is Section 11.9.5: what teaches a crowd that shares a mistake, a sharp fall, time or the level of the price; how a study could tell; and a model in which newcomers who bring the old mistake from outside keep a part of it for good. Nothing in it is measured.
+Edition v53.5, 25 December 2026. Corrected is one sentence in Section 11.1: where newcomers bring an old mistake from outside, a part of it stays for good, and not all of it. The section had said more than the model shows.
 
 ## Background texts
 

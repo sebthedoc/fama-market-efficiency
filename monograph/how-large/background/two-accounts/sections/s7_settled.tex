@@ -1,0 +1,12 @@
+\section{Three steps, settled}\label{ta:sec:settled}
+
+\begin{enumerate}
+\item[U1.] Lemma~\ref{ta:lem:kzz} given $\eta=(D,Y_1\text{ up to }h)$, a whole path, is right. Take the conditional law of everything given the value of $\eta$. $Z_2$ is independent of $(\xi,\eta)$, so under
+    almost every such law it is still a Brownian motion independent of $\xi$. The mean energy is finite, so it is finite for almost every value of $\eta$. The drift is a causal function of $\xi$ and the past
+    of the flow, with $\eta$ fixed. So the lemma without $\eta$, with feedback, applies for each value, and the mean over $\eta$ gives Lemma~\ref{ta:lem:kzz}.
+\item[U2.] That the noise traders lose exactly $m=\langle X,e\rangle$ by the price holds for all weights, if their order at $t$ is carried out at the price that follows it. Over a short step they lose the mean of $\sz\,dZ\,(p-\mu)$
+    after the step. The gap before the step and the change of $\mu$ are independent of $dZ$, so only the mean of $\sz\,dZ\,dp$ is left, and by the filter $dp$ contains $\E[Xe\mid F]/\sz$ times the
+    innovation. This gives $\E[Xe]\,dt$. It is used only in Remark~1 and in Theorem~\ref{ta:thm:price}.
+\item[U3.] The paragraph after Lemma~\ref{ta:lem:values} is right if the news has exactly the second moments of the normal news: the covariance $V_0\exp(-a|t|)$ for $a>0$, and for $a=0$ uncorrelated increments of variance $\Sigma$ per unit of
+    time that are uncorrelated with the start. The linear filter and its error depend on nothing else. Only Theorem~\ref{ta:thm:price}(v) uses it.
+\end{enumerate}

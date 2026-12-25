@@ -1,0 +1,36 @@
+\section{Sharpness (D)}\label{ta:sec:sharp}
+
+\num{3}\begin{theorem}\label{ta:thm:sharp}
+Normal news of order one, no foresight, long run, $0<V<V_0$ ($V>0$ if $a=0$), $c=c(V)=\sz\sqrt{\Sigma-2aV}$, $p$ the best estimate. Let
+\[
+ X=\beta e,\qquad\beta=c/V,\qquad T=c/\sqrt{2kV}=\sz\sqrt{R(V)/k}.
+\]
+(i) The error is $V$, the revenue at the price is $c$, and the bill is $c\sqrt{2k/V}=2\sz\sqrt{kR(V)}$, half rent and half trading. So Theorem~\ref{ta:thm:bill} is an
+equality at every $V$ in $(0,V_0)$, not only at $2k$. Revenue covers the bill if and only if $V\ge2k$.
+(ii) For $V<2k$ a fee of $c(\sqrt{2k/V}-1)$ per unit of time from the noise traders to the correctors closes the account. The noise traders
+then lose exactly $2\sz\sqrt{kR(V)}$. So with fees every error $V>0$ can be paid for, the floor $2k$ is gone, and the bound of Theorem~\ref{ta:thm:floor} is attained
+for every $L>0$: by (iii) without a fee if $L^2\le\Sigma-4ak$, and with a fee if $L$ is larger.
+(iii) Through the price alone: let $0<L^2\le\Sigma-4ak$, $2k<V_0$, and $V=2k\Sigma/(L^2+4ak)$, which is below $V_0$ if $a>0$. The orders $\beta_te$ with $\beta_t=+\beta$ or
+$-\beta$, by a fixed periodic timetable in which the mean of $\beta_t$ is $L\sz/V$, have the error $V$ and the bill $L\sz$, and the noise traders lose $L\sz$ through the price. So the floor
+$\max\{2k,D(L^2/(4k))\}$ is attained for these $L$. For $L^2\ge\Sigma-4ak$ the rule of (i) at $V=2k$ attains it.
+These are rules with commitment. No equilibrium is claimed.
+\end{theorem}
+
+\begin{proof}
+(i) The error of the filter solves $dV_t/dt=\Sigma-2aV_t-\beta^2V_t^2/\sz^2$, with the stable point $V$. Then $\|X\|^2=\beta^2V=c^2/V$, trading costs
+$c^2/(2VT)=c\sqrt{2k/V}/2$, and $kT$ is the same. And $2\sz\sqrt{kR}=2\sz\sqrt{k(\Sigma-2aV)/(2V)}=c\sqrt{2k/V}$. (ii) Add, and take $V=D(L^2/(4k))$.
+(iii) The equation of the error contains $\beta_t^2$ only, so the error is $V$ whatever the signs, and $X_2$ and the bill are as in (i): $2\sz\sqrt{kR(V)}=L\sz$
+by the choice of $V$. The revenue is the mean of $\beta_t$ times $V$, which can be any number in $[-c,c]$. Here $L\sz\le c(V)$: since $V\ge2k$,
+$L\sz=c\sqrt{2k/V}\le c$. So the timetable exists, and the revenue is $L\sz$.
+\end{proof}
+
+\emph{What the competitive market pays.} In \Door{} Appendices, Theorem~B.2(ii) the bill at the error $2k$ is $2k\sz z^*$, with $\hat V(z^*)=2k$. By \Door{} Appendices, Proposition~B.6(ii) this is the least bill
+$2\sz\sqrt{kR(2k)}$ times $(kz^{*2}/R(2k))^{1/2}\ge1$. For normal news of order one the factor is $1$. For all news the linear order $z\sz e$, with its best capacity,
+has the bill $2\sz\sqrt{ki(z)}$, $i(z)=z^2\hat V(z)/2\ge R(\hat V(z))$. For stationary finite chains the factor tends to $1$ as $k\to0$, because $i\sim R$ there
+(New results, Theorem~N8.6, New results, Corollary~N8.3). For normal news with one derivative $i/R\to1.1905$ as the error vanishes (New results, Corollary~N8.3), so the factor tends to $1.091$.
+
+\emph{News that is not normal of order one.} The least bill at the error $V$, if revenue does not matter, is $2\sz\sqrt{k\Lambda(V,0)}$ for stationary news under the
+condition (M) of New results, Section N30 (New results, Theorem~N30.4(ii) and New results, Theorem~N30.2(ii)), with $\Lambda(V,0)\ge R(V)$ the least rate at which orders over the flow can hold the error $V$. So (B) is sharp at $V$,
+with fees, exactly if $\Lambda(V,0)=R(V)$. Whether this holds for all news is open in the sources (``Can every kind of news be taught at the least rate by
+somebody who need not earn?''), and I do not settle it. Through the price alone (B) is not sharp where $\Lambda(V,m)>R(V)$ at the revenue $m$ that must be
+earned. For two levels this is so for every $m$ not $0$ (New results, Proposition~N30.9(iii)).

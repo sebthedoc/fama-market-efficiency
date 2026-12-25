@@ -1,0 +1,118 @@
+\section{Setting and definitions}\label{ta:sec:setting}
+
+\emph{News, draws, noise.} $N$ is the news, a process with any law. $\xi=(N,U)$, where $U$ holds all private draws of all
+traders. $D$ holds the public draws. $Z$ is a Brownian motion. $N$, $U$, $D$, $Z$ are independent (this contains (N1)). The
+value $\mu_t$ is a function of $N$. The flow is $dQ=X\,dt+\sz\,dZ$, $\sz>0$, $Q_0=0$, with $X$ the sum of the order rates
+$x_i$. Each $x_i$ at $t$ is a causal function of the past of $Q$, of $D$ and of $\xi$. Traders may know the future of the
+news, except where ``no foresight'' is said. The public record $F_t$ is made of $D$ and of $Q$ up to $t$. The price $p$ is
+any progressive function of the record, unless it is said to be the best estimate, $p_t=\E[\mu_t\mid F_t]$.
+
+\emph{Weights.} $w\ge0$ does not increase, its integral over $(0,\infty)$ is $1$, and $w$ is taken right-continuous. So
+$w(t)$ is the mass that the measure $-dw$ puts on $(t,\infty)$, and for every $f\ge0$
+\begin{equation}\tag{0.1}\label{ta:eq:0.1}
+ \int w(t)f(t)\,dt=\int_{(0,\infty)}\Bigl(\int_0^h f(t)\,dt\Bigr)(-dw(h)).
+\end{equation}
+Write $\|f\|^2=\int w\,\E f^2\,dt$ and $\langle f,g\rangle=\int w\,\E[fg]\,dt$. The mean on $[0,H]$ is the case $w=1/H$ on $[0,H)$, where
+$-dw$ is the mass $1/H$ at $H$. $V_0=\int w\Var(\mu_t)\,dt$ is finite and positive. As in the appendix the mean of $\mu$ is
+taken out (subtract $\E\mu_t$, a known function, from $\mu$ and $p$); so $\E\int_0^h\mu^2\,dt<\infty$ for $-dw$-almost all $h$.
+Put
+\[
+ e=\mu-p,\qquad V=\|e\|^2,\qquad X_2=\|X\|^2,\qquad m=\langle X,e\rangle.
+\]
+
+\emph{Costs.} Trader $i$ has one capacity $T_i>0$ for the whole time and pays $x_i^2/(2T_i)$ and $kT_i$, $k>0$. $T=\sum T_i$ is
+finite. If $X_2$ is infinite, so is the trading cost, and every lower bound below on the bill holds. So let $X_2$ be finite.
+
+\emph{Several traders are one for the bill.} By Cauchy's inequality $X^2=(\sum\sqrt{T_i}\,x_i/\sqrt{T_i})^2\le T\sum x_i^2/T_i$,
+so
+\begin{equation}\tag{0.2}\label{ta:eq:0.2}
+ \text{total bill}\ \ge\ X_2/(2T)+kT.
+\end{equation}
+This holds also if some capacities sit idle, and with integrals in place of sums.
+
+\emph{The least rate $R$.} A record is a filtration $G$ on a probability space that carries $N$ and possibly more. If the
+traders do not foresee the news, we ask of a record that $G_t$ and $N$ be independent given $N$ up to $t$. If they may
+foresee it, we ask nothing. The two choices give two functions $R$, and each theorem holds with the one that fits
+its traders (the second is the smaller). The weighted rate of a record is
+\begin{equation}\tag{0.3}\label{ta:eq:0.3}
+ \iota_w(G)=\int_{(0,\infty)}I(N;G_h)\,(-dw(h)),\qquad\text{in nats per unit of time,}
+\end{equation}
+and $R_w(v)$ is the infimum of $\iota_w(G)$ over all records from which some progressive estimate $q$ has
+$\int w\,\E(\mu-q)^2\,dt\le v$.
+
+\num{1}\begin{lemma}[what $R$ is like]\label{ta:lem:R}
+(i) $R_w$ does not increase, is convex, and is finite and continuous on $(0,\infty)$.
+(ii) $R_w(v)=0$ exactly for $v\ge V_0$. So $R_w$ decreases strictly on $(0,V_0]$. (iii) If $\hat V(z)$ is the error of
+the observer of $dY=z\mu\,dt+dB$ (as in \Door{} Appendices, Lemma~B.1) and $\hat V(z)=v$, then $R_w(v)\le z^2v/2$. (The observer
+must be a record of the class: he is, since $\mu_t$ is a function of $N$ up to $t$ if nobody foresees.)
+\end{lemma}
+
+\begin{proof}
+Monotone: clear. Convex: let $G^0$, $G^1$ be records for $v_0$, $v_1$. Toss a coin $c$ that is independent of all
+else and shows $1$ with probability $\alpha$, and let the record be $c$ together with $G^c$. Its error is the mean of the
+two errors, $I(N;c,G^c_h)=(1-\alpha)I(N;G^0_h)+\alpha I(N;G^1_h)$, and it is again a record of the class. Use
+\eqref{ta:eq:0.3}, which is linear. (iii) By Duncan $I(N;Y\text{ up to }h)=(z^2/2)\int_0^h\E(\text{causal error})\,dt$; integrate with \eqref{ta:eq:0.1}.
+By \Door{} Appendices, Lemma~B.1 $\hat V(z)\to0$, so $R_w$ is finite on $(0,\infty)$, and a finite convex function is continuous there.
+(ii) At $v\ge V_0$ the empty record will do. Let $\iota_w(G)\le\varepsilon$ and $w(h)>0$. $I(N;G_t)$ does not fall in $t$, so
+$I(N;G_h)\le\varepsilon/w(h)$ by \eqref{ta:eq:0.3}. Cut $\mu=\mu'+\mu''$ with $|\mu'|\le M$. By Pinsker's inequality the mean of $\mu'_t$ given
+$G_t$ moves by at most $M\sqrt{2I}$ in the mean, for $t\le h$, and $\mu''$ adds at most its second moment. So as $\varepsilon\to0$ the best
+error from $G$ on $[0,h]$ tends to that of no record, for each $h$. What is left after $h$ is as small as we like, so
+the error tends to $V_0$. Hence $R_w(v)>0$ for $v<V_0$. A convex function that is positive before $V_0$ and zero at
+$V_0$ decreases strictly up to $V_0$.
+\end{proof}
+
+The inverse is $D_w(r)=\inf\{v>0:R_w(v)\le r\}$. By definition $R_w(v)\le r$ gives $v\ge D_w(r)$. $D_w$ does not increase,
+$D_w(0)=V_0$, and $D_w(r)=0$ if $r\ge\sup R_w$.
+
+\emph{Long run.} $R_H$ is $R_w$ for the mean on $[0,H]$. $R_\infty(v)=\sup_{\varepsilon>0}\liminf_{H\to\infty}R_H(v+\varepsilon)$. It does not increase. It is
+at most the $R$ of New results, Sections N7 and N29 (one observer for all horizons, error as an upper limit, rate as a lower limit),
+since $R_H$ is an infimum for each horizon by itself. All long-run statements below also hold with that $R$, for rules that
+are played over all horizons, by the same proof. Whether the two always agree is not needed and not shown.
+
+\num{2}\begin{lemma}[values]\label{ta:lem:values}
+(a) Normal news of order one, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, no foresight, $W$ independent of
+$(U,D,Z)$. For $a>0$ and the stationary start $R_H(v)\ge(1/2)(\Sigma/v-2a)^+$ for every $H$, and $R_\infty(v)=
+(1/2)(\Sigma/v-2a)^+$. For $a=0$ and a normal start of variance $v_0>0$, $R_H(v)\ge\Sigma/(2v)-\ln(1+\Sigma H/v_0)/(2H)$, and
+$R_\infty(v)=\Sigma/(2v)$.
+(b) One normal fact of variance $V_0$. Fixed end $H$: $R_w(v)=\ln(V_0/v)/(2H)$. Discount rate $r$: $R_w(v)=(r/2)\ln(V_0/v)$,
+for $0<v\le V_0$. In the long run $R_\infty=0$.
+(c) One fact with finite entropy $h_0$: $R_w\le w(0)h_0$. So $D_w(r)=0$ for $r\ge w(0)h_0$.
+(d) A value that is a function of a stationary irreducible finite chain, with $n$ jumps of the value per unit of time: with
+the $R$ of New results, Section N7, $R(v)=(1+o(1))\,n\ln(1/v)$ as $v\to0$ (New results, Theorem~N8.6). For two levels New results, Section N30 has a formula. For all
+stationary news, with that $R$ and $i(z)=z^2\hat V(z)/2$: $R(v)\le i(z)\le R(\theta v)/(1-\theta)$ at $\hat V(z)=v$
+(New results, Theorem~N7.3).
+\end{lemma}
+
+\begin{proof}
+(a) This is \Door{} Appendices, Lemma~C.2(i), kept for a finite horizon. Let $I(N;G_H)$ be finite, let $u_t$ be the entropy power
+of $\mu_t$ given $G_t$, and let $S=\Sigma\int_0^\delta\exp(-2ay)\,dy$. Given $G_t$, $\mu_{t+\delta}$ is $\exp(-a\delta)\mu_t$ plus an independent
+normal variable of variance $S$. The entropy power inequality gives, for the growth of information,
+\[
+ I(N;G_{t+\delta})-I(N;G_t)\ge(1/2)\ln\bigl((\exp(-2a\delta)u_t+S)/u_{t+\delta}\bigr)=\varphi(u_t)+(1/2)\ln(u_t/u_{t+\delta}),
+\]
+with $\varphi(u)=(1/2)\ln(\exp(-2a\delta)+S/u)$, which is convex and decreasing. Also $I(N;G_t)\ge(1/2)\ln(\Var\mu_t/u_t)$ at the first
+grid date $t$. Add up over a grid of step $\delta$. The logarithms telescope to $(1/2)\ln(\Var\mu_{\text{first}}/u_{\text{last}})$, and
+$u_{\text{last}}\le\Var\mu_{\text{last}}$. By Jensen the sum of $\varphi$ is at least the number of steps times $\varphi$ of the grid mean of $u$, and
+$u_t\le\E\Var(\mu_t\mid G_t)$. Choose the first date in $[0,\delta)$ so that the grid mean is not above the time mean, up to an
+error that vanishes with $\delta$, and let $\delta\to0$: $I(N;G_H)\ge(H/2)(\Sigma/v-2a)+(1/2)\ln(\Var\mu_0/\Var\mu_H)$. For $a>0$ the last
+term is zero, for $a=0$ it is $-(1/2)\ln(1+\Sigma H/v_0)$. For the other direction let $v<V_0$ ($v>0$ if $a=0$) and watch $z\mu\,dt+dB$
+with $z^2=(\Sigma-2av)/v^2$. The error tends to $v$ exponentially fast, and the rate of information to $z^2v/2=(\Sigma/v-2a)/2$.
+(b) $I(\mu;G_h)\ge(1/2)\ln(V_0/v_h)$, with $v_h=\E\Var(\mu\mid G_h)$, which does not increase in $h$. For a fixed end $v_H\le v$. For
+the discount $-dw(h)=r^2\exp(-rh)\,dh$, and Jensen's inequality for $-\ln$ gives $r\int r\exp(-rh)(1/2)\ln(V_0/v_h)\,dh\ge(r/2)\ln(V_0/v)$. A record that
+shows a noisy value once at the start attains both. (c) $I(N;G_h)\le h_0$.
+\end{proof}
+
+For news in the sense of (N2) with variance rate exactly $\Sigma$ and a stationary second moment, $R_\infty(V)\le(\Sigma-2aV)/(2V)$ for $V<V_0$. The
+best linear filter of $z\mu\,dt+dB$ uses second moments only, so its error is the normal one, $v_G(z)=V$. So
+$\hat V(z)\le V$, and $R(V)\le R(\hat V(z))\le z^2\hat V(z)/2\le z^2V/2$. Normal news is the dearest to tell at a given error.
+
+\num{3}\begin{lemma}[Duncan; Kadota, Zakai and Ziv]\label{ta:lem:kzz}
+Let $B$ be a Brownian motion independent of $(\xi,\eta)$, and let $\phi_t$ be a causal
+function of $(\xi,\eta)$ and of the past of $Y$, where $dY=\phi\,dt+\sigma\,dB$ and $\E\int_0^h\phi^2\,dt<\infty$.
+We assume that this equation has a solution, that is, that there is a process $Y$ adapted to the filtration of $(\xi,\eta,B)$ which satisfies it; for the flow of a market this says that the traders' rules and the noise do give a flow. The theorem of Kadota, Zakai and Ziv \citeyearpar{kadotazakaiziv1971} is stated without a side variable $\eta$; it is used here given $\eta$, which is allowed because $B$ is independent of $(\xi,\eta)$.
+Then
+\[
+ I(\xi;Y\text{ up to }h\mid\eta)=(1/(2\sigma^2))\,\E\int_0^h\bigl(\phi_t-\E[\phi_t\mid\eta,Y\text{ up to }t]\bigr)^2dt.
+\]
+In particular it is at most $(1/(2\sigma^2))\,\E\int_0^h(\phi-\alpha)^2\,dt$ for every $\alpha$ that is a causal function of $(\eta,Y)$.
+\end{lemma}

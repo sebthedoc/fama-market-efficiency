@@ -2,7 +2,7 @@
  "chapter": 5,
  "title": "How prices go wrong",
  "searched_until": "2026-12-25",
- "lead": "None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. A price was once further off than the people who made it. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.",
+ "lead": "None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. In one laboratory prices were further off than the people who made them. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.",
  "results": [
   {
    "id": "5.A",
@@ -33,12 +33,12 @@
      "key": "camerer1987",
      "cite": "Camerer (1987)",
      "sample": "Laboratory, 13 double auctions with 8 or 10 traders, value known by a rule of chance",
-     "finding": "In one of four kinds of sample people were 0.03 too low about the chance, and the price 0.14 too high. In another both were too low, people by 0.03 and the price by 0.10. In the other two both were close to right.",
-     "where": "Table 5, p. 994",
+     "finding": "Three balls showed from which of two urns they came. After one of four kinds of draw beginners put the chance of the first urn 0.03 too low, and the price 0.14 too high; experienced traders 0.03 too low, and the price 0.06 too high. After another both were too low, the price by more, for beginners not clear of chance. In money the price was on average too high after both, by 18 to 40 francs, where the asset paid 180 to 650; for beginners after the second draw in five markets of ten.",
+     "where": "Tables 3 and 5, pp. 988-989 and 994; p. 993",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "speaks against",
-     "why": "We say that the price errs by about the mean mistake, and here it erred by more, once to the other side. One or two traders may have set the price, but the author notes that almost all held shares at that price.",
+     "why": "We say that the price errs by about the mean mistake, and here it erred by more, after one kind of draw to the other side. One or two traders may have set the price, but the author notes that almost all held shares at that price.",
      "known_before": "no",
      "open_address": "https://authors.library.caltech.edu/records/w62hw-p6125",
      "in_table": true
@@ -209,7 +209,7 @@
      "in_table": false
     }
    ],
-   "verdict_short": "People do trade alike, in large groups too. But a price was once further off than the people who made it, and markets of equals priced better than mixed ones. Nobody has varied the number of traders and measured their mistakes."
+   "verdict_short": "People do trade alike, in large groups too. But in one laboratory prices were further off than the people who made them, and markets of equals priced better than mixed ones. Nobody has varied the number of traders and measured their mistakes."
   },
   {
    "id": "5.B",

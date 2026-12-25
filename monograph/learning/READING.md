@@ -225,6 +225,13 @@ Nothing unwelcome was lost, and verdicts and counts agree (speaks against 5, mix
 
 All points were put in, in the words of the reader. Hussam and others: the lead decided that mixed stands, because one part of the prediction was seen and another points against us; no condition failed there. The lead also asked for List 2004: it was in evidence.json already, and one sentence in the section was added. The corrected places were not read again.
 
+## What a later reading changed (25 December 2026)
+
+A reader compared Camerer (1987) with the article. The verdict on it stays "cannot tell", so changes.json has no new line.
+
+- Added: the price in money, too high on average in two kinds of sample.
+- Added: whether the price lay above the highest judgment cannot be seen, people were asked before trading, and units could be sold again.
+
 <!-- first and new verdicts, made by evidence.py from changes.json -->
 ## First verdict, new verdict and what decided
 

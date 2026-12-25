@@ -66,7 +66,7 @@ The argument is elementary, and we make no claim to it.
 - *Size: nothing learnt.* A rule for size was held against ten published cases, most of whose outcomes its author knew. Seven could test it, all of visible errors, and they are too few to tell our rule from a plainer one.
 - *Bets: a limit that is too wide.* Where contracts are settled, the average squared miss limits the error from above. In the one large pool with a published figure it allows a typical error of 28 points in a hundred, and even that is no safe limit.
 
-Beside these four, eight forecasts on newer ideas were written down before a search of the literature. Two were held against studies and fell, both on weak figures: that lasting gaps are ended at a yearly chance that can be counted beforehand ([Chapter 8](../how-long/README.md)), and that new units, issued because a thing is dear, explain how fast its gap closes. The other six could not be tested, because no study that we found prints what they need, and in some of these the figures that we did find lean against us. None came out for us (Section 14.11).
+Beside these four, 29 forecasts on newer ideas were written down before a search of the literature and settled by 25 December 2026. None came out for us. Four fell, all on few or weak figures: that lasting gaps are ended at a yearly chance that can be counted beforehand ([Chapter 8](../how-long/README.md)); that new units, issued because a thing is dear, explain how fast its gap closes; that where finding out is dearer, prices move more at the news while the slow drift afterwards stays; and that limits on home loans by the income of the buyer slow house prices more than limits by the value of the home. Of a fifth, two parts fell while its main claim was not tested. The other 24 have no outcome: 20 could not be tested, and four stayed undecided. That is no support, and in twelve of these 24 the figures that we did find lean against us (Section 14.11).
 
 A test that can fail would fix the rule and its inputs beforehand, measure the inputs apart from the price, choose the cases by a rule, and name a plain rival. We have no finished test to offer. In our view a count of the money that stands ready to correct, made in one market in a quiet month, comes first: it cannot be made afterwards.
 
@@ -128,7 +128,7 @@ The text is [open-questions.pdf](open-questions.pdf). Its source is `chapter.tex
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. Three laboratory studies speak against using one result of ours, on correctors who end their own pay, for real markets (Section 14.6.1). A second way in which an error can stay in a model is now named: newcomers who bring the old mistake from outside. The counts of the evidence were made again, with one more result that studies speak against, and eight forecasts on newer ideas are told of. Two of them fell and none came out for us (Section 14.11).
+Edition v53.5, 25 December 2026. Section 14.11 now tells what became of 29 forecasts of ours on newer ideas: none came out for us, four fell, of a fifth two parts fell, and 24 have no outcome, which is no support. Two accounts of others in Chapter 9 changed from 'speaks against' to 'mixed', by a rule that we made after the outcomes were known. So studies now speak against 5 of the 24 accounts of others and are mixed on 12.
 
 ## Background texts
 

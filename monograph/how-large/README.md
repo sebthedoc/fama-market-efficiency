@@ -30,9 +30,9 @@ Some work speaks against large errors. For somebody who buys and holds, and in s
 
 ## What we bring
 
-The sizes in the four results that come next are proved in models, and no human referee has examined the proofs. The last point is a comparison with published cases. All numbers in the examples are invented. In the models the value contains no interest and no pay for risk, so none of the sizes is the error of a real market.
+The sizes in the five results that come next are proved in models, and no human referee has examined the proofs. The last point is a comparison with published cases. All numbers in the examples are invented. In the models the value contains no interest and no pay for risk, so none of the sizes is the error of a real market.
 
-Each result stands first in words and then in symbols. The first two are about visible errors and the next two about hidden ones.
+Each result stands first in words and then in symbols. The first two are about visible errors and the next three about hidden ones.
 
 ### Money on both sides
 
@@ -147,6 +147,29 @@ where the sign $\sim$ says that the ratio of the two sides tends to one as $\fra
 - *Where it fails.* With a second corrector who also knows the value the first formula no longer holds. If the news is normal and both trade in proportion to the error, much less is left: a typical error below 1.5 per cent in the example, instead of 9.7. For other ways of trading and other kinds of news we have not proved such a limit, and a few rivals may leave much more. That even somebody alone makes the price right, where trading speed costs nothing and news keeps coming, was known (Chau and Vayanos, *Review of Financial Studies*, 2008; Caldentey and Stacchetti, *Econometrica*, 2010).
 - *Where.* Sections 7.3.6 and 7.3.8. The proofs are Theorem C2.2 and Corollary C7.2 in [*The core text*](../../proofs/core-text/the-core-text.pdf) for the one alone, and Theorem 4.1 in [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf) for the parts.
 
+### How small a hidden error can be made, and who pays
+
+One can ask what is the least error that any arrangement leaves. In one model of a market there are two floors, each under conditions of its own. If correctors live on what they gain at the price, the error cannot be less than free entry leaves. If fees may be paid too, it can be made smaller, but then those who trade for other reasons must lose more, and there is a least sum for each accuracy.
+
+In symbols, let $V$ be the mean square of the error, $k$ the cost of a unit of capacity for a unit of time, and $s$ the size of the noise that the payers' orders make. If the correctors have only their gains at the price, and these cover their bills on average,
+
+$$
+V\ge 2k
+$$
+
+and drawing a public lot at the start, so that many correctors come with some outcomes and few with others, does not lower this floor. Let $R(V)$ be the least information about the news, per unit of time, that a price with the error $V$ can live on. If the payers alone pay for the correctors, by the price or by fees, they lose per unit of time at least
+
+$$
+2s\sqrt{k\thinspace R(V)}
+$$
+
+An example with invented numbers: let the public alone be wrong by 30 per cent, and let an error of 9 per cent just pay the correctors. If what the payers then lose is called 100, an error of 4.5 per cent costs them at least 207.
+
+- *Conditions.* Trading twice as fast costs four times as much, capacity is hired for the whole time, nobody minds risk, and the noise is steady and independent of the news. For the first floor the price is the best public estimate, nobody pays a fee or a subsidy, and the error without correctors is above $2k$; in the long run the news must be steady. For the second there is no lot, the public learns about the news only from the total of the orders, and the correctors know neither the noise nor the news before it comes. The example needs normally distributed news that returns to its usual level.
+- *Where it fails.* With capacity that changes in time the bills can be covered at an error below the first floor. With a lot the payers' least loss can be lower. Where capacity can be hired at the moment of use, or correctors can tell the public what they know without trading, the second floor does not hold.
+- *What was known.* The whole trade-off for one informed trader and one round of trading ([Carré, Collin-Dufresne and Gabriel, 2022](https://doi.org/10.1016/j.jet.2022.105461), read in part), its form in an equilibrium in continuous time ([Çetin, 2025](https://doi.org/10.1016/j.jet.2025.106061)), and the inequality between orders and information (Kadota, Zakai and Ziv, 1971, read for its conditions). The first floor for all strategies was not found in print in what we opened, and some works that may have it were not opened in full. Section 7.7 names them.
+- *Where.* Section 7.7. The proofs are in [*Two accounts for the least error*](background/two-accounts.pdf). They were written by an AI and read once by another run of the same AI.
+
 ### A rule for size that we could not confirm
 
 This is no theorem, and it stays in words. For visible errors our rule divides the yearly cost of holding by the share of the gap that goes away each year. If the day of payment is known, it takes the cost times the years that are left. We fixed it and its inputs before we compared it with ten published cases, but most of the outcomes were known to its author. Three of the ten we had wrongly counted as hidden errors, and we set them apart only after we knew the outcome. Of the seven visible cases our rule came within a factor of three in five. The plainer rule, cost divided by the speed of payment, did so in four. That is no success. The lead rests on two cases, which depend on a speed that nobody has measured and that we had set ourselves. Without them the plainer rule does better. For a fund whose price was 100 per cent above the value of what it held, ours gave 20. A second rule of ours, which takes the discount of closed-end funds for fees that are never earned back, did no better: it gave 27.1 per cent where 1.25 was observed among young British funds. This is Section 7.3.12.
@@ -199,12 +222,13 @@ Studies so far: speaks against 6, mixed 5, cannot tell 46. A study that bears on
 | 7.4 What the evidence says about our results | Published studies held against eight results of the chapter: they speak against two, how the error answers when correcting becomes dearer and what free entry leaves, are mixed on three and cannot tell on two, and one cannot be observed. |
 | 7.5 What is open | Eight things that the chapter leaves open. |
 | 7.6 All the bills | A table of the kinds of bill and what each leaves of a hidden error. |
+| 7.7 How small the error can be made, and who pays | Two floors under a hidden error, one from what the correctors earn and one from what others must lose. |
 
 The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`. The report and all numbers of Figure 7.1 are in [figure-jumps](figure-jumps/).
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. Where the results on free entry fail is now said more plainly: in the studies that we found their conditions were never all shown to be met, and several findings do not fit (Section 7.3). In Section 7.4 one more finding is counted against the result on free entry: the gaps between shares and their options hardly went together from firm to firm.
+Edition v53.5, 25 December 2026. New is Section 7.7, on how small a hidden error can be made and who pays for it. In Section 7.3.5 a forecast of ours is told that could not be tested: that new correctors close a gap which a lasting demand has opened. The three nearest cases lean against it, and we know of no market in which free entry has been shown to close such a gap.
 
 ## Background texts
 
@@ -217,6 +241,7 @@ The proofs and further detail stand in these older texts.
 | Hidden errors: what correcting costs | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Sections 2.4 and 2.5; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 7, and in Section 8 the part "Setting"; [*When the terms change*](background/when-the-terms-change.pdf), Sections 1.1, 1.3, 3 to 5, 9, 11, and in Section 2 the part "The terms of reference"; [*How wrong can a price be?, appendices*](../../proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf), Appendix B.4 |
 | Hidden errors: what the correctors do not know, and fear | [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf), Sections 4, 7, 9, and in Section 11 the parts "The narrowest passage" and "Two rates"; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Sections 5.1, 5.3; [*When correction stops*](../not-corrected/background/when-correction-stops.pdf), Section 7; [*When the terms change*](background/when-the-terms-change.pdf), Section 6 |
 | Hidden errors: a last day | [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), Section 7; [*When the terms change*](background/when-the-terms-change.pdf), in Section 7 the part "The market with an end" |
+| How small the error can be made, and who pays | [*Two accounts for the least error*](background/two-accounts.pdf); [*The new results*](../../proofs/new-results/the-new-results.pdf), Section N29 |
 | A rule for size that we could not confirm | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 9.6; [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), Section 14 |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

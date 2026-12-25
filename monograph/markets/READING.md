@@ -60,6 +60,7 @@ In short: the printed figures compared are right. Four verdicts on studies chang
 - Anton and Polk 2014: 0.029 (t 2.03) is right, and it is the lowest of four (0.029 to 0.042). Without the trick of the scandal the same years give next to nothing (0.0004, t 0.83). Say so in the reason. Verdict can stay.
 - Hardouvelis and others 1993: compared with our notes only; it fits. The section speaks of "Two findings in line", evidence.json has three.
 - Ivković and others 2025: right (-0.419 to -0.494). The fall is in the shares that had to be bet against, although betting against them was as hard as before. That speaks against "both are needed" in its strong form, and belongs in the last sentences of that paragraph, which now lean to that reading.
+  Added 25 December 2026: this no longer holds. The study does not print the cost of selling short, and trading in the same shares became cheaper too (Table 5, p. 45). The study is now mixed; see READ_IVKOVIC.md.
 - Chen, Kelly and Wu 2020: compared with our notes only.
 - Ackert and others 2006: right (0.94 to 0.40, p 0.126; 0.85 to 0.37, p 0.032).
 
@@ -142,6 +143,28 @@ The rest of the section, the lead, the two counts on the page (4, 14, 24, 8 and 
 
 Put in on 25 December 2026: all seven, in the reader's wording. No verdict changes. The chapter is closed.
 
+## Second look by a later rule (25 December 2026)
+
+By the second reader (an AI, Claude Opus 5.6). After the outcomes of 13.A were known, a rule was made for all accounts of others: doubt never helps us. A study speaks against such an account only if it meets every condition; if one is met in part, the verdict is at most mixed where the strictest check of the study still shows the figure, and otherwise cannot tell. This is no blind reading.
+
+| Result | Study | Before this look | Now | Whom it helps |
+|---|---|---|---|---|
+| 13.B | Greenwood and Hanson | speaks against | mixed | the account |
+| 13.B | Baron and Xiong | speaks against | cannot tell | the account |
+
+- No whole result changes. 13.B stays mixed, but "more speaks against it than for it" is struck: one study whose conditions are met still speaks against it, and it is the widest.
+- Baron and Xiong: we had printed the large figure alone. The authors also count each of the 19 spells once (p. 751): -9.9, -13.6 and -18.0 per cent after one, two and three years, with t -1.945, -1.524 and -1.993. With 19 spells the usual two-sided border is about 2.10, so none is clear of chance. The authors call them robustly negative, and a one-sided test would pass two of them. We use the two-sided test, the usual one.
+- 13.D is our own account, and the rule does not protect it. Couts and others and Kogan and others stay at speaks against, although their conditions are met in part.
+- Manconi and others stays in line with 13.C, and the reason now gives the weaker figures. To lower it would have favoured us.
+- Lewis and others was opened in the printed article; our figures came from the paper of 2017. The correlation is 0.73 and not 0.74 (p. 991). The figure for own money is 0.015 per cent for one point more (t 2.50, p. 994), between bonds in the same month. The old 0.04 and 0.09 are struck, since we did not find them there. "The change does not come from outside" was too hard on the account: after the stress tests of February 2009 were announced, gaps widened more where dealers had lost more (t -2.28, 29 bonds, p. 1001). The verdict stays in line with it.
+
+## What a later reading changed (25 December 2026)
+
+A reader compared Lewis and others with the printed article, and the lead of the evidence decided what stands open there.
+
+- 13.C uses scarce capital, as results of ours do. So it is near to our view, and doubt does not help it. Lewis and others and Manconi and others were in line and are now mixed; both are in changes.json. No study is in line with 13.C any more. It stays mixed as a whole. Where the older parts of this file say that the two stay in line, this replaces it.
+- Lewis and others: a second change from outside was added, which speaks for the account. When borrowing became easier, the gap fell most where most own money was needed (p. 1000, Table 7).
+
 <!-- first and new verdicts, made by evidence.py from changes.json -->
 ## First verdict, new verdict and what decided
 
@@ -152,5 +175,11 @@ Made by the program from changes.json; "kinder" and "less kind" are meant toward
 | 13.A | franck2013 | speaks against | mixed | kinder | a condition written down beforehand was not met: The frozen file asks for "Gaps well above the costs that last, in markets open to all". All ten bookmakers reserve the right to cancel bets on suspicion of arbitrage, to limit stakes and to close accounts, so the market was not open to all. The other frozen sign, a public rule that gains after the fee, is met on paper, so it is more than cannot tell. | Table 1, p. 309, and p. 312; READING.md, point 12 |
 | 13.C | haddadmuir2021 | in line with it | mixed | less kind | the test cannot tell what we had read out of it: The frozen file says that gaps "hardly do so in markets where such middlemen do not trade". Shares answered more (0.71) than bonds (0.48) and currencies (0.43), which dealers do trade, so the order holds for some kinds only. | Table 1, Panel A, p. 43 of the draft; READING.md, point 11 |
 | 13.F2 | haruvynoussair2006 | speaks against | mixed | kinder | a condition written down beforehand was not met: The frozen file says that a change that does nothing speaks against an account "only if the study shows that the other obstacle was absent". The value was told to all, but whether they understood it is not shown. And bets on a fall did not do nothing: the distance from value was smaller in four of five designs, by little in two. | Table II, p. 1132; READING.md, point 10 |
+| 13.B | greenwoodhanson2013 | speaks against | mixed | kinder | a condition written down beforehand was not met: The frozen words: "These times go with something measured apart". The study is about one market, and good and bad times are not measured apart from prices for this figure. Changed by a rule made after the outcomes were known: against an account of others every condition must be met. | working paper, pp. 22-23; READING.md, second look by a later rule |
+| 13.B | baronxiong2017 | speaks against | cannot tell | kinder | the test cannot tell what we had read out of it: The frozen words: "No expected return below that of a safe claim". With each spell counted once the figure is -18.0 per cent with t -1.99, and with 19 spells the usual border is about 2.10. Changed by a rule made after the outcomes were known: the strictest check of the study itself must still show the figure. | Table V, p. 741, and p. 751; READING.md, second look by a later rule |
+| 13.C | lewislongstaffpetrasek2021 | in line with it | mixed | less kind | a condition written down beforehand was not met: The frozen words: "Gaps between like claims widen together, in the markets where the same dealers and funds trade". This is one kind of claim, and the finding on the loss of capital rests on 29 bonds. Changed by a later reading, after the outcomes were known: results of ours use scarce capital too, so doubt does not help this account. | printed article, pp. 994, 1000 and 1001; READING.md, what a later reading changed |
+| 13.C | manconimassayasuda2012 | in line with it | mixed | less kind | a condition written down beforehand was not met: The frozen words: "A loss that middlemen suffer in one market opens gaps in another that has no news". The holders were funds whose clients left, and not dealers, and until October 2007 the main figure is not clear of chance (t 1.45 and 1.01). Changed by a later reading, after the outcomes were known: results of ours use scarce capital too, so doubt does not help this account. | p. 25; Table 5, p. 46; READING.md, what a later reading changed |
+| 13.F1 | ivkovickimmuravyev2025 | in line with it | mixed | less kind | a condition written down beforehand was not met: The frozen file asks for errors that shrink "when the value becomes easier to know, with no change in who can act". By two measures trading in the same shares became cheaper as well. Changed by a later reading, after the outcomes were known: the account lies near our own view, so doubt does not help it. | Table 5, p. 45; READ_IVKOVIC.md |
+| 13.F1 | chenkellywu2020 | in line with it | mixed | less kind | a condition written down beforehand was not met: The frozen file asks for errors that shrink "when the value becomes easier to know, with no change in who can act". The study does not show whether trading or selling short became dearer when the analyst was lost, and where others acted no added error was left. Changed by a later reading, after the outcomes were known: the account lies near our own view, so doubt does not help it. | Tables 2, 6 and 9, pp. 29, 36 and 42; READ_CHEN.md |
 
 <!-- end of the list made by evidence.py -->

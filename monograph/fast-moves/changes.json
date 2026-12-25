@@ -46,23 +46,6 @@
  },
  {
   "result": "9.D",
-  "first": "mixed",
-  "now": "speaks against",
-  "ground": "page",
-  "condition": "The frozen words: \"Less than a tenth within the time named: the study speaks against the account for those moves.\" All three studies that follow large moves over a month are now under a tenth: Chan about 6 per cent, Kudryavtsev about 4, Savor 9.6 and 4 to 5.",
-  "where": "READING.md, point 2"
- },
- {
-  "result": "9.D",
-  "study": "savor2012",
-  "first": "mixed",
-  "now": "speaks against",
-  "ground": "page",
-  "condition": "The frozen words: \"the 4 to 6 per cent in 5 to 40 days and the 6 after a month speak against 9.D\". We had counted the 16 per cent after 40 days, which is longer than the month; at 20 days the study prints 9.6. That figure alone reaches over the border; the 4.2 and 4.5 without the cheapest or smallest shares decide.",
-  "where": "p. 17 and Table 5, p. 45; READING.md, point 2"
- },
- {
-  "result": "9.D",
   "study": "marcaccioli2022",
   "first": "supports",
   "now": "mixed",
@@ -104,5 +87,94 @@
   "ground": "conditions",
   "condition": "The frozen words: \"the spread of the gaps, measured in quiet moments, gives the spread of the moves\". The study samples the gaps \"immediately preceding the market order\", and the move is exactly the first gap in 95.6 to 99.5 per cent of the cases on average.",
   "where": "Table II and Figure 8; READING.md, point 4"
+ },
+ {
+  "result": "9.C",
+  "study": "gilder2014",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"five readings of a move for which no news was found\". The study does not sort the jumps by news. Changed by a rule made after the outcomes were known: against an account of others every condition must be met.",
+  "where": "Table 3, p. 46 of the file; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.D",
+  "study": "chan2003",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"At least half of the move comes back within a month, most of it in the time that new offers need: minutes to days.\" The moves are of a whole month, so what came back within it is not seen. The strictest check still shows less than a tenth. Changed by a rule made after the outcomes were known: against an account of others every condition must be met.",
+  "where": "Tables 5 and 7, pp. 40 and 42; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.D",
+  "study": "kudryavtsev2021",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"five readings of a move for which no news was found\". Moves with news are in the figure, and with the margin of error it just reaches a tenth. Changed by a rule made after the outcomes were known: against an account of others every condition must be met.",
+  "where": "Appendix Table 1, p. 42; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.E",
+  "study": "carvalho2011",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"more of it after the first month than in it\". Here all of it came back within seven days. By the same later rule, made after the outcomes were known, doubt does not help an account near to our own view.",
+  "where": "abstract and p. 5; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.E",
+  "study": "barber2022",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"more of it after the first month than in it\". Here a quarter to two fifths came back in 20 days and little after. By the same later rule, made after the outcomes were known, doubt does not help an account near to our own view.",
+  "where": "draft of July 2021, Table 8, p. 50, and pp. 19-20; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.F1",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "Both studies meet the conditions only in part. Changed by a rule made after the outcomes were known: against an account of others every condition must be met. The harsher reading is printed beside it.",
+  "where": "the two entries on the studies; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.F1",
+  "study": "farmerlillo2004",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"Only a study that measures the input apart\" can count. Single trades are measured, and those outside the order book are left out, so the largest orders may be missing. Changed by a rule made after the outcomes were known: against an account of others every condition must be met.",
+  "where": "preprint, p. 5; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.F1",
+  "study": "satokanazawa2025",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"returns with a heavier tail, in the proportion that the measured price impact gives\". The study does not look at the tail of the returns. Changed by a rule made after the outcomes were known: against an account of others every condition must be met.",
+  "where": "preprint, p. 4 and Figure 5; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.F6",
+  "study": "rambaldi2015",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"with news held fixed one move still raises the chance of the next\". Only announcements are held fixed, and changes of quotes are counted. By the same later rule, made after the outcomes were known, doubt does not help an account near to our own view.",
+  "where": "preprint, p. 10; READING.md, second look by a later rule"
+ },
+ {
+  "result": "9.F8",
+  "study": "amrominsharpe2014",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"when expected unrest, measured apart, goes up\". The question may measure how sure people are of themselves (note 21), and households may not set the price. Changed by a rule made after the outcomes were known: against an account of others every condition must be met.",
+  "where": "working paper, pp. 18-20; READING.md, second look by a later rule"
  }
 ]

@@ -3,7 +3,7 @@
  "title": "Different markets",
  "accounts_of_others": true,
  "searched_until": "2026-12-25",
- "lead": "None of the accounts of the field why markets go wrong alike or apart is ours, and none of them comes through published studies whole. That the return people ask for moves in all markets together has more against it than for it, and the middlemen explain great crises better than ordinary times. One more account, the same mistakes everywhere, we added ourselves, and it is counted apart. The studies that we found speak against it: private people expected the last change in shares to go on, while professionals expected the opposite in shares, metals and oil.",
+ "lead": "None of the accounts of the field why markets go wrong alike or apart is ours, and none of them comes through published studies whole. On whether the return that people ask for moves in all markets together the evidence is divided, and the middlemen explain great crises better than ordinary times. One more account, the same mistakes everywhere, we added ourselves, and it is counted apart. The studies that we found speak against it: private people expected the last change in shares to go on, while professionals expected the opposite in shares, metals and oil.",
  "results": [
   {
    "id": "13.A",
@@ -136,8 +136,8 @@
     }
    ],
    "verdict": "mixed",
-   "verdict_text": "More speaks against it than for it. That high prices are followed by low returns inside each market is not in dispute, and it cannot tell the accounts apart. On the common movement the widest study finds nearly none between shares, houses and corporate bonds. After large growth of credit the three do move the same way, and professionals expect less after a rise in shares, metals and oil, which fits. But private people expected more from shares after a good year. In two studies the expected return fell below the safe one. We did not find a study that follows the expected returns of all these markets by one measure and finds them moving together.",
-   "verdict_short": "More against it than for it. Over 17 countries, changes in the return asked of shares, houses and corporate bonds had almost nothing in common. After large growth of credit they do move alike. Expected returns below the safe rate have been found.",
+   "verdict_text": "The evidence is divided, and the widest study speaks against it. That high prices are followed by low returns inside each market is not in dispute, and it cannot tell the accounts apart. On the common movement the widest study finds nearly none between shares, houses and corporate bonds. After large growth of credit the three do move the same way, and professionals expect less after a rise in shares, metals and oil, which fits. But private people expected more from shares after a good year. In American corporate bonds the expected return fell below the safe one in some years, which the account does not allow. For shares of banks after large growth of credit it did too, but with each spell counted once this is not clear of chance. We did not find a study that follows the expected returns of all these markets by one measure and finds them moving together.",
+   "verdict_short": "Divided. Over 17 countries, changes in the return asked of shares, houses and corporate bonds had almost nothing in common. After large growth of credit they do move alike. Expected returns below the safe rate have been found in American corporate bonds.",
    "studies": [
     {
      "key": "kuvshinov2019",
@@ -158,11 +158,11 @@
      "cite": "Greenwood and Hanson (2013)",
      "sample": "American corporate bonds, forecasts since 1962",
      "finding": "In 14 years corporate bonds were expected to earn clearly less than government bonds over the next three years, and in 13 of them they did.",
-     "where": "working paper of 2011, p. 23",
+     "where": "working paper of 2011, pp. 22-23",
      "read": "part",
      "meets_conditions": "partly",
-     "verdict": "speaks against",
-     "why": "Nobody should accept less for a claim that does badly in bad times. The authors call it a major stumbling block for such models.",
+     "verdict": "mixed",
+     "why": "Nobody should accept less for a claim that does badly in bad times, and the authors call it a major stumbling block for such models. But it is one market, and good and bad times are not measured apart from prices here.",
      "known_before": "yes",
      "open_address": "https://www.nber.org/papers/w17197",
      "in_table": true
@@ -171,12 +171,12 @@
      "key": "baronxiong2017",
      "cite": "Baron and Xiong (2017)",
      "sample": "Shares of banks in 20 countries, 1920-2012",
-     "finding": "After the strongest growth of credit, bank shares were expected to earn 37.3 per cent less than a safe claim over three years (t -2.52).",
-     "where": "p. 742; Table V, p. 741",
+     "finding": "After the strongest growth of credit, shares of banks earned 37.3 per cent less than a safe claim over three years (t -2.52). With each of the 19 spells counted once it was 18.0 per cent less (t -1.99).",
+     "where": "Table V, p. 741; p. 751",
      "read": "part",
      "meets_conditions": "partly",
-     "verdict": "speaks against",
-     "why": "An expected return below the safe one. It rests on 19 separate spells and on banks alone; for all shares and houses it was not found reliably.",
+     "verdict": "cannot tell",
+     "why": "An expected return below the safe one would speak against the account. In the strictest count of the authors it is not clear of chance, and it is about banks alone.",
      "known_before": "yes",
      "open_address": "https://www.princeton.edu/~wxiong/papers/CreditExpansion.pdf",
      "in_table": true
@@ -339,13 +339,13 @@
     }
    ],
    "verdict": "mixed",
-   "verdict_text": "It fits great crises, and shocks to one source of money, better than any other account here. As a rule for ordinary times it fails: the gaps mostly go their own way, and a loss at one dealer moved the gaps in its own trades and not the others. That speaks for keepers of their own and not for one common pool. The same shocks and most of these gaps are also judged in Chapter 7. In one study later returns followed the health of dealers more closely in insurance against default and in commodities than in shares, but less closely in currencies and bonds. We did not find a study that sets gaps in dealer markets beside gaps in houses or bets when dealers were short of capital.",
+   "verdict_text": "It fits great crises, and shocks to one source of money, better than any other account here. As a rule for ordinary times it fails: the gaps mostly go their own way, and a loss at one dealer moved the gaps in its own trades and not the others. That speaks for keepers of their own and not for one common pool. The same shocks and most of these gaps are also judged in Chapter 7. In one study later returns answered the health of dealers more in four kinds of claim than in shares, and less in two, American bonds and currencies. We did not find a study that sets gaps in dealer markets beside gaps in houses or bets when dealers were short of capital. Results of ours also rest on scarce capital, so we do not let a doubtful case speak for this account: a study that meets our conditions only in part is at most mixed. So none is counted as in line with it.",
    "verdict_short": "It fits great crises and shocks to one source of money. In ordinary times gaps mostly go their own way, as if each had its own keepers. Nobody that we found has set houses or bets beside dealer markets by one measure.",
    "studies": [
     {
      "key": "siriwardane2022",
      "cite": "Siriwardane, Sunderam and Wallen (2022)",
-     "sample": "Up to 29 small gaps that specialists trade against, daily, 2004-2020",
+     "sample": "Up to 29 small gaps that specialists trade against, 17 of them before and in the crisis of 2007-2009, daily, 2004-2020",
      "finding": "Two gaps moved together with an average correlation of 0.10 before the crisis of 2007-2009, 0.73 in it and 0.32 in the spring of 2020. A large loss at one bank widened gaps in one kind of trade and not in the others, and so did the exit of another bank from one market.",
      "where": "draft of September 2022, Table 9, p. 58; pp. 30-32",
      "read": "part",
@@ -363,12 +363,12 @@
      "key": "haddadmuir2021",
      "cite": "Haddad and Muir (2021)",
      "sample": "Seven kinds of claim, by how little households hold them directly",
-     "finding": "When dealers were in worse health, later returns rose 2.67 times their average for insurance against default and 3.49 times for commodities, 0.71 times for shares, but only 0.48 times for bonds and 0.43 times for currencies.",
+     "finding": "When dealers were in worse health, later returns rose, against their average, by 2.67 for insurance against default, 3.49 for commodities, 1.30 for options and 1.03 for foreign government bonds. For shares it was 0.71, not clear of chance, for American bonds 0.48 and for currencies 0.43.",
      "where": "draft of April 2018, Table 1, p. 43",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "mixed",
-     "why": "Insurance against default, which dealers hold, answered more than shares, which households hold. But bonds and currencies, which dealers trade too, answered less. It is about returns and not gaps, and nothing changed the dealers from outside.",
+     "why": "Four kinds that households seldom hold directly answered more than shares, as this account expects. But American bonds and currencies, which dealers trade too, answered less. It is about returns and not gaps, and nothing changed the dealers from outside.",
      "known_before": "not known",
      "open_address": "https://www.aeaweb.org/conference/2019/preliminary/paper/5TeHH2f4",
      "in_table": true,
@@ -384,8 +384,8 @@
      "where": "p. 25; Table 5, p. 46",
      "read": "part",
      "meets_conditions": "partly",
-     "verdict": "supports",
-     "why": "A loss in one market opened a gap in another, with no news on the firm. The holders were funds whose clients left, and not dealers. In some ways of counting the figure may be chance.",
+     "verdict": "mixed",
+     "why": "A loss in one market opened a gap in another, with no news on the firm. The holders were funds whose clients left, and not dealers. Until October the main figure is no longer clear of chance once trading conditions are allowed for (t 1.45 and 1.01), and until December it is close to the border (t 1.92 and 1.74). That the effect is larger for bonds with lower ratings stays clear in every version. Results of ours use scarce capital too, so doubt does not help this account.",
      "known_before": "no",
      "open_address": "https://www.newyorkfed.org/medialibrary/media/research/conference/2013/fire_sales/Paper_Yasuda_Ayako_et_al.pdf",
      "in_table": false,
@@ -432,12 +432,12 @@
      "key": "lewislongstaffpetrasek2021",
      "cite": "Lewis, Longstaff and Petrasek (2021)",
      "sample": "American company bonds with a guarantee of the state, 2008-2012",
-     "finding": "The gaps of two bonds had a correlation of 0.74. When lenders asked for one point more of own money, the gap widened by 0.04 per cent at once and by up to 0.09 later.",
-     "where": "working paper of 2017, pp. 15-16",
+     "finding": "The gaps of two bonds had a correlation of 0.73 on average. Where dealers had to put up one point more of their own money, the gap was wider by 0.015 per cent (t 2.50). After stress tests were announced it widened more where dealers had lost more.",
+     "where": "printed article, pp. 991, 994, 1000 and 1001; Tables 3, 7 and 8",
      "read": "part",
      "meets_conditions": "partly",
-     "verdict": "supports",
-     "why": "The gap grows with the capital it takes, and not only with trading costs. One kind of claim, and the change does not come from outside.",
+     "verdict": "mixed",
+     "why": "The gap grows with the capital it takes, and not only with trading costs, and two changes came from outside: when borrowing became easier it fell most where most own money was needed (p. 1000). It is one kind of claim, and the last finding rests on 29 bonds. Results of ours use scarce capital too, so doubt does not help this account.",
      "known_before": "no",
      "open_address": "https://anderson-review.ucla.edu/wp-content/uploads/2021/03/Longstaff_AssetMispricing_Mar2018.pdf",
      "in_table": false,
@@ -708,42 +708,36 @@
     }
    ],
    "verdict": "mixed",
-   "verdict_text": "To know more helps. Errors shrank when company reports came onto the internet, and grew when firms lost an analyst by chance. But it is not enough: in the laboratory large errors stood although the value was written down, and two American government bonds with the same payments stood apart for years, which we knew beforehand. We did not find a study that compares several kinds of market in this.",
-   "verdict_short": "Knowing more helps: errors shrank when company reports went online and grew where an analyst was lost by chance. It is not enough: in the laboratory large errors stood although the value was written down.",
+   "verdict_text": "To know more seems to help, but no study shows it cleanly. Prices answered news more slowly when firms lost an analyst by chance, but the study does not say whether trading became dearer too, and where others came in to act no added error was left. Errors also shrank when company reports came onto the internet, but trading became cheaper at the same time. And to know is not enough: in the laboratory large errors stood although the value was written down, and two American government bonds with the same payments stood apart for years, which we knew beforehand. We did not find a study that compares several kinds of market in this.",
+   "verdict_short": "Knowing more seems to help: prices answered news more slowly where an analyst was lost, and errors shrank when company reports went online. Neither is a clean test. Nor is it enough: in the laboratory large errors stood although the value was written down.",
    "studies": [
     {
      "key": "ivkovickimmuravyev2025",
      "cite": "Ivkovic, Kim and Muravyev (2025)",
      "sample": "205 trading rules for American shares, 1992-1997, reports put online in ten steps",
-     "finding": "Rules that use company accounts came to earn 0.42 to 0.49 per cent a month less, against rules that do not use them (t -3.1 to -3.7).",
-     "where": "working paper, Table 2, p. 42",
+     "finding": "Rules that use company accounts came to earn 0.42 to 0.49 per cent a month less, against rules that do not use them (t -3.1 to -3.7). The others showed no clear change. In the shares of the first kind trading became cheaper too, by two measures.",
+     "where": "working paper, Table 2, p. 42; Table 5, p. 45",
      "read": "part",
-     "meets_conditions": "yes",
-     "verdict": "supports",
-     "why": "Knowing became cheaper, the rules on who may act stayed, and only the errors that the reports show became smaller. They shrank most in shares that one had to bet against, although that was as hard as before.",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "Knowing became cheaper, and only the errors that the reports show became clearly smaller. But acting became cheaper as well, so the two accounts are told apart only in part. The authors credit fewer mistakes by small investors more than more correction.",
      "known_before": "no",
      "open_address": "https://afajof.org/management/viewp.php?n=178164",
-     "in_table": true,
-     "separates_from": [
-      "Not being able to act"
-     ]
+     "in_table": true
     },
     {
      "key": "chenkellywu2020",
      "cite": "Chen, Kelly and Wu (2020)",
      "sample": "American firms with few analysts, some lost when brokers closed, 1997-2009",
-     "finding": "Prices then answered earnings news more slowly (0.24, standard error 0.06). Where many bet on a fall there was no such change.",
-     "where": "draft of 2017, Tables 2 and 9, pp. 29 and 42",
+     "finding": "Prices then answered earnings news more slowly than in firms that lost nobody (0.24, standard error 0.06). More than half of this gap came from a change in those other firms. Where bets on a fall had grown most there was no such change.",
+     "where": "draft of 2017, Tables 2 and 9, pp. 29 and 42; the share of the other firms is worked out by us from Table 2",
      "read": "part",
-     "meets_conditions": "yes",
-     "verdict": "supports",
-     "why": "A loss of knowledge from outside made errors larger. It also shows that those who can act may make up for it.",
+     "meets_conditions": "partly",
+     "verdict": "mixed",
+     "why": "A loss of knowledge from outside went with slower prices. But the study does not say whether trading or betting on a fall became dearer too, the firms differed before, and where others acted no added error was left.",
      "known_before": "no",
      "open_address": "https://aeaweb.org/conference/2018/preliminary/paper/B3KSdBrT",
-     "in_table": false,
-     "separates_from": [
-      "Not being able to act"
-     ]
+     "in_table": false
     },
     {
      "key": "kirchlerhuberstoeckl2012",
@@ -821,7 +815,7 @@
     }
    ],
    "verdict": "mixed",
-   "verdict_text": "Being able to bet on a fall does not by itself make prices right. In one laboratory it mostly turned prices that were too high into prices that were too low, and the distance from value became clearly smaller in two of five designs. In another it more than halved the error. Against that, errors in real shares shrank when company reports went online, although betting against them was as hard as before. Two studies suggest that both obstacles count: informed traders brought the price to the value only if they could sell short and the others had some practice, and shares were too dear mostly where opinions differed and short selling was hard. Changes of the rules for real shares are judged in Chapters 4 and 5, and there too they often changed little.",
+   "verdict_text": "Being able to bet on a fall does not by itself make prices right. In one laboratory it mostly turned prices that were too high into prices that were too low, and the distance from value became clearly smaller in two of five designs. In another it more than halved the error. Errors in real shares also shrank when company reports went online, but trading in them became cheaper at the same time, so this does not tell the two accounts apart. Two studies suggest that both obstacles count: informed traders brought the price to the value only if they could sell short and the others had some practice, and shares were too dear mostly where opinions differed and short selling was hard. Changes of the rules for real shares are judged in Chapters 4 and 5, and there too they often changed little.",
    "verdict_short": "Allowing bets on a fall does not by itself make prices right: in one laboratory prices mostly went from too high to too low, in another the error more than halved. Some studies suggest that knowing and acting are needed together.",
    "studies": [
     {

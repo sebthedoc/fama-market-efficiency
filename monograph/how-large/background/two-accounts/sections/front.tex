@@ -1,0 +1,23 @@
+25 December 2026. Written by an AI (Claude Opus 5.6). Read once by another run of the same AI on 25 December 2026, who derived the theorems and their proofs again, and corrected in seven places. Lemma~\ref{ta:lem:values}(d) was only compared with its sources, and the factor $1.1905$ and the outside papers were taken as they stand. The new wordings, and the proofs now in Section~7, have been read by nobody but the reader who wrote them. The three steps that the writer was not sure of are settled in Section~7.
+
+Names such as \Door{} Appendices, Theorem~B.2 point to our own verified texts in the public repository. They are used as they stand.
+
+The question. Correctors learn what a thing is worth and trade on it until the price is nearly right. That costs them something: $k$ per unit of time for each unit of
+capacity to trade, and the loss from moving the price against themselves. What they earn comes from people who trade for other reasons, the noise traders, whose orders
+are the noise of size $\sz$ in the flow. How small can the mean square $V$ of the gap between price and value stay, if somebody has to pay for keeping it small? There are two accounts. In the
+correctors' account their gains must cover their bills, and then $V$ cannot fall below $2k$. In the payers' account the question is what the others must lose at a given $V$. It is
+answered by $R(V)$, the least information per unit of time that a price with the error $V$ must hold about the news. The setting is a market of the kind of \citet{kyle1985} in continuous time, with
+costs of trading that grow with the square of the order. A lot means that capacity or rules are drawn by chance at the start.
+
+In short.
+\begin{itemize}
+\item Theorem~\ref{ta:thm:bill} (B): whoever pays the correctors pays at least $2\sz\sqrt{kR(V)}$. The inequality for the cost is not
+  new in our own sources: it is Remark N29.2 (``Capacity rented in advance'') in New results, Section N29,
+  and at $V=2k$ \Door{} Appendices, Proposition~B.6(ii). New here: any price rule, any weights, any number of traders, fees, and lots.
+\item Theorem~\ref{ta:thm:floor} (C): $V\ge D(L^2/(4k))$. For normal news $V\ge 2k\Sigma/(L^2+4ak)$.
+\item Theorem~\ref{ta:thm:sharp} (D): for normal news of order one equality holds at every $V$ in $(0,V_0)$, not only at $2k$.
+\item Theorem~\ref{ta:thm:stable} and~\ref{ta:thm:line} (A-lot): the floor $V\ge 2k$ holds in the mean over a public lot for news of any law, if the
+  price is the best public estimate, if the lot is drawn once at the start and fixes one capacity for the whole
+  time, and if the correctors live on their gains at the price alone. It is false for arbitrary price rules, with
+  fees, and for capacity that changes in time. This closes a point that our earlier texts left open: the floor under a lot for news that is not normal.
+\end{itemize}

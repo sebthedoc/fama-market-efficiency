@@ -1,0 +1,105 @@
+\section{The floor \texorpdfstring{$2k$}{2k} under a lot, for news of any law (A-lot)}\label{ta:sec:lot}
+
+Let $\hat V(z)$ be the error of the observer of $dY=z\mu\,dt+dB$, $B$ independent of $N$, as in \Door{} Appendices, Lemma~B.1. It depends on the news and on $w$ only.
+
+\num{4}\begin{theorem}[telling by the gap is stable]\label{ta:thm:stable}
+Take any news with $0<V_0<\infty$, any weights, any rule with $X_2<\infty$ (foresight allowed), and let $p$ be the best public
+estimate. Let $X_{\mathrm h}=X-\E[X\mid F]$ be the hidden part of the order. For every $b>0$, with $v_b=\hat V(b/\sz)$,
+\begin{equation}\tag{4.1}\label{ta:eq:4.1}
+ \bigl|\,\|X_{\mathrm h}\|-b\sqrt{v_b}\,\bigr|\ \le\ \|X_{\mathrm h}-be\|.
+\end{equation}
+In words: the order $be$ has the norm $b\sqrt{v_b}$ when everybody plays it. A rule that differs from $b$ times its own error by little has nearly that norm.
+\end{theorem}
+
+\begin{proof}
+Put $d=X_{\mathrm h}-be$. Then $b\mu+d=X_{\mathrm h}+bp$. All statements are first for one $h$ with mass under $-dw$. Let $I_0=I(N;Y_0\text{ up to }h)$, where $dY_0=b\mu\,dt+\sz\,dB$. For $g>0$ let $I_0(g)$
+be the information of the observer of $\sqrt g\,b\mu\,dt+\sz\,dB$. As a function of $g$ it is concave with $I_0(0)=0$ (Guo, Shamai and Verd\'u \citeyear{guoshamaiverdu2005}: its derivative is half the
+error of the estimate from the whole path, which does not increase). So
+\begin{equation}\tag{4.2}\label{ta:eq:4.2}
+ I_0(1/l)\le I_0/l\quad\text{and}\quad I_0(l)\ge lI_0\qquad\text{for }0<l<1.
+\end{equation}
+Let $I=I(\xi;Q\text{ up to }h\mid D)$. By Lemma~\ref{ta:lem:kzz}, $I=(1/(2\sz^2))\,\E\int_0^hX_{\mathrm h}^2\,dt$. Let $Z'$ be a Brownian motion independent of all else, and $0<l<1$.
+
+\emph{First half:} $I\le I_0/l+(1/(2\sz^2(1-l)))\,\E\int_0^hd^2\,dt$. Split the noise: $Z_1=\sqrt l\,Z+\sqrt{1-l}\,Z'$, $Z_2=\sqrt{1-l}\,Z-\sqrt l\,Z'$. These are independent Brownian
+motions, independent of $(\xi,D)$, and $Z=\sqrt l\,Z_1+\sqrt{1-l}\,Z_2$. Let
+\[
+ dY_1=b\mu\,dt+\sz\sqrt l\,dZ_1,\qquad Q'=Q-Y_1,\quad dQ'=(X-b\mu)\,dt+\sz\sqrt{1-l}\,dZ_2.
+\]
+Then $I\le I(\xi;Q,Y_1\mid D)=I(\xi;Y_1\mid D)+I(\xi;Q'\mid D,Y_1)$, all up to $h$. The first term is $I(N;Y_1)=I_0(1/l)\le I_0/l$, since $Z_1$ is independent of $(\xi,D)$. For the second put
+$\eta=(D,Y_1\text{ up to }h)$. $Z_2$ is independent of $(\xi,\eta)$, and $X$ is a causal function of $\xi$, $D$ and $Q=Q'+Y_1$. So Lemma~\ref{ta:lem:kzz} applies. The drift is
+$X-b\mu=(\E[X\mid F]-bp)+d$, and the bracket is a causal function of $(\eta,Q')$. So the second term is at most $(1/(2\sz^2(1-l)))\,\E\int_0^hd^2\,dt$.
+
+\emph{Second half:} $I_0\le I/l+(1/(2\sz^2(1-l)))\,\E\int_0^hd^2\,dt$. From the record make $dY=dQ+(bp-\E[X\mid F])\,dt=(b\mu+d)\,dt+\sz\,dZ$. Let $dY_2=-\sqrt{l/(1-l)}\,d\,dt+\sz\,dZ'$. Then
+\[
+ W=\sqrt l\,Y+\sqrt{1-l}\,Y_2,\qquad dW=\sqrt l\,b\mu\,dt+\sz\,(\sqrt l\,dZ+\sqrt{1-l}\,dZ').
+\]
+The noise of $W$ is $\sz$ times a Brownian motion independent of $N$. So $I(N;W)=I_0(l)\ge lI_0$. And $W$ is a function of $(Q,D,Y_2)$, so
+$I(N;W)\le I(\xi;Q\mid D)+I(\xi;Y_2\mid D,Q)$. Given the whole of $(D,Q)$, the drift of $Y_2$ is a function of $\xi$ and these, and $Z'$ is independent of all of them. By Lemma~\ref{ta:lem:kzz} the last term is
+at most $(l/(1-l))(1/(2\sz^2))\,\E\int_0^hd^2\,dt$. Divide by $l$.
+
+Now integrate both halves over $-dw(h)$, with the same $l$ for all $h$, and use \eqref{ta:eq:0.1} and, by Duncan, $\int2\sz^2I_0\,(-dw(h))=b^2v_b$:
+\[
+ \|X_{\mathrm h}\|^2\le b^2v_b/l+\|d\|^2/(1-l),\qquad b^2v_b\le\|X_{\mathrm h}\|^2/l+\|d\|^2/(1-l).
+\]
+The least value of $A^2/l+B^2/(1-l)$ over $l$ is $(A+B)^2$. So $\|X_{\mathrm h}\|\le b\sqrt{v_b}+\|d\|$ and $b\sqrt{v_b}\le\|X_{\mathrm h}\|+\|d\|$.
+\end{proof}
+
+The core is a fact about channels: the square root of twice the information over white noise of unit strength moves by at most the norm of the change of the
+signal. I have not seen it stated. The proof is short enough that it may well be known, and it should be looked for (by topic) before anything is said about it.
+
+\num{5}\begin{theorem}[the supporting line, and the floor under a lot]\label{ta:thm:line}
+Let $2k<V_0$ and let $z^*$ be the root of $\hat V(z^*)=2k$. Put $T^*=\sz z^*$, the capacity of the competitive market. Let $p$ be the best public estimate.
+In all parts the correctors receive only their gain $m$ at the price: no fees and no subsidy, from the noise traders or from outside. Each outcome of a lot
+fixes one total capacity for the whole time.
+(i) For every rule with total capacity $T$, one number, the surplus $F=m-(\text{total bill})$ of all correctors satisfies
+\begin{equation}\tag{4.3}\label{ta:eq:4.3}
+ F\le(T^*/2)(V-2k),\qquad\text{for $V$ above, at and below $2k$.}
+\end{equation}
+(ii) Let the capacities and the rules be drawn at the start by a public lot, independent of $(N,Z)$, with any number of outcomes; the outcome belongs to the public record. If the bills are covered in
+the mean over the lot and time, then the mean of the error over the lot is at least $2k$.
+(iii) If $2k\ge V_0$, then under such a lot nobody trades and covers the bills, except that at $2k=V_0$ bills can be covered only with $V=V_0$. The error is $V_0$.
+(iv) The floor is attained for all news: the market of \Door{} Appendices, Theorem~B.2(ii) has $V=2k$ and $F=0$.
+(v) Long run. Let the mean surplus on $[0,H]$ over the lot be at least $-\varepsilon_H$, $\varepsilon_H\to0$, and let $T^*_H$, the $T^*$ for the mean on $[0,H]$, stay above a positive number. Then the lower limit of the mean error is at least $2k$.
+For stationary news with $2k$ below $\lim_{z\to0}$ of the long-run $\hat V(z)$ the condition on $T^*_H$ holds.
+\end{theorem}
+
+\begin{proof}
+(i) Let $b=T^*$, so $v_b=2k$. As $e$ is orthogonal to the record, $m=\langle X_{\mathrm h},e\rangle$, and $X_2\ge\|X_{\mathrm h}\|^2=:Y$. By \eqref{ta:eq:0.2} the bill is at least $Y/(2T)+kT\ge\sqrt{2kY}$. ($T=0$ means no order, and then $Y=0$.) So
+\begin{align*}
+ F-(b/2)(V-2k)&\le m-\sqrt{2kY}-bV/2+bk\\
+ &=-\|X_{\mathrm h}-be\|^2/(2b)+(\sqrt Y-b\sqrt{2k})^2/(2b)\ \le\ 0.
+\end{align*}
+The equation is seen by multiplying out: the first square gives $m-Y/(2b)-bV/2$, the second $Y/(2b)-\sqrt{2kY}+bk$. The last step is \eqref{ta:eq:4.1}. If $X_2$ is infinite, $F=-\infty$.
+(ii) Given the outcome $j$, all conditions hold, and the price is the best estimate given a record that contains $j$. $V_j\le V_0$, so the right side of \eqref{ta:eq:4.3} is bounded, and the mean of $F_j$ is defined.
+$0\le\E F_j\le(T^*/2)(\E V_j-2k)$. $T^*$ does not depend on $j$.
+(iii) $F_j\le T_j(V_j/2-k)$, as in \Door{} Appendices, Theorem~B.2(iii), and $V_j\le V_0\le2k$. So $F_j\le0$, and a mean of at least $0$ forces $F_j=0$ in almost every outcome: $T_j=0$, and then $V_j=V_0$, or $V_j=2k=V_0$.
+(v) By \eqref{ta:eq:4.3} with $w=1/H$ on $[0,H)$, $-\varepsilon_H\le(T^*_H/2)(V_H-2k)$. For stationary news the error of the observer who started at $0$ does not increase in time, so its mean on
+$[0,H]$ is at least its limit $\hat V(z)$, and $T^*_H\ge T^*_\infty>0$.
+\end{proof}
+
+For normal news of order one $T^*=c(2k)/(2k)$, and \eqref{ta:eq:4.3} is the line $W_k(V)\le c(2k)(V-2k)/(4k)$ of New results, Section N16.
+
+\num{5'}\begin{theorem}[a private lot]\label{ta:thm:private}
+Let the draw be made privately at the start, with entropy $h_1$ in nats, let $w(0)<\infty$, and let $p$ be the best public estimate, which does not know the
+draw. Let $2k<V_0$. If the bills are covered in the mean by the gains at the price alone, $V\ge2k-2w(0)h_1/z^{*2}$. For the mean on $[0,H]$ this is $2k-2h_1/(Hz_H^{*2})$, which tends to at least $2k$ if $z^*_H$ stays above a positive number.
+\end{theorem}
+
+\begin{proof}
+Let $p^j$ and $X^j$ be the best estimates of $\mu$ and $X$ for somebody who also knows the outcome $j$. By the chain rule for information and Lemma~\ref{ta:lem:kzz} (once with $j$ as part of $\xi$, once as part of $\eta$) $\E\int_0^h(X^j-\E[X\mid F])^2\,dt=2\sz^2I(j;F_h)
+\le2\sz^2h_1$, so $\|X^j-\E[X\mid F]\|^2\le2\sz^2w(0)h_1$ by \eqref{ta:eq:0.1}. Put $q=\|p^j-p\|$. The error with the draw made public is $V-q^2$. The revenue is $\langle X,\mu-p\rangle=\langle X,\mu-p^j\rangle+\langle X^j,p^j-p\rangle$, and in the last
+term $X^j$ may be replaced by $X^j-\E[X\mid F]$, since $p^j-p$ has mean zero given the record. So $0\le\text{mean }F\le(T^*/2)(V-q^2-2k)+\sz\sqrt{2w(0)h_1}\,q$. Take the largest value of the right side over $q$.
+\end{proof}
+
+(This is the unnumbered argument ``A private draw'' of New results, Section N16, with the error term kept.)
+
+The best estimate is needed for the lot. With an arbitrary price rule the floor in the mean over a lot is false. In the outcome $A$, of probability $\varepsilon$, let the price be $p=\E[\mu\mid F]+g$ with a constant
+$g$, $g^2>2k$, and let a trader order $-Tg$ with the capacity $T$. She earns $Tg^2-Tg^2/2-kT=T(g^2/2-k)$, as much as we like for large $T$, at an error of at most $V_0+g^2$. In the outcome $B$ a trader orders
+$z\sz$ times the gap, with a large $z$, for a finite bill and the error $\hat V(z)$. Choose $z$, then $\varepsilon$ small, then $T$ so large that the bills are covered in the mean. The mean error is at most $\hat V(z)+\varepsilon(V_0+g^2)$, as small as we like. The one who
+quotes pays for this. Without a lot the pointwise square protects the floor against foolish prices as well.
+
+For the payers a lot can make a difference. By Theorem~\ref{ta:thm:bill-lot} the least they lose is the convex hull, and for normal news of order one with $a>0$ it is below $2\sz\sqrt{kR(V)}$ for $V_0/2<V<V_0$.
+If $2k\le V_0/2$ no fee is needed for this: the lot is between no trade and the rule of Theorem~\ref{ta:thm:sharp}(iii) at $V_0/2$, with a timetable of signs that brings in just the bill.
+
+\emph{A check by numbers} ($\sigma=1$). Normal news with two hidden states, all constant linear orders on the two hidden errors: $112{,}500$ comparisons of
+$m\le\sqrt{X_2v_b}+(b/2)(V-v_b)$, which is what \eqref{ta:eq:4.1} gives after squaring. No violation; the least relative slack is $7\mathrm{e}{-8}$. One use of a scalar normal channel, $4{,}000$ pairs of discrete signals: the square roots of twice the
+information never differ by more than the norm of the difference (least slack $8\mathrm{e}{-5}$). A check, not a proof.

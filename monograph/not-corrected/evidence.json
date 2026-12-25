@@ -639,7 +639,7 @@
    "sentence": "More or cheaper informed trading can drive away those whose losses pay for it, or the last corrector, and the error then jumps; and where the value is never shown, a market can be without correctors for good.",
    "conditions": "Hidden errors; payers who choose once by the loss that they foresee; for the second part (Section 6.4.3) one corrector with a bill of fixed money; for the third (Section 6.4.4) correctors who fear risk and live on the price coming round.",
    "predicts": "Where informed trading grows, the uninformed lose more on each trade and trade less, while prices get better until the market is empty; cheaper informed trading can be followed by worse prices.",
-   "would_refute": "Uninformed people who do not leave when they lose, markets that empty although losses to the informed had not risen, or prices that get better all the way.",
+   "would_refute": "Uninformed trading that does not fall when its losses rise, markets that empty although losses to the informed had not risen, or prices that get better all the way.",
    "rivals": [
     {
      "name": "Adverse selection since Akerlof",
@@ -655,18 +655,18 @@
     }
    ],
    "verdict": "speaks against",
-   "verdict_text": "Against the use of the first two parts, and not a refutation, since they say what can happen. They need payers who leave when they lose. Practised day traders in Taiwan hardly did, and day traders as a group kept their share of all trading although they lost every year. This rests on one study, of a kind that we knew beforehand, and less than a third of what they lost arose before costs. Nor is it shown that these losses rose. We found no market shown to have closed because informed trading grew. The third part, on markets where the value is never shown, is untested.",
+   "verdict_text": "Against the use of the first two parts, and not a refutation, since they say what can happen. They need payers who leave when they lose. In Taiwan day traders who had lost gave up hardly more often than those who had won, and as a group they kept about a fifth of all trading although they lost after costs every year. This rests on one study, of a kind that we knew beforehand, and less than a third of what they lost arose before costs. Before costs they lost more in some years than in others, and whether trading answered to that the study does not ask. We found no market shown to have closed because informed trading grew. The third part, on markets where the value is never shown, is untested.",
    "studies": [
     {
      "key": "barber2020",
      "cite": "Barber and others (2020)",
      "sample": "All day traders in Taiwan, 1992-2006",
-     "finding": "Of day traders with 50 days of it or more who had day traded in the month before and had lost so far, 95.3 per cent did so again in the next twelve months, and of those who had won 96.4; this is counted anew each month. As a group day traders lost after costs in each of the 15 years, and yet they stayed at about 20 per cent of all trading from 1995 to 2006. They lost 0.07 per cent a day before costs and 0.24 after. More than three quarters gave up within two years, but others came.",
-     "where": "draft of 2017, pp. 1-2, 8 and 13",
+     "finding": "Of day traders with 50 days of it or more, in an average month 4.7 per cent of those who had lost so far stopped for at least a year, and 3.6 of those who had won. Those who had lost made 72 per cent of day trading. As a group day traders lost after costs in each of the 15 years, and yet they stayed at about 20 per cent of all trading from 1995 to 2006. They lost 0.07 per cent a day before costs and 0.24 after. More than three quarters gave up within two years, but others came.",
+     "where": "draft of 2017, pp. 1-2, 8, 13 and 15; Tables 1 and 2",
      "read": "part",
      "meets_conditions": "partly",
      "verdict": "speaks against",
-     "why": "We said beforehand that people who go on when they lose count against the use of this result. But most of what they lost was fees and tax, and that losses to others rose is not shown.",
+     "why": "We said beforehand that people who seldom stop when they lose count against the use of this result, and losers stopped hardly more often than winners. But most of what they lost was fees and tax.",
      "known_before": "yes",
      "open_address": "https://faculty.haas.berkeley.edu/odean/papers/day%20traders/day%20trading%20and%20learning%20110217.pdf",
      "in_table": true

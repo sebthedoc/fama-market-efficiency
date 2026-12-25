@@ -25,5 +25,59 @@
   "ground": "conditions",
   "condition": "The frozen file says that a change that does nothing speaks against an account \"only if the study shows that the other obstacle was absent\". The value was told to all, but whether they understood it is not shown. And bets on a fall did not do nothing: the distance from value was smaller in four of five designs, by little in two.",
   "where": "Table II, p. 1132; READING.md, point 10"
+ },
+ {
+  "result": "13.B",
+  "study": "greenwoodhanson2013",
+  "first": "speaks against",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"These times go with something measured apart\". The study is about one market, and good and bad times are not measured apart from prices for this figure. Changed by a rule made after the outcomes were known: against an account of others every condition must be met.",
+  "where": "working paper, pp. 22-23; READING.md, second look by a later rule"
+ },
+ {
+  "result": "13.B",
+  "study": "baronxiong2017",
+  "first": "speaks against",
+  "now": "cannot tell",
+  "ground": "test",
+  "condition": "The frozen words: \"No expected return below that of a safe claim\". With each spell counted once the figure is -18.0 per cent with t -1.99, and with 19 spells the usual border is about 2.10. Changed by a rule made after the outcomes were known: the strictest check of the study itself must still show the figure.",
+  "where": "Table V, p. 741, and p. 751; READING.md, second look by a later rule"
+ },
+ {
+  "result": "13.C",
+  "study": "lewislongstaffpetrasek2021",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"Gaps between like claims widen together, in the markets where the same dealers and funds trade\". This is one kind of claim, and the finding on the loss of capital rests on 29 bonds. Changed by a later reading, after the outcomes were known: results of ours use scarce capital too, so doubt does not help this account.",
+  "where": "printed article, pp. 994, 1000 and 1001; READING.md, what a later reading changed"
+ },
+ {
+  "result": "13.C",
+  "study": "manconimassayasuda2012",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen words: \"A loss that middlemen suffer in one market opens gaps in another that has no news\". The holders were funds whose clients left, and not dealers, and until October 2007 the main figure is not clear of chance (t 1.45 and 1.01). Changed by a later reading, after the outcomes were known: results of ours use scarce capital too, so doubt does not help this account.",
+  "where": "p. 25; Table 5, p. 46; READING.md, what a later reading changed"
+ },
+ {
+  "result": "13.F1",
+  "study": "ivkovickimmuravyev2025",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen file asks for errors that shrink \"when the value becomes easier to know, with no change in who can act\". By two measures trading in the same shares became cheaper as well. Changed by a later reading, after the outcomes were known: the account lies near our own view, so doubt does not help it.",
+  "where": "Table 5, p. 45; READ_IVKOVIC.md"
+ },
+ {
+  "result": "13.F1",
+  "study": "chenkellywu2020",
+  "first": "supports",
+  "now": "mixed",
+  "ground": "conditions",
+  "condition": "The frozen file asks for errors that shrink \"when the value becomes easier to know, with no change in who can act\". The study does not show whether trading or selling short became dearer when the analyst was lost, and where others acted no added error was left. Changed by a later reading, after the outcomes were known: the account lies near our own view, so doubt does not help it.",
+  "where": "Tables 2, 6 and 9, pp. 29, 36 and 42; READ_CHEN.md"
  }
 ]

@@ -1,0 +1,22 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+% The numbers of the statements are those of the source (1, 1', 2, ...), not numbers by section.
+\counterwithout{theorem}{section}
+\newcommand{\num}[1]{\renewcommand{\thetheorem}{#1}}
+\title{Two accounts for the least error\\[4pt]\large The payers' account, and the floor $2k$ under a lot}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.5}
+\begin{document}\maketitle
+\input{sections/front}
+\setcounter{section}{-1}
+\input{sections/s0_setting}
+\input{sections/s1_payers}
+\input{sections/s2_floor}
+\input{sections/s3_sharp}
+\input{sections/s4_lot}
+\input{sections/s5_others}
+\input{sections/s6_notshown}
+\input{sections/s7_settled}
+\bibliographystyle{plainnat}\bibliography{sources}
+\input{sections/labels}
+\end{document}

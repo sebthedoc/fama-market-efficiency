@@ -230,6 +230,16 @@ By the writer of the verdicts, 25 December 2026: points 1 to 4, in the reader's 
 - Section: the opening names the seventh result, and the full account stands in Section 6.3.5. In the paragraph on a few rivals, Huck and others now "leans against the use of our result, since three or more never held back". The verdict there is as before.
 - Count: speaks against 7, mixed 1, cannot tell 48. Together 56.
 
+## What a later reading changed (25 December 2026)
+
+A reader compared Barber and others 2020 with the draft of 2017. The verdict on 6.E and on the study stays "speaks against", so changes.json has no new line.
+
+- "Hardly did" leave was not true to a count made anew each month: 4.7 per cent of losers and 3.6 of winners stopped for at least a year. The point is now that losers leave hardly more often than winners.
+- Added, kind to us: larger losses made people quit sooner (p. 12).
+- Added, against us: those who had lost so far made 72 per cent of day trading (p. 15).
+- "Nor is it shown that these losses rose" is struck. Before costs the loss was larger in the three years after 2000 than in that year (Table 1), and the study does not ask what it did to trading.
+- What would speak against us is now printed in the frozen words.
+
 <!-- first and new verdicts, made by evidence.py from changes.json -->
 ## First verdict, new verdict and what decided
 

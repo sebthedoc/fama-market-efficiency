@@ -164,11 +164,11 @@ A table asks of Palm, Chinese A shares, the warrants, Royal Dutch and Shell, and
 
 ## What the evidence says
 
-None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. A price was once further off than the people who made it. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.
+None of our four results was put to a full test. Letting doubters sell short did not lower prices in two good tests. In one, two of three counts could not have seen a fall as small as we expect, and the third excludes any fall. The other excludes a large fall, but not one of a few per cent. In one laboratory prices were further off than the people who made them. On the other side, people do trade alike, and more shares for sale lowered prices in China. Our border for people who follow the price could not be tested, because the measures of how strongly people follow do not hold.
 
 | Result | What published studies say |
 |---|---|
-| Private mistakes cancel in a large crowd, a shared one stays | *Mixed.* People do trade alike, in large groups too. But a price was once further off than the people who made it, and markets of equals priced better than mixed ones. Nobody has varied the number of traders and measured their mistakes. |
+| Private mistakes cancel in a large crowd, a shared one stays | *Mixed.* People do trade alike, in large groups too. But in one laboratory prices were further off than the people who made them, and markets of equals priced better than mixed ones. Nobody has varied the number of traders and measured their mistakes. |
 | The border of the followers | *Mixed.* The algebra stands, but no study tests it. The strength of following has been measured only on the prices that ran or settled, once with a ceiling that spoiled the measure. A strong pull ended large bubbles, which we do not say. |
 | The size of the first push can decide, and the top needs no news | *Mixed.* That the size of the push decides is untested. Our remark that nothing seen from outside tells the markets apart does badly: how steeply a price has risen says something about whether it will crash. It can hold at most before the push. |
 | Few shares for sale, and doubters who cannot sell | *Mixed.* When doubters were let in to sell short, by a rule or by lot, prices did not fall. For us speaks China, where many more shares for sale lowered prices, most where trading was heavy. Shares were hardly ever shown to be scarce. |
@@ -203,7 +203,7 @@ The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `c
 
 ## What changed last
 
-Edition v53.3, 25 December 2026. Section 5.4.2 said as a fact that a rise brings in more followers. It now says that this is an assumption, which we tried to test and could not.
+Edition v53.5, 25 December 2026. A laboratory study in which prices did not follow the average mistake is told more exactly: what was drawn and judged, the figures for experienced traders, and where the difference may be chance.
 
 ## Background texts
 

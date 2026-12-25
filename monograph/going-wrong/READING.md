@@ -217,6 +217,14 @@ Not opened: the other changes listed in H, among them Bao and others, Bao and Ho
 ## Put in after the last look
 25 December 2026, in the reader's wording: points 1, 3, 4, 5 and 6, in evidence.json. The figures of Haruvy and Noussair were looked up in the article. The sentence on the first verdict of 5.B now stands in `verdict_text` only; the section still tells of the four markets and of the ceiling. Point 2 is for the owner of Chapter 5, of Chapter 14 and of *How investors err*, Section 9. Count: speaks against 7, mixed 8, in line with it 6, cannot tell 28.
 
+## What a later reading changed (25 December 2026)
+
+A reader compared Camerer (1987) with the article. The study still speaks against 5.A, and 5.A stays mixed, so changes.json has no new line.
+
+- Added: the figures for experienced traders, and the price in money, which was on average too high in both kinds of sample.
+- Added: for beginners and the second kind of sample the difference between people and price is not clear of chance (p. 993). The sentence that the price erred "by three times as much" is struck.
+- Struck: that both were close to right in the other two kinds of sample. That is the author's view.
+
 <!-- first and new verdicts, made by evidence.py from changes.json -->
 ## First verdict, new verdict and what decided
 

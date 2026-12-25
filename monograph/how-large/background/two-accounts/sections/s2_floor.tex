@@ -1,0 +1,38 @@
+\section{The floor from what the payers bear (C)}\label{ta:sec:floor}
+
+\num{2}\begin{theorem}\label{ta:thm:floor}
+Under the conditions of Theorem~\ref{ta:thm:bill}, (P1) and (P2), let the noise traders lose at most $L\sz$ per unit of time. Then
+\[
+ R_w(V)\le L^2/(4k),\qquad\text{so}\qquad V\ge D_w(L^2/(4k)).
+\]
+In the long run the same holds with $R_\infty$. For normal news of order one $V\ge2k\Sigma/(L^2+4ak)$, and for $a=0$
+$V\ge2k\Sigma/L^2$. For one normal fact and the discount rate $r$, $V\ge V_0\exp(-L^2/(2kr))$. For a fact with entropy $h_0$ the floor is
+zero as soon as $L^2\ge4kw(0)h_0$.
+With given total capacity $T$: $R_w(V)\le T(L\sz-kT)/\sz^2$.
+\end{theorem}
+
+\begin{proof}
+$2\sz\sqrt{kR_w(V)}\le\Lambda\le L\sz$. For normal news $(\Sigma/V-2a)/2\le L^2/(4k)$. The rest is Lemma~\ref{ta:lem:values}.
+\end{proof}
+
+\num{2'}\begin{theorem}[all pay through the price]\label{ta:thm:price}
+Let $p$ be the best public estimate, let no fees be paid, and let each corrector cover her bills. Then
+(i) $V\ge\max\{2k,D_w(L^2/(4k))\}$.
+(ii) In the long run with (N1), (N2), $p$ as above and $V<V_0$: the loss is $m\le c(V)=\sz\sqrt{\Sigma-2aV}$ (\WV, Theorem~3.1), so
+\begin{equation}\tag{2.1}\label{ta:eq:2.1}
+ 4kR_\infty(V)\le\Sigma-2aV.
+\end{equation}
+(iii) For normal news of order one \eqref{ta:eq:2.1} is $V\ge2k$. So for this news the payers' account and the ceiling on their loss together return
+the correctors' floor, with nothing lost.
+(iv) For normal news of order one the second term in (i) is the larger one if and only if $L^2<\Sigma-4ak$, that is, if the payers bear less than
+what they lose at the error $2k$ when the price takes all it can, $c(2k)/\sz$.
+(v) For news of the class in the paragraph after Lemma~\ref{ta:lem:values}, \eqref{ta:eq:2.1} is in general weaker than $V\ge2k$.
+\end{theorem}
+
+\begin{proof}
+(i) is \Door{} Appendices, Theorem~B.2(iii) with Theorem~\ref{ta:thm:floor}. (ii) $2\sz\sqrt{kR}\le m\le c(V)$. (iii) $R=(\Sigma-2aV)/(2V)$, so \eqref{ta:eq:2.1} reads $(\Sigma-2aV)(2k/V-1)\le0$.
+(iv) $2k\Sigma/(L^2+4ak)>2k$. (v) There $R_\infty(V)\le(\Sigma-2aV)/(2V)$, and where this is strict \eqref{ta:eq:2.1} allows some $V<2k$.
+\end{proof}
+
+So for general news neither account contains the other. The correctors' account uses the square of the error at each moment, the payers'
+account uses information only. For news that is cheap to tell the second says little.

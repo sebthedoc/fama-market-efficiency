@@ -10,7 +10,7 @@
    "place": "7.3.12",
    "sentence": "If the cost of correcting changes by a factor, the typical error changes by a power of that factor, which over all our models lies between 0 and 1.",
    "conditions": "The whole cost of the kind that changed is known, and the error is a distance from a worth that is seen at the same time or later.",
-   "predicts": "A charge for each trade: a power of 1 where many know the gap, and one third where few know something hidden. A yearly cost with free entry: one half.",
+   "predicts": "A charge for each trade: a power of 1 where many know the gap, and one third where few know something hidden. A yearly cost of knowing, with free entry: one half.",
    "would_refute": "A power clearly below 0 or clearly above 1. Fewer than four episodes that can be read also count as a failure.",
    "rivals": [
     {

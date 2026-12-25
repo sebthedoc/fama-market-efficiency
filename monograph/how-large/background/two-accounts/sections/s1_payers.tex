@@ -1,0 +1,72 @@
+\section{The payers' account (B)}\label{ta:sec:payers}
+
+\num{1}\begin{theorem}\label{ta:thm:bill}
+Let the capacities $T_i$ be numbers, hired for the whole time and not drawn by lot. Take any news with
+$0<V_0<\infty$, any number of traders, any strategies as in Section~0, any price rule, any weights. Let $V$ be the
+error of the price. Then
+\begin{equation}\tag{1.1}\label{ta:eq:1.1}
+ \text{total bill}\ \ge\ kT+(\sz^2/T)R_w(V)\ \ge\ 2\sz\sqrt{kR_w(V)}.
+\end{equation}
+The second is an equality only for $T=\sz\sqrt{R_w(V)/k}$. Let further
+\begin{enumerate}
+\item[(P1)] the receipts of all correctors together, trading gains and fees, cover their total bill in the mean, and
+\item[(P2)] these receipts are at most the loss $\Lambda$ of the noise traders (nobody else pays in).
+\end{enumerate}
+Then $\Lambda\ge kT+(\sz^2/T)R_w(V)\ge 2\sz\sqrt{kR_w(V)}$.
+In the long run: if (P1) and (P2) hold on $[0,H]$ up to $o(1)$ and $\limsup V_H\le V$, then the lower limit of the mean loss is at least
+$2\sz\sqrt{kR_\infty(V)}$, and at least $kT+\sz^2R_\infty(V)/T$.
+\end{theorem}
+
+\begin{proof}
+The record $F$ is a record of the class. If nobody foresees, $X$ is a causal function of ($N$ up to $t$, $U$, $D$, past flow), so
+$F_t$ is a function of $N$ up to $t$ and of $(U,D,Z)$, which is independent of $N$. Hence $F_t$ and $N$ are independent given $N$ up to $t$. The
+price is one estimate from $F$. So $\iota_w(F)\ge R_w(V)$. By Lemma~\ref{ta:lem:kzz} with $\eta=D$, for every $h$ with mass under $-dw$,
+\[
+ I(N;F_h)=I(N;Q\text{ up to }h\mid D)\le I(\xi;Q\text{ up to }h\mid D)\le(1/(2\sz^2))\,\E\int_0^hX^2\,dt.
+\]
+Integrate over $-dw(h)$ and use \eqref{ta:eq:0.1}: $X_2\ge2\sz^2R_w(V)$. Put this into \eqref{ta:eq:0.2}. The second step is $y+z\ge2\sqrt{yz}$. With (P1) and
+(P2) $\Lambda\ge$ receipts $\ge$ bill. For the long run use this with $w=1/H$ on $[0,H)$: for each $\varepsilon>0$ and large $H$,
+$V_H\le V+\varepsilon$, so $R_H(V_H)\ge R_H(V+\varepsilon)$. Take the lower limit, then $\varepsilon\to0$.
+\end{proof}
+
+\emph{Remarks.}
+\begin{enumerate}
+\item On (P2). With $p$ the best public estimate the trading gain $\langle X,e\rangle$ is exactly what the noise traders lose by the price
+   (proof of \emph{When correction stops}, Theorem~2.1), and whoever quotes breaks even. Then (P2) says only that fees come from the noise traders. With
+   another price rule the one who quotes may lose too. That loss is then part of $\Lambda$, or (P2) fails. A subsidy from outside breaks (P2),
+   and then only \eqref{ta:eq:1.1} is left.
+\item It is enough that the correctors cover their bills together. One may live on another.
+\item The error in Theorem~\ref{ta:thm:bill} may be below $2k$. Fees make this possible. See Theorem~\ref{ta:thm:sharp}(ii).
+\end{enumerate}
+
+\num{1'}\begin{theorem}[with a lot]\label{ta:thm:bill-lot}
+Let the capacities and any rules be drawn by a lot, public or private, independent of $(N,Z)$. Let the
+mean of the error over the lot be $V$ and the mean of the bill be finite. Then the mean bill is at least $2\sz\sqrt k\,g_w(V)$, where $g_w$ is the largest convex
+function below $\sqrt{R_w}$. So under (P1) and (P2) in the mean the payers lose at least this.
+\end{theorem}
+
+\begin{proof}
+Give the outcome $j$ of the lot to an observer. Given $j$, the draws, $N$ and $Z$ are independent as before, so Theorem~\ref{ta:thm:bill} holds for him, with his
+own error $V_j$: the bill given $j$ is at least $2\sz\sqrt{kR_w(V_j)}$. ($V_j$ is the error of the same price given $j$, and the price is one
+estimate from the record.) The mean of $V_j$ is $V$. Use $g_w\le\sqrt{R_w}$ and Jensen's inequality.
+\end{proof}
+
+For normal news of order one in the long run $\sqrt R=\sqrt{(\Sigma/V-2a)/2}$. For $a=0$ it is convex, and a lot changes nothing. For $a>0$
+it is convex only for small $V$, and the tangent from the point $(V_0,0)$ touches at $V_0/2$. So
+\[
+ g(V)=\sqrt{(\Sigma/V-2a)/2}\ \text{ for }V\le V_0/2,\qquad g(V)=2\sqrt a\,(1-V/V_0)\ \text{ for }V_0/2\le V\le V_0.
+\]
+(With $v=V/V_0$, $\sqrt R=\sqrt a\sqrt{1/v-1}$. Tangent: $1/v-1=(1-v)/(2v^2)$, so $v=1/2$. The second derivative of $\sqrt{1/v-1}$ has the sign of $3-4v$, so the curve is convex on $(0,1/2]$.) The value on the
+line is reached by a public lot between no trade at all and the rule of Theorem~\ref{ta:thm:sharp} at $V_0/2$. So ``not by lot'' is needed in Theorem~\ref{ta:thm:bill}
+exactly for $V_0/2<V<V_0$, for this news. The lower bound for each $H$ follows from Lemma~\ref{ta:lem:values}(a), stationary start.
+
+\emph{What each condition does.}
+\begin{itemize}
+\item Hired for good. If capacity can be had at the moment of use, no such bound holds. Normal news of order one: orders $\beta e/\sqrt\theta$ in a share $\theta$ of the
+  time, in ever shorter turns, give in the limit the error of the order $\beta e$, by averaging in $dV/dt=\Sigma-2aV-\beta_t^2V^2/\sz^2$. The trading cost is $\beta^2V/(2T)$ and the
+  rent $kT\theta$. With $\theta=1/T^2$ and $T\to\infty$ the bill tends to $0$ at any error $V>0$.
+\item (N1). If the traders know the noise ahead, no such bound holds. Let them know the increment $\zeta$ of $\sz Z$ over the next interval of length $\delta$. They
+  can choose a constant order with $|x\delta|\le\varepsilon$ so that $x\delta+\zeta$ is, up to multiples of $\varepsilon$, any number in $[0,\varepsilon)$. This tells
+  a number to any precision at the cost of an effort of at most $\varepsilon^2/\delta^2$ per unit of time, and $\varepsilon$ may be as small as we like.
+\item The record is the flow. If the correctors can publish what they know, $R(V)$ nats need no orders.
+\end{itemize}

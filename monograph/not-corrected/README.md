@@ -271,7 +271,7 @@ The text is [why-correction-fails.pdf](why-correction-fails.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.3, 25 December 2026. A forecast of ours could not be tested by its own rules, and the nearest cases speak against it: that the yearly bill of betting against an error tells how long the error must last. Twin shares and most of the American carve-outs that we could judge closed much sooner (Section 6.7).
+Edition v53.5, 25 December 2026. What day traders in Taiwan did is told more exactly (Sections 6.4.2, 6.6 and 6.7). Those who had lost gave up hardly more often than those who had won, which counts against using our result on correction that drives away its payers. Larger losses did make people quit sooner. What the day traders lost before costs went up and down from year to year, and the study does not ask whether their trading followed it.
 
 ## Background texts
 
