@@ -2,7 +2,7 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5280 items, 8034 records.
+5286 items, 8056 records.
 
 | State | Items |
 |---|---:|
@@ -10,7 +10,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | withdrawn | 15 |
 | not found in the published text | 713 |
 | repaired, wording only | 91 |
-| repaired, not read again | 5 |
+| repaired, not read again | 11 |
 | partial | 111 |
 | repair | 15 |
 | failed | 6 |
@@ -917,8 +917,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | Item | What | Kind | Last verified | By | Verdict | Records |
 |---|---|---|---|---|---|---:|
+| `door/entrance-changes-v44` | Ten changes to the entrance text for v44.0, read against the text around them and the sections they rest on | source-check | 2026-12-25 12:31 | claude-opus-5-6 | pass-with-changes | 1 |
 | `le:num` | The simulation at 1 - beta = 1e-4 | source-check | 2026-12-25 12:25 | claude-sonnet-5-6 | pass | 2 |
 | `op:cor:two` | Law II by a bet on a normal law | source-check | 2026-12-25 12:25 | claude-sonnet-5-6 | pass | 2 |
+| `review/r1-gaps/source-facts` | The same thing at two prices: closing comparison | source-check | 2026-12-25 12:51 | claude-opus-5-6 | pass-with-changes | 5 |
+| `review/r2-moves/source-facts` | Prices that move without a reason: closing comparison | source-check | 2026-12-25 12:45 | claude-opus-5-6 | pass-with-changes | 6 |
+| `review/r3-trading/source-facts` | What trading does to a price: closing comparison | source-check | 2026-12-25 12:47 | claude-opus-5-6 | pass-with-changes | 7 |
+| `review/r8-money/source-facts` | Whose money corrects a price?: closing comparison | source-check | 2026-12-25 13:03 | claude-opus-5-6 | pass-with-changes | 1 |
+| `review/r9-markets/source-facts` | Markets side by side: closing comparison | source-check | 2026-12-25 13:04 | claude-sonnet-5-6 | pass-with-changes | 1 |
 | `s1/quadratic-scores-paragraph` | Quadratic scores of the state | source-check | 2026-12-25 12:25 | claude-sonnet-5-6 | pass | 2 |
 | `vt:st:24` | Certificate 8.24, limited version | own-derivation | 2026-12-24 19:12 | not recorded | pass-with-changes | 9 |
 | `vt:st:25` | Certificate 8.25 with written reduction | own-derivation | 2026-12-24 19:12 | not recorded | pass-with-changes | 7 |
@@ -2452,6 +2458,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `door/ch11_answers` | door/ch11_answers: changed sentences read once (v42.0) | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 10 |
 | `door/coldread` | door/coldread: changed sentences read once (v42.0) | proof-read | 2026-12-25 13:07 | claude-opus-5-6 | pass | 13 |
 | `door/crystal` | Door, front page key and authorship statement: changes read again | proof-read | 2026-12-25 07:54 | claude-opus-5-6 | pass | 2 |
+| `door/entrance-changes-v44/4a` | Change 4a of the entrance text for v44.0: the strength of following | source-check | 2026-12-25 12:41 | claude-opus-5-6 | pass | 1 |
 | `door/facts-not-reopened` | Door: the sources that an earlier reader did not open | source-check | 2026-12-25 13:07 | claude-opus-5-6 | pass | 3 |
 | `door/numbers` | Door: sums in numbers.py, Table 1, worth curve, page counts: changes read again | numbers | 2026-12-25 00:51 | claude-opus-5-6 | pass | 2 |
 | `door/places-rest` | Door, other chapters and pointers to the appendix | source-check | 2026-12-25 07:45 | claude-opus-5-6 | pass | 1 |
@@ -4009,20 +4016,19 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `resolve-F1-F3/3a-3b` | Resolution F1-F3, 3a and 3b: entropy balance and the bound m at least m* for Poisson births | proof-read | 2026-12-20 02:10 | not recorded | pass | 1 |
 | `resolve-F1-F3/3c` | Open problems: Poisson is not the worst case | proof-read | 2026-12-25 12:22 | claude-opus-5-6 | pass | 3 |
 | `resolve-F1-F3/4a` | Resolution F1-F3, 4a: hypotheses with positive epsilon imply E1 fails | proof-read | 2026-12-20 02:10 | not recorded | pass | 1 |
-| `review/r1-gaps/source-facts` | Statements that something was not found, brought into line with a check of the searches: changes compared | source-check | 2026-12-25 12:15 | claude-opus-5-6 | pass | 3 |
 | `review/r1-gaps/theory-section` | Review of gaps between like claims: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
-| `review/r2-moves/source-facts` | Changed rows in the list of sources compared | source-check | 2026-12-25 12:19 | claude-opus-5-6 | pass | 4 |
+| `review/r10-learn/source-facts` | Do markets learn: closing comparison | source-check | 2026-12-25 12:54 | claude-opus-5-6 | pass | 2 |
+| `review/r10-learn/theory-section` | Section 9 of r10-learn: independent look at the changes of 25 December | source-check | 2026-12-25 12:59 | claude-sonnet-5-6 | pass | 1 |
 | `review/r2-moves/theory-section` | Review of moves without a reason: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
-| `review/r3-trading/source-facts` | Abstract, opening and list of sources of the review of trading | source-check | 2026-12-25 12:19 | claude-opus-5-6 | pass | 5 |
 | `review/r3-trading/theory-section` | Review of trading and price moves: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
-| `review/r4-absurd/source-facts` | Absurd prices: four sentences on Arif and Sul compared with the draft | source-check | 2026-12-25 12:19 | claude-opus-5-6 | pass | 4 |
-| `review/r4-absurd/theory-section` | Review of absurd prices: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
-| `review/r5-risk/source-facts` | Changed rows in the list of sources compared | source-check | 2026-12-25 12:19 | claude-opus-5-6 | pass | 4 |
+| `review/r4-absurd/source-facts` | Absurd prices: closing comparison | source-check | 2026-12-25 12:48 | claude-opus-5-6 | pass | 6 |
+| `review/r4-absurd/theory-section` | Section 9 of r4-absurd: independent look at the changes of 25 December | source-check | 2026-12-25 12:59 | claude-sonnet-5-6 | pass | 3 |
+| `review/r5-risk/source-facts` | Pay for risk, or a mistake?: closing comparison | source-check | 2026-12-25 12:49 | claude-sonnet-5-6 | pass | 5 |
 | `review/r5-risk/theory-section` | Review of pay for risk against mistakes: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
-| `review/r6-mistakes/source-facts` | Changed rows in the list of sources compared | source-check | 2026-12-25 12:19 | claude-opus-5-6 | pass | 4 |
-| `review/r6-mistakes/theory-section` | Review of investors' mistakes: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
-| `review/r7-stories/source-facts` | Statements that something was not found, brought into line with a check of the searches: changes compared | source-check | 2026-12-25 12:15 | claude-opus-5-6 | pass | 3 |
-| `review/r7-stories/theory-section` | Review of stories that spread: the section on our own theory against the works it cites | source-check | 2026-12-25 12:07 | claude-opus-5-6 | pass | 2 |
+| `review/r6-mistakes/source-facts` | How investors err: the changes after the full readings compared | source-check | 2026-12-25 12:48 | claude-opus-5-6 | pass | 5 |
+| `review/r6-mistakes/theory-section` | Section 9 of r6-mistakes: independent look at the changes of 25 December | source-check | 2026-12-25 12:59 | claude-sonnet-5-6 | pass | 3 |
+| `review/r7-stories/source-facts` | How a story moves a price: closing comparison | source-check | 2026-12-25 12:43 | claude-opus-5-6 | pass | 5 |
+| `review/r7-stories/theory-section` | Section 9 of r7-stories: independent look at the changes of 25 December | source-check | 2026-12-25 12:59 | claude-sonnet-5-6 | pass | 3 |
 | `rg:def` | Region: definition | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
 | `rg:lem:burst` | Region lemma on bursts (key step) | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
 | `rg:lem:coin` | Region lemma on coins | proof-read | 2026-12-24 22:26 | claude-opus-5-6 | pass | 1 |
