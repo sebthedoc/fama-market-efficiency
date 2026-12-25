@@ -29,8 +29,8 @@ Theorem C:
      `∫ ω, ‖Z ω - Z_hat ω‖ ^ 2 ∂μ ≤ ∫ ω, ‖Z ω - Z_tilde ω‖ ^ 2 ∂μ`
      under orthogonality of the estimation error `Z - Z_hat` and `Z_hat - Z_tilde`.
    - Scalar conditional-expectation orthogonality and MMSE optimality via
-     Mathlib's `MeasureTheory.condExp` (`μ[Z | m₀]`), plus finite-dimensional
-     vector corollary for the Kushner–Stratonovich conditional mean vs. any
+     Mathlib's `MeasureTheory.condExp` (`μ[Z | m₀]`), stated here for scalars only,
+     for the Kushner–Stratonovich conditional mean vs. any
      `m₀`-measurable suboptimal filter (e.g. fixed-gain `Z_tilde_fg`).
    - Exact monotone chaining to Theorem C's Foster–Lyapunov stationary bound:
      `E[‖Z - Z_hat_KS‖²] ≤ E[‖Z - Z_tilde_fg‖²] ≤ V_stat_lyap`.

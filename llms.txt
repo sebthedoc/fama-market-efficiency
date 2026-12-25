@@ -1,6 +1,14 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v44.0`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`, that of `v42.2` `10.5281/zenodo.25626102`, that of `v43.0` `10.5281/zenodo.25626873`, that of `v44.0` `10.5281/zenodo.25627623`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v45.0`, 25 December 2026; start with `how-wrong/`. Behind it stand 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`, that of `v42.0` `10.5281/zenodo.25623323`, that of `v42.1` `10.5281/zenodo.25625418`, that of `v42.2` `10.5281/zenodo.25626102`, that of `v43.0` `10.5281/zenodo.25626873`, that of `v44.0` `10.5281/zenodo.25627623`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## New and corrected in v45.0
+
+- New: three more reviews in `what-others-have-found/`, which now holds ten, 229 pages. `what-others-have-found/README.md` leads from 28 questions to the review and the section that answer them. As with the first seven, credit a finding to the work that the review cites, not to this project. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. Written and checked by AI.
+- `what-others-have-found/whose-money-corrects-a-price-v45.0.pdf`: "Whose money corrects a price?", 23 pages.
+- `what-others-have-found/markets-side-by-side-v45.0.pdf`: "Markets side by side", 24 pages.
+- `what-others-have-found/do-markets-learn-v45.0.pdf`: "Do markets learn?", 19 pages.
+- Numerical results 5.154 and 5.156 of the book were false as printed up to `v44.0`: the mean state starts from minus the cosine that was printed. The figures in the table are unchanged. No theorem rests on them.
 
 ## New and corrected in v44.0
 
@@ -93,7 +101,7 @@
 ## Where files are
 
 - `monograph/src/`, `monograph/front/`, `monograph/build.py` the source; `monograph/the-price-of-being-right-v41.0.pdf` the complete book; `monograph/parts/` the nine parts.
-- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`, `RELEASE_NOTES_v42.2.md`, `RELEASE_NOTES_v43.0.md`, `RELEASE_NOTES_v44.0.md`.
+- `claims_v410.json`, `LEAN_PROSE_BRIDGE.md`, `CHANGELOG.md`, `RELEASE_NOTES_v41.0.md`, `claims_v411.json`, `RELEASE_NOTES_v41.1.md`, `claims_v412.json`, `RELEASE_NOTES_v41.2.md`, `RELEASE_NOTES_v42.0.md`, `RELEASE_NOTES_v42.1.md`, `RELEASE_NOTES_v42.2.md`, `RELEASE_NOTES_v43.0.md`, `RELEASE_NOTES_v44.0.md`, `RELEASE_NOTES_v45.0.md`.
 - `lean/` the Lean tree (`modules/`, `cited/`, `v380_cores/`, `v390_cores/`, `v400_cores/`, `v410_cores/`).
 - `verification/generators/` programs and saved outputs; `v410_*` for the sections new in v41.0, `v411_*` and `v412_*` for the core text and the new results.
 

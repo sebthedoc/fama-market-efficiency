@@ -1,0 +1,41 @@
+\section{How much money stands ready, and can it be measured?}\label{sec:amount}
+A fund has 10 million dollars of its own. To hold a share it must put up one fifth of its price from its own money and may borrow the rest. It can then carry 50 million of the share. To buy one share and sell another short, with one fifth on each side, it can carry 25 million of each. (\emph{Selling short} means borrowing a share, selling it, and buying it back later to return it.) The fund's reach is set by two numbers, its own wealth and the fraction asked for, and neither of them is the size of the gap.
+
+\subsection*{The simplest formula}
+Let $W$ be the arbitrageur's own wealth, $x_i$ the value of the position in asset $i$ and $m_i$ the \emph{margin}, the fraction of that position that must come from the arbitrageur's wealth. Then
+\begin{equation}
+\sum_i m_i\,|x_i|\le W,\label{eq:margin}
+\end{equation}
+so for one asset $K=W/m$. This is the borrowing limit in the survey of \citet{gv2010}, which sets four costs side by side in one model: risk, the cost of selling short, limits on borrowing and limits on raising more capital from others. By \eqref{eq:margin}, $K$ moves with losses (which lower $W$) and with lenders' caution (which raises $m$). In the accounts of \emph{liquidity spirals} surveyed by \citet{bo2013}, both can move against the arbitrageur at once: a fall in price cuts wealth and forces sales, which lower the price further; and a more volatile market raises margins.
+
+In these accounts more $K$ makes a gap smaller. They do not agree on what it does to the gap's life. Where capital is scarce after a loss, gaps close as it returns (Section~\ref{sec:clients}). In \citet{kondor2009}, where the gap ends at a date nobody knows, more capital makes the gap smaller and longer lived. In a related model, more wealth of arbitrageurs can raise the reward they get for bearing some risks even as the reward per unit of risk falls \citep{kv2019}.
+
+\subsection*{What has been measured}
+We did not find a study that reports $K$ for one named gap before the gap opens (searches in Section~\ref{sec:sources}). Researchers use stand-ins, and they are of different kinds (Table~\ref{tab:measures}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{3.5cm}L{4.6cm}L{5.1cm}@{}}\toprule
+Stand-in & Built from & Apart from prices?\\ \midrule
+Capital ratio of the large US dealers \citep{hkm2017} & market value of their shares, over that value plus their book debt & no: the dealers' own share prices enter \\
+Borrowing of broker-dealers \citep{aem2014} & assets and debts in the US flow of funds accounts, 1968 to 2009 & largely, though the accounts are marked to market; and it covers all their business and not one gap \\
+``Noise'' in US government bond yields \citep{hpw2013} & distance of single bond yields from a smooth curve & no: it is the gaps themselves, read as a sign of missing money \\
+Effective arbitrage capital of fund managers \citep{bvw2022} & fund holdings, through a model & partly: holdings are data, the step to capital is the model's \\
+Shares sold short, sorted by a strategy's signals \citep{hs2014} & short interest, share by share & partly: built from quantities sold short, for a whole strategy and not one gap \\
+Comovement of momentum shares \citep{loupolk2022} & how far the shares such a strategy trades move together & no: it is computed from returns \\
+Hedge fund positions in one named trade \citep{barthkahn2021} & filings to regulators & yes, for that trade, seen by the authorities and published later \\ \bottomrule
+\end{tabular}
+\caption{Stand-ins for correcting money.}\label{tab:measures}
+\end{table}
+
+The first two show how hard this is. \citet{hkm2017} find that shocks to the dealers' capital ratio help explain differences in average returns across shares, government and company bonds, derivatives, commodities and currencies, with a reward for this risk whose size, over 1970 to 2012, they cannot tell apart from one class to another. From 1990 on, taking one class at a time, it is clearly above zero in only two of the seven. \citet{aem2014} find that shocks to the borrowing of broker-dealers alone price portfolios of shares and bonds about as well as models built for the purpose. But one implies that dealers borrow more, relative to capital, in bad times, and the other that they borrow more in good times. \citet{hkm2017} themselves call the tension puzzling. The two differ in who is counted (the whole company that owns a dealer, or the dealing firm alone) and in whether capital is taken at market or at book value. \citet{hkm2017} test the second and find that it is unlikely to explain the disagreement; they think the first does. They also find that the borrowing measure does not carry over to options, credit default swaps and currencies, where its sign turns.
+
+\citet{hpw2013} use the gaps as the gauge. On normal days the typical distance (root mean square) of US government bond yields from a fitted curve was about 3.6 basis points (a basis point is one hundredth of a per cent). It passed 13 in the crash of 1987 and stayed above 15 for a long stretch after Lehman Brothers failed in 2008 (draft of 2012, data from 1987 to 2011). This is evidence that money and gaps move together across crises. It cannot say how large the money is.
+
+\citet{bvw2022} go furthest toward a number for one group. In their model, clients limit how far a manager may stray from a benchmark. From differences in how actively US funds are run, the authors infer in a worked calibration that constrained managers may stray by about 5 per cent from the weight of each industry, a limit clients would choose if they believed that between 20 and 40 per cent of managers had no skill.
+
+\citet{hs2014} come at it from the quantities. Arbitrageurs who bet against dear shares must sell them short, so the way short sales are spread over cheap and dear shares shows how much money follows a strategy. With US data from 1992 to 2010 they find that the capital in two well-known strategies (cheap against dear, and past winners against past losers) grew strongly, that it follows the strategy's past returns and risk, and that the strategies did poorly after more capital had gone in (draft of 2011). This is a measure of money for a kind of bet, taken from holdings.
+
+A review of the field \citep{haddadmuir2026} concludes that gaps between related prices show well that intermediaries matter for those gaps, but say little about how much they matter for the level of prices, and that the literature has no common model for both.
+
+\subsection*{How firm}
+It is firm that losses and tighter lending reduce what arbitrageurs can carry, and that measured gaps are widest when intermediaries are weakest. The amount is much less firm. In the works we read, none of the stand-ins says how many dollars stand ready against one particular wrong price before the price has moved.

@@ -464,7 +464,7 @@ theorem w5_student_t_causal_lb_gt_B_W5 :
 
 /-- Gaussian 1D mark-only `α = -α_{1p}` certified peak check:
     with rational upper bounds `s_v2 = 0.116383`, `|α̃| = 0.599`, `β̃ K = 1.28`,
-    `gaussNegAlphaPeak < 3.941 < 1 / B_W5`, so `1 / S_max^Gauss > B_W5`. -/
+    `gaussNegAlphaPeak < 3.9411 < 1 / B_W5`, so `1 / S_max^Gauss > B_W5`. -/
 theorem w5_gauss_neg_alpha_infeas_anchor :
     w5_B_rat < 1 / gaussNegAlphaPeak (116383 / 1000000) (599 / 1000) (128 / 100) := by
   unfold w5_B_rat gaussNegAlphaPeak

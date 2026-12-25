@@ -25,7 +25,7 @@ The work is written and checked by AI. No human referee has examined it so far, 
 
 > **Why we publish continuously.** Research now moves faster than articles that are written once and then closed. So this work is run like open source: the texts, the proofs, the programs and the record of checks are public, anybody can take part, and the text is corrected and extended all the time. Each numbered [release](https://github.com/sebthedoc/the-price-of-being-right/releases) is frozen, so it can be cited while the work goes on. [Why we think this is a good idea, and what it does not solve](https://sebthedoc.github.io/the-price-of-being-right/open-science.html)
 
-> Edition `v44.0` (25 December 2026), with seven reviews of published work and corrections to `v43.0` ([note](RELEASE_NOTES_v44.0.md)): a text of 72 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts) has corrections; the core text of 91 pages and the 222 pages of new results are as in `v43.0`. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> Edition `v45.0` (25 December 2026), with three more reviews of published work and corrections to `v44.0` ([note](RELEASE_NOTES_v45.0.md)): a text of 72 pages with 43 pages of appendices, the place to start, with eight companion works and a record. The book of 1317 pages (also in nine parts) has corrections; the core text of 91 pages and the 222 pages of new results are as in `v43.0`. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
 
@@ -76,8 +76,8 @@ reading, and they have no claims register. The 125 numbered statements of the tw
 [`how-wrong/claims_works.json`](how-wrong/claims_works.json). No human referee has examined any of them. Their sources and check scripts are in
 [`how-wrong/works/`](how-wrong/works/).
 
-What others have found. A shelf of its own, [`what-others-have-found/`](what-others-have-found/), new in `v44.0`, holds seven reviews of published work (163 pages). They have no new results of ours.
-Its first page leads from twenty questions, such as "Can the same thing have two prices?", to the review and the section that answer them. AI wrote and checked the reviews.
+What others have found. A shelf of its own, [`what-others-have-found/`](what-others-have-found/), holds ten reviews of published work (229 pages), three of them new in `v45.0`. They have no new results of ours.
+Its first page leads from 28 questions, such as "Can the same thing have two prices?", to the review and the section that answer them. AI wrote and checked the reviews.
 The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check.
 
 The proofs were written and checked by AI systems under the direction of the author, who is responsible for
@@ -98,8 +98,8 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
-- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,892,568 bytes)
-- **SHA-256:** `5bbe3bc0df74d8e01ecf8bd7f7a250b14b657dd73f36214f3af821989a8ce412` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,896,000 bytes)
+- **SHA-256:** `4502cc1c69bfbe0aa48ea0358599bc2021660aa9fa52d392f3c8e0a9af800e17` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
@@ -204,7 +204,7 @@ When execution capacity is rented at a constant level in a stationary Gaussian m
 Corrections to the public edition `v40.1`: no main theorem was false, one certificate is withdrawn. Several other sentences were wrong or incomplete; they are listed in [CHANGELOG.md](CHANGELOG.md). Numbers are those of v41.0; Certificates 8.23 to 8.25 were 5.23 to 5.25 in v40.1.
 
 - Withdrawn: the certificate that one nonlinear deviation of finite amplitude requires a sanction above the one calibrated on linear deviations (Certificate 8.101 in drafts of this edition). Its program combined the payoff of one deviation with the law of the audit record of another. Whether such a deviation exists is open.
-- Certificates 8.23 to 8.25 were stated in `v40.1` without written reductions. The reductions are now proved in an appendix of Part 8, and new programs carry the first two.
+- Certificates 8.23 to 8.25 (5.23 to 5.25 in `v40.1`) were stated in `v40.1` without written reductions. The reductions are now proved in an appendix of Part 8, and new programs carry the first two.
 - Certificate 8.23 shows that one nonlinear perturbation improves on one linear deviation with rounded parameters, not that linear deviations are never optimal.
 - Certificate 8.24 is a different, stronger statement. At v = 0.20, for every horizon of at least 100 and the sanction calibrated for that horizon on the order flow near the audit date, every stationary causal linear deviation that leaves the law of the order flow unchanged, other than the recommended strategy, has a negative net gain per unit of time. The ends of the horizon are not covered. The recalibration equations of the earlier programs were wrong and are replaced.
 - Certificate 8.25 holds for stationary linear deviations that leave the law of the order flow unchanged, not for all causal linear deviations.
@@ -273,8 +273,8 @@ cd lean && lake exe cache get && lake build
 | [`monograph/`](monograph/) | The `v41.0` PDF and its LaTeX source (`src/`). |
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
-| [`what-others-have-found/`](what-others-have-found/) | Seven reviews of published work, with a guide and their LaTeX sources. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v44.0`, with a copy of the complete book. |
+| [`what-others-have-found/`](what-others-have-found/) | Ten reviews of published work, with a guide and their LaTeX sources. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v45.0`, with a copy of the complete book. |
 
 ## How this was done
 

@@ -1100,7 +1100,7 @@ open (Remark~\ref{tz:rem:open}; compare
 \citealp{benes1971,georgioulindquist2013,masunzhou2017}). The excess
 over $F_c(k/3)$ is a lattice computation without an interval
 certificate; for $M=30$ and $M=40$ its sign rests on the extrapolation.
-No analytic mechanism is known, and the formal small-$a$ expansion has
+An exact criterion for the sign, if the long-run averages exist, is Proposition~\ref{ts:prop:crit}; the sign at $a=\tfrac14$ is not proved, and the formal small-$a$ expansion has
 the opposite sign. \tabularnewline
 \addlinespace
 \FrontCell Three Lean cores in \texttt{FamaV380}
@@ -1257,7 +1257,7 @@ Targeted sweep across chapters found no further unproved transfer of a
 stationary argument to time-varying coefficients. &
 \FrontCell A; 11-run lattice study N &
 \FrontCell Threshold excess over $F_c(k/3)$ remains an uncertified
-discrete-time lattice computation without an analytic mechanism for the
+discrete-time lattice computation (what is proved about the sign is in Section~\ref{ts:sec}), without a proof of the
 sign change between $a\to0$ and $a=\tfrac14$. The transfer sweep was
 regex-guided and targeted, not a full line-by-line re-proof of earlier
 chapters. \tabularnewline
@@ -1416,7 +1416,7 @@ continuity in $a$ or of uniqueness of the zero. Between $a=0.15$ and
 $0.19$ the sign depends on the step extrapolation (unextrapolated zeros
 $0.192$ at $h$ and $0.171$ at $h/2$). The pairs $(M,L)$ at
 $a=0.13,0.14,0.16,0.17$ are interpolated, not optimised; a better rule
-would lower $a_*$. One value of $k$. No analytic mechanism. \tabularnewline
+would lower $a_*$. One value of $k$ computed; a zero at one $k$ gives one at every $k$ by scaling (Proposition~\ref{ts:prop:scale}). An exact criterion and the sign in two limiting regimes are in Section~\ref{ts:sec}. \tabularnewline
 \addlinespace
 \FrontCell Two new Lean~4 cores (Section~\ref{lean:sec:v40}) &
 \FrontCell Kernel-checked in namespaces \texttt{FamaV400.SimplexPinsker}

@@ -2,6 +2,34 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v45.0, 25 December 2026
+
+Edition v45.0 adds three reviews to the shelf *What others have found*, which now holds ten, 229 pages in all. The first page of the shelf leads from 28 questions to the review and the section that answer them; eight of the questions are new.
+The reviews hold no new results of ours. The main sources of each review, two to eight of them, were read from first page to last, mostly without their online appendices. The other works were read at the passages that carry the claims, and some only in an abstract or a summary. Many works, main ones too, were read in a draft. Every figure was looked up at its place in the source, except a few that we know only from a summary or from an earlier check. AI wrote the reviews and other AI readers checked them. No human referee has examined them.
+
+New, in the folder `what-others-have-found/`:
+
+- *Whose money corrects a price?* (23 pages): Who can act on a wrong price, and what stops them?
+- *Markets side by side* (24 pages): How do ten kinds of markets differ in their errors?
+- *Do markets learn?* (19 pages): Who leaves, who learns, and do prices get better?
+
+False as printed, now corrected. No theorem rests on either:
+
+- Book, Numerical result 5.156 (i). The table belongs to a mean state that starts from minus the cosine that was printed. With the start as printed, five of its six columns have the wrong sign. The figures in the table stay; the text now names the start that was computed.
+- Book, Numerical result 5.154. The same sign was missing in the sentence on the coefficient for r = 1.
+
+Also corrected:
+
+- Book, Numerical result 5.156 (ii). Three errors (0.083, 0.063 and 0.046) belonged to another scheme than the one of the table. For the scheme of the table they are 0.108, 0.075 and 0.052. Numerical result 5.154 now says what a reader needs to rebuild the scheme.
+- Book, three sentences on the change of sign of the net effect said that no analytic mechanism is known, and a fourth that its dependence on k was not computed. The book itself has an exact criterion (Proposition 4.122) and the dependence on k (Proposition 4.121). The sentences now point there.
+- Book, Lemma 8.96: one step of the proof used a bound that depends on more than the constants named in the lemma. The lemma is right, and the step now uses the right bound.
+- *How wrong can a price be?*, Chapter 4: among the shares that were dearest to borrow the highest fee was 79 per cent a year. The text gave 55, which is an example in the source and not the highest.
+- Comments in four Lean files: a power of ten, a rounded bound, a lemma that is not there and a corollary that exists for scalars only. No Lean statement or proof has changed.
+- Credits in the book to Budish, Cramton and Shim (2015), Paul (1993, read as an abstract), Duncan (1970) and Kadota, Zakai and Ziv (1971), and a few small wordings.
+
+What has been read and when, and, where it was recorded, by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
+
 ## v44.0, 25 December 2026
 
 Edition v44.0 adds a shelf of its own, *What others have found*: seven reviews of published work on prices that stay wrong, 163 pages in all, with a first page that leads from twenty questions to the review and the section that answer them.

@@ -1,0 +1,118 @@
+\section{The table}\label{sec:table}
+Table~\ref{tab:brief} is the short form and Table~\ref{tab:full} the full one, with sources. ``Ours'' marks a statement that follows from the definition of the contract or a reading of ours, not from a study. ``None found'' means that we searched for it, as told in Section~\ref{sec:sources}, and found no study; it does not mean that none exists. A measured error is one as the cited study measures it.
+
+\begin{table}[H]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{L{2.2cm}L{2.5cm}L{2.2cm}L{2.0cm}L{4.4cm}}
+\toprule
+Market & Value known from & Bet on a fall & New supply & A measured error\\\midrule
+Shares & payments, discount unknown & borrow and sell, mostly cheap & months & twins, parents and subsidiaries\\
+Houses & rents, with assumptions & hardly at all & years & disputed\\
+Currencies & models only & open both ways & at once & slow return of real rates; covered-interest gaps\\
+Government bonds & fixed payments & borrow, fee matters & issuer's choice & linked against ordinary bonds\\
+Corporate bonds & payments less default & borrow, cheap & months & not separated from risk and illiquidity\\
+Crypto & disputed & futures & rule, or unlimited & same coin in two countries\\
+Commodities & use and storage & sell a future & months to years & oil 2003--2008, disputed\\
+Options & underlying price, nearly & buy a put & at once & dear index puts, pay or error\\
+Private firms & contract terms & new contracts, one study & rounds & reported against modelled value\\
+Betting & the outcome & other side & at once & longshots\\
+\bottomrule\end{tabular}
+\caption{The answers in brief \ours{summary of Table~\ref{tab:full}}.}\label{tab:brief}
+\end{table}
+
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{L{1.8cm}L{7.6cm}L{4.2cm}}
+\caption{Ten markets, the same six questions.}\label{tab:full}\\
+\toprule Question & Answer & Source\\\midrule\endfirsthead
+\toprule Question & Answer & Source\\\midrule\endhead
+\multicolumn{3}{l}{\emph{Shares}}\\*
+Value & Discounted future payments; the rate of discount is not observed & \citet{shiller1981}\\
+Pay & Dividends and buybacks, at no fixed date; no day when the price must equal value & \ours{definition}\\
+Fall & Borrow and sell. In 2000--2001, 91 per cent of lent shares cost under 1 per cent a year; a few cost far more & \citet{davolio2002}\\
+Supply & Firms and insiders issue or release shares over months; a rise in tradable supply went with the fall of internet shares; the study cited finds that it was not the cause & \citet{schultz2008}\\
+Correctors & Professionals with clients' money, who may withdraw after losses & \citet{shleifervishny1997}\\
+Errors & A parent priced below the shares it held in Palm, for months; twin shares apart by tens of per cent for years & \citet{lamontthaler2003,frootdabora1999}\\
+\midrule
+\multicolumn{3}{l}{\emph{Houses}}\\*
+Value & Rents saved or received, minus costs; estimates depend on assumed growth and interest. Where building is easy, the cost of building is a second yardstick & \citet{himmelberg2005,glaesergyouorko2008}\\
+Pay & Use of the house, or rent, month by month & \citet{himmelberg2005}\\
+Fall & Short selling is more difficult than in almost any other asset market; futures on price indices exist but the market for them is thin & \citet{glaesergyouorko2008,fabozzi2020}\\
+Supply & Slow, and very different between places; where building is easier booms are fewer and shorter & \citet{glaesergyouorko2008}\\
+Correctors & Builders, and owners who sell and rent; little arbitrage & \citet{glaesergyouorko2008}\\
+Errors & No agreed size: prices in ten large US cities rose 125 per cent in real terms from 1996 to 2006 and then fell 38 per cent; one study found prices in 2004 not out of line with rents & \citet{sinai2012,himmelberg2005}\\
+\midrule
+\multicolumn{3}{l}{\emph{Currencies}}\\*
+Value & No payments; models of purchasing power and interest; hard to forecast from fundamentals & \citet{itskhoki2021}\\
+Pay & The interest rate of the currency & \ours{definition}\\
+Fall & Selling one currency is buying another, so both sides are open; cost is the interest difference and, after 2008, the basis & \ours{definition}; \citet{dutepperverdelhan2018}\\
+Supply & Central banks create it and also trade it; their purchases smooth the rate, and moving its level in a floating currency takes large amounts & \citet{fratzscher2019}\\
+Correctors & Banks and funds with limited risk capacity; their balance sheets are costly & \citet{itskhoki2021,dutepperverdelhan2018}\\
+Errors & Departures of real exchange rates halve in three to five years; covered interest gaps of tens of basis points for years & \citet{rogoff1996,dutepperverdelhan2018}\\
+\midrule
+\multicolumn{3}{l}{\emph{Government bonds}}\\*
+Value & Fixed payments, if the state pays & \ours{definition}\\
+Pay & Coupons and face value on fixed dates & \ours{definition}\\
+Fall & Borrow the bond and sell; the fee on the newest issue absorbed the gain from the old--new gap & \citet{krishnamurthy2002}\\
+Supply & The issuer chooses; more debt goes with a smaller extra value for safety & \citet{krishnamurthy2012}\\
+Correctors & Funds and dealers with borrowed money; the gap to inflation-linked bonds narrows when hedge fund assets grow & \citet{fleckenstein2014}\\
+Errors & Linked against ordinary bonds: 54.5 basis points on average, 2004--2009, part of it possibly default risk & \citet{fleckenstein2014,dittmar2026}\\
+\midrule
+\multicolumn{3}{l}{\emph{Corporate bonds}}\\*
+Value & Promised payments less expected default; the default part must be modelled & \citet{baopanwang2011}\\
+Pay & Coupons and face value, with a chance of default & \ours{definition}\\
+Fall & Borrow the bond; 10--20 basis points a year, about as for shares & \citet{asquith2010}\\
+Supply & Firms issue more debt when the expected extra return on debt is low & \citet{ma2019}\\
+Correctors & Dealers; trading is costly well beyond the bid--ask spread & \citet{baopanwang2011}\\
+Errors & No clean error: spreads exceed what default explains; for high-rated bonds, illiquidity explains much of their movement & \citet{baopanwang2011}\\
+\midrule
+\multicolumn{3}{l}{\emph{Crypto}}\\*
+Value & Disputed; see Section~\ref{sec:crypto} & \citet{borri2025}\\
+Pay & Nothing for most coins; for some, fees or redemption & \ours{definition}\\
+Fall & Perpetual futures, where a funding payment passes between the two sides; most futures volume is of this kind & \citet{borri2025}\\
+Supply & Fixed by rule for some coins; new coins can be made without limit & \ours{definition}\\
+Correctors & Traders who move money across exchanges and borders; capital controls stop them & \citet{makarovschoar2020}\\
+Errors & Bitcoin in Korea over 15 per cent above the US price on average, December 2017 to February 2018; eight in ten weekly gaps between minus 1.8 and 3.7 per cent, 2014--2025 & \citet{makarovschoar2020,borri2025}\\
+\midrule
+\multicolumn{3}{l}{\emph{Commodities}}\\*
+Value & Use now and storage for later; the price relates to stocks held & \citet{gorton2013}\\
+Pay & Nothing but the use of the good; futures holders get a premium that varies with stocks & \citet{gorton2013}\\
+Fall & Sell a future; no borrowing of the good needed & \ours{definition}\\
+Supply & Stocks are slow to adjust and cannot go below zero & \citet{gorton2013}\\
+Correctors & Holders of stocks and futures traders & \citet{gorton2013}\\
+Errors & Disputed for the oil rise of 2003--2008: two structural studies give speculation little or no part; one finds that investor flows moved futures prices & \citet{knittelpindyck2016,kilianmurphy2014,singleton2014}\\
+\midrule
+\multicolumn{3}{l}{\emph{Options}}\\*
+Value & Set by the price of the underlying share or index if it can be replicated exactly; it cannot be exactly & \citet{garleanu2009}\\
+Pay & At expiry, a fixed function of the underlying price & \ours{definition}\\
+Fall & Buy a put or write a call; cost in the price of the option & \ours{definition}\\
+Supply & Dealers write new contracts; holdings net to zero & \citet{garleanu2009}\\
+Correctors & Dealers who cannot hedge fully charge for demand they absorb & \citet{garleanu2009}\\
+Errors & Index puts look expensive; end users are net buyers of them, which the model says raises their price; whether this is error or pay is open & \citet{garleanu2009}\\
+\midrule
+\multicolumn{3}{l}{\emph{Private firms}}\\*
+Value & Contract terms of each share class & \citet{gornall2020}\\
+Pay & At sale or listing, if any & \citet{gornall2020}\\
+Fall & New contracts settled in cash allow a bet on the price at which a firm will be listed; one preprint studies one such market, SpaceX in the weeks before listing. We found no study of a bet against the value reported from a financing round & \citet{guptapolson2026} (preprint)\\
+Supply & New financing rounds, when the firm chooses & \citet{gornall2020}\\
+Correctors & No study found of anyone who trades against a reported value & none found\\
+Errors & Reported values of 135 large private firms 48 per cent above modelled fair value on average & \citet{gornall2020}\\
+\midrule
+\multicolumn{3}{l}{\emph{Betting}}\\*
+Value & The outcome, seen by all within days & \citet{snowbergwolfers2010}\\
+Pay & Once, at the result; the bookmaker or track takes a cut & \citet{snowbergwolfers2010}\\
+Fall & Bet on the other side & \ours{definition}\\
+Supply & Bets are made as they are taken & \ours{definition}\\
+Correctors & Better informed bettors, against the cut; effects too small to profit from in team sports & \citet{moskowitz2021}\\
+Errors & US horse races 1992--2001: longshots lose about 61 per cent of the stake, favourites 5.5 per cent; the pattern has been reported since 1949 & \citet{snowbergwolfers2010}\\
+\midrule
+\bottomrule\end{longtable}}
+
+Two things stand out \ours{a reading}. The errors that are measured without a model of value are the ones between claims to the same payments and the ones in bets that end. And the markets where one cannot easily bet on a fall (houses, private firms) are also ones where the value needs a model, so that the two difficulties cannot be separated by comparing markets alone.
+
+\subsection{What a comparison can and cannot show}
+Three pairs from the table show what side by side comparison is good for \ours{a reading of the table; none of these is a test}.
+
+\emph{Twin shares and one coin on two exchanges.} In both the value is fixed from outside, since the two claims are the same, and in both gaps have lasted. For shares the obstacle named is that correctors may lose clients before they are proved right; for the coin it is that money cannot cross a border. The same symptom has two different obstacles, and neither is a missing way to bet on a fall.
+
+\emph{Government and corporate bonds.} Both have written payments. In the first, the measured gap is between two ways of buying the same payments and is tens of basis points. In the second, one must first model default, and the remainder mixes illiquidity, risk and whatever else. Knowing the payments is not enough; one needs a second claim to the same ones.
+
+\emph{Betting and private firms.} A bet ends on a known day and the bias in it can be measured from millions of horse starts, yet it persists, likely because the cut is larger than the gain from correcting it. A private firm's reported value has no day of judgment and no one we found who bets against it, and the gap is measured only against a model. A known end makes an error visible; it does not by itself remove it.

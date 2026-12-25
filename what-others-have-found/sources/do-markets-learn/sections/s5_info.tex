@@ -1,0 +1,47 @@
+\section{Do prices become more informative?}\label{sec:info}
+
+Suppose two firms earn the same today but the market values one at twice the other. If prices carry information, the dearer firm should earn more in later years. One can test this year by year: how much of the later difference in earnings does today's difference in market value predict? A market that learns should predict better over time. That is one measure. There are at least three others, and they do not all move together.
+
+\subsection{Forecasting earnings}
+
+\citet{baietal2016} regress each firm's earnings $h$ years ahead, per unit of assets, on the logarithm of its market value per unit of assets, with today's earnings and the industry as controls. Their measure of \emph{price informativeness} is the slope $b_{t,h}$ of that line in year $t$ multiplied by the spread across firms of the value measure, $b_{t,h}\,\sigma_t(\log M/A)$: how much of the difference in later earnings the price differences point to. For firms in the S\&P 500 (a list of 500 large US firms) from 1960 to 2014 it rose by about 60 per cent at three years and 80 per cent at five between 1960 and 2010, and only mildly at one year. Most of the rise came before 1990, and with net profit in place of operating earnings it is smaller (25 and 50 per cent) and not statistically clear. The authors chose this group because its firms changed little in kind; they find that informativeness for other firms appears to fall, and ascribe that to newer, smaller firms entering.
+
+The same authors report that the rise was stronger in growth firms, in firms with more institutional owners (a test on all firms) and in firms with traded options; firms traded more have more informative prices throughout, though the gap did not widen. The rise is not explained by a change in how predictable returns are. Prices also became a better forecast of what firms spend on research and development, though not on plant and equipment, and investment forecast later earnings somewhat better at five years only (at the 10 per cent level); they read this as prices guiding real decisions better. A rise in the slope says that prices point more correctly to differences between firms. It does not say that the level of all prices is right.
+
+\citet{farboodietal2021} agree in part and find more: at five years the rise among the 500 largest firms comes from those with high growth prospects, while it fell for smaller firms, slightly for large firms with low growth, and for all listed firms together; at three years the rise among the 500 largest is not statistically clear (accepted manuscript of 2021). Their explanation is that investors find it worth more to process data about large firms as these grow. With market-wide movements taken out of prices and earnings, they also find that prices became less precise signals of a firm's own earnings in all four groups, large ones included. So ``prices got better'' depends on which firms one counts.
+
+\subsection{Reading the price as a signal}
+
+\citet{davilaparlatore2025} ask how far an outsider who sees only the price should move their view of a firm's future payoff. This is the weight (called the Kalman gain) on the price's news, between 0 and 1. Across 666 US shares with at least twenty years of quarterly figures the average weight is 0.05 and the middle share's is 0.02; it is higher for large and much-traded shares. The size depends much on the time step: with yearly figures, on 272 shares, the average is 0.25 and the middle 0.22. Comparing 1963 to 1990 with 1990 to 2017, it rose for 58 per cent of shares (draft of 2019; no test of these changes is reported). That is a rise for more shares than not, and none for many.
+
+\subsection{Measuring from trades}
+
+A second family of measures looks at minutes and days. If the price of a share follows its value closely, it should not stray and come back. \citet{hasbrouck1993} splits the price into a part that wanders like a random walk and a part that dies out, and calls the spread of the second the \emph{pricing error}; we read only what the later work below says of it. \citet{boehmerkelley2009} apply it to shares on the New York exchange from 1983 to 2003 and report the pricing error relative to the spread of returns: it fell from 0.52 to 0.42 on average, with a sharp drop in 2001 when the smallest price step went from one sixteenth of a dollar to one cent. They also find that shares held more by institutions are priced more efficiently (draft of 2005). Part of the fall is thus mechanical: a finer price grid leaves less room for a price to sit away from value.
+
+\citet{chordia2011} report that on the same exchange from 1993 to 2008 short-horizon returns came to look more like a random walk, trading rose from smaller and more frequent orders, and the share of price movement during opening hours rose (the ratio of the variance of returns in open hours to that overnight went from 9.92 to 12.46). They read the last as more trading on information (draft of 2010).
+
+\subsection{Which measure answers what}
+
+\begin{table}[htbp]\centering\small
+\caption{Has price informativeness risen?}\label{tab:info}
+\begin{tabular}{@{}L{3.0cm}L{4.0cm}L{6.2cm}@{}}\toprule
+Study & Measure and sample & Answer \\ \midrule
+\citet{baietal2016} & Forecast of earnings; S\&P 500, 1960 to 2014 & Yes at 3 and 5 years, mostly before 1990; little at 1 \\
+\citet{farboodietal2021} & The same idea; all listed US firms & Yes for large growth firms; no for small firms and overall \\
+\citet{davilaparlatore2025} & Weight on price as a signal; US shares, 1963 to 2017 & Rose for 58 per cent of shares; no test reported \\
+\citet{boehmerkelley2009} & Pricing error from trades; NYSE, 1983 to 2003 & Error fell \\
+\citet{chordia2011} & Short-horizon randomness; NYSE, 1993 to 2008 & Closer to random walk \\
+\citet{sammon2025} & How far prices anticipate earnings news; US, 30 years & Less, where passive ownership rose (draft) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+The measures from trades say that prices got smoother and quicker at short horizons. Those from earnings say that large firms' prices say more about years ahead and small firms' perhaps less. None measures the distance between price and value in a bubble. A market could get better on every line of the table and still misprice a whole sector.
+
+\citet{sammon2025} adds a warning in the other direction: the rise of funds that simply hold the market, and so read no news, lowered the information in prices before earnings announcements by about a quarter of its average (author's version of 2023). \citet{stambaugh2014} notes that the share of US equities owned directly by individuals fell from 48 per cent in 1980 to around 20 per cent, and argues in a model that this means less mistaken trading and therefore less to correct (accepted manuscript). If so, part of any improvement comes from the mistaken leaving the market for funds, not from anyone learning to value shares.
+
+\subsection{Why the measures can differ}
+
+Suppose a market gets cheaper to trade. A price then returns sooner from a passing order, so the pricing error falls and short-horizon returns look more random, even if no one knows anything more about the firm. Suppose instead that many more small and young firms list. Their earnings are hard to forecast, so an average over all firms can fall while each old firm's price has become better. Suppose investors process more data about the largest firms: their prices forecast better and others' do not. These are the three mechanisms that the works above name (costs and price steps, the mix of firms, the value of data). A claim that a market has learnt needs to rule out the first two.
+
+\subsection*{How firm}
+Firm that trading became cheaper and short-horizon prices closer to a random walk. Mixed on the longer horizon, and dependent on firm size. Not shown that either means more learning by investors: costs, price steps and the mix of firms also changed.

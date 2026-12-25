@@ -1,0 +1,59 @@
+\providecommand{\WVII}{\emph{How long can a mistake last that everybody sees?}}
+\section{How this joins our own theory}\label{sec:theory}
+This section is about our own work and not about the literature. It proves nothing new. ``Proved'' means proved in the work named, in a model. ``Computed'' means found by a program for the cases tried, and ``argued'' means reasons in words. No result of ours has passed a test on market data, and none was made for one of the ten markets. Each assumes a thing with certain features. So the six questions can be put to the theorems as well: which answers does a theorem need, and which market gives them?
+
+One division comes first. An error is \emph{hidden} if the price is the best estimate that the public can make, and is wrong only against what some traders know. It is \emph{visible} if the price is not the best public estimate. Most errors in Table~\ref{tab:full} are gaps that could be computed, or nearly, from what was public at the time, so where they are errors they are visible. Where the evidence is only what came later, as for houses, the table does not decide which kind it was. Hidden errors may be there too: studies of this kind cannot see them. Most of \WII{} and \WIII{} is about hidden ones. Those results are used for no market here.
+
+\subsection{Two sums first}
+\emph{The day of payment.} Holding a position costs 5 per cent of its price a year. If a thing pays a known value in three months, a price up to 1.3 per cent above that value gives nobody a reason to act, if they do not fear risk. If the day is ten years off, it is 65 per cent above and 39 below. If the value is paid at a random time, on average after ten years, with the same chance in every year whatever the news, the price may stand anywhere between two thirds of the value and twice the value. The upper limit is the fragile one: with a wait of 19 years on average it is 20 times the value, and from 20 years on there is none at this cost. If nothing is ever paid, there is no limit at all \ours{sums from Theorem~\wref{W4}{wh:thm:band} of \WIV}. The cost is the same in all four. Only the answer to the question who pays the holder, and when, has changed.
+
+\emph{Building.} Opinions about what a home is worth are spread around the truth in the usual bell shape, with a spread of 30 per cent. Everybody buys one home or none, and nobody can bet on a fall. With homes for one in five of the possible buyers the price is 25 per cent too high, although the crowd is right on average. With homes for one in three it is 13 per cent \ours{sums from Theorem~\wref{W1}{cr:thm:few} of \WI, on invented numbers}.
+
+\subsection{Which result needs which assumption?}
+\begin{table}[H]\centering\small
+\caption{Our results by the six questions, what each needs, and the market that comes nearest to giving it. The last column is argued}\label{tab:needs}
+\begin{tabular}{@{}L{1.7cm}L{4.4cm}L{3.9cm}L{3.9cm}@{}}\toprule
+Question & Result & What it needs & Nearest market\\ \midrule
+Value & A price whose next step nobody can foresee, and which ends at the value, is the best public estimate all along (\WI, Proposition~\wref{W1}{cr:prop:terminal}) & a day on which the price is the value & betting; bonds and options at their end\\[3pt]
+Pay & How far cost lets a price stand from a known value (\WIV, Theorem~\wref{W4}{wh:thm:band}) & the best public estimate of the value; ample money; no fear of risk; a cost that runs with time, the same for holding and for selling short & government bonds against their replicas\\[3pt]
+Fall, supply & The price of the most hopeful (\WI, Theorem~\wref{W1}{cr:thm:few}) & no bets on a fall; one each; nobody asks why the others offered less; a given number of the thing & houses; shares that cannot be borrowed\\[3pt]
+Fall & The right to resell (\WI, Theorem~\wref{W1}{cr:thm:resale}) & no bets on a fall; groups with money enough who do not mind risk; they agree on how likely the news is and will differ on what it means & as above; coins before there were futures\\[3pt]
+Correctors & A shared mistake survives any number of people, less what correctors take (\WI, Theorem~\wref{W1}{cr:thm:comp}) & one date; a given sum of correcting money, the same for every gap; mistakes that do not answer to the price; more mistaken money than correctors take & one coin on two exchanges, where a border sets the sum\\[3pt]
+Correctors & Correctors who fear risk take a share of the error and never all (\WI, Theorem~\wref{W1}{cr:thm:risk}) & one date; no lenders and no clients; pay for bearing the supply counts as part of the right price & index options, currencies\\[3pt]
+Errors & Slow errors in returns are hard to find by any test (\WI, Theorem~\wref{W1}{cr:thm:tests}) & a value that moves like a random walk; an error that fades slowly, at a constant rate; no correctors; returns only & currencies, whole share markets\\ \bottomrule
+\end{tabular}
+\end{table}
+
+All seven are proved in their models. The third, the fourth and the second are old in substance. Three kinds of results on visible errors are left out of the table: buyers who follow a rise (\WI, Theorems~\wref{W1}{cr:thm:follow} and~\wref{W1}{cr:thm:push}), the chance of ruin before a gap closes (\WIV, Proposition~\wref{W4}{wh:prop:ruin}), and our work on mistakes that everybody sees (\WVII).
+
+\subsection{Market by market}
+\emph{Shares.} The most of our work can be tried here, since the examples in it are mostly shares. The usual cheap loan of a share takes away the need of Theorem~\wref{W1}{cr:thm:few}, so that result is for the few shares that are scarce or dear to borrow. No day of payment sets a limit.
+
+\emph{Houses.} The third row fits better than for shares: people do buy one home, and cannot sell a neighbour's. Two things are missing. In the theorem the number of homes is given, so it has no builders who answer to the price, only a comparison of few homes with many. And it has no loans.
+
+\emph{Currencies.} Both sides are open and no value is written down. The result on correctors who fear risk has the same limit on capacity as the model of \citet{itskhoki2021}, but it is far simpler and explains none of their puzzles. The result on tests gives a reason why a long error here could go unproved. It does not say that there is one.
+
+\emph{Government bonds.} The cost band and the day are both at hand. A gap of 54.5 basis points between two claims to the same payments is allowed by cost alone if holding the whole trade costs at least about 0.55 per cent a year. The day does not matter here, because the gap is counted per year. Whether the cost is that high, we have not found out.
+
+\emph{Corporate bonds.} The day is there, and the band allows a value that is uncertain as long as the public can estimate it. But what \citet{baopanwang2011} find is a cost of trading, paid once, and our band has a cost that runs with time. We have nothing that separates default, illiquidity and error.
+
+\emph{Crypto.} The band says something plain: for a thing that never pays, the cost of holding and the value alone set no limit to the price, even if the value were known. This is about what stops an error, and it does not say what a coin is worth. A perpetual future is another case. Its funding payment is of the kind that gives fixed limits in the theorem, but only for the future against the coin, and an upper limit only where the payment is larger than the cost of holding the position.
+
+\emph{Commodities.} A future ends on a day at the price of the good, so the band can hold the future to the good. It is silent on the price of the good itself. We have no storage, no use and no producers, so the dispute on oil lies outside our work.
+
+\emph{Options.} The same holds: an option is tied to its share, and the share may be wrong. A dealer who cannot hedge is the corrector of the sixth row. The dependence of price on demand was derived for options, in much more detail, by \citet{garleanu2009}.
+
+\emph{Private firms.} A round of financing looks like the third row as long as nobody can bet against its reported value. We found no study of such a bet, though new contracts on private firms exist (Section~\ref{sec:markets}). But the measured gap is between a reported number and a model of contract terms, and the reported number is no price. None of our results is about that.
+
+\emph{Betting.} The day is known and the value is seen by all. By the first row, a steady bias must then show itself as a gain or loss that can be foreseen, which is how it was measured. We have no result for why long odds are the dear ones. The track's cut is again a cost paid once and lies outside our band.
+
+\subsection{What our theory predicts, and what would show it false}
+A comparison of whole markets cannot test these, for the reason given after Table~\ref{tab:full}: too many answers differ at once. Each has to be tried within one market. The first two are old ideas.
+\begin{enumerate}[leftmargin=*]
+\item \emph{A nearer day, a narrower gap.} Between pairs of claims to the same payments, with the same yearly cost, claims that can be borrowed, and correctors who have money and no other risk that they mind, the widest gaps, in per cent of the price, should shrink as the day of payment comes nearer. False if gaps close to the day are as wide as those far from it.
+\item \emph{More homes, a lower price.} Where homes are added for a reason that has nothing to do with the price, such as a change in the law on land, the price should fall against rents, and each further home should lower it most where homes were scarcest. False if homes are added, the buyers stay the same, and the price against rents does not fall. A fall in rents alone would not count.
+\item \emph{A border that opens.} If money is let across a border between two exchanges, the gap in the price of the same coin should shrink by what the new money can carry, with no change in what people think of the coin. False if ample money can cross and the gap stays beyond the cost of carrying it.
+\end{enumerate}
+
+\subsection{Where our theory says nothing}
+\emph{Borrowed money as a cause} (Section~\ref{sec:credit}). In our models lenders do not appear among the buyers. More credit could be entered as more mistaken money, and then the error grows \ours{argued}. But the models do not say who gets the loan, when it is called in, or how prices and loans feed each other. \emph{Manipulation} (Section~\ref{sec:manip}): none of our models has someone who pays to make a price wrong. \emph{Policy for whole markets} (Section~\ref{sec:policy}): we have no central bank, no limit on what buyers may borrow (\WVII{} has one for correctors, and there a tighter limit, where it is in use, makes the gap larger) and no tax on trades for visible errors. We also have no market in which supply answers slowly to the price, and no value that the price itself helps to make, as for a coin whose use depends on its price. Last, we cannot rank the ten markets by the size of their errors, and the review gives no such ranking to compare with.

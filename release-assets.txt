@@ -16,6 +16,9 @@ what-others-have-found/what-trading-does-to-a-price-v44.0.pdf
 what-others-have-found/the-same-thing-at-two-prices-v44.0.pdf
 what-others-have-found/absurd-prices-v44.0.pdf
 what-others-have-found/prices-that-move-without-a-reason-v44.0.pdf
+what-others-have-found/whose-money-corrects-a-price-v45.0.pdf
+what-others-have-found/markets-side-by-side-v45.0.pdf
+what-others-have-found/do-markets-learn-v45.0.pdf
 monograph/the-price-of-being-right-v41.0.pdf
 monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf
 monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf

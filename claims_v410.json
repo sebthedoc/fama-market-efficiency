@@ -31351,11 +31351,11 @@
    "labels": [
     "fg:num:lin"
    ],
-   "statement": "Floating point. System 5.95, 5.96 in $n$ cosine modes, $w_1$ a linear functional of $(k,b^\\pm)$. This gives an algebraic Riccati equation, with a cost $\\delta(\\dot b^\\pm)^2$ added and $\\delta\\to0$. Values for $n=10,20,30$, extrapolated in $1/n$. The last two columns are the decay rates of the odd part in the mean, and of the second moment of the whole perturbation, both after removal of a common shift of price and [truncated]",
+   "statement": "Floating point. System 5.95, 5.96 in $n$ cosine modes, $w_1$ a linear functional of $(k,b^\\pm)$. The modes are $\\cos(j\\pi(z+L)/2L)$, $j=1,\\dots,n$, and the mass fixes the constant part of $k$. The speeds of the edges are the controls: the flux enters the projection of $k''$ through $k'(\\pm L)=-\\dot b^\\pm/(2L)$, while $k'\\,dQ$ is the projected derivative of the truncated sum, and $\\hat x$ is read off this sum. This gives an algebraic Riccati equation, with a cost $\\delta(\\dot c^2+\\dot o^2)$ added, $c=\\frac12(b^++b^-)$, and $\\delta\\to0$. In each parity one mode then has a rate of order $\\delta^{-1/2}$; the coefficients of $dQ$ in the edges are those after these two modes have died out. Values for $n=10,20,30$, extrapolated in $1/n$. The last two columns are the decay rates of the odd part in the mean, and of the second moment of the whole perturbation, both after removal of a common shift of price and [truncated]",
    "key_hypotheses": [
     "For small $r$ the second moment decays at twice the rate of the width.",
     "In the two smallest $r$ the odd part and the next even mode are close to $(\\pi/L)^2=4.386$ and $(4.4934/L)^2=8.974$, the values for $\\hat x=0$ and $\\lambda_1=0$.",
-    "For $r=1$ and the perturbation $L^{-1/2}\\cos(\\pi z/L)$ its coefficient is $-0.84$, $-0.89$, $-0.89$ for $n=10,20,30$, while 5.94 allows none."
+    "For $r=1$ and the perturbation $-L^{-1/2}\\cos(\\pi z/L)$ its coefficient is $-0.84$, $-0.89$, $-0.89$ for $n=10,20,30$, while 5.94 allows none."
    ],
    "evidence_class": "numeric",
    "evidence_note": "Stated in the text as a numerical result.",
@@ -31418,7 +31418,7 @@
    "labels": [
     "fh:num:edge"
    ],
-   "statement": "Floating point, $r=1$, $\\vk=0.5$. (i) Cosine scheme of Section 5.17.4. The coefficient of $dQ$ in the common shift, for the mean state that starts from $L^{-1/2}\\cos(\\pi z/L)$. This function does not match the edge values. \\begin{center}\\small \\begin{tabular}{rccccc|c} $n$ & $t=0$ & $0.001$ & $0.01$ & $0.05$ & $0.2$ & width mode, $o=1$\\\\\\hline 10 & $-0.842$ & $-0.780$ & $-0.403$ & $0.002$ & $0.105$ & $0.226$\\\\ 20 & [truncated]",
+   "statement": "Floating point, $r=1$, $\\vk=0.5$. (i) Cosine scheme of Section 5.17.4. The coefficient of $dQ$ in the common shift, for the mean state that starts from $-L^{-1/2}\\cos(\\pi z/L)$, at $\\delta=10^{-7}$. As $\\delta\\to0$ the entries at $t=0$ tend to $-0.844$, $-0.890$, $-0.893$ and those of the last column to $0.227$, $0.084$, $0.050$; the others move by at most $0.009$. This function does not match the edge values. \\begin{center}\\small \\begin{tabular}{rccccc|c} $n$ & $t=0$ & $0.001$ & $0.01$ & $0.05$ & $0.2$ & width mode, $o=1$\\\\\\hline 10 & $-0.842$ & $-0.780$ & $-0.403$ & $0.002$ & $0.105$ & $0.226$\\\\ 20 & [truncated]",
    "key_hypotheses": [],
    "evidence_class": "numeric",
    "evidence_note": "Stated in the text as a numerical result.",

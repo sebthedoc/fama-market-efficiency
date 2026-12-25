@@ -580,7 +580,7 @@ private theorem inv_exp_lt_inv_factored (x : ℝ)
   exact (inv_lt_inv₀ (Real.exp_pos x) hpos).mpr h
 
 /-- Witness 5 fast-mode suppression at `H = 149` (`L = 74.5`):
-    `exp(-d_v L) / exp(-a L) < 10⁻¹⁴²` (written in factored form `((10¹³)¹⁰ · 10²)⁻¹`, `13·10+12 = 142`). -/
+    `exp(-d_v L) / exp(-a L) < 10⁻¹⁴²` (written in factored form `((10¹³)¹⁰ · 10¹²)⁻¹`, `13·10+12 = 142`). -/
 theorem witness5_fast_suppression_149 :
     Real.exp (-d_v_W5 * (149 / 2)) / Real.exp (-a_W5 * (149 / 2)) <
       1 / (((10 : ℝ) ^ 13) ^ 10 * (10 : ℝ) ^ 12) := by

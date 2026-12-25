@@ -1,0 +1,43 @@
+\section{Money that belongs to others: clients who follow results}\label{sec:clients}
+In the first quarter of 2005, clients of funds that traded US convertible bonds took out more than a fifth of their capital. (A \emph{convertible} is a company's bond that can be exchanged for its shares, so its value can be worked out from other prices.) A year later these funds managed half of what they had before. Twenty-eight large ones held about 40 billion dollars of such bonds at the end of 2004; by the end of 2005 they had sold 35 per cent of their holdings. The bonds fell to a median 2.7 per cent below the value computed for them, a distance far outside their usual range, and took months to come back \citep{mpp2007}.
+
+\subsection*{The account}
+\citet{sv1997} put the point simply. Clients cannot see whether a manager's idea is right, so they judge by results. Let $F_1$ be the money the arbitrageur has at first, $D_1$ the part of it spent on the cheap share at price $p_1$, and $p_2$ the price later. Then what the arbitrageur has to work with later is
+\begin{equation}
+F_2=F_1-a\,D_1\Bigl(1-\frac{p_2}{p_1}\Bigr),\qquad a\ge 1.\label{eq:pba}
+\end{equation}
+With $a=1$ clients add nothing and take nothing, and the fund simply bears its loss. With $a>1$ they withdraw more than the loss. A fund that was fully invested must then sell while the share is cheaper than when it bought. In the worked case of Section~\ref{sec:q}, $F_1=D_1=0.2$, $p_1=0.90$, $p_2=0.764$ and $a=1.2$ give $F_2=0.164$. So the answer to the third question is yes: under this rule $K$ shrinks as the gap widens. An arbitrageur who fears this holds back money beforehand, and then corrects less from the start. One who has held back enough even buys more when the gap widens, although clients still take money out (in the worked case, when the chance of a further fall is put above 0.39).
+
+\subsection*{What happens}
+Clients do follow results, and unevenly. In US share funds from 1971 to 1990, money flowed strongly into the best fifth of last year's funds and reacted little to differences below that \citep{sirritufano1998}. Hedge fund clients chase returns too. Over 1995 to 2016 and nearly 6{,}000 funds, the clients kept about 36 cents of each dollar earned above the risk-free rate before fees; incentive fees came to about 50 per cent of clients' gains, against a contract rate of 20 per cent, partly because clients leave after losses and funds that are behind are shut \citep{bbr2020}.
+
+Flows move prices, which is how a client's decision becomes a gap (Table~\ref{tab:flows}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{3.6cm}L{9.8cm}@{}}\toprule
+Study and sample & What was found (US mutual funds and the shares they hold)\\ \midrule
+\citet{covalstafford2005}, 1980 to 2004 & shares sold at once by many funds with large outflows fell 10.1 per cent below the market over three months and then won back 6.2 per cent over the next year\\
+\citet{lou2012}, 1980 to 2006 & shares that funds were expected to buy, given expected flows, beat those they were expected to sell by 5.3 per cent in the next year and lagged by 5.7 per cent in the two years after\\
+\citet{frazzinilamont2005}, 1980 to 2003 & shares that had gained fund ownership from three years of inflows later did worse than those that had lost it, by 0.61 per cent a month\\
+\citet{bdlrs2020}, 1991 to 2018 & while fund ratings rose and fell by investment style, a strategy following those changes earned about 0.9 to 1 per cent a month; after the rating firm changed its method in June 2002 it stopped earning\\ \bottomrule
+\end{tabular}
+\caption{Client flows and prices. The versions read are listed in Section~\ref{sec:sources}.}\label{tab:flows}
+\end{table}
+
+The last line is close to an experiment: a change in how funds were ranked, with no change in the firms behind the shares, changed which shares were pushed.
+
+\subsection*{What speaks against it}
+Following results need not be an error. In \citet{berkgreen2004}, clients who do not know a manager's skill learn it from returns and move money to the better ones; each manager grows until there is nothing extra left to earn. Flows then chase past returns although returns do not persist and everybody reasons rightly. In that account money is not wasted; it is allocated. It still arrives after good results and leaves after bad ones, so \eqref{eq:pba} can hold for a correcting manager whether or not the client is rational. That last step is ours. The model has no gap that widens: a manager's skill is the same at every date, so a loss there is never a sign of better chances ahead.
+
+Not every fund is exposed. Money locked in for years cannot leave, and firms with their own capital and funds with many strategies can wait. But they did not all step in. The 27 multi-strategy funds that held some convertibles raised their holdings as a group by 36 per cent by the end of 2005, after the first sell-off and largely through one fund; more than half of them held less in the autumn of 2006 than at the end of 2004. The authors point to limits inside the firms, and say some may have been waiting for lower prices \citep{mpp2007}.
+
+\subsection*{Money that cannot leave}
+If withdrawals are the trouble, funds that can refuse them should behave differently. They do. In a database of hedge funds from June 1987 to June 2008, a bad year was followed by outflows of up to 13.4 per cent of assets at funds that let clients out quickly, and about a quarter less at funds with long notice periods. The returns that followed differed too: after a bad year, funds with quick exit went on to earn 3.9 points less, funds with more than a quarter's delay 1.4 points more \citep{ht2014}. Funds that cannot be redeemed at all (closed-end funds) bought more of the shares that others were forced to sell than ordinary funds did, and hedge funds with restrictions on exit did the same against hedge funds without \citep{gk2018} (draft of 2014).
+
+These are measurements of the client response $a$ of \eqref{eq:pba}, or close to it, taken from fund records and from contracts fixed beforehand. They say which correctors are likely to stay. A restriction on exit delays money and does not hold it for years, and funds choose their own terms.
+
+\subsection*{How fast does money come back?}
+Slowly, and at speeds that differ from market to market. \citet{duffie2010} describes a common shape: a sharp price move when a large holder must trade, then a recovery that takes as long as it takes new capital to arrive, from fractions of a second in an electronic share market to many months in insurance against natural disasters. One explanation he models is that many investors look at their portfolios only now and then. In the convertible case above, and among buyers of takeover targets after the crash of 1987, it took several months \citep{mpp2007}. Around that crash, as a proposed law and the fall in the market put takeovers in doubt, the middle gap between the offer price and the market price of 107 pending deals rose from 3.3 per cent on 1 October to 15.1 per cent on 20 October, while the specialised desks cut their positions. Part of that rise may have been a fair price for the doubt; the authors' sign of slow money is that the gaps stayed wide for months after the market had rebounded and the proposal was to be withdrawn.
+
+\subsection*{How firm}
+Firm that clients follow results. That forced trading moves prices, which then partly come back, has support in several studies, but its size is disputed: \citet{wardlaw2020} finds that the usual measure of such pressure contains the share's own return, and that without it the fall is small and does not reverse (abstract only). The first study in Table~\ref{tab:flows} counts the funds that sell instead. That withdrawals made a given gap wider is well documented for single episodes, and that funds protected from withdrawals hold on better has support in two studies. We did not find the client response of the funds that correct one given kind of error measured beforehand and used to forecast how far its gap would go (searches in Section~\ref{sec:sources}).

@@ -1,10 +1,10 @@
-# Companion site, edition v44.0
+# Companion site, edition v45.0
 
 | Page | Contents |
 |---|---|
 | [Overview](index.html) | The book, the nine parts, the four laws, corrections |
 | [Nine parts](results.html) | Question, main results and limits of each part |
-| [What others have found](what-others-have-found.html) | Seven reviews of published work, and a guide to them |
+| [What others have found](what-others-have-found.html) | Ten reviews of published work, and a guide to them |
 | [Open science](open-science.html) | Why the work is published continuously, and how to cite it |
 | [Implications](implications.html) | What follows, and in which class of model |
 | [Empirical](empirical.html) | Descriptive diagnostics (Part 9) |

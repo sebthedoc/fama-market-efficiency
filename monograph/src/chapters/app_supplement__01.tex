@@ -70,7 +70,7 @@ The dependence on $C$ is suppressed.
 
 For $u\in\{w\}\cup I$ put $d_u=a+\sigma^2l_u^2/u$,
 \[
- g_u(r)=l_ue^{-ar}\mathbf 1_{\{r>0\}}+l_ue^{d_ur}\mathbf 1_{\{r<0\}},
+ g_u(r)=l_ue^{-ar}\mathbf 1_{\{r\ge0\}}+l_ue^{d_ur}\mathbf 1_{\{r<0\}},
  \qquad s_u^2=\tau^2+u-\frac{\sigma^2l_u^2}{2d_u}.
 \]
 The function $g_u$ is the kernel of the stationary two-sided smoother of
@@ -279,7 +279,7 @@ with $\alpha=r-s$, $\beta=t-r$ shows that the integral over $s$ and $t$
 is at most $(4a^3)^{-1}\int_0^Hf_r^2dr$, and
 $f_r^2\le2\alpha_1^2(l_r-l_u)^2+2\alpha_2^2(w-\underline v)(u-V_r)$.
 Adding the pieces with $(x_1+x_2+x_3)^2\le3(x_1^2+x_2^2+x_3^2)$ and
-using $l_u\le l_{\min I}$, $u\ge\min I$ proves the claim.
+using $l_u\le l_{v_0}\le L$ ($l$ decreases and $u>v_0$) and $u\ge\min I$ proves the claim.
 \end{proof}
 
 For a target $u$ and a schedule as above write
@@ -287,7 +287,7 @@ $\nu_s=\Nn\bigl(\int_0^HK_s\,dQ,\ \tau^2+V_s-\sigma^2\int_s^HK_s^2dt\bigr)$
 for the conditional law of the mark $Y_s$ given $Q_{[0,H]}$
 (Lemma~\ref{ha:lem:smoother} and the independence of $\zeta$). By (F4),
 $Q=\sigma B$ on $[0,H]$ for a Brownian motion $B$, which is extended to a
-two-sided one; let $\nu^\infty_s=\Nn(m_u(s),s_u^2)$ be the stationary
+two-sided one (on an enlarged space, since only laws matter); let $\nu^\infty_s=\Nn(m_u(s),s_u^2)$ be the stationary
 law built on the same $B$.
 
 \begin{lemma}[stationary approximation of the mark]\label{ha:lem:stat}

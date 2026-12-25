@@ -30,7 +30,7 @@ rational Taylor-quadrature and Kalman–Girsanov bridge:
      `∫ x in a..b, f x` using panelwise box enclosures.
    - `riemannSumEnclosure_sound`: verified soundness via Mathlib's
      `intervalIntegral.sum_integral_adjacent_intervals` and `integral_mono_on`.
-   - `riemannSumEnclosure_width_le`: total width bound `(b - a) * W`.
+   (no bound on the width of the enclosure is proved in this file)
 
 4. **Discrete-Time Euler–Kalman–Girsanov Likelihood & Convergence Bridge:**
    - `discreteKalmanLogLik h σ μHat dQ N`: exact Euler–Maruyama log-likelihood.
