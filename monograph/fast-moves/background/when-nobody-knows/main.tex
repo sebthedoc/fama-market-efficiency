@@ -1,0 +1,1613 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\newtheorem{example}[theorem]{Example}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\K}{\mathcal{K}}
+\newcommand{\N}{\mathcal{N}}
+\newcommand{\F}{\mathcal{F}}
+\renewcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Cov}{\operatorname{Cov}}
+
+\title{When nobody knows\\[4pt]\large Orders that mean nothing, the errors they make, and what ends them}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.9}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}\noindent
+An order moves a price because somebody behind it may know something. Suppose that nobody does. Then the orders still move the price, and for nothing. This text asks what follows, in models. Prices and orders can look exactly as they would if somebody knew, up to the day the value is shown, while the error grows with the root of the time. Doubt sets a limit: if people reason rightly and think that somebody knows with the chance $g$, the mean square error where nobody knows is at most $g/(4(1-g))$ times the variance of the value. Many things with separate luck are found out sooner; a kind that hangs on one common question is not. Somebody who sees that nobody knows still carries the whole risk of the value, and the surer people are that somebody knows, the less it pays to find out that nobody does. Last, an error that rests on belief cannot fall fast because believers run out. The text gives the proofs, what was known before and by whom, and what speaks against it. No figure has been measured, all inputs are invented, and no forecast from it has found support in published studies. The proofs were written by AI systems.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+%======================================================================
+\section*{Plain Summary: The Question and the Results}
+\addcontentsline{toc}{section}{Plain Summary: The Question and the Results}
+\label{wn:sec:summary}
+
+In financial markets, an order to buy or sell moves the price because other traders think the sender may know something about the true value. That rule makes sense when somebody does know. Suppose, instead, that nobody knows anything that is not already public. Orders still arrive, and if market participants still think someone may know, the orders still move the price. They move it away from what can be known, and for nothing.
+
+Four plain words carry the whole text.
+\begin{itemize}
+\item A \emph{knower} is a trader who observes the true value before it is shown to the public (or observes a private signal about it). A market with a knower is denoted by $\K$. A market in which nobody knows more than the public is denoted by $\N$.
+\item \emph{Chance orders} are buy and sell orders that have nothing to do with the value. They are modeled as noise added to the order flow.
+\item The \emph{right price} is the best estimate of the value that can be made from what is actually known in that market. In $\N$, where nobody knows anything private, the right price is the prior mean (or the last value shown to all).
+\item The \emph{error} is the distance between the market price and the right price. In $\N$, this is the move caused by chance orders alone, not the gap between the price and the unseen true value.
+\end{itemize}
+
+The main results of the text are these eight lines.
+\begin{enumerate}
+\item Up to the date the value is shown, prices and total orders can follow the exact same law whether a knower is present or nobody knows, so records before the showing may not tell the two markets apart.
+\item In a market where nobody knows and people are sure someone does, the price wanders away with the square root of time and does not revert on average before the value is shown, provided a knower's orders would look like pure chance to people sure that somebody knows (as under the linear rule of Section~\ref{wn:sec:twomarkets}).
+\item The shape of possible values decides whether large errors for nothing are mostly upward or mostly downward, even though, if the shared belief about the value is right, the average price is right at every date.
+\item If people rationally doubt that a knower exists, a knower would trade to the value, and nobody bets against the price, then where nobody knows the price is back at the prior mean by the showing date; if trading fast is costly, most of the error can survive until the showing.
+\item Under correct beliefs that assign probability $g$ to a knower, the mean square error in markets where nobody knows is at most $g/(4(1-g))$ times the variance of the value.
+\item With many assets of separate luck, a steady-rate knower allows errors to shrink with the fourth root of the number of assets; with one common question and independent chance orders, the error of the whole kind does not shrink. Both hold where either all assets have a knower or none does, and the first needs even chances.
+\item A corrector who knows nobody knows bears the full risk of the value, so risk aversion protects a large kind tied to one question; and the surer people are that someone knows, the less it pays to check whether anyone does.
+\item A wrong price backed by a slowly fading belief cannot fall fast because believers run out; a fast fall without news needs eager followers, new units, forced sales, incoming correctors, or a foreseen end.
+\end{enumerate}
+
+All statements in this text come from models and calculations on invented numbers. No market data are used. No claim of priority is made; where prior work was not found, the text states only that it was not found in our searches.
+
+\clearpage
+
+%======================================================================
+\section{Setting and Unified Notation}\label{wn:sec:setting}
+
+One set of symbols is used in the whole text.
+
+Throughout, two market regimes are compared. In regime $\K$, a knower (or, in Section~\ref{wn:sec:caps}, at least one person) has private information about the value $V$. In regime $\N$, nobody has private information about $V$, and all order flow consists of chance orders. Market participants who set the price (called \emph{takers} or the \emph{public}) see the total order flow and any values shown publicly, but not the identities of individual senders unless stated otherwise. They assign prior probability $g \in [0,1]$ to $\K$ and $1-g$ to $\N$. Their information up to time $t$ is denoted by $\F_t$, and their posterior probability for $\K$ is $h_t = \Prob(\K \mid \F_t)$.
+
+In Sections~\ref{wn:sec:twomarkets}--\ref{wn:sec:whoasks}, takers are risk neutral, compete, and set the price to the conditional expectation $P_t = \E[V \mid \F_t]$ (or the expected log value in Section~\ref{wn:sec:twomarkets}). Let $E_0 = \E[V]$ be the prior mean and let $M_t = \E[V \mid \F_t, \K]$ be the estimate that takers would hold if they were sure of $\K$. Then by the law of total expectation,
+\begin{equation}\label{wn:eq:price_mix}
+P_t = E_0 + h_t (M_t - E_0),
+\end{equation}
+which simplifies to $P_t = h_t M_t$ whenever $E_0 = 0$. In regime $\N$, the right price is $E_0$ (or the last publicly shown value $V_0$), so the error is $e_t = P_t - E_0$ (or $P_t - V_0$). When $g = 1$ and $E_0 = 0$, $P_t = M_t = e_t$.
+
+Table~\ref{wn:tab:notation} lists the symbols used across the sections.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$\K,\ \N$ & Regime with a knower ($\K$) and regime where nobody knows ($\N$) \\
+$g,\ g'$ & Prior probability (or share of markets) assigned to $\K$; mistaken prior $g'$ \\
+$h_t$ & Posterior probability $\Prob(\K \mid \F_t)$ given public information $\F_t$ \\
+$V,\ V_t,\ V',\ V^*$ & Value, log value path, independent copy of $V$, best informed estimate \\
+$E_0$ & Prior mean $\E[V]$ \\
+$\sigma$ & Standard deviation of $V$ (per $\sqrt{\text{year}}$ for random walk; level in Section~\ref{wn:sec:caps}) \\
+$P_t,\ M_t$ & Market price $\E[V \mid \F_t]$ and full-belief estimate $\E[V \mid \F_t, \K]$ \\
+$e_t,\ e_0$ & Price error in $\N$ (and in Section~\ref{wn:sec:howfast}, price above $0$); plateau level $e_0$ \\
+$t,\ T$ & Elapsed time (age since last showing in Section~\ref{wn:sec:twomarkets}); showing date or mean wait \\
+$B_t,\ z_t,\ y_t$ & Standard Brownian motion, chance orders, and total order flow \\
+$S$ & Standard deviation per $\sqrt{\text{year}}$ of chance orders ($S = 1$ in Sections~\ref{wn:sec:twomarkets} and~\ref{wn:sec:doubt}--\ref{wn:sec:many} steady case) \\
+$\beta,\ L(t)$ & Linear insider trading intensity and Kalman filter gain (Section~\ref{wn:sec:twomarkets}) \\
+$\eta_t,\ \alpha_m$ & General insider trading rate; mean-reversion rate $\sigma \beta (1-g)$ (Section~\ref{wn:sec:twomarkets}) \\
+$c_0,\ \rho,\ f_0$ & Best Sharpe ratio constant ($0.446$), risk aversion, and yearly fee (Section~\ref{wn:sec:twomarkets}) \\
+$x,\ \phi,\ k_p$ & Price multiple of $E_0$, standard normal density, and quantile $\Phi^{-1}(p)$ (Section~\ref{wn:sec:shape}) \\
+$\lambda,\ \xi,\ \Lambda$ & Rate cap of a limited knower, $\xi = \lambda^2 t$, and $\Lambda = n v \xi$ (Sections~\ref{wn:sec:doubt} and~\ref{wn:sec:many}) \\
+$a_t,\ \kappa,\ \kappa'$ & Trading rate, knower's speed cost, and corrector's speed cost (Sections~\ref{wn:sec:doubt} and~\ref{wn:sec:whoasks}) \\
+$\tau,\ \theta,\ \Sigma(t)$ & Strength $T/(\kappa S)^2$, remaining variance share $\theta$, conditional variance $\Sigma(t)$ \\
+$m,\ \psi(t)$ & Constant price impact $\theta/(\kappa S^2)$ and trading slope $\theta/(\kappa \Sigma(t))$ \\
+$\varepsilon,\ w,\ c_1(t)$ & Small doubt $1-g$, parameter $1/\theta - 1 = mT/\kappa$, and first-order slope \\
+$A(t), G(t), W(t), \zeta(t)$ & Value-function coefficients in dynamic optimization \\
+$\nu$ & Hazard rate of random showing date in costly trading (Section~\ref{wn:sec:doubt}) \\
+$v_*,\ \chi,\ k$ & Informed variance share, normalized mean square error, threshold in spreads (Section~\ref{wn:sec:caps}) \\
+$n,\ v,\ \rho_z$ & Number of assets, value correlation, and chance-order correlation (Sections~\ref{wn:sec:twomarkets} and~\ref{wn:sec:many}) \\
+$u,\ H(\xi),\ m_0$ & Scaled time $\sqrt{n}\,\xi$, $\E[\log\cosh(\sqrt{\xi}\,Z)]$, and count of shown values (Section~\ref{wn:sec:many}) \\
+$Z,\ Z'$ & Independent standard normal random variables \\
+$\lambda_{\mathrm{tot}},\ Q$ & Total rate and holding limit per spread of common factor (Section~\ref{wn:sec:many}) \\
+$r,\ \omega(t)$ & Ratio $mT/\kappa'$ and effective cost $\kappa' + m(T-t)$ (Section~\ref{wn:sec:whoasks}) \\
+$\gamma,\ R,\ W_0$ & Dimensionless risk aversion, relative risk aversion, and wealth (Section~\ref{wn:sec:whoasks}) \\
+$J,\ z_{\mathrm{ask}},\ W_{\mathrm{var}}$ & Number of competing traders or askers, cost to ask, remaining variance in $\N$ \\
+$M^{\mathrm{ex}}_t,\ \pi_t$ & Price path without asker's trades and asker's holding (Section~\ref{wn:sec:whoasks}) \\
+$D(t),\ S_{\mathrm{mem}}(t),\ \tau_{\mathrm{mem}}$ & Believer push, follower memory, and memory time constant (Section~\ref{wn:sec:howfast}) \\
+$q,\ U(t),\ x(t)$ & Follower share in $[0,1)$, extra units, and extra selling (Section~\ref{wn:sec:howfast}) \\
+$\alpha,\ d,\ K_{\mathrm{c}}$ & Max belief-decay rate, share of error fallen, fixed corrector holding (Section~\ref{wn:sec:howfast}) \\
+$D_{\mathrm{debt}},\ \mu_{\mathrm{m}}$ & Debt level and margin requirement (Section~\ref{wn:sec:howfast}) \\
+\bottomrule
+\end{tabular}
+\caption{Unified notation used throughout the text.}\label{wn:tab:notation}
+\end{table}
+
+Sections~\ref{wn:sec:twomarkets}--\ref{wn:sec:howfast} introduce their specific model assumptions within this notation. When a part studies a special case (such as values taking only $+1$ and $-1$, or zero prior mean), those restrictions are stated directly in the theorem or subsection where they apply.
+
+%======================================================================
+\section{Two Markets That Look the Same}\label{wn:sec:twomarkets}
+
+The basic question of this section is whether prices and total orders can distinguish a market where someone knows the value from a market where nobody does. We also ask how large the error becomes, whether doubt stops the wandering, what a trader who sees through the market earns, and how a whole kind of asset behaves together.
+
+\subsection{Model}\label{wn:sec:tm_model}
+
+The log value $V_t$ follows a Brownian random walk with standard deviation $\sigma$ per $\sqrt{\text{year}}$: $dV_t = \sigma\,dB^{(V)}_t$, where $B^{(V)}_t$ is a standard Brownian motion. From time to time, $V_t$ is publicly shown to all, arriving as a Poisson event with rate $1/T$ per year, so $T$ is the mean wait between showings. The showing dates are independent of $V_t$ and of chance orders.
+
+Between showings, participants see only the cumulative order flow $y_t$. Chance orders $z_t$ form a standard Brownian motion with standard deviation $1$ per $\sqrt{\text{year}}$ ($S = 1$), independent of $V_t$. We compare two markets:
+\begin{itemize}
+\item In market $\K$, one knower observes $V_t$ and trades at the rate $\beta (V_t - P_t)$ per year on top of $z_t$, so $dy_t = \beta(V_t - P_t)\,dt + dz_t$. Here $\beta > 0$ is given; we do not show that this linear rule is optimal.
+\item In market $\N$, nobody knows $V_t$. There are only chance orders: $dy_t = dz_t$.
+\end{itemize}
+
+In both markets, takers compete, are risk neutral, and price as if they were in $\K$. By the price $P_t$ we mean the expected log value given the orders $\F_t$. (The expected value in money, $\E[\exp(V_t) \mid \F_t]$, would be somewhat higher because of Jensen's inequality.) Immediately after a showing, the gap $V_t - P_t$ is reset to zero. Let $t \ge 0$ denote the time elapsed since the last showing. In $\K$, the standard Kalman--Bucy filter gives the conditional variance $\Sigma_K(t) = \Var(V_t \mid \F_t, \K)$ satisfying
+\[
+\frac{d\Sigma_K}{dt} = \sigma^2 - \beta^2 \Sigma_K(t)^2, \qquad \Sigma_K(0) = 0,
+\]
+whose solution is
+\begin{equation}\label{wn:eq:kalman_var}
+\Sigma_K(t) = \frac{\sigma}{\beta} \tanh(\sigma \beta t).
+\end{equation}
+The price evolves according to
+\begin{equation}\label{wn:eq:kalman_price}
+dP_t = L(t)\,dy_t, \qquad L(t) = \beta \Sigma_K(t) = \sigma \tanh(\sigma \beta t).
+\end{equation}
+As $t$ grows, $L(t)$ soon settles at $\sigma$, and $\Sigma_K(t)$ settles at $\sigma / \beta$.
+
+\subsection{Observational equivalence}\label{wn:sec:tm_equiv}
+
+\begin{theorem}[Known in substance; \citealp{backcrottyli2018}]\label{wn:thm:same_law}
+Up to the next showing, the order flow $y_t$ and the price $P_t$ of market $\K$ and of market $\N$ have the same probability law. Consequently, no test based only on prices and on the sum of all orders between showings can tell which market it is, however long the record.
+\end{theorem}
+
+\noindent\emph{Conditions.} The showing dates must be independent of the value. Participants must see only the aggregate order flow and the price; anyone who observes individual orders or accounts sees more than this record.
+
+\begin{proof}
+In market $\K$, $P_t$ is the best estimate (conditional expectation) of $V_t$ given the past orders $\F_t$. Because $\E[(V_t - P_t)^2] = \Sigma_K(t) \le \sigma/\beta$, the trading rate $\beta(V_t - P_t)$ is square-integrable on every finite interval. Therefore $\E[V_t - P_t \mid \F_t] = 0$ at every moment $t$. The drift of the total order flow $dy_t = \beta(V_t - P_t)\,dt + dz_t$ has conditional expectation
+\[
+\E[\beta(V_t - P_t) \mid \F_t] = 0.
+\]
+Hence the increment $dy_t$ is unforeseeable from past orders (it is a martingale increment with respect to $\F_t$) and has quadratic variation $d\langle y \rangle_t = dt$, because $dz_t$ is a standard Brownian motion and the finite-variation drift contributes zero quadratic variation. By L\'evy's characterization of Brownian motion, $y_t$ is a standard Brownian motion with respect to the public filtration $\F_t$.
+
+In market $\N$, $y_t = z_t$ is a standard Brownian motion by assumption. Therefore the order process $y$ has the same probability law in $\K$ and in $\N$ up to the next showing. Because the showing time is independent of $V$ and $z$ (and hence of $y$ in both regimes), stopping at the showing time preserves equality in law. Finally, in both markets takers compute $P_t$ by the same deterministic functional of the order history $y$ via \eqref{wn:eq:kalman_price}, so the joint law of $(y, P)$ up to the showing is identical in $\K$ and $\N$.
+\end{proof}
+
+\begin{proposition}[Which insider rules preserve the same law; proved and simulated]\label{wn:prop:rule_class}
+Let the insider in $\K$ trade at a general rate $\eta_t$ per year on top of the standard Brownian motion $z_t$, so $dy_t = \eta_t\,dt + dz_t$. Assume that on every finite interval $[0, t_1]$,
+\[
+\E\left[\int_0^{t_1} |\eta_t|\,dt\right] < \infty.
+\]
+Then the aggregate order flow $y$ has the same law in $\K$ and $\N$ if and only if
+\[
+\E[\eta_t \mid \F_t] = 0
+\]
+for almost every $t$ (and almost surely). The prices have the same law as well if takers apply the same pricing rule to $y$ in both markets.
+\end{proposition}
+
+\begin{proof}
+By the innovation representation of a diffusion with integrable drift, the process
+\[
+\tilde{z}_t = y_t - \int_0^t \E[\eta_s \mid \F_s]\,ds
+\]
+is a standard Brownian motion with respect to the public filtration $\F_t$. (Its drift is $\E[\eta_t - \E[\eta_t \mid \F_t] \mid \F_t] = 0$, and its quadratic variation is $dt$.) Thus the public law of $y$ equals the law of a standard Brownian motion if and only if the compensator $\int_0^t \E[\eta_s \mid \F_s]\,ds$ vanishes identically, which holds if and only if $\E[\eta_t \mid \F_t] = 0$ for almost every $t$. Equality of the price laws follows because takers apply the same function of $y$ in both regimes.
+\end{proof}
+
+\begin{remark}[Examples]
+Known bursts of trading intensity and rules that treat an upward gap and a downward gap symmetrically satisfy $\E[\eta_t \mid \F_t] = 0$ and leave the records identical. By contrast, four cases leave a trace in the public order flow: an insider who only buys, an insider whose exit date is unknown to takers, an insider who is present only part of the time while takers believe the insider is always present, and orders submitted in discrete blocks.
+\end{remark}
+
+\subsection{The errors differ}\label{wn:sec:tm_errors}
+
+\begin{theorem}[Proved]\label{wn:thm:errors_differ}
+In the setting of Section~\ref{wn:sec:tm_model} with $g = 1$ (takers are sure of $\K$), let $t$ be the time since the last showing, where $P_0 = V_0$.
+\begin{enumerate}
+\item In market $\N$, the right price (best estimate given what anyone knows) is $V_0$. The error $e_t = P_t - V_0$ is a zero-mean martingale with variance
+\begin{equation}\label{wn:eq:var_err_N}
+\Var_{\N}(e_t) = \sigma^2 \left(t - \frac{\tanh(\sigma \beta t)}{\sigma \beta}\right).
+\end{equation}
+Thus the root mean square error grows as $\sigma \sqrt{t}$ for large $\sigma \beta t$, and its typical size over dates drawn at rate $1/T$ is about $\sigma \sqrt{T}$ when $\sigma \beta T$ is large.
+\item In market $\N$, the whole gap $V_t - P_t$ between the unseen value and the price has variance
+\begin{equation}\label{wn:eq:var_gap_N}
+\Var_{\N}(V_t - P_t) = \sigma^2 \left(2t - \frac{\tanh(\sigma \beta t)}{\sigma \beta}\right).
+\end{equation}
+\item In market $\K$, the price $P_t$ is the best public estimate, and the gap $V_t - P_t$ has variance
+\begin{equation}\label{wn:eq:var_gap_K}
+\Var_{\K}(V_t - P_t) = \frac{\sigma}{\beta} \tanh(\sigma \beta t) \le \frac{\sigma}{\beta}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In $\N$, $dy_t = dz_t$, so $e_t = P_t - V_0 = \int_0^t L(u)\,dz_u$. Because $L(u) = \sigma \tanh(\sigma \beta u)$ is deterministic and bounded, $e_t$ is a zero-mean Gaussian martingale. By It\^o's isometry,
+\[
+\Var_{\N}(e_t) = \int_0^t L(u)^2\,du = \sigma^2 \int_0^t \tanh^2(\sigma \beta u)\,du.
+\]
+Using the identity $\tanh^2(w) = 1 - \operatorname{sech}^2(w) = 1 - \frac{d}{dw}\tanh(w)$, we integrate directly:
+\[
+\int_0^t \tanh^2(\sigma \beta u)\,du = \int_0^t \left(1 - \frac{1}{\sigma \beta}\frac{d}{du}\tanh(\sigma \beta u)\right)du = t - \frac{\tanh(\sigma \beta t)}{\sigma \beta}.
+\]
+Multiplying by $\sigma^2$ gives \eqref{wn:eq:var_err_N}. As $\sigma \beta t \to \infty$, $\tanh(\sigma \beta t) \to 1$, so the variance approaches $\sigma^2 t - \sigma/\beta$, and the root mean square error tends to $\sigma \sqrt{t}$. Averaging $\sigma^2 t$ over an exponential waiting time with mean $T$ gives $\sigma^2 T$, so the root mean square size over dates is about $\sigma \sqrt{T}$ when $\sigma \beta T \gg 1$.
+
+For part 2, write $V_t - P_t = (V_t - V_0) - (P_t - V_0)$. In $\N$, $V_t - V_0$ is independent of the chance orders $z$ and therefore independent of $e_t = P_t - V_0$. Since $\Var(V_t - V_0) = \sigma^2 t$, adding the two variances yields \eqref{wn:eq:var_gap_N}. Part 3 is the Kalman--Bucy variance \eqref{wn:eq:kalman_var}, which is bounded above by $\sigma/\beta$ because $\tanh(\sigma \beta t) < 1$ for all $t \ge 0$.
+\end{proof}
+
+Table~\ref{wn:tab:tm_errors} evaluates these root mean square quantities for $\sigma = 0.3$ and $\beta = 3$, measured in log points.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Years since & $\N$: error vs.\ & $\N$: unseen move & $\N$: whole gap & $\K$: whole gap \\
+showing ($t$) & right price ($e_t$) & of value ($V_t - V_0$) & to value ($V_t - P_t$) & to value ($V_t - P_t$) \\
+\midrule
+1 & 0.14 & 0.30 & 0.33 & 0.27 \\
+3 & 0.41 & 0.52 & 0.66 & 0.31 \\
+5 & 0.59 & 0.67 & 0.89 & 0.32 \\
+10 & 0.89 & 0.95 & 1.30 & 0.32 \\
+\bottomrule
+\end{tabular}
+\caption{Root mean square distances in log points for $\sigma = 0.3$ and $\beta = 3$ (from \eqref{wn:eq:var_err_N}--\eqref{wn:eq:var_gap_K}).}\label{wn:tab:tm_errors}
+\end{table}
+
+In both markets the price moves by $\sigma = 0.30$ a year once $L(t)$ has settled (about three years after a showing at these parameters), as much as the value itself. Before that it moves less: $0.14$ over the first year. Orders and price changes show no autocorrelation pattern, and nothing reverts on average before the showing. In $\N$, a price that stood still at $V_0$ would have mean square distance $\sigma^2 t$ from $V_t$, which is strictly smaller than \eqref{wn:eq:var_gap_N} at every $t > 0$. Trading makes the price strictly worse in mean square, while looking like price discovery.
+
+\subsection{Doubt under the linear rule}\label{wn:sec:tm_doubt}
+
+\begin{proposition}[Proved]\label{wn:prop:tm_rational}
+Suppose takers assign probability $g \in (0,1)$ to $\K$ and $1-g$ to $\N$, and are right on average.
+\begin{enumerate}
+\item If the insider in $\K$ trades against the full-belief estimate $M_t$, namely $\eta_t = \beta(V_t - M_t)$ (which every participant can compute from the order flow), then no record between showings changes $h_t = g$. The fair price is $P_t = V_0 + g(M_t - V_0)$. In market $\N$, its error against $V_0$ has root mean square approaching $g \sigma \sqrt{t}$.
+\item If instead the insider in $\K$ trades against the actual price $P_t$, namely $\eta_t = \beta(V_t - P_t)$, then its absence slowly reveals $\N$. Holding $g$ fixed and taking $L(t)$ settled at $\sigma$, the takers' full-belief estimate $M_t$ in $\N$ obeys
+\begin{equation}\label{wn:eq:tm_mr}
+dM_t = \sigma\bigl(dz_t - \beta(1-g) M_t\,dt\bigr).
+\end{equation}
+Thus $M_t$ mean-reverts at rate $\alpha_m = \sigma \beta (1-g)$ per year, its root mean square stays below $\sqrt{\sigma / (2\beta(1-g))}$ at all times (so the error $g M_t$ stays below $g\sqrt{\sigma/(2\beta(1-g))}$), and the expected log-odds evidence for $\N$ after $t$ years is
+\begin{equation}\label{wn:eq:tm_ev}
+\E_{\N}\left[\log\frac{1-h_t}{h_t} - \log\frac{1-g}{g}\right] = \frac{\alpha_m}{4}\left(t - \frac{1 - e^{-2\alpha_m t}}{2\alpha_m}\right).
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part 1, because $\eta_t = \beta(V_t - M_t)$, we have $\E[\eta_t \mid \F_t, \K] = \beta(\E[V_t \mid \F_t, \K] - M_t) = 0$. By Proposition~\ref{wn:prop:rule_class}, the order flow $y_t$ has the same law in $\K$ and $\N$ up to the showing, so Bayes' rule leaves $h_t = g$ unchanged. Equation~\eqref{wn:eq:price_mix} gives $P_t = V_0 + g(M_t - V_0)$, and Theorem~\ref{wn:thm:errors_differ} implies that $P_t - V_0$ in $\N$ has root mean square approaching $g\sigma\sqrt{t}$.
+
+For part 2, shift coordinates so $V_0 = 0$, and hold $g$ fixed with $L(t) = \sigma$. Then $P_t = g M_t$, and in $\K$ the expected order rate given $\F_t$ is
+\[
+\mu_K(t) = \beta \E[V_t - P_t \mid \F_t, \K] = \beta (M_t - g M_t) = \beta (1-g) M_t.
+\]
+The innovation in $\K$ is $dy_t - \mu_K(t)\,dt$. In $\N$, $dy_t = dz_t$, so the filter update for $M_t$ is $dM_t = \sigma(dz_t - \beta(1-g)M_t\,dt)$, which is \eqref{wn:eq:tm_mr}. This is an Ornstein--Uhlenbeck process with mean-reversion rate $\alpha_m = \sigma \beta (1-g)$ and diffusion coefficient $\sigma$. Its variance starting from $M_0 = 0$ is
+\begin{equation}\label{wn:eq:ou_var}
+\Var_{\N}(M_t) = \sigma^2 \int_0^t e^{-2\alpha_m(t-u)}\,du = \frac{\sigma^2}{2\alpha_m}\left(1 - e^{-2\alpha_m t}\right) = \frac{\sigma}{2\beta(1-g)}\left(1 - e^{-2\alpha_m t}\right).
+\end{equation}
+Since $1 - e^{-2\alpha_m t} < 1$, the root mean square of $M_t$ is strictly below $\sqrt{\sigma/(2\beta(1-g))}$ for every $t \ge 0$, and the root mean square of $P_t = g M_t$ is strictly below $g\sqrt{\sigma/(2\beta(1-g))}$.
+
+By Girsanov's theorem, the log-likelihood ratio of $\N$ against $\K$ from observing $y_t = z_t$ (drift $0$ in $\N$, conditional drift $\mu_K(t)$ in $\K$) has increment
+\[
+d\log\frac{d\Prob_{\N}}{d\Prob_{\K}} = -\mu_K(t)\,dz_t + \frac{1}{2}\mu_K(t)^2\,dt.
+\]
+Taking expectations in $\N$ gives
+\[
+\E_{\N}\left[\log\frac{1-h_t}{h_t} - \log\frac{1-g}{g}\right] = \frac{1}{2}\int_0^t \E_{\N}[\mu_K(u)^2]\,du = \frac{\beta^2(1-g)^2}{2}\int_0^t \Var_{\N}(M_u)\,du.
+\]
+Substituting \eqref{wn:eq:ou_var} and noting $\beta^2(1-g)^2 \sigma^2 / (2\alpha_m) = \alpha_m / 2$, we obtain
+\[
+\frac{\alpha_m}{4}\int_0^t \left(1 - e^{-2\alpha_m u}\right)du = \frac{\alpha_m}{4}\left(t - \frac{1 - e^{-2\alpha_m t}}{2\alpha_m}\right),
+\]
+which is \eqref{wn:eq:tm_ev}.
+\end{proof}
+
+So a large error can grow under sensible beliefs, without moods, without followers of the price and without borrowed money (part 1).
+
+With $\sigma = 0.3$ and $\beta = 3$, the expected evidence \eqref{wn:eq:tm_ev} reaches $2.94$ (odds of 19 to 1) after about $136$ years at $g = 0.9$, $55$ years at $g = 0.75$, $27$ years at $g = 0.5$, and $18$ years at $g = 0.25$. So the evidence accumulates slowly. Yet the bound on the error $g M_t$ is much tighter than in Theorem~\ref{wn:thm:errors_differ}: it stays below $0.64$ log points at $g = 0.9$, $0.34$ at $g = 0.75$, and $0.16$ at $g = 0.5$, whatever the time $t$ (with $g$ held fixed). When $g$ is revised dynamically as evidence arrives (computed), the typical error after $10$ years is $0.63$ starting from $g = 0.9$ (in place of $0.81$), and $0.27$ starting from $g = 0.5$ (in place of $0.45$).
+
+\subsection{What a corrector who sees through it earns}\label{wn:sec:tm_pay}
+
+Suppose one trader knows that the market is $\N$, while all other takers hold $g = 1$. The trader bets on the price returning to $V_0$ when the showing occurs. At elapsed time $t$ since the last showing, let the error be $e = P_t - V_0$. Betting one unit short against $e$ earns an expected rate of gain $e/T$ per year from the showing arriving at rate $1/T$. The instantaneous variance per year is $L(t)^2$ from the wandering of the price (approaching $\sigma^2$ once $L$ settles), plus $(e^2 + \sigma^2 t)/T$ from the jump $V_t - P_t = (V_t - V_0) - e$ at the showing (since $V_t - V_0$ and $e$ are independent with variances $\sigma^2 t$ and $e^2$).
+
+\begin{proposition}[Computed, with a closed form]\label{wn:prop:tm_sharpe}
+Suppose the mean wait $T$ is long compared with $1/(\sigma \beta)$, so $L(t) \approx \sigma$ and $e_t \sim \mathcal{N}(0, \sigma^2 t)$. At elapsed time $t$ and error $e$, the instantaneous squared ratio of expected gain to standard deviation is
+\[
+\frac{(e/T)^2}{\sigma^2 + (e^2 + \sigma^2 t)/T}.
+\]
+Averaging over the stationary exponential distribution of the age $t$ (mean $T$) and the Gaussian distribution of $e$ given $t$, the best yearly ratio of gain to risk (root mean square over dates, choosing weight proportional to gain divided by variance at each $(t, e)$) is
+\begin{equation}\label{wn:eq:tm_c0}
+\frac{c_0}{\sqrt{T}}, \qquad c_0 = \left(\E\left[\frac{u Z^2}{1 + u(Z^2 + 1)}\right]\right)^{1/2} \approx 0.446,
+\end{equation}
+where $u = t/T \sim \mathrm{Exp}(1)$ and $Z \sim \mathcal{N}(0,1)$ are independent. For long waits, this ratio does not depend on $\sigma$: higher volatility enlarges the error and the risk in exact proportion. For shorter waits, the ratio is smaller and rises with $\sigma$ and $\beta$.
+\end{proposition}
+
+\begin{proof}
+Write $t = uT$ and $e = \sigma \sqrt{t}\,Z = \sigma \sqrt{T}\,\sqrt{u}\,Z$, where $u \sim \mathrm{Exp}(1)$ and $Z \sim \mathcal{N}(0,1)$ are independent. For any state-dependent position size $w(u, Z)$, the unconditional expected gain rate is $\E[w(u,Z) \mu(u,Z)]$ with $\mu(u,Z) = (\sigma/\sqrt{T})\sqrt{u}\,Z$, and the unconditional variance rate is $\E[w(u,Z)^2 \Sigma_r(u,Z)]$ with $\Sigma_r(u,Z) = \sigma^2(1 + u(Z^2 + 1))$. By the Cauchy--Schwarz inequality,
+\[
+\frac{\bigl(\E[w\mu]\bigr)^2}{\E[w^2 \Sigma_r]} \le \E\left[\frac{\mu^2}{\Sigma_r}\right] = \frac{1}{T}\,\E\left[\frac{u Z^2}{1 + u(Z^2 + 1)}\right],
+\]
+with equality when $w(u,Z) \propto \mu(u,Z)/\Sigma_r(u,Z)$. Taking square roots gives \eqref{wn:eq:tm_c0}. The factor $\sigma^2$ cancels between $\mu^2$ and $\Sigma_r$.
+\end{proof}
+
+\begin{remark}[Comparison with a steady-gap bound]
+Let correctors have risk aversion $\rho$ and a running capital bill $f_0$ per year as a share of wealth. A steady error pays them once the squared gain-to-risk ratio exceeds $2\rho f_0$. Solving
+\[
+\frac{(e/T)^2}{\sigma^2 + (e^2 + \sigma^2 T)/T} = 2\rho f_0
+\]
+for $e$ at the mean age $t = T$ gives
+\[
+e = \sigma T \sqrt{\frac{4\rho f_0}{1 - 2\rho f_0 T}}
+\]
+provided $T < 1/(2\rho f_0)$. A related bound for a steady gap and one unknown date gives $\sigma T \sqrt{4\rho f_0}$. The two formulas look alike, but the factor of $2$ inside $4\rho f_0$ has a different source here: in that bound it comes from building up a position at a steady pace, whereas here the position can change at once and there are two risks of size $\sigma^2$ (the wandering of the price and the unseen move of the value revealed at the showing). The denominator $1 - 2\rho f_0 T$ comes from the risk $e^2/T$ carried by the error itself at the showing. Under mean-variance preferences and a steady error, there is no limit at all once $T \ge 1/(2\rho f_0)$, which is $25$ years at $f_0 = 0.01$ and $\rho = 2$.
+\end{remark}
+
+\begin{remark}[Many assets at once; argued from Proposition~\ref{wn:prop:tm_sharpe}]
+With $n$ assets whose errors are independent, the squared gain-to-risk ratios add, so the combined ratio is $c_0 \sqrt{n/T}$: about $1.4$ per year for $n = 100$ and $T = 10$. Thus poor pay does not protect an error specific to one asset. If the errors have correlation $v < 1$, a uniform bet on all of them earns at most about $c_0/\sqrt{T}$ if all are shown on the same day, and up to $1/\sqrt{T}$ if many are shown on separate days (since the risks of the showings spread out): $0.14$ and $0.32$ for $T = 10$. Bets on differences across assets come on top; when showings are on separate days, their pay grows with $n$ for every $v < 1$. If all assets are shown together, all bets together reach about $1/\sqrt{T}$ (because the variance of the common showing jump cannot be diversified). Thus what a kind has in common is protected, and with separate showing dates the rest is not.
+\end{remark}
+
+Averaging over dates with a running bill $f_0$ that is paid continuously, a bet on one asset pays only if $T$ is below about $c_0^2/(2\rho f_0)$ when $T$ is long compared with $1/(\sigma\beta)$. Table~\ref{wn:tab:tm_nobody_comes} shows the upper cutoff on $T$ computed numerically with the exact finite-$T$ filter gain $L(t)$ at $\sigma = 0.3$ and $\beta = 3$, starting from the first day after a showing.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Annual bill $f_0$ & Risk aversion $\rho = 2$ & Risk aversion $\rho = 4$ \\
+\midrule
+0.25 per cent of wealth & 18 years & 9 years \\
+1 per cent of wealth & 3.6 years & 1.2 years \\
+2 per cent of wealth & 1.2 years & never \\
+\bottomrule
+\end{tabular}
+\caption{Maximum mean wait $T$ for which betting against a single $\N$ market pays on average over dates, with $\sigma = 0.3$ and $\beta = 3$ (computed from the exact finite-$T$ filter).}\label{wn:tab:tm_nobody_comes}
+\end{table}
+
+\subsection{A whole kind rises or falls together}\label{wn:sec:tm_kind}
+
+\begin{theorem}[Known in substance; \citealp{kingwadhwani1990,pasquariello2007,caballe1989}]\label{wn:thm:kind_corr}
+Consider $n$ assets of a new kind. Takers believe that their log values evolve as a multivariate Brownian motion with covariance matrix $\Omega$ (each with variance $\sigma^2$ per year and pairwise correlation $v$), and price as if every asset had a knower trading linearly against its own gap. Let the order flow covariance matrix (per year) be any positive definite matrix $C$ (not necessarily diagonal). Once the Kalman filter has settled to a steady state, the price steps in market $\N$ have covariance matrix exactly $\Omega$, regardless of $C$.
+\end{theorem}
+
+\begin{proof}
+In market $\K$, the steady-state public price updates are $dP_t = L\,dy_t$, where the steady-state gain matrix $L$ satisfies the multivariate Kalman--Bucy filter equations. Write $\beta_M$ for the diagonal matrix of insider trading intensities, and $\Sigma_K$ for the steady-state conditional covariance matrix of $V_t$ given $\F_t$. Then $L = \Sigma_K \beta_M' C^{-1}$ and the algebraic Riccati equation reads $0 = \Omega - \Sigma_K \beta_M' C^{-1} \beta_M \Sigma_K$. Hence the instantaneous covariance of price steps in $\K$ is
+\[
+L C L' = \Sigma_K \beta_M' C^{-1} C C^{-1} \beta_M \Sigma_K = \Sigma_K \beta_M' C^{-1} \beta_M \Sigma_K = \Omega.
+\]
+By the multivariate extension of Theorem~\ref{wn:thm:same_law}, the order flow $y_t$ has the same law in $\K$ and in $\N$ up to the showing (in every direction, since $\E[\eta_t \mid \F_t, \K] = 0$). Therefore the price steps $L\,dy_t$ in $\N$ also have covariance matrix $L C L' = \Omega$, independent of $C$.
+\end{proof}
+
+A shared component in the chance orders is not required, and if takers know about it, it changes nothing: they discount what all orders share. If takers do not know about a shared component in the chance orders, we guess (not computed) that the kind moves further than this.
+
+Table~\ref{wn:tab:tm_kind} reports a simulation of $20$ assets with $\sigma = 0.3$ after $10$ years.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Believed value & Order & Price & Error of & Error of kind \\
+correlation ($v$) & correlation & correlation & one asset & as a whole \\
+\midrule
+0 & 0 & 0.00 & 0.95 & 0.22 \\
+0 & 0.5 & 0.00 & 0.95 & 0.22 \\
+0.5 & 0 & 0.49 & 0.94 & 0.67 \\
+0.5 & 0.5 & 0.50 & 0.95 & 0.69 \\
+0.8 & 0 & 0.80 & 0.94 & 0.85 \\
+\bottomrule
+\end{tabular}
+\caption{Simulated correlations and root mean square errors (log points) for $20$ assets, $\sigma = 0.3$, after $10$ years.}\label{wn:tab:tm_kind}
+\end{table}
+
+Which part is corrected? Argued from Proposition~\ref{wn:prop:tm_sharpe} (and not computed as an equilibrium), bets on differences within the kind are many and independent, so their pay grows with $n$. The kind as a whole is one bet. Its pay equals that of Proposition~\ref{wn:prop:tm_sharpe} if all assets are shown on the same day. If many are shown on separate days, the showing risks average out and the pay rises by up to $1/c_0 \approx 2.2$ times. Thus correctors who see through the market put the assets in order against each other and leave the level of the whole kind wrong.
+
+How far can the whole kind drift? Table~\ref{wn:tab:tm_howfar} lists the multiplicative factors $\exp(g\sqrt{v}\,\sigma\sqrt{t})$ (one standard deviation, exceeded by one kind in six) and $\exp(2g\sqrt{v}\,\sigma\sqrt{t})$ (two standard deviations, exceeded by one kind in forty) for $g = 0.9$ and $v = 0.5$. Equally many kinds stand too low; nothing in this section makes rises more common than falls.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Annual movement $\sigma$ & After 2 years & After 5 years & After 10 years \\
+\midrule
+0.3 & 1.3; 1.7 & 1.5; 2.3 & 1.8; 3.3 \\
+0.6 & 1.7; 2.9 & 2.3; 5.5 & 3.3; 11 \\
+0.9 & 2.2; 5.1 & 3.6; 13 & 6.1; 37 \\
+\bottomrule
+\end{tabular}
+\caption{Multiplicative error factors (one sd; two sd) for the kind average at $g = 0.9$ and $v = 0.5$, computed from $\exp(k g \sqrt{v}\,\sigma\sqrt{t})$ with $k = 1, 2$.}\label{wn:tab:tm_howfar}
+\end{table}
+
+\subsection{How it ends: together after a few showings, and the role of delay}\label{wn:sec:tm_ends}
+
+Assume that either all assets of the kind have a knower ($\K$) or none does ($\N$). Then one showing speaks for the whole kind, because in $\K$ the price was close to the value and in $\N$ it was not. Every price in the kind is $V_0 + h_t(M_t - V_0)$, so when $h_t$ drops, every asset in the kind snaps back at once, including those not yet shown.
+
+Table~\ref{wn:tab:tm_showings} shows the computed median posterior belief $h_t$ in $\N$ after $1, 2, 3, 5,$ and $10$ showings, for a kind with $v = 0.5$ whose values are shown at the same date.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Age of kind, prior $g$ & 1 showing & 2 & 3 & 5 & 10 \\
+\midrule
+2 years, $g = 0.9$ & 0.89 & 0.82 & 0.72 & 0.49 & 0.11 \\
+5 years, $g = 0.9$ & 0.76 & 0.19 & 0.02 & 0.00 & 0.00 \\
+5 years, $g = 0.99$ & 0.97 & 0.72 & 0.19 & 0.00 & 0.00 \\
+10 years, $g = 0.9$ & 0.27 & 0.00 & 0.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\caption{Median belief $h_t$ that knowers exist after showings at the same date, for a kind in $\N$ with $v = 0.5$ (computed by simulation).}\label{wn:tab:tm_showings}
+\end{table}
+
+The older the kind and the larger the prior error, the fewer showings it takes. A kind that stands too high falls as a whole within the first one to ten outcomes, and one that stands too low rises.
+
+If values are shown at random dates from the very beginning, a large kind is discovered while its errors are still small. What allows a large error to build is a delay without showings. Table~\ref{wn:tab:tm_delay} reports simulations for a kind in $\N$ of independent assets that all start at the same time: no value is shown before the delay, and after the delay each asset is shown independently with chance $1/5$ per year. Each entry gives: showings needed until $h_t$ has halved; years since start; and typical error of one asset just before, in log points.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Assets ($n$), delay & $g = 0.5$ & $g = 0.9$ & $g = 0.99$ \\
+\midrule
+10, none & 5; 3.1; 0.21 & 6; 4.2; 0.47 & 7; 5.6; 0.63 \\
+100, none & 19; 1.1; 0.07 & 25; 1.4; 0.19 & 31; 1.9; 0.27 \\
+100, 2 years & 3; 2.2; 0.16 & 5; 2.3; 0.29 & 8; 2.4; 0.34 \\
+100, 5 years & 2; 5.1; 0.30 & 2; 5.1; 0.54 & 3; 5.1; 0.60 \\
+100, 10 years & 1; 10.1; 0.45 & 1; 10.1; 0.81 & 2; 10.1; 0.89 \\
+\bottomrule
+\end{tabular}
+\caption{Effect of a delay before the first showings (computed using the full filter $L(t)$). Each cell: showings to halve $h_t$; years since start; typical error just before in log points.}\label{wn:tab:tm_delay}
+\end{table}
+
+When the first values arrive only after five years or more, that delay determines how far the kind can drift, and the number of assets hardly matters. Without a delay, $n$ matters strongly: at $g = 0.9$ the error is $0.47$ for $10$ assets and $0.19$ for $100$. (A coarser earlier simulation that let the price wander at full speed $\sigma$ from day one is left out; it overstated the evidence per showing by about $0.5$ in log odds.)
+
+\begin{remark}[Reading of Section~\ref{wn:sec:twomarkets}, not tested]
+In this model, the places to look for a large error for nothing are new kinds of assets started around the same time, no value shown for years followed by outcomes close together, orders whose senders might know, and takers nearly sure that someone does. It predicts ordinary volatility, no mean reversion before the showing, co-movement within the kind, correct relative ordering inside the kind, and an end at the first outcomes for the whole kind. It does not point to index bets near their day, bills or old businesses.
+\end{remark}
+
+%======================================================================
+\section{Which Way the Errors Go}\label{wn:sec:shape}
+
+Section~\ref{wn:sec:twomarkets} used a symmetric log random walk, so upward and downward errors were equally likely. Here we allow any nonnegative distribution for the value and replace the fixed linear trading rule with the optimal strategy of a knower facing a known showing date.
+
+\subsection{Model}\label{wn:sec:sh_model}
+
+A single asset has value $V \ge 0$, shown at a known date $T > 0$. All participants share a true prior distribution for $V$ with mean $E_0 = \E[V] > 0$ and finite variance. Before $T$, participants observe only the aggregate order flow $y_t$, where chance orders $z_t$ are a standard Brownian motion ($S = 1$). Takers are sure that one knower observes $V$ and can trade without limit ($g = 1$), and set $P_t = \E[V \mid \F_t]$.
+\begin{itemize}
+\item In market $\K$, the knower observes $V$ and trades optimally. For continuous distributions this is the equilibrium of \citet{back1992} (read as restated in lecture notes by \citealp{cetinnotes2018}): total orders look like a standard Brownian motion to the public, and the price converges to $V$ just before $T$. (For a two-point distribution, a further check shows that every strategy ending at the right side yields the same maximal profit to the knower, so a randomized rule ending at $V$ is optimal and leaves no trace.)
+\item In market $\N$, nobody knows $V$. Orders are pure chance ($dy_t = dz_t$), and takers price as in $\K$.
+\end{itemize}
+
+\subsection{False convergence and the shape of booms and slumps}\label{wn:sec:sh_results}
+
+\begin{theorem}[One step from \citealp{back1992}]\label{wn:thm:false_value}
+Given the equilibrium of \citet{back1992} in $\K$, the order flow $y_t$ and price $P_t$ have the same probability law in $\K$ and $\N$ up to $T$. Consequently, just before $T$, the price $P_{T-}$ in market $\N$ converges to a random variable $V'$ that has the same distribution as $V$ and is independent of $V$.
+\end{theorem}
+
+\begin{proof}
+In the equilibrium of \citet{back1992}, the aggregate order flow $y$ in $\K$ is a standard Brownian motion with respect to the public filtration, and $P_t$ is a deterministic function of the order history $y$ up to time $t$ such that $P_{T-} = V$ almost surely. In $\N$, $y = z$ is a standard Brownian motion, and takers apply the same pricing functional. Hence the law of the path $(P_t)_{0 \le t < T}$ is the same in $\N$ as in $\K$. In particular, $P_{T-}$ in $\N$ exists almost surely and has the same distribution as $V$. Because $y = z$ in $\N$ is independent of $V$, $V' = P_{T-}$ is independent of $V$.
+\end{proof}
+
+In market $\N$, the market settles with full confidence on a value $V'$ drawn independently from the prior. Nobody could have done better than $E_0$.
+
+\begin{theorem}[Textbook martingale bounds applied here]\label{wn:thm:shape_bounds}
+In market $\N$ under the setting of Section~\ref{wn:sec:sh_model}:
+\begin{enumerate}
+\item[(a)] $\E_{\N}[P_t] = E_0$ for every $t \in [0, T)$. Thus no kind of market is overpriced on average.
+\item[(b)] For every $x > 0$, the probability that $P_t$ ever reaches $x E_0$ before $T$ satisfies
+\begin{equation}\label{wn:eq:doob_bound}
+\Prob_{\N}\!\left(\sup_{0 \le t < T} P_t \ge x E_0\right) \le \frac{1}{x}.
+\end{equation}
+\item[(c)] Just before the showing, $\Prob_{\N}(P_{T-} > x E_0) = \Prob(V > x E_0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because $(P_t)_{0 \le t < T}$ has the same law as $(\E[V \mid \F_t])_{0 \le t < T}$ in $\K$, it is a martingale starting at $P_0 = E_0$. Hence $\E_{\N}[P_t] = E_0$, proving (a). Since $V \ge 0$, $P_t \ge 0$ almost surely for all $t$. Applying Doob's maximal inequality to the nonnegative martingale $P$ gives
+\[
+\Prob_{\N}\!\left(\sup_{0 \le t < T} P_t \ge x E_0\right) \le \frac{\E_{\N}[P_{T-}]}{x E_0} = \frac{E_0}{x E_0} = \frac{1}{x},
+\]
+proving (b). Part (c) follows directly from Theorem~\ref{wn:thm:false_value}, since $P_{T-} = V'$ has the same law as $V$.
+\end{proof}
+
+Booms and slumps for nothing are therefore asymmetric in general: they inherit the shape of the prior distribution. For a continuous martingale that starts at $E_0$, stays between $v_L$ and $v_H$ and ends at $v_L$ or $v_H$ (a value with two levels), optional stopping gives exact crossing probabilities: $\Prob(\sup P_t \ge u_0) = (E_0 - v_L)/(u_0 - v_L)$ for $E_0 < u_0 \le v_H$, and $\Prob(\inf P_t \le \ell_0) = (v_H - E_0)/(v_H - \ell_0)$ for $v_L \le \ell_0 < E_0$. For a geometric Brownian motion $\exp(\sigma B_t - \frac{1}{2}\sigma^2 t)$ over $t \in [0,1]$, the reflection principle gives exact crossing probabilities as well. Table~\ref{wn:tab:shape} compares five priors.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Prior belief about $V$ & Ever above & Ever above & Ever below & Ever below \\
+ & $1.5 E_0$ & $3 E_0$ & $E_0 / 1.5$ & $E_0 / 3$ \\
+\midrule
+Long shot: $100$ w.p.\ $0.05$, else $20$ & 0.25 & 0.08 & 0 & 0 \\
+Nearly sure: $100$ w.p.\ $0.95$, else $20$ & 0 & 0 & 0.11 & 0.06 \\
+Even: $100$ or $20$ & 0.57 & 0 & 0.67 & 0.50 (end only) \\
+Growth unknown: yield $\sim U[0.01, 0.05]$ & 0.34 & 0 & 0.49 & 0 \\
+Growth normal: log value sd $0.75$ & 0.47 & 0.08 & 0.70 & 0.24 \\
+\bottomrule
+\end{tabular}
+\caption{Crossing probabilities in $\N$ before the showing. Rows 1--3 and 5 are exact; row 4 is computed numerically with crossings between steps included.}\label{wn:tab:shape}
+\end{table}
+
+Growth uncertainty alone does not produce upward-only booms. Even when value is payout divided by (discount rate minus growth), which is convex in growth, a uniform prior on payout yield from $1$ to $5$ per cent (mean value $25 \ln 5 \approx 40.24$ times the payout) makes slumps more common than booms, with largest moves of comparable factor ($2.5$ times up, $2$ times down). What produces booms without slumps is the long shot: a large, unlikely success ($100$ with probability $0.05$, else $20$, $E_0 = 24$), where the worst possible slump is only from $24$ to $20$.
+
+\subsection{Reversion at the showing and quiet-then-wild volatility}\label{wn:sec:sh_rev_vol}
+
+\begin{proposition}[Proved and computed]\label{wn:prop:shape_reversion}
+In market $\N$, conditional on any price $P_t$ before $T$, the expected value shown at $T$ is $E_0$. Hence a price standing at $x E_0$ falls on average to $1/x$ of itself at the showing, and a price below $E_0$ rises back to $E_0$. In market $\K$, the expected value shown equals $P_t$. Before $T$, nothing reverts on average in either market while $g = 1$.
+\end{proposition}
+
+\begin{proof}
+In $\N$, the order flow $z$ is independent of $V$, so $\E_{\N}[V \mid \F_t] = \E[V] = E_0$ for every $t < T$. Thus $\E_{\N}[V / P_t \mid P_t = x E_0] = E_0 / (x E_0) = 1/x$. In $\K$, $P_t = \E_{\K}[V \mid \F_t]$ by definition, so $\E_{\K}[V \mid P_t] = P_t$. Both statements about no reversion before $T$ follow because $P_t$ is a martingale in both regimes.
+\end{proof}
+
+For the long shot ($100$ with probability $0.05$, else $20$), prices above $1.5 E_0 = 36$ nine tenths of the way to $T$ stand at $2.8 E_0$ on average (computed from the Gaussian quantile update $P_t = 20 + 80 \Phi((k_{0.05} + \sqrt{t/T}\,Z)/\sqrt{1-t/T})$). After the showing, they average $1.0 E_0$ in $\N$ and $2.8 E_0$ in $\K$.
+
+The same order flow moves the price most when the belief is in the middle. For a binary value taking $100$ or $20$ with probability $p_t$ on $100$, the price is $P_t = 20 + 80 p_t$, and under the Back equilibrium the normalized instantaneous volatility of the price (in shares of $P_t$, scaled by $\sqrt{T}$) at fraction $t/T$ of the horizon is
+\begin{equation}\label{wn:eq:bin_vol}
+\frac{80\,\phi(k_{p_t})}{P_t \sqrt{1 - t/T}},
+\end{equation}
+where $\phi$ is the standard normal density and $k_p = \Phi^{-1}(p)$. Halfway to the showing ($t/T = 0.5$):
+\begin{itemize}
+\item For the nearly sure asset at belief $p_t = 0.95$ ($P_t = 96$), the volatility \eqref{wn:eq:bin_vol} is $0.12$. At $p_t = 0.50$ ($P_t = 60$), it rises to $0.75$, six times larger. Thus a nearly sure asset stays quiet for long; once chance orders push belief toward the middle, its fall accelerates on nothing but chance orders.
+\item For the long shot at $p_t = 0.05$ ($P_t = 24$), the volatility is $0.49$, livelier from the start; at $p_t = 0.90$ ($P_t = 92$), it falls to $0.22$. As it rises it first becomes wilder, and only near certainty does it calm.
+\end{itemize}
+For the nearly sure asset, a computation gives that the largest fall within one twentieth of the wait is $4$ per cent in the median case, $24$ per cent or more in one case in ten, and $48$ per cent or more in one case in twenty.
+
+\begin{remark}[Reading of Section~\ref{wn:sec:shape}, not tested]
+For new things where a great success is possible and unlikely, large moves for nothing are upward; for things held to be nearly sure, they are downward. The average price moves neither way (most long shots drift slowly downward, here from $24$ toward $20$). The direction can be read from the prior before the move. Moves cannot pass the best or worst value thought possible, with chance at most $1/x$ of reaching $x E_0$. Where nobody knows and takers are sure that somebody does, and given that the belief about $V$ is right, nothing reverts on average before the showing and all of it reverts on average at the showing; with doubt, part or all may revert earlier (Section~\ref{wn:sec:doubt}).
+\end{remark}
+
+%======================================================================
+\section{What Doubt Does}\label{wn:sec:doubt}
+
+Sections~\ref{wn:sec:twomarkets} and~\ref{wn:sec:shape} mostly kept $g = 1$. Now let takers rationally doubt that a knower exists: $0 < g < 1$. The answer depends sharply on what a knower would do in $\K$. If a knower would push the price all the way to the value by $T$, then the price in $\N$ is back at the prior mean by $T$ for every $g < 1$ (and, if $V$ has no lump of probability at that mean, people are then sure that nobody knows). If a knower would go on trading at a steady capped rate for good, and people know that, silence gradually reveals $\N$ even without a showing. If one knower faces a quadratic cost of trading fast and trades in the best way, then to lowest order in $1-g$ silence tells only through the square of the doubt; in the cases computed ($g = 0.9$ and $0.5$) most of the error survives until $T$.
+
+\subsection{When a knower would reveal the value}\label{wn:sec:db_reveal}
+
+Let $V$ have prior mean $E_0$, to be shown at time $T$. With probability $g \in (0,1)$, market $\K$ obtains and one person knows $V$; otherwise $\N$ obtains and only chance orders arrive. Participants know $g$, observe $\F_t$, update $h_t = \Prob(\K \mid \F_t)$ by Bayes' rule, and set $P_t = \E[V \mid \F_t]$. Nobody trades against the price in $\N$.
+
+\begin{theorem}[Proved]\label{wn:thm:doubt_unravel}
+Let $V$ have no atom (lump of probability) at $E_0$, and suppose that in regime $\K$ the price converges to $V$ by the showing date $T$ (i.e., $P_{T-} = V$ almost surely in $\K$). Then in regime $\N$, by the showing date $T$, participants become certain that nobody knows ($h_{T-} = 0$ almost surely in $\N$), and the price returns to $E_0$ ($P_{T-} = E_0$ almost surely in $\N$). This holds for every $g < 1$, however close to $1$.
+\end{theorem}
+
+\begin{proof}
+Let $\F_{T-}$ denote all public information observed before the showing, let $h = \Prob(\K \mid \F_{T-})$, and let $M = \E[V \mid \F_{T-}, \K]$. By \eqref{wn:eq:price_mix},
+\[
+P = P_{T-} = E_0 + h(M - E_0).
+\]
+By assumption, in regime $\K$ we have $P = V$ almost surely. Because $P$ is measurable with respect to $\F_{T-}$, conditional on $(\F_{T-}, \K)$ the value $V$ is known and equals $P$; hence $M = P$ almost surely in $\K$. Substituting $M = P$ into the price equation gives
+\[
+(1 - h)(M - E_0) = 0 \quad \text{almost surely in } \K.
+\]
+Since $M = V$ in $\K$ and $V$ has no atom at $E_0$, we have $M \neq E_0$ almost surely in $\K$. Therefore $h = 1$ almost surely in $\K$.
+
+Now compute the expectation of $h(1-h)$ across both regimes. By the tower property,
+\[
+\E[h(1-h)] = \E\bigl[\Prob(\K \mid \F_{T-})(1-h)\bigr] = g\,\E_{\K}[1 - h] = 0.
+\]
+Since $h(1-h) \ge 0$ everywhere, $h \in \{0, 1\}$ almost surely in both regimes. Finally,
+\[
+\Prob(\N \text{ and } h = 1) = \E\bigl[(1-h)\mathbf{1}_{\{h=1\}}\bigr] = \E\bigl[\mathbf{1}_{\{h=1\}}(1 - \Prob(\K \mid \F_{T-}))\bigr] = 0,
+\]
+because $\Prob(\K \mid \F_{T-}) = h = 1$ on the event $\{h = 1\}$. Thus $h = 0$ almost surely in $\N$, and \eqref{wn:eq:price_mix} gives $P = E_0$ almost surely in $\N$.
+\end{proof}
+
+\begin{remark}[Atom at $E_0$ and interpretation]
+If $V$ does have an atom at $E_0$, participants in $\N$ may retain positive belief $h > 0$ on the event $M = E_0$, yet the price in $\N$ still ends at $E_0$: wherever $h < 1$ and $M \neq E_0$, regime $\K$ has probability zero (since $(1-h)(M-E_0) = 0$ in $\K$), so $h = 0$ there. Notice that without an atom at $E_0$, the hypothesis ``$P_{T-} = V$ in $\K$'' is equivalent to ``$h_{T-} = 1$ in $\K$''. The theorem does not say how late the unraveling occurs; for $g$ close to $1$, the error can stay large until near $T$. Moreover, the theorem does not depend on the knower's trading rule, only on where $P$ ends in $\K$. It does not prove that an equilibrium with $P_{T-} = V$ exists for $g < 1$; that a knower who may trade as much as they like, fears no risk and knows the date has a reason to go on while a gap is left is a reason and not a proof. For a knower who does not bring the price to the value, the price in $\N$ can end at a false value at every $g$, and one who trades against the price for full belief (Proposition~\ref{wn:prop:tm_rational}, part 1) leaves the doubt at $g$ for good.
+\end{remark}
+
+\subsection{A knower with a capped trading rate}\label{wn:sec:db_capped}
+
+Suppose instead that a knower in $\K$ can trade at most at rate $\lambda$ per year (because of limited funds, fear of detection, or risk aversion), against chance orders with standard deviation $1$ per $\sqrt{\text{year}}$ ($S = 1$), with orders arriving smoothly as a flow without discrete blocks. Then $\K$ and $\N$ cannot be distinguished with certainty in any finite time.
+
+\begin{proposition}[Proved]\label{wn:prop:cap_ev_bound}
+If the trading rate $\eta_t$ of a knower in $\K$ satisfies $|\eta_t| \le \lambda$ for all $t$, then in regime $\N$ the expected fall in the log odds for $\K$ over $t$ years is at most $\frac{1}{2}\lambda^2 t$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu_K(u) = \E[\eta_u \mid \F_u, \K]$ be the expected order drift in $\K$. Since $|\eta_u| \le \lambda$, we have $|\mu_K(u)| \le \lambda$. By Girsanov's theorem, the log-likelihood ratio of $\N$ against $\K$ on $[0,t]$ from observing $y_u = z_u$ in $\N$ has expectation
+\[
+\E_{\N}\left[\log\frac{d\Prob_{\N}}{d\Prob_{\K}}\right] = \frac{1}{2}\int_0^t \E_{\N}\bigl[\mu_K(u)^2\bigr]\,du \le \frac{1}{2}\lambda^2 t. \qedhere
+\]
+\end{proof}
+
+\begin{example}[Binary value and full-rate trading; computed]\label{wn:ex:doubt_binary}
+Let $V \in \{+1, -1\}$ with equal probabilities ($E_0 = 0$, spread $1$), and suppose a knower trades at the full rate $\lambda V$ at all times. Define $\xi = \lambda^2 t$. In $\N$, $y_t \sim \mathcal{N}(0, t)$, so $\lambda y_t = \sqrt{\xi}\,Z$ with $Z \sim \mathcal{N}(0,1)$. The likelihood ratio of $\K$ against $\N$ is
+\[
+\mathcal{L}(\xi, Z) = e^{-\xi/2}\cosh(\sqrt{\xi}\,Z),
+\]
+the posterior probability of $\K$ is $h = g\mathcal{L} / (g\mathcal{L} + 1 - g)$, the full-belief estimate is $M = \tanh(\sqrt{\xi}\,Z)$, and the price is $P = h M$. Table~\ref{wn:tab:doubt_single} shows the root mean square error in $\N$ and (in parentheses) the mean posterior belief $\E_{\N}[h]$ that someone knows, evaluated in $\N$, together with the share of variance eliminated in $\K$ when $g = 1$ ($\E_{\K}[M^2]$).
+\end{example}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$\xi = \lambda^2 t$ & $g = 0.99$ & $g = 0.9$ & $g = 0.5$ & $\K$ ($g=1$): share of \\
+ & error ($\E_{\N}[h]$) & error ($\E_{\N}[h]$) & error ($\E_{\N}[h]$) & uncertainty gone \\
+\midrule
+0.5 & 0.52 (0.99) & 0.48 (0.89) & 0.29 (0.49) & 0.35 \\
+1 & 0.62 (0.99) & 0.57 (0.88) & 0.35 (0.47) & 0.55 \\
+2 & 0.71 (0.98) & 0.64 (0.85) & 0.38 (0.41) & 0.77 \\
+4 & 0.78 (0.96) & 0.65 (0.73) & 0.36 (0.30) & 0.93 \\
+9 & 0.74 (0.78) & 0.48 (0.39) & 0.25 (0.14) & 1.00 \\
+16 & 0.48 (0.35) & 0.28 (0.14) & 0.15 (0.05) & 1.00 \\
+25 & 0.26 (0.11) & 0.15 (0.04) & 0.08 (0.01) & 1.00 \\
+\bottomrule
+\end{tabular}
+\caption{Root mean square error in $\N$ (as a share of the spread of $V$) and mean posterior belief $\E_{\N}[h]$ evaluated in $\N$, for $V \in \{+1,-1\}$ and full-rate trading $\lambda V$ (computed by quadrature).}\label{wn:tab:doubt_single}
+\end{table}
+
+Thus against a knower who trades at full rate $\lambda$ indefinitely, the error rises, stays high, and dies out even without any showing. Note that the average price in $\N$ need not stay at $E_0$ along the way: for symmetric binary values it does, but for the long shot ($100$ with probability $0.05$, else $20$; $E_0 = 24$) at $\xi = 4$ it reaches $31.4$ at $g = 0.9$ and $40.0$ at $g = 1$ (under symmetric push $\pm \lambda$). Table~\ref{wn:tab:doubt_peaks} lists the peak and halving values of $\xi$ computed on a fine grid.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Prior $g$ & Peak $\xi$ & Peak error (share of spread) & Halved at $\xi$ \\
+\midrule
+0.99 & 5.7 & 0.79 & 19 \\
+0.9 & 3.1 & 0.66 & 14 \\
+0.5 & 2.2 & 0.38 & 13 \\
+\bottomrule
+\end{tabular}
+\caption{Peak error and halving time in $\xi = \lambda^2 t$ for the binary example of Example~\ref{wn:ex:doubt_binary}.}\label{wn:tab:doubt_peaks}
+\end{table}
+
+In years, these times are $\xi/\lambda^2$: at $g = 0.9$, the error peaks at about $3$ years and halves at $14$ years if $\lambda = 1$, and at $0.8$ and $3.5$ years if $\lambda = 2$. (Whether full-rate trading is optimal for a capped knower is checked only numerically: on a coarse grid with a random showing date it is optimal in over $99$ per cent of states for $\xi \le 9$; with a known date it is optimal for $\lambda^2 T = 1$, while for $4$ and $9$ the search did not settle and pointed toward holding back and a longer-lived error.)
+
+Large errors for nothing thus do not need people who are wrong about anything. With doubt they last until the showing if people are sure that somebody knows; or the value is shown before the evidence has gathered ($\lambda^2 T$ not much above $10$); or a knower would have stopped early, by a limit on the whole holding; or a single knower pays for trading fast and trades on the gap that is left (Section~\ref{wn:sec:db_bestplan}; most of the error then lasts). These are the cases found; that there are no others is not shown. So one more thing to look up beforehand is how much a person who knew could have traded, against the usual flow of orders. A slow way back without news is possible: people come to see that nobody would have waited so long. For a kind with separate luck in which all or none have knowers, people learn from all orders and the errors live much shorter the more assets there are (computed, $20{,}000$ draws; at $g = 0.9$ and $\xi = 4$ the typical error of one asset is $0.65$, $0.30$, $0.03$ and $0.00$ of a spread for $1$, $5$, $20$ and $100$ assets). Under costly trading the things to look up are the time to the showing, the usual flow of orders and the cost of trading fast (they give the size), and whether people doubt that anybody knows (it gives the life).
+
+\subsection{Optimal trading with a cost of speed}\label{wn:sec:db_bestplan}
+
+A knower who pays to trade fast does not trade at a steady rate once the price nears the value, because little gain remains. Set the value $V$ to be standard normal ($\mathcal{N}(0,1)$, so $E_0 = 0$ and $\sigma = 1$), shown at a known date $T$. Chance orders have standard deviation $S$ per $\sqrt{\text{year}}$: $dz_t = S\,dB_t$. In $\K$, one risk-neutral knower observes $V$, chooses a trading rate $a_t$, and pays a quadratic speed cost $\frac{1}{2}\kappa a_t^2$ per year ($\kappa > 0$). In $\N$, nobody knows. Takers assign probability $g$ to $\K$, see only aggregate orders $y_t$, and set $P_t = \E[V \mid \F_t]$. One dimensionless parameter governs the strength of the knower:
+\begin{equation}\label{wn:eq:tau_def}
+\tau = \frac{T}{(\kappa S)^2}.
+\end{equation}
+
+\begin{theorem}[Known: \citealp{bargerdonnelly2021}, Theorem 10 without risk aversion; \citealp{cetin2025}, Theorem 5.2]\label{wn:thm:best_plan}
+If takers are sure that somebody knows ($g = 1$), there is a linear equilibrium in which the knower trades at rate $a_t = \psi(t)(V - P_t)$. The fraction of variance remaining at $T$ is
+\begin{equation}\label{wn:eq:theta_def}
+\theta = \frac{2}{1 + \sqrt{1 + 4\tau}},
+\end{equation}
+which solves $\theta^2 \tau = 1 - \theta$. The conditional variance falls linearly as
+\begin{equation}\label{wn:eq:sigma_lin}
+\Sigma(t) = 1 - (1 - \theta)\frac{t}{T},
+\end{equation}
+price impact per unit order flow is constant at
+\begin{equation}\label{wn:eq:m_const}
+m = \frac{\theta}{\kappa S^2},
+\end{equation}
+and the knower's trading slope is $\psi(t) = \theta / (\kappa \Sigma(t))$.
+\end{theorem}
+
+\begin{proof}
+Consider a constant price impact $m$, so $dP_t = m(a_t\,dt + S\,dB_t)$ and the gap $\delta_t = V - P_t$ obeys $d\delta_t = -m a_t\,dt - m S\,dB_t$. Postulate a quadratic value function $A(t)\delta^2 + G(t)$ for the knower's remaining expected profit, with $A(T) = 0$ and $G(T) = 0$. The Hamilton--Jacobi--Bellman equation is
+\[
+A'(t)\delta^2 + G'(t) + \max_{a}\left\{a\delta - \frac{\kappa}{2}a^2 - 2 A(t) m \delta a\right\} + A(t) m^2 S^2 = 0.
+\]
+The first-order condition gives the optimal rate
+\[
+a_t = \frac{1 - 2 A(t) m}{\kappa}\,\delta_t = \psi(t)\delta_t, \qquad \psi(t) = \frac{1 - 2 A(t) m}{\kappa}.
+\]
+Substituting back into the HJB equation and matching coefficients of $\delta^2$ yields
+\[
+A'(t) = -\frac{(1 - 2 A(t) m)^2}{2\kappa} = -\frac{\kappa}{2}\psi(t)^2, \qquad A(T) = 0.
+\]
+Differentiating $\psi(t) = (1 - 2 A(t) m)/\kappa$ with $m$ constant gives
+\[
+\psi'(t) = -\frac{2m}{\kappa} A'(t) = m \psi(t)^2, \qquad \psi(T) = \frac{1}{\kappa}.
+\]
+On the public side, Gaussian filtering with linear rule $a_t = \psi(t)(V - P_t)$ gives price impact $m(t) = \psi(t)\Sigma(t)/S^2$ and conditional variance equation
+\[
+\Sigma'(t) = -\frac{\psi(t)^2 \Sigma(t)^2}{S^2} = -m(t)^2 S^2, \qquad \Sigma(0) = 1.
+\]
+If $m(t) = m$ is constant, then $\psi(t) = m S^2 / \Sigma(t)$. Differentiating gives
+\[
+\psi'(t) = -\frac{m S^2 \Sigma'(t)}{\Sigma(t)^2} = \frac{m^3 S^4}{\Sigma(t)^2} = m \psi(t)^2,
+\]
+which matches the optimality equation exactly. At $t = T$, let $\theta = \Sigma(T)$; then $\psi(T) = 1/\kappa$ gives $m = \theta/(\kappa S^2)$. Integrating $\Sigma'(t) = -m^2 S^2$ from $0$ to $T$ yields
+\[
+\theta = 1 - m^2 S^2 T = 1 - \frac{\theta^2 T}{\kappa^2 S^2} = 1 - \theta^2 \tau.
+\]
+Solving the quadratic $\tau \theta^2 + \theta - 1 = 0$ for the positive root yields \eqref{wn:eq:theta_def}. Since $m$ is constant, $\Sigma(t) = 1 - (1-\theta)t/T$, and $\psi(t) = m S^2/\Sigma(t) = \theta/(\kappa \Sigma(t))$. Finally, $\psi(t) = mS^2/\Sigma(t) > 0$, so $1 - 2A(t)m = \kappa\psi(t) > 0$ for all $t \in [0,T]$, and the problem is concave.
+\end{proof}
+
+In market $\N$ under this equilibrium pricing rule, $P_t = m z_t = m S B_t$, a scaled Brownian motion with zero drift and variance $m^2 S^2 t = (1-\theta)t/T = 1 - \Sigma(t)$. Its root mean square error at $T$ is $\sqrt{1-\theta}$, and nothing pulls it back.
+
+\subsection{With doubt, silence reveals only the square of the doubt}\label{wn:sec:db_sqdoubt}
+
+\begin{theorem}[Proved]\label{wn:thm:sq_doubt}
+Keep the trading slope $\psi(t) = \theta/(\kappa \Sigma(t))$ from Theorem~\ref{wn:thm:best_plan}, and assume that in $\K$ the knower trades against the actual price $P_t$: $a_t = \psi(t)(V - P_t)$. Let $M_t$ be the full-belief estimate, so $P_t = h_t M_t$. For fixed $\tau$, to lowest order in $\varepsilon = 1 - g$, the expected fall in the log odds of $\K$ in market $\N$ over $[0, T]$ is
+\begin{equation}\label{wn:eq:sq_doubt_fixed}
+\frac{(1 - g)^2}{2}\left(\frac{1}{\theta} - 1 + \log \theta\right)
+\end{equation}
+for one asset, and $n$ times this quantity for $n$ independent assets (provided the total fall for all $n$ remains small).
+\end{theorem}
+
+\begin{proof}
+Conditional on $\F_t$ and $\K$, the expected order rate is $\psi(t)\E[V - P_t \mid \F_t, \K] = \psi(t)(M_t - P_t) = \psi(t)(1 - h_t)M_t$. In $\N$, the expected order rate is $0$. By Girsanov's theorem, the expected fall in the log odds of $\K$ in $\N$ up to $T$ is
+\[
+\frac{1}{2 S^2} \int_0^T \psi(t)^2 \E_{\N}\bigl[(1 - h_t)^2 M_t^2\bigr]\,dt.
+\]
+For a fixed $\tau$, both the drift pull $-\psi(t)(1-h_t)M_t$ on $M_t$ and the relative change $(h_t - g)/(1-g)$ are of order $\varepsilon = 1 - g$, and $\Sigma(t)$ stays bounded below by $\theta > 0$. Thus to lowest order in $\varepsilon$, we may replace $1 - h_t$ by $\varepsilon$ and use the $g = 1$ variance $\Var_{\N}(M_t) = 1 - \Sigma(t)$. From the filter equation $\Sigma'(t) = -\psi(t)^2 \Sigma(t)^2 / S^2$, we substitute
+\[
+\frac{\psi(t)^2}{S^2}\,dt = -\frac{d\Sigma}{\Sigma^2}.
+\]
+As $t$ runs from $0$ to $T$, $\Sigma$ runs from $1$ to $\theta$, so the integral becomes
+\[
+\frac{\varepsilon^2}{2}\int_\theta^1 \frac{1 - \Sigma}{\Sigma^2}\,d\Sigma = \frac{\varepsilon^2}{2}\left[-\frac{1}{\Sigma} - \log \Sigma\right]_\theta^1 = \frac{\varepsilon^2}{2}\left(\frac{1}{\theta} - 1 + \log \theta\right).
+\]
+For $n$ independent assets with the same parameters, the total log-likelihood ratio is the sum of the $n$ individual log-likelihood ratios, multiplying the expected fall by $n$ while the total change in belief remains small.
+\end{proof}
+
+In words: a trader who optimizes trades on the gap that remains. Where the price already stands where the orders put it, no further orders are expected, so their absence is no surprise. Only the discount factor $1 - g$ leaves a gap to expect. Unlike the capped constant-rate plan of Section~\ref{wn:sec:db_capped}, the evidence here carries the small factor $(1-g)^2$.
+
+\begin{theorem}[Derived by expansion; existence for $g < 1$ assumed]\label{wn:thm:sq_doubt_opt}
+Let $\varepsilon = 1 - g$ be small, and set $w = 1/\theta - 1 = mT/\kappa$. To first order in $\varepsilon$, the optimal linear strategy of the knower in $\K$ has the form $a_t = \psi(t)(V - M_t) + \varepsilon c_1(t) M_t$ (up to an order-$\varepsilon$ correction to $\psi$ that drops out of the leading evidence), where
+\begin{equation}\label{wn:eq:c1_sol}
+c_1(t) = \frac{1}{\kappa}\exp\!\left(-\frac{m}{\kappa}(T - t)\right).
+\end{equation}
+To lowest order in $\varepsilon$, the expected fall in the log odds of $\K$ in market $\N$ over $[0, T]$ is
+\begin{equation}\label{wn:eq:sq_doubt_opt}
+\frac{\varepsilon^2}{8}\bigl(2w - 1 + e^{-2w}\bigr)
+\end{equation}
+for one asset.
+\end{theorem}
+
+\begin{proof}
+The log odds move at rate of order $\varepsilon$, and the derivative of the posterior $h_t$ with respect to the log odds is $h_t(1-h_t) = O(\varepsilon)$, so $h_t$ changes only by order $\varepsilon^2$ over $[0,T]$. To first order in $\varepsilon$, the price is therefore $P_t = (1 - \varepsilon)M_t$.
+
+Given the strategy $a_t = \psi(t)(V - M_t) + \varepsilon c_1(t) M_t$, the public expects conditional drift $\varepsilon c_1(t) M_t$ in $\K$, so the innovation is $dy_t - \varepsilon c_1(t) M_t\,dt$, and $M_t$ evolves as
+\[
+dM_t = m\bigl(dy_t - \varepsilon c_1(t) M_t\,dt\bigr).
+\]
+For the knower facing $P_t = (1-\varepsilon)M_t$, the HJB equation for remaining profit $\mathcal{V}(t, V, M)$ is
+\[
+\mathcal{V}_t + \max_a\left\{a\bigl(V - (1-\varepsilon)M\bigr) - \frac{\kappa}{2}a^2 + m(a - \varepsilon c_1 M)\mathcal{V}_M\right\} + \frac{1}{2}m^2 S^2 \mathcal{V}_{MM} = 0.
+\]
+Expand $\mathcal{V} = A(t)(V - M)^2 + G(t) + \varepsilon W(t, V, M) + O(\varepsilon^2)$, where $W$ is quadratic in $(V, M)$. Let $\zeta(t) M = W_M(t, M, M)$ denote the slope of $W$ in $M$ along the diagonal $V = M$. The first-order condition gives
+\[
+a_t = \frac{V - M + \varepsilon M + m\bigl(-2A(V-M) + \varepsilon W_M\bigr)}{\kappa}.
+\]
+Matching order-1 terms recovers $\kappa \psi = 1 - 2 A m$. Matching order-$\varepsilon$ terms along $V = M$ gives
+\[
+c_1(t) = \frac{1 + m \zeta(t)}{\kappa}.
+\]
+At $t = T$, $W(T, V, M) = 0$, so $\zeta(T) = 0$ and $c_1(T) = 1/\kappa$. Substituting $a_t = \psi(t)(V - M) + \varepsilon c_1(t) M$ into the HJB equation and isolating the order-$\varepsilon$ terms (the order-$\varepsilon$ adjustment to $a$ multiplies the vanishing order-$1$ first-order condition and drops out) gives
+\[
+W_t + \psi(V - M) M + m\psi(V - M) W_M + 2A m c_1 (V - M) M + \frac{1}{2}m^2 S^2 W_{MM} = 0.
+\]
+Here the term $2 A m c_1 (V - M) M$ comes from the product $-m\varepsilon c_1 M \cdot (-2A(V-M))$ inside $m(a - \varepsilon c_1 M)\mathcal{V}_M$. Differentiating with respect to $M$ and evaluating along the diagonal $V = M$ (where $W_{tM}(t,M,M) = \zeta'(t)M$ and $W_{MMM} = 0$ because $W$ is quadratic) yields
+\[
+\zeta'(t) - \psi(t) - m\psi(t)\zeta(t) - 2A(t) m c_1(t) = 0.
+\]
+Rearranging and substituting $2 A m = 1 - \kappa \psi$ and $\kappa c_1 = 1 + m \zeta$:
+\[
+\zeta'(t) = \psi(1 + m\zeta) + (1 - \kappa\psi) c_1 = \psi(\kappa c_1) + c_1 - \kappa \psi c_1 = c_1(t).
+\]
+Differentiating $c_1(t) = (1 + m\zeta(t))/\kappa$ gives $c_1'(t) = (m/\kappa)\zeta'(t) = (m/\kappa) c_1(t)$. With $c_1(T) = 1/\kappa$, the unique solution is \eqref{wn:eq:c1_sol}.
+
+For the expected fall in the log odds of $\K$ in $\N$, note that $\E[\eta_t \mid \F_t, \K] = \varepsilon c_1(t) M_t$. Hence to lowest order in $\varepsilon$,
+\[
+\frac{\varepsilon^2}{2 S^2}\int_0^T c_1(t)^2 \Var_{\N}(M_t)\,dt.
+\]
+In $\N$ to lowest order, $\Var_{\N}(M_t) = m^2 S^2 t = (1 - \theta) t/T$. Change variable to $u = t/T$ and recall $w = mT/\kappa = 1/\theta - 1$ and $\tau = T/(\kappa S)^2$:
+\[
+\frac{\varepsilon^2}{2 S^2} \frac{T}{\kappa^2} (1 - \theta) \int_0^1 u e^{-2w(1-u)}\,du = \frac{\varepsilon^2}{2} \tau(1 - \theta) \int_0^1 u e^{-2w(1-u)}\,du.
+\]
+Evaluating the integral by parts gives
+\[
+\int_0^1 u e^{-2w(1-u)}\,du = \left[\frac{u e^{-2w(1-u)}}{2w}\right]_0^1 - \frac{1}{2w}\int_0^1 e^{-2w(1-u)}\,du = \frac{1}{2w} - \frac{1 - e^{-2w}}{4w^2}.
+\]
+Finally, since $\theta^2 \tau = 1 - \theta$, we have $\tau(1-\theta) = ((1-\theta)/\theta)^2 = w^2$. Multiplying through yields
+\[
+\frac{\varepsilon^2}{2} w^2 \left(\frac{1}{2w} - \frac{1 - e^{-2w}}{4w^2}\right) = \frac{\varepsilon^2}{8}\bigl(2w - 1 + e^{-2w}\bigr),
+\]
+establishing \eqref{wn:eq:sq_doubt_opt}.
+\end{proof}
+
+Comparing \eqref{wn:eq:sq_doubt_opt} with \eqref{wn:eq:sq_doubt_fixed}, the optimal strategy leaves even less trace at small doubt: $0.142\varepsilon^2$ against $0.153\varepsilon^2$ at $\tau = 2$; $0.88\varepsilon^2$ against $1.20\varepsilon^2$ at $\tau = 20$; and $2.3\varepsilon^2$ against $3.6\varepsilon^2$ at $\tau = 100$. (Note: for larger doubt, discrete-step computations with 2 to 4 trading dates give the opposite direction, with log odds falling up to $1.9$ times as much at $g = 0.5$.) Note also that this is a perturbative expansion: existence of an exact equilibrium for $g < 1$ close to it is assumed, not proved.
+
+Table~\ref{wn:tab:bestplan_one} reports the simulated errors and terminal beliefs for one asset using the fixed-slope rule of Theorem~\ref{wn:thm:sq_doubt} ($8{,}000$ paths).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrlllll@{}}
+\toprule
+$\tau$ & $\theta$ & $g = 0.99$: error & $g = 0.9$: error & $\E_{\N}[h_T]$ & $g = 0.5$: error & $\E_{\N}[h_T]$ \\
+ & & at $T/4, T/2, T$ & at $T/4, T/2, T$ & & at $T/4, T/2, T$ & \\
+\midrule
+0.5 & 0.73 & 0.26, 0.36, 0.51 & 0.23, 0.33, 0.46 & 0.90 & 0.13, 0.18, 0.26 & 0.50 \\
+2 & 0.50 & 0.35, 0.49, 0.69 & 0.32, 0.44, 0.62 & 0.90 & 0.17, 0.25, 0.35 & 0.49 \\
+20 & 0.20 & 0.44, 0.62, 0.87 & 0.40, 0.56, 0.75 & 0.90 & 0.23, 0.32, 0.40 & 0.47 \\
+100 & 0.10 & 0.46, 0.65, 0.92 & 0.42, 0.59, 0.76 & 0.90 & 0.24, 0.33, 0.37 & 0.43 \\
+10{,}000 & 0.01 & 0.49, 0.69, 0.95 & 0.44, 0.61, 0.65 & 0.84 & 0.25, 0.34, 0.24 & 0.27 \\
+\bottomrule
+\end{tabular}
+\caption{Simulated root mean square error in $\N$ (as a share of the spread of $V$) and mean belief at $T$ under the slope $\psi(t)$ of Theorem~\ref{wn:thm:best_plan} ($8{,}000$ paths).}\label{wn:tab:bestplan_one}
+\end{table}
+
+At $g = 0.9$, the error grows all the way to the showing in every row except $\tau = 10{,}000$, reaching $0.46$ to $0.76$ of a spread (the steady-rate plan of Section~\ref{wn:sec:mn_alike} gave at most $0.46$, and half of that after $12$ times the wait until the highest error). It turns down before $T$ only for a strong knower, and the sooner the more people doubt: from $\tau$ between $100$ and $300$ at $g = 0.9$, and from $\tau$ near $20$ to $30$ at $g = 0.5$, where the fall is at first very small. In the limit $\tau \to \infty$, Theorem~\ref{wn:thm:doubt_unravel} guarantees that it must turn down.
+
+Three further computations:
+\begin{itemize}
+\item \emph{Larger doubt (computed on 2--4 trading dates, exact Bayes' rule).} From four different starting points one equilibrium was found. The knower trades harder on the gap than $\psi(t)$: $2$ to $5$ per cent harder at $g = 0.9$ and $14$ to $35$ per cent harder at $g = 0.5$ across $\tau \in [2, 100]$. The terminal error in $\N$ is $0.01$ to $0.03$ larger and the belief slightly lower (down to $0.44$ at most from $g = 0.5$), and the error still lives until $T$.
+\item \emph{Unknown showing date ($g = 1$; supplementary computation).} With the showing arriving at hazard rate $\nu$ per year, the typical error at the showing depends only on $\nu \kappa^2 S^2$. It is $0.27$ at $10$, $0.78$ at $0.005$, and approaches $\sqrt{2/3} \approx 0.82$ as $\kappa \to 0$. So the error lives until the showing here too.
+\item \emph{How a like kind ends under costly optimal trading.} If single values are shown just before $T$, Table~\ref{wn:tab:bestplan_ends} lists the number of showings that halve the typical error regardless of $n$ for a large kind ($60{,}000$ draws; a second computation agrees except that it has $11$ for the $10$). So a kind with one common question still comes back after a few outcomes when the knower trades in the best way.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Prior $g$ & $\tau$ & Likeness $v = 0.2$ & $v = 0.5$ & $v = 0.8$ \\
+\midrule
+0.9 & 2 & 7 & 2 & 1 \\
+0.9 & 20 & 10 & 3 & 1 \\
+0.99 & 2 & 9 & 3 & 1 \\
+0.99 & 20 & 16 & 4 & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Number of single-asset showings just before $T$ needed to halve the typical error of a large like kind under the costly-trading plan (computed; $60{,}000$ draws).}\label{wn:tab:bestplan_ends}
+\end{table}
+
+%======================================================================
+\section{The Cap That Doubt Sets}\label{wn:sec:caps}
+
+The results so far depended on specific trading models. A far more general bound requires nothing about how people trade, how many know, or what signals they receive: only that beliefs are right on average and that in $\N$ nothing that anybody sees has to do with the value.
+
+\subsection{Setting}\label{wn:sec:cap_setting}
+
+In a share $g \in [0,1)$ of markets, someone knows something about the value $V$ (regime $\K$); in the remaining share $1-g$, nobody knows anything related to $V$ (regime $\N$). The value $V$ has prior mean $E_0 = 0$ and standard deviation $\sigma$ in $\K$. In $\N$, nothing observed by anyone has any statistical relation to $V$, so $\E_{\N}[V P] = 0$. People observe some information (prices, orders, each other's actions) and form a price $P$ that is calibrated: $\E[V \mid P] = P$. Hence $\E[(V - P)P] = 0$ over all markets. (If instead $P$ is a weighted average of calibrated estimates formed by different people at different dates, the same limit holds: it holds for each estimate, and the root mean square of a mean is at most the mean of the root mean squares by Minkowski's inequality.) Here the error in $\N$ is $P$ itself (the distance from $0$).
+
+\subsection{The bound and its sharpness}\label{wn:sec:cap_bound}
+
+\begin{theorem}[Proved; sharpens the variance bound of \citealp{shiller1981} and \citealp{leroyporter1981}]\label{wn:thm:cap}
+In the setting of Section~\ref{wn:sec:cap_setting}, the mean square error in regime $\N$ satisfies
+\begin{equation}\label{wn:eq:cap_main}
+\E_{\N}[P^2] \le \sigma^2 \frac{g}{4(1 - g)}.
+\end{equation}
+If those who know in $\K$ could at best explain the share $v_* = \E_{\K}[(V^*)^2]/\sigma^2$ of the variance of $V$, where $V^*$ is the best estimate attainable in $\K$, then
+\begin{equation}\label{wn:eq:cap_v}
+\E_{\N}[P^2] \le v_* \sigma^2 \frac{g}{4(1 - g)}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $\E[V \mid P] = P$, we have $\E[(V - P)P] = 0$ across all markets combined. Split this expectation by regime:
+\[
+g\,\E_{\K}[(V - P)P] + (1 - g)\,\E_{\N}[(V - P)P] = 0.
+\]
+In $\N$, nothing observed is related to $V$, so $\E_{\N}[VP] = 0$ and therefore $\E_{\N}[(V - P)P] = -\E_{\N}[P^2]$. Rearranging yields
+\[
+(1 - g)\,\E_{\N}[P^2] = g\,\E_{\K}[(V - P)P].
+\]
+In $\K$, let $V^*$ be the conditional expectation of $V$ given the union of all information available to anyone in $\K$. Since $P$ is measurable with respect to that information, $\E_{\K}[VP] = \E_{\K}[V^* P]$, so
+\[
+\E_{\K}[(V - P)P] = \E_{\K}[(V^* - P)P].
+\]
+For every real pair $(V^*, P)$, completing the square gives
+\[
+(V^* - P)P = \frac{(V^*)^2}{4} - \left(P - \frac{V^*}{2}\right)^2 \le \frac{(V^*)^2}{4}.
+\]
+Taking expectations in $\K$ gives $\E_{\K}[(V^* - P)P] \le \frac{1}{4}\E_{\K}[(V^*)^2] = \frac{1}{4} v_* \sigma^2$. Dividing by $1 - g$ proves \eqref{wn:eq:cap_v}, and setting $v_* = 1$ proves \eqref{wn:eq:cap_main}.
+\end{proof}
+
+Note that the variance bound alone gives only $\E_{\N}[P^2] \le \sigma^2 g/(1-g)$: the best estimate of one who also knows which regime obtains is $V^*$ in $\K$ and $0$ in $\N$, so over all markets $\E[P^2] \le g\,\E_{\K}[(V^*)^2] \le g\sigma^2$. The factor $1/4$ comes from completing the square; it is a sharpening of one line and no new mathematics.
+
+Is the bound reached?
+\begin{itemize}
+\item \emph{By some calibrated prices, for every $g$.} For $g \le 1/2$, take $P = V/2$ in $\K$ (with distribution $f_K$), and in $\N$ draw $P$ from $f_K$ with probability $g/(1-g) \le 1$ and set $P = 0$ with the remaining probability $1 - g/(1-g)$. For every nonzero $p$, $(1-g)f_N(p) = g f_K(p)$, so $\Prob(\K \mid P = p) = 1/2$ and $\E[V \mid P = p] = \frac{1}{2}(2p) = p$; at $p = 0$, $\E[V \mid P = 0] = 0$. Then $\E_{\N}[P^2] = \frac{g}{1-g}\E_{\K}[V^2/4] = \sigma^2 g/(4(1-g))$, reaching \eqref{wn:eq:cap_main} with equality. For $g > 1/2$, take $V = \pm\sigma\sqrt{g/(1-g)}$ with total probability $(1-g)/g$ (each sign with probability $(1-g)/(2g)$) and $V = 0$ otherwise; set $P = V/2$ in $\K$, and set $P = \pm\frac{\sigma}{2}\sqrt{g/(1-g)}$ with probability $1/2$ each in $\N$. Then every nonzero $p$ has equal total mass $(1-g)/2$ in $\K$ and in $\N$, calibration holds, and $\E_{\N}[P^2] = \sigma^2 g/(4(1-g))$. Thus things with rare great successes allow the largest errors.
+\item \emph{With a normal value $V \sim \mathcal{N}(0, \sigma^2)$.} The bound is reached up to $g = 1/2$. For $g > 1/2$, the true sharp limit is strictly lower, as shown in Table~\ref{wn:tab:cap_values}.
+\item \emph{By ordinary costly trading (Section~\ref{wn:sec:db_bestplan}).} Keeping the $g=1$ plan $\psi(t)$ of Theorem~\ref{wn:thm:best_plan}, one knower reaches about $60$ per cent of the mean-square bound at $g = 0.3$ to $0.5$, and $25$ per cent at $g = 0.9$, at the $\tau$ maximizing the error. A further computation shows that several knowers reach even less at $g = 0.9$ and $\tau = 20$: mean square $0.55$ with one, $0.44$ with four, and $0.22$ with sixteen.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Prior $g$ & 0.2 & 0.5 & 0.7 & 0.8 & 0.9 & 0.95 & 0.99 \\
+\midrule
+Any value: $\sqrt{g/(4(1-g))}$ & 0.25 & 0.50 & 0.76 & 1.0 & 1.5 & 2.2 & 5.0 \\
+Normal value (sharp bound) & 0.25 & 0.50 & 0.75 & 0.93 & 1.2 & 1.5 & 2.0 \\
+One trader, $g=1$ plan (computed) & & 0.4 & & & 0.75 & & 0.95 \\
+\bottomrule
+\end{tabular}
+\caption{Typical error in $\N$, in spreads $\sigma$ of the value: the most possible (first two rows) and what one trader reaches who keeps the $g=1$ plan (last row; computed).}\label{wn:tab:cap_values}
+\end{table}
+
+\subsection{The bound turned round and dynamic extensions}\label{wn:sec:cap_turned}
+
+\begin{corollary}[Turned round; proved]\label{wn:cor:cap_turned}
+Let $\chi = \E_{\N}[P^2]/\sigma^2$ be the normalized mean square error in $\N$. Then
+\begin{equation}\label{wn:eq:cap_inv}
+g \ge \frac{4\chi}{1 + 4\chi}, \qquad 1 - g \le \frac{1}{1 + 4\chi}.
+\end{equation}
+Counted over all markets together, the mean square error from $\N$ is $(1-g)\E_{\N}[P^2] \le \frac{g}{4}\sigma^2 \le \frac{1}{4}\sigma^2$. Moreover, for any $k > 0$, the share of all markets that are in $\N$ with $|P| \ge k\sigma$ is at most $g/(4k^2)$.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{wn:thm:cap} gives $\chi \le g/(4(1-g))$, so $4\chi(1-g) \le g$, i.e., $4\chi \le g(1 + 4\chi)$. Dividing by $1 + 4\chi$ gives the first inequality in \eqref{wn:eq:cap_inv}, and subtracting from $1$ gives the second. For the tail bound, Markov's inequality yields
+\[
+(1 - g)\Prob_{\N}(|P| \ge k\sigma) \le (1 - g)\frac{\E_{\N}[P^2]}{k^2 \sigma^2} \le \frac{g}{4 k^2}. \qedhere
+\]
+\end{proof}
+
+Table~\ref{wn:tab:cap_inv} illustrates \eqref{wn:eq:cap_inv}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Typical error in $\N$, $\sqrt{\chi}$ (spreads) & 0.5 & 1 & 2 & 3 \\
+\midrule
+$g$ at least & 0.50 & 0.80 & 0.94 & 0.97 \\
+Share $1-g$ of $\N$ markets at most & 0.50 & 0.20 & 0.06 & 0.03 \\
+\bottomrule
+\end{tabular}
+\caption{Minimum share of informed markets $g$ required to allow a given typical error in $\N$ under calibrated beliefs (from \eqref{wn:eq:cap_inv}).}\label{wn:tab:cap_inv}
+\end{table}
+
+Thus a class of markets in which the typical empty price is far off must be one where participants are nearly always right to trust the price. If empty markets are common and their typical errors are large, participants are reasoning wrongly. Single large errors can still happen at any $g$: for example, at $g = 0.5$, let $V = \pm 4\sigma$ in one of $16$ markets of $\K$ and $0$ otherwise, and let $P = \pm 2\sigma$ there and also in one of $16$ markets of $\N$. Every estimate is calibrated, and one empty market in $16$ is $2\sigma$ off.
+
+\begin{corollary}[Stopping-time bound; proved]\label{wn:cor:cap_ever}
+If public information is never forgotten (so $(\F_t)_{0 \le t \le T}$ is a filtration) and $P_t = \E[V \mid \F_t]$, then for every $k > 0$,
+\begin{equation}\label{wn:eq:cap_ever}
+\Prob_{\N}\!\left(\sup_{0 \le t \le T} |P_t| \ge k\sigma\right) \le \frac{g}{4(1 - g) k^2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Define the stopping time $\tau_{\mathrm{hit}} = \inf\{t \in [0,T] : |P_t| \ge k\sigma\} \wedge T$. By the optional stopping theorem, the stopped price $P_{\tau_{\mathrm{hit}}}$ equals $\E[V \mid \F_{\tau_{\mathrm{hit}}}]$, so it satisfies the assumption of Theorem~\ref{wn:thm:cap}. Applying Theorem~\ref{wn:thm:cap} and Markov's inequality yields
+\[
+\Prob_{\N}\!\left(\sup_{0 \le t \le T} |P_t| \ge k\sigma\right) \le \Prob_{\N}\bigl(|P_{\tau_{\mathrm{hit}}}| \ge k\sigma\bigr) \le \frac{\E_{\N}[P_{\tau_{\mathrm{hit}}}^2]}{k^2 \sigma^2} \le \frac{g}{4(1 - g) k^2}. \qedhere
+\]
+\end{proof}
+
+Three further remarks apply to Theorem~\ref{wn:thm:cap}:
+\begin{itemize}
+\item It holds at every date, including when beliefs pass through generations, as long as the price is calibrated or is a mean of calibrated estimates.
+\item Having a kind of $n$ assets does not lower this bound by itself, whether the assets share one question or have separate luck (no proof is given here). Lower errors for separate luck come from how people trade and learn (Section~\ref{wn:sec:many}), not from this cap.
+\item If people hold a mistaken prior $g'$ instead of the true $g$ while being right about everything else, the bound holds with $g'$ in place of $g$. Overtrust raises the cap: from $0.5$ to $1.5$ spreads if $g' = 0.9$ when $g = 0.5$ is true.
+\end{itemize}
+
+%======================================================================
+\section{Many Things: Separate Luck and One Common Question}\label{wn:sec:many}
+
+When a new kind contains $n$ assets, people learn from the orders for all $n$ assets at once. Under the steady-rate model of Section~\ref{wn:sec:db_capped}, the outcome splits sharply depending on whether the values are independent (separate luck) or correlated (one common question). We also include the corresponding multi-asset case for the costly optimal plan of Section~\ref{wn:sec:db_bestplan}.
+
+\subsection{Separate luck under steady-rate trading}\label{wn:sec:mn_rootn}
+
+Consider $n$ assets. Each value $V_i \in \{+1, -1\}$ is equally likely and independent of the others. (Even chances matter: they make a knower as likely to buy as to sell; with skewed chances, the sum of all orders reveals $\N$ much sooner.) Participants assign probability $g \in (0,1)$ to ``every asset has a knower'' ($\K$) and $1-g$ to ``none does'' ($\N$). Each knower trades at rate $\lambda V_i$ against independent standard Brownian chance orders ($S = 1$). The true regime is $\N$. Put $\xi = \lambda^2 t$.
+
+\begin{theorem}[Proved]\label{wn:thm:ev_split}
+For a single asset with $V \in \{+1,-1\}$ equally likely and steady rate $\lambda V$, the expected fall in the log odds of $\K$ in $\N$ once both the orders up to $t$ and the value $V$ are seen is $\xi/2$. Of this total, the orders alone contribute $\xi/2 - H(\xi)$ and the shown value contributes $H(\xi)$, where
+\begin{equation}\label{wn:eq:H_def}
+H(\xi) = \E\bigl[\log \cosh(\sqrt{\xi}\,Z)\bigr], \qquad Z \sim \mathcal{N}(0,1).
+\end{equation}
+For small $\xi$, the orders contribute about $\xi^2/4$ and the shown value about $\xi/2$.
+\end{theorem}
+
+\begin{proof}
+Given $V \in \{+1,-1\}$, the knower's push is the known constant $\lambda V$, so the log-likelihood ratio of $\N$ against $\K$ given $(y_t, V)$ is $-\lambda V y_t + \frac{1}{2}\lambda^2 t$. In $\N$, $y_t$ is independent of $V$ with mean $0$, so the total expected fall in log odds is $\frac{1}{2}\lambda^2 t = \xi/2$.
+
+From the orders alone, averaging over $V = \pm 1$ gives the likelihood ratio of $\K$ against $\N$ as $e^{-\xi/2}\cosh(\lambda y_t)$. Since $\lambda y_t \stackrel{d}{=} \sqrt{\xi}\,Z$ in $\N$, the expected fall in log odds from orders alone is $\E[\xi/2 - \log\cosh(\sqrt{\xi}\,Z)] = \xi/2 - H(\xi)$. By the chain rule for relative entropy, the shown value adds the remaining $H(\xi)$. Using the Taylor expansion $\log\cosh(s) = s^2/2 - s^4/12 + O(s^6)$ and $\E[Z^2] = 1$, $\E[Z^4] = 3$, we get
+\[
+H(\xi) = \frac{\xi}{2} - \frac{3\xi^2}{12} + O(\xi^3) = \frac{\xi}{2} - \frac{\xi^2}{4} + O(\xi^3),
+\]
+so the orders contribute $\xi^2/4 + O(\xi^3)$ while the shown value contributes $\xi/2 + O(\xi^2)$.
+\end{proof}
+
+Early on, orders reveal almost nothing compared with outcomes: the ratio $H(\xi)/(\xi/2 - H(\xi))$ is $21.5$ at $\xi = 0.1$, $9.3$ at $\xi = 0.25$, and $3.0$ at $\xi = 1$ (recomputed by quadrature).
+
+\begin{theorem}[Law of the fourth root; proved]\label{wn:thm:root_n}
+In the setting of this subsection, scale time by setting $\xi = u/\sqrt{n}$ for fixed $u > 0$. As $n \to \infty$:
+\begin{enumerate}
+\item The log odds of $\K$ given all $n$ order flows in $\N$ converge in distribution to
+\[
+\log\frac{g}{1-g} - \frac{u^2}{4} + \frac{u}{\sqrt{2}}\,Z, \qquad Z \sim \mathcal{N}(0,1).
+\]
+Hence the posterior belief $h$ converges to a limit law $h_\infty(g, u)$ depending only on $g$ and $u$.
+\item The root mean square error of one asset (as a share of its spread, $1$) satisfies
+\[
+\sqrt{\E_{\N}[P_1^2]} \sim n^{-1/4}\sqrt{u\,\E\bigl[h_\infty(g,u)^2\bigr]}.
+\]
+Its peak over $u$ is $1.06\,n^{-1/4}$ (at $u = 2.29$) for $g = 0.9$, and $1.45\,n^{-1/4}$ (at $u = 2.97$) for $g = 0.99$.
+\item The number of shown values $m_0$ (revealed with no further orders in between) needed to bring the mean belief down grows as $\sqrt{n}$, so the fraction $m_0/n$ shrinks as $n^{-1/2}$. Counting from the peak error, the mean belief is halved by $2.1\sqrt{n}$ outcomes at $g = 0.9$ and $2.2\sqrt{n}$ at $g = 0.99$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $Z_i = y_{i,t}/\sqrt{t}$, which are i.i.d.\ $\mathcal{N}(0,1)$ in $\N$. The aggregate log-likelihood ratio of $\K$ against $\N$ from all $n$ order flows is
+\[
+\sum_{i=1}^n \left(\log\cosh(\sqrt{\xi}\,Z_i) - \frac{\xi}{2}\right) = \sum_{i=1}^n \frac{\xi(Z_i^2 - 1)}{2} - \sum_{i=1}^n \frac{\xi^2 Z_i^4}{12} + R_n,
+\]
+where the remainder satisfies $|R_n| \le C_0 \xi^3 \sum_{i=1}^n Z_i^6$ for a universal constant $C_0$. With $\xi = u/\sqrt{n}$, we have $n\xi^2 = u^2$. The first sum has mean $0$ and variance $n (\xi^2/4)\Var(Z_i^2) = n(\xi^2/4)(2) = u^2/2$; by the central limit theorem, it converges in distribution to $(u/\sqrt{2})Z$. The second sum has mean $-n(\xi^2/12)\E[Z_i^4] = -u^2/4$ and variance of order $n\xi^4 = u^4/n \to 0$, so it converges in probability to $-u^2/4$. The remainder satisfies $\E[|R_n|] \le C_0 n \xi^3 \E[Z_i^6] = O(u^3/\sqrt{n}) \to 0$. Thus the log odds converge in distribution to $\log(g/(1-g)) - u^2/4 + (u/\sqrt{2})Z$, proving part 1.
+
+For part 2, asset $1$ has negligible weight in the sum of $n$ log likelihoods as $n \to \infty$, so $h$ is asymptotically independent of $Z_1$. Its error is $P_1 = h\tanh(\sqrt{\xi}\,Z_1)$. Since $\sqrt{\xi} = \sqrt{u}\,n^{-1/4}$, we have
+\[
+n^{1/2}\,\E_{\N}[P_1^2] = \E_{\N}\!\left[h^2\,\frac{\tanh^2(\sqrt{\xi}\,Z_1)}{\xi}\,u\right].
+\]
+Because $0 \le h \le 1$ and $0 \le \tanh^2(s)/s^2 \le 1$, the integrand is dominated by $u Z_1^2$, which is integrable. By dominated convergence and asymptotic independence of $h$ and $Z_1$, the limit equals $u\,\E[h_\infty^2]\,\E[Z_1^2] = u\,\E[h_\infty^2]$. Taking square roots gives part 2. Numerical maximization over $u$ gives the stated peaks ($1.059$ at $u = 2.29$ for $g = 0.9$, and $1.453$ at $u = 2.97$ for $g = 0.99$).
+
+For part 3, each shown value $V_i \in \{+1,-1\}$ adds $V_i\sqrt{\xi}\,Z_i - \log\cosh(\sqrt{\xi}\,Z_i)$ to the log odds of $\K$. In $\N$, $V_i Z_i \sim \mathcal{N}(0,1)$ independently across $i$, so the increment has mean $-H(\xi) = -\xi/2 + O(\xi^2)$ and variance $\xi + O(\xi^2)$. Summing over $m_0$ shown values adds $-m_0 \xi/2 + \sqrt{m_0 \xi}\,Z' + o(1)$, where $Z' \sim \mathcal{N}(0,1)$ is independent of $Z$. Because $m_0 \xi = u m_0/\sqrt{n}$, the limit law depends on $m_0$ only through $m_0/\sqrt{n}$. Solving for the value of $m_0/\sqrt{n}$ that halves $\E[h]$ from its peak gives $2.06 \approx 2.1$ at $g = 0.9$ and $2.22 \approx 2.2$ at $g = 0.99$.
+\end{proof}
+
+Table~\ref{wn:tab:root_n} reports finite-$n$ simulations ($1{,}500$ to $20{,}000$ draws). Note that the peaks are flat, so the $\xi$ values and outcome counts are approximate: for $64$ assets at $g = 0.9$ the count is $23$, $17$ and $13$ at $\xi = 0.24$, $0.31$ and $0.42$. At the peak, the belief has already fallen (e.g., from $0.9$ to $0.7$ for $n = 64$). For a single kind, outcomes can act much faster or slower than the mean: in one kind in ten it is halved by $3$ outcomes, in the median by $10$, and in another one in ten it takes $35$ or more.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+Assets & \multicolumn{3}{c}{$g = 0.9$} & \multicolumn{3}{c}{$g = 0.99$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+($n$) & peak error & at $\xi$ & outcomes & peak error & at $\xi$ & outcomes \\
+\midrule
+1 & 0.66 & 2.9 & -- & 0.79 & 5.6 & -- \\
+4 & 0.55 & 1.2 & $>4$ & 0.68 & 2.0 & $>4$ \\
+16 & 0.44 & 0.6 & 10 & 0.56 & 0.9 & 10 \\
+64 & 0.34 & 0.3 & 18 & 0.44 & 0.4 & 20 \\
+256 & 0.25 & 0.16 & 31 & 0.33 & 0.2 & 41 \\
+1024 & 0.19 & 0.07 & 66 & 0.24 & 0.1 & 67 \\
+\bottomrule
+\end{tabular}
+\caption{Peak typical error of one asset (share of spread), time $\xi = \lambda^2 t$, and shown values that halve mean belief from the peak (simulated).}\label{wn:tab:root_n}
+\end{table}
+
+Because the assets are independent, their errors cancel in the kind average: the average price is off by only $0.04$ of a spread for $64$ assets and $0.006$ for $1024$. In years, the peak arrives at $\xi/\lambda^2$ ($0.3$ years for $n = 64, g = 0.9$ at $\lambda = 1$; $3$ years at $\lambda = 0.3$; $29$ years at $\lambda = 0.1$). If no outcomes occur, orders alone halve the mean belief within about $1.6$ times the peak wait, and the error within $2.2$ to $2.5$ times (both in the limit).
+
+Sixty-four times as many assets, from $16$ to $1024$, cut the largest error to a bit less than half in Table~\ref{wn:tab:root_n}, and to about a third ($35$ per cent) only in the limit. If values are shown near the peak, the errors of the assets not yet shown shrink together over many outcomes and not in one fall, and since some prices are too high and others too low, the kind as a whole neither falls nor rises. This is another case than that of Section~\ref{wn:sec:tm_ends} and corrects nothing there: there the orders tell nothing, because the knower trades in proportion to the gap at full belief; here the knower trades at a steady rate, the orders tell, and the number of assets matters.
+
+By contrast, for the costly optimal plan of Section~\ref{wn:sec:db_bestplan}, Table~\ref{wn:tab:bestplan_kind} shows the simulated results for a kind of independent assets where all or none have a knower ($6{,}000$ or more asset-paths; last rows rough).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Assets & \multicolumn{2}{c}{$g = 0.9$} & \multicolumn{2}{c}{$g = 0.5$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+($n$) & $\tau = 2$ & $\tau = 20$ & $\tau = 2$ & $\tau = 20$ \\
+\midrule
+1 & 0.62, 0.90 & 0.74, 0.90 & 0.33, 0.49 & 0.38, 0.47 \\
+16 & 0.62, 0.90 & 0.71, 0.85 & 0.31, 0.39 & 0.36, 0.21 \\
+64 & 0.59, 0.87 & 0.68, 0.65 & 0.30, 0.27 & 0.25, 0.04 \\
+256 & 0.56, 0.75 & 0.56, 0.28 & 0.20, 0.05 & 0.25, 0.05 \\
+\bottomrule
+\end{tabular}
+\caption{Peak error and terminal belief $\E_{\N}[h_T]$ for a kind of independent assets under the costly-trading plan of Section~\ref{wn:sec:db_bestplan}, which is the best one for $g = 1$ (simulated; last rows rough).}\label{wn:tab:bestplan_kind}
+\end{table}
+
+Under the costly optimal plan, single errors of a large kind still grow far at $g = 0.9$: at $\tau = 2$ they stay high until $T$, and at $\tau = 20$ with $n = 256$ the error falls only from $0.56$ to $0.44$ by $T$ (belief $0.28$). As a rough guide, the belief at $T$ is about halved when $n(1-g)^2(1/\theta - 1 + \log\theta)$ is $3$ to $5$, and little changed when it is well below $1$. At $g = 0.5$ the belief of $256$ assets is nearly gone.
+
+\subsection{One common question: correlated values}\label{wn:sec:mn_alike}
+
+Now keep the steady-rate model, except let the $n$ values $V_1, \dots, V_n$ be jointly normal with mean $0$, variance $1$, and positive pairwise correlation $v > 0$, known to participants. Each knower trades at rate $\lambda V_i$ against independent standard Brownian chance orders ($S = 1$). Let $\xi = \lambda^2 t$ and define $\Lambda = n v \xi$.
+
+\begin{theorem}[Proved]\label{wn:thm:alike}
+As $n \to \infty$ with $\Lambda = n v \xi$ fixed (and $v$ fixed, or more generally $n v^2 \to \infty$), the posterior belief $h$ that knowers exist and the error of the kind average $\bar{P} = \frac{1}{n}\sum_{i=1}^n P_i$ (expressed as a share of the standard deviation of the average value $\bar{V} = \frac{1}{n}\sum_{i=1}^n V_i$) converge in distribution to limit laws depending only on $g$ and $\Lambda$. The idiosyncratic errors $P_i - \bar{P}$ converge to $0$ in mean square.
+\end{theorem}
+
+\begin{proof}
+Decompose the $n$-vector of cumulative order flows $y_t$ orthogonally into the sample mean $\bar{y}_t = \frac{1}{n}\sum_i y_{i,t}$ and the vector of deviations $y_{i,t} - \bar{y}_t$. Because the chance orders are i.i.d., $\bar{y}_t$ is independent of $(y_{i,t} - \bar{y}_t)_{i=1}^n$. In $\K$, the covariance matrix of $V$ is $(1-v)I_n + v \mathbf{1}\mathbf{1}'$, which has eigenvalue $1 + (n-1)v$ on the mean direction $\mathbf{1}$ and eigenvalue $1 - v$ on the $(n-1)$-dimensional orthogonal complement.
+
+Thus in the mean direction, the signal-to-noise ratio (variance of drift times $t$ divided by variance of chance order) is
+\[
+\xi\bigl(1 + (n-1)v\bigr) = \Lambda + \xi(1-v) \longrightarrow \Lambda.
+\]
+In each of the $n-1$ difference directions, the signal-to-noise ratio is $\xi(1-v)$. The log-likelihood ratio of $\K$ against $\N$ from all $n-1$ difference directions is a sum of $n-1$ i.i.d.\ terms, each of the form
+\[
+-\frac{1}{2}\log\bigl(1 + \xi(1-v)\bigr) + \frac{\xi(1-v)}{2(1 + \xi(1-v))} Z_j^2, \qquad Z_j \stackrel{\mathrm{i.i.d.}}{\sim} \mathcal{N}(0,1).
+\]
+Expanding for small $\xi = \Lambda/(nv)$ gives mean of order $-n \xi^2(1-v)^2/4 = O(\Lambda^2/(nv^2))$ and variance of order $n\xi^2(1-v)^2/2 = O(\Lambda^2/(nv^2))$. Provided $n v^2 \to \infty$, the difference log likelihood converges to $0$ in probability. Therefore $h$ and $\bar{P}/\operatorname{sd}(\bar{V})$ converge to the exact laws of a single standard normal value observed through one order flow with signal strength $\Lambda$. Each difference estimate $M_i - \bar{M}$ has standard deviation of order $\sqrt{\xi(1-v)} = O((nv)^{-1/2}) \to 0$, so the idiosyncratic errors vanish.
+\end{proof}
+
+As a share of the spread of $\bar{V}$, the error of the whole kind is therefore as large as that of a single asset; in spreads of one asset, it is $\sqrt{v}$ times as large. At $g = 0.9$, the error peaks at $\Lambda = 1$ (height $0.46$ of the spread of $\bar{V}$) and halves at $\Lambda = 12$ with no outcome shown. In years, $\Lambda = 1$ is $1/(n v \lambda^2)$ years: for $n = 64$ and $v = 0.5$, peak and halving arrive at $3$ and $39$ years if $\lambda = 0.1$, and at $1/3$ and $4$ years if $\lambda = 0.3$. This assumes that each further asset brings its own knower with the same $\lambda$; then a larger kind is wrong sooner and for a shorter time. Table~\ref{wn:tab:alike_main} reports simulations ($20{,}000$ draws, $g = 0.9$).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Correlation & Assets & Peak error of whole kind & At & Error of differences \\
+$v$ & $n$ & (share of spread of $\bar{V}$) & $n v \xi$ & (share of own spread) \\
+\midrule
+0.2 & 16 & 0.45 & 0.7 & 0.32 \\
+0.2 & 64 & 0.46 & 0.9 & 0.20 \\
+0.2 & 256 & 0.46 & 1.0 & 0.11 \\
+0.5 & 16 & 0.46 & 0.9 & 0.20 \\
+0.5 & 64 & 0.46 & 1.0 & 0.11 \\
+0.5 & 256 & 0.46 & 1.0 & 0.06 \\
+\bottomrule
+\end{tabular}
+\caption{Peak error of the kind average and error of differences for correlated normal values at $g = 0.9$ (simulated; peaks are flat).}\label{wn:tab:alike_main}
+\end{table}
+
+Converted into the spread of a single asset, the error of the whole and the error of one asset apart from it are $(0.23, 0.28)$, $(0.21, 0.18)$, and $(0.21, 0.10)$ for $n = 16, 64, 256$ at $v = 0.2$, and $(0.34, 0.14)$, $(0.33, 0.08)$, and $(0.33, 0.04)$ at $v = 0.5$. (A further computation finds that the error does not shrink with two-level values either, at a somewhat higher level: $0.38$ to $0.39$ of one asset's spread at $v = 0.5$ for $n = 16, 64, 256$.)
+
+\emph{If chance orders have a common part.} Let any two chance orders have correlation $\rho_z \in (0,1)$. Then the signal-to-noise ratio of the average becomes $\xi(1 + (n-1)v)/(1 + (n-1)\rho_z) \le \xi v/\rho_z$, while that of each difference becomes $\xi(1-v)/(1-\rho_z)$. If knowers know each individual value, the differences eventually reveal $\N$ at $\xi \sim n^{-1/2}$, and the error of the whole shrinks too, in the end as $n^{-1/4}$. Theorem~\ref{wn:thm:alike} holds only while $\rho_z$ is small compared with $v/\sqrt{n}$. Table~\ref{wn:tab:alike_rhoz} shows computed peak errors of the whole at $g = 0.9$.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$v$ & $n$ & $\rho_z = 0$ & $\rho_z = 0.1$ & $\rho_z = 0.3$ \\
+\midrule
+0.2 & 64 & 0.46 & 0.39 & 0.27 \\
+0.2 & 1024 & 0.46 & 0.25 & 0.14 \\
+0.5 & 64 & 0.46 & 0.45 & 0.40 \\
+0.5 & 1024 & 0.46 & 0.39 & 0.26 \\
+0.9 & 1024 & 0.46 & 0.46 & 0.44 \\
+\bottomrule
+\end{tabular}
+\caption{Peak error of the kind average (share of its spread) at $g = 0.9$ when chance orders have pairwise correlation $\rho_z$ (computed).}\label{wn:tab:alike_rhoz}
+\end{table}
+
+\begin{proposition}[Long shots with one fate; proved]\label{wn:prop:longshot_fate}
+Let $n$ long shots ($100$ with probability $0.05$, else $20$; $E_0 = 24$) all succeed or all fail together. Suppose each knower buys or sells at a fixed rate $\pm \lambda$, and chance orders are independent. Then the kind behaves exactly as one long shot with $\xi$ replaced by $n\xi$. In particular, at $g = 0.9$ the average price across many such kinds rises to a peak of $31.6$ regardless of $n$. In any single kind all prices coincide and are as likely below $24$ as above: at the peak the median is $24.0$, and one kind in four stands above $36$. (If chance orders have correlation $\rho_z$, $n\xi$ is replaced by $n\xi/(1 + (n-1)\rho_z)$.)
+\end{proposition}
+
+\begin{proof}
+Because all $n$ assets take the same value $V \in \{20, 100\}$, the sum of the $n$ order flows $\sum_{i=1}^n y_{i,t}$ is a sufficient statistic for $(V, \K/\N)$. It has drift $\pm n\lambda$ in $\K$ and $0$ in $\N$, and variance $nt$ (or $nt(1 + (n-1)\rho_z)$ if chance orders have correlation $\rho_z$). Dividing by $\sqrt{n}$ gives a single flow with drift $\pm \sqrt{n}\,\lambda$ and variance $1$ per year, so the signal strength is $n\lambda^2 t = n\xi$ (or $n\xi/(1+(n-1)\rho_z)$).
+\end{proof}
+
+By contrast, with separate fates, a further computation gives an average price peak of only $24.8$ for $n = 16$, $24.2$ for $n = 64$, and $24.05$ for $n = 256$: participants expect selling in $19$ cases of $20$, so the lack of it shows quickly in the aggregate flow.
+
+\subsection{One person who knows the common question}\label{wn:sec:mn_common}
+
+The strongest case for a lasting error of the whole kind arises when participants think one person may know the common factor $V_c$ ($\sim \mathcal{N}(0,1)$) and nothing about the idiosyncratic parts. That person would trade proportionally to $V_c$, spread evenly across the $n$ assets, at total rate $\lambda_{\mathrm{tot}} V_c$ against aggregate chance orders with variance $n$ per year (standard deviation $\sqrt{n}$). Then $\Lambda = \lambda_{\mathrm{tot}}^2 t / n$, and the error of the whole peaks at $t = n/\lambda_{\mathrm{tot}}^2$ years. A total rate of a tenth of the flow, $\lambda_{\mathrm{tot}} = 0.1\sqrt{n}$, gives a hundred years, and half of it four, however many assets there are. (Proved directly by taking the sufficient statistic $\sum_i y_{i,t}$.) Because differences reveal nothing, correlated chance orders $\rho_z > 0$ do not lower the error; they merely delay the peak to $n(1 + (n-1)\rho_z)/\lambda_{\mathrm{tot}}^2$ years.
+
+Four more results:
+\begin{itemize}
+\item \emph{Limited total holding.} If the knower's holding is capped at $Q V_c$ and people know when trading stops, orders carry no further information afterwards, so belief and error freeze until outcomes arrive (proved directly from Bayes' rule). At $g = 0.9$, the frozen error (share of spread) is $0.46$ at $\lambda_{\mathrm{tot}} Q / n = 0.8$, $0.39$ at $3$, $0.23$ at $12.5$, $0.26$ at $0.1$, and $0.09$ at $0.01$.
+\item \emph{Ending by single outcomes.} While $V_c$ remains open, single-asset outcomes reveal information about it. In a large kind with no orders in between, the number of outcomes needed to halve the typical error is independent of $n$: $10, 3,$ and $1$ for $v = 0.2, 0.5,$ and $0.8$ from the peak, and $21, 6,$ and $2$ from $\Lambda = 3$ ($g = 0.9$, computed). For $n = 16$ at $v = 0.2$ it is $6$ rather than $10$. At $\Lambda = 3$ the first outcome can raise the error slightly ($0.40$ to $0.44$ at $v = 0.2$).
+\item \emph{Correctors.} For risk-averse correctors who see $\N$ and have fixed total capacity that removes $91$ per cent of idiosyncratic differences at $v = 0.5$, they remove $37$ per cent of the common-factor error for $n = 16$, $13$ per cent for $n = 64$, and $4$ per cent for $n = 256$. If their total capacity scales with $n$, the share removed stays about $38$ per cent (computed).
+\item \emph{Gain per unit risk.} Held to the outcome at the peak error ($g = 0.9$), a kind with one fate is one bet with ratio $0.46$ per unit risk regardless of $n$. For separate luck, the ratio grows as $\sqrt{n}$ times the single-asset error: $1.7$ for $n = 16$, $2.7$ for $n = 64$, $4.0$ for $n = 256$, and about $6$ for $n = 1024$ (from the limit $1.06\,n^{1/4}$). Divided by the square root of years to the peak, both grow as $\lambda\sqrt{n}$: at $\lambda = 0.1$ and $n = 256$, $1.0$ per year for separate luck and $0.7$ for one fate.
+\end{itemize}
+
+\begin{remark}[Reading of Section~\ref{wn:sec:many}, not tested]
+Where one common question decides for all assets in a kind, the kind can drift far as a whole (up or down), and in a large kind with $v$ not small the prices stay close together even while the common level is wrong (at $v = 0.2$ it takes some hundreds of assets to look so). Long shots with one fate become overpriced on average across many such kinds. Where each asset has its own luck, the kind average stays close to the right price and only single prices err. A kind with one common question under the steady-rate plan can stay wrong for long and end within a few single outcomes if nobody in fact knows, people think someone may, that person could trade or hold little against the kind's flow (but not next to nothing, roughly $\Lambda$ between $0.1$ and $12$), $v$ is about one half or more, and correctors are few relative to the size of the kind. With one knower who pays to trade fast, most of the error lives until the showing at every strength computed at $g = 0.9$ and $0.5$, so a limit on the rate is not needed for long life; a weak knower gives a small error and a strong one a large error.
+\end{remark}
+
+%======================================================================
+\section{Who Can End It, and When It Pays to Ask}\label{wn:sec:whoasks}
+
+We return to the costly optimal-trading setting of Section~\ref{wn:sec:db_bestplan}: value $V \sim \mathcal{N}(0,1)$ shown at known date $T$, chance orders with volatility $S$, knower speed cost $\frac{1}{2}\kappa a^2$, strength $\tau = T/(\kappa S)^2$, $\theta = 2/(1 + \sqrt{1 + 4\tau})$, and constant price impact $m = \theta/(\kappa S^2)$. Here $g$ is close to $1$, and we add a new actor in $\N$: someone who knows that nobody knows and bets against $P_t$.
+
+\subsection{A risk-neutral corrector}\label{wn:sec:wh_rn}
+
+\begin{theorem}[Proved]\label{wn:thm:contra_rn}
+Suppose the trader who knows $\N$ is risk neutral and pays speed cost $\frac{1}{2}\kappa' a_t^2$ per year ($\kappa' > 0$). To lowest order in $\varepsilon = 1 - g$, the trader's optimal rate is
+\begin{equation}\label{wn:eq:contra_rate}
+a_t = -\frac{P_t}{\omega(t)}, \qquad \omega(t) = \kappa' + m(T - t).
+\end{equation}
+Let $r = mT/\kappa'$. The mean square error at $T$ in $\N$ is
+\begin{equation}\label{wn:eq:contra_var}
+\E_{\N}[P_T^2] = \frac{1 - \theta}{1 + r},
+\end{equation}
+down from $1 - \theta$ without the corrector.
+\end{theorem}
+
+\begin{proof}
+To lowest order in $\varepsilon$, market makers leave $m$ unchanged and the price in $\N$ obeys $dP_t = m(a_t\,dt + S\,dB_t)$. Because the corrector knows $\N$, the expected value is $0$, so holding a position costs $a_t P_t$ in expected value. Let the remaining expected profit be $A(t) P^2 + G(t)$ with $A(T) = 0$. The HJB equation is
+\[
+A'(t) P^2 + G'(t) + \max_a\left\{-a P - \frac{\kappa'}{2}a^2 + 2 A(t) m P a\right\} + A(t) m^2 S^2 = 0.
+\]
+Setting $\tilde{u}(t) = 1 - 2 m A(t)$, the optimal rate is $a_t = -\tilde{u}(t) P_t / \kappa'$. Matching $P^2$ terms gives $A'(t) = -\tilde{u}(t)^2 / (2\kappa')$, so
+\[
+\tilde{u}'(t) = -2m A'(t) = \frac{m}{\kappa'} \tilde{u}(t)^2, \qquad \tilde{u}(T) = 1.
+\]
+Integrating $-\tilde{u}'(t)/\tilde{u}(t)^2 = -m/\kappa'$ from $t$ to $T$ yields $1/\tilde{u}(t) - 1 = (m/\kappa')(T - t)$, so
+\[
+\tilde{u}(t) = \frac{\kappa'}{\kappa' + m(T - t)} = \frac{\kappa'}{\omega(t)},
+\]
+giving \eqref{wn:eq:contra_rate}.
+
+For the variance $\mathrm{V}_P(t) = \E_{\N}[P_t^2]$, applying It\^o's formula to $P_t^2$ with $dP_t = -(m/\omega(t))P_t\,dt + m S\,dB_t$ gives
+\[
+\mathrm{V}_P'(t) = -\frac{2m}{\omega(t)}\mathrm{V}_P(t) + m^2 S^2, \qquad \mathrm{V}_P(0) = 0.
+\]
+Since $\omega'(t) = -m$, using the integrating factor $\omega(t)^{-2}$ yields
+\[
+\frac{d}{dt}\!\left(\frac{\mathrm{V}_P(t)}{\omega(t)^2}\right) = \frac{\mathrm{V}_P'(t)}{\omega(t)^2} - \frac{2\omega'(t)}{\omega(t)^3}\mathrm{V}_P(t) = \frac{\mathrm{V}_P'(t) + (2m/\omega(t))\mathrm{V}_P(t)}{\omega(t)^2} = \frac{m^2 S^2}{\omega(t)^2}.
+\]
+Now notice that $\frac{d}{dt}\!\left(\frac{1}{m\omega(t)}\right) = -\frac{\omega'(t)}{m\omega(t)^2} = \frac{1}{\omega(t)^2}$. Integrating from $0$ to $t$ with $\mathrm{V}_P(0) = 0$ gives
+\[
+\frac{\mathrm{V}_P(t)}{\omega(t)^2} = m S^2\left(\frac{1}{\omega(t)} - \frac{1}{\omega(0)}\right) = \frac{m S^2 (\omega(0) - \omega(t))}{\omega(0)\omega(t)} = \frac{m^2 S^2 t}{\omega(0)\omega(t)}.
+\]
+Hence
+\begin{equation}\label{wn:eq:vp_exact}
+\mathrm{V}_P(t) = m^2 S^2 t\,\frac{\omega(t)}{\omega(0)}.
+\end{equation}
+Setting $t = T$ and using $\omega(T) = \kappa'$, $\omega(0) = \kappa'(1 + r)$, and $m^2 S^2 T = 1 - \theta$ yields \eqref{wn:eq:contra_var}.
+\end{proof}
+
+With $\kappa' = \kappa$ (so $1 + r = 1/\theta$ and $\sqrt{(1-\theta)/(1+r)} = \sqrt{\theta(1-\theta)}$), the typical error at $T$ drops from $0.71$ to $0.50$ at $\tau = 2$, from $0.89$ to $0.40$ at $\tau = 20$, and from $0.95$ to $0.29$ at $\tau = 100$. As $\kappa \to 0$ ($\theta \to 0$), the error vanishes. This agrees with the finding, for one who bets against the price without a cost of speed or fear of risk, that the market finds out just before the showing \citep{backcrottyli2018,ying2020}.
+
+\begin{theorem}[Proved]\label{wn:thm:contra_ev}
+To lowest order in $\varepsilon = 1 - g$, the orders of the risk-neutral corrector in Theorem~\ref{wn:thm:contra_rn} cause the expected log odds of $\K$ in $\N$ to fall over $[0,T]$ by
+\begin{equation}\label{wn:eq:contra_ev}
+\frac{1}{2}\left(\log(1 + r) - \frac{r}{1 + r}\right)
+\end{equation}
+for one asset, and by $n$ times \eqref{wn:eq:contra_ev} for $n$ independent assets (whether there is one corrector per asset or one corrector across all).
+\end{theorem}
+
+\begin{proof}
+In $\K$, participants expect orders of order $1 - g$; in $\N$, they see the corrector's expected drift $-P_t/\omega(t)$ on top of noise. By Girsanov's theorem, the expected fall in log odds is
+\[
+\frac{1}{2 S^2}\int_0^T \frac{\mathrm{V}_P(t)}{\omega(t)^2}\,dt.
+\]
+Substituting \eqref{wn:eq:vp_exact} gives
+\[
+\frac{m^2}{2\omega(0)}\int_0^T \frac{t}{\omega(t)}\,dt.
+\]
+Write $t = (\omega(0) - \omega(t))/m$ and integrate using $d\omega = -m\,dt$:
+\[
+\int_0^T \frac{\omega(0) - \omega(t)}{m \omega(t)}\,dt = \frac{1}{m^2}\int_{\omega(T)}^{\omega(0)}\left(\frac{\omega(0)}{\omega} - 1\right)d\omega = \frac{1}{m^2}\Bigl(\omega(0)\log\frac{\omega(0)}{\omega(T)} - (\omega(0) - \omega(T))\Bigr).
+\]
+Multiplying by $m^2/(2\omega(0))$ and using $\omega(0)/\omega(T) = 1 + r$ gives
+\[
+\frac{1}{2}\left(\log(1+r) - \frac{r}{1+r}\right),
+\]
+proving \eqref{wn:eq:contra_ev}. Independence adds the log-likelihood ratios across $n$ assets.
+\end{proof}
+
+Unlike silence alone (which scales as $(1-g)^2$), \eqref{wn:eq:contra_ev} has no small factor. With $\kappa' = \kappa$, it equals $0.10$ at $\tau = 2$ and $0.40$ at $\tau = 20$ for one asset. For $16$ independent assets at $\tau = 20$, the expected fall is $6.5$; for $64$ at $\tau = 2$, it is $6.2$.
+
+\subsection{Risk aversion protects a kind with one common question}\label{wn:sec:wh_fear}
+
+Unlike a knower who observes $V$, someone who only knows $\N$ bears the full risk of $V$ until $T$. Let $\gamma$ be their dimensionless risk aversion: their exponential utility coefficient multiplied by the spread of $V$ ($1$) times the usual order flow over $[0,T]$ ($S\sqrt{T}$). For a person with a common fear $R$ for shares of their wealth $W_0$, $\gamma$ equals $R$ times the dollar size of the usual flow divided by $W_0$.
+
+Tables~\ref{wn:tab:fear_one} and~\ref{wn:tab:fear_kind} report the computed share of the error left at $T$ with $\kappa' = \kappa$ (recomputed accurately via the linear-quadratic CARA Riccati system in our verification script).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+$\tau$ & $\gamma = 0$ & $\gamma = 1$ & $\gamma = 3$ & $\gamma = 10$ & $\gamma = 30$ \\
+\midrule
+2 & 0.71 & 0.80 & 0.87 & 0.95 & 0.98 \\
+20 & 0.45 & 0.65 & 0.80 & 0.92 & 0.97 \\
+100 & 0.31 & 0.59 & 0.78 & 0.92 & 0.97 \\
+\bottomrule
+\end{tabular}
+\caption{Share of the root mean square error at $T$ remaining in $\N$ with one corrector of dimensionless risk aversion $\gamma$ and $\kappa' = \kappa$ (computed; verified by Riccati integration).}\label{wn:tab:fear_one}
+\end{table}
+
+The upper bound on expected log-odds evidence from the corrector's orders falls even faster: at $\tau = 20$, it is $0.40, 0.16, 0.06, 0.013,$ and $0.003$ for $\gamma = 0, 1, 3, 10,$ and $30$. (It is an upper bound because takers do not see the corrector's current inventory.)
+
+Now take $n$ assets that all succeed or all fail together (one common question). Together they act as one asset with flow $\sqrt{n}\,S$ traded at $n$ venues in parallel, so $\tau$ becomes $n\tau$ and $\gamma$ becomes $\gamma\sqrt{n}$. For separate luck, $\gamma$ stays the same on each asset (under exponential utility) and the evidence adds across $n$. Table~\ref{wn:tab:fear_kind} compares the two.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rrcc@{}}
+\toprule
+$\tau,\ \gamma$ & $n$ & One common question: & Separate luck: \\
+for one asset & & error, share left, told at most & told at most \\
+\midrule
+2, 1 & 1 & 0.56, 0.80, 0.05 & 0.05 \\
+2, 1 & 16 & 0.76, 0.83, 0.05 & 0.7 \\
+2, 1 & 64 & 0.86, 0.90, 0.03 & 2.9 \\
+20, 3 & 1 & 0.72, 0.80, 0.06 & 0.06 \\
+20, 3 & 16 & 0.90, 0.93, 0.02 & 0.9 \\
+20, 3 & 64 & 0.95, 0.96, 0.01 & 3.7 \\
+\bottomrule
+\end{tabular}
+\caption{Effect of $n$ on a kind with one common question versus separate luck when the corrector has exponential risk aversion $\gamma$ (computed; verified by Riccati integration).}\label{wn:tab:fear_kind}
+\end{table}
+
+For risk-averse correctors, a larger kind tied to one common question produces a larger error, a smaller corrected share, and less evidence from the corrector's orders. (At low risk aversion the share left can dip slightly first: from $0.80$ to $0.78$ at $n = 4$ for $\tau = 2, \gamma = 1$; at $\gamma = 0$ it falls with $n$.) With separate luck, the evidence grows linearly with $n$. This holds without any borrowing or short-sale constraint.
+
+\subsection{Other ways the error might end (supplementary results, not independently read)}\label{wn:sec:wh_others}
+
+Five further cases, each with a word on how it was checked:
+\begin{itemize}
+\item \emph{Several knowers racing (as in \citealp{holdensubrahmanyam1992}, abstract read).} In $\K$, competition pushes $P$ closer to $V$; in $\N$, as long as people hardly doubt, this enlarges the error because takers assign a higher price impact to each order. At $\tau = 1$, the remaining variance $\theta$ is $0.62$ with one knower, $0.28$ with two, and $0.05$ with five. (Computed. With time in units of $T$, each knower takes the plans of the others and their answer to the price as given. Then $d\Sigma/ds=-\tau J^2b^2\Sigma^2$ and $dA/ds=b\,(2(J-1)-(2J-1)b)$ with $b=1/(1+\tau J\Sigma A)$, $\Sigma(0)=1$ and $A(1)=0$, and $\theta=\Sigma(1)$. Here $A$ is $2\kappa/T$ times the coefficient $A(t)$ in the proof of Theorem~\ref{wn:thm:best_plan}.) Doubt turns this round if many may know: if $J$ knowers each pay only for their own speed, the expected fall in log odds grows approximately as $(1-g)^2 \tau J^2 / 2$ (limit checked). Keeping the $g=1$ plan, the error halves before $T$ at $g = 0.9$ only from about $J^2\tau = 2{,}000$, and at $g = 0.5$ from about $500$ (so at $g = 0.9, \tau = 20$, ten knowers are needed, not five). If $J$ knowers share the trading at the cost of one, the fall is bounded by $(1-g)^2(\tau - \log(1+\tau))/2$ (limit checked), so racing helps little.
+\item \emph{One who knows and may tell (checked, not independently read).} If waiting is free, one who knows the value never tells before $T$, because telling gives up a gain that is still to come. Thus silence proves nothing. With a cost of holding, or if telling lets them cash in early, they may tell, and then silence tells.
+\item \emph{One who may sell their knowledge (partly argued).} With two competing buyers, selling information beats trading alone when $\tau$ is below about $5.9$; with five, below about $1.2$. Argued: if sales are publicly visible and a knower always sells, absence of a sale reveals $\N$ and eliminates the error entirely; an unobservable sale changes nothing.
+\item \emph{Many correctors (computed; not independently read).} Three correctors with $\gamma = 3$ each (or ten with $\gamma = 10$ each) share both risk and speed cost, doing more than one corrector with $\gamma = 1$: at $\tau = 20$, the share left is $0.65$ (one with $\gamma = 1$), $0.56$ (three with $\gamma = 3$), and $0.54$ (ten with $\gamma = 10$). Argued: for a kind of $n$ assets, about $\sqrt{n}$ times as many are needed.
+\item \emph{Exact Bayes' rule check (four trading dates, plans for small doubt kept; not independently read).} At $\tau = 20$, the share left is $0.59, 0.74,$ and $0.85$ at $g = 0.9$ for $\gamma = 0, 1,$ and $3$, and $0.71, 0.82,$ and $0.91$ at $g = 0.5$.
+\end{itemize}
+
+\subsection{When it pays to ask whether anybody knows}\label{wn:sec:ask}
+
+Suppose anyone can pay a cost $z_{\mathrm{ask}}$ to learn for certain whether the regime is $\K$ or $\N$. Consider a person with wealth $W_0$ and fear $R$ for shares of it, taken to have exponential utility with the coefficient $\gamma_{\mathrm{abs}} = R/W_0$. At date $t$, the price stands at $P$, and in $\N$ the price without the asker's own trades will still diffuse with remaining variance $W_{\mathrm{var}} = \Sigma(t) - \theta \le 1$ up to $T$. (Recall $\sigma = 1$.)
+
+\begin{theorem}[Simple case of the exponential-utility/entropy duality; \citealp{maniaschweizer2005}, eq.\ 1.3]\label{wn:thm:ask_bound}
+Any trader who knows $\N$ can gain, by any admissible strategy up to $T$ (with holdings $\pi_u$ whose stochastic integral $\int_t^T \pi_u\,dM^{\mathrm{ex}}_u$ against pure chance has mean $0$, ruling out doubling strategies), at most the certainty-equivalent amount
+\begin{equation}\label{wn:eq:ask_ce}
+\frac{P^2 + W_{\mathrm{var}}}{2\gamma_{\mathrm{abs}}}.
+\end{equation}
+This upper bound is attained if trades cost nothing and have zero price impact. Consequently, to lowest order in $1 - g$, paying $z_{\mathrm{ask}}$ to learn whether anybody knows never pays if
+\begin{equation}\label{wn:eq:ask_cond}
+1 - \exp\!\left(-\frac{R z_{\mathrm{ask}}}{W_0}\right) > (1 - g)\left(1 - \exp\!\left(-\frac{P^2 + W_{\mathrm{var}}}{2}\right)\right).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $M^{\mathrm{ex}}_u$ be the price path without the asker's trades: a continuous martingale (Brownian motion scaled by $m S$) starting at $M^{\mathrm{ex}}_t = P$ with $\Var(M^{\mathrm{ex}}_T - P) = W_{\mathrm{var}}$. With any admissible holding process $\pi_u$, the asker's trading profit at $T$ is
+\[
+\int_t^T \pi_u\,dM^{\mathrm{ex}}_u + \pi_T(V - M^{\mathrm{ex}}_T),
+\]
+where $V \sim \mathcal{N}(0,1)$ is independent of $M^{\mathrm{ex}}$. Conditional on $M^{\mathrm{ex}}_T$, the terminal term yields expected exponential utility
+\[
+\E\bigl[-\exp\bigl(-\gamma_{\mathrm{abs}}\pi_T(V - M^{\mathrm{ex}}_T)\bigr) \mid M^{\mathrm{ex}}_T\bigr] = -\exp\!\left(\gamma_{\mathrm{abs}}\pi_T M^{\mathrm{ex}}_T + \frac{1}{2}\gamma_{\mathrm{abs}}^2 \pi_T^2\right).
+\]
+Minimizing the exponent over $\pi_T$ gives $\pi_T^* = -M^{\mathrm{ex}}_T / \gamma_{\mathrm{abs}}$ and minimum factor $\exp\bigl(-(M^{\mathrm{ex}}_T)^2 / 2\bigr)$.
+
+By It\^o's formula,
+\[
+\frac{1}{2}(M^{\mathrm{ex}}_T)^2 = \frac{1}{2}(P^2 + W_{\mathrm{var}}) + \int_t^T M^{\mathrm{ex}}_u\,dM^{\mathrm{ex}}_u.
+\]
+Hence the expected utility (starting from wealth $0$) satisfies
+\begin{align*}
+&\E\left[-\exp\!\left(-\gamma_{\mathrm{abs}}\int_t^T \pi_u\,dM^{\mathrm{ex}}_u - \frac{1}{2}(M^{\mathrm{ex}}_T)^2\right)\right]\\
+&\qquad= -\exp\!\left(-\frac{P^2 + W_{\mathrm{var}}}{2}\right)\,\E\!\left[\exp\!\left(-\int_t^T (\gamma_{\mathrm{abs}}\pi_u + M^{\mathrm{ex}}_u)\,dM^{\mathrm{ex}}_u\right)\right].
+\end{align*}
+Because the stochastic integral has mean $0$ and $\exp$ is convex, Jensen's inequality gives $\E[\exp(\cdots)] \ge 1$. Therefore expected utility is at most $-\exp(-(P^2 + W_{\mathrm{var}})/2)$, which means the certainty equivalent is at most $(P^2 + W_{\mathrm{var}})/(2\gamma_{\mathrm{abs}})$. Choosing $\pi_u = -M^{\mathrm{ex}}_u / \gamma_{\mathrm{abs}}$ makes the integral identically $0$ and attains the bound. (Equivalently, the payoff $(M^{\mathrm{ex}}_T)^2/(2\gamma_{\mathrm{abs}})$ is replicated exactly by holding $M^{\mathrm{ex}}_u/\gamma_{\mathrm{abs}}$ along the way, so its arbitrage-free value is its expectation $(P^2 + W_{\mathrm{var}})/(2\gamma_{\mathrm{abs}})$.)
+
+If the asker's own orders move the price by $m$ each, with the same $m$ up to the showing, the last holding incurs an additional cost $\frac{1}{2}m\pi_T^2$, and any speed cost $\frac{1}{2}\kappa' a^2$ further reduces utility. Thus the bound still holds with price impact or speed costs.
+
+Finally, paying $z_{\mathrm{ask}}$ shifts wealth by $-z_{\mathrm{ask}}$, multiplying expected negative utility by $e^{\gamma_{\mathrm{abs}} z_{\mathrm{ask}}}$. If the answer is $\K$, the price gap is $O(1-g)$ and the certainty-equivalent gain is $O((1-g)^2)$. Thus to lowest order in $1-g$, asking does not pay (compared with baseline utility $-1$) when
+\[
+e^{R z_{\mathrm{ask}}/W_0}\left(g + (1 - g)\exp\!\left(-\frac{P^2 + W_{\mathrm{var}}}{2}\right)\right) > 1.
+\]
+Multiplying by $e^{-R z_{\mathrm{ask}}/W_0}$ and rearranging gives $1 - e^{-R z_{\mathrm{ask}}/W_0} > (1-g)(1 - e^{-(P^2+W_{\mathrm{var}})/2})$, which is \eqref{wn:eq:ask_cond}.
+\end{proof}
+
+At the start ($P = 0$, $W_{\mathrm{var}} = 1 - \theta \le 1$), the factor $1 - e^{-W_{\mathrm{var}}/2}$ is at most $1 - e^{-1/2} \approx 0.39$. Thus the right side of \eqref{wn:eq:ask_cond} is at most $0.39(1-g)$, regardless of the size of the market or of the kind. Table~\ref{wn:tab:ask_cost} gives the maximum cost (as a percentage of wealth) at which someone with $R = 3$ would ever ask at the start.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Prior $g$ & 0.99 & 0.95 & 0.9 \\
+\midrule
+Cost $z_{\mathrm{ask}}/W_0$, per cent of wealth & 0.13 & 0.66 & 1.3 \\
+\bottomrule
+\end{tabular}
+\caption{Maximum cost to learn whether anyone knows at the start ($P=0, W_{\mathrm{var}} \le 1, R=3$), from \eqref{wn:eq:ask_cond}.}\label{wn:tab:ask_cost}
+\end{table}
+
+\begin{itemize}
+\item \emph{Size of a like kind (supplementary figures, not independently read).} With price impact included ($\tau = 20, \gamma = 3$ for one asset), the gain at the start rises to $0.24, 0.34, 0.41,$ and $0.45$ for $n = 1, 4, 16,$ and $64$ like assets, each below its own limit, which rises from $0.40$ to $0.49$ (sure amounts times the coefficient of the utility, not utilities). For separate luck, the exponent in \eqref{wn:eq:ask_cond} becomes $n(P^2 + W_{\mathrm{var}})/2$, so the right side quickly approaches $1 - g$: at most $2.5$ times the gain of a single common question.
+\item \emph{Later on.} Near $T$, $W_{\mathrm{var}} \to 0$ and only $P$ counts. To lowest order in $1-g$, asking pays only once
+\[
+|P| \gtrsim \sqrt{\frac{2 R z_{\mathrm{ask}}}{W_0 (1 - g)}}.
+\]
+At $g = 0.9, R = 3,$ and $z_{\mathrm{ask}}/W_0 = 0.01$, this approximation gives $0.77$ spreads. Including the $O((1-g)^2)$ gain when the answer is $\K$ (solving $(1-g)e^{-P^2/2} + g e^{-((1-g)P/g)^2/(2\theta_{\mathrm{left}})} = e^{-R z_{\mathrm{ask}}/W_0}$), the threshold drops to $0.73, 0.64,$ and $0.53$ when $\theta_{\mathrm{left}} = 0.5, 0.2,$ and $0.095$, where $\theta_{\mathrm{left}}$ is the share of the variance that would be left at that date if somebody knows. For $z_{\mathrm{ask}}/W_0 = 0.001$, it is $0.22, 0.20,$ and $0.17$ in place of $0.24$.
+\item \emph{Free entry of askers (supplementary figures, not independently read, rough for large $J$).} At $\tau = 20, \gamma = 3, g = 0.9$, and cost $1$ per cent of wealth, asking pays at the start while the gain exceeds $0.35$: nobody asks for $n = 1$; about $3$ ask for $16$ like assets (leaving about $0.8$ of the error); somewhat fewer than $10$ ask for $64$ like assets (leaving about $0.7$). At cost $0.1$ per cent of wealth (threshold $0.03$), more than $20$ ask even for $n = 1$, and little error remains. If many have asked, their orders tell people that nobody knows (Theorem~\ref{wn:thm:contra_ev}), which ends the error sooner than these shares say and lowers the gain of asking. The answer is taken to be certain; if it cannot be proved, the gain is smaller. (Not independently read: if what one asker finds becomes known to all, the error is capped at the height where asking pays; one who keeps it and trades is the corrector above, with the same fear, and much of the error stays.)
+\end{itemize}
+
+\begin{remark}[Summary of Section~\ref{wn:sec:whoasks}]
+The error ends early if someone finds out that nobody knows and either is believed by all or is rich compared with the order flow, or if participants believed that many knowers existed so that silence reveals their absence. It survives where nobody can prove that nobody knows, and where the stake is large and hangs on one common question. What to look up beforehand is the cost of finding out whether anyone can know relative to the wealth of potential askers, and how sure participants are that someone does.
+\end{remark}
+
+%======================================================================
+\section{How Fast an Error Can Fall, and What Comes Back}\label{wn:sec:howfast}
+
+Suppose a price stands above its right value because people hold a mistaken belief, and nothing new is learnt. This section gives a simple accounting limit on how fast the price can fall, a bound on how much rebounds after temporary selling, and a table comparing the six ways an error can end without news. All numerical inputs in this section are invented.
+
+\subsection{Setting}\label{wn:sec:hf_setting}
+
+Set the right value to $0$. The price error $e(t)$ satisfies
+\begin{equation}\label{wn:eq:hf_price}
+e(t) = D(t) + q S_{\mathrm{mem}}(t) - U(t) - x(t),
+\end{equation}
+where $D(t)$ is the push of believers, $U(t)$ is the downward pressure from extra units (new supply), $x(t)$ is the downward pressure from extra selling by correctors and forced sellers (all measured relative to normal levels), and $S_{\mathrm{mem}}(t)$ is what price followers remember of past price changes:
+\begin{equation}\label{wn:eq:hf_mem}
+dS_{\mathrm{mem}}(t) = -\frac{S_{\mathrm{mem}}(t)}{\tau_{\mathrm{mem}}}\,dt + de(t),
+\end{equation}
+with memory time $\tau_{\mathrm{mem}} > 0$ and feedback share $q \in [0, 1)$. Believers abandon a mistake at rate at most $\alpha > 0$ per year (by leaving or learning), and newcomers never push $D$ below zero, so
+\begin{equation}\label{wn:eq:hf_decay}
+D(t) \ge D(t_1)\,e^{-\alpha(t - t_1)} \qquad \text{for all } t \ge t_1.
+\end{equation}
+Many participants are assumed, so individual exits do not jump $D$. Note that $e(t)$ is allowed to fall below $0$.
+
+\subsection{The speed limit and the rebound bound}\label{wn:sec:hf_theorems}
+
+\begin{theorem}[Speed limit; proved]\label{wn:thm:hf_speed}
+For any two dates $t_1 < t_2$, the fall $e(t_1) - e(t_2)$ is at most $\frac{1}{1-q}$ times the sum of:
+\begin{enumerate}
+\item $\bigl(1 - e^{-\alpha(t_2 - t_1)}\bigr) D(t_1)$ (believers who give up),
+\item $\frac{q}{\tau_{\mathrm{mem}}}\int_{t_1}^{t_2} \max(S_{\mathrm{mem}}(u), 0)\,du$ (followers whose memory of past rises fades),
+\item $U(t_2) - U(t_1)$ (new units),
+\item $x(t_2) - x(t_1)$ (extra selling by correctors and forced sellers).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Differentiating \eqref{wn:eq:hf_price} and substituting \eqref{wn:eq:hf_mem} gives
+\[
+(1 - q)\,de = dD - \frac{q}{\tau_{\mathrm{mem}}} S_{\mathrm{mem}}\,dt - dU - dx.
+\]
+Integrating from $t_1$ to $t_2$ and reversing signs yields
+\[
+(1 - q)\bigl(e(t_1) - e(t_2)\bigr) = \bigl(D(t_1) - D(t_2)\bigr) + \frac{q}{\tau_{\mathrm{mem}}}\int_{t_1}^{t_2} S_{\mathrm{mem}}(u)\,du + \bigl(U(t_2) - U(t_1)\bigr) + \bigl(x(t_2) - x(t_1)\bigr).
+\]
+Bounding $D(t_1) - D(t_2) \le (1 - e^{-\alpha(t_2 - t_1)})D(t_1)$ via \eqref{wn:eq:hf_decay}, replacing $S_{\mathrm{mem}}(u)$ by $\max(S_{\mathrm{mem}}(u), 0)$, and dividing by $1 - q > 0$ completes the proof.
+\end{proof}
+
+\begin{corollary}[Quiet plateau; proved]\label{wn:cor:hf_plateau}
+Suppose the error has stood at $e_0 > 0$ for long compared with $\tau_{\mathrm{mem}}$ (so $S_{\mathrm{mem}}(t_1) = 0$ and $D(t_1) = e_0$, with $U = x = 0$). As long as no extra units or sellers arrive and $e(u) \le e_0$ for all $u \in [t_1, t_2]$, the first time $t_2$ at which the price has fallen by the share $d \in (0,1)$ of $e_0$ satisfies
+\begin{equation}\label{wn:eq:hf_plateau}
+t_2 - t_1 \ge \frac{-\ln\bigl(1 - d(1 - q)\bigr)}{\alpha}\ \text{years}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Solving \eqref{wn:eq:hf_mem} shows that $S_{\mathrm{mem}}(t_2)$ equals $e(t_2)$ minus an exponentially weighted average of prices before $t_2$:
+\[
+S_{\mathrm{mem}}(t_2) = e(t_2) - \frac{1}{\tau_{\mathrm{mem}}}\int_{-\infty}^{t_2} e^{-\frac{t_2 - u}{\tau_{\mathrm{mem}}}}\,e(u)\,du.
+\]
+Since $e(u) \le e_0$ for all $u \le t_2$, we have $S_{\mathrm{mem}}(t_2) \ge e(t_2) - e_0$. At the first fall by share $d$, $e(t_2) = (1 - d)e_0$, so $S_{\mathrm{mem}}(t_2) \ge -d e_0$. Substituting into \eqref{wn:eq:hf_price} (with $U = x = 0$) and applying \eqref{wn:eq:hf_decay} with $D(t_1) = e_0$ gives
+\[
+(1 - d) e_0 \ge e_0 e^{-\alpha(t_2 - t_1)} - q d e_0.
+\]
+Rearranging gives $e^{-\alpha(t_2 - t_1)} \le 1 - d(1 - q)$. Taking logarithms and dividing by $-\alpha$ yields \eqref{wn:eq:hf_plateau}.
+\end{proof}
+
+Table~\ref{wn:tab:hf_times} evaluates \eqref{wn:eq:hf_plateau} for two average belief lifetimes $1/\alpha$ (in years).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}rccc@{}}
+\toprule
+Mean life $1/\alpha$ & $q = 0$: falls of & $q = 0.8$: falls of & $q = 0.95$: falls of \\
+(years) & $0.2, 0.5, 0.9$ & $0.2, 0.5, 0.9$ & $0.2, 0.5, 0.9$ \\
+\midrule
+13.4 & 3.0, 9.3, 31 yr & 0.55, 1.4, 2.7 yr & 0.14, 0.34, 0.62 yr \\
+1 & 0.22, 0.69, 2.3 yr & 0.04, 0.11, 0.20 yr & 0.010, 0.025, 0.046 yr \\
+\bottomrule
+\end{tabular}
+\caption{Minimum time (years) for a fall of share $d = 0.2, 0.5, 0.9$ after a quiet plateau, from \eqref{wn:eq:hf_plateau}.}\label{wn:tab:hf_times}
+\end{table}
+
+If beliefs are kept for a year on average ($1/\alpha = 1$), a fall of $d = 0.2$ in one trading day ($1/250$ year) requires $q \ge 0.98$; in $20$ trading days it requires $q \ge 0.62$. If beliefs are kept for a quarter of a year ($1/\alpha = 0.25$), the corresponding thresholds are $0.92$ and $0$. For $q \ge 1$, there is no limit of this kind: the price can jump by itself. Note that if correctors already hold a fixed amount $K_{\mathrm{c}}$, then $e = D - K_{\mathrm{c}}$, so a small loss of belief is a large fraction of the remaining error, and the end comes at a finite date; the limit still holds with $D(t_1) = e(t_1) + K_{\mathrm{c}}$.
+
+\begin{theorem}[Rebound bound; proved]\label{wn:thm:hf_rebound}
+Suppose a fall arises from extra selling $x$, and let $t_3 > t_1$ be a later date at which $x(t_3) \le x(t_1)$, $U(t_3) \le U(t_1)$, and $S_{\mathrm{mem}}(t_3) \ge 0$. If $S_{\mathrm{mem}}(t_1) \le 0$, then
+\begin{equation}\label{wn:eq:hf_rebound}
+e(t_3) \ge e(t_1) - \bigl(1 - e^{-\alpha(t_3 - t_1)}\bigr) D(t_1).
+\end{equation}
+If instead $S_{\mathrm{mem}}(t_3) < 0$, subtract $q |S_{\mathrm{mem}}(t_3)|$ from the right-hand side.
+\end{theorem}
+
+\begin{proof}
+From \eqref{wn:eq:hf_price}, $S_{\mathrm{mem}}(t_3) \ge 0$, $U(t_3) \le U(t_1)$, $x(t_3) \le x(t_1)$, and \eqref{wn:eq:hf_decay},
+\[
+e(t_3) = D(t_3) + q S_{\mathrm{mem}}(t_3) - U(t_3) - x(t_3) \ge D(t_1) e^{-\alpha(t_3 - t_1)} - U(t_1) - x(t_1).
+\]
+Since $S_{\mathrm{mem}}(t_1) \le 0$, \eqref{wn:eq:hf_price} gives $e(t_1) \le D(t_1) - U(t_1) - x(t_1)$, i.e., $-U(t_1) - x(t_1) \ge e(t_1) - D(t_1)$. Substituting yields \eqref{wn:eq:hf_rebound}. If $S_{\mathrm{mem}}(t_3) < 0$, keeping the term $q S_{\mathrm{mem}}(t_3) = -q |S_{\mathrm{mem}}(t_3)|$ gives the stated adjustment.
+\end{proof}
+
+Thus at most the share of the belief abandoned in the meantime remains lost. Later on $S_{\mathrm{mem}}$ is usually a little below zero, since followers forget the fall and the way back while the price sinks as the belief thins, and then $q\,|S_{\mathrm{mem}}(t_3)|$ comes off as well. With beliefs kept for $13.4$ years on average, everything but $2$ per cent or less is back a quarter of a year after the start. In a computed example (a sale worth $0.3$ of the error, executed over two weeks, held for two weeks, and unwound over two more), the trough is $0.70$ of the error for $q = 0$, $0.40$ to $0.44$ for $q = 0.5$, and below $0$ for $q = 0.8$; in all three cases, $0.99$ to $1.10$ stands after a quarter of a year, and $0.93$ to $0.97$ after a year. This says nothing about sellers who never come back. Holders who were sold out may have lost the money that carried their belief; if $D$ measures believers' purchasing power, their loss is a permanent fall in $D$.
+
+\subsection{Which end occurs where}\label{wn:sec:hf_table}
+
+Table~\ref{wn:tab:hf_ends} sets the six non-news endings beside the news ending. Notice the asymmetry between rising and falling: newcomers can arrive at any rate, so a crowd can lift a price fast, but it cannot let the price down fast by thinning out. Also note that incoming correctors, forced sellers, and eager followers produce the same fall and rebound; only seeing who traded distinguishes them. What can be known beforehand is how long people keep the belief ($\alpha$), how eager followers are ($q$), how much is held on debt relative to how much the price gives way, how many units are on their way, how many holders can sell at will, and how much money correctors can bring in together. Without the last five, no fast fall occurs in the model unless something is learnt by all or believers lose their money.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{4.8cm}p{4.2cm}p{4.7cm}@{}}
+\toprule
+What must hold beforehand & How fast & What is taken back \\
+\midrule
+Believers run out (pool empty, or weight falls below border) & At most $\alpha/(1-q)$ per year; after a long quiet stand can look sudden on a long chart & All, slowly, for good \\
+Followers with $q$ near or above $1$ & Up to at once & Comes back, less what was believed less meanwhile \\
+Correctors come in together & As fast as they arrive & Comes back when they leave; stays while they stay \\
+Holders with debt $D_{\mathrm{debt}}$, margin $\mu_{\mathrm{m}}$, and price drop exceeding $\mu_{\mathrm{m}} D_{\mathrm{debt}}/(1-\mu_{\mathrm{m}})^2$ if all sold ($0.16$ for $\mu_{\mathrm{m}} = 0.15, D_{\mathrm{debt}} = 0.75$) \citep{adrianborowieckitepper2021} & At once, when price touches $D_{\mathrm{debt}}/(1-\mu_{\mathrm{m}})$ & Comes back if others buy with the same belief; not if the belief went with the money \\
+New units reach the market & As fast as they arrive, not as fast as ordered & Stays while the units stand \\
+All see the same end coming, and those who see it can sell and are enough (a share $1 - L_{\mathrm{end}}/(w_{\mathrm{end}} D_{\mathrm{end}})$ if the rest follow the price) & At once and whole if all see it, when it becomes known and not at the end; if only a share sees it, their part at once and the rest as slowly as believers run out & All, for good \\
+Value shown, or a lesson all see & At once & All, for good (this is news) \\
+\bottomrule
+\end{tabular}
+\caption{Ways a wrong price can end, comparing speed and rebound (from the model notes; not from data). The notation $L_{\mathrm{end}}, w_{\mathrm{end}}, D_{\mathrm{end}}$ stands for the exit threshold parameters of the foreseen-end case.}\label{wn:tab:hf_ends}
+\end{table}
+
+%======================================================================
+\section{What Was Known}\label{wn:sec:prior}
+
+Each entry says how the work was read. Works without such a mark were read in passages, or are cited for a well-known idea. No claim of priority is made anywhere; where nothing matching was found, we say only that it was not found in our searches.
+
+\emph{Equivalence, informed trading, and noise.}
+\begin{itemize}
+\item \citet{kyle1985} (the standard model) and \citet{back1992} (theorem read as restated in lecture notes by \citealp{cetinnotes2018}): standard equilibrium models in which informed trading makes order flow look like chance.
+\item \citet{backcrottyli2018} (read in a 2017 version, Theorem 1): orders have the same law whether or not somebody is informed, and they name the case where nobody knows without solving it. They also analyze a trader who knows they are uninformed and bets against the price while people wonder if they are informed (without speed cost or risk aversion), finding that the market learns just before the showing.
+\item \citet{caldenteystacchetti2010} (passages): the frame with a random-walk value shown at a random date, with an optimal insider.
+\item \citet{black1986}: noise trades pile up, adding that prices are pulled back.
+\item \citet{mendelshleifer2012}, \citet{banerjeegreen2015}, and \citet{rossitinn2021} (the last in a conference version of 2017): rational takers move prices on what may be noise; \citet{rossitinn2021} also have one who knows better earning by trading back, and \citet{banerjeegreen2015} have a large dividend surprise on one asset making people doubt that others are informed (and include doubt whether others are informed).
+\item \citet{gaosongwang2013} (read as abstract only): doubt whether others are informed.
+\item \citet{chakrabortyyilmaz2004}: in a market with discrete orders and doubt whether an informed trader is present, over a long horizon an informed trader sometimes trades the wrong way.
+\item \citet{ying2020} (Theorem 2; passage): when an uninformed trader bets against the price without speed cost or risk aversion, the market finds out just before the showing and the price returns.
+\item \citet{bargerdonnelly2021} (read in 2020 arXiv version, Theorem 10 without risk aversion) and \citet{cetin2025} (read in 2023 draft, Theorem 5.2): optimal trading with quadratic speed cost and constant price impact (Theorem~\ref{wn:thm:best_plan}).
+\item \citet{li2013}, \citet{baruch2002}, and \citet{holdensubrahmanyam1994}: could not be opened.
+\item \citet{holdensubrahmanyam1992} (read as abstract only): multiple competing informed traders racing.
+\end{itemize}
+
+\emph{An apparent conflict.} \citet{backcrottyli2018} state that returns and orders together reveal how much private information there is. As we read it, they reveal how strongly prices react to orders, which reflects what takers believe. Since $\K$ and $\N$ share the same belief, returns and orders do not tell them apart.
+
+\emph{Herd behavior and multidimensional uncertainty.}
+\begin{itemize}
+\item \citet{averyzemsky1998} (Section~VI and Corollary~2 read): in a sequential market with value, event, and composition uncertainty, herding by poorly informed traders mimics a well-informed market and can produce a large, short-lived price bubble before a drop in volume reveals composition (even though an event does occur and traders hold weak noisy signals rather than pure noise, with no diffusion rate, no variance cap, and no cost of trading fast).
+\end{itemize}
+
+\emph{Skewness, volatility, and variance bounds.}
+\begin{itemize}
+\item \citet{albaglihellwigtsyvinski2024} (read in a 2022 draft): long shots priced too high and nearly sure things too low from scattered private signals (there the average price is off; here the average price is right).
+\item \citet{gennotteleland1990} and \citet{romer1993}: large moves without outside news; in \citet{romer1993}, trading itself reveals what others know, so a fall without outside news can persist.
+\item \citet{veronesi1999}: stronger price moves when belief is in the middle.
+\item \citet{shiller1981} and \citet{leroyporter1981} (seen through \citealp{leroysteigerwald1995}): a best estimate varies no more than what it estimates (which alone gives $g/(1-g)$ instead of $g/(4(1-g))$).
+\item \citet{averyzemsky1998} (Corollary~2): a price is rarely far too high, and the more rarely the farther.
+\item \citet{augenblicklazarus} (passages): turning a bound around into a limit on something unseen.
+\end{itemize}
+
+\emph{Many assets and correlated moves.}
+\begin{itemize}
+\item \citet{kingwadhwani1990} (read as abstract only): people learn from one market about another and carry a mistake over.
+\item \citet{pasquariello2007}: prices move together as values do, with independent orders.
+\item \citet{caballe1989} (thesis): shared component of chance orders does not matter when an informed trader reacts to it.
+\item \citet{boulatovhendershottlivdan2013} (read as abstract only): many assets and one informed trader who is known to be present.
+\item \citet{danielhirshleifersubrahmanyam2001} (journal text, Proposition 5): with many assets, idiosyncratic errors from overconfidence wash out while common errors remain.
+\item \citet{garleanupedersen2022} (read in slides): markets in which some are informed, common vs.\ idiosyncratic errors.
+\item \citet{kozaknagelsantosh2018} (read as abstract only): correctors leave common errors because they must bear common risk.
+\end{itemize}
+
+\emph{Rival accounts, arbitrage limits, disclosure, and costly information.}
+\begin{itemize}
+\item \citet{pastorveronesi2006}, \citet{pastorveronesi2009}, \citet{zeira1999}, and \citet{johnson2007}: booms and ends from learning and uncertainty about future growth, where the price is the best estimate.
+\item \citet{kondor2009}: competing correctors and a gap closing at a random date.
+\item \citet{delongshleifersummerswaldmann1990} and \citet{shleifervishny1997}: fundamental risk and limits of outside capital deter correction.
+\item \citet{grombvayanos2018}: limited capital ties separate bets together.
+\item \citet{dye1985} (read through \citealp{guttmankremerskrzypacz}): one who knows nothing cannot prove it.
+\item \citet{grossmanstiglitz1980}: people stop paying for knowledge when prices leave too little to gain.
+\item \citet{maniaschweizer2005} (eq.\ 1.3) and \citet{delbaen2002} (read as abstract only): duality between exponential utility and relative entropy.
+\item \citet{banerjeebreondrish2020}: buying hidden information can leave a market without equilibrium.
+\end{itemize}
+
+\emph{Forced sales, margin cascades, and unraveling.}
+\begin{itemize}
+\item \citet{covalstafford2007} (read as draft, in passages) and \citet{duffie2010} (read as draft, in passages): prices pushed down by sales rebound; \citet{duffie2010} also has that part of a fall can stay because some orders carry information.
+\item \citet{geanakoplos2010}: part of a fall stays when believers lose their money.
+\item \citet{adrianborowieckitepper2021} (2014, revised 2021, eqs.\ 10 and 11) and \citet{brunnermeierpedersen2009} (eq.\ 24): threshold for a cascade of margin calls.
+\item \citet{abreubrunnermeier2003}: selling by enough people, or an outside date, ends a bubble at once.
+\end{itemize}
+
+\emph{What was not found in our searches.} In several rounds of between 1 and 60 searches (thin for bubbles with a random date, for doubt with many assets, and for the $1/x$ bound, where there was one search) we did not find: growth of the error $\sigma\sqrt{t}$ beside an unchanged record; size $g\sigma\sqrt{t}$ under sensible beliefs; the Sharpe ratio $c_0/\sqrt{T}$ free of $\sigma$; a whole kind falling at the first outcomes because they show that nobody knew, and delay setting its error size; the $1/x$ Doob bound applied to booms; the case with doubt where nobody bets against the price and the life of the error with a capped knower; the $(1-g)^2$ scaling of evidence and error life under costly optimal trading; the split variance cap $g/(4(1-g))$ and its inverted form; the multi-asset reduction to $\Lambda = nv\xi$ and long shots with one fate becoming overpriced on average; the risk-neutral and risk-averse corrector results with speed costs and kinds; paying to learn whether anybody knows and the condition under which it never pays; and the minimum fall time $-\ln(1-d(1-q))/\alpha$.
+
+%======================================================================
+\section{What Speaks Against It and What Is Open}\label{wn:sec:against}
+
+This section collects every objection, limitation, and open question known to us.
+
+\begin{enumerate}
+\item \emph{Rival rational-learning accounts.} With great doubt about future growth, a high price can be the right estimate \citep{pastorveronesi2006,pastorveronesi2009}, and learning alone can generate a boom and an end \citep{zeira1999,johnson2007}. Those accounts differ from $\N$, where the price is not the best estimate given what is true. Near by, and also different, are accounts in which a group stays mistaken: in Section~\ref{wn:sec:shape} nobody is mistaken about the possible values, only about whether somebody knows, and the error is paid back on average at the showing.
+\item \emph{Where $g$ and shared priors come from.} The cap requires $g$ to be the true share of markets with a knower, or the share that people believe (Section~\ref{wn:sec:caps}), which nobody can look up, and Section~\ref{wn:sec:shape} requires the prior over $V$ to be shared and right on average. Nothing here explains where $g$ or the prior comes from. Section~\ref{wn:sec:shape} takes takers to be sure of $\K$. If they give it only the chance $g$, the price lies between $E_0$ and the price for $g = 1$, so the direction stays: a long shot still cannot fall far, nor a nearly sure thing rise far. How often and how far is not worked out. The best rule of the insider is then another one, and the price may come back by itself. If the prior is wrong (e.g., people think $0.05$ for a long shot when the truth is $0.01$), booms for nothing are as common, the showing takes back more ($36$ to $20.8$ instead of $24$), and in $\K$ orders lean the other way, slowly separating $\K$ and $\N$.
+\item \emph{Finding the value.} If anybody can find the value at a bill, they come when the error is large, and $\N$ turns into $\K$.
+
+  \item \emph{Unobservability of $\N$ and key parameters.} Whether a real market is in $\N$ cannot be seen beforehand. If takers are sure of $\K$, it shows only at the showing; with doubt it may show before, from the orders. Neither $g$, the cap $\lambda$, nor the speed cost $\kappa$ is directly observable, so the inverted variance cap (Table~\ref{wn:tab:cap_inv}) states what must hold rather than providing a measurement tool.
+\item \emph{Mean reversion and symmetry.} If $g < 1$ and the insider in $\K$ trades against the actual price $P_t$, the error in $\N$ stays bounded below $g\sqrt{\sigma/(2\beta(1-g))}$ ($0.64$ at $g = 0.9$, $0.34$ at $0.75$, $0.16$ at $0.5$ with $\sigma = 0.3, \beta = 3$, fixed $g$). In Section~\ref{wn:sec:twomarkets}, rises and falls are symmetric (remembering booms more than slumps could be selection, or a missing force; Section~\ref{wn:sec:shape} addresses asymmetry). In Section~\ref{wn:sec:twomarkets}, prices do not run in trends, although prices in booms are often said to.
+\item \emph{Limits of the equilibrium assumptions.} In Section~\ref{wn:sec:twomarkets}, the linear rule $\beta(V_t - P_t)$ is postulated, not derived as optimal; \citet{chakrabortyyilmaz2004} show that in a discrete-order model with doubt, honest trading is not an equilibrium over a long time. In Section~\ref{wn:sec:doubt}, the costly-trading strategy is expanded around $g = 1$, and existence of an equilibrium for $g < 1$ is assumed rather than proved. With doubt the $g=1$ plan is not the best one. That the best plan is near enough to it for the order $(1-g)^2$ is not proved: the order holds for any plan that differs from it by at most a constant times $1-g$ (with another number in front), and approaching it without a jump is not enough. For $g = 0.5$ the formula is only a guide. The error under costly trading is an error only for somebody who knows that nobody knows; if $g$ is the true share of markets with a knower, prices are right on average over all of them. The date $T$ is known in Sections~\ref{wn:sec:shape} and~\ref{wn:sec:db_bestplan}. For Section~\ref{wn:sec:db_capped}, whether full-rate trading is optimal beyond $\lambda^2 T = 1$ with a known date did not settle. In Section~\ref{wn:sec:many}, the assumption that either all assets in a kind have a knower or none does is crucial: if each asset has a knower independently, single errors live long and one outcome says little about others. Whether the steady rate is the best trading there is open.
+\item \emph{Unmodeled features of kinds and common questions.} In a kind where each asset has its own knower who knows nearly the same common factor, those knowers compete; that case is open. Each knower in Section~\ref{wn:sec:db_bestplan} trades only one asset with identical cost $\kappa$. A common question gives someone more incentive to acquire information, so kinds with one fate may actually be the ones most likely to have a knower, and then the orders are rightly believed. How often a kind with one fate has none is not known here. Chance orders for a kind typically share a common component $\rho_z$; if takers think knowers know each individual asset, the error of the whole shrinks with $n$.
+\item \emph{Long-shot bias and forced-sale overlap.} In Section~\ref{wn:sec:shape}, ending at the top happens only as often as people think the great success is possible ($5$ per cent, even though $25$ per cent pass $1.5 E_0$ on the way); if lasting booms are more frequent, this account is too small. For nearly sure assets, forced sales produce the same quiet-then-wild crash pattern. The average overpricing of long shots with one fate (Section~\ref{wn:sec:mn_alike}) needs knowers willing to sell nearly as hard as they buy.
+\item \emph{Correctors, capital, and disclosure.} Correctors taking differences inside a kind are not solved as an equilibrium in Section~\ref{wn:sec:twomarkets} (compare \citealp{kondor2009}). In all of Section~\ref{wn:sec:doubt}, nobody in $\N$ bets against the price; somebody who knows that nobody knows would shorten the error's life, and without fear of risk would take back a good part of the error under costly trading too, unless small compared with the flow of orders. In Section~\ref{wn:sec:mn_rootn}, someone who sees through $\N$ can bet on many independent errors at once (gain-to-risk ratio growing as $n^{1/4}$), making large independent errors unlikely to survive unless $\lambda \ll n^{-1/2}$. In Section~\ref{wn:sec:whoasks}, the theorems are to lowest order in $1-g$ with constant price impact, take the existence of an equilibrium for $g < 1$ for granted, and consider only one corrector (many share risk and speed cost); moreover, with limited capital across assets, separate bets become linked \citep{grombvayanos2018}. The evidence bound in Table~\ref{wn:tab:fear_kind} is only an upper bound because inventory is unobserved. In real life, nobody can prove for certain that nobody knows, someone may learn it for free or disclose it if believed, and buying knowledge that others do not see can leave a market without an equilibrium (known for knowledge of the value, \citealp{banerjeebreondrish2020}; whether it happens here is open).
+\item \emph{Scope of the variance cap.} The cap in Section~\ref{wn:sec:caps} bounds the average over markets, not any single draw (a kind with one common question is one draw). If participants demand a risk premium, the typical error is then at most the cap plus the typical size of the risk premium.
+\item \emph{Limitations of the speed-of-fall accounting.} Theorem~\ref{wn:thm:hf_speed} is bookkeeping whose empirical content lies in $\alpha$ being knowable beforehand. If believers watch the price daily and change their minds together, that belongs in $q$ or in news. In \citet{romer1993}, trading itself teaches, so ``no news from outside'' does not imply constant $D$, and a lasting fall does not by itself refute Section~\ref{wn:sec:howfast}. The margin-call row assumes identical debt across holders and no followers (followers multiply the drop by $1/(1-q)$). With few participants ($20$ or $50$), single exits cause chance endings. Risk aversion is omitted (a jump in risk aversion enters $x$). Instant unraveling at a known end needs common knowledge, free short selling, and no growth compensating the risk of holding. Rebound after forced sales is already known in substance \citep{covalstafford2007,duffie2010}, has not been held against studies in this text, and is no forecast.
+\item \emph{Open empirical status.} The value stands still in Section~\ref{wn:sec:db_capped}. In a case where it keeps flipping unseen between two levels the error still dies, but more slowly (supplementary check). Forecasts that were fixed before studies were searched have found no support; most could not be tested because published studies do not measure what is asked, and one study can be read as speaking against. In this text, no forecast is described as supported.
+\item \emph{Computations that did not settle.} In Section~\ref{wn:sec:ask}, the multi-asker simulations for $n = 16$ and $64$ with ten or more askers had not settled. In Section~\ref{wn:sec:db_capped}, the search for the best trading of the limited knower in many small steps did not settle beyond four steps, so no figure from it is used.
+\end{enumerate}
+
+%======================================================================
+\section{How It Was Checked}\label{wn:sec:checked}
+
+The statements and proofs of Sections~\ref{wn:sec:twomarkets} to~\ref{wn:sec:howfast} were read, in the notes that they come from, by AI sessions that had not written them, and their corrections are in. This text was then compared with those notes by other sessions, which followed the proof steps added here but ran no simulation again. What is marked as computed, checked, argued or not independently read has not been read in this way. No human referee has examined the text.
+
+\bibliographystyle{plainnat}
+\bibliography{sources}
+
+\end{document}

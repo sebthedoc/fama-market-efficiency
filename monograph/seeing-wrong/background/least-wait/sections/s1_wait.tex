@@ -1,0 +1,76 @@
+\section{The least wait}\label{lw:sec:wait}
+
+\subsection*{Setting}
+The thing pays $Y_t$ a year. The logarithm of the payout grows by $g$ a year on average and wanders by $s$ a year. The required return is known and constant. The usual \emph{payout yield} $d$ is the payout over the value, so the value is
+\begin{equation}\label{lw:eq:value}
+ V_t=\frac{Y_t}{d},\qquad d=\text{required return}-\text{growth of the mean payout}>0 .
+\end{equation}
+This is the formula of Gordon for payouts that grow for ever at one rate. The price $P_t$ stands at $M_t=P_t/V_t$ times the value, and $M_t>1$.
+
+Two accounts are given of the same price today.
+\begin{itemize}
+\item \emph{A mistake.} Payouts grow as usual, and the price is $M$ times the value.
+\item \emph{Right now.} The price is right today, because payouts grow faster than usual by $\delta$ a year, and have done so since the record began. What the price was before is left open. In particular it may have been too low.
+\end{itemize}
+
+\begin{lemma}[the growth that a price asks for; Gordon's formula]\label{lw:lem:delta}
+A price at $M$ times the value is right with the extra growth $\delta$ if and only if
+\[ \delta=d\left(1-\frac1M\right). \]
+So $\delta<d$, however large $M$ is.
+\end{lemma}
+\begin{proof}
+With growth faster by $\delta$ the right price is $Y/(d-\delta)$. Set this equal to $MY/d$.
+\end{proof}
+
+The account chooses the version of itself that is \emph{easiest} to refute in one respect: the faster growth has been there from the first day. If it is said to begin later, the record shows nothing until then.
+
+Written for small steps of time, with $B$ and $W$ independent Brownian motions, $p=\ln P$ and $y=\ln Y$, the mistake is
+\begin{align}
+ dy&=g\,dt+s\,dB, \label{lw:eq:y}\\
+ dp&=m_t\,dt+\sigma\,(c\,dB+\sqrt{1-c^2}\,dW),\label{lw:eq:p}
+\end{align}
+where $\sigma$ is the yearly news in the price, $c$ its correlation with the news in payouts ($|c|\le1$), and the drift $m_t$ is \emph{any} rule by which the price moves, given the past of prices and payouts. It may let the price feed on its own rise, as in a mania. The only condition is that the equations have one solution.
+
+\subsection*{The theorem}
+\begin{theorem}[the least wait]\label{lw:thm:wait}
+Let $0<\delta<d$. There is an account of the kind `right now' with extra payout growth $\delta$ for which the following holds. Any test on the record of prices and payouts over $T$ years that rejects this account with a chance of at most $\alpha$ when it is true, rejects it with a chance of at most
+\[ \Phi\!\left(\frac{\delta\sqrt T}{s}-z_\alpha\right) \]
+when the price is a mistake as in \eqref{lw:eq:y} and \eqref{lw:eq:p}. ($\Phi$ is the normal distribution function and $\Phi(z_\alpha)=1-\alpha$.) So for an even chance it needs at least
+\[ T\;\ge\;\left(\frac{z_\alpha s}{\delta}\right)^2\;>\;\left(\frac{z_\alpha s}{d}\right)^2\ \text{years.} \]
+The bound depends neither on the rule $m_t$ nor on $\sigma$ and $c$. It is the same for a test that may stop at any date up to $T$. The test that looks at the growth of payouts and at nothing else reaches it.
+\end{theorem}
+\begin{proof}
+The account may choose the drift of the price, since it leaves open what the price was before. Let it be
+\[ dy=(g+\delta)\,dt+s\,dB',\qquad dp=\left(m_t+\frac{c\,\sigma}{s}\,\delta\right)dt+\sigma\,(c\,dB'+\sqrt{1-c^2}\,dW), \]
+with the same rule $m_t$. Put $dB'=dB-(\delta/s)\,dt$. Then these two equations are \eqref{lw:eq:y} and \eqref{lw:eq:p} word for word. So the two accounts differ only in the drift of $B$, and by the theorem of Girsanov the likelihood ratio of the mistake against the account is
+\[ \exp\left(-\frac{\delta}{s}B'_T-\frac{\delta^2T}{2s^2}\right),\qquad s B'_T=y_T-y_0-(g+\delta)T . \]
+It is a function of the growth of payouts $y_T-y_0$ alone, and falls as that growth rises. By the lemma of Neyman and Pearson the best test rejects when the growth is low. The growth is normal with the variance $s^2T$ in both accounts and its means differ by $\delta T$, which gives the stated chance. A test that stops at a date up to $T$ decides by the record up to $T$, so it is one of the tests covered. For an even chance the argument of $\Phi$ must be at least $0$.
+\end{proof}
+
+With $\alpha=1/20$, $z_\alpha=1.645$. Table~\ref{lw:tab:years} gives the years for a few examples.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+ & \multicolumn{7}{c}{price over value}\\
+payout yield $d$, news in payouts $s$ & 1.2 & 1.6 & 2 & 2.7 & 5 & 10 & any \\ \midrule
+4 per cent, 10 per cent & 609 & 120 & 68 & 43 & 26 & 21 & 17 \\
+4 per cent, 15 per cent & 1370 & 271 & 152 & 96 & 59 & 47 & 38 \\
+2 per cent, 10 per cent & 2435 & 481 & 271 & 171 & 106 & 84 & 68 \\
+6 per cent, 5 per cent & 68 & 13 & 8 & 5 & 3 & 2 & 2 \\ \bottomrule
+\end{tabular}
+\caption{The fewest years of record with which any test on prices and payouts has an even chance of refuting that the price is right now, with one false alarm in twenty. Invented examples.}\label{lw:tab:years}
+\end{table}
+
+\emph{A check.} Prices were simulated that chase a rising target and feed on their own past, together with payouts. At the least wait, the test on payout growth found the mistake in 49.1 and 49.9 of 100 cases in two examples. Tests that were told the rule of the price and used it as well did worse (at most 47 of 100).
+
+\emph{What the theorem does not say.} It speaks of each fixed $\delta$. A tester who reads the multiple $M$ off the price at the end, and only then picks the $\delta$ that goes with it, uses a rule that the theorem does not treat by itself. For the test on payout growth the floor holds for this tester too. Every such $\delta$ is below $d$, so the test rejects only if payouts grew by less than $(g+d)T-z_\alpha s\sqrt T$, and under the mistake the chance of that is $\Phi(d\sqrt T/s-z_\alpha)$: below one half before $(z_\alpha s/d)^2$ years. For other tests that pick $\delta$ in this way we have not shown it.
+
+\subsection*{Right now, or right all along}
+\begin{proposition}\label{lw:prop:along}
+Somebody claims more: that the price has been right all along. Let it then rise by $\delta$ a year more than usual, while under the mistake it rises by $r$ a year more than usual, with all of these constant and $|c|<1$. The best test has an even chance after $z_\alpha^2/I$ years, with
+\[ I=\frac{\delta^2}{s^2}+\frac{1}{1-c^2}\left(\frac{\delta-r}{\sigma}-\frac{c\,\delta}{s}\right)^2 . \]
+\end{proposition}
+\begin{proof}
+The two records are normal with the same news and with drifts that differ by $(\delta,\delta-r)$. The evidence of a year is the square of this difference measured in the news, $I=(\delta,\delta-r)\,\Sigma^{-1}(\delta,\delta-r)^{\mathsf T}$ with $\Sigma$ the variances and covariance of the news of a year. Splitting off the first coordinate gives the formula.
+\end{proof}
+With a price 2.7 times the value, $d=0.04$, $s=0.10$, $\sigma=0.20$ and $c=0.5$, the wait is 43 years for `right now'. For `right all along' it is 18 years if the price rises by 5 per cent a year more than usual, 7 years at 10 per cent and 2 years at 20 per cent. But what has then been refuted is that the price was right on every day of the past. Whoever sells or bets today needs to know about today.

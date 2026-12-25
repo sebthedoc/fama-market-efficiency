@@ -1,6 +1,38 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.8`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.9`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.9
+
+Edition v53.9 brings three new background texts, and three new sections: 3.5.4 in Chapter 3, and 9.3.2 and 9.3.3 in Chapter 9.
+
+What speaks against them, and what is not shown:
+
+- For *When nobody knows*, forecasts were fixed before the studies were searched. None has found support. Most could not be tested, and one study can be read as speaking against. The other two texts have not been held one by one against published studies.
+- They are statements about models, with invented examples. No figure in them has been measured, and we made no test on market data.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these texts yet.
+- Much of what they build on is old, and the texts say what. For *Who stays to correct?* no wider search was made. For the others some older works could not be opened.
+
+*When nobody knows* (50 pages, and Sections 9.3.2 and 9.3.3):
+
+- An order moves a price because somebody behind it may know something. If in truth nobody does, the orders move the price for nothing. In models, prices and orders can look just the same as if somebody knew, until the value is shown, while the error grows.
+- If people reason rightly about the chance that somebody knows, the typical size of this error has a limit. At even chances it is at most half of the spread of the value.
+- A price that is too high does not fall fast because its believers run out. A fast fall in which nothing is learnt needs another cause, and in the model there are five.
+- Some statements in the text were computed or argued only, and are marked so where they stand. No verdict on the accounts of others in Chapter 9 has changed.
+
+*Why an absurd price cannot be refuted in time* (7 pages, and Section 3.5.4):
+
+- For a price that is too high to be right after all, payouts must grow faster than they do. The extra growth that this asks for is never more than the usual payout yield, however absurd the price is. So a wait for proof from payouts has a floor that no size of the price can lower.
+- With a yield of 4 per cent and payouts that wander by 10 per cent a year, the wait is at least 17 years for any price, and 68 years for a price of twice the value. Where payouts are steady it is short.
+- This does not bind somebody who knows the value in another way. It is about the claim that the price is right now. The claim that it was right all along can be refuted sooner.
+
+*Who stays to correct?* (5 pages, Chapter 6):
+
+- Correctors live on wrong prices, so correction that works leaves its own workers with nothing to earn.
+- In a model of a mistake that renews itself, the long-run mean error is set by how fast the money of correctors leaves and by what an error earns them, and not by how eager the believers are. If that error is larger than the full size of the mistake, the correctors die out. More money at the start mostly buys quiet years.
+- The mistake ends for good only if no new believers come from outside, and correctors stay at least as long as believers, also while nothing is earned.
+
+Also in this edition: 14 records in the ledger of readings, for *Can more correction keep a price wrong?*, new in v53.8. Two of them say that a theorem was false as the draft had it. The printed text has the right conditions.
 
 ## Corrected and new in v53.8
 
@@ -457,8 +489,10 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/going-wrong/background/how-a-story-moves-a-price.pdf`: "How a story moves a price", 19 pages.
 - `monograph/going-wrong/background/what-trading-does-to-a-price.pdf`: "What trading does to a price", 24 pages.
 - `monograph/seeing-wrong/background/the-same-thing-at-two-prices.pdf`: "The same thing at two prices", 24 pages.
+- `monograph/seeing-wrong/background/least-wait.pdf`: "Why an absurd price cannot be refuted in time", 7 pages.
 - `monograph/going-wrong/background/absurd-prices.pdf`: "Absurd prices", 28 pages.
 - `monograph/fast-moves/background/prices-that-move-without-a-reason.pdf`: "Prices that move without a reason", 27 pages.
+- `monograph/fast-moves/background/when-nobody-knows.pdf`: "When nobody knows", 50 pages.
 - New: `docs/open-science.html`, on why the work is published continuously. Cite an edition by its number, date and version DOI, since a file can keep its name while its text is corrected.
 - Theorem 5.184 of the book is right, but its short form in the introduction of the same section left out a condition and was false as printed up to `v43.0`. Quote the theorem.
 - Proposition 4.49 of the book: the clause on random posteriors was unclear, and false in the reading of its own proof. The conclusion stands.
@@ -500,6 +534,7 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/not-corrected/background/when-correctors-end-their-own-pay.pdf`: "When correctors end their own pay", 12 pages.
 - `monograph/not-corrected/background/what-keeps-an-error-alive.pdf`: "What keeps an error alive when people follow the price", 33 pages.
 - `monograph/not-corrected/background/can-more-correction-keep-a-price-wrong.pdf`: "Can more correction keep a price wrong?", 16 pages.
+- `monograph/not-corrected/background/who-stays-to-correct.pdf`: "Who stays to correct?", 5 pages.
 - `monograph/what-helps/background/what-helps.pdf`: "What helps", 37 pages, companion work.
 - `monograph/who-pays/background/who-wins.pdf`: "Who wins, and what can be seen from outside", 48 pages, companion work.
 - `monograph/how-large/background/when-the-terms-change.pdf`: "When the terms change", 75 pages, companion work.

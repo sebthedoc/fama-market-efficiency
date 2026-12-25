@@ -1,0 +1,16 @@
+g 0.9 tau 2 things 1: highest 0.62 at 1.00T, at T 0.62, belief at T 0.90; evidence by formula at fixed g 0.002
+g 0.9 tau 2 things 16: highest 0.62 at 1.00T, at T 0.62, belief at T 0.90; evidence by formula at fixed g 0.025
+g 0.9 tau 2 things 64: highest 0.59 at 1.00T, at T 0.59, belief at T 0.87; evidence by formula at fixed g 0.098
+g 0.9 tau 2 things 256: highest 0.56 at 1.00T, at T 0.56, belief at T 0.75; evidence by formula at fixed g 0.393
+g 0.9 tau 20 things 1: highest 0.74 at 1.00T, at T 0.74, belief at T 0.90; evidence by formula at fixed g 0.012
+g 0.9 tau 20 things 16: highest 0.71 at 0.94T, at T 0.71, belief at T 0.85; evidence by formula at fixed g 0.191
+g 0.9 tau 20 things 64: highest 0.68 at 0.94T, at T 0.65, belief at T 0.65; evidence by formula at fixed g 0.765
+g 0.9 tau 20 things 256: highest 0.56 at 0.62T, at T 0.44, belief at T 0.28; evidence by formula at fixed g 3.060
+g 0.5 tau 2 things 1: highest 0.33 at 0.99T, at T 0.33, belief at T 0.49; evidence by formula at fixed g 0.038
+g 0.5 tau 2 things 16: highest 0.31 at 1.00T, at T 0.31, belief at T 0.39; evidence by formula at fixed g 0.614
+g 0.5 tau 2 things 64: highest 0.30 at 0.95T, at T 0.29, belief at T 0.27; evidence by formula at fixed g 2.455
+g 0.5 tau 2 things 256: highest 0.20 at 0.47T, at T 0.13, belief at T 0.05; evidence by formula at fixed g 9.819
+g 0.5 tau 20 things 1: highest 0.38 at 0.93T, at T 0.38, belief at T 0.47; evidence by formula at fixed g 0.299
+g 0.5 tau 20 things 16: highest 0.36 at 0.78T, at T 0.32, belief at T 0.21; evidence by formula at fixed g 4.781
+g 0.5 tau 20 things 64: highest 0.25 at 0.48T, at T 0.15, belief at T 0.04; evidence by formula at fixed g 19.124
+g 0.5 tau 20 things 256: highest 0.25 at 0.57T, at T 0.19, belief at T 0.05; evidence by formula at fixed g 76.498

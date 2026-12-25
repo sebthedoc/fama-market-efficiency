@@ -1,0 +1,8 @@
+c=0 om=0.14 h=0.01: mean e 0.7007, om/(Ly(1+c)) = 0.7000; range later 0.700 to 0.700
+c=0 om=0.14 h=0.005: mean e 0.7007, om/(Ly(1+c)) = 0.7000; range later 0.700 to 0.700
+c=1.2 om=0.14 h=0.01: mean e 0.3197, om/(Ly(1+c)) = 0.3182; range later 0.000 to 1.276
+c=1.2 om=0.14 h=0.005: mean e 0.3193, om/(Ly(1+c)) = 0.3182; range later 0.000 to 1.276
+c=1.2 om=0.25 h=0.01: mean e 0.5686, om/(Ly(1+c)) = 0.5682; range later 0.568 to 0.568
+c=1.2 om=0.25 h=0.005: mean e 0.5686, om/(Ly(1+c)) = 0.5682; range later 0.568 to 0.568
+c=3 om=0.25 h=0.01: mean e 0.3145, om/(Ly(1+c)) = 0.3125; range later 0.000 to 1.194
+c=3 om=0.25 h=0.005: mean e 0.3139, om/(Ly(1+c)) = 0.3125; range later 0.000 to 1.194

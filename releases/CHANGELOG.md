@@ -2,6 +2,38 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.9, 25 December 2026
+
+Edition v53.9 brings three new background texts, and three new sections: 3.5.4 in Chapter 3, and 9.3.2 and 9.3.3 in Chapter 9.
+
+What speaks against them, and what is not shown:
+
+- For *When nobody knows*, forecasts were fixed before the studies were searched. None has found support. Most could not be tested, and one study can be read as speaking against. The other two texts have not been held one by one against published studies.
+- They are statements about models, with invented examples. No figure in them has been measured, and we made no test on market data.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these texts yet.
+- Much of what they build on is old, and the texts say what. For *Who stays to correct?* no wider search was made. For the others some older works could not be opened.
+
+*When nobody knows* (50 pages, and Sections 9.3.2 and 9.3.3):
+
+- An order moves a price because somebody behind it may know something. If in truth nobody does, the orders move the price for nothing. In models, prices and orders can look just the same as if somebody knew, until the value is shown, while the error grows.
+- If people reason rightly about the chance that somebody knows, the typical size of this error has a limit. At even chances it is at most half of the spread of the value.
+- A price that is too high does not fall fast because its believers run out. A fast fall in which nothing is learnt needs another cause, and in the model there are five.
+- Some statements in the text were computed or argued only, and are marked so where they stand. No verdict on the accounts of others in Chapter 9 has changed.
+
+*Why an absurd price cannot be refuted in time* (7 pages, and Section 3.5.4):
+
+- For a price that is too high to be right after all, payouts must grow faster than they do. The extra growth that this asks for is never more than the usual payout yield, however absurd the price is. So a wait for proof from payouts has a floor that no size of the price can lower.
+- With a yield of 4 per cent and payouts that wander by 10 per cent a year, the wait is at least 17 years for any price, and 68 years for a price of twice the value. Where payouts are steady it is short.
+- This does not bind somebody who knows the value in another way. It is about the claim that the price is right now. The claim that it was right all along can be refuted sooner.
+
+*Who stays to correct?* (5 pages, Chapter 6):
+
+- Correctors live on wrong prices, so correction that works leaves its own workers with nothing to earn.
+- In a model of a mistake that renews itself, the long-run mean error is set by how fast the money of correctors leaves and by what an error earns them, and not by how eager the believers are. If that error is larger than the full size of the mistake, the correctors die out. More money at the start mostly buys quiet years.
+- The mistake ends for good only if no new believers come from outside, and correctors stay at least as long as believers, also while nothing is earned.
+
+Also in this edition: 14 records in the ledger of readings, for *Can more correction keep a price wrong?*, new in v53.8. Two of them say that a theorem was false as the draft had it. The printed text has the right conditions.
+
 ## v53.8, 25 December 2026, 22:42:34 UTC
 
 Edition v53.8 brings one new background text, *Can more correction keep a price wrong?* (16 pages, with its programs). It joins results for Chapters 6, 7, 9 and 10. It also has a second search of published studies for four of our results.

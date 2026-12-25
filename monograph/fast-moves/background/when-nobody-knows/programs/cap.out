@@ -1,0 +1,12 @@
+0.2 RMS in N at most 0.25
+0.5 RMS in N at most 0.5
+0.8 RMS in N at most 1.0
+0.9 RMS in N at most 1.5
+0.99 RMS in N at most 4.97
+turning date in years, L=25: lesson half in 5,20,100 y (steady rate) at g=.9,.5; error left then
+5 0.9 40 0.028
+5 0.5 55 0.003
+20 0.9 18 0.674
+20 0.5 33 0.336
+100 0.9 7 0.963
+100 0.5 21 0.721

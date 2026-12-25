@@ -1,0 +1,12 @@
+swing for ever                     T=1000 h=0.02: mean e 0.2440, e_c 0.2500, sum of e 244.02, by the identity 244.03, last e 0.0000, top 1.297, back at 0.02
+swing for ever                     T=1000 h=0.01: mean e 0.2440, e_c 0.2500, sum of e 244.02, by the identity 244.03, last e 0.0000, top 1.297, back at 0.01
+swing for ever                     T=2000 h=0.02: mean e 0.2515, e_c 0.2500, sum of e 502.90, by the identity 502.91, last e 0.8265, top 1.297, back at 0.02
+swing for ever                     T=2000 h=0.01: mean e 0.2514, e_c 0.2500, sum of e 502.90, by the identity 502.91, last e 0.8267, top 1.297, back at 0.01
+full correction, then relapse      T=1200 h=0.02: mean e 0.0329, e_c 0.0556, sum of e 39.43, by the identity 39.43, last e 0.0000, top 0.480, back at 749.6599999996082
+full correction, then relapse      T=1200 h=0.01: mean e 0.0329, e_c 0.0556, sum of e 39.43, by the identity 39.43, last e 0.0000, top 0.480, back at 749.6599999994633
+full correction, then relapse      T=3000 h=0.02: mean e 0.0464, e_c 0.0556, sum of e 139.19, by the identity 139.19, last e 0.4803, top 0.480, back at 749.6599999996082
+full correction, then relapse      T=3000 h=0.01: mean e 0.0464, e_c 0.0556, sum of e 139.20, by the identity 139.20, last e 0.4803, top 0.480, back at 749.6599999994633
+held at e_c from the start         T=1200 h=0.02: mean e 0.0556, e_c 0.0556, sum of e 66.67, by the identity 66.67, last e 0.0556, top 0.056, back at 0.02
+held at e_c from the start         T=1200 h=0.01: mean e 0.0556, e_c 0.0556, sum of e 66.67, by the identity 66.67, last e 0.0556, top 0.056, back at 0.01
+correctors die out                 T=1500 h=0.02: mean e 0.4984, e_c 0.8333, sum of e 747.53, by the identity 747.53, last e 0.5000, top 0.500, back at 0.02
+correctors die out                 T=1500 h=0.01: mean e 0.4984, e_c 0.8333, sum of e 747.53, by the identity 747.53, last e 0.5000, top 0.500, back at 0.01

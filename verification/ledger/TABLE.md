@@ -2,18 +2,18 @@
 
 Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.
 
-5775 items, 11055 records.
+5788 items, 11069 records.
 
 | State | Items |
 |---|---:|
-| verified | 2783 |
+| verified | 2784 |
 | passed, not tied to the public text | 1816 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
-| repaired, wording only | 126 |
-| repaired, not read again | 7 |
+| repaired, wording only | 127 |
+| repaired, not read again | 14 |
 | partial | 111 |
-| changed | 137 |
+| changed | 141 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -25,6 +25,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/how-large` | Chapter 7 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 15 |
 | `chapter:monograph/markets` | Chapter 13, the comparison: second reading | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `chapter:monograph/open` | Chapter 14, Open questions, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
+| `chapter:monograph/seeing-wrong` | Chapter 3 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 6 |
 | `evidence/fast-moves/9.C` | A changed required return (an account of others, Section 9.2.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F1` | Large orders as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F2` | Gaps between the offers as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
@@ -125,6 +126,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v51.0/pages/how-settled/chapter-7` | The line on Chapter 7: seven published cases | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 8 |
 | `v51.1/editor/release-note` | Release note, title, change log and page of changes of v51.1 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 8 |
 | `v51.1/how-large/two-sentences` | Chapter 7: the opening on our rule, and the note on the two betting markets | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 6 |
+| `v51.1/pages/chapters-2-and-3` | The pages of Chapters 2 and 3 against their chapters | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `v51.2/editor/release-note` | Release note, title, change log and page of changes of v51.2 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `v51.2/pages/chapter-4` | The new page of Chapter 4 against its chapter | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `v51.2/pages/chapters` | The pages of Chapters 1, 9, 10, 11 and 13 against their chapters | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
@@ -132,6 +134,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v51.2/pages/take-part` | The page on taking part, with its twelve tasks | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
 | `v51.2/pages/what-we-add` | The column What we add in the list of chapters, and the words on how settled an answer is | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `v52.0/pages/what-we-add-12-14` | What we add, for Chapters 12 and 14, in the contents of the monograph | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
+| `v53.0/chapter-3/changed-places` | Chapter 3: the sentences changed for its section on evidence | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-11/changed-places` | Chapter 11: the reading that is taken back, and 46 years | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-7/changed-places` | Chapter 7: conditions and doubts added for v53.1 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/editor/release-note` | The note on edition v53.1 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
@@ -142,6 +145,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.2/chapter-11/changed-places` | Chapter 11: what teaches a crowd (11.9.5), and pointers | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-13/changed-places` | Chapter 13: eight replacements | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-14/changed-places` | Chapter 14: shorter sentences, and the results on free entry | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
+| `v53.2/chapter-3/changed-places` | Chapter 3, edition after v53.1: reading of the replacements for A4, A14, B6 and D2 and of the page sentences | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-4/changed-places` | Chapter 4: twelve replacements, on where the results on free entry can be used and on examples | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-5/changed-places` | Chapter 5: exact words for A14, B9, C8 and C9 of the next edition | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-6/changed-places` | Chapter 6: eleven items, and a seventh result held against studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
@@ -2895,6 +2899,13 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `y:lem:end` | The lemma on the end of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass-with-changes | 1 |
 | `y:prop:prompt` | The proposition on prompt units of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | fail | 1 |
 | `y:thm:both` | The theorem on both sides of the value of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass-with-changes | 1 |
+| `z:prop:drain` | The proposition on draining money of the background text Can more correction keep a price wrong? | own-derivation | 2026-12-26 00:16 | claude-opus-5-6 | pass-with-changes | 1 |
+| `z:thm:amount` | The theorem on fixed units and lasting money of the background text Can more correction keep a price wrong? | proof-read | 2026-12-26 00:07 | claude-opus-5-6 | pass-with-changes | 1 |
+| `z:thm:cond` | The theorem on the condition for a standing error of the background text Can more correction keep a price wrong? | own-derivation | 2026-12-26 00:24 | claude-opus-5-6 | pass-with-changes | 1 |
+| `z:thm:dies` | The theorem that without a standing error none lasts of the background text Can more correction keep a price wrong? | proof-read | 2026-12-26 00:29 | claude-opus-5-6 | fail | 1 |
+| `z:thm:makers` | The theorem on makers who grow of the background text Can more correction keep a price wrong? | proof-read | 2026-12-26 00:07 | claude-opus-5-6 | pass-with-changes | 1 |
+| `z:thm:small` | The theorem on when bill and money do not matter of the background text Can more correction keep a price wrong? | own-derivation | 2026-12-26 00:24 | claude-opus-5-6 | pass-with-changes | 1 |
+| `z:thm:swing` | The theorem that draining money can make swings of the background text Can more correction keep a price wrong? | own-derivation | 2026-12-26 00:07 | claude-opus-5-6 | fail | 1 |
 
 ## repaired, wording only
 
@@ -2976,6 +2987,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `new-results/rent-per-date/text` | Wording of the answers and tables | proof-read | 2026-12-24 22:46 | claude-opus-5-6 | pass-with-changes | 1 |
 | `new-results/settled/test` | The proposed test in data | proof-read | 2026-12-24 22:47 | not recorded | pass-with-changes | 1 |
 | `ng:thm:discrete` | Theorem ng:thm:discrete: exact-pricing approximate equilibria | proof-read | 2026-12-23 20:55 | not recorded | pass-with-changes | 1 |
+| `not-corrected/background/can-more-correction-keep-a-price-wrong/text` | The words outside the theorems of the background text Can more correction keep a price wrong? | proof-read | 2026-12-26 00:29 | claude-opus-5-6 | pass-with-changes | 1 |
 | `not-corrected/background/what-keeps-an-error-alive/text` | The words outside the theorems of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass-with-changes | 1 |
 | `numbers:w2-announced-table-r147` | Table of errors under announced rules (all five rows) | numbers | 2026-12-25 07:30 | not recorded | pass-with-changes | 1 |
 | `nw:prop:sep` | Separate traders | proof-read | 2026-12-24 22:26 | not recorded | pass-with-changes | 1 |
@@ -3287,7 +3299,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/markets/currencies` | Chapter 13, currencies: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
 | `chapter:monograph/markets/houses` | Chapter 13, houses: second reading | proof-read | 2026-12-25 20:16 | claude-opus-5-6 | pass | 2 |
 | `chapter:monograph/right-price` | Chapter 2 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 8 |
-| `chapter:monograph/seeing-wrong` | Chapter 3 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 6 |
 | `chapter:monograph/what-helps` | Chapter 12, Remedies, in v52.0 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `charge/num` | Own numbers for two traders and the table | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
@@ -5515,13 +5526,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v51.0/credits/treynor-shiller` | Credits to Treynor 1987, Shiller 1984 and Summers 1986, and earlier results on noise | proof-read | 2026-12-25 20:16 | claude-opus-5-6 | pass | 2 |
 | `v51.0/how-large/figure-jumps` | The report behind Figure 7.1 | numbers | 2026-12-25 20:16 | claude-opus-5-6 | pass | 2 |
 | `v51.1/a-billion-investors/shiller-and-law` | A billion investors, Section 2: credit to Shiller 1984, and the law of large numbers | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
-| `v51.1/pages/chapters-2-and-3` | The pages of Chapters 2 and 3 against their chapters | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `v51.1/prices-that-move/twin-account` | Prices that move without a reason, Section 9: the corrected sentence on a second account by pay for risk | proof-read | 2026-12-25 18:05 | claude-opus-5-6 | pass | 1 |
 | `v51.1/who-wins/brazil` | Who wins, Section 8: day traders in Brazil | source-check | 2026-12-25 20:16 | claude-opus-5-6 | pass | 2 |
 | `v51.2/chapter-4/changed-places` | Chapter 4, the places changed for v51.2 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `v51.2/two-prices/parents` | The same thing at two prices, Section 1: the row on parents worth less than their share | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
 | `v52.0/editor/release-note` | The release note of v52.0 | proof-read | 2026-12-25 20:16 | claude-opus-5-6 | pass | 1 |
-| `v53.0/chapter-3/changed-places` | Chapter 3: the sentences changed for its section on evidence | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/attacked-closed-end-funds` | The figures of Bradley and others from the draft of December 2008, in five texts | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/background/ten-corrections` | Ten corrections in six background texts | source-check | 2026-12-25 21:38 | claude-opus-5-6 | pass | 2 |
 | `v53.1/chapter-12/changed-places` | Chapter 12: "What works on the mistake itself?" | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
@@ -5531,7 +5540,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.2/chapter-10/changed-places` | Chapter 10: entries D6, B5, C15, C16 and 1 of v532/apply.py | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-12/changed-places` | Opponent reading of coherence_fixes.json | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-2/changed-places` | Chapter 2: rational bubble, and the error beside 63 per cent | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
-| `v53.2/chapter-3/changed-places` | Chapter 3, edition after v53.1: reading of the replacements for A4, A14, B6 and D2 and of the page sentences | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.3/chapter-12/changed-places` | Chapter 12: every trader must be under the rule on a share of all gains (Section 12.11, its page, and What helps) | proof-read | 2026-12-25 22:07 | claude-opus-5-6 | pass | 1 |
 | `v53.3/chapter-8/changed-places` | Chapter 8: two forecasts on ends, neither of them tested (Section 8.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/section-13.10` | Section 13.10: the examples, where the limit ends, the credits and the pointers | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 3 |
@@ -5814,6 +5822,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `y:thm:three` | The theorem on the three in one of the background text What keeps an error alive when people follow the price | own-derivation | 2026-12-26 00:03 | claude-opus-5-6 | pass | 1 |
 | `y:thm:time` | The theorem on how long prices can be high of the background text What keeps an error alive when people follow the price | own-derivation | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
 | `y:thm:units` | The theorem with one line for units, for any number of successors of the background text What keeps an error alive when people follow the price | proof-read | 2026-12-25 23:58 | claude-opus-5-6 | pass | 1 |
+| `z:prop:stable` | The proposition on a steady error without correctors of the background text Can more correction keep a price wrong? | own-derivation | 2026-12-26 00:24 | claude-opus-5-6 | pass | 1 |
+| `z:thm:boom` | The theorem that the first boom ends it of the background text Can more correction keep a price wrong? | own-derivation | 2026-12-26 00:43 | claude-opus-5-6 | pass | 2 |
+| `z:thm:endless` | The theorem on a crowd without a limit of the background text Can more correction keep a price wrong? | proof-read | 2026-12-26 00:07 | claude-opus-5-6 | pass | 1 |
+| `z:thm:keep` | The theorem that a small error is held for good of the background text Can more correction keep a price wrong? | own-derivation | 2026-12-26 00:16 | claude-opus-5-6 | pass | 1 |
+| `z:thm:lasts` | The theorem on when an error lasts of the background text Can more correction keep a price wrong? | proof-read | 2026-12-26 00:07 | claude-opus-5-6 | pass | 1 |
 
 ## withdrawn
 

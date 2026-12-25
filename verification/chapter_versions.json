@@ -1,7 +1,7 @@
 {
  "fast-moves": {
-  "edition": "v53.5",
-  "sections": "f1ecfb7aa94e81b3ee5fb58e0b6bbe70810f844ca45ff701ce7f608dd1d00bd0"
+  "edition": "v53.9",
+  "sections": "3c5ddc079eccf8c75e5a401c62c1d62a42cb275ec6cb653e991d8d8ce6e04ace"
  },
  "going-wrong": {
   "edition": "v53.5",
@@ -40,8 +40,8 @@
   "sections": "addd10da4ca0f37383a5632ce83291848b495ab4df7853aeed935f01cc4744ac"
  },
  "seeing-wrong": {
-  "edition": "v53.2",
-  "sections": "b15f36d6547de9fc0e39f6614e14a6f41e05681581a53b6563418881fed3c126"
+  "edition": "v53.9",
+  "sections": "f10bfaaf2df3d324481968f643973f49c9ff19498ed11cc3e78238e1cb55972a"
  },
  "what-helps": {
   "edition": "v53.3",

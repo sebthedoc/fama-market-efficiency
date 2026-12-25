@@ -1,0 +1,15 @@
+Table 1: least years, by price over value
+  M             1.2     1.6       2     2.7       5      10     any
+  d=0.04 s=0.10     609     120      68      43      26      21      17
+  d=0.04 s=0.15    1370     271     152      96      59      47      38
+  d=0.02 s=0.10    2435     481     271     171     106      84      68
+  d=0.06 s=0.05      68      13       8       5       3       2       2
+Theorem 1 by simulation: the price pushes itself up from its own past and from payouts; c = correlation of news
+  M=2 c=0.3 T=67.6: payout growth alone 0.491; price rule alone 0.121; half and half 0.368; payouts less price 0.405 (limit 0.500)
+  M=5 c=0.8 T=26.4: payout growth alone 0.499; price rule alone 0.367; half and half 0.465; payouts less price 0.452 (limit 0.500)
+Proposition 2: years to refute 'right all the time'
+  M=2.7 d=.04 s=.10 sp=.20 c=.5, extra growth of the price 0.00 a year: 42.7 years (right now: 43)
+  M=2.7 d=.04 s=.10 sp=.20 c=.5, extra growth of the price 0.05 a year: 18.4 years (right now: 43)
+  M=2.7 d=.04 s=.10 sp=.20 c=.5, extra growth of the price 0.10 a year: 6.8 years (right now: 43)
+  M=2.7 d=.04 s=.10 sp=.20 c=.5, extra growth of the price 0.20 a year: 1.9 years (right now: 43)
+Propositions 3 and 4: borders for successors n, a = .10, d = .04, p = .05: 1.4 1.9 ; share for a good record at n=3, a=.05, d=.04: 0.400, share that ends it 0.667

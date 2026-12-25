@@ -1,0 +1,29 @@
+orders, sd of y at 0.5 and total variation: N 0.707 1.0  K 0.709 1.017
+
+long shot: value 100 with chance 5%, else 20 | best estimate 24.0
+ ever above 1.5, 2, 3 times: [0.24, 0.139, 0.074]  ever below 1/1.5, 1/2, 1/3: [0.0, 0.0, 0.0]
+ at 0.9 of the wait: mean 1.004 median 0.833 5% and 95% [0.83 2.2 ]
+  standing above 1.5 : price 2.83 -> after showing: N 1.03  K 2.83 (price 2.8 )
+
+nearly sure: value 100 with chance 95%, else 20 | best estimate 96.0
+ ever above 1.5, 2, 3 times: [0.0, 0.0, 0.0]  ever below 1/1.5, 1/2, 1/3: [0.103, 0.072, 0.054]
+ at 0.9 of the wait: mean 1.0 median 1.042 5% and 95% [0.71 1.04]
+  standing below 1/1.5 : price 0.39 -> after showing: N 1.01  K 0.41 (price 0.4 )
+
+even: value 100 or 20 | best estimate 60.0
+ ever above 1.5, 2, 3 times: [0.558, 0.0, 0.0]  ever below 1/1.5, 1/2, 1/3: [0.644, 0.545, 0.334]
+ at 0.9 of the wait: mean 1.005 median 1.023 5% and 95% [0.33 1.67]
+  standing above 1.5 : price 1.64 -> after showing: N 0.99  K 1.64 (price 1.64 )
+  standing below 1/1.5 : price 0.39 -> after showing: N 1.0  K 0.4 (price 0.39 )
+
+growth unknown, yield uniform 1% to 5%, value 1/yield | best estimate 40.2
+ ever above 1.5, 2, 3 times: [0.292, 0.086, 0.0]  ever below 1/1.5, 1/2, 1/3: [0.433, 0.008, 0.0]
+ at 0.9 of the wait: mean 1.003 median 0.858 5% and 95% [0.53 1.99]
+  standing above 1.5 : price 1.87 -> after showing: N 0.99  K 1.87 (price 1.86 )
+  standing below 1/1.5 : price 0.58 -> after showing: N 0.99  K 0.58 (price 0.58 )
+
+growth normal for a fixed time, log value sd 0.75 | best estimate 1.3
+ ever above 1.5, 2, 3 times: [0.406, 0.207, 0.063]  ever below 1/1.5, 1/2, 1/3: [0.642, 0.427, 0.195]
+ at 0.9 of the wait: mean 1.005 median 0.784 5% and 95% [0.24 2.53]
+  standing above 1.5 : price 2.35 -> after showing: N 1.01  K 2.35 (price 2.35 )
+  standing below 1/1.5 : price 0.43 -> after showing: N 0.99  K 0.43 (price 0.43 )

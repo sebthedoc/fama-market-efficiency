@@ -1,0 +1,37 @@
+\section{The mean error in the long run}\label{w:sec:mean}
+\emph{The model.} The right value is 1 and the price is $1+e$. Believers push the price up by $F$, correctors down by $x$, and the number of units is fixed. In this section and the next the price is never below the value, and
+\begin{equation}\label{w:eq:e} e=F-x\ge0,\qquad \frac{dF}{dt}=j-aF+\gamma e\Bigl(1-\frac Fv\Bigr). \end{equation}
+People give the mistake up at the rate $a$. An error of $e$ wins new ones at the rate $\gamma e$, out of a crowd that could push by $v$ at most. A trickle $j\ge0$ of new believers comes whatever the price is. One believer has $n=\gamma/a$ successors when nobody corrects and few believe. Without correctors, for $j=0$ and $n>1$, the error goes to its \emph{full size}
+\[ E=v\Bigl(1-\frac1n\Bigr). \]
+
+Correctors have the money $w$ and stake $x=\min(F,Lw)$: all they can while there is an error, and as much as holds the price at the value when they are able to. A unit staked against an error earns $ye$ a year, and loses when the error rises. A share $\delta$ of the money leaves or is used up in a year. New money follows past returns:
+\begin{equation}\label{w:eq:w} \frac{dw}{dt}=w\bigl(r+cI-\delta\bigr),\qquad r=L\Bigl(ye-\frac{de}{dt}\Bigr), \end{equation}
+where $I$ is a weighted mean of past $r$ with a finite mean delay, and $c\ge0$ says how strongly money follows. We take $Lv<1$, so that a corrector's own losses do not feed on themselves, and the price does not jump.
+
+The assumption that carries most is that they hold $x=F$ also when $e=0$ and nothing is earned. People who weigh pay do not. Section~\ref{w:sec:end} rests on it. The mean error does not: if holding a unit costs $h$ a year and they stake all the time, $h/y$ is added to it.
+
+\begin{theorem}[the mean error]\label{w:thm:mean} Let $F$ have a bound, whatever moves it, and let the money neither die out nor grow without limit. Then the mean error over a long time is
+\[ e_m=\frac\delta{Ly(1+c)} . \]
+If the money may die out, the mean error is at most $e_m$ in the long run.\end{theorem}
+\begin{proof} By (\ref{w:eq:w}) $\ln w+Le$ changes by $-\delta+Lye+cI$ a year, also while $e=0$. Sum over $[0,T]$. The sum of $I$ is the sum of $r$ less what is still on its way. That has a bound, since the mean delay is finite and $r$ summed over any span is $Ly$ times the sum of $e$ less $L$ times the change of $e$. So $(1+c)Ly$ times the sum of $e$, less $\delta T$, is the change of $\ln w$ but for a bounded rest. The money has an upper bound: while $e>0$, $Lw<F$, and while $e=0$ only what is on its way still comes in. Divide by $T$.\end{proof}
+
+\begin{theorem}[both crowds]\label{w:thm:both} Let $j=0$ and $n>1$, and call a mistake ended if $F$ goes to 0. A mistake that is not ended has the long-run mean error $\min(E,e_m)$. With
+\[ m=\frac{Lyv(1+c)}\delta, \]
+the money that one unit of correctors' money brings in, while it stays, at an error of $v$, correctors live on beside a mistake that is not ended if
+\begin{equation}\label{w:eq:both} \frac1n+\frac1m<1 , \end{equation}
+and die out if $>$ holds. If holding a unit costs $h$ a year and they stake all the time, the condition is $1/n+1/m+h/(yv)<1$.\end{theorem}
+\begin{proof} We have $e_m=v/m$, so (\ref{w:eq:both}) says $e_m<E$. For $w$ near 0 the error goes to $E$, and there the money grows if $E>e_m$. So then it does not die out, and Theorem~\ref{w:thm:mean} gives the mean. Now let $e_m>E$. $\ln F$ changes by $-a+\gamma(e/F)(1-F/v)$ a year. If the mistake is not ended, the mean of $(e/F)(1-F/v)=e/F-e/v$ is $1/n$. As $e\le F$, it is at most 1 less the mean of $e/v$. So the mean error is at most $E$, whatever correctors do. If the money lived on, the mean would be $e_m>E$. So it dies out, and the error goes to $E$.\end{proof}
+
+So the two crowds are alike. A mistake needs more than one successor for each believer. Beside it correctors need successors too, and the fewer the believers win, the more the correctors must. The error at which correctors live is the one at which they just replace themselves.
+
+\emph{Computed examples} ($a=0.2$, $\gamma=0.8$, $v=2$, $L=0.4$, $y=0.5$, $j=0.02$):
+\begin{center}\begin{tabular}{@{}rrrrL{5.2cm}@{}}\toprule
+$c$ & $\delta$ & mean, computed & $e_m$ & the error\\ \midrule
+0 & 0.05 & 0.251 & 0.250 & swings between 0 and 1.30\\
+0 & 0.14 & 0.701 & 0.700 & rests\\
+1.2 & 0.14 & 0.319 & 0.318 & swings between 0 and 1.28\\
+1.2 & 0.25 & 0.569 & 0.568 & rests\\ \bottomrule
+\end{tabular}\end{center}
+Money that comes after gains lowers the mean. But its delay can turn an error that rests into swings. The trickle $j$ matters in the two rows that swing. There correctors stay longer than believers, and without a trickle the first zero of the error would be its end, by the next theorem.
+
+\emph{Does it help to leave a small error, so that correctors stay?} Not on the mean. In one computed example full correction gives 750 quiet years and then an error of up to 0.48. The mean over 1,200 years is 0.033, against 0.056 if correctors hold the error still, and over 3,000 years it is 0.046. It comes ever nearer to 0.056. For $c=0$, $Ly$ times the sum of $e-e_m$ over time is exactly the change of $\ln w+Le$. So two ways of correcting differ in the sum of errors only by what they do to the money. What full correction changes is the shape: long quiet, and then a high top.

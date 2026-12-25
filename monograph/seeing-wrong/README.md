@@ -18,7 +18,7 @@ So the chapter asks how one can see or measure that a price is wrong when the ri
 
 Wrong prices are seen in two places. Where many bets are settled, one can see whether things priced at 10 cents happen one time in ten. And where one claim has two prices that the same people can pay, at least one of them is wrong. Elsewhere the error is estimated, and the estimate is as good as its yardstick. For whoever says that a price is wrong must also say what return people require for holding the thing, and may be wrong about that. The field calls this the *joint hypothesis problem* (Chapter 2). The usual tests look at returns, that is, at what somebody earned. The field calls a price *efficient* in the semi-strong form if it is right relative to public information. But that a price is hard to beat does not show that it is right: an error that fades slowly changes the price a little each month, and the little is lost in the news. This has been known since the 1980s ([Shiller, 1984](https://doi.org/10.2307/2534436); [Summers, 1986](https://doi.org/10.1111/j.1540-6261.1986.tb04519.x)).
 
-What we bring is a limit, in a model, for every test that uses the returns of one thing alone. For a record of any length and an error of any size there is a speed of fading so slow that no such test finds the error noticeably more often than it raises a false alarm. News and mistakes are normal and independent there, every mistake fades at one rate, and nobody corrects. We also show when, before the value is seen, prices and orders set no upper limit to a hidden error: if the value wanders around a level, no range for it is known, nobody can say how much it varies, and what some people know, who do not trade on it, never comes to light within the record.
+What we bring is a limit, in a model, for every test that uses the returns of one thing alone. For a record of any length and an error of any size there is a speed of fading so slow that no such test finds the error noticeably more often than it raises a false alarm. News and mistakes are normal and independent there, every mistake fades at one rate, and nobody corrects. Looking at payouts helps less than one would think: the extra growth that a price asks for never exceeds the usual payout yield, so the wait until it is refuted has a floor that no size of the price can lower. We also show when, before the value is seen, prices and orders set no upper limit to a hidden error: if the value wanders around a level, no range for it is known, nobody can say how much it varies, and what some people know, who do not trade on it, never comes to light within the record.
 
 ## What research has found
 
@@ -118,6 +118,29 @@ for every number of shares and of investors.
 - *Conditions.* Besides those above: the correctors know the best public estimate, all dislike risk to the same constant degree, and take the best position. The mistaken money demands in proportion to the gap that it sees. The number of correctors is the same in every period. The news is independent from period to period. The part of it that each share has for itself has the same variance for all shares and is unrelated between them, and the exposures of the shares to the shared news have a mean square of one. The error that each share has for itself falls to nothing as shares are added.
 - *Where it fails.* The settlement at the value spares the corrector the wait. Somebody who has to sell at the next price gains less from a slow error, and these bounds do not hold as they stand. Somebody who sees the values at which the claims are settled has more to go on than returns.
 - *Where.* Section 3.5.3. The proof is Proposition 11.4 and Corollary 11.5 in [*A billion investors*](../going-wrong/background/a-billion-investors.pdf).
+
+### Why an absurd price cannot be refuted in time
+
+One would think that the more absurd a price is, the sooner it is shown to be wrong. But for a price that is too high to be right after all, payouts would have to grow only a little faster than they do. If a thing is fairly priced when it pays 4 per cent a year, it is right at twice that price if payouts grow 2 points a year faster for ever, and at ten times the price with 3.6 points. The extra growth never exceeds the usual payout yield. Payouts wander by more than that from year to year, so it takes long to show that the growth is not there.
+
+In symbols, let $d$ be the usual payout yield, $s$ the yearly news in payouts and $M$ the price over the value. The price is right if payouts grow faster by
+
+$$
+\delta=d\left(1-\frac{1}{M}\right)\lt d
+$$
+
+and no test on prices and payouts with one false alarm in twenty has an even chance of refuting that before
+
+$$
+\left(\frac{1.645\cdot s}{\delta}\right)^{2}\gt\left(\frac{1.645\cdot s}{d}\right)^{2}
+$$
+
+years. With $d=0.04$ and $s=0.10$ this is 68 years for a price twice the value, 21 for one ten times the value, and never less than 17. The numbers are invented.
+
+- *Conditions.* The usual growth and the required return are known, the news in payouts is lasting and normal, and what has to be refuted is that the price is right now, with faster growth since the record began. How the price moved before is left open.
+- *Where it fails.* Where payouts are steady the wait is only a few years. It does not bind somebody who knows the value in another way, from the business itself, from a twin with the same payouts or on a day when the value is paid. The claim that the price was right all along can be refuted sooner. The claim that people now ask a lower return can never be refuted in this way.
+- *What is known.* The growth that a price asks for is Gordon's formula. That tests need very long records was shown by Summers. We did not find the floor under the wait in print. That was one search, and several works close to it could not be opened.
+- *Where.* Section 3.5.4. The proof is Theorem 1.2 in [*Why an absurd price cannot be refuted in time*](background/least-wait.pdf).
 
 ### What outcomes show
 
@@ -243,7 +266,7 @@ Studies so far: speaks against 2, mixed 3, cannot tell 33. A study that bears on
 | 3.2 Known: tests on prices alone | Swings, forecasts, surveys, event studies, differences between shares, and what investors earn. |
 | 3.3 Known: the value is seen from outside | Bets that end, and a table of claims on the same or nearly the same payments at different prices. |
 | 3.4 Known: an error by an estimate | Four common yardsticks, how each can deceive, and the danger in the search itself. |
-| 3.5 What we add: what returns cannot show | The best test on returns, one error known to the one who bets, and whether many shares help. |
+| 3.5 What we add: what returns cannot show | The best test on returns, one error known to the one who bets, whether many shares help, and why an absurd price cannot be refuted from its payouts in time. |
 | 3.6 What we add: what prices, orders and outcomes can show | Limits to the error from settled outcomes, from prices and orders, and from the life of a push, and a warning about joined forecasts. |
 | 3.7 What the evidence says about our results | Published studies held against what returns cannot show, the floor from what correctors earn, the reading of prices and orders and the life of a push: none supports a result against its rivals, many bets together mostly did not stand clear of chance, and the floor in per cent is not to be used as an estimate. |
 | 3.8 Open | What has not been tested, and how we weigh the two accounts of the swings of whole markets. |
@@ -252,7 +275,7 @@ The text is [seeing-a-wrong-price.pdf](seeing-a-wrong-price.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. For the slow swings of whole markets we no longer give mistakes more weight than a required return that moves. We had not weighed that large asset managers answer surveys the other way (Section 3.8). Shares for residents of China cost on average 422 per cent more than those for foreigners, from April 1993 to December 2001, and not 420 from 1993 to 2000 (Section 3.7).
+Edition v53.9, 25 December 2026. New is Section 3.5.4, on why an absurd price cannot be refuted in time from prices and payouts, with a background text that holds the proof.
 
 ## Background texts
 
@@ -264,7 +287,7 @@ The chapter was put together from these older texts, where the proofs and furthe
 | Known: tests on prices alone | *Prices that move without a reason* and *Pay for risk or a mistake?*, the parts on swings, forecasts and surveys |
 | Known: the value seen from outside | *The same thing at two prices*; *Pay for risk or a mistake?*, Section 4 |
 | Known: an error by an estimate | new, from the material of Chapter 6 |
-| What returns cannot show | *A billion investors*, Sections 10.6 and 11 |
+| What returns cannot show | *A billion investors*, Sections 10.6 and 11; [*Why an absurd price cannot be refuted in time*](background/least-wait.pdf) |
 | What prices, orders and outcomes can show | *Who wins, and what can be seen from outside*, Sections 9 to 12; *Hard to beat and still wrong*, Section 10; *Results kept from the workshop*, Section 13 |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).
