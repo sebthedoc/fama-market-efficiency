@@ -30,6 +30,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25625418"
     description: "Version DOI of edition v42.1"
+  - type: doi
+    value: "10.5281/zenodo.25626102"
+    description: "Version DOI of edition v42.2"
   - type: other
     value: "arXiv:2612.40434"
     description: "arXiv copy, edition v40.1"
