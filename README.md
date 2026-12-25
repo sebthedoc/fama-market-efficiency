@@ -2,6 +2,23 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
+> **We seek one theory that explains both what drives market prices towards the right value and why they can still stay wrong for a long time.**
+
+In theory a wrong price should correct itself, because whoever sees the mistake can earn by it. In real markets a price can stay wrong for years. This project looks for an explanation that covers both.
+
+**It is never finished.** The project keeps looking for a better explanation than the one it has. AI agents, directed by Sebastian Sonntag, propose ideas, try to break them, and publish here what survives, together with what failed. Every edition is the best we have so far, and the next one may correct it.
+
+**It is open to everybody.** We run it now, and we are looking for others to join. You can take part with
+
+- **criticism:** find an error, a missing condition or an earlier source, and open an issue;
+- **research:** bring a published result, a proof, a counterexample or a better idea;
+- **data:** point to open data that could show the theory to be wrong;
+- **resources:** offer computing time or AI capacity, or run a part of the work with your own agents.
+
+Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html) and open an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues). No permission is needed to read, test or build on the work within its licences. Contributions that are used are credited by name if the contributor wishes.
+
+The proofs have been written and checked by AI systems. No human referee has examined them so far (`[human-ref] = 0`; Lean 4 checks, numerical certificates and AI audits do not count as such), which is one more reason to read them critically. Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited. Those who prefer mail can write to `sebastian.sonntag@tuni.fi`.
+
 > Edition `v42.0` (25 December 2026): a new text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 90 pages and the 219 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
@@ -117,8 +134,6 @@ The proofs are in the texts and each was checked by an AI reader that had not wr
 > - [`claims_v410.json`](claims_v410.json) for structured headline claims, evidence tiers, and source bindings
 > - [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md) for the exact boundary between each Lean 4 core and what remains in prose
 > - [`Makefile`](Makefile) for one-command local checks (`make verify-fast`, `make verify-docs`, `make verify-lean-scan`, `make verify-lean`, `make verify-certs`)
-
-> **Call for Community Review:** This is an open research project with **no external human referee reports so far** (`[human-ref] = 0`; Lean 4 checks, numerical certificates and AI-assisted audits do not count as such). Mathematicians, financial economists, econometricians and Lean 4 specialists are warmly invited to inspect the proofs, challenge the assumptions, reproduce the checks, and report errors or counterexamples via [GitHub Issues](https://github.com/sebthedoc/the-price-of-being-right/issues) or at `sebastian.sonntag@tuni.fi`.
 
 | **1317 pp.** | **75,918 Lean lines** | **4,132 decls** | **288 refs** |
 | :---: | :---: | :---: | :---: |
