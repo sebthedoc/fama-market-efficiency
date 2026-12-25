@@ -2,7 +2,9 @@
 
 Which rules, contracts and penalties make prices less wrong, and how right should a price be?
 
-State: Good. The theory is ours and untested; the evidence on policy is from others and thin.
+How settled is the answer? *Little evidence.* Rules for markets have mostly been judged by what they do to trading and to swings, and seldom by whether prices came nearer to value. Ours: a theory of how right a price should be when accuracy has to be paid for. It has not been tested.
+
+Text: In preparation.
 
 ## Its place in the whole
 

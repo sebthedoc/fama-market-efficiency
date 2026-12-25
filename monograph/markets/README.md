@@ -2,7 +2,9 @@
 
 How does the same account look in shares, houses, bonds, currencies, commodities, options, crypto-assets, betting and private firms?
 
-State: Rich but uneven. Five markets have a review of their own; shares, houses, bonds and private firms have a section each.
+How settled is the answer? *Uneven.* Some markets are well studied and others hardly at all. We have found no defensible ranking of markets by the size of their errors. Ours: the same questions put to nine kinds of markets.
+
+Text: In preparation.
 
 ## Its place in the whole
 
@@ -14,7 +16,7 @@ The markets differ in what can be checked. A bet is settled, an option has parts
 
 ## What we add
 
-A comparison of markets by six questions, twelve cases, most of them with a size, and a grade for how sure each is, and for each market a note on which of our results could apply. The new parts on currencies, crypto-assets, commodities, options and betting hold no theory of ours yet.
+A comparison of markets by six questions, twelve cases, most of them with a size, and a grade for how sure each is, and for each market a note on which of our results could apply.
 
 ## What is open
 

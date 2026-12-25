@@ -2,7 +2,9 @@
 
 Why does correction stop while the error is still there?
 
-State: Rich and long. The strongest theorems of the project are here, and they are about errors that the public cannot see.
+How settled is the answer? *Partly settled.* The main obstacles to correction are known one by one. Which of them decides in a given market is not. Ours: theorems, in models, on errors that only some can see. A price can be hard to beat and still far off, and cheaper correction can end in a worse price.
+
+Text: In preparation.
 
 ## Its place in the whole
 

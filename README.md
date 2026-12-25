@@ -33,26 +33,26 @@ The monograph follows the life of a wrong price in fourteen chapters. They are b
 
 <!--n:contents-->
 
-| | Chapter | What it tells | |
-|---:|---|---|---|
-| 1 | [Introduction](https://sebthedoc.github.io/the-price-of-being-right/chapters/introduction.html) | The aim, why it matters, the questions, and the answers we have, in short, with how firm each is. | being rewritten |
-| 2 | [The right price](https://sebthedoc.github.io/the-price-of-being-right/chapters/right-price.html) | What "right" means, and how a fair price can look like a mistake. | what to read |
-| 3 | [Seeing a wrong price](https://sebthedoc.github.io/the-price-of-being-right/chapters/seeing-wrong.html) | Which tests can show an error, which cannot, and nine questions to put to a market. | what to read |
-| 4 | [What keeps prices right](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-keeps-right.html) | Why prices can be right: mistakes that cancel, and people who are paid to correct. | written |
-| 5 | [How prices go wrong](https://sebthedoc.github.io/the-price-of-being-right/chapters/going-wrong.html) | Shared mistakes, stories, trading, borrowed money, and people who want the price wrong. | what to read |
-| 6 | [Why correction fails](https://sebthedoc.github.io/the-price-of-being-right/chapters/not-corrected.html) | What a corrector must know, be able to do, gain, survive and compare, and how each can fail. | what to read |
-| 7 | [The size of the error](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-large.html) | What makes an error small or large: the money behind a shared mistake, the money against it, how far the price gives way, and what a corrector has to pay. | what to read |
-| 8 | [How long errors last](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-long.html) | What ends an error (a right to the value, a day of payment, new supply, a push that runs dry), and how long known errors have lasted. | what to read |
-| 9 | [Fast moves without news](https://sebthedoc.github.io/the-price-of-being-right/chapters/fast-moves.html) | Jumps, storms and very large moves for which no news is found, and what may cause them. | what to read |
-| 10 | [Winners and losers](https://sebthedoc.github.io/the-price-of-being-right/chapters/who-pays.html) | Few win, many pay, and there is a limit to what knowledge can earn. | what to read |
-| 11 | [Learning](https://sebthedoc.github.io/the-price-of-being-right/chapters/learning.html) | Losers leave slowly, people learn a little, known patterns fade, and newcomers start again. | what to read |
-| 12 | [Remedies](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-helps.html) | What brings prices back, what it costs, and what states have tried. | what to read |
-| 13 | [Different markets](https://sebthedoc.github.io/the-price-of-being-right/chapters/markets.html) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | what to read |
-| 14 | [Open questions](https://sebthedoc.github.io/the-price-of-being-right/chapters/open.html) | Open questions, tests that could prove us wrong, and ideas that failed. | what to read |
+| | Chapter | What it tells | How settled the answer is | Text |
+|---:|---|---|---|---|
+| 1 | [Introduction](https://sebthedoc.github.io/the-price-of-being-right/chapters/introduction.html) | The aim, why it matters, the questions, and the answers we have, in short, with how firm each is. | Disputed | being rewritten |
+| 2 | [The right price](https://sebthedoc.github.io/the-price-of-being-right/chapters/right-price.html) | What "right" means, and how a fair price can look like a mistake. | Disputed | in preparation |
+| 3 | [Seeing a wrong price](https://sebthedoc.github.io/the-price-of-being-right/chapters/seeing-wrong.html) | Which tests can show an error, which cannot, and nine questions to put to a market. | Partly settled | in preparation |
+| 4 | [What keeps prices right](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-keeps-right.html) | Why prices can be right: mistakes that cancel, and people who are paid to correct. | Partly settled | written |
+| 5 | [How prices go wrong](https://sebthedoc.github.io/the-price-of-being-right/chapters/going-wrong.html) | Shared mistakes, stories, trading, borrowed money, and people who want the price wrong. | Partly settled | in preparation |
+| 6 | [Why correction fails](https://sebthedoc.github.io/the-price-of-being-right/chapters/not-corrected.html) | What a corrector must know, be able to do, gain, survive and compare, and how each can fail. | Partly settled | in preparation |
+| 7 | [The size of the error](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-large.html) | What makes an error small or large: the money behind a shared mistake, the money against it, how far the price gives way, and what a corrector has to pay. | Open | in preparation |
+| 8 | [How long errors last](https://sebthedoc.github.io/the-price-of-being-right/chapters/how-long.html) | What ends an error (a right to the value, a day of payment, new supply, a push that runs dry), and how long known errors have lasted. | Open | in preparation |
+| 9 | [Fast moves without news](https://sebthedoc.github.io/the-price-of-being-right/chapters/fast-moves.html) | Jumps, storms and very large moves for which no news is found, and what may cause them. | Facts settled, causes disputed | in preparation |
+| 10 | [Winners and losers](https://sebthedoc.github.io/the-price-of-being-right/chapters/who-pays.html) | Few win, many pay, and there is a limit to what knowledge can earn. | Largely settled | in preparation |
+| 11 | [Learning](https://sebthedoc.github.io/the-price-of-being-right/chapters/learning.html) | Losers leave slowly, people learn a little, known patterns fade, and newcomers start again. | Disputed | in preparation |
+| 12 | [Remedies](https://sebthedoc.github.io/the-price-of-being-right/chapters/what-helps.html) | What brings prices back, what it costs, and what states have tried. | Little evidence | in preparation |
+| 13 | [Different markets](https://sebthedoc.github.io/the-price-of-being-right/chapters/markets.html) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | Uneven | in preparation |
+| 14 | [Open questions](https://sebthedoc.github.io/the-price-of-being-right/chapters/open.html) | Open questions, tests that could prove us wrong, and ideas that failed. | Open | in preparation |
 
 <!--/n-->
 
-[The contents page](monograph/README.md) says how firm each chapter is.
+Each chapter says what is known from others, what is ours and what is open.
 
 ## Where things are
 

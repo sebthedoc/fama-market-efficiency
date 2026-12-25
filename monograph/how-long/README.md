@@ -2,7 +2,9 @@
 
 What sets the life of an error, and what ends it?
 
-State: Thin where it matters most. There is a theory for one kind of visible mistake and a list of cases. Nobody can say beforehand how long an error will last, and we cannot either.
+How settled is the answer? *Open.* The lives of known errors have been measured case by case. We have found no study that says beforehand how long an error will last. Ours: a theory for one kind of mistake that everybody can see. One of its predictions was refuted by published figures.
+
+Text: In preparation.
 
 ## Its place in the whole
 

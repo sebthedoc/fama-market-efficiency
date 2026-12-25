@@ -2,7 +2,9 @@
 
 Who corrects prices, what pays them, and what does that pay limit?
 
-State: Written as one text and read once by another AI than its writer; no human referee has read it. The opening is being rewritten. For errors that everybody can see it tells the pay case by case; one rule for all cases is missing.
+How settled is the answer? *Partly settled.* The reasons why prices can be right are old and well known, and so is the argument that they cannot be perfectly right if knowledge costs money. How much error must remain has no general answer. Ours: an exact answer in a model of errors that only some can see.
+
+Text: Written.
 
 ## Its place in the whole
 

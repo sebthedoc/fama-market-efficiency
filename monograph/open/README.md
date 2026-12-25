@@ -2,7 +2,9 @@
 
 What do we not know, and what have we tried that failed?
 
-State: Rich, and in need of order. The same question is listed in several places.
+How settled is the answer? *Open.* What nobody knows yet, and what could settle it. Ours: a list of open questions, tests that could prove us wrong, and ideas of our own that failed. No result of this project has passed a test on market data.
+
+Text: In preparation.
 
 ## Its place in the whole
 

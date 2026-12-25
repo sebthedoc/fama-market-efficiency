@@ -2,7 +2,9 @@
 
 What sets the size of an error?
 
-State: Thin where it matters most. There are many pages and exact results in models, but no result says how large a real error will be.
+How settled is the answer? *Open.* We have found no accepted way to say beforehand how large an error will be. Ours: exact sizes in models, and a rule for real cases that ten published cases could not confirm.
+
+Text: In preparation.
 
 ## Its place in the whole
 

@@ -2,7 +2,9 @@
 
 Why do prices move sharply when nothing has happened?
 
-State: Thin. One review of published work, and no result of ours.
+How settled is the answer? *Facts settled, causes disputed.* That very large moves come far more often than a bell curve allows, and that stormy days come in runs, is well established. Why many sudden moves have no news behind them is disputed. Our theory does not explain these moves. The chapter says how they make correction harder.
+
+Text: In preparation.
 
 ## Its place in the whole
 
@@ -14,7 +16,7 @@ In thirty large American shares at least 85 per cent of the jumps within the tra
 
 ## What we add
 
-Nothing that answers the question. Our theory says next to nothing about why prices move so much. We say how movement makes correction harder, and that our models would have to change to cover it.
+An account of how movement makes correction harder, and of what in our models would have to change to cover moves of this kind. Why prices move so much is not explained by our theory.
 
 ## What is open
 

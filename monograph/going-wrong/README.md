@@ -2,7 +2,9 @@
 
 Where do errors in prices come from?
 
-State: Rich and well sourced. Most of it was found by others. The parts are not yet joined.
+How settled is the answer? *Partly settled.* Many causes of shared mistakes are well documented. How far they will carry a price cannot be told beforehand, as far as we have found. Ours: sums, in simple models, for the border between a push that dies out and one that grows.
+
+Text: In preparation.
 
 ## Its place in the whole
 

@@ -2,7 +2,9 @@
 
 What would it mean for a price to be right, and how much of a price is pay for risk?
 
-State: Good on what others have found. Little of it is ours, and the central question of size is open.
+How settled is the answer? *Disputed.* What a right price means is broadly agreed. How much of the movement of prices is pay for risk, and how much is error, is not, and there is no measurement that both sides accept. Ours: where one price can be read both ways, and where it cannot.
+
+Text: In preparation.
 
 ## Its place in the whole
 
@@ -14,7 +16,7 @@ When a price falls from 100 to 83 without news about payments, three stories fit
 
 ## What we add
 
-That the same prices can often be told twice, once as pay for risk and once as mistake, is known (Cochrane, 2011). We go through our own account and say where it, too, can be told twice, and where the second story fails: for instance where the same people can hold two claims to the same payments free of cost, and one of them is dearer.
+We say where a price can be told twice, once as pay for risk and once as mistake, and where the second story fails: for instance where the same people can hold two claims to the same payments free of cost, and one of them is dearer. We put our own account to the same test. That the same prices can often be told in both ways is known (Cochrane, 2011).
 
 ## What is open
 

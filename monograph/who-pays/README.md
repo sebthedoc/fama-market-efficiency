@@ -2,7 +2,9 @@
 
 Whose money goes to whom when a price is wrong and when it is corrected?
 
-State: Good and short on what others have counted. None of our ceilings has been tested, and the one for contracts that pay one or nothing rules out very little with published numbers.
+How settled is the answer? *Largely settled.* It is well documented that active traders as a group lose after costs, and that few funds show lasting skill. Why people go on trading at a loss is open. Ours: limits, in a model, on what knowledge can earn. They have not been tested.
+
+Text: In preparation.
 
 ## Its place in the whole
 

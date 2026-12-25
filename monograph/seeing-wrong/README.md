@@ -2,7 +2,9 @@
 
 How can one see or measure that a price is wrong, when the right value is not known?
 
-State: Good. It holds our clearest negative results beside the cleanest published cases.
+How settled is the answer? *Partly settled.* Where the value is known from outside, gaps have been measured, some of them large and long. For the level of a whole market there is no agreed measure. Ours: in one model, a large error that fades slowly will hardly ever be caught by any test that uses returns alone.
+
+Text: In preparation.
 
 ## Its place in the whole
 

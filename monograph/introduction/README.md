@@ -2,7 +2,9 @@
 
 Why does it matter that a price is wrong, and what is the answer in short?
 
-State: Being rewritten. The first version (v50.0) does not say what a right price is, or how information gets into prices, and an introduction to this subject has to.
+How settled is the answer? *Disputed.* That prices are hard to beat is widely agreed. How often and how far they are wrong has been argued about for decades, and we know of no generally accepted theory that explains both. Ours: one frame that puts the same questions to errors that everybody can see and to errors that only some can see.
+
+Text: Being rewritten.
 
 ## Its place in the whole
 
@@ -14,7 +16,7 @@ Prices are used by people who never trade: a firm that builds, a lender, a famil
 
 ## What we add
 
-Nothing in the argument why the question matters: it rests on the work of others. The answers in short say sentence by sentence what is known, what is ours and what is open, and whether they are about errors that everybody can see or about hidden ones.
+The answers in short. Sentence by sentence they say what is known, what is ours and what is open, and whether it is about errors that everybody can see or about hidden ones. The argument why the question matters rests on the work of others.
 
 ## What is open
 

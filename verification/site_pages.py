@@ -20,7 +20,7 @@ MENU = (('index.html', 'Overview'), ('chapters/index.html', 'The monograph'), ('
 UNDER = {'method.html': 'checked.html', 'results-lean.html': 'checked.html', 'finding-5-verification.html': 'checked.html'}   # all other old pages: Background
 NAV = re.compile(r'<nav class="nav" aria-label="Main navigation">.*?</nav>', re.S)
 EDITION = re.compile(r'Edition v\d+\.\d+, \d+ [A-Z][a-z]+ \d{4}\.')
-ROW = re.compile(r'^\| (\d+) \| \[(.+?)\]\((.+?)/\) \| (.+?) \| (.+?) \|$', re.M)
+ROW = re.compile(r'^\| (\d+) \| \[(.+?)\]\((.+?)/\) \| (.+?) \| (.+?) \| (.+?) \|$', re.M)
 UNKNOWN = re.compile(r'\$|<|\\|!\[|^\s*(?:```|~~~|>|\d+[.)] |[*+] |---+$|===+$)|^\s+\S')
 REPEATED = ('This is a part of Chapter 13,', 'This part is not yet written as one text.', 'To correct or extend this part,')   # said once, by the page of the chapter
 
@@ -30,7 +30,7 @@ def read(p):
 
 
 def rows():
-    """(number, title, folder, what it tells, state) of each chapter, from the contents page."""
+    """(number, title, folder, what it tells, how settled the answer is, state of the text) of each chapter, from the contents page."""
     r = ROW.findall(read(CONTENTS))
     if [int(x[0]) for x in r] != list(range(1, 15)):
         sys.exit(CONTENTS + ': the table does not have the chapters 1 to 14, one in each line')
@@ -47,7 +47,7 @@ def short(state):
 
 def pdf_of(row, pages):
     """The PDF of a written chapter: exactly one in its folder. None for the others."""
-    number, _, folder, _, state = row
+    number, _, folder, _, _, state = row
     if not written(state):
         return None
     found = [p for p in pages if str(pathlib.PurePosixPath(p).parent) == 'monograph/' + folder]
@@ -171,17 +171,17 @@ def page(name, title, tells, body, edition):
 
 def chapter(i, all_rows, pages, edition):
     row = all_rows[i]
-    number, title, folder, tells, state = row
+    number, title, folder, tells, settled, state = row
     base, pdf = 'monograph/' + folder, pdf_of(row, pages)
     b = blocks(base + '/README.md')
-    if b[0] != '# %s. %s' % (number, title) or b[2] != 'State: ' + state:
-        sys.exit('%s/README.md: it does not begin with the title, the question and the state that stand in %s' % (base, CONTENTS))
+    if b[0] != '# %s. %s' % (number, title) or b[2] != 'How settled is the answer? ' + settled or b[3] != 'Text: ' + state:
+        sys.exit('%s/README.md: it does not begin with the title, the question, how settled the answer is and the state of the text, as they stand in %s' % (base, CONTENTS))
     out = ['<p class="breadcrumb"><a href="index.html">The monograph</a>, Chapter %s of %d</p>' % (number, len(all_rows)),
            show(b[0], base), '<p class="lead">%s</p>' % inline(b[1], base),
            '<div class="callout">%s%s</div>' % ('<p><a href="%sblob/main/%s">Read the chapter (PDF, %d pages)</a></p>' % (GITHUB, pdf, pages[pdf]['pages']) if pdf else '',
-                                               '<p>State: %s</p>' % inline(short(state), base))]
+                                               '<p>How settled is the answer? %s</p>%s' % (inline(settled, base), '' if pdf else '<p>Text: %s</p>' % inline(short(state), base)))]
     own = re.compile(r'\]\([^)/]+\.pdf\)')
-    out += [show(x, base) for x in b[3:] if pdf or not own.search(x)]
+    out += [show(x, base) for x in b[4:] if pdf or not own.search(x)]
     if folder == 'markets':
         last = out.pop()   # how to take part stays at the end
         parts = list(dict.fromkeys(re.findall(r'\]\(([\w-]+)/\)', read(base + '/README.md'))))
@@ -207,7 +207,7 @@ def contents(all_rows, pages, edition):
     out = []
     for x in blocks(CONTENTS):
         if ROW.search(x):
-            out.append('<div class="table-wrap"><table class="stack chapters">\n<thead><tr><th></th><th>Chapter</th><th>What it tells</th><th>State</th><th>Text</th></tr></thead>\n<tbody>%s</tbody>\n</table></div>' % site_rows(all_rows, pages, ''))
+            out.append('<div class="table-wrap"><table class="stack chapters">\n<thead><tr><th></th><th>Chapter</th><th>What it tells</th><th>How settled the answer is</th><th>Text</th></tr></thead>\n<tbody>%s</tbody>\n</table></div>' % site_rows(all_rows, pages, ''))
         else:
             out.append(show(x, 'monograph'))
     return page('index.html', 'The monograph', 'Why do prices stay wrong? One text in fourteen chapters that follow the life of a wrong price.', '\n'.join(out), edition)
@@ -217,17 +217,17 @@ def site_rows(all_rows, pages, to):
     """The rows of the list of chapters. to: the way from the page to docs/chapters/."""
     out = []
     for r in all_rows:
-        pdf, t = pdf_of(r, pages), [html.escape(x, quote=False) for x in (r[1], r[3], short(r[4]))]
+        pdf, t = pdf_of(r, pages), [html.escape(r[1], quote=False), html.escape(r[3], quote=False), inline(r[4], 'monograph')]
         out.append('<tr><td class="num">%s</td><td><a href="%s%s.html">%s</a></td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
-            r[0], to, r[2], *t, '<a href="%sblob/main/%s">PDF</a>, %d pages' % (GITHUB, pdf, pages[pdf]['pages']) if pdf else ''))
+            r[0], to, r[2], *t, '<a href="%sblob/main/%s">PDF</a>, %d pages' % (GITHUB, pdf, pages[pdf]['pages']) if pdf else html.escape(short(r[5]), quote=False)))
     return '\n' + '\n'.join(out) + '\n'
 
 
 def front_table(all_rows):
     """The table of contents in README.md of the repository."""
-    word = lambda s: 'written' if written(s) else 'being rewritten' if s.startswith('Being rewritten') else 'what to read'
-    return '\n\n| | Chapter | What it tells | |\n|---:|---|---|---|\n' + ''.join(
-        '| %s | [%s](%schapters/%s.html) | %s | %s |\n' % (n, title, SITE, folder, tells, word(state)) for n, title, folder, tells, state in all_rows) + '\n'
+    word = lambda s: 'written' if written(s) else 'being rewritten' if s.startswith('Being rewritten') else 'in preparation'
+    return '\n\n| | Chapter | What it tells | How settled the answer is | Text |\n|---:|---|---|---|---|\n' + ''.join(
+        '| %s | [%s](%schapters/%s.html) | %s | %s | %s |\n' % (n, title, SITE, folder, tells, re.match(r'\*(.+?)\.\*', settled)[1], word(state)) for n, title, folder, tells, settled, state in all_rows) + '\n'
 
 
 FOLDERS = {r[2] for r in rows()}
