@@ -1,5 +1,7 @@
 # Three computed steps of the book, by programs of their own
 
+The second program for Certificate 8.25 is in a folder of its own, [`cert8_25_second`](../cert8_25_second/README.md).
+
 | Program | What it proves | Place in the book | Time |
 |---|---|---|---|
 | `ratio_bisection.py` | the sixteen-interval bisection of pi_1/pi_2, the single crossing of pi_dev and pi_2, the printed values for one incumbent | Section "Analytic boundary cases" (`sec:law3-boundary`), `04_law3_strategic_and_disclosure__06.tex` | under 1 s |

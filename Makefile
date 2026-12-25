@@ -25,6 +25,7 @@ help:
 	@echo "  make verify-b14        Continuum proof of the Law IV theorem (~8 min)"
 	@echo "  make verify-g5-inputs  Regenerate the inputs of the G5 band check (~1 min)"
 	@echo "  make verify-cert525-full JOBS=6   All 800 tiles of Certificate 8.25 (~39 CPU-h)"
+	@echo "  make verify-cert825-second JOBS=6   The same certificate by the second program (~1 CPU-h)"
 
 # One text of the monograph, for example: make text T=monograph/learning/background/do-markets-learn/main.tex
 # The files that the texts share are found as common/... from any depth.
@@ -114,3 +115,10 @@ verify-cert525-full:
 	mkdir -p $(CERT525_DIR)
 	-seq 0 799 | xargs -P $(JOBS) -n 1 sh verification/generators/cert5_25/run_tile.sh "$(CERT525_DIR)" "$(PYTHON)"
 	$(PYTHON) verification/generators/cert5_25/check_g3_full.py $(CERT525_DIR) --out $(CERT525_DIR)/summary.json
+
+# The second program for the same certificate, in a copy, so that the stored results stay as they are. It can be stopped and started again.
+.PHONY: verify-cert825-second
+verify-cert825-second:
+	mkdir -p build/cert825_second
+	cp verification/generators/cert8_25_second/*.py verification/generators/cert8_25_second/run_all.sh build/cert825_second/
+	cd build/cert825_second && sh run_all.sh "$(firstword $(PYTHON))" $(or $(JOBS),2)

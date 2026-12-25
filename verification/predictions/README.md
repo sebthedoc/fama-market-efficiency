@@ -39,7 +39,29 @@ All times are in UTC. Clock times inside the files are local time, two hours lat
 
 ## What is not here
 
-Three more sets that we know of are not here. The first is on how the size of an error goes with the cost of correcting it. It failed as a test by its own rules: only three published cases could be read where four were required. In the only one that touches hidden errors the power was -0.23 (standard error 0.11, our conversion of figures in a working paper of Lee and Watts, 2018), where we had predicted one third, and by our own rule that counts against us. The second is on how correctors' money and news change the speed at which a gap closes. It could not be tested: one pair of figures was found where five were required. The third is a rule for testing whether a limit on positions raises the error more than a charge does. No market that we examined met the rule, and the [book of proofs](../../proofs/README.md) calls the prediction untested. The predictions that are made for each chapter from its text are not here either. They are to follow with their chapters. We looked through our working files for sets like these, but cannot promise that the list is complete.
+Three more sets that we know of are not here. The first is on how the size of an error goes with the cost of correcting it. It failed as a test by its own rules: only three published cases could be read where four were required. In the only one that touches hidden errors the power was -0.23 (standard error 0.11, our conversion of figures in a working paper of Lee and Watts, 2018), where we had predicted one third, and by our own rule that counts against us. The second is on how correctors' money and news change the speed at which a gap closes. It could not be tested: one pair of figures was found where five were required. The third is a rule for testing whether a limit on positions raises the error more than a charge does. No market that we examined met the rule, and the [book of proofs](../../proofs/README.md) calls the prediction untested. The predictions that are made for each chapter from its text are not here either. They are to follow with their chapters, and their [fingerprints](#predictions-for-the-chapters) are below. We looked through our working files for sets like these, but cannot promise that the list is complete.
+
+## Predictions for the chapters
+
+For each of Chapters 2 to 14 we wrote down, from the text of the chapter alone, what published studies should show if its results hold, and what would speak against them. The files come out with the chapters. These are their fingerprints, so that everybody can then see whether a file was changed after today. The times are in UTC, on 25 December 2026, and say when a program of ours took the fingerprint.
+
+| Chapter | Frozen | Fingerprint of its predictions |
+|---|---|---|
+| 2, `right-price` | 16:54:13 | `115399c6085e88c635d89c34e8f94cc49956c67d544e9787e6db87242d2361c5` |
+| 3, `seeing-wrong` | 16:53:27 | `122f850f1cbc62234561689b7a9da807c18b82f14ab42d08871fbde90bfb7a39` |
+| 4, `what-keeps-right` | 16:42:28 | `946a31d41cbe1e578e5567ce2c40f654f2ae36c5b7687beaf494b9aff315448e` |
+| 5, `going-wrong` | 16:53:27 | `3390047e4d5a447198e666a732ff4c59334ece17e70ca544c8ba8927ae3281a3` |
+| 6, `not-corrected` | 16:53:27 | `a9c45f9dc12d149d437c52249060c7c8695cd4ad3a89e1923587c789f4048e9f` |
+| 7, `how-large` | 16:53:27 | `77fb55f1975a9dafd618f0a7609301b93bb4b03ee3a993595bc146ec8fe6e83e` |
+| 8, `how-long` | 16:42:28 | `feb887b050cb56dd87446832b35a3fe8b47fe2a1773b4a93e2b56301783d5a35` |
+| 9, `fast-moves` | 16:57:26 | `73b78b4bf7104d6474540f367e313157b4fd5960ab097b44ef0fce3cd2b0a4f8` |
+| 10, `who-pays` | 16:53:27 | `dc0add8cf1b55fdfac69edd2abd6862c0f0567c1cb208fc823460fbbb9092155` |
+| 11, `learning` | 16:54:13 | `48c76ac91c8d5a5a7f0597c96fede0f8ee4e14b712716a9311c5825e3f01e9aa` |
+| 12, `what-helps` | 16:54:13 | `c2cb2868e956c92ebe45b7b4d99985c3fd4aff719be392b141992a2de8d5302e` |
+| 13, `markets` | 16:57:26 | `9246a8d5d82fe78b4bad793a0effd63075f69ffed3c6e26a8d1f55ea274db1fd` |
+| 14, `open` | 16:54:13 | `10896de012cf7c02b09d30e606bbd6315fffd84219a261e910a681de13283fbb` |
+
+These fingerprints were published only after the searches for studies had begun. So they do not prove that the predictions came before the searches, and for that you again have to take our word. Once the files are out, the fingerprints show whether one of them was changed after this publication. The predictions of Chapters 3, 5, 6, 7 and 10 were frozen twice within minutes: names of working sessions were taken out of them, and in Chapter 7 the address of a file was changed. By our notes this was before any search on them, and no prediction was changed.
 
 ## Fingerprints
 

@@ -1,0 +1,6 @@
+pieces 1600 widths {'1/40000': 1600} covered 1/25
+largest upper bound of D on cells of the gain type -3.989991328061058e-09
+largest upper bound of the larger Hessian eigenvalue -0.0006307363510131835
+cells {'hess_cells': 109564, 'side_cells': 10317, 'profit_cells': 119335, 'gain_cells': 609521}
+processor time of accepted pieces, s 3426.4
+PASS

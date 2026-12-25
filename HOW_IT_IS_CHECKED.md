@@ -8,7 +8,7 @@ This page describes how a result of the project gets from a question to a publis
 - Most proofs are in ordinary mathematical prose. They are read by AI sessions that did not write them. The reader is often the same model as the writer, or one of the same family, so the two may share blind spots.
 - A part of the theory is checked by the proof assistant Lean: <!--n:lean_lines-->75,918<!--/n--> lines in <!--n:lean_files-->136<!--/n--> files. They cover algebra and models with finitely many states. They do not cover the theorems in continuous time.
 - Some steps rest on computation. The programs are public. Some of them give bounds with controlled rounding, and many are ordinary floating-point calculations. Only a few have been checked by a second, independent program.
-- A public ledger has <!--n:ledger_records-->9,870<!--/n--> records on <!--n:ledger_items-->5,557<!--/n--> items. Of the records, <!--n:ck_fail-->380<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,227<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,894<!--/n--> of them nobody wrote down which AI model did the check.
+- A public ledger has <!--n:ledger_records-->9,876<!--/n--> records on <!--n:ledger_items-->5,559<!--/n--> items. Of the records, <!--n:ck_fail-->380<!--/n--> say that something failed, and <!--n:ck_pass_with_changes-->2,229<!--/n--> say that it passed with changes. In <!--n:ck_nomodel-->3,894<!--/n--> of them nobody wrote down which AI model did the check.
 - Checks miss things. Editions have been published with false statements in them, which later readings found. One such case is told below from beginning to end.
 - None of the results that we add has passed a test on market data.
 
@@ -59,7 +59,7 @@ Up to edition `v40.1` the models included Astra 6.2, Astra 6.3, Carbon and Fable
 
 | Model named as the reader | Records |
 |---|---:|
-| Claude Opus 5.6 | <!--n:ck_opus_5_6-->4,732<!--/n--> |
+| Claude Opus 5.6 | <!--n:ck_opus_5_6-->4,738<!--/n--> |
 | Claude Opus 5.5 | <!--n:ck_opus_5_5-->501<!--/n--> |
 | Claude Sonnet 5.6 | <!--n:ck_sonnet_5_6-->463<!--/n--> |
 | Claude Sonnet 5.5 | <!--n:ck_sonnet_5_5-->170<!--/n--> |
@@ -103,8 +103,8 @@ A reading ends with one of four verdicts.
 
 | Verdict | Meaning | Records |
 |---|---|---:|
-| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->7,089<!--/n--> |
-| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,227<!--/n--> |
+| `pass` | Nothing that must be changed was found. | <!--n:ck_pass-->7,093<!--/n--> |
+| `pass-with-changes` | The result holds, but the statement, the proof or the wording needs a repair. | <!--n:ck_pass_with_changes-->2,229<!--/n--> |
 | `partial` | Only a part was checked, or could be decided. | <!--n:ck_partial-->174<!--/n--> |
 | `fail` | The item is false, not proved or not usable as it stands. | <!--n:ck_fail-->380<!--/n--> |
 
@@ -192,7 +192,7 @@ A second run of the same program shows that the result can be reproduced. It doe
 | Two equilibria of a model with two states (`make verify-fb4`) | A second program in another language, with its own arithmetic and another theorem behind it. The two agree. | An independent check of the numbers |
 | A violation of a condition called (G1) (`make verify-g1`) | A second program with another library and another formulation, which takes nothing from the first. It does not repeat one of the bounds. | An independent check of most of the claim |
 | The order of six constants, and two certificates on the roots of polynomials ([programs](verification/generators/v520_missing_programs/README.md)) | Second programs, written from the text without reading the first ones and by other methods. Some steps are taken from the text. | An independent check of the numbers |
-| Certificate 8.25, in 800 pieces, about 39 hours of processor time | All pieces computed again with the same program. They agree in every field except the time used. For 362 pieces some settings of the program had not been written down, and were inferred from the match. | It can be reproduced; there is no second program |
+| Certificate 8.25, in 800 pieces, about 39 hours of processor time | All pieces computed again with the same program. They agree in every field except the time used. For 362 pieces some settings of the program had not been written down, and were inferred from the match. Then a [second program](verification/generators/cert8_25_second/README.md) with another library and other formulas, by an AI that had not read the numerical parts of the first. It covers the same interval in 1,600 pieces of its own. | An independent check of the computation. The step from the market model to the inequality is taken from the text by both programs. |
 | Certificates 8.22 to 8.24 | Run again from the published copies, with the same values. | They can be reproduced |
 | Long numerical runs in `verification/generators/v400_fc_bifurcation/` | Repeated on other machines. They agree apart from run times, the order of lines and last digits. | It can be reproduced; floating point |
 
@@ -213,7 +213,7 @@ The [ledger](verification/ledger/README.md) is a file to which records are added
 
 Each result is to be verified once and not again and again, so that the effort goes where nothing has been checked. An item comes back in three cases: its text or its program changes, a result on which it rests turns out false, or an error is found in it. Where a record has a fingerprint of the statement with its proof, or of the program, the ledger compares it with the text of today and notices a change.
 
-Many records have no fingerprint: <!--n:ck_unmarked-->4,324<!--/n--> of the <!--n:ledger_records-->9,870<!--/n-->, nearly all of them entered from older reports. Of the <!--n:ledger_verified-->4,434<!--/n--> items that count as verified, <!--n:ck_unmarked_verified-->1,784<!--/n--> have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another <!--n:ck_private_verified-->172<!--/n--> the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.
+Many records have no fingerprint: <!--n:ck_unmarked-->4,324<!--/n--> of the <!--n:ledger_records-->9,876<!--/n-->, nearly all of them entered from older reports. Of the <!--n:ledger_verified-->4,436<!--/n--> items that count as verified, <!--n:ck_unmarked_verified-->1,784<!--/n--> have none in the records that decide their state. For them the ledger cannot notice that the text has changed since it was read. For another <!--n:ck_private_verified-->172<!--/n--> the only fingerprints are those of working files that are not public, and the public ledger cannot compare them either. Of all the gaps in the ledger we regard this as the most serious.
 
 The rule has a price. One reading can be wrong, and a passed item is not read again as a matter of routine. What works against this is that results are read once more when they are used, restated in a chapter or compared with a source. Many errors were found in that way.
 
@@ -221,10 +221,10 @@ The rule has a price. One reading can be wrong, and a passed item is not read ag
 
 | Kind | What was done | Records | Of these failed |
 |---|---|---:|---:|
-| `proof-read` | A proof or a text was read by a session that did not write it. | <!--n:ck_proof_read-->6,106<!--/n--> | <!--n:ck_bad_proof_read-->285<!--/n--> |
+| `proof-read` | A proof or a text was read by a session that did not write it. | <!--n:ck_proof_read-->6,111<!--/n--> | <!--n:ck_bad_proof_read-->285<!--/n--> |
 | `own-derivation` | The reader derived the result again. | <!--n:ck_own_derivation-->1,061<!--/n--> | <!--n:ck_bad_own_derivation-->46<!--/n--> |
 | `source-check` | A sentence was compared with its source, inside or outside the project. | <!--n:ck_source_check-->1,652<!--/n--> | <!--n:ck_bad_source_check-->21<!--/n--> |
-| `program-run` | A program was run, or its saved run was entered. | <!--n:ck_program_run-->430<!--/n--> | <!--n:ck_bad_program_run-->7<!--/n--> |
+| `program-run` | A program was run, or its saved run was entered. | <!--n:ck_program_run-->431<!--/n--> | <!--n:ck_bad_program_run-->7<!--/n--> |
 | `numbers` | Printed numbers were computed again or compared. | <!--n:ck_numbers-->313<!--/n--> | <!--n:ck_bad_numbers-->18<!--/n--> |
 | `lean` | A Lean file was built, or its statement was compared with the text. | <!--n:ck_lean-->303<!--/n--> | <!--n:ck_bad_lean-->3<!--/n--> |
 | `build` | A whole package was built. | <!--n:ck_build-->5<!--/n--> | <!--n:ck_bad_build-->0<!--/n--> |
@@ -235,12 +235,12 @@ Not every record is a new check. At least <!--n:ck_follow-->1,914<!--/n--> are f
 
 | State | Meaning | Items |
 |---|---|---:|
-| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed. | <!--n:ledger_verified-->4,434<!--/n--> |
-| `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->715<!--/n--> |
+| `verified` | The last record of each kind is a pass, or its fault was corrected and read again, and no change has been noticed. Without a fingerprint, or with one of a file that is not public, a change cannot be noticed. | <!--n:ledger_verified-->4,436<!--/n--> |
+| `not found in the published text` | A finding about a working text; the published texts were searched and have nothing that corresponds to it. | <!--n:ck_state_not_found_in_the_published_text-->714<!--/n--> |
 | `partial` | Only a part was checked. | <!--n:ck_state_partial-->111<!--/n--> |
 | `repaired, wording only` | The words were changed as asked. | <!--n:ck_state_repaired_wording_only-->99<!--/n--> |
 | `repaired, not read again` | The change is in the text, and nobody has read it. | <!--n:ck_state_repaired_not_read_again-->4<!--/n--> |
-| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->126<!--/n--> |
+| `changed` | The item passed, and its text or program is no longer the same. | <!--n:ck_state_changed-->127<!--/n--> |
 | `repair` | A change was asked for and has not been followed up. | <!--n:ck_state_repair-->12<!--/n--> |
 | `open` | The fault is still there, or nobody has found out. | <!--n:ck_state_open-->25<!--/n--> |
 | `failed` | A bad verdict that has not been followed up. | <!--n:ck_state_failed-->3<!--/n--> |
@@ -287,7 +287,7 @@ A prediction is worth more if it was fixed before anybody looked at the answer. 
 - *Large moves that come back.* An idea about sudden moves predicted that the reversal over three to five years follows returns made during the day. In a published study it follows returns made at night, where there is a reversal at all; with weights by the size of the firm there is none. The record counts this prediction as failed, and gives the whole check the verdict `partial` (V-00018). The idea was dropped, as [*Prices that move without a reason*](monograph/fast-moves/background/prices-that-move-without-a-reason.pdf) says in its Section 10.
 - On 24 December 2026, before we looked up any figure, we wrote down that the error grows with the cost of correcting it with a power between 0 and 1, and what would count against us. We asked for four published episodes and could read three, too few to pass by our own rule. In the only one that touches hidden errors, larger price steps for small American firms from 2016, trading became dearer and yet prices moved less at earnings news. If that move stands for our error, the power is -0.23 with a standard error of 0.11 (Lee and Watts, working paper of 2018; our conversion), where we had predicted one third. That is only just more than two standard errors below zero, and by our own rule it counts against us. It does not refute the laws, since no study gives the whole cost of correcting. We remembered the direction of the finding when we wrote the prediction, and did not bend the prediction to it.
 
-The first two belong to nine sets. The files of all nine have been [public](verification/predictions/README.md) since 25 December 2026, unchanged, each with its fingerprint, its time and what came of it. Most of the predictions failed or could not be decided. Three more sets are described there without their files: one failed as a test, and two could not be tested. Predictions that belong to chapters still being worked on are not there yet, and we cannot promise that the list is complete.
+The first two belong to nine sets. The files of all nine have been [public](verification/predictions/README.md) since 25 December 2026, unchanged, each with its fingerprint, its time and what came of it. Most of the predictions failed or could not be decided. Three more sets are described there without their files: one failed as a test, and two could not be tested. Of the predictions made for the chapters only the fingerprints are there so far, and we cannot promise that the list is complete.
 
 The times do not prove to an outsider that the predictions came first. They are those of our own computer and of a history that is not public, and the files were published after the outcomes were known. In five of the nine sets even our own history does not show the order: in four it stored prediction and outcome together, and in one the outcome was known before the prediction was stored. Real evidence would be a fingerprint that is published before the search begins. We have not done that yet.
 
@@ -363,7 +363,7 @@ An edition is not changed afterwards. An error found later is corrected in a lat
 - *Speed.* Editions follow each other within hours. That shortens the life of a known error, and it lets new ones out. The false theorem told above stood in five editions, for thirteen and a half hours.
 - *Incomplete records.* Many old records lack the model, the exact version or both. Some checks may never have been entered, and some records point to files that are not public.
 - *The project judges itself.* The ledger, the choice of what to check and this page are the work of the same system. We print the bad verdicts, but nobody from outside has audited whether the record is complete.
-- *Few independent programs.* Most computations have been repeated with the same program, if at all.
+- *Few independent programs.* Most computations have been repeated with the same program, if at all. Where there is a second one, an AI wrote it, as it wrote the first.
 - *Models are not markets.* Even a proof without a fault says only what follows from its assumptions.
 - *Reading of sources is uneven.* Some works are known to us only from an abstract, and our searches for earlier work are not exhaustive.
 
@@ -408,8 +408,8 @@ make verify-g1 PYTHON="$PWD/.venv/bin/python -B"
 ### In several days
 
 - Derive one of the main theorems in continuous time without looking at our proof, and compare.
-- Write a second program for a certificate that has only one. Certificate 8.25 is the largest.
-- Run all 800 pieces of Certificate 8.25 again with `make verify-cert525-full JOBS=6`. It takes about 39 hours of processor time.
+- Write a second program for a certificate that has only one, for example one of 8.22 to 8.24.
+- Run all 800 pieces of Certificate 8.25 again with `make verify-cert525-full JOBS=6`. It takes about 39 hours of processor time. The second program does it in about one hour, with `make verify-cert825-second JOBS=6`.
 - Search for earlier work on one result, in a field that we may have overlooked.
 
 ### If you find something
