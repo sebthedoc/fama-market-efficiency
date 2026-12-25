@@ -2,34 +2,75 @@
 
 Do errors get smaller over time, and do the same ones return?
 
-How settled is the answer? *Disputed.* In the United States, published trading rules earn less after publication; elsewhere this is disputed. Whether large errors become rarer over time is not known. Ours: a model in which the error does not die out as long as new mistaken money arrives.
+How settled is the answer? *Disputed.* In the United States, published trading rules earn less after publication; elsewhere this is disputed. Whether large errors become rarer over time is not known. Ours: a simple model without correctors, in which the error does not die out as long as new mistaken money arrives.
 
 Text: Written.
 
-## Its place in the whole
+## The question
 
-If markets learnt from their errors, the earlier chapters would describe a passing state. This chapter asks whether they do.
+A research paper reports a rule for choosing shares, for example to buy those that have risen over the past year and to sell those that have fallen. It is published, and anybody can follow it. For 97 such rules in the United States the gain was 58 per cent lower after publication ([McLean and Pontiff, 2016](https://doi.org/10.1111/jofi.12365); we read the abstract and a draft). Is this a market that learns? A gain that everybody can see ought to be taken. Yet part of the fall shows before the paper is published, and much of the gain stays.
 
-## What is known
+An error is the distance of a price from its value, where the value is what stated information leads one to expect of the later payments, discounted for time and for risk. The chapter asks whether the errors of prices get smaller over time, and whether the same ones return. If markets learnt from their errors, the other chapters would describe a passing state.
 
-Learning can mean four things: the mistaken lose their money, people change, rules that everybody knows stop paying, and prices come to say more. Finding out a growth rate or a risk is a fifth, and it is no error. The first is slow: in one calibrated model it takes a century or more until the mistaken have lost half of their share, unless their mistake is very large. People often take their own luck for skill. In the United States published trading rules earned less after publication (58 per cent less in one study); in other countries the fall is disputed, and how much of it comes from readers of the research is not firm. At short horizons prices have become quicker; years ahead they seem to say more about large firms, by most but not all measures, and not clearly about small ones. In the laboratory bubbles shrink when the same people play again, and a steady flow of newcomers keeps them from dying out.
+## The short answer
 
-## What we add
+Learning can mean four things that are measured in markets, and one can happen without the others. The mistaken lose their money (the field calls this *market selection*). People change what they do. Known rules stop paying (the *decay* of an *anomaly*). Prices come to say more about what things will pay (*price informativeness*). Selection works only on conditions, and slowly. People often take luck for skill. Published rules in the United States keep part of their gain. Prices have become quicker at short horizons, and years ahead they seem to say more about large firms, by most but not all measures. The evidence on whether markets learn about bubbles at all is weak or disputed. No study of a real market that we read measures the distance between price and value in a bubble.
 
-Little here is ours. One thing is a way of reading the findings, and no result: learning needs evidence, and evidence comes at very different speeds. Evidence is needed and is not enough. Two statements are for markets with no correctors in which the price is an average of opinions. Moving money from the worse opinions to the better ones cannot carry the price outside the range of the opinions present. And in a simple model where new mistaken money keeps arriving and every position is closed at the public value after one period, an error of a settled size stays, up in one period and down in another. The model does not follow who gains what the mistaken lose.
+What we bring is little. One thing is a way of reading these findings, and no result: learning needs evidence, and evidence comes at very different speeds. Beside it stand two statements about markets with no correctors (people who trade against an error), in which the price is an average of opinions. However money moves between investors, the price stays within the range of what is believed. And in a simple model in which new mistaken money keeps arriving, mistakes are drawn anew in each period and every position is closed at the public value after one period, an error of a settled size stays, up in one period and down in another.
+
+## What research has found
+
+- *Selection works on conditions.* If a bet can be placed on each thing that might happen, the economy stays within bounds and all are equally patient, traders with correct beliefs come to dominate ([Blume and Easley, 2006](https://doi.org/10.1111/j.1468-0262.2006.00691.x), read in part as a working paper). With other conditions the mistaken can last.
+- *It is slow.* In one calibrated model somebody who believes the reward for risk to be one and a half times what it is needs about 400 years to lose half of their share, and with three times about 25 ([Yan, 2008](https://doi.org/10.1287/mnsc.1080.0911), read as a working paper).
+- *Losers stop more often, and many stay.* In Taiwan about three quarters of the volume of day trading came from people with a history of losses (Barber and others, *Review of Asset Pricing Studies*, 2020; we read a draft and the abstract).
+- *People react to luck.* In India shares in new issues are handed out by lottery. Winners whose shares rose traded their other shares more ([Anagol and others, 2021](https://doi.org/10.1016/j.jfineco.2021.02.003), read as a draft).
+- *Bubbles shrink with experience, and newcomers matter.* In the laboratory they are smaller when the same people play again ([Smith, Suchanek and Williams, 1988](https://doi.org/10.2307/1911361), abstract). Where newcomers kept replacing a third or two thirds of the players, bubbles were not significantly reduced by the third repetition ([Xie and Zhang, 2016](https://doi.org/10.1002/soej.12120), read as a working paper). In another study a single late entry did little harm ([Dufwenberg and others, 2005](https://doi.org/10.1257/000282805775014362), read as a working paper).
+- *Known rules fade in the United States, and abroad this is disputed.* In a study of 39 markets only the United States declines reliably ([Jacobs and Müller, 2020](https://doi.org/10.1016/j.jfineco.2019.06.004), read as a draft).
+- *Prices say more about some firms.* For the 500 large firms of an American index prices came to foretell earnings three and five years ahead better between 1960 and 2010. Most of the rise came before 1990, and for other firms the prices appear to say less than before ([Bai, Philippon and Savov, 2016](https://doi.org/10.1016/j.jfineco.2016.08.005)). With net profit in place of operating earnings the rise is smaller and not statistically clear, and a later study does not find the rise at three years clear.
+
+Much speaks against calling the fall of a rule learning. Rules that were mined from accounting ratios also lost about half, and unless somebody else had found them, nobody had read about them (Chen, Lopez-Lira and Zimmermann, preprint, 2025). A gain may also have been pay for risk, and then there was no error to remove. And a price that people were right to pay on its day can later be seen to have been too high, if they had to learn how fast a firm would grow (Pástor and Veronesi, *Journal of Financial Economics*, 2006, read as a draft). That is no error.
+
+## What we bring
+
+The first point is a reading. The next two are sums in simple models, which no human referee has examined, and the last is computed from published tables.
+
+- *Evidence and its speed.* A rule that can be tried on many shares every month gives evidence much faster than a shared mistake about a whole industry, which is tried once, over a decade. The next time the industry is another and many of the people are new. So markets seem to us to learn rules, and to learn a way of erring more slowly or not at all. Even so, twenty years are slow evidence for a single rule, and a clearer picture comes only from many rules together. Evidence is needed and is not enough: some rules went on earning for decades. The thought is near to what is called Samuelson's dictum, that markets are better at the price of one share against another than at the level of them all.
+- *Moving money cannot create an opinion.* Suppose that all investors value a share between 10 and 40 per cent too high. However much money moves from the worst of them to the best, the price ends no closer to the value than 10 per cent above it. This is plain and adds little to the works on selection. It holds only while the price is an average of the opinions held. Where people also learn from prices, a market can know more than its best member ([Dindo and Massari, 2020](https://doi.org/10.3982/TE3924); not read for this chapter).
+- *With new money the error does not go away.* Let new mistaken money arrive each year, let the mistaken lose what their own error costs them, and let each unit of their money that is left over move the price equally. Then their money settles where the losses equal the intake. The error grows with the square root of the intake: to halve it, the intake must fall to a quarter. The number of people does not count, nor how alike they are, as long as no limit on the mistaken money that the crowd can hold binds first. Settling can take decades: in one example, about 21 years to get two thirds of the way. The conditions are those of the short answer, and the sum follows average losses. It covers no lasting mistake in one direction. It does not follow who gains what the mistaken lose, so it cannot say whether correctors would grow and remove the error. It has not been tested.
+- *How long eleven known rules went on earning.* We computed from published tables how much of its first gain each kept in the twenty years after it became known, or as many as have passed, before costs. The shares run from 14 to 218 per cent, with errors so large that only the two ends of the order mean anything, and even they are a hint. We chose the rules, and they are no sample.
 
 ## What is open
 
-- How fast the people who remember the last bubble are replaced.
+- How fast those who remember the last bubble are replaced.
 - How much of a known rule will survive, said when it is published.
-- Whether the great errors return because people forget, or because the conditions return.
+- Whether great errors return because people forget, or because the conditions return.
 - Whether the intake of new mistaken money can be measured in one market.
+- Whether correctors would take the newcomers' money, and with it the error.
 
-## Read
+## What is in the chapter
 
-The chapter: [learning.pdf](learning.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
+| Part | What it tells |
+|---|---|
+| 11.1 A rule that everybody can read | What a published rule keeps, and what the chapter adds. |
+| 11.2 Do markets become more efficient? | Four meanings of learning and a fifth, the main answers, and what the chapter finds. |
+| 11.3 Do the mistaken lose their money? | The conditions under which selection works, and how slow it is. |
+| 11.4 Do they leave, and who comes? | Losers who stop and losers who stay, and newcomers without the lesson. |
+| 11.5 Do people learn from their own results? | Lotteries, new issues and private investors. |
+| 11.6 Do bubbles go when people have seen one? | Laboratory markets, and whether the same errors come back. |
+| 11.7 Do known rules stop paying? | What published rules keep, five explanations of the fall, and how long some went on earning. |
+| 11.8 Do prices say more? | Seven studies of how much and how quickly prices tell, and why they can differ. |
+| 11.9 What we add | Two statements about markets with no correctors, and our reading. |
+| 11.10 How firm, and what is open | Which findings are firm, which are weak or disputed, and four open questions. |
 
-The chapter was put together from these sections of older texts, where the proofs and further detail stand.
+The text is [learning.pdf](learning.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
+
+## What changed last
+
+Edition v51.2, 25 December 2026. The chapter appeared as one text. It asks whether errors get smaller over time and whether the same ones return. We add a way of reading the findings, which is no result, and two statements about markets with no correctors.
+
+## Background texts
+
+The proofs and further detail stand in these older texts.
 
 | Part | Read |
 |---|---|

@@ -6,28 +6,70 @@ How settled is the answer? *Disputed.* What a right price means is broadly agree
 
 Text: Written.
 
-## Its place in the whole
+## The question
 
-Before a price can be called wrong, somebody has to say what right would be. A price is right relative to a stated set of information, if it equals the later payments that can be expected given that information, discounted for time and for risk. The discount is the one that people who may hold the claim would ask for if none of them were mistaken, forced to trade or merely absent, and it must be stated apart from the price. This chapter works that definition out and gives the terms for the rest: fundamental value, information, required return, visible and hidden error, market efficiency and its forms, discount factor, the joint hypothesis problem, risk premium, rational bubble.
+In March 2000 American technology shares stood at 8.55 times the book value of their firms. Eli Ofek and Matthew Richardson hold that such shares were far too dear (*Journal of Finance*, 2003). Ľuboš Pástor and Pietro Veronesi find that uncertainty can justify the price: not knowing how fast a firm will grow is itself worth something. Under their stated assumptions about pay for risk and later profits it takes an uncertainty about profits in the long run of about 3.4 per cent a year, which they find high but plausible (*Journal of Financial Economics*, 2006; we read a draft of 2004).
 
-## What is known
+The price does not say who is right. A price is right, relative to a stated set of information, if it equals the value that this information justifies: what the claim can be expected to pay its holder, discounted for time and for risk. The discount is the one that people who may hold the claim would ask for if none of them were mistaken, forced to trade or merely absent. It must be stated apart from the price that is judged.
 
-When a price falls from 100 to 83 and no news about the payments can be found, three stories fit: people ask for more pay for risk, something has become known that speaks for slower growth, or people are mistaken. Fama showed the difficulty: whoever tests whether prices are right tests a theory of the required return along with them. Only in a few cases is no such theory needed. There are serious theories in which large swings are no error at all, from habits, from slow changes in growth, and from rare disasters. There is also evidence against them, above all that investors asked at high prices expect good returns and not low ones. Why some shares earn more than others is told in both ways too, as pay for risk and as mispricing. Some prices differ from the sum of the payments for a good reason, such as ease of selling, safety or fees.
+So a price can move because the information has changed, because the discount has, or because the price has left the value. The chapter asks how one can tell which, and how much of a price is pay for risk.
 
-## What we add
+## The short answer
 
-Our own theory of wrong prices does not escape this difficulty. For every account of ours in which a movement of prices is an error that fades, we found a second one with the same prices, in which it is the pay for risk that moves. That prices can be told in both ways was known in general. We say on which four matters we therefore cannot decide the dispute. The two accounts part in two places that are long known: at a price above the most that a thing can ever pay, and at two prices for one claim that the same people can freely hold.
+From prices and payments alone one can mostly not tell. A share falls from 100 to 83, and no news can be found. People may want more pay for risk, something may have become known that speaks for slower growth, or people may be mistaken. In the first two cases nobody is wrong. The field calls the pay for risk the *risk premium*, and the difficulty the *joint hypothesis problem*: whoever has only prices and payments to test with, and asks whether prices are right, also tests a model of the return that people require. Most people on both sides accept, as we read them, that stock markets swing much more than they would if that return never changed and the swings were only news about dividends. They part over the reason, and we know of no measurement that both would have to accept.
+
+What we bring is a limit to our own theory of wrong prices. For every account of ours in which a movement of prices is an error that fades, we found a second one with the same prices, in which nobody is mistaken and only the pay for risk moves. This is argued, with sums, and is no theorem. That prices can be told in both ways was known in general. So there are four matters on which we cannot decide the dispute, among them the level of a whole stock market. The two accounts part in two places that are long known. One is a price above the most that a thing can ever pay, as long as later money does not count above money today. The other is two prices for one claim that the same people can freely hold.
+
+## What research has found
+
+- *A test of prices is in general also a test of a theory of required returns.* Eugene Fama said this in substance in [1970](https://doi.org/10.1111/j.1540-6261.1970.tb00518.x), and concluded in [1991](https://doi.org/10.1111/j.1540-6261.1991.tb04636.x) that market efficiency by itself cannot be tested. Over a few days this matters little.
+- *Returns can be forecast in part although every price is right.* Pay for risk may change with what is known ([LeRoy, 1973](https://doi.org/10.2307/2525932); [Lucas, 1978](https://doi.org/10.2307/1913837); of both we read only the opening, and know the result from a later article by LeRoy).
+- *Pay for risk can move prices among people who make no mistake.* It can do so through habits ([Campbell and Cochrane, 1999](https://doi.org/10.1086/250059), known to us from a draft and a later article by Cochrane), slow changes in growth (Bansal and Yaron, *Journal of Finance*, 2004, read in part in a draft), or disasters whose likelihood changes ([Wachter, 2013](https://doi.org/10.1111/jofi.12018), abstract). One summary puts all of the movement of American prices against dividends from 1947 to 2009 down to expected returns ([Cochrane, 2011](https://doi.org/10.1111/j.1540-6261.2011.01671.x); point estimates). It does not say whether buyers wanted those returns or were surprised by them.
+- *These models do less well on other things that they say.* In the one with slow changes in growth, prices should forecast at most about 4 per cent of the variation of returns over five years. In the data it is 26 to 27 (Beeler and Campbell, *Critical Finance Review*, 2012, read in a draft). The authors of a later version report that it matches the main figures of the market ([Bansal, Kiku and Yaron, 2012](https://doi.org/10.1561/104.00000005), abstract).
+- *Buyers at high prices say that they expect good returns.* If they were content with little, they should say the opposite (Greenwood and Shleifer, *Review of Financial Studies*, 2014, read as a working paper). John Cochrane answers that a reply to a survey need not be what an economist means by an expectation.
+- *Why some shares earn more than others is told in both ways.* Fama and French call the common movements of small and of cheap shares risk factors (*Journal of Financial Economics*, 1993, abstract). Lakonishok, Shleifer and Vishny explain the returns of cheap shares by mistakes ([1994](https://doi.org/10.1111/j.1540-6261.1994.tb04772.x), read in part in a draft).
+- *A price may differ from the payments for a good reason.* From 1926 to 2008 the American government paid about 0.72 per cent a year less on its debt because its bonds were so safe and so easy to sell (Krishnamurthy and Vissing-Jorgensen, *Journal of Political Economy*, 2012, read in a draft).
+
+## What we bring
+
+These are sums with invented numbers, reasons in words, and choices about what to call an error. There is no new theorem among them, and no human referee has examined the older texts in which they stand.
+
+- *One share and two stories.* A share pays 5 at the end of the year, the payment grows by 2 per cent a year, and to people who ask for 7 per cent it is worth 100. It costs 120, a year later 118.2, and then 117.1. In the first story the buyers believe in growth of about 2.8 per cent and slowly find out. In the second they know exactly what will be paid, and are content to earn 2.7 per cent in the first year, 3.4 in the second and 4.1 in the third. Every price and every payment is the same. Only what the buyers expected differs, and no price shows it.
+- *The same holds for our own theory.* For every account of ours in which a movement is an error that fades, we found such a second story. That some discount fits any prices that leave no profit without risk, and some set of mistaken beliefs as well, was known ([Cochrane, 2011](https://doi.org/10.1111/j.1540-6261.2011.01671.x)).
+- *Four matters on which we have nothing to add to the dispute.* They are the level of a whole stock market; high returns after low prices; shares that earn more than others and move together; and two claims on the same payments that are held by separate crowds, as with the Chinese shares that people at home and foreigners could each buy only in their own kind. The third point is not ours ([Kozak, Nagel and Santosh, 2018](https://doi.org/10.1111/jofi.12612), read in a draft of 2017).
+- *Where the second story stops.* A ticket that can pay 10 at the most, and brings nothing else, is too dear at 12, however people feel about risk. Two notes with the same payments from the same debtor cannot both be right at 95 and 90, if anybody may buy or sell either of them at no cost and without a limit. Both places are long known. In a third the story is only strained: small bets that have nothing to do with good and bad times.
+- *What we count as error.* If people ask for pay because they dislike the risk of betting against a mistake, we count that pay as part of the error and not of the value. The same holds for what dealers ask because others who may hold the claim have not come. Those who build models of such dealers call the price right. The two uses of words differ, and not the facts.
+- *What our theory has not passed.* To get past the two stories one needs something that is seen apart from the price. A theory can help by saying more than it was built to say, so that it can fail. One prediction of ours, for closed-end funds, was written down before the figures were collected, and it failed. A rule for the size of visible errors (those relative to what is public) was held against seven published cases, which we set apart only afterwards. They are too few to tell it from a simpler rule. None of the cases that we took can test what we say about the size of hidden errors, those between the public's estimate and what better information would show.
 
 ## What is open
 
-- How much of the movement of prices is pay for risk. Nobody has a measurement that the other side must accept.
+- How much of the movement of prices is a changing risk premium. For the American market the usual method gives the payments anything from more than half of the movement to nothing, depending on the years and on the forecast.
+- What each side cannot explain. If only the discount moves, why do buyers at high prices say that they expect good returns? If mistakes move prices, which mistake will it be, and when?
 - Taste or misjudged odds, for shares with a small chance of a great gain.
 - How much of an error is made true by those who act on the price.
-- What the right level of a whole stock market is. Neither side has a yardstick that the other must accept.
+- The level of a whole stock market. Neither side has a yardstick that the other is bound to accept.
 
-## Read
+## What is in the chapter
 
-The chapter: [the-right-price.pdf](the-right-price.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
+| Part | What it tells |
+|---|---|
+| 2.1 The question | One fall of a price in three stories, the definition of a right price, the two answers of the field, and where the dispute has an end. |
+| 2.2 What a right price is made of | Payments, the required return and information; market efficiency and its three forms; the joint hypothesis problem; whose discount counts; and what right prices look like from outside. |
+| 2.3 Known: how pay for risk can move a price | Where the risk premium comes from, and the accounts of its size and its changes: disasters, habits, slow growth, and the troubles of dealers and households. |
+| 2.3.5 Some shares earn more than others | Size, value and momentum, read as pay for risk and as mistakes. |
+| 2.4 Known: what speaks against it | What the models say besides, what buyers answer in surveys, and firms that sell their own shares. |
+| 2.5 Known: when a price may differ from the payments | Ease of selling, safety, fees and taste, and a value that depends on its own price. |
+| 2.5.5 The rational bubble: a bubble without a mistake | When a price can stay above the value although every buyer earns the required return. |
+| 2.6 What we add: the same prices, told twice | The two stories side by side, four matters that we cannot decide, and where the second story stops. |
+| 2.7 What is open | The debts of both sides in a table, and when one may say that a price is wrong. |
+
+The text is [the-right-price.pdf](the-right-price.pdf). Its source is `chapter.tex` with the parts in `sections/`, and its literature is in `sources.bib`.
+
+## What changed last
+
+Edition v51.2, 25 December 2026. The chapter now points to Section 1.2.2 for the formula of the value, where it stands in the new Introduction. The chapter itself was new in edition v51.1 of the same day.
+
+## Background texts
 
 The chapter was put together from these sections of older texts, where further detail stands. The sections on what right prices look like from outside (2.2.6) and on shares against shares (2.3.5) are mostly new.
 
@@ -39,3 +81,5 @@ The chapter was put together from these sections of older texts, where further d
 | Known: when a price may differ from the payments | [*Pay for risk, or a mistake?*](background/pay-for-risk-or-a-mistake.pdf), Section 5; [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Section 2.6; [*The same thing at two prices*](../seeing-wrong/background/the-same-thing-at-two-prices.pdf), in Section 4 the part "Who explains it, and how", and in Section 6 the part "What speaks against it" |
 | What we add | [*Pay for risk, or a mistake?*](background/pay-for-risk-or-a-mistake.pdf), Sections 8.1, 8.3 |
 | What is open | [*Pay for risk, or a mistake?*](background/pay-for-risk-or-a-mistake.pdf), Section 6 |
+
+Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).
