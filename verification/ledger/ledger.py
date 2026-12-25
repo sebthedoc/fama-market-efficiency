@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""The verification ledger: what has been verified, when, by which AI, and with what verdict.
+
+Look before you verify. An item that is verified and has not changed since is not verified again.
+
+  ledger.py check ITEM [ITEM ...]     state of items; exit code 0 if every one is verified and unchanged
+  ledger.py todo ITEM [ITEM ...]      only the items that still need a verification, one per line
+  ledger.py list [--state STATE] [--text WORDS]
+  ledger.py show ITEM                 every record of one item, in full
+  ledger.py add RECORD.json           add one record or a list of records (- reads standard input)
+  ledger.py fingerprint FILE [LABEL]  the fingerprint of a file, or of one statement in a TeX file with its proof
+  ledger.py validate                  check the whole ledger
+  ledger.py table                     rewrite TABLE.md
+
+States: verified; changed (verified, but the text or program is no longer the same); repair (the verdict asked for
+a change and no later record confirms it); failed; none. The ledger only grows: a record is not edited, a
+later one is added. Only the standard library is used."""
+import datetime, functools, hashlib, json, pathlib, re, sys
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+BOOK = HERE / 'ledger.jsonl'
+KINDS = {'proof-read', 'own-derivation', 'program-run', 'lean', 'source-check', 'numbers', 'build'}
+VERDICTS = {'pass', 'pass-with-changes', 'partial', 'fail'}
+NEED = ['item', 'title', 'kind', 'when', 'by', 'verdict', 'statements', 'version', 'targets', 'backfilled']
+
+
+def records():
+    return [json.loads(l) for l in BOOK.read_text(encoding='utf-8').splitlines() if l.strip()] if BOOK.exists() else []
+
+
+@functools.lru_cache(None)
+def fingerprint(path, label=None):
+    """SHA-256 of a file, or of the statement with this label and the proof that follows it, spaces evened out."""
+    p = ROOT / path
+    if not p.is_file():
+        return None
+    if not label:
+        return hashlib.sha256(p.read_bytes()).hexdigest()
+    s = re.sub(r'(?<!\\)%.*', '', p.read_text(encoding='utf-8', errors='replace'))
+    at = s.find('\\label{%s}' % label)
+    if at < 0:
+        return None
+    # the innermost environment that holds the label
+    stack = []
+    for m in re.finditer(r'\\(begin|end)\{([A-Za-z*]+)\}', s):
+        if m.group(1) == 'begin':
+            stack.append((m.start(), m.group(2)))
+        elif stack and stack[-1][1] == m.group(2):
+            start, name = stack.pop()
+            if start < at < m.start() and name not in ('equation', 'align', 'enumerate', 'itemize', 'gather', 'equation*', 'align*'):
+                body, rest = s[start:m.end()], s[m.end():]
+                q = re.match(r'(?:(?!\\begin\{(?!proof)|\\(?:sub)*section).){0,1500}?\\begin\{proof\}.*?\\end\{proof\}', rest, re.S)
+                text = body + (q.group(0) if q else '')
+                return hashlib.sha256(' '.join(text.split()).encode()).hexdigest()
+    return None
+
+
+def state(rs):
+    """State of one item from its records, oldest first. A record counts for what its own targets were."""
+    if not rs:
+        return 'none'
+    last = max(rs, key=lambda r: r['when'])
+    if last['verdict'] == 'fail':
+        return 'failed'
+    if last['verdict'] in ('pass-with-changes', 'partial'):
+        return 'repair'
+    for t in last['targets']:
+        if t.get('sha256') and fingerprint(t['file'], t.get('label')) != t['sha256']:
+            return 'changed'
+    return 'verified'
+
+
+def grouped():
+    g = {}
+    for r in records():
+        g.setdefault(r['item'], []).append(r)
+    return g
+
+
+def problems(rs):
+    out, ids = [], set()
+    for n, r in enumerate(rs, 1):
+        w = r.get('id', 'line %d' % n)
+        out += ['%s: no %s' % (w, k) for k in NEED if k not in r]
+        if w in ids:
+            out.append('%s: used twice' % w)
+        ids.add(w)
+        if r.get('kind') not in KINDS:
+            out.append('%s: kind %s' % (w, r.get('kind')))
+        if r.get('verdict') not in VERDICTS:
+            out.append('%s: verdict %s' % (w, r.get('verdict')))
+        if not r.get('statements'):
+            out.append('%s: no statement of the verdict' % w)
+        if not isinstance(r.get('by'), dict) or not r['by'].get('model'):
+            out.append('%s: by whom (model) is missing; write "not recorded" if it is not known' % w)
+        try:
+            if not datetime.datetime.fromisoformat(r['when']).tzinfo:
+                out.append('%s: the time has no zone' % w)
+        except (KeyError, TypeError, ValueError):
+            out.append('%s: time %s' % (w, r.get('when')))
+        if re.search(r'/(Users|home)/|@[a-z]+\.[a-z]', json.dumps(r)):
+            out.append('%s: a home path or an address' % w)
+    return out
+
+
+def table():
+    g = grouped()
+    rows = {}
+    for item, rs in g.items():
+        rows.setdefault(state(rs), []).append((item, max(rs, key=lambda r: r['when']), len(rs)))
+    t = ['# What is verified', '', 'Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not here has no record.', '',
+         '| State | Items |', '|---|---:|'] + ['| %s | %d |' % (s, len(v)) for s, v in sorted(rows.items())] + ['']
+    for s, v in sorted(rows.items()):
+        t += ['## ' + s, '', '| Item | What | Kind | Last verified | By | Verdict | Records |', '|---|---|---|---|---|---|---:|']
+        for item, r, n in sorted(v, key=lambda x: x[0]):
+            t.append('| `%s` | %s | %s | %s | %s | %s | %d |' % (item, r['title'].replace('|', '/'), r['kind'], r['when'][:16].replace('T', ' '), r['by']['model'], r['verdict'], n))
+        t.append('')
+    (HERE / 'TABLE.md').write_text('\n'.join(t), encoding='utf-8')
+
+
+def main(a):
+    if not a or a[0] in ('-h', '--help'):
+        print(__doc__); return 0
+    cmd, a = a[0], a[1:]
+    if cmd in ('check', 'todo'):
+        g, bad = grouped(), 0
+        for i in a:
+            s = state(g.get(i, []))
+            bad += s != 'verified'
+            if cmd == 'todo':
+                if s != 'verified':
+                    print(i)
+            else:
+                r = max(g[i], key=lambda r: r['when']) if i in g else None
+                print('%-9s %s%s' % (s, i, '  (%s, %s, %s)' % (r['when'][:16], r['by']['model'], r['kind']) if r else ''))
+        return 1 if bad else 0
+    if cmd == 'list':
+        want = a[a.index('--state') + 1] if '--state' in a else None
+        text = a[a.index('--text') + 1].lower() if '--text' in a else ''
+        for i, rs in sorted(grouped().items()):
+            s = state(rs)
+            if (not want or s == want) and text in json.dumps(rs, ensure_ascii=False).lower():
+                print('%-9s %s  %s' % (s, i, rs[-1]['title']))
+        return 0
+    if cmd == 'show':
+        rs = grouped().get(a[0], [])
+        print(json.dumps(rs, indent=1, ensure_ascii=False)); print('state:', state(rs)); return 0
+    if cmd == 'fingerprint':
+        print(fingerprint(*a) or 'not found'); return 0
+    if cmd == 'add':
+        new = json.loads(sys.stdin.read() if a[0] == '-' else pathlib.Path(a[0]).read_text(encoding='utf-8'))
+        new, old = new if isinstance(new, list) else [new], records()
+        n = max([int(r['id'][2:]) for r in old] or [0])
+        for k, r in enumerate(new, 1):
+            r['id'] = 'V-%05d' % (n + k)
+            for t in r.get('targets', []):
+                if t.pop('now', False):
+                    t['sha256'] = fingerprint(t['file'], t.get('label'))
+                    if not t['sha256']:
+                        sys.exit('no such target: %s' % t)
+        p = problems(old + new)
+        if p:
+            sys.exit('nothing added:\n' + '\n'.join(p))
+        with BOOK.open('a', encoding='utf-8') as f:
+            for r in new:
+                f.write(json.dumps({'id': r['id'], **{k: v for k, v in r.items() if k != 'id'}}, ensure_ascii=False) + '\n')
+        table(); print('added', len(new)); return 0
+    if cmd == 'validate':
+        p = problems(records())
+        print('\n'.join(p) or 'ledger: %d records, %d items, all well formed' % (len(records()), len(grouped()))); return bool(p)
+    if cmd == 'table':
+        table(); return 0
+    print(__doc__); return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))

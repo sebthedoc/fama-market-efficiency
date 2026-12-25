@@ -25,6 +25,7 @@ altogether; whether absurd prices, which the public can see, arise so is open. N
   as far as we know). In the text, "documented" means observed in the cases named and "guess" means believed and
   not shown.
 - **Sources and check scripts:** [`how-wrong/`](how-wrong/).
+- **What is verified, when and by which AI:** [`verification/ledger/`](verification/ledger/), begun on 25 December 2026; older verifications are being added.
 
 Companion works. Six works go further into one question each, and a record keeps what the text had no room for.
 
