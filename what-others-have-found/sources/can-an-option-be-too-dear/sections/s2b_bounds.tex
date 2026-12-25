@@ -1,0 +1,32 @@
+\section{Comparisons that need no model}\label{sec:bounds}
+\subsection{Parity of puts and calls}
+Buy a call and sell a put with the same strike $K$ and date. Whatever the share price is on that date, you pay $K$ and end with the share. With no dividend and European options it follows that
+\[C-P=S-\frac{K}{R},\]
+where $C$ and $P$ are the premiums, $S$ the share price today and $K/R$ the cash needed today to have $K$ on the date. This is \emph{put and call parity}. Put differently, $C-P+K/R$ is the price of a share made out of options. If the share costs 100, the strike is 100, interest is nil, the call costs 8 and the put 10, the made share costs 98.
+
+Selling the real share short and buying the made one would gain 2. To sell a share one does not own, one must borrow it, and lenders charge a fee. A fee of 8 per cent a year is 2 per cent over a quarter, and the gap of 2 is then no gain at all. The general statement is that the real share may exceed the made one by the value of what its holder receives and the maker of the copy does not: dividends and lending fees.
+
+\subsection{What is found}
+For European options on the American S\&P~500 index parity holds very tightly. \citet{vanbinsbergen2022box} \sread{accepted version, data 2004--2018, introduction and the parity section read} use it in reverse, to read the interest rate out of option prices. Across strikes, on the afternoon Lehman Brothers failed, a straight line fits the differences of put and call prices with an $R^2$ of 0.9999998. The rate so found is on average about 0.4 percentage points a year above the yield of government bonds, which they explain as the extra value holders place on government bonds, not as an error in options.
+
+For single shares there are gaps, and they line up with the cost of borrowing. Table~\ref{tab:parity} sets out four studies.
+\begin{table}[h]\footnotesize\centering
+\caption{Parity of puts and calls on single shares}\label{tab:parity}
+\begin{tabular}{L{3.3cm}L{7.3cm}L{2.2cm}}
+\toprule
+Study & Finding & Read\\
+\midrule
+\citet{ofek2004} & Gaps lie on the side that short selling limits would produce, grow with the cost of borrowing, remain after trading and borrowing costs, and predict later share returns. With both costs counted, the share still costs more than its options allow in 14 per cent of the observations on shares that cost extra to borrow, against 8 on other shares (July 1999 to November 2001) & working paper of December 2002, abstract and passages\\
+\citet{battalio2006} & At the height of the internet bubble, with prices timed within the day, almost no evidence that the made share differed from the real one; the public could sell short cheaply through options & abstract\\
+\citet{muravyev2022sf} & The lending fee implied by option prices equals on average the fee later charged; so dealers ask no extra pay for the risk that the fee changes & August 2016 draft, introduction\\
+\citet{muravyev2022why} & About two thirds of the power of option prices to predict share returns goes away once returns are reduced by the borrowing fee & abstract\\
+\bottomrule
+\end{tabular}
+\end{table}
+The first two point different ways for the internet years. The second uses prices timed within the day, the first quotes from the end of the day. Of the second we have only the abstract, so we cannot weigh one against the other. The fee itself is usually small. In the data of \citet{muravyev2022sf} the middle lending fee is under 0.4 per cent and one observation in a hundred (a share on a day) costs 19 per cent or more. So a large gap is the mark of a share that is hard to borrow, and a buyer of puts on such a share pays the fee inside the premium. Whether the \emph{share} is then too dear is a different question, taken up in the reviews of absurd prices and of limits on selling.
+
+\subsection{Errors of holders, not of prices}
+Other bounds concern when an American option should be used early. A call on a share that pays no dividend should never be used before its last day if trading is free \citep{merton1973option}, because selling it or holding it is worth more. Holders do use such calls early, 1.8 billion contracts in 2003--2010, and \citet{jensenpedersen2016} \sread{published, introduction and theory read} show that this is often sensible: with borrowing fees, trading costs or scarce money, using the call can beat selling it. Their model explains up to 98 per cent of early use by dealers and 67 per cent by customers. The opposite failure is plainly costly. A put deep enough below water should be used early to get the strike and earn interest on it. Between 1996 and September 2008 holders left more than 3.96 million such puts unused, over 3.7 per cent of all puts outstanding, and lost 1.9 billion dollars of interest, which went to dealers and trading firms \citep{barracloughwhaley2012} \sread{abstract}.
+
+\subsection{How firm}
+The pattern is firm: on large indices the bounds hold almost exactly, and on single shares the gaps that survive go with borrowing costs. It rests for single shares mostly on abstracts and passages of two drafts here, and on American data. A gap of this kind says that one of two prices is wrong for someone who could trade both freely. It does not say which, and it says nothing about options whose two sides move together: if puts and calls are both too dear by the same amount, parity holds.

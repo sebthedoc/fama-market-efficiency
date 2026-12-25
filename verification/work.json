@@ -1,0 +1,19 @@
+{
+ "note": "since: counted by program at each edition from the session logs of one computer, a lower bound. before: up to edition v40.1, as published then.",
+ "before": {
+  "runs": 15425,
+  "tokens": "about 15.3 billion",
+  "lean_lines": 72953
+ },
+ "since": "2026-12-24T07:40:45+00:00",
+ "until": "2026-12-25T12:41:05+00:00",
+ "sessions": 273,
+ "runs": 3616,
+ "tokens": 6603574377,
+ "tokens_by_kind": {
+  "input": 65362,
+  "cache_write": 268042292,
+  "cache_read": 6286991269,
+  "output": 48475454
+ }
+}

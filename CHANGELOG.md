@@ -2,6 +2,42 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v49.0, 25 December 2026
+
+Edition v49.0 has four new reviews, one extended and four corrected on the shelf *What others have found*. The shelf now holds fourteen reviews, 344 pages in all. They hold no new results of ours. In our own works only title pages, file names and the number of reviews changed.
+
+New, in `what-others-have-found/`:
+
+- *What is a coin worth?* (17 pages) asks what could give a crypto coin a value, what moves its price, where a value is known from outside, who trades and who pushes prices, and whether one can tell a wrong level; for large coins it finds that the answer depends on what one is willing to assume.
+- *What is a barrel worth?* (18 pages) asks what sets the price of a good that can be stored and used, what a futures price holds, whether index money pushed prices up, and what is known of silver in 1980, oil below zero in 2020 and nickel in 2022.
+- *Can an option be too dear?* (14 pages) holds option prices against other prices, against what the options later paid and against what they should cost, and says what is known of the reasons.
+- *Do bettors get the odds right?* (14 pages) holds the odds in betting and event markets against what happened, says where they are wrong in a steady direction, who loses and what keeps the error there, and draws a narrow lesson for shares.
+
+Extended, in `what-others-have-found/`:
+
+- *Pay for risk, or a mistake?* (41 pages, was 23) now sets out the main models in which nothing is wrong with the price, one of them worked through in numbers, puts the published tests for and against them side by side, and goes much further into tastes, pay for ease of selling and safety, and value that depends on the price.
+
+Corrected:
+
+- *Prices that move without a reason*: the review now says what West's test of excess movement takes together (correct prices, a constant required return, no bubble) and what his rough check of a return that varies can and cannot show. Two sources that were cited but missing from its list are now there.
+- *Absurd prices*: two sources that were cited but missing from its list are now there.
+- *Whose money corrects a price?*: two articles that had been read in part or whole in a draft were looked up in print. The statement on the returns of known patterns now says that they are measured beyond comparable shares, that very small and very cheap shares are left out, and that the fee is per year.
+- *Markets side by side*: one sentence and one table row on index money and the price of oil were added, with their source.
+- *Pay for risk, or a mistake?*: its abstract said that prices move far more than later payments justify. It now says that this holds if the return people ask for never changed.
+- The first page of the shelf, the README, `llms.txt` and the site page said that four works were still missing from the lists of sources. All lists are complete now, and the build checks it.
+- The same pages said that in each review at least three sources were read whole or in their main text. With the new reviews the number that holds for all is two.
+- The front page, `llms.txt` and the page on method said that long runs in `verification/generators/v400_fc_bifurcation/` were still being repeated. The repeat is finished, and the paragraph, now in `verification/README.md`, says what came out.
+
+New names and a shorter front page:
+
+- The PDFs have no version in their names any more. The edition is the number of the whole package, and each title page says in which edition its text last changed, except those of the book and its nine parts, which still name `v41.0`. The release notes stand in `release-notes/`, and `release-notes/README.md` has a table of old and new names.
+- Links in older editions to PDFs on the main branch lead nowhere after the change. The archived editions keep their files, and the table gives the new names.
+- The front page is short. What stood there is now in the README of the folder it belongs to. Its figures, and those on the first page of the site and on the page on method, are computed by a program, and `make verify-docs` fails if one is out of date.
+- The front page and the site no longer give a number of agent-hours, because the number for the work up to `v40.1` cannot be computed again. Runs and tokens are given instead.
+
+What has been read and when, and, where it was recorded, by which AI, is in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger).
+
 ## v48.0, 25 December 2026
 
 Edition v48.0 has two reviews extended on the shelf *What others have found*, and one sentence about the shelf corrected. The shelf still holds ten reviews, 263 pages in all. They hold no new results of ours. The book and our own works are as in v47.0.

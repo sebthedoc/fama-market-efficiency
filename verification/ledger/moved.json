@@ -1,0 +1,256 @@
+{
+ "files": {
+  "monograph/the-price-of-being-right-v41.0.pdf": "monograph/the-theory-as-one-book.pdf",
+  "docs/the-price-of-being-right-v41.0.pdf": "docs/the-theory-as-one-book.pdf",
+  "monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf": "monograph/core-text/the-core-text.pdf",
+  "monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf": "monograph/new-results/the-new-results.pdf",
+  "how-wrong/how-wrong-can-a-price-be-v42.0.pdf": "how-wrong/how-wrong-can-a-price-be.pdf",
+  "how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf": "how-wrong/how-wrong-can-a-price-be-appendices.pdf",
+  "RELEASE_TITLE.txt": "release-notes/RELEASE_TITLE.txt",
+  "release-assets.txt": "release-notes/release-assets.txt",
+  "monograph/parts/the-price-of-being-right-v41.0-part1.pdf": "monograph/parts/the-theory-part-1-the-four-laws.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part2.pdf": "monograph/parts/the-theory-part-2-strategic-trade.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part3.pdf": "monograph/parts/the-theory-part-3-a-market-that-pays-all-its-bills.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part4.pdf": "monograph/parts/the-theory-part-4-contracts-for-trading-capacity.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part5.pdf": "monograph/parts/the-theory-part-5-the-cost-of-trading.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part6.pdf": "monograph/parts/the-theory-part-6-news-that-jumps.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part7.pdf": "monograph/parts/the-theory-part-7-the-watched-agent.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part8.pdf": "monograph/parts/the-theory-part-8-audits-and-penalties.pdf",
+  "monograph/parts/the-price-of-being-right-v41.0-part9.pdf": "monograph/parts/the-theory-part-9-measurement.pdf",
+  "how-wrong/a-billion-investors-v42.0.pdf": "how-wrong/a-billion-investors.pdf",
+  "how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf": "how-wrong/hard-to-beat-and-still-wrong.pdf",
+  "how-wrong/when-correction-stops-v42.0.pdf": "how-wrong/when-correction-stops.pdf",
+  "how-wrong/what-helps-v42.0.pdf": "how-wrong/what-helps.pdf",
+  "how-wrong/who-wins-v42.0.pdf": "how-wrong/who-wins.pdf",
+  "how-wrong/when-the-terms-change-v42.0.pdf": "how-wrong/when-the-terms-change.pdf",
+  "how-wrong/how-long-can-a-mistake-last-v43.0.pdf": "how-wrong/how-long-can-a-mistake-last.pdf",
+  "how-wrong/results-kept-from-the-workshop-v43.0.pdf": "how-wrong/results-kept-from-the-workshop.pdf",
+  "how-wrong/the-record-v42.0.pdf": "how-wrong/the-record.pdf",
+  "what-others-have-found/pay-for-risk-or-a-mistake-v44.0.pdf": "what-others-have-found/pay-for-risk-or-a-mistake.pdf",
+  "what-others-have-found/how-investors-err-v44.0.pdf": "what-others-have-found/how-investors-err.pdf",
+  "what-others-have-found/how-a-story-moves-a-price-v44.0.pdf": "what-others-have-found/how-a-story-moves-a-price.pdf",
+  "what-others-have-found/what-trading-does-to-a-price-v44.0.pdf": "what-others-have-found/what-trading-does-to-a-price.pdf",
+  "what-others-have-found/the-same-thing-at-two-prices-v44.0.pdf": "what-others-have-found/the-same-thing-at-two-prices.pdf",
+  "what-others-have-found/absurd-prices-v44.0.pdf": "what-others-have-found/absurd-prices.pdf",
+  "what-others-have-found/prices-that-move-without-a-reason-v44.0.pdf": "what-others-have-found/prices-that-move-without-a-reason.pdf",
+  "what-others-have-found/whose-money-corrects-a-price-v45.0.pdf": "what-others-have-found/whose-money-corrects-a-price.pdf",
+  "what-others-have-found/markets-side-by-side-v45.0.pdf": "what-others-have-found/markets-side-by-side.pdf",
+  "what-others-have-found/do-markets-learn-v45.0.pdf": "what-others-have-found/do-markets-learn.pdf"
+ },
+ "folders": [
+  [
+   "RELEASE_NOTES_",
+   "release-notes/RELEASE_NOTES_"
+  ]
+ ],
+ "changed by the move alone": {
+  "how-wrong/ch12_where.tex": [
+   [
+    "\\expandafter\\def\\csname wp@one\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/a-billion-investors.pdf}{\\nolinkurl{how-wrong/a-billion-investors.pdf}}.}",
+    "\\expandafter\\def\\csname wp@one\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/a-billion-investors-v42.0.pdf}{\\nolinkurl{how-wrong/a-billion-investors-v42.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@two\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/hard-to-beat-and-still-wrong.pdf}{\\nolinkurl{how-wrong/hard-to-beat-and-still-wrong.pdf}}.}",
+    "\\expandafter\\def\\csname wp@two\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf}{\\nolinkurl{how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@three\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/when-correction-stops.pdf}{\\nolinkurl{how-wrong/when-correction-stops.pdf}}.}",
+    "\\expandafter\\def\\csname wp@three\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/when-correction-stops-v42.0.pdf}{\\nolinkurl{how-wrong/when-correction-stops-v42.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@four\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/what-helps.pdf}{\\nolinkurl{how-wrong/what-helps.pdf}}.}",
+    "\\expandafter\\def\\csname wp@four\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/what-helps-v42.0.pdf}{\\nolinkurl{how-wrong/what-helps-v42.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@five\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/who-wins.pdf}{\\nolinkurl{how-wrong/who-wins.pdf}}.}",
+    "\\expandafter\\def\\csname wp@five\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/who-wins-v42.0.pdf}{\\nolinkurl{how-wrong/who-wins-v42.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@record\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/the-record.pdf}{\\nolinkurl{how-wrong/the-record.pdf}}.}",
+    "\\expandafter\\def\\csname wp@record\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/the-record-v42.0.pdf}{\\nolinkurl{how-wrong/the-record-v42.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@seven\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/how-long-can-a-mistake-last.pdf}{\\nolinkurl{how-wrong/how-long-can-a-mistake-last.pdf}}.}",
+    "\\expandafter\\def\\csname wp@seven\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/how-long-can-a-mistake-last-v43.0.pdf}{\\nolinkurl{how-wrong/how-long-can-a-mistake-last-v43.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@eight\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/results-kept-from-the-workshop.pdf}{\\nolinkurl{how-wrong/results-kept-from-the-workshop.pdf}}.}",
+    "\\expandafter\\def\\csname wp@eight\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/results-kept-from-the-workshop-v43.0.pdf}{\\nolinkurl{how-wrong/results-kept-from-the-workshop-v43.0.pdf}}.}"
+   ],
+   [
+    "\\expandafter\\def\\csname wp@six\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/when-the-terms-change.pdf}{\\nolinkurl{how-wrong/when-the-terms-change.pdf}}.}",
+    "\\expandafter\\def\\csname wp@six\\endcsname{\\newline File \\href{https://github.com/sebthedoc/the-price-of-being-right/blob/main/how-wrong/when-the-terms-change-v42.0.pdf}{\\nolinkurl{how-wrong/when-the-terms-change-v42.0.pdf}}.}"
+   ],
+   [
+    "On a shelf of their own, \\emph{What others have found}, stand fourteen reviews of published work. They hold no new results of ours. The first page of the shelf leads from 32 questions to the review and the section that answer them: \\href{https://github.com/sebthedoc/the-price-of-being-right/tree/main/what-others-have-found}{\\nolinkurl{what-others-have-found}}.",
+    "On a shelf of their own, \\emph{What others have found}, stand ten reviews of published work. They hold no new results of ours. The first page of the shelf leads from 28 questions to the review and the section that answer them: \\href{https://github.com/sebthedoc/the-price-of-being-right/tree/main/what-others-have-found}{\\nolinkurl{what-others-have-found}}."
+   ]
+  ],
+  "how-wrong/crystal.tex": [
+   [
+    "\\input{works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v42.0, corrected in v42.1, v42.2, v43.0, v44.0, v45.0 and v46.0, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/appendix_main.tex": [
+   [
+    "\\input{works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v42.2}",
+    "\\date{Edition v42.0, corrected in v42.1 and v42.2, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w0-record/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v44.0}",
+    "\\date{Edition v42.0, corrected in v42.1, v42.2, v43.0 and v44.0, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w1-crowd/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v45.0}",
+    "\\date{Edition v42.0, corrected in v42.1, v42.2, v43.0, v44.0 and v45.0, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w2-parts/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v43.0}",
+    "\\date{Edition v42.0, corrected in v42.1, v42.2 and v43.0, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w3-stops/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v44.0}",
+    "\\date{Edition v42.0, corrected in v42.1, v43.0 and v44.0, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w4-helps/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v42.2}",
+    "\\date{Edition v42.0, corrected in v42.1 and v42.2, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w5-winners/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v44.0}",
+    "\\date{Edition v42.0, corrected in v42.1, v43.0 and v44.0, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w6-terms/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v42.1}",
+    "\\date{Edition v42.0, corrected in v42.1, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w7-visible/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v43.0}",
+    "\\date{Edition v43.0, 25 December 2026}"
+   ]
+  ],
+  "how-wrong/works/w8-kept/main.tex": [
+   [
+    "\\input{../common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v44.0}",
+    "\\date{Edition v43.0, corrected in v44.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/absurd-prices/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v44.0, extended in v48.0 and corrected in v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/can-an-option-be-too-dear/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/do-bettors-get-the-odds-right/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/do-markets-learn/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v45.0}",
+    "\\date{Edition v45.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/how-a-story-moves-a-price/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v44.0}",
+    "\\date{Edition v44.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/how-investors-err/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v47.0}",
+    "\\date{Edition v44.0, corrected in v46.0 and extended in v47.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/markets-side-by-side/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v45.0, extended in v46.0 and v48.0 and corrected in v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/pay-for-risk-or-a-mistake/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v44.0, extended in v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/prices-that-move-without-a-reason/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v44.0, corrected in v46.0 and v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/the-same-thing-at-two-prices/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v46.0}",
+    "\\date{Edition v44.0, corrected in v46.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/what-is-a-barrel-worth/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/what-is-a-coin-worth/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v49.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/what-trading-does-to-a-price/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v44.0}",
+    "\\date{Edition v44.0, 25 December 2026}"
+   ]
+  ],
+  "what-others-have-found/sources/whose-money-corrects-a-price/main.tex": [
+   [
+    "\\input{../../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v49.0}",
+    "\\date{Edition v45.0, extended in v46.0 and v47.0 and corrected in v49.0, 25 December 2026}"
+   ]
+  ],
+  "monograph/core-text/core-text-full.tex": [
+   [
+    "\\input{../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v46.0\\\\[2pt]\\normalsize The core text of \\emph{The Price of Being Right}}",
+    "\\date{December 2026\\\\[2pt]\\normalsize Edition v41.2 of \\emph{The Price of Being Right}, corrected in v42.0, v42.1, v42.2, v43.0 and v46.0: the core text}"
+   ]
+  ],
+  "monograph/new-results/new-results.tex": [
+   [
+    "new results after v41.0}",
+    "new results after v41.0\\\\[4pt]\\large Edition v41.2, corrected in v42.0, v42.1, v42.2 and v43.0}"
+   ],
+   [
+    "\\input{../../how-wrong/works/common/edition}\\date{Edition \\TheEdition{} of \\TheDate; text last changed in v43.0}",
+    "\\date{December 2026}"
+   ]
+  ]
+ }
+}

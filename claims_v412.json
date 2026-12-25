@@ -2,8 +2,8 @@
  "edition": "v41.2",
  "date": "2026-12-24",
  "documents": {
-  "core": "monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf",
-  "new": "monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf"
+  "core": "monograph/core-text/the-core-text.pdf",
+  "new": "monograph/new-results/the-new-results.pdf"
  },
  "scope": "Numbered statements of the core text with its proof files and of the new results. The book's statements are in claims_v410.json. A statement of the core text proved elsewhere says there where the proof is.",
  "evidence_classes": {

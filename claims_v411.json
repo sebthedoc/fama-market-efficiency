@@ -1,7 +1,7 @@
 {
  "edition": "v41.1",
  "date": "2026-12-24",
- "document": "monograph/new-results/the-price-of-being-right-v41.1-new-results.pdf",
+ "document": "monograph/new-results/the-new-results.pdf",
  "scope": "Numbered statements of the new results after v41.0. The book's statements are in claims_v410.json.",
  "evidence_classes": {
   "proved": "proof in the document, checked by an AI reader that had not written it; not human peer review and not checked in Lean",

@@ -8,8 +8,8 @@ theorems, propositions, lemmas and corollaries have a proof. Run it again after 
 import json, pathlib, re
 here = pathlib.Path(__file__).resolve().parent
 num = dict(((m[1], m[2]), m[3]) for m in re.finditer(r'lab@(W\d)@([^\\]+)\\endcsname\{([^}]*)\}', (here / 'common/labels.tex').read_text()))
-WORKS = [('W7', 'w7-visible', 'How long can a mistake last that everybody sees?', 'how-long-can-a-mistake-last-v43.0.pdf'),
-         ('W8', 'w8-kept', 'Results kept from the workshop', 'results-kept-from-the-workshop-v43.0.pdf')]
+WORKS = [('W7', 'w7-visible', 'How long can a mistake last that everybody sees?', 'how-long-can-a-mistake-last.pdf'),
+         ('W8', 'w8-kept', 'Results kept from the workshop', 'results-kept-from-the-workshop.pdf')]
 KIND = dict(theorem='theorem', proposition='proposition', lemma='lemma', corollary='corollary', definition='definition', note='remark', numres='computed result')
 MARK = {'proved': 'proved', 'derived': 'derived, convergence not proved', 'computed': 'computed', 'argued': 'argued'}
 recs = []

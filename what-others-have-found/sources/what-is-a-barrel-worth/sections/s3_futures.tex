@@ -1,0 +1,40 @@
+\section{What is in a futures price?}
+\label{sec:futures}
+
+\subsection{Two parts}
+A grain farmer wants to fix a price before the harvest and sells futures. Suppose everyone expects the price at harvest to be 100. If few others want to buy, the farmer may have to sell at 95. A buyer who pays 95 gains 5 on average and bears the risk that the price turns out at 80. In short,
+\[ F = E[S] - \pi , \]
+where $F$ is the futures price today, $E[S]$ the price expected on the delivery day and $\pi$ the \emph{risk premium}: what the seller gives up to be rid of the risk. If $\pi=0$, the futures price is the market's forecast. If $\pi>0$, the futures price lies below the forecast. This is the idea of \emph{normal backwardation}, from Keynes and Hicks. Note the difference from the last section: that was about a futures price below \emph{today's} price, this is about a futures price below the \emph{expected later} price. The two can differ in sign.
+
+\subsection{Is it a forecast?}
+Not a good one, for oil. \citet{alquistkilian2013} compare futures prices with the simplest forecast there is, that the price will stay where it is. At horizons up to a year they find no reliable gain from futures (at twelve months a small one that is sensitive to the sample), and at the multi-year horizons that officials like to quote, futures do clearly worse. \citet{chinncoibion2014} cover energy, farm goods and metals from 1990 to 2012. Energy and farm futures are roughly unbiased; futures for gold, silver and base metals are biased and predict poorly. The predictive content of commodity futures fell from the early 2000s.
+
+A forecast that is no better than ``no change'' is not by itself a wrong price. Commodity prices move so much that any forecast has large errors.
+
+\subsection{Is there a premium, and how large?}
+\citet{bhardwajetal2019} collect 230 futures contracts from 1871 to 2018, including many that later stopped trading. On average futures were set about 5 per cent a year below the later spot price; an equal-weighted basket earned 5.2 per cent a year above the interest rate. The average hides a wide spread: 58 per cent of the contracts earned a positive premium over their life, and the median compound premium was 1.5 per cent. If every contract counts once, however short its life, the average is 2.3 per cent and cannot be told from zero. Contracts that lived less than two years pull it down: they lost 8 per cent a year on average, though about half of them gained. Averaged over all monthly returns of all contracts, the premium was 6.2 per cent up to 1959 and 4.3 per cent from 1960. The authors' test calls the fall reliable; they do not report such a test for the basket. The authors work at a firm that invests in commodity futures.
+
+The premium is not constant. \citet{hamiltonwu2014} find, for oil, that holding the long side paid a significant premium from 1990 to 2004. From 2005 to mid-2011 the premium was smaller, no longer significant, and often negative when later contracts were dearer than near ones. They suggest that index buyers took over the role that compensated speculators had played; this is their reading. The data overwhelmingly reject their baseline model in both periods, by the authors' own account; a looser version, in which the numbers may differ between the weeks of a month, passes their test.
+
+\subsection{Whose risk is paid for?}
+If $\pi$ is a payment to speculators for taking over producers' risk, it should be larger when producers want more cover or speculators can carry less. \citet{alr2013} find this in oil and gas from 1979 to 2010: when oil and gas producers come closer to default, and so hedge more, the expected return on the next quarter's futures rises (by about 4 percentage points for a rise of one standard deviation in default risk, when the futures themselves typically move 20 per cent in a quarter), more so when the securities dealers who finance speculators are shrinking. The same pressure lowers today's spot price, since producers who cannot hedge cheaply hold less stock.
+
+\citet{krt2020} add that positions change for a second reason. In 26 US commodity futures from 1994 to 2014, speculators chase recent price moves and producers trade against them. In the week after producers buy heavily, the futures tend to rise: speculators pay for trading in a hurry. Once these quick swings are averaged out (using a year's mean of the producers' net selling), the slow part predicts a positive premium, as Keynes's idea says. Without the separation, the two effects cancel and the net selling of producers seems to predict nothing. This explains why many earlier tests found no link, including \citet{gorton2013}, who find that traders' positions do not predict premiums.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{L{3.3cm}L{3.4cm}L{6.6cm}}
+\toprule
+Study & Markets, years & What is found\\
+\midrule
+\citet{bhardwajetal2019} & 230 futures, 1871--2018 & average premium about 5 per cent a year; many single contracts negative\\
+\citet{gorton2013} & 31 futures, 1971--2010 & premium higher when stocks are low; traders' positions do not predict it\\
+\citet{hamiltonwu2014} & crude oil, 1990--2011 & premium on buying fell and often turned negative after 2004\\
+\citet{alr2013} & oil and gas, 1979--2010 & premium rises with producers' need to hedge\\
+\citet{krt2020} & 26 futures, 1994--2014 & slow hedging raises the premium; hurried speculation pays in the other direction\\
+\bottomrule
+\end{tabular}
+\caption{What studies find about the premium in commodity futures.}
+\end{table}
+
+\subsection{How firm, and what is open}
+That a premium has existed on average over long periods in a broad basket is reasonably well supported. Its size for a single commodity is poorly known, because prices swing so much that decades of data leave wide error bands. Who causes it is less settled: hedging demand, stocks, the capital of speculators and hurried trading each have support, in different samples. \citet{chengxiong2014} also point out that in four US farm markets producers trade far more than changes in their output would call for, so calling all their trading ``hedging'' is a convention.

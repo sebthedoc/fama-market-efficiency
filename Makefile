@@ -15,7 +15,7 @@ help:
 	@echo "  make verify-lean       lean-scan + lake exe cache get + lake build (5 to 15 min cold)"
 	@echo "  make verify-certs      Tractable interval certificates (~12 to 16 min; excludes 800-tile Cert 5.25)"
 	@echo "  make verify-mr-radii   Macroscopic uniqueness radii, 3 worker processes (~6 min)"
-	@echo "  make verify-docs       Check docs/*.html relative links and local-path hygiene (< 1 s)"
+	@echo "  make verify-docs       Check links, local paths and the figures of the front page (a few seconds)"
 	@echo "  make filters           Compile the C filters that some programs load (winfilt.c needs macOS)"
 	@echo "  make verify-all        Run verify-fast, verify-docs, and verify-lean"
 	@echo "  make verify-g1         Gap certificate (G1) violation, interval arithmetic (~5 min)"
@@ -55,6 +55,7 @@ verify-mr-radii:
 
 verify-docs:
 	$(PYTHON) verification/check_docs.py
+	$(PYTHON) verification/readme_figures.py --check
 
 # The shared libraries are not shipped. Each is built next to the program that loads it.
 GEN = verification/generators

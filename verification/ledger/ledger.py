@@ -54,14 +54,42 @@ def records():
 
 
 @functools.lru_cache(None)
-def fingerprint(path, label=None, repo=None):
+def moved(kind):
+    f = HERE / 'moved.json'
+    return json.loads(f.read_text(encoding='utf-8')).get(kind, {}) if f.exists() else {}
+
+
+def place(path):
+    """Where a file named in a record is now. Old records keep the paths of their time; moved.json has the table old -> new."""
+    if (ROOT / path).is_file():
+        return path
+    if path in moved('files'):
+        return moved('files')[path]
+    for a, b in moved('folders'):
+        if path.startswith(a):
+            return b + path[len(a):]
+    return path
+
+
+def before_move(path, text):
+    """The text as it was before v49.0 moved it: printed paths, input lines and title pages are put back, and nothing else."""
+    for now, then in moved('changed by the move alone').get(path, []):
+        text = text.replace(now, then)
+    return text
+
+
+@functools.lru_cache(None)
+def fingerprint(path, label=None, repo=None, old=False):
     """SHA-256 of a file, or of the statement with this label and the proof that follows it, spaces evened out."""
-    p = (pathlib.Path(WORK) if repo == 'working' else ROOT) / path
+    now = path if repo == 'working' else place(path)
+    p = (pathlib.Path(WORK) if repo == 'working' else ROOT) / now
     if not p.is_file():
         return None
     if not label:
-        return hashlib.sha256(p.read_bytes()).hexdigest()
-    s = re.sub(r'(?<!\\)%.*', '', p.read_text(encoding='utf-8', errors='replace'))
+        b = p.read_bytes()
+        return hashlib.sha256(before_move(now, b.decode('utf-8')).encode('utf-8') if old else b).hexdigest()
+    s = p.read_text(encoding='utf-8', errors='replace')
+    s = re.sub(r'(?<!\\)%.*', '', before_move(now, s) if old else s)
     at = s.find('\\label{%s}' % label)
     if at < 0:
         return None
@@ -91,7 +119,9 @@ def one_state(last):
     for t in last['targets']:
         if t.get('repo') == 'working' and not WORK:
             continue   # cannot be compared from here
-        if t.get('sha256') and fingerprint(t['file'], t.get('label'), t.get('repo')) != t['sha256']:
+        a = (t['file'], t.get('label'), t.get('repo'))
+        if t.get('sha256') and fingerprint(*a) != t['sha256'] and not (
+                place(t['file']) in moved('changed by the move alone') and fingerprint(*a, old=True) == t['sha256']):
             return 'changed'
     return 'verified'
 

@@ -37,17 +37,17 @@ agents on a custom orchestration harness. Research leads coordinated sub-swarms 
 counterexamples, ran high-precision numerics, formalized results in Lean 4, surveyed the literature and refereed one another.
 Agent refereeing is not human peer review.</p>
 <p>Models used included Astra 6.2, Astra 6.3, Carbon and Fable 5.2, together with smaller models across the Gemini, Claude and
-Codex families. The work up to edition v40.1 took about 34,900 parallel agent-hours; the figure for v41.0 is not counted
-here.</p>
-<p>Verification: proofs in prose, about 76,000 lines of Lean 4 for algebraic and finite-state cores, interval certificates,
+Codex families. The work up to edition v40.1 took <!--n:runs_before-->15,425<!--/n--> agent runs and about <!--n:tokens_before-->15.3 billion<!--/n--> tokens. Since then, up to <!--n:work_until-->25 December 2026<!--/n-->, it took <!--n:runs_since-->3,616<!--/n--> runs and about <!--n:tokens_since-->6.6 billion<!--/n--> tokens,
+counted by program from the logs of one computer, so this is a lower bound.</p>
+<p>Verification: proofs in prose, <!--n:lean_lines-->75,918<!--/n--> lines of Lean 4 in <!--n:lean_files-->136<!--/n--> modules for algebraic and finite-state cores, interval certificates,
 and programs under <code>verification/</code>. Empirical raw data and extraction pipelines are not distributed.</p>
-<p>Long runs of the compiled programs in <code>verification/generators/v400_fc_bifurcation/</code>, repeated on a second machine (macOS): <code>bracket.py</code>, <code>bracket2.py</code> and <code>confirm.py</code> ran to the end and reproduce the saved output, <code>bracket2.py</code> up to the order of the lines. The repeat of <code>optimise.py</code> and of the programs after it was still running at the time of release.</p>
+<p>Long runs of the compiled programs in <code>verification/generators/v400_fc_bifurcation/</code>, repeated on other machines (macOS): <code>bracket.py</code>, <code>bracket2.py</code>, <code>confirm.py</code>, <code>optimise.py</code>, <code>refine.py</code> and <code>summarise.py</code> ran to the end and reproduce the saved output, apart from run times, the order of lines in <code>bracket2.py</code>, <code>confirm.py</code> and <code>optimise.py</code>, and differences in the last digits of a floating-point number in four lines of <code>optimise.py</code> (relative size below 1e-15).</p>
 <p>No evaluation of v41.0 is claimed, and no independent human referee has examined any statement. Report errors and counterexamples through
 <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub Issues</a>.</p>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v48.0, 25 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition <!--n:edition-->v49.0<!--/n-->, <!--n:date-->25 December 2026<!--/n-->. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>
