@@ -1,0 +1,220 @@
+\section{How a price becomes absurd}\label{cr:sec:births}
+
+The sections above took the shared mistake as given. Where does a large one come from? And can a price be absurd without any shared mistake?
+
+We call a price \emph{absurd} if it is at least twice, or at most half, of every estimate that a careful person could defend from what is public. So an absurd price is a visible error, and a large one. If a careful person can defend the price it is \emph{disputed}, however high it stands. The factor of two is a convention, and an old one: \citet{black1986} was willing to call a market efficient if prices are within a factor of two of the value nearly all the time. In this section a \emph{gap} between two things is the difference between their prices, and not the expected error $\Gap$ of Section~\ref{cr:sec:money}.
+
+Five causes are known. None of them is our discovery. The first is that mistakes are alike, and Theorem~\ref{cr:thm:comp} is its model. For each of the other four we give a small model that can be worked through by hand, with its proof, and the best cases that we know. The small theorems in this section are a few lines of standard mathematics, and we do not present any of them as new. Two are in print almost exactly, and for each we name the nearest work that we found. Table~\ref{cr:tab:five} at the end puts the five side by side. The cases are told in full in \Door.
+
+\subsection{Mistakes that are alike: two cases}\label{cr:sec:alikecases}
+
+\emph{Two crowds and one thing.} From the early 1990s several dozen Chinese firms had two kinds of share with the same rights. A shares could be held only by people in China, and B shares, until 2001, only by foreigners. If mistakes were private matters, the two prices would have been close. The A shares were 300 per cent dearer in April 1993 and about 800 per cent dearer in March 1999, and 422 per cent on average over the years \citep{mei2009}. One reading, ours, is that two crowds, each with a shared view of its own, made two prices for one thing. There is a sober reading as well. People in China had few other places for their savings. If they were content with about 4 percentage points a year less than foreigners, that alone could account for the general level of the gap \citep{fernaldrogers1998}, and nobody need be mistaken for that. The case shows that two separate crowds can hold two prices far apart for years. It does not show how much of the gap was a mistake.
+
+\emph{A wave in the twins.} Royal Dutch and Shell shared one business in a fixed proportion, and so did the two halves of Unilever. The gap in the first pair ran from $-36$ to $+20$ per cent between 1980 and 2002, and its correlation with the gap in the second was 0.86 \citep{dejong2009}. An oil company and a maker of soap were mispriced at the same time in the same direction. Those are not separate errors, which could cancel. The gap between the twins never reached our factor of two. They are here because they show one push in two unrelated pairs.
+
+\subsection{The price is the teacher}\label{cr:sec:teacher}
+
+\emph{The idea.} When a price rises, others may know more than I do. Or I see that a neighbour has gained. If enough people reason in this way, the price itself makes their mistakes alike, and no common school or newspaper is needed. \citet[pp.~37--38]{fama1965a} already described how the views of opinion leaders could spread and give rise to `bubbles'.
+
+\emph{An example.} Somebody pushes a price up by 10 per cent. Followers see the rise, and buy enough to add half of it again; that new rise brings half of itself, and so on. In the end the push has become 20 per cent. If followers add 0.8 of each rise, it becomes 50, and with 0.9 it becomes 100. Between 0.8 and 0.9 people look only slightly keener, and the result is twice as large.
+
+Now put in time, and somebody who pushes back. Let $g_t$ be the visible error in month $t$, in per cent. Each month followers add $b$ times the last rise, and correctors, or the ebb of the wave, take back the share $\kappa$ of the error:
+\begin{equation}\label{cr:eq:follow}
+ g_{t+1}=g_t+b\,(g_t-g_{t-1})-\kappa\,g_t,\qquad g_0=0,\quad g_1=x .
+\end{equation}
+
+\begin{theorem}[followers]\label{cr:thm:follow}
+Let $x\ne0$ and $b\ge0$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Without a pull ($\kappa=0$) the error tends to $x/(1-b)$ if $b<1$, and grows without bound if $b\ge1$.
+\item With a pull, $0<\kappa\le1$, the error dies out if and only if $b<1$. If $b>1$ it is unbounded. If $b=1$ it swings for ever. So the border does not depend on how strong the pull is.
+\item Money that answers to the \emph{rise} moves the border: if some people sell $c$ times each rise, $b$ is replaced by $b-c$. With a pull, the error then dies out if and only if $-(1-\kappa/2)<b-c<1$. So sellers who answer too strongly make the price swing as well.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) The rises are $x,bx,b^2x,\dots$; add them. (b) The solution is $g_t=x(z_1^t-z_2^t)/(z_1-z_2)$, where $z_1,z_2$ are the roots of $\pi(z)=z^2-(1+b-\kappa)z+b$, or $g_t=xtz_1^{t-1}$ if they coincide. Here $z_1z_2=b$, $\pi(1)=\kappa>0$ and $\pi(-1)=2(1+b)-\kappa>0$. If the roots are not real, both have the size $\sqrt b$, and the claims follow for $b<1$ and $b>1$. If they are real, $\pi(1)>0$ and $\pi(-1)>0$ put them on the same side of $1$ and on the same side of $-1$. For $b<1$ the product then forces both into $(-1,1)$. For $b>1$ both lie outside $[-1,1]$, and as their sum $1+b-\kappa$ is positive, both exceed $1$, so $g_t$ is unbounded. For $b=1$ the sum is $2-\kappa\in[1,2)$, so the roots are not real, have size 1 and differ from $\pm1$: $g_t$ is a sine wave that does not fade. (c) The purchases add up to $(b-c)$ times the rise. The error dies out if and only if both roots of $\pi$, now with $b-c$ in the place of $b$, lie inside the unit circle. For a real quadratic with leading coefficient 1 this is so if and only if $\pi(1)>0$, $\pi(-1)>0$ and the product of the roots is below 1. Here $\pi(1)=\kappa$, $\pi(-1)=2(1+b-c)-\kappa$, and the product is $b-c$.
+\end{proof}
+
+The left side of Figure~\ref{cr:fig:followers} shows three strengths. With $b=0.5$ a push of 10 goes to 17 per cent and fades. With 0.9 it goes to 40, falls, and swings to some 15 per cent \emph{below} before it settles. With 1.05 each swing is wider than the last. A stronger pull makes the swings quicker. It does not make them die out.
+
+\input{sections/fig_followers}
+
+\emph{A border for the push.} In a real market the number of followers is not fixed. A rise makes news, the gains of neighbours are talked about, and more people begin to follow. So $b$ grows with the error. Then the size of the push decides.
+
+\begin{theorem}[small pushes are forgotten, large ones are not]\label{cr:thm:push}
+Let time be continuous, let the error $g$ move at the speed $v=g'$, and let followers sustain the movement so that $v'=-(1-b(g))\,v$, with $b(g)=b_0+\gamma g$, $b_0<1$ and $\gamma>0$. Let $g(0)=0$ and $v(0)=x>0$. Put $x^\ast=(1-b_0)^2/(2\gamma)$. If $x\le x^\ast$, the error rises to
+\[
+ g_\infty=\frac{(1-b_0)-\sqrt{(1-b_0)^2-2\gamma x}}{\gamma}\ \le\ \frac{1-b_0}\gamma
+\]
+and stops there. If $x>x^\ast$, it grows without bound, and does so in finite time.
+\end{theorem}
+\begin{proof}
+As long as $v>0$, $dv/dg=-(1-b(g))$, so $v=x-(1-b_0)g+\frac12\gamma g^2$. This parabola has a zero if and only if $(1-b_0)^2\ge2\gamma x$, and the first one is $g_\infty$. The error moves towards it and does not reach it in finite time, since $v$ vanishes there at least to the first order. If there is no zero, $v$ stays above a positive number and grows like $\frac12\gamma g^2$, so that $\int dg/v$, the time it takes, is finite.
+\end{proof}
+
+With $b_0=0.5$ and two hundredths more for each per cent of error, the border is $x^\ast=6.25$. A push of 6 per cent ends at 20, and a push of 6.3 has no end in the model. (In monthly steps, as in~\eqref{cr:eq:follow}, the border is 5.7 \numbers.) Nothing about the market shows from outside on which side of the border it is.
+
+The right side of the figure adds a pull and a limit: $b$ cannot rise above 1.2, because in the end everybody follows who will. A push of 8 per cent goes to 21 and is forgotten. One of 14 goes to 140. One push is less than twice the other, and the outcome is almost seven times as large. The top comes in month 14, and \emph{nothing happens in that month}. No news arrives, and nobody finds out the value. Two things together turn the price: the number of followers has reached its limit, and the pull, a fixed share of an error that has become large, takes back more than the followers add. Without the pull the price does not turn, and with a limit of 1.4 it does not turn either after the larger push \numbers. So this model does not show a push that ends by itself. The pull has been put in by hand.
+
+\emph{What was known.} Markets in which followers of the price meet correctors have been modelled many times, and that a steady price can lose its hold when followers become too eager is known \citep{shiller1984,delong1990feedback,hongstein1999,brockhommes1998}. In the model of De Long and others people who know better even buy first, in order to sell to the followers. Herds that form although everybody reasons well are due to \citet{banerjee1992} and \citet{bikhchandani1992}. One published mechanism, slow news, gives both profit to followers and prices that overshoot \citep{hongstein1999}. Stability borders for markets where followers of the trend meet correctors go back to \citet{bejagoldman1980}, which we know from the account of \citet{laxtrimborn2019}; there the border moves with the strength of the correctors, while in the recursion~\eqref{cr:eq:follow} it does not. The algebra is that of any second-order linear recursion. A quadratic feedback that separates disturbances that die from disturbances that run away was used for market crashes by \citet{bouchaudcont1998}, there in the speed of the price and here in the size of the error. Investors may also know that a price is too high and ride it, because none of them knows when the others will leave \citep{abreubrunnermeier2003}. And opinions can grow alike in money without anybody copying: a rise makes those who believed in it richer, so that they count for more \citep{martinpapadimitriou2022}.
+
+\emph{Cases.} A put warrant pays only if a share falls below a fixed price, and most of those in China were almost certain to expire worthless. Around midnight on 29 May 2007 the tax on share trading was raised. Warrants were exempt. Money moved into them at once, and their prices jumped. The records of a large broker show the next steps: investors who had gained bought again sooner, new ones came in at the branches where others had joined just before, and more came after high returns \citep{pearson2016}. In Shanghai in 2015 better business results explain 21 per cent of the differences in return between shares while the bubble formed. While it grew, results no longer mattered, and the entry of new investors explains 43 per cent. While it fell, 25 per cent comes from changed tastes or beliefs among private investors who were already there \citep{chenliangshi2022}. These numbers say why some shares rose more than others, and not why the whole market rose. Nobody need even look at the price of a share: savers who move their money to funds that have done well make the demand for those funds' shares alike, and such shares earn less in later years \citep{frazzinilamont2005}.
+
+\emph{What it means.} The thing to measure is $b$, and not the height of the price. Of the industries that had gained 100 per cent or more in two years, also after the market's own gain is taken off, about half crashed in the two years after, but the average return after such rises was not unusually low \citep[version of 2016]{gsy2019}. Nobody has a value of $b$ that was measured before a price became absurd and then foretold how far it would go \open. Without it one can tell the story of every bubble afterwards and of none beforehand.
+
+\subsection{People become alike while the price rises}\label{cr:sec:likeness}
+
+\emph{The idea.} Section~\ref{cr:sec:alike} will show that measured likeness is small, and tiny in the question when to trade. The price as teacher offers a way out: people are little alike in quiet times and much more when the price has risen.
+
+\begin{proposition}[likeness that depends on the price]\label{cr:prop:likeness}
+Let the mistake of person $i$ be $\varepsilon_i=u_i+J_i\,m$. The own parts $u_i$ are independent with mean zero and variance $\sigma_u^2$. $J_i$ is 1 if the person follows and 0 if not, independently with probability $\varphi$. The common part $m$, with mean zero and variance $z^2$ over many episodes, comes from the last movement of the price. All are independent. Then
+\[
+ \rho=\frac{\varphi^2z^2}{\sigma_u^2+\varphi z^2},
+\]
+and the average mistake of a large crowd has the typical size $\varphi z$.
+\end{proposition}
+\begin{proof}
+$\Var\varepsilon_i=\sigma_u^2+\varphi z^2$, and for $i\ne j$ the covariance is $\E[J_iJ_j]\E m^2=\varphi^2z^2$. The average of the $J_i$ tends to $\varphi$, and that of the $u_i$ to zero.
+\end{proof}
+
+\emph{An example.} Set the own part to 1. In a quiet market let a tenth of the people follow and let the common part be 0.15. Then $\rho=0.0002$, which is the low end of what the clients of a broker showed, 0.0002 to 0.002 (Section~\ref{cr:sec:trades}), and the shared mistake is one sixty-seventh of a person's own. Now let the price have risen for a year, let half of the people follow, and let $z=2$. Then $\rho=0.33$, and the shared mistake is as large as a whole person's own. The same people with the same habits give both numbers. Here $\varphi$ and $z$ are chosen by us. That they grow with the price is the assumption, not a result. A small likeness in quiet years does not promise a small likeness when it counts.
+
+\emph{The mean and the spread.} Take the second case again and let people's own views spread out at the same time, from 1 to 3. The shared mistake is as large as before, and so is the error of the price as long as doubters can sell as freely as the hopeful buy. But $\rho$ has fallen from 0.33 to 0.09. By that measure the crowd has become \emph{less} alike. A correlation taken in quiet times measures neither the mean nor the spread.
+
+\emph{What was known.} That a correlation measured in calm times understates the one that holds when the common part is large is familiar from international markets \citep{forbesrigobon2002}. There the links stay as they are and only the common shock grows. Here the number of followers grows too. The formula itself is that of a model with one common factor.
+
+\emph{What has been seen.} Partly this, and it is not proof. Table~\ref{cr:tab:likeness} puts the evidence on both sides.
+
+\input{sections/tab_likeness}
+
+In sum: the average opinion moves with the price, and whether people come to resemble each other is open. The first is well documented: the expectations in six surveys go with each other, with past returns and with the flows of money into funds. That people come to resemble \emph{each other} is seen by some narrow measures and denied by others. On the one side, too, portfolios of institutions overlapped more in 2007 (about 73 significant overlaps for each) than in 1999 (38) or 2009 (53), and by the end of 2013 more again (about 77), all read off a figure \citep{gualdi2016}, and shares traded by followers of momentum moved together more in the technology boom and in 2008, with hardly any trend over 1965 to 2011 \citep{loupolk2022}. On the other side, the portfolios of American mutual funds became less alike in the crisis of 2007 and 2008 \citep{delpini2018}, and those of insurers less alike by kind of asset between 2002 and 2014 \citep{girardi2021}. In the boom that is best documented people came to differ more, and about half of the investors asked in its last two years called the market too dear, while only about a fifth expected it to fall \citep{vissingjorgensen2003}. Nor is there one crowd: by the top of the Chinese boom of 2015 the largest private accounts had added the most money, while the smallest had taken money out \citep{anloushi2022}.
+
+A third thing must be kept apart from the mean and the spread: the \emph{money} that gathers behind one view. None of these measures shows it. In the works that we could read nobody has measured the shared part of mistakes against each person's own part, weighted by money, before, during and after one bubble \open. This is the measurement that we would ask for first.
+
+\subsection{Buying in order to sell}\label{cr:sec:resale}
+
+\emph{The idea.} Somebody who plans to sell next month need not ask what a thing is worth, but what the next buyer will pay. If opinions will differ then, and those with a low opinion cannot sell short, the share will belong to whoever is most hopeful. The right to sell to that person has a value today.
+
+\emph{An example.} A share will pay 100 or nothing in the end. Before that there will be a piece of news, good or bad with even odds, and two groups read it differently.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}\toprule
+ & Worth after good news & Worth after bad news & Worth today, if held to the end \\ \midrule
+Group 1 thinks & 90 & 10 & 50 \\
+Group 2 thinks & 60 & 40 & 50 \\ \bottomrule
+\end{tabular}\end{center}
+Everybody agrees that the share is worth 50 today. But after good news Group 1 will pay 90, and after bad news Group 2 will pay 40. So whoever owns the share has $\frac12\cdot90+\frac12\cdot40=65$ in prospect. The price is 65, although \emph{not one person believes that the share is worth more than 50}. Nobody is confused about anybody else, and nobody is trapped. The example has the form of one by \citet{xiong2013}, where both groups value the asset at 50 and the price is 57.5; only the numbers differ.
+
+\begin{theorem}[the price of the right to resell]\label{cr:thm:resale}
+There are $n$ groups who do not mind risk, do not discount, have money enough and cannot sell short. After the news $\zeta$, group $j$ values the share at $v_j(\zeta)$. All agree on the probabilities of the news and know how the others will read it. Then the price after the news is $\max_jv_j(\zeta)$, and today it is
+\[
+ p_0=\E\max_jv_j(\zeta)\ \ge\ \max_j\E v_j(\zeta).
+\]
+If all agree today that the share is worth $v_0$, that is, $\E v_j(\zeta)=v_0$ for every $j$, the price is above everybody's valuation by the premium $\E\max_jv_j(\zeta)-v_0\ge0$. It is zero only if all will agree after the news, almost surely. For two groups it is $\frac12\E|v_1(\zeta)-v_2(\zeta)|$. It never falls when a group is added.
+\end{theorem}
+\begin{proof}
+After the news, at a price below the highest valuation the group with that valuation wants to buy without limit. At a price above it nobody wants to hold the share. So the price is the maximum. Today every group expects to be able to sell at $\max_jv_j(\zeta)$, or to keep the share if it values it at that. No group can do better, since nobody values the share more than that after the news. So the share is worth $\E\max_jv_j(\zeta)$ to each group, and by the same argument this is the price. A maximum is at least each of its members, and it does not fall if a member is added. If the premium is zero, $\max_kv_k(\zeta)=v_j(\zeta)$ almost surely for each $j$. For two numbers $\max(v_1,v_2)=\frac12(v_1+v_2)+\frac12|v_1-v_2|$.
+\end{proof}
+
+\emph{More opinions, higher price.} Let the readings after the news differ around the truth in the usual bell shape, independently between groups, with the spread $s$. Then the premium is $0.56s$ for two groups, $1.54s$ for ten, $2.51s$ for a hundred and $3.24s$ for a thousand. Each opinion is right on average, and the average of many is close to the truth. In this model a crowd with more \emph{kinds} of opinion makes the price worse without limit, because the price is set by its extreme member. A million more people in the same groups change nothing.
+
+\emph{What was known.} The idea is that of \citet{harrisonkreps1978}, and \citet{scheinkmanxiong2003} turned it into a theory of bubbles. That more shares for sale make the premium smaller, once people mind risk, is in \citet{hongscheinkmanxiong2006}. The theorem is the simplest case of \citet{harrisonkreps1978}, whose general statement is set out by \citet{scheinkmanxiong2004}.
+
+\emph{Cases.} In the laboratory \citet{hirotasunder2005} let people trade an asset that paid out once, at maturity. In five sessions they knew that they would hold it until then, and prices settled at the value. In six sessions they knew that the session would probably end earlier and that they would then be paid what others predicted for the next period. Prices lost their anchor. The assets and the rules of trade were the same, and only the thing that people were paid by differed. In the Chinese market A shares changed hands about five times a year, against once for the B shares, although a round trip cost 1.4 per cent. In an earlier version of the study one standard deviation more turnover went with an A share that was 22 percentage points dearer \citep{mei2004conf}; the printed article does not have this figure. The turnover of the B shares had no reliable link to the gap \citep{mei2009}. Such numbers explain why the gap was larger for some firms than for others. They do not explain its level, and they do not add up: measures of trading on private knowledge explain differences of the same kind \citep{chanmenkveldyang2008}.
+
+\emph{What it means.} The bound of Section~\ref{cr:sec:range} speaks of a price that averages what people think the thing is worth. A premium for resale comes on top of it, and it needs no mistake about the value at all. It is a visible error all the same, as long as the value on which all agree today is also the best public estimate. And somebody who must sell before the value is paid out earns nothing by correcting it. How much of the price of an ordinary share is such a premium is not known \open.
+
+\subsection{Few shares for sale}\label{cr:sec:few}
+
+\emph{The idea.} If those who think a share is dear cannot sell it short, their opinion does not count. If there are also few shares to go round, the most hopeful few are enough to hold them all. The price is then the opinion of the far end of the crowd, and not of its middle.
+
+\begin{theorem}[the price of the most hopeful]\label{cr:thm:few}
+Let $N$ people have valuations $X_1,\dots,X_N$, drawn independently from a continuous strictly increasing distribution function $F$ on an interval. Each buys at most one share, nobody can sell short, and nobody asks why it is they who end up with a share. There are $n<N$ shares. Then the price lies between the $n$-th and the $(n+1)$-th highest valuation. If $N$ and $n$ grow with $n/N\to q\in(0,1)$, the price tends to $F^{-1}(1-q)$ almost surely. If $n$ is fixed and $N$ grows, it tends to the upper end of the interval, which may be infinite.
+\end{theorem}
+\begin{proof}
+At a price $p$ those with $X_i>p$ want a share, and those with $X_i<p$ do not. Demand equals $n$ only between the two order statistics. The share of valuations above $x$ tends to $1-F(x)$ for all $x$ at once, by the theorem of Glivenko and Cantelli. If $F^{-1}(1-q)=y$, then for each $\eta>0$, in the end more than $n$ valuations lie above $y-\eta$ and fewer than $n$ above $y+\eta$. If $n$ is fixed, for each $x$ below the upper end infinitely many draws lie above $x$, so in the end more than $n$ do.
+\end{proof}
+
+\emph{An example.} Let opinions be spread around the truth in the bell shape with the standard deviation $s$, with \emph{no shared mistake at all}. The price is then above the truth by $s\,\Phi^{-1}(1-q)$ (Table~\ref{cr:tab:few}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Shares are enough for & Price above the truth, in units of $s$ & With a spread of 30 per cent \\ \midrule
+half of the possible buyers & 0 & 0 per cent \\
+one in five & 0.84 & 25 per cent \\
+one in twenty & 1.64 & 49 per cent \\
+one in two hundred & 2.58 & 77 per cent \\ \bottomrule
+\end{tabular}
+\caption{The price when only holders count, and opinions are right on average.}\label{cr:tab:few}
+\end{table}
+
+Two things deserve attention. The crowd is right on average, and the price is still far off: mistakes cancel only when all take part. And \emph{a larger crowd makes it worse, if the number of shares does not grow with it}. With fifty shares and a thousand possible buyers the price is $1.6s$ too high, with a hundred thousand $3.3s$, and with a million $3.9s$. This is the opposite of what the slogan about large numbers says. The price still lies within the range of all opinions. But it lies between the least hopeful holder and the most hopeful person who goes without, and the opinions below that do not move it.
+
+With a spread of 30 per cent, scarce shares alone do not reach our factor of two even at one in two hundred.
+
+\emph{What was known.} The idea is that of \citet{miller1977}, whom we know through later work, and that the marginal holder's opinion is the price is used by \citet{geanakoplos2010}. \citet{scheinkmanxiong2004} have a price of the same kind for opinions that are spread evenly. The model leaves out learning. A careful buyer would ask why all others offered less, and would then bid lower. With bidders who allow for what winning tells them, the price in an auction with a common value tends to that value if and only if both the number of objects and the number of losers grow \citep{pesendorferswinkels1997}. With a fixed number of shares it does not, but a rational bid cannot leave the range of possible values. So an error that grows with the crowd without limit needs buyers who take their own opinion at face value. How many are careful in this way is a question for measurement \open.
+
+\emph{Cases.} On 2 March 2000 the firm 3Com sold 5 per cent of its subsidiary Palm to the public, and promised the rest to its own shareholders within the year, about one and a half Palm shares for each share of 3Com. At the end of the day one share of 3Com cost 82 dollars, and the Palm shares inside it were worth about 145. Everybody could do the sum, and the newspapers did it the next morning. It took more than two months until the sum came out positive \citep{lamontthaler2003}. As more shares were lent out and sold, the gap became smaller, `as roughly tracing out the demand curve' (p.~252). At the highest point 147.6 per cent of the shares sold to the public had been sold short: borrowed, sold, and borrowed again from the buyer. In the terms of the theorem lending raised $q$. But two series that move together are not a test. In China only about 30 per cent of the shares could be traded at all, by the earlier version of the study \citep{mei2004conf}. Among A shares those with fewer tradable shares changed hands faster, which is what one expects if people buy to resell. Among B shares it was the other way round \citep{mei2009}.
+
+\subsection{A value that nobody can check}\label{cr:sec:uncheck}
+
+\emph{The idea.} If a mistake can be seen, it has critics. A promise about the far future has none who can prove their case. The error does not come from the doubt, but it can live by it.
+
+\emph{An example.} A share is 30 per cent too dear, and half of the error goes in three years. Somebody \emph{knows} this, and also that the price is too high and not too low, and sells the share short. That earns about 7 per cent a year at first. The return on the position swings by 20 per cent a year, a moderate number. The ratio of gain to swing is 0.35. If the gain went on at this rate, it would take $(2/0.35)^2\approx33$ years until it stood out from chance by two standard errors. By then the error would have halved eleven times. So the question should be put differently: can the record of this one error \emph{ever} prove it?
+
+\begin{theorem}[how much one error can prove]\label{cr:thm:prove}
+Let an error of the known size $g_0$ close at the known rate $\theta$, so that at time $t$ it is $g_0e^{-\theta t}$. A position against it earns $\theta g_0e^{-\theta t}\,dt+\omega\,dZ_t$, where $Z$ is a Brownian motion. Compare this with a position that earns $\omega\,dZ_t$ and nothing on average. A test that errs with probability $\alpha$ under the second and may watch until the time $T$ detects the first with probability at most
+\[
+ \Phi\bigl(z(T)-\Phi^{-1}(1-\alpha)\bigr),\qquad z(T)^2=\frac{\theta g_0^2}{2\omega^2}\bigl(1-e^{-2\theta T}\bigr)\ \le\ \frac{\theta g_0^2}{2\omega^2},
+\]
+and one test reaches it.
+\end{theorem}
+\begin{proof}
+Write $m(t)=\theta g_0e^{-\theta t}/\omega$. By the theorem of Cameron and Martin the likelihood ratio of the first law to the second on $[0,T]$ is $\exp(\ell-\frac12z^2)$, where $z^2=\int_0^Tm^2\,dt$ and $\ell=\int_0^Tm\,dY$, with $Y$ the record divided by $\omega$. The integral $z^2$ is the one stated. Under the second law $\ell$ is normal with mean $0$ and variance $z^2$, and under the first with mean $z^2$ and the same variance. By the lemma of Neyman and Pearson the best test rejects for $\ell>z\,\Phi^{-1}(1-\alpha)$, and its power is $\Phi(z-\Phi^{-1}(1-\alpha))$.
+\end{proof}
+
+In the example $z(\infty)=0.51$. Watching for ever, the best test at the level of 5 per cent proves the error with probability 0.13. For two standard errors the error would have to be 118 per cent of the value, or one would need the records of some 15 such errors, each independent of the others. If the 30 per cent close at a constant pace, the record proves them to two standard errors only if they close within seven months. \emph{An error that is slow to close cannot be proved by its own returns, not even by somebody who knows it, unless it is very large against the swings of the position.} In the meantime nobody can tell the one who is right from one who is not, and that includes the clients of the first.
+
+\emph{What was known.} The computation is the standard test for a known signal in noise. That temporary errors in prices are hard to detect over any record we have was shown by \citet{summers1986} and \citet{poterbasummers1988}. The first of them reached the conclusion for a whole market, and added that speculators face the same difficulty (p.~598). His number of years is far larger because his test is not told when the price is too high and when too low (Section~\ref{cr:sec:tests}). That mistakes and honest learning can look the same from outside is in \citet{braveheaton2002}. For many assets at once \citet{danagelxiu2024} have a sharp limit to what somebody can earn who must learn from the record which prices are wrong. That it takes $(z/s)^2$ years to tell a yearly ratio $s$ of gain to swing from luck is elementary statistics.
+
+\emph{Cases.} A country fund holds shares in one country, and its price can be compared with what it owns. The Germany Fund went from a discount of up to 20 per cent to a premium of 100 per cent in the winter of 1989 to 1990, when the Berlin Wall had fallen \citep{hardouvelis1993}. What the fund owned was published. The value of \emph{Germany's future} was not, and our reading is that people paid for the second. But one should not make too much of this cause. The value of the Chinese warrants could be worked out. It was near zero, there was a last day, and some still traded above the most that they could ever pay (Xiong and Yu 2011, as reported by \citealp{pearson2016}). Palm failed a school sum. A value that nobody can check may help an absurd price to be born. It is not needed.
+
+\subsection{Buying that moves prices without news}\label{cr:sec:nonews}
+
+One more fact belongs here, although it is not a cause of its own. In the simplest theories an order without news hardly moves a price, because somebody takes the other side. In the data it moves prices a great deal. A flow of one per cent of the market's value into shares raises the market by about five per cent, with a range of 3 to 8 \citep{gabaixkoijen2021}, and when many funds that held a share had lost their clients and had to sell it, it fell by about 10 per cent against its benchmark in the quarter of the selling, and had won back about six of the ten in the year after \citep[version of 2005]{covalstafford2007}, a finding that \citet{wardlaw2020} disputes. In the terms of Theorem~\ref{cr:thm:comp}, $\lambda$ is large. That makes every shared mistake dearer.
+
+\subsection{Is an absurd price a separate kind of event?}\label{cr:sec:tail}
+
+\emph{The idea.} Is a price at twice its value a different thing from a price that is 5 per cent off, or the same thing with worse luck? Large errors can come out of small ones without any trigger, if the shocks are larger when the error is larger. That happens if people judge the next price by the last one.
+
+\begin{proposition}[errors that feed on their size]\label{cr:prop:tail}
+Let the error follow $dg=-\kappa g\,dt+\sqrt{\sigma_0^2+s^2g^2}\,dZ$ with $\kappa,\sigma_0,s>0$. Its stationary density is proportional to $(\sigma_0^2+s^2g^2)^{-1-\kappa/s^2}$. So the chance of an error above $x$ falls like $x^{-\nu}$ with $\nu=1+2\kappa/s^2$. The variance is finite if and only if $s^2<2\kappa$, and is then $\sigma_0^2/(2\kappa-s^2)$.
+\end{proposition}
+\begin{proof}
+A density $\pi$ is stationary if no probability flows: $-\kappa g\,\pi=\frac12\bigl((\sigma_0^2+s^2g^2)\pi\bigr)'$. For $h=(\sigma_0^2+s^2g^2)\pi$ this is $h'/h=-2\kappa g/(\sigma_0^2+s^2g^2)$, so $h$ is proportional to $(\sigma_0^2+s^2g^2)^{-\kappa/s^2}$. The density can be normed since $\kappa>0$. Integrate its tail. In the steady state $0=\frac{d}{dt}\E g^2=-2\kappa\E g^2+\sigma_0^2+s^2\E g^2$ if the variance is finite.
+\end{proof}
+
+\emph{An example.} Let the typical error be 10 per cent. If shocks have one size, an error above 50 per cent has the chance of one in 1.7 million. If they grow with the error so that $\nu=3$, it is one in 310. Both markets look much the same on most days.
+
+\emph{What was known.} The proposition is not ours. The process is a Pearson diffusion, whose stationary law is Student's $t$ \citep{wong1964,formansorensen2008}. That random feedback gives heavy tails more generally is due to \citet{kesten1973}.
+
+\emph{What it means.} If this is how absurd prices arise, one can say from quiet times how rare they are, and should watch how fast small errors close. If there is a trigger, as with the tax of 2007, quiet times tell nothing. We looked at published tables of closed-end funds. Very large gaps are more common there than shocks of one size allow, but the tables cannot tell whether shocks that grow or a special cause is the reason, and no second reader has checked this \open. Of the two famous pairs of twins, the largest gap of Royal Dutch and Shell needs no special cause.
+
+\subsection{The five together}\label{cr:sec:five}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{3.6cm}L{1.4cm}L{2.0cm}L{2.3cm}L{2.5cm}L{1.6cm}@{}}\toprule
+ & Alike & Price teaches & Resale & Few shares & Hard to check \\ \midrule
+Palm, 2000 & ? & ? & ? & yes & no \\
+A shares, 1993--2001 & yes & ? & yes & yes & no \\
+Warrants, 2005--2008 & ? & yes & ? & in part & no \\
+Shanghai, 2015 & yes & yes & ? & ? & ? \\
+Royal Dutch and Shell & yes & ? & ? & no & no \\ \midrule
+Needs a shared mistake? & yes & makes one & no & no & no \\
+What more people do & nothing & not modelled & worse, if they bring new opinions & worse, if shares do not grow with them & nothing \\ \bottomrule
+\end{tabular}
+\caption{The five causes. `Yes' in the upper part means that a study named above gives evidence for it, and a question mark that we have not seen evidence either way. `Alike' for the A shares and the twins is our reading of the prices, and `few shares' for Palm rests on two series that move together. The lower part is what the models say.}\label{cr:tab:five}
+\end{table}
+
+The causes feed each other (Table~\ref{cr:tab:five}). Few shares put the price into the hands of the hopeful. A price that has risen teaches others that the hopeful were right. Those who buy on that account mean to sell on, and so care about the next buyer and not about the value. This chain is a plausible story and not a result. We know of no study that measures the links one by one \open.
+
+The last line of the table is the thought of this work once more. In the first model a larger crowd cancels private mistakes and does nothing more. In two of the others it does harm: in resale if it brings new opinions, and with few shares if the shares do not grow with the buyers. The model of followers does not say how their strength depends on the number of people.

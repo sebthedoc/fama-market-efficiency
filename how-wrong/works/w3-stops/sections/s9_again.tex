@@ -1,0 +1,66 @@
+\section{How correction starts again}\label{st:sec:again}
+
+In Sections~\ref{st:sec:close} to~\ref{st:sec:last} and~\ref{st:sec:border} correction ended. In Sections~\ref{st:sec:risk}, \ref{st:sec:jumps} and~\ref{st:sec:rivals} it went on and left an error. There the question is what makes the price better, and we add it at the end.
+
+Correction came to an end in three ways: the payers left, the last corrector went home, or nobody corrected because the public had stopped listening. The prices of these markets look alike: an uninformed guess, and calm. The volume tells them apart. It is gone where the payers left, and at its fullest where the last corrector went home. Where the public does not listen it is what it was. They also do not start again in the same way, and a remedy that works for one can be useless for another. The statements below are read off from the theorems, so they are about which states can last.
+
+\emph{The payers left because correcting had become cheap.} More correctors do not help here. They are what drove the payers away. If capacity is rented and has been given up, an open market is possible again when correcting becomes dearer. Once the rent is above $V_L/2$ (and below $V_0/2$) there is exactly one, with the error $2k$ (Theorem~\ref{st:thm:entry}). Whether the market finds it depends on what the payers look at. A payer who foresees what she would lose expects $s(2k)$ per unit of volume, which is less than $L$, and comes. One who only remembers her last loss does not. A tax on capacity does the same, and with a refund it does more (Theorem~\ref{st:thm:rule}).
+
+\emph{The payers left, and the capacity stays.} Suppose that the correctors' means are fixed and remain where they are. Then a closed market can remain closed at any amount of capacity, also at one at which it was open before. A small payer who foresees her loss stays away, because she would meet all of the capacity alone and lose nearly $\sqrt\Sigma$ per unit (Theorem~\ref{st:thm:close}(iii)). So it is not enough to take back the last addition to capacity. The \emph{payers} must return together, so that they hide each other. And this helps only if the capacity is not above $\cT_c$, the last one at which a market can be open.
+
+In the example of Section~\ref{st:sec:close} let the capacity rise from $0.25$ to $0.26$, and then fall back to $0.20$. At $0.20$ an open market is possible, with 64 per cent of the full volume and an error of 28.7 per cent. But nothing in the model brings it back (Figure~\ref{st:fig:back}). If each payer foresees her loss and waits for the others, the volume stays at zero and the error at 30.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth,height=6.2cm,xmin=0,xmax=0.3,ymin=-14,ymax=108,axis lines=left,
+ xlabel={capacity of the correctors},ylabel={volume, per cent of the full one},xtick={0,0.05,0.10,0.15,0.20,0.25},xticklabels={0,0.05,0.10,0.15,0.20,0.25},ytick={0,37.5,64,100},yticklabels={0,37.5,64,100},
+ every axis plot/.append style={thick},clip=false]
+\addplot[blue!70!black,domain=0:0.5,samples=80]({x*(1-x/0.8)/(1-x*x)},{100*(1-x/0.8)});
+\addplot[blue!70!black,densely dashed,domain=0.5:0.8,samples=80]({x*(1-x/0.8)/(1-x*x)},{100*(1-x/0.8)});
+\addplot[red!70!black] coordinates {(0,0)(0.29,0)};
+\addplot[black,densely dotted,->] coordinates {(0.25,37.5)(0.26,1.5)};
+\addplot[black,densely dotted,->] coordinates {(0.26,3)(0.202,3)};
+\addplot[only marks,mark=*,mark size=1.8pt,black] coordinates {(0.25,37.5)(0.26,0)(0.20,0)};
+\node[font=\footnotesize,blue!70!black,anchor=south west] at (axis cs:0.10,87){open market};
+\node[font=\footnotesize,blue!70!black,anchor=south east] at (axis cs:0.13,13){tipping point};
+\node[font=\footnotesize,red!70!black,anchor=north west] at (axis cs:0.02,-0.5){closed market};
+\node[font=\footnotesize,anchor=west] at (axis cs:0.252,38){1};
+\node[font=\footnotesize,anchor=south west] at (axis cs:0.26,1){2};
+\node[font=\footnotesize,anchor=south east] at (axis cs:0.20,3){3};
+\end{axis}
+\end{tikzpicture}
+\caption{The way back is not the way there. The example of Section~\ref{st:sec:close}. As capacity grows, the open market follows the full line to the point 1. A little more capacity closes it (point 2). When the capacity falls back to $0.20$, the market stays closed (point 3), although an open one with 64 per cent of the volume is possible there.}\label{st:fig:back}
+\end{figure}
+
+\emph{The last corrector went home.} This happens for good only if she counts on the volume when she decides whether to stay, and not when she sets her rule (Section~\ref{st:sec:last}). Here the payers are all there, and more of them than before. She comes back when her income at the volume that she would leave covers her bill again (Proposition~\ref{st:prop:last}). For that her bill must fall, or the rent must change so that $P(k)\ge\chi$. In the example of Section~\ref{st:sec:last} this means that the rent must rise, though not above $0.72$ for $2k/V_0$, where her income falls short again. She would also come back, at this rent and at any lower one, if she learned to count on the reaction and corrected less sharply.
+
+\emph{The public no longer listens.} Where the value is never shown and correctors fear risk (Section~\ref{st:sec:border}), it is not enough to remove what caused the failure. One small corrector who comes back cannot move the price, and earns nothing. If the bill for being there is below the border, enough correctors must come together, and the public must begin to learn from the orders again, or enough of the value must be shown from outside. That the public goes on not listening is an assumption about what it knows. In computations with correctors who are judged at every moment, a public that has to learn from the flow does begin to listen if enough of them are there and stay ($\mathcal R<1$ in the letters of Section~\ref{st:sec:border}), and if it gives the flow any weight at all to begin with \numbers. For correctors who look ahead the limit is $\mathcal R<2$ if the public has already learned; the two together we have not computed. With too few of them silence is what lasts. Where enough could stay, what keeps the market silent is then the bill: the first few are paid too little to stay. If in a market for one asset the bill is above the border and nothing is shown from outside, no number of small correctors can stay in a steady outcome of the kind studied there. With several assets the border is higher.
+
+\begin{center}\small
+\begin{tabular}{@{}L{4.1cm}L{4.6cm}L{4.9cm}@{}}\toprule
+What had ended it & What does not help & What can start it again \\ \midrule
+Payers gone, capacity rented & more correctors & dearer correction, or a refund, if the payers foresee what they would lose \\ \addlinespace[4pt]
+Payers gone, capacity fixed & a little less capacity by itself & payers who return together, at a capacity of at most $\cT_c$ \\ \addlinespace[4pt]
+Last corrector gone & more payers, who are there already & an income that covers her bill, or a lighter hand \\ \addlinespace[4pt]
+Public not listening & one corrector alone & enough correctors at once, if their bill is below the border, or truth from outside \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Where correction goes on and leaves an error,} nothing has to start again, and cheaper trading is not the remedy. The error that fear of risk leaves (Section~\ref{st:sec:risk}) falls if positions are paid sooner or if the bill for being there falls. The one that jumps leave (Section~\ref{st:sec:jumps}) goes away with the cost if the public is told of each jump when it happens. A second trader who knows the same makes a right price possible in approximate equilibrium, but not certain. Where rivals hold back (Section~\ref{st:sec:rivals}), what counts is their number against the time that they expect to meet: more rivals, or a shorter common future, take the force from their threats.
+
+\emph{What one would see.} The models also say how each failure shows. The table is read off from them. The column `Before' compares lasting states with cheaper and cheaper means, or with fewer and fewer correctors. No theorem says that a market passes through them. Nobody has looked for these signs.
+\begin{center}\small
+\begin{tabular}{@{}L{3.2cm}L{5.1cm}L{5.4cm}@{}}\toprule
+Failure & Before & After, or as long as it lasts \\ \midrule
+Payers leave (Sections~\ref{st:sec:close} and~\ref{st:sec:nothing}) & the price gets better while the volume falls & no volume, nobody corrects \\ \addlinespace[4pt]
+Last corrector goes (Section~\ref{st:sec:last}) & one corrector, and a volume that falls as her means get cheaper & the fullest volume, nobody corrects, and orders do not move the price \\ \addlinespace[4pt]
+Public does not listen (Section~\ref{st:sec:border}) & correctors become few, the error is large, and a push of the price takes longer and longer to fade & the mistaken trades go on, nobody corrects, and orders do not move the price \\ \addlinespace[4pt]
+Fear of risk (Section~\ref{st:sec:risk}) & & correctors are there and earn on average more than their bill, as a reward for risk; the price answers to orders \\ \addlinespace[4pt]
+News in jumps (Section~\ref{st:sec:jumps}) & & one person earns on a piece of news over days and not at once, and the total of all orders looks like noise (true of the best hidden orders; not proved for every equilibrium) \\ \addlinespace[4pt]
+Rivals hold back (Section~\ref{st:sec:rivals}) & & correctors who are few for the time that they expect to meet, each slower than her means allow, and who earn more than their rent \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Six stories,} invented, and meant as pictures and not as evidence. \emph{Payers leave:} savers sell a small bond to dealers whose models get better every year. Each year the savers lose more on a sale, and one year they keep their bonds, and there is no price any more that means anything. \emph{The last corrector:} one analyst follows a small company. Her trades have made others careful, her income falls below her salary, and she stops. The others trade more than ever, and learn nothing. \emph{Nobody listens:} three people know that a thing which pays nothing is worth half its price. Their orders drown among the others, and the price does not answer. They cannot wait for ever, and give up. \emph{Fear of risk:} a fund knows that a share is too dear and sells some. It would sell more if the truth came out next month and not in four years. \emph{Jumps:} one person learns that a trial has failed. She sells a little each day for a week, and nobody notices. \emph{Rivals:} five dealers read the same report every morning. None of them hurries, and none has to be told why.
+
+All of this compares lasting states. How fast people come and go is in no theorem here, and neither is what sets a return off \open. In simulations with rules of behaviour that we chose ourselves, and with capacity that is rented and given up when it does not pay (Section~\ref{st:sec:nothing}), a market whose payers look only at today's loss does not stay closed: it keeps opening and closing, or has very little volume \numbers. With capacity that stays (Section~\ref{st:sec:close}) such payers do not come back, because the first small one would lose nearly $\sqrt\Sigma$ per unit. Section~\ref{st:sec:moves} shows more of these simulations. We say what a return needs. We cannot say how long a market would wait for it.

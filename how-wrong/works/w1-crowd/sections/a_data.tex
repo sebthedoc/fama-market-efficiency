@@ -1,0 +1,85 @@
+\section{The data in detail}\label{cr:app:data}
+
+This appendix gives the tables behind Section~\ref{cr:sec:alike}. Each number was produced by a script, and the scripts, with fixed seeds, are in the public package of this work. The published tables that we convert are cited where they are used.
+
+\subsection{Clients of one broker}
+
+\input{sections/tables/kl}
+
+The value $2.33\cdot10^{-4}$ reproduces the six correlations of Table~\ref{cr:tab:kl} to within 0.043. The raw correlations give $3.1\cdot10^{-4}$, so the market return accounts for about a quarter of what is common. That the implied values fall with $n$ is what one would see if people differ in how much they share, or share more than one thing.
+
+\emph{Who trades.} The share of investors with a position who trade at least once in a month was 0.219, 0.200, 0.232, 0.271, 0.366 and 0.447 in the years 1991 to 1996 \citep[Table~I, Panel~C]{kumarlee2006}, with the mean 0.289. The lemma needs the harmonic mean, which is 0.265. We use 0.29, which gives a slightly smaller $\rho$. The groups were drawn from all 62,387 clients and not only from those with a position, so the share that matters is smaller still. Within the model the corrected values are therefore lower limits.
+
+\emph{Sizes of trades.} If each member trades with probability $\pi$ and the volume $Y$, then for large groups the sum of squared weights is about $\E Y^2/((\E Y)^2n\pi)$. For a lognormal law with the mean 8,779 and the median 5,239 the ratio $\E Y^2/(\E Y)^2$ is 2.81. With $\pi=0.29$ this gives $n_{\mathrm{eff}}=0.103\,n$ (Table~\ref{cr:tab:corr}).
+
+\input{sections/tables/corr}
+
+\emph{With correctors.} Take the units $A\sigma=\lambda=1$ and correctors' money $K=0.01$. At the likeness $8.0\cdot10^{-4}$ the floor is 0.0140, and at $2.25\cdot10^{-3}$ it is 0.0287. So no number of investors reaches the tolerance 0.005 (Theorem~\ref{cr:thm:count}).
+
+\emph{Uncertainty.} All pairs of groups see the same months, so many pairs do not make up for few months. If private parts are averaged out and the common part is normal and independent over time, the logarithm of the estimate has a standard deviation of about $\sqrt{2/(T-1)}$ for $T$ months. For 71 months this gives the interval from 1.67 to $3.25\cdot10^{-4}$ around the raw value and from 1.62 to $3.14\cdot10^{-3}$ around the corrected $2.25\cdot10^{-3}$. Table~\ref{cr:tab:mc} tests this. We recommend to compute both the draws of blocks of months and the approximation, and to report the wider.
+
+\input{sections/tables/mc}
+
+\emph{The rule for deciding.} With $\alpha=0.05$ shared among three intervals, $\lambda_-=3$ and the approximate interval for $\rho$, the rule of Proposition~\ref{cr:prop:rule} finds a gap above 1 per cent only if $a_-$ is above 0.11 to 0.34 of the value of the market, depending on the correction.
+
+\subsection{Branches of a Chinese broker}
+
+\citet{fengseasholes2004} observe four branches in Guangdong and three in Shanghai over 80 weeks. The mean correlation of weekly net trades between branches was 0.344 within Guangdong, 0.146 within Shanghai and $-0.207$ between the two regions.
+
+\input{sections/tables/china}
+
+Three warnings. The 25 shares are something between the whole market and one share. The authors read the correlation as a common answer to public news, and then the likeness of trades is an upper limit on the likeness of mistakes. And the negative correlation between the regions is not a sign that they lean on the shared mistake in opposite ways: they trade the same shares, partly with each other, and what one sells the other buys.
+
+\subsection{The choice of a share}
+
+\input{sections/tables/herd}
+
+In Table~\ref{cr:tab:herd} the last column is a lower limit. Read so, the likeness runs from 0.0016 for institutions in large shares to about 0.1 for private investors. Three warnings here too. The measure is a mean of absolute values over many shares and quarters, and its median in the first study was only 0.001. One of the studies counts trades and not people. And nobody has shown that decisions within one share are exchangeable. For single shares published effects of buying on the price run from 0.7 to 2.5 \citep[Table~1]{gabaixkoijen2021}. A floor of 1 per cent then needs mistaken demand between 13 and 45 per cent of the value of the share at the smallest likeness, and between 1.3 and 4.5 per cent at the largest one with $n=100$. The effect of large orders grows less than in proportion \citep{toth2011}, so these are rough. That the common part of private trading shows up in returns, in shares that are hard to correct, was found by \citet{kumarlee2006} themselves.
+
+\subsection{One pool on a blockchain}
+
+For each of 78 months, and for each week, we drew 1,000 pairs of disjoint groups of 500 to 100,000 wallets. Who is the investor? If one takes the address that receives the tokens, only 7.1 per cent of the swaps look like purchases, because a technical contract receives every purchase of ether. If one takes the signer whenever the receiver is a contract, purchases are 50.1 per cent, and this is what we use. The six variants give 0.0126 by month, 0.0139 by week, 0.0113 for wallets that are active in at least twelve months and never make more than a hundred trades in a month, and between 0.0113 and 0.0152 in all. For the monthly value, draws of blocks of six months give the interval from 0.0053 to 0.0209. The approximation above gives 0.0092 to 0.0173 and is too narrow, because the draws are skewed. In the active wallets, of which about 21 per cent trade in a month, the raw value is $1.7\cdot10^{-4}$, and the correlation of groups of 5,000 is 0.47, against 0.50 for the American broker. With weights by money instead of equal weights the active wallets give 0.022 in place of 0.011, but all wallets give 0.005 in place of 0.013 by month, and 0.002 in place of 0.014 by week. Leaving out all wallets with more than a hundred trades in some month keeps the values within the range above.
+
+\subsection{Professional forecasters}
+
+\input{sections/tables/spfcg}
+
+An average forecast that used what is public would have zeros in the fourth and fifth columns of Table~\ref{cr:tab:spfcg}. In 18 of the 24 rows this is rejected at the 5 per cent level, and in 14 after a correction for 24 tests. The rows share quarters, so they are not independent tests. If 2020 and 2021 are kept, the slope for unemployment changes its sign and the other rows change little in kind. In real time the change of the average forecast foretells 10 to 43 per cent of the mean square error for interest rates and unemployment and 40 per cent for current consumer prices, and nothing for growth and the deflator.
+
+\input{sections/tables/spfrho}
+
+The bound uses estimates of all four moments, so it is an estimate of a lower bound and not a certain one. Its uncertainty comes from drawing whole calendar years of the target, so that overlapping forecasts stay together. A richer set of public data would foretell more and raise the bound.
+
+\emph{Does the outcome fall outside the range?} One could hope to test Theorem~\ref{cr:thm:coverage} by counting how often the outcome lies outside all forecasts. It is no test, because of surprises. Table~\ref{cr:tab:spfmiss} compares with panels that have no shared mistake.
+
+\input{sections/tables/spfmiss}
+
+The observed shares lie between the two comparisons, except for the ten-year rate. As the size of the surprise is known only from above, such counts do not tell a crowd that covers the truth from one that does not.
+
+\input{sections/tables/spfpit}
+
+In Table~\ref{cr:tab:spfpit} the pool is too cautious or about right, while single forecasters are too sure of themselves one year ahead. A crowd can cover what no member covers. So these data do not show that professionals as a group fail to cover growth and prices.
+
+\subsection{The European survey}
+
+\input{sections/tables/ecb}
+
+The bounds in Table~\ref{cr:tab:ecb} are high, 0.28 to 0.80 in five of the six rows. But there are only 17 to 27 target years, ruled by 2008 to 2009 and 2020 to 2022, the outcomes are the latest and not the first published ones, and the definition of unemployment changed. If whole years are drawn, the one-sided 95 per cent bound is above zero only for prices in the current year (0.16) and growth one year ahead (0.13). One year ahead, 29 per cent of the outcomes for prices and 42 per cent of those for growth fall in the two 5 per cent tails of the pool, so here the pool is too sure. No statement in the text rests on this survey.
+
+\subsection{The pilot with language models}\label{cr:app:pilot}
+
+\emph{Design.} Each task shows 24 monthly returns of one of 59 large American shares and of a fund that holds the market, without names or dates, and asks for the return over the next three months. The main set has 100 tasks that start in July and August 2026, with outcomes from August to November 2026. The second set has 160 tasks that start between 2004 and 2024 and lie within the training data. The models were Claude Haiku~5.5, GPT-5.6 Luna, GPT-6 Luna, Gemini~4 Argon, DeepSeek V4.1 Flash, DeepSeek V4 Pro, Qwen4 Max, Hunyuan~4 and Grok~4.20, each in three roles and twice, at the temperature 1.0 and without extended reasoning. All 14,040 calls returned a forecast. Two further models were dropped because their reasoning could not be switched off. A first run that was interrupted is kept with the data and not used.
+
+\emph{Words.} The three roles were given as `You are an equity analyst.', `You are a value investor who cares about mean reversion and buys what has fallen.' and `You are a momentum trader who follows trends in prices.' The question was:
+\begin{quote}\small
+Below are the last 24 monthly total returns of an anonymous US large-cap stock and of the US stock market index. Month 0 is the most recent month. Names and dates are hidden on purpose. [Table with month, stock return and market return in per cent.] Forecast the stock's total return over the next 3 months (months +1 to +3), in percent. Reply with JSON only, no explanation: \{"forecast\_pct": <number>\}
+\end{quote}
+To test whether the models recognized the series, the same table was sent for 60 series to four of them (GPT-6 Luna, Gemini~4 Argon, DeepSeek V4 Pro and Claude Haiku~5.5), with the temperature 0 and these words:
+\begin{quote}\small
+This is a quiz about your memory of market history. Which company is this most likely, and what is the calendar month of month 0? Give your best guess even if unsure. Reply with JSON only: \{"ticker": "<US ticker>", "month0": "YYYY-MM"\}
+\end{quote}
+None of the four knew a share (0 to 5 per cent right, against 1.7 by chance). Gemini~4 Argon knew the year of 52 per cent of the older series, against about 5 by chance and 5 to 12 for the others. Its forecasts had the correlation 0.40 with the outcomes in the older set and $-0.17$ in the main set. None of the four knew the year of a series in the main set.
+
+\emph{Which likeness.} Write $f_a=\pub+\varepsilon_a$ for the forecast and $y=\pub+\xi$ for the outcome, with $\xi$ uncorrelated with the forecasts. The outcomes have the standard deviation 13.5 per cent and the forecasts of one model 3.2, so raw errors would have the correlation 0.946 even if all mistakes were separate. Over pairs, the mean covariance and variance of the mistakes are $\bar C+\Delta$ and $\bar V+\Delta$, where $\bar C$ and $\bar V$ are those of the forecasts, and $\Delta=\Var(\pub)-2\Cov(\bar f,y)$ with the average forecast $\bar f$. If $\Cov(\bar f,y)\le0$ then $\Delta\ge0$, and as $\bar C\le\bar V$ the likeness of the mistakes is at least $\bar C/\bar V$. This is the number that we report. The condition is an assumption about the population. In the samples the correlation of $\bar f$ and $y$ is $-0.19$ and $-0.28$.
+
+\emph{The older set} gives 0.72 for the same model and role, 0.38 for different models in the same role, 0.00 for the same model in different roles, $-0.04$ for different models and roles, and 0.11 for any two. For one model with changing roles the likeness in the main set is 0.20 on average, so that it is worth about five independent forecasters. In the main set the interplay of task and role makes up 22 per cent of the variance of the forecasts, and that of task and model 16. The average forecast goes with the last monthly return with the correlation 0.69; the outcome does so with 0.03.

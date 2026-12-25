@@ -1,0 +1,145 @@
+\section{Somebody who buys all the parts}\label{pa:sec:joining}
+
+\Idea
+The law of Section~\ref{pa:sec:law} rests on one assumption: nobody knows all the parts. If people who know everything may come as freely as the others, the matter is settled. They come as long as the error is above $2k$, and at $2k$ those who know only a part no longer earn their rent and leave (\Door, Theorem~B.2, and Theorem~\ref{pa:thm:terms}(iii) above). So divided knowledge lasts only where it is dear to join the parts. How dear must it be?
+
+There are two ways to win back what division costs. One is to agree on rules, which nobody keeps by herself (Section~\ref{pa:sec:announced}). The other is to join the parts, which costs money, and is the subject here.
+
+Joining costs something in life too. One has to buy the reports, hire people who understand them, and keep all this up as news comes in. Whoever does it can earn in a market where the price is far from what its traders know together. The question is how much.
+
+\Example
+Let the noise traders lose 100 pounds a day in all. This is what the informed live on, and we call it the pool. In the divided market with two parts and a small rent, somebody who quietly buys both parts and trades on them can clear about 15 pounds a day after the rent of her capacity. If the two reports cost her more than 15 a day, she stays away, and divided knowledge lasts. If the value has twenty parts, she can clear about 51. So twenty reports at 2 pounds a day each are worth buying, and at 3 pounds each they are not.
+
+\Statement
+The market is that of Section~\ref{pa:sec:law}, in the equilibrium of Theorem~\ref{pa:thm:law}. The \emph{pool} is what the noise traders pay per unit of time, $\sz\sqrt{\Sigma-2aV}$. All informed traders together take in this much (Lemma~\ref{pa:lem:rent}). Now one more trader comes. She is large, unlike the small newcomers of the last sections. She knows all parts and the past flow, rents a capacity $T$ at the rent $k$, and counts what her own orders do to the price. Nobody expects her: the price rule and the rules of all others stay as they were.
+
+\begin{proposition}[joining always pays something]\label{pa:prop:join}
+Let $m>1$. Let $\mathcal S$ be the largest net gain of such a buyer before she pays for the parts, as a share of the pool. It depends on $m$ and $k/V_0$ only, and
+\[
+ \liminf_{k/V_0\to0}\mathcal S>0 .
+\]
+Her net gain is positive for every rent with $0<2k<V_0/m$.
+A large trader who comes in the same way but knows only one part earns nothing, whatever her capacity.
+\end{proposition}
+
+So there is a price for the parts, a fixed share of the pool, below which, once the rent is small, divided knowledge is not an equilibrium however cheap capacity becomes. The numbers themselves are computed and not proved:
+
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Her net gain as a share of the pool, small rent & $m=2$ & $3$ & $5$ & $20$ \\ \midrule
+nobody expects her \numbers & 0.15 & 0.21 & 0.29 & 0.51 \\
+everybody expects her \numbers & 0.29 & 0.39 & 0.51 & 0.74 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+In the second row the price rule and all others know that there is one such buyer, and the traders with one part come and go freely as before. She then earns more, not less.
+
+\emph{How to read the table.} If joining costs more than the second number, divided knowledge is the only outcome that we have found. If it costs less than the first, it does not last, since somebody gains by joining unseen. Between the two numbers divided knowledge can last. A market with one expected buyer can last too, once joining costs so much that no second buyer follows her: more than about $0.15$, $0.22$, $0.31$ and $0.53$ of the pool for $m=2,3,5,20$. Then history or expectation decides. For three parts and more these costs lie a little above the first number of the table. In the narrow strip between them, for instance at $0.215$ for three parts, divided knowledge is the only outcome that we have found. For two parts and a cost below a sixth there can also be two buyers \numbers. For three parts and a small rent the picture is this (the stretches are not drawn to scale):
+\begin{center}\small
+\begin{tikzpicture}[x=1cm]
+\draw[thick] (0,0)--(14,0);
+\foreach \x/\l in {0/{$0$},2.6/{$\frac16$},5.2/{$0.21$},7.8/{$0.22$},10.8/{$0.39$},14/{the pool}} {\draw (\x,.12)--(\x,-.12); \node[below] at (\x,-.12) {\l};}
+\foreach \x/\w/\l in {1.3/2.4/{two or more\\ buyers},3.9/2.4/{none of these\\ lasts},6.5/2.4/{divided\\ only},9.3/2.8/{divided,\\ or one buyer},12.4/3/{divided\\ only}} \node[above,align=center,text width=\w cm] at (\x,.12) {\l};
+\node at (7,-1) {what it costs to join the parts, as a share of the pool};
+\end{tikzpicture}
+\end{center}
+
+\emph{The rent must be small} for these numbers. For twenty parts and $2k/V_0=0.021$ the first number is $0.80$, and it falls to $0.50$ at $2k/V_0=2\cdot10^{-4}$. For two parts it hardly moves: $0.14$ at $2k/V_0=0.0015$ and $0.148$ in the limit.
+
+\emph{What she does to the price.} For two parts and $2k/V_0=0.0015$ the error is $11.3$ times $2k$ without her and $6.3$ times with a buyer whom everybody expects \numbers. The traders with one part stay, in this case with about two thirds of the capacity.
+
+\Proof
+\begin{proof}[Proof of Proposition~\ref{pa:prop:join}]
+\emph{Her problem.} By a change of units everything depends on $m$ and $k/V_0$ only. We keep $\Sigma$, $\sz$, $k$ and $m$ and let $a\to0$. We use the letters of the proof of Theorem~\ref{pa:thm:drift}. The public treats her order $x$ as noise. So the price moves by $Px$, where $P$ is the filter with which it answers $\sz\,dZ/dt$. Let $E_p$ be the outer function with $|E_p|^2=A(1+\psi/\theta)$. The news of the public is the record divided by $\sz E_p/(s+a)$, so
+\[
+ P(s)=\frac{\lambda\sqrt\Sigma}{\sz E_p(s)} .
+\]
+As $A\psi/\theta=\frac{\kappa^2}\theta|E/(E+g)|^2$, Lemma~\ref{pa:lem:cbf} says that $E_p$ is a complete Bernstein function. So $\operatorname{Re}P\ge0$. Let $e$ be the error of the price as it would be without her. She knows it, since she knows $\mu$, the past flow and her own orders. With the order $x$ the error is $e-Px$, and she earns
+\begin{equation}\label{pa:eq:her}
+ \E[x\,(e-Px)]-\frac{\E x^2}{2T}-kT .
+\end{equation}
+
+\emph{One order that pays.} Let $\varepsilon>0$, let $f_\varepsilon$ be $e$ passed through the filter $s/(s+\varepsilon)$, and let $x=Tf_\varepsilon$. Let $S_e$ be the spectrum \eqref{pa:eq:spec} of $e$. Since $\operatorname{Re}\frac{i\omega}{i\omega+\varepsilon}=\frac{\omega^2}{\omega^2+\varepsilon^2}=\bigl|\frac{i\omega}{i\omega+\varepsilon}\bigr|^2$, $\E[f_\varepsilon e]$ and $\E f_\varepsilon^2$ are the same number
+\[
+ M_\varepsilon=\frac1{2\pi}\int\frac{\omega^2}{\omega^2+\varepsilon^2}\,S_e\,d\omega,\qquad\text{and let}\qquad B_\varepsilon=\frac1{2\pi}\int\frac{\omega^2}{\omega^2+\varepsilon^2}\,S_e\operatorname{Re}P\,d\omega .
+\]
+Then \eqref{pa:eq:her} is $T(\frac12M_\varepsilon-k)-T^2B_\varepsilon$. With the best $T$ this is $(\frac12M_\varepsilon-k)^2/(4B_\varepsilon)$, if $M_\varepsilon>2k$. For fixed $a>0$ the filter $P$ is bounded, so $B_\varepsilon$ is finite, and $M_\varepsilon\to V>2k$ as $\varepsilon\to0$. So some order pays at every such rent.
+
+\emph{The limit of $M_\varepsilon$.} As $a\to0$ the functions $\omega^2/((\omega^2+\varepsilon^2)(a^2+\omega^2))$ converge in $L^1$ to $1/(\omega^2+\varepsilon^2)$, and $b$ converges weakly to $b_0$. So
+\[
+ M_\varepsilon\ \to\ \frac\Sigma\pi\int\frac{1-\operatorname{Re}b_0}{\omega^2+\varepsilon^2}\,d\omega=\frac{\Sigma\,(1-b_0(\varepsilon))}\varepsilon .
+\]
+Here $1-\operatorname{Re}b_0\ge1-e^{-\ell}$, which is at least a positive multiple of $\omega^{2/3}$ near $0$. So the limit tends to infinity as $\varepsilon\to0$, at least like $\varepsilon^{-1/3}$. Choose $\varepsilon$ so that it is larger than $2k$.
+
+\emph{A bound for $B_\varepsilon$.} By \eqref{pa:eq:r} $r^3\le Ag$. Since $\theta<1$ and $1+\psi=g/r$, $|E_p|^2\ge A(1+\psi)=Ag/r\ge(Ag)^{2/3}$. So $|P|\le\frac{\lambda\sqrt\Sigma}\sz(Ag)^{-1/3}$, which is at most a constant times $|\omega|^{-2/3}$, uniformly for small $a$. Moreover $S_e\le4\Sigma/A$, so $\frac{\omega^2}{\omega^2+\varepsilon^2}S_e\le4\Sigma/(\omega^2+\varepsilon^2)$. So $B_\varepsilon$ stays bounded as $a\to0$. The pool $\sz\sqrt{\Sigma-2aV}$ is at most $\sz\sqrt\Sigma$, so the share stays above a positive number.
+
+\emph{One part only.} Let $x$ be a stationary order of a trader who knows $\mu_i$ and the past flow. Let $q_i-p$ be what a small trader of her kind would see as her lead, in the market without her. Then $\E[xe]=\E[x(q_i-p)]\le\frac T2\E(q_i-p)^2+\frac1{2T}\E x^2=kT+\frac1{2T}\E x^2$, since $\E(q_i-p)^2=2k$. So \eqref{pa:eq:her} is at most $-\E[x\,Px]\le0$.
+\end{proof}
+
+The proof shows where the gain comes from. The old, slow part of the error is large, but whoever trades on it moves the price much, and she need not touch it. She earns on the faster part, which looks the same for every small rent.
+
+\emph{How the numbers were found.} The first row was computed by four programs written separately, with different methods, and the values agree to the two decimals printed. The simple order of the proof gives $0.05$ for two parts and $0.13$ for twenty. The second row was computed by three programs for two, three and five parts and by two for twenty.
+
+\emph{Several buyers.} For two or more buyers whom everybody expects there are formulas for a small rent, found by hand and, for two buyers, confirmed by a computation: the traders with one part leave, the error is $2k\bigl(\frac{J_b-1/2}{J_b-1}\bigr)^2$ for $J_b$ buyers, and each clears the share $1/(J_b(2J_b-1))$ of the pool. That is a sixth for each of two. If joining costs a little less than the first number, one buyer would then invite a second. In our computations for three, five and twenty parts there is a range of costs in which none of these outcomes is stable, for a small rent from a sixth of the pool up to about the first number of the table: divided knowledge invites a buyer, one buyer invites a second, and two lose money. What happens there we do not know \open.
+
+\Credit
+That scattered information has a buyer, and that whoever buys it is paid by the error of the price, is the principle of \citet{grossmanstiglitz1980}. We have not searched the literature for markets in which one trader joins what others know in parts, and make no claim about it.
+
+\Meaning
+\emph{It means} that the subject of this work, a market that is hard to beat and still wrong, needs a reason why the parts stay apart. A small rent is no such reason. For a small rent the threshold is a fixed share of what the noise traders pay, whatever the rent is. At larger rents the share depends on it. Division lasts where knowing all the parts costs a sizeable share of the whole income of the informed. The more parts there are, the more joining pays, but the more it should cost.
+
+\emph{Her gain is not the noise traders' loss.} While nobody notices her, the noise traders pay exactly what they paid before, because the price rule has not changed. What she takes is lost by the other informed traders. It can even exceed the pool: with a hundred parts and $2k/V_0=0.0043$ she nets $1.18$ times what the noise traders pay \numbers. The others would notice their losses and leave or change their rules. So the first number is the right test of whether division is stable. It is no forecast of what a buyer will earn for long, and a cost that is paid once has to be weighed against that time.
+
+\emph{A check in a simpler market.} In a market with one round of trade the same buyer nets about a quarter of what the noise traders pay, for any number of parts, as the rent goes to zero \numbers.
+
+\emph{What is left out.} We have looked at buyers who take all the parts and use them alone. If the joined knowledge can be sold on, the cost for each user falls, and division ends sooner. Buyers of some parts only, and parts of different size, are open. For unequal parts a sketch and numbers suggest the law of Section~\ref{pa:sec:law} with an index of concentration in the place of $m-1$ \open.
+
+\subsection{If only the forecasts are joined}\label{pa:sec:joined}
+
+To join the parts is dear. It is cheaper to ask many traders what they think the thing is worth, and to put the answers together. Each of them knows another part. So one might hope that their mean forecast is far ahead of the price. In the equilibrium of Theorem~\ref{pa:thm:law} the opposite holds: the mean forecast is nearer to the price than a single one.
+
+\emph{An example.} Let the public alone be wrong by 30 per cent, and let each trader have a lead of 1 per cent. With two parts the price is wrong by $3.5$, and the mean of the two forecasts is only $0.55$ away from the price. The two leads mostly point in opposite directions. But what is left of them is worth more than it seems. Somebody who multiplies the mean lead by $3.4$ and adds it to the price brings the error down to $3.0$. With ten parts the mean lead is $0.23$. The right factor is $18.6$, and the error falls from $7.1$ to $5.6$. No better use of the forecasts of one date exists, and in these two cases most of the error stays. If the rent is high it is otherwise: with ten parts and a lead of 5 per cent the error falls from $20.5$ to $7.9$. The traders have then told the public little, and their forecasts show the parts almost openly.
+
+\begin{proposition}[joined forecasts]\label{pa:prop:joined}
+Let $L=\frac1n\sum_i(q_i-p)$ be the mean lead of all kinds in the equilibrium of Theorem~\ref{pa:thm:law} with the parameter $y$, and let
+\[
+ \varrho_0=\sqrt{\frac{1-1/(my)}{\theta}},\qquad S=\varrho_0-1+\frac2{m(y-1)}\Bigl(\varrho_0-\frac1{\sqrt y}\Bigr).
+\]
+\begin{enumerate}[label=(\roman*)]
+\item $\E L^2=2k\,\dfrac S{1+S}$, while $\E(q_i-p)^2=2k$ for each kind. The mean forecast $p+L$ has the mean squared error $V-2k\,(1+\frac1{1+S})$, and a single forecast has $V-2k$.
+\item The best forecast of $\mu$ from the public record and the forecasts $q_1,\dots,q_n$ of the same date is $p+(1+\frac1S)L$. Its mean squared error is $V-2k\,(1+\frac1S)$.
+\item As $k\to0$ with $V_0$ and $m$ fixed, $\E L^2\sim(1-\sqrt\theta)\,2k$, and the error that is removed is $\sim m\,(1+\sqrt\theta)\,2k$. This is between $m$ and $2m$ times $2k$, and a share of $V$ that goes to zero.
+\item Somebody who knows the public record and the whole past of $L$, without any error, knows $\mu$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) The total order is $X=nTL$, and kind $i$ orders $x_i=T(q_i-p)$ with $\E x_i^2=2kT^2$. The equilibrium is a rule of the kind of Theorem~\ref{ar:thm:sym}, with $\Psi=\psi/\theta$. Put
+\[
+ I_1=\int\ln\Bigl(1+\frac\psi\theta\Bigr)\frac{d\omega}{2\pi},\qquad I_2=\int\frac\psi\theta\,\frac{d\omega}{2\pi}.
+\]
+By the proof of that theorem $\E X^2=\sz^2I_1$ and $n\sum_i\E x_i^2=\sz^2(I_1+(m-1)I_2)$. So $\E L^2/(2k)=I_1/(I_1+(m-1)I_2)$.
+
+The integrals can be done with the number $r$ of Lemma~\ref{pa:lem:axis}. As $-r$ is a root of the cubic, \eqref{pa:eq:double} gives, with $e_0=a\sqrt y$,
+\[
+ \omega=(r+e_0)\sqrt{\frac{r-\varsigma}{g-r}},\qquad\psi=\frac{g-r}r .
+\]
+As $\omega$ goes from $0$ to $\infty$, $r$ rises from $\varsigma$ to $g$. Integrate by parts; $\omega\psi$ vanishes at both ends. Then
+\[
+ \theta I_2=\frac g\pi\int_\varsigma^g\frac{r+e_0}{r^2}\sqrt{\frac{r-\varsigma}{g-r}}\,dr,\qquad I_1=\frac g\pi\int_\varsigma^g\frac{r+e_0}{r\,(g-r/m)}\sqrt{\frac{r-\varsigma}{g-r}}\,dr .
+\]
+Here $\varsigma/g=1/y$ and $e_0/g=2/(y-1)$. For $0<\delta<1$ and $0<\beta<1$
+\[
+ \int_\delta^1\sqrt{\frac{x-\delta}{1-x}}\,\Bigl\{\frac1x,\ \frac1{x^2},\ \frac1{1-\beta x}\Bigr\}\,dx=\pi\,\Bigl\{1-\sqrt\delta,\ \frac{1-\delta}{2\sqrt\delta},\ \frac1\beta\Bigl(\sqrt{\frac{1-\beta\delta}{1-\beta}}-1\Bigr)\Bigr\} .
+\]
+With $r=gx$, $\delta=1/y$ and $\beta=1/m$ this gives $\theta I_2=g$ and $I_1=mgS$. As $(m-1)/\theta=m$, $I_1+(m-1)I_2=mg(1+S)$. Finally $\E(\mu-p-L)^2=V-2\E[L(\mu-p)]+\E L^2$, and $\E[(q_i-p)(\mu-p)]=\E(q_i-p)^2=2k$ for every $i$.
+
+(ii) Everything is normal, and the leads are uncorrelated with the record. So the best forecast is $p$ plus a linear function of the leads. Each lead has the covariance $2k$ with $\mu-p$, and the kinds can be exchanged. So equal weights are best, and the best multiple of $L$ is $2k/\E L^2=1+\frac1S$. It removes $(2k)^2/\E L^2$.
+
+(iii) As $k\to0$, $y\to\infty$ and $S\to\frac1{\sqrt\theta}-1$. So $\frac S{1+S}\to1-\sqrt\theta$ and $1+\frac1S\to\frac1{1-\sqrt\theta}=m(1+\sqrt\theta)$. By \eqref{pa:eq:third} $k/V\to0$.
+
+(iv) The total order is $G\mu$ plus a functional of the record, so $G\mu$ is known up to the present. As $G=\tilde TE/(E+g)$, $\mu$ is $G\mu$ passed through the filter $(1+g/E)/\tilde T$. This filter is stable, because $E$ is outer and $|E|\ge a$ on the axis.
+\end{proof}
+
+\emph{What this means for a test.} Somebody who tests the forecasts of single traders finds the rent. Their plain mean is nearer to the price and still a better forecast, but it gains less than twice as much as a single one. The mean lead multiplied by the right factor shows more, and it still leaves nearly all of the error if the rent is small. The knowledge has not gone. By (iv) it lies in the past of the forecasts: each trader took her old news back, and whoever adds up the mean leads of a long time can undo this. That takes forecasts without any error of their own, and we have not studied what remains of it if they have one \open. For a small rent the ratio $\E L^2/(2k)=1-\sqrt{1-1/m}$ depends on the number of parts only. It is about $0.29$ for two parts and $0.05$ for ten. So in this model one could read the number of parts from forecasts, if one had those of all kinds, gave each kind the same weight, and the forecasts had no error of their own. Somebody who later sees the value has another sign: on average the value lies $1+\frac1S$ times as far from the price as the mean forecast does, but only once as far as the forecast of a single trader. That the mean forecast is close to the price is no sign that the price is right. We do not claim that this can be done in a real market.
+
+\emph{What was known about joining forecasts.} That a mean of forecasts should be moved away from what everybody knows, because it gives the private parts too little weight, is known \citep{kimlimshaw2001,satopaa2016}, and that an average expectation can be nearer to the value than the price is in \citet{allenmorrisshin2006}. We did not find, in a short search, the factor and the variances of the proposition in a market with knowledge in parts. Of the first two works we have read the abstracts, and of the third the passages around its first proposition.

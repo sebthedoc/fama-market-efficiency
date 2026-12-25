@@ -1,0 +1,86 @@
+\section{The account: correction must be paid}\label{sec:account}
+
+\subsection{An error is what pays for its own correction}
+
+Think of a trader who knows the value of a thing better than the public does. If the price is too low by $e$, each unit she buys is worth $e$ more than she pays. She earns, and those who sold to her, for reasons that have nothing to do with the value, lose the same amount. Her buying lifts the price. As the price comes right, she earns less on each unit, and in the end nothing.
+
+So the error of a price is the wage of the person who corrects it. If finding out the value costs something, a price that was always right would pay nobody to keep it right. This is the paradox of \citet{grossmanstiglitz1980}, and \citet{kyle1985} built the market in which it is usually studied: informed traders, other people who trade for their own reasons, and a price that is the best guess of somebody who sees only the total of the orders \known{both}.
+
+Our work keeps the books of this market. How large must the error be to pay a given bill? How much effort is needed to keep it small? Who will come to do the work? How much can be earned at most?
+
+\subsection{The market we count in}
+
+A value moves as news arrives. Write $V$ for the mean square of the error of the price, so that $\sqrt V$ is the typical error, and $V_0$ for its size if nobody trades on information. Other people's orders come at random with strength $\sigma_z$; from the point of view of the informed they are noise, and they are also the source of their income. News adds variance at the rate $\Sigma$, and the value drifts back to its usual level at the rate $a$, as when a firm's good year is slowly competed away. Then old news stops mattering, and an error cannot pile up without end: $V_0=\Sigma/(2a)$. Informed traders know the value as it stands, but not the news of tomorrow, and send orders at the rate $x$. Trading fast is dear: it costs $x^2/(2T)$, where $T$ is their capacity. A unit of capacity lets a trader who sees a gap of $e$ trade at the speed $e$. She takes in $e^2$, and half of it goes to the cost of trading. So a rent of $k$ for the unit is covered when the squared error is $2k$ on average. That is where the number $2k$ below comes from. The public sees the total flow of orders and nothing else, and the price is its best forecast. The strength $\sigma_z$ is the standard deviation of the noise orders in a unit of time. It is not a count of shares traded, and nobody should put the turnover of a share into these formulas.
+
+Three things are left out on purpose, and the reader should remember them. Traders do not mind risk. The people who make the noise do not learn from their losses; Section~\ref{sec:stops} shows what changes if they leave. And the price setters make no mistakes of their own. In this market the public is misled only by what it cannot see. So all errors in this section are \emph{hidden} ones, in the sense of Section~\ref{sec:words}: the price is the best public estimate, and it is wrong only for those who know more. \emph{None of the results in this section says that a real price is wrong by a certain amount.}
+
+\subsection{Four laws}
+
+\begin{center}\small
+\begin{tabular}{@{}L{2.5cm}L{6.9cm}L{4.9cm}@{}}
+\toprule
+Question & Answer & Where proved \\ \midrule
+How large must the error be to pay the bills? & Traders with capacity $T$ gain at most $TV/2$ after the cost of trading. Bills $F$ can be paid only if $V\ge 2F/T$. If the bill is a rent of $k$ for each unit of capacity, $F=kT$, and the amount of capacity is fixed for all time, this is $V\ge2k$. & Core, Section C5; for buyers of a forecast, Book Part 1, Theorem M \\[3pt]
+How much effort does accuracy take? & $V\cdot X\ \ge\ \sigma_z^2(\Sigma-2aV)$, where $X$ is the mean square of the orders. Even free knowledge leaves an error if effort is limited. & Core, Theorem CC.2; Book Part 1, Theorem 1.145 \\[3pt]
+Who comes to do the work? & Suppose that a trader must pay a fee to enter. There is a range of such fees at which exactly one enters, if entrants are seen and trade by linear rules. For one normally distributed secret that comes out on a random day, a third of the initial variance then remains, averaged over the life of the secret, when trading is nearly continuous. (With a day known in advance and free trading nothing would remain at the end.) & Core, Theorem CC.3. The share one third is due to \citet{caldenteystacchetti2010} \\[3pt]
+How much can be earned? & Revenue is at most $c(V)=\sigma_z\sqrt{\Sigma-2aV}$. This ceiling is highest when the price is nearly right and falls to nothing at $V=V_0$. & Core, Section C5 \\
+\bottomrule
+\end{tabular}\end{center}
+
+The marks for all four are \ours{places in the table}. They need different assumptions. The first holds for any price that is computed from the public record. It also holds if the public is mistaken: it is the condition that nobody works at a loss, and nothing more. The second needs normal news and a public that sees nothing but orders. And the first, when the bill is a rent, needs capacity that is rented \emph{for good}. By this we mean, here and in all of this text: one amount for all time, not drawn by lot, and paid for also when it is not used. A public timetable that is fixed in advance is not enough. With one that lets the amount change, bills can be covered at an error below $2k$ \ours{Book, Theorem 4.29}. If capacity can be hired at the very moment when a gap is seen, traders who cover their bills can make the error as small as they like, and only a \emph{cap} on capacity protects a floor \ours{Book Part 4, on capacity on demand}. They are separate statements, each about a wider or narrower class of markets. In the order of what they assume (the first, the fourth, the second, the third) we have proved that none follows from those before it, for one asset \ours{Core, Theorem CC.5}.
+
+For a single trader who announces a rule and keeps to it, the list is complete. In the basic market, whatever is true of the long-run averages of error, revenue and effort follows from three things: the second law, the fourth law and $V\le V_0$ \ours{Core, Theorem C6.1}. (The fourth law is needed here for losses too: they have the same ceiling as gains.)
+
+\subsection{What an error is worth}
+
+One word on units. $V$ is a square. Whenever we say that the error is $2k$ we mean the mean of its square. Where the error is $2k$, a rent four times as high doubles the typical error.
+
+
+Two forces pull against each other. An accurate price brings more revenue in all. That may sound like a contradiction, since a small error pays little on each unit. But to keep the error small the trader must bring every piece of news into the price as it comes, and so she trades many more units. The sum of small gains on many units is the larger one. But keeping it accurate takes ever more effort. If the trader must rent one amount of capacity for all time at a price $k$ per unit, and fixes her rule in advance, the most that an error of size $V$ can leave after paying for the trading is
+\begin{equation}\label{eq:worth}
+W_k(V)=c(V)\Bigl(1-\sqrt{2k/V}\Bigr),\qquad c(V)=\sigma_z\sqrt{\Sigma-2aV}.
+\end{equation}
+Figure~\ref{fig:worth} shows it. Below $V=2k$ the error cannot even pay the rent. At $V_0$ nothing is earned, since nobody trades. If $2k<V_0$ there is a peak in between, at
+\begin{equation}\label{eq:v1}
+V_1=\bigl(2kV_0^2\bigr)^{1/3}
+\end{equation}
+\ours{Core, Theorem C2.2}. An \emph{equilibrium} is a state in which nobody can do better by changing only her own plan. In every equilibrium of the kind described in the core text, a lone trader whose capacity has been fixed in advance at its best size brings the long-run error to exactly this peak \ours{Core, Corollary C7.2}. That is for a cost that grows with the square of the order, and for normal news, also from several sources, or a value with two states \ours{New results, Theorems N19.1 and N19.3(ii)}. For a value with more than two states we have only an interval \ours{New results, Theorem N19.3(i)}. She does not make the price as right as she can. She leaves the error that pays best. That a single large corrector holds back and leaves a gap is known \known{\citealp{basakcroitoru2006}; \citealp{oehmke2009}, by its summary}. It is not a law of nature either. In models in which trading speed costs nothing and news keeps coming, even a lone insider closes the gap and still earns \known{\citealp{chauvayanos2008}; \citealp{caldenteystacchetti2010}}. Here she stops because effort has a price.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth,height=6.2cm,xmin=0,xmax=1.05,ymin=0,ymax=1.08,axis lines=left,
+xlabel={error of the price, $V/V_0$},ylabel={worth per unit of time},samples=200,clip=false,
+xtick={0,0.02,0.271,1},xticklabels={0,$\;\;2k$,$V_1$,1},ytick={0,0.5,1},every axis plot/.append style={thick}]
+\addplot[black!45,dashed,domain=0:1]{sqrt(1-x)};
+\addplot[blue!80!black,domain=0.0201:1]{sqrt(1-x)*(1-sqrt(0.02/x))};
+\draw[gray!60,densely dotted](axis cs:0.271,0)--(axis cs:0.271,0.622);
+\node[font=\footnotesize,anchor=south west] at (axis cs:0.55,0.70){revenue at most $c(V)$};
+\node[font=\footnotesize,anchor=north east,blue!80!black] at (axis cs:0.60,0.36){left after rent, $W_k(V)$};
+\end{axis}
+\end{tikzpicture}
+\caption{What an error is worth to those who correct it, in units of $\sigma_z\sqrt\Sigma$, for a rent of $2k=0.02\,V_0$. The dashed line is what can be taken in before costs. The full line is what is left after them. Near $V=0$ the effort eats up more than the revenue, and at $V_0$ nobody works. Formula \eqref{eq:worth}.}\label{fig:worth}
+\end{figure}
+
+With many traders and free entry the answer is simpler, if there are very many small traders who all know the value, each rents an amount for good without being seen, and $2k<V_0$. New traders come until nobody earns anything net, and then
+\begin{equation}\label{eq:2k}
+V=2k.
+\end{equation}
+For one normal value and a single round of trade this is in substance known \known{\citealp{grossmanstiglitz1980}; \citealp{verrecchia1982}, by the author's own later summary; \citealp[Theorem 10.6]{kyle1989}}. We find it for news of any kind that keeps coming, with one equilibrium and no other \ours{Appendix, Theorem B.2}. A finite number of rivals comes close, and there is a bound that says how close \ours{Appendix, Theorem B.3}. The line runs between one and two rather than between few and many: by the formula for normal news, linear orders and rented capacity, a second trader already brings the error from $V_1$, of the order $k^{1/3}$, to less than $2.25$ times $2k$ \ours{New results, Theorem N16.4}. That a few rivals with the same knowledge give it away almost at once, where trading is free, is known \known{\citealp{holdensubrahmanyam1992}, abstract}. For news of another kind few rivals may leave much more \openw{numbers only, not read a second time}.
+
+What must be added so that $2k$ is not taken for more than it is:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{It belongs to a contract.} If capacity is paid for in another way, the constant changes \ours{Appendix, Proposition B.5}, and by a factor of three or more between the contracts that we have compared. So a test on data must know the contract. If each rival must also pay to learn, that cost is added, and through it the size of the news can come back.
+\item \emph{The size of the market drops out.} If orders, noise, bills and capacity all grow by the same factor, no price changes. A fixed bill, a fixed capacity or a fear of risk breaks this.
+\item \emph{The payers must stay.} If they leave when they lose too much, the error is still $2k$ or there is no market at all (Section~\ref{sec:stops}).
+\item \emph{It is not the right error.} Competition reaches its error at the right cost and with the right volume of trade, but it is the wrong error: it stops at $2k$ whether accuracy is worth much to the rest of the world or little. Prices can be too accurate for what it costs, or not accurate enough. That people may learn too much when it is cheap is known in another model \known{\citealp{pavansundaresanvives2025}, in part}.
+\end{itemize}
+
+Being exactly right has a price of its own. If the cost of an order grows with the square of its size, a lone trader who commits herself to keep the price as near to the value as one likes must be paid, on top of what she could have earned, an amount in proportion to the information that the news brings per unit of time (its \emph{entropy}, which counts how many yes-or-no answers it takes to describe it) \ours{Core, Theorem C3.1}. That sum is finite for a coin tossed at known dates: that a yes or no can be sent through such noise without error at a finite effort is known \known{\citealp{polyanskiypoorverdu2011}, Theorem~7, read in part}. For the normal value of this section it is infinite.
+
+\subsection{What the account does not say}\label{sec:doesnot}
+
+It does not fix the error in every market. The formula $V=2k$ is for many small traders whom nobody can single out. If instead a few patient traders know the same news and can answer each other at once, every error from nothing to $V_0$ is possible in approximate equilibrium (nobody gains more than a small amount by leaving), if each order costs a charge, the news comes in symmetric and independent steps, and the market lasts long \ours{Book Part 6, Theorems 6.27 and 6.28}. With rented capacity the range that we find begins at $2k$ and not at nothing \ours{proved in \emph{When correction stops}, a work beside this one, for three or more traders and news that is new in each period}. That is the usual fate of repeated games. Whether programs that learn to trade can find such an understanding by themselves is studied by \citet{dougoldsteinji2025}: they can under some conditions and not under others \known{in part}. It means that in such markets knowing the costs is not enough: the error also depends on what the traders expect of each other \openw{which of these outcomes real markets choose}.
+
+And it does not produce an absurd price by itself. In this market the public is never foolish. How large is the error that cost alone would leave? The rent of trading capacity has not been measured \open, so $2k$ cannot be worked out. But published costs give a feeling for sizes. All fees and trading costs of active investors in American shares, beyond those of simply holding the market, came to 0.67 per cent of its value a year from 1980 to 2006 \known{\citealp{french2008}}. Hedge funds took about 3.4 per cent of the money in their care a year, in all fees \known{\citealp{bendavid2020}, working paper; 1.51 and 1.93, together 3.44}. One large and careful manager moved prices against itself by about an eighth of a per cent per trade \known{\citealp{frazzini2012}, draft}. That costs matter for gaps is not in doubt: discounts of closed-end funds are larger where arbitrage is dearer and where the risk cannot be hedged \known{\citealp{pontiff1996}, abstract}. But a cost on each trade of a lone trader works weakly on the error, only through its cube root: if the charge is $2k$ per unit, not too large, the mean squared error in the long run lies between $0.058$ and $3.26$ times $(kV_0^2)^{1/3}$ in every equilibrium of the class studied \ours{Core, Theorem CC.41, for normal news; the lower number rests on a computation with error bounds, and whether such an equilibrium exists is open; as the charge goes to zero the two numbers can be replaced by $0.41$ and $1.44$, New results, Theorem N3.2}. Whether the error of a real market is set by the cost of correcting, and not by the size of the news, is the question that this account puts to data. We have seen no public data that could answer it \open.
+
+Somebody who pays 3.4 per cent a year and expects a gap to last one year needs a gap of 3.4 per cent to come out even, and one of about 10 per cent if it lasts three (our arithmetic; see Section~\ref{sec:gain}). So where the day of payment is near, costs of this kind explain errors of some per cent. Where the value is paid slowly or never, they let much larger ones stand. Section~\ref{sec:gain} says this once and for all, in a small table. But letting stand is not the same as causing. A published measurement points the same way: about 31 per cent of the daily movement of American shares is noise by one decomposition, and this alone puts the typical error of prices at a third of a per cent or more \known{\citealp{brogaard2022}; the conversion is ours}. (For a price that swings by 20.7 per cent a year, the noise in a day's move is 0.73 per cent. A day's change of the error is typically at most twice the error, so the error is at least half of that, or 0.36.) That is a floor, and far from absurd. A cost pushes nothing. A price that is off by half, in full view, is a visible error. It needs a push that does not come from ignorance about news, and a block on those who would push back. To these we now turn.

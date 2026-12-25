@@ -1,0 +1,63 @@
+\section{What a crowd removes, and what it leaves}\label{cr:sec:crowd}
+
+\Idea
+Split each person's mistake into a part of their own and a part that all have. In the average of many people the first part goes to zero and the second stays. For people who are strangers to each other, so that nobody can be told from anybody else, this is not one possible picture but the only one.
+
+\Example
+Let each person be wrong by 50 per cent, typically, and let two mistakes have the correlation 0.01, which nobody would notice between neighbours. The average of a hundred people is wrong by 7.1 per cent, that of ten thousand by 5.02, and that of a billion by 5.00. A hundred people who made up their minds separately would do as well as the billion (Figure~\ref{cr:fig:crowd}).
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=0.82\textwidth,height=6.4cm,xmin=1,xmax=3e9,ymin=2e-5,ymax=1.6,
+xlabel={number of investors},ylabel={typical error of the price},
+axis lines=left,ymajorgrids,grid style={gray!20},samples=80,domain=1:1e9,clip=false,
+every axis plot/.append style={thick}]
+\addplot[black!45,dashed]{sqrt(1/x)};
+\addplot[blue!80!black]{sqrt((1-0.0001)/x+0.0001)} node[right,font=\footnotesize]{$\rho=0.0001$};
+\addplot[blue!80!black]{sqrt((1-0.01)/x+0.01)} node[right,font=\footnotesize]{$\rho=0.01$};
+\addplot[blue!80!black]{sqrt((1-0.1)/x+0.1)} node[right,font=\footnotesize]{$\rho=0.1$};
+\node[font=\footnotesize,black!60,anchor=east] at (axis cs:2e5,6e-4){no likeness};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{A crowd stops getting wiser. The error of one person is set to 1, and both scales are logarithmic. If mistakes have nothing in common (dashed), the error of the average falls for ever. If they are ever so slightly alike, it stops falling at $\sqrt\rho$.}\label{cr:fig:crowd}
+\end{figure}
+
+\Statement
+Write $H(w)=\sum_iw_i^2$. For $N$ equal weights $H=1/N$, and $H$ is large if a few hold most of the money.
+
+\begin{lemma}[the floor of likeness]\label{cr:lem:floor}
+Let $\E\varepsilon_i=0$, $\E\varepsilon_i^2=\sigma^2$ and $\Corr(\varepsilon_i,\varepsilon_j)=\rho\in[0,1]$ for all $i\ne j$. Then for all weights
+\[
+ \Var\Bigl(\sum_iw_i\varepsilon_i\Bigr)=\sigma^2\bigl[(1-\rho)H(w)+\rho\bigr]\ \ge\ \rho\,\sigma^2 .
+\]
+For $0<\rho<1$ the crowd is worth $1/[(1-\rho)H(w)+\rho]$ independent people of equal weight, which is fewer than $1/\rho$.
+\end{lemma}
+
+A crowd is \emph{exchangeable} if its members can be swapped without changing any probability: nobody is special. By a theorem of \citet{definetti1937} and \citet{hewittsavage1955} an infinite crowd is exchangeable if and only if there is a random law $\Lambda$ such that, once $\Lambda$ is drawn, the mistakes are independent draws from it. So history first draws a law of mistakes for everybody, and then each person draws from that law.
+
+\begin{theorem}[crowds of strangers]\label{cr:thm:exch}
+Let $\varepsilon_1,\varepsilon_2,\dots$ be exchangeable with $\E\varepsilon_i=0$ and $\E\varepsilon_i^2=\sigma^2\in(0,\infty)$. Let $M$ be the mean of the random law $\Lambda$, and $\rho=\Corr(\varepsilon_1,\varepsilon_2)$. Write $\bar\varepsilon_N$ for the average of the first $N$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\rho\ge0$, and $\E M^2=\rho\sigma^2$.
+\item $\bar\varepsilon_N\to M$ almost surely and in mean square, and $M$ lies in the closed convex hull of the support of $\Lambda$.
+\item $\E\bar\varepsilon_N^{\,2}=\sigma^2[(1-\rho)/N+\rho]\ge\rho\sigma^2$ for every $N$.
+\item $\bar\varepsilon_N\to0$ in mean square if and only if $M=0$ almost surely, if and only if $\rho=0$.
+\end{enumerate}
+\end{theorem}
+
+\Proof
+\begin{proof}[Proof of Lemma~\ref{cr:lem:floor}]
+The variance is $\sigma^2\sum_iw_i^2+\rho\sigma^2\sum_{i\ne j}w_iw_j$, and $\sum_{i\ne j}w_iw_j=1-H(w)$. The average of $n$ independent people has the variance $\sigma^2/n$. Compare, and use $(1-\rho)H(w)>0$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cr:thm:exch}]
+Since $\E\int x^2\,\Lambda(dx)=\sigma^2<\infty$, $M$ is well defined, and $\E M=0$. For $i\ne j$, independence given $\Lambda$ yields $\E\varepsilon_i\varepsilon_j=\E\bigl[\E[\varepsilon_i\mid\Lambda]\,\E[\varepsilon_j\mid\Lambda]\bigr]=\E M^2$. So $\rho\sigma^2=\E M^2\ge0$, which is (i). Given $\Lambda$ the mistakes are independent with the mean $M$. The strong law of large numbers, applied given $\Lambda$, yields $\bar\varepsilon_N\to M$ almost surely, and $\E(\bar\varepsilon_N-M)^2=\frac1N\E\Var(\varepsilon_1\mid\Lambda)=\frac1N\sigma^2(1-\rho)\to0$. The mean of a law on the line lies in the closed convex hull of its support. This is (ii). Expanding the square gives $\E\bar\varepsilon_N^{\,2}=N^{-2}\bigl(N\sigma^2+N(N-1)\rho\sigma^2\bigr)$, which is (iii). By (ii) the limit in mean square is zero if and only if $M=0$ almost surely, that is, if and only if $\E M^2=\rho\sigma^2=0$. This is (iv).
+\end{proof}
+\lean{the lemma in full; of the theorem (i), (iii), (iv) and the limit in mean square, for equally correlated mistakes; de Finetti's theorem is not in the library}
+
+\emph{What lies between.} Mistakes can be uncorrelated without being independent, and then they still cancel. Let $S$ be 1 or 2 with even odds, the same for all, and $\varepsilon_i=SZ_i$ with independent standard normal $Z_i$. These are exchangeable and uncorrelated. They are not independent, since $\E\varepsilon_1^2\varepsilon_2^2=\E S^4=17/2$ is not $(\E S^2)^2=25/4$. In calm years all are a little wrong and in wild years very wrong, but not in the same direction. So cancelling needs less than independence, and exactly $\rho=0$. Slightly negative correlations occur only in crowds that cannot be continued without end \citep{diaconisfreedman1980}.
+
+\Credit
+The formula of the lemma, for equal weights, is in \citet{clemenwinkler1985}. \citet[eqs.~8 and~9]{greenwoodthesmar2011} have it for the owners of a share, with unequal and with equal weights. What they measure is the variance of demand that comes from flows of money, and not an error against the value. The same floor is known for juries \citep{ladha1992,pivato2017} and for traders that are language models \citep[eq.~3]{ross2026}. We claim no part of it. The theorem puts classical facts about exchangeable sequences side by side.
+
+\Meaning
+The words `many competing participants' carry the conclusion exactly for crowds with $\rho=0$. That is a statement about causes: nothing pulls people in one direction together. Where there is such a cause, a larger crowd gives a more \emph{certain} average, and it is certain of the wrong thing. How large the shared part is cannot be known from the size of the crowd. It must be measured (Section~\ref{cr:sec:alike}).

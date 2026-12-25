@@ -1,0 +1,82 @@
+\section{Cost and time: how wrong a visible price can stay}\label{wh:sec:band}
+This section is about visible errors: those who might correct know the value.
+
+\Idea
+Holding a position costs something each year: a fee for borrowed shares, interest, capital that is tied up. If the value is paid on a known day, the cost runs until that day and no longer. So a small gap far from the day is not worth attacking, and the same gap near the day is. The limit between the two shrinks as the day comes near. If the value is paid at an unknown time, what counts is how fast payments come compared with how fast costs run. And if nothing is ever paid, no gap is worth attacking for the sake of the value alone.
+
+\Example
+Holding costs 3.4 per cent of the position a year. (American hedge funds took about this share of their clients' money in fees each year \known{\citealp{bendavidbirrurossi2020}, working paper}. It stands here for all costs together.) A thing worth 100 is paid out in three years. Then prices between 90.3 and 110.7 give nobody a reason to act. One year before the day the limits are 96.7 and 103.5, and on the day itself there is only 100. Suppose instead that nobody knows the day, and that such things are paid out at the rate of one in four a year. Then the limits are 88 and 116, for ever. If the rate is one in twenty-five, they are 54 and 667. The second number is no misprint. Against a price that is too high one must sell short, the fee is charged on the high price, and at that limit it eats all of what the rare payment brings.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{axis}[width=12.5cm,height=6cm,xmin=0,xmax=10,ymin=30,ymax=280,xlabel={years left until the value 100 is paid},ylabel={price},axis lines=left,x dir=reverse,legend style={draw=none,font=\small,at={(0.98,0.97)},anchor=north east},tick label style={font=\small},label style={font=\small}]
+\addplot[blue!60!black,thick,domain=0:10,samples=60]{100*exp(0.1*x)};\addlegendentry{cost 10 per cent a year}
+\addplot[blue!60!black,thick,domain=0:10,samples=60,forget plot]{100*exp(-0.1*x)};
+\addplot[black!65,thick,dashed,domain=0:10,samples=60]{100*exp(0.034*x)};\addlegendentry{cost 3.4 per cent a year}
+\addplot[black!65,thick,dashed,domain=0:10,samples=60,forget plot]{100*exp(-0.034*x)};
+\end{axis}\end{tikzpicture}
+\caption{Prices at which nobody gains by correcting lie between the two lines of a kind (Theorem~\ref{wh:thm:band}(i)).}\label{wh:fig:band}
+\end{figure}
+
+\Statement
+Everybody has the information $\mathcal F_t$. Interest is zero and traders do not mind risk. Whoever holds $n_t$ units, long ($n>0$) or short ($n<0$), pays $h|n_t|p_t$ per unit of time, with $h\ge0$. Positions are bounded, are changed at finitely many dates, and do not foresee. The price $p>0$ is adapted and right-continuous with left limits, with $\E\sup_{s\le t}p_s<\infty$ for every $t$. We say that \emph{nobody gains} if no such position has a positive mean gain, over any period.
+
+\begin{theorem}[how far a price may stand from a known value]\label{wh:thm:band}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{A known day.} At the date $T_0$ the thing pays $v>0$ and is gone. Let $\mu_t=\E[v\mid\mathcal F_t]$. If nobody gains, then for all $t\le T_0$
+\[
+ e^{-h(T_0-t)}\mu_t\ \le\ p_t\ \le\ e^{h(T_0-t)}\mu_t .
+\]
+Conversely for every number $q$ in $[e^{-hT_0}\mu_0,e^{hT_0}\mu_0]$ there is a price that starts at $q$ and at which nobody gains.
+\item \emph{An unknown day.} Let $\mu>0$ be a martingale. The thing pays its value at a random date that comes at the rate $d>0$, independently of $\mathcal F$, and is then gone. Let $\E[p_t\mid\mathcal F_s]$ stay bounded as $t\to\infty$, for each $s$. If nobody gains, then before the payment
+\[
+ \frac d{d+h}\,\mu_t\ \le\ p_t ,\qquad\text{and}\qquad p_t\ \le\ \frac d{d-h}\,\mu_t\quad\text{if }h<d .
+\]
+If $h\ge d$, there is no upper limit: for every $q\ge\frac d{d+h}$ nobody gains at the price $q\mu_t$. If $h<d$, the same holds for every $q$ between the two limits. The same limits hold if there is no day at all and instead every holder is paid $d(\mu_t-p_t)$ per unit and unit of time, by those who are short.
+\item \emph{No payment.} If $\mu>0$ is a martingale and nothing is ever paid, nobody gains at the price $q\mu_t$, for any $q>0$ and any $h\ge0$.
+\end{enumerate}
+\end{theorem}
+So with a known day a price that is too low misses the value by at most $e^{ht}-1$ of the price, which is about $ht$ if this is small. With an unknown day the gap is at most $h/d$ of the price on either side, if $h<d$.
+
+A fund that pays out the share $d$ of its assets each year does the same as the flow in (ii): the holder gets $d\mu$ in cash, and the price of what is left falls by $dp$. By (iii) every \emph{level} can stand if nothing is paid and nobody expects it to change. If the push behind it is expected to ebb, that alone can pay a corrector (Section~\ref{wh:sec:dry}).
+
+\Proof
+\begin{proof}
+A position gains $\int n\,dp$ less its costs. By splitting positions into long and short parts and into single periods, nobody gains if and only if for all $s<t$
+\begin{equation}\label{wh:eq:nogain}
+ \E[p_t-p_s\mid\mathcal F_s]\le h\,\E\Bigl[\int_s^tp_u\,du\Bigm|\mathcal F_s\Bigr]\quad\text{and}\quad
+ \E[p_t-p_s\mid\mathcal F_s]\ge-h\,\E\Bigl[\int_s^tp_u\,du\Bigm|\mathcal F_s\Bigr].
+\end{equation}
+
+(i) Here $p_{T_0}=v$, what is paid. Fix $s$ and put $y_t=\E[p_t\mid\mathcal F_s]$. By the first half of \eqref{wh:eq:nogain}, $y_t-y_u\le h\int_u^ty$ for $s\le u<t$. So $e^{-ht}y_t$ does not increase, and at $t=T_0$ this gives $e^{-hT_0}\mu_s\le e^{-hs}p_s$. By the second half $e^{ht}y_t$ does not decrease, which gives the upper limit. Conversely let $p_t=\mu_te^{\zeta(T_0-t)}$ with $|\zeta|\le h$. As $\mu$ is a martingale, $\E[p_t\mid\mathcal F_s]=p_se^{-\zeta(t-s)}$, and both halves hold. The number $\zeta$ can be chosen so that $p_0=q$.
+
+(ii) Before the payment a unit gains the change of $p$, and in the time $dt$ with the probability $d\,dt$ it is exchanged for $\mu_t$. The chance that the thing is still there is a positive factor $e^{-dt}$ that depends on time alone. So nobody gains if and only if \eqref{wh:eq:nogain} holds with $p_t-p_s+d\int_s^t(\mu_u-p_u)du$ in the place of $p_t-p_s$. If $d(\mu-p)$ is paid as a flow, the condition is the same. Fix $s$ and $y_t=\E[p_t\mid\mathcal F_s]$, and note that $\E[\mu_u\mid\mathcal F_s]=\mu_s$. The first half says that $z=y-\frac d{d+h}\mu_s$ satisfies $z_t-z_u\le(d+h)\int_u^tz$. So $e^{-(d+h)t}z_t$ does not increase. If $z_s<0$, then $z_t\to-\infty$, which is impossible as $p>0$. Hence $z_s\ge0$. For $h<d$ the second half says that $z=y-\frac d{d-h}\mu_s$ satisfies $z_t-z_u\ge(d-h)\int_u^tz$, so $e^{-(d-h)t}z_t$ does not decrease. If $z_s>0$, then $z_t\to\infty$, which is excluded. For the price $q\mu$ the mean gain per unit of time before costs is $d(1-q)\mu$ for a long unit. It is at most $hq\mu$ if $q\ge\frac d{d+h}$, and at least $-hq\mu$ if $d+(h-d)q\ge0$, which is so for $h\ge d$, and for $h<d$ if $q\le\frac d{d-h}$.
+
+(iii) The price $q\mu_t$ is a martingale. Every position gains zero on average before its costs.
+\end{proof}
+
+\subsection{Two uses}
+\emph{Moving the day.} For a given cost of holding, the band depends only on the time that is left. If the day is moved from $T_0$ to $T_1<T_0$, the band narrows at the moment when this is known, and a price outside the new band must move into it at once. So a day closes gaps before it comes, and an announced day does part of its work on the date of the announcement. A right to exchange at any time is a day that is always today. What remains is the cost of using it.
+
+\emph{Funds.} Not every discount is an error. Let a fund own shares worth $A$, whose return is fair. Its managers take the share $f$ of the assets each year and add nothing, and it pays out the share $d$ of the assets each year and the rest after $T_0$ years.
+
+\begin{proposition}[a fair discount]\label{wh:prop:fund}
+The fair value of the fund is $A\bigl(1-\frac f{f+d}(1-e^{-(f+d)T_0})\bigr)$.
+\end{proposition}
+\begin{proof}
+Counted in units of the assets' own return, the assets shrink like $e^{-(f+d)t}$. The holders receive $A\bigl(d\int_0^{T_0}e^{-(f+d)t}dt+e^{-(f+d)T_0}\bigr)$.
+\end{proof}
+With $f=1$ and $d=4$ per cent the fair discount is 20 per cent if the fund never ends, 7.9 per cent ten years before its last day, and 1.9 per cent two years before. It shrinks towards the day although nobody corrects anything. So a discount that closes towards a date is no proof that somebody pulls it, and fees must be taken out before the band is used.
+
+\Credit
+That costs of holding let gaps stand, that they grow with the time to the day, and that far-off errors are therefore the last to be corrected, is one of the oldest answers in this field \known{\citealp{tuckmanvila1992}, abstract; see also \citealp{dowgorton1994} and the survey of \citealp{gromb2010}}. That a flow of payments in proportion to the gap can hold a contract which never ends at its value is known as well \known{\citealp{ackerer2024}}. The discount of a fund that never ends is that of \citet{gemmillthomas2002} and \citet{berkstanton2007}; the case with a last day follows from equation (14) of the latter for a manager who is known to add nothing. Theorem~\ref{wh:thm:band} is a careful form of school arithmetic, and we claim no more. That a contract without a fixed end has a finite price only while the cost of holding stays below the rate at which it is paid out is known for perpetual futures \citep[Theorem~1 and Proposition~1]{ackerer2024}, and bounds for a random day of exit are in \citet{hemanelaross2022}. There the price is a single one, or the cost is paid once and not per unit of time. In a short search we found no print of the two limits of (ii) side by side.
+
+\Meaning
+\begin{itemize}[nosep]
+\item Cost explains why a gap may \emph{stay}. It never explains why it is there. Within the band every price is allowed and none is caused.
+\item A gap outside the band has another reason: those who would gain do not know, cannot act, or cannot hold out.
+\item A known day does what a flow of payments or an unknown day cannot. It makes the limit shrink to zero, for every cost.
+\item A payment at an unknown time, or a flow of payments, leaves a fixed limit, $h/d$ of the price if the price is too low, or if $h<d$. A fund that pays out 4 per cent a year, against a cost of 3.4, could stand at about half its value, or at several times it, if cost were the only thing that held correctors back and nobody expected the gap to close.
+\item The theorem lets traders have any amount of money and does not let them fear risk. With less money, or with fear of risk, the band is wider.
+\item How large is $h$ in real markets? For nine American shares in ten the fee for borrowing was about 0.17 per cent a year in 2000 and 2001, and for the rest between four and five per cent on average \known{\citealp{davolio2002}}. These are the figures of one large lender. In single cases the fee is many times that, as below. Interest, margin and the managers' pay come on top. We know of no measurement of the whole.
+\end{itemize}
+Palm shows the size. In March 2000 the firm 3Com sold a small part of its subsidiary Palm and promised its own shareholders the rest. On 2 March, the first day of trading, one Palm share sold for 95.06 dollars, and each share of 3Com, which held 1.525 of them, sold for 81.81. The rest of 3Com was thus priced at $-63$ dollars, though it held more than ten dollars a share in cash and securities, so the gap was at least 73 \known{\citealp{lamontthaler2003}}. The fee for borrowing Palm, as inferred from options, was about 41 per cent a year \known{\citealp{cherkes2024}, working paper}. Over the nine months until the promised day this allows between 38 and 45 dollars, depending on whether the fee is charged on the current or on the first price (our arithmetic). It is a good half of the gap and not the whole.

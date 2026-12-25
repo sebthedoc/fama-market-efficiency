@@ -1,0 +1,44 @@
+== charge 1, random walk: c0=sz sqrt(Sigma), delta=c0/speed limit; threshold, typical miss, split of the payers' loss
+N 2 delta 1.000 threshold 1.4142 V 3.2190 miss 1.794 | to the charge 0.414 to the traders 0.586 (formula 0.586)
+N 2 delta 0.300 threshold 1.2000 V 0.8520 miss 0.923 | to the charge 0.667 to the traders 0.333 (formula 0.333)
+N 2 delta 0.100 threshold 1.0844 V 0.4782 miss 0.692 | to the charge 0.844 to the traders 0.156 (formula 0.156)
+N 2 delta 0.030 threshold 1.0283 V 0.3743 miss 0.612 | to the charge 0.945 to the traders 0.055 (formula 0.055)
+N 2 delta 0.010 threshold 1.0098 V 0.3468 miss 0.589 | to the charge 0.981 to the traders 0.019 (formula 0.019)
+N 2 delta 0.001 threshold 1.0010 V 0.3347 miss 0.579 | to the charge 0.998 to the traders 0.002 (formula 0.002)
+N 10 delta 1.000 threshold 1.0541 V 2.7310 miss 1.653 | to the charge 0.487 to the traders 0.513 (formula 0.513)
+N 10 delta 0.300 threshold 1.0252 V 0.6889 miss 0.830 | to the charge 0.755 to the traders 0.245 (formula 0.245)
+N 10 delta 0.100 threshold 1.0100 V 0.4213 miss 0.649 | to the charge 0.901 to the traders 0.099 (formula 0.099)
+N 10 delta 0.030 threshold 1.0032 V 0.3568 miss 0.597 | to the charge 0.968 to the traders 0.032 (formula 0.032)
+N 10 delta 0.010 threshold 1.0011 V 0.3409 miss 0.584 | to the charge 0.989 to the traders 0.011 (formula 0.011)
+N 10 delta 0.001 threshold 1.0001 V 0.3341 miss 0.578 | to the charge 0.999 to the traders 0.001 (formula 0.001)
+limit: V 1/3, miss 0.5774
+== the gap simulated, N=2, charge 1, delta .3, Sigma=sz=1 (4000 paths)
+V 0.8490 against 0.8520; volume 0.6626 against 0.6667
+== reversion (thm on the determined error): eta and the limits over charge^2
+a 0.05 charge 0.1 eta 0.0003 0.3332 to 0.3334
+a 0.05 charge 0.5 eta 0.0083 0.3306 to 0.3361
+a 0.5 charge 0.1 eta 0.0033 0.3322 to 0.3344
+a 0.5 charge 0.5 eta 0.0833 0.3077 to 0.3636
+== two values 90 and 110, charge 3 (computed table): typical miss = 10 sqrt(V)
+two, 10 5.12
+two, 100 1.47
+one, 10 7.68
+one, 100 7.28
+== stakes, one round: (exp(2gk)-1)/g, k=.02
+g 0.01 V 0.0400 over 2k 1.000
+g 1.0 V 0.0408 over 2k 1.020
+g 10.0 V 0.0492 over 2k 1.230
+g 50.0 V 0.1278 over 2k 3.195
+certainty equivalent of e^2/2 by simulation 0.02000 against k 0.02000
+== stakes, settled at their dates: V=2k+2gk^2/beta, beta=Sigma/V-a; Sigma=1,a=.5
+g 1.0 k 0.1 V 0.204557  (V-2k)/(4 g k^3/Sigma) 1.1393
+g 1.0 k 0.05 V 0.100529  (V-2k)/(4 g k^3/Sigma) 1.0585
+g 1.0 k 0.02 V 0.040033  (V-2k)/(4 g k^3/Sigma) 1.0213
+g 1.0 k 0.01 V 0.020004  (V-2k)/(4 g k^3/Sigma) 1.0103
+g 1.0 k 0.005 V 0.010001  (V-2k)/(4 g k^3/Sigma) 1.0051
+g 10.0 k 0.1 V 0.259688  (V-2k)/(4 g k^3/Sigma) 1.4922
+g 10.0 k 0.05 V 0.105573  (V-2k)/(4 g k^3/Sigma) 1.1146
+g 10.0 k 0.02 V 0.040329  (V-2k)/(4 g k^3/Sigma) 1.0290
+g 10.0 k 0.01 V 0.020040  (V-2k)/(4 g k^3/Sigma) 1.0122
+g 10.0 k 0.005 V 0.010005  (V-2k)/(4 g k^3/Sigma) 1.0055
+certainty equivalent per unit of time by simulation 0.04994 against k 0.05000 (between 3 and 6)

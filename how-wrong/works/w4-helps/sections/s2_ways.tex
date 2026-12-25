@@ -1,0 +1,64 @@
+\section{Two ways of being paid}\label{wh:sec:ways}
+\Idea
+Who trades against a wrong price buys a thing for less than its value, or sells it for more. The difference is a gain on paper. When does it reach her? Write down everything that comes in and goes out. What remains is an identity: her wealth is the sum of the gaps at which she traded, plus what a unit gains or loses while she holds it. If holding is a fair game, the second part is zero on average, and the gap is hers. If the value is expected to fall while she holds and nothing is paid for the fall, a part of the gap is lost again.
+
+\Example
+A thing is worth 100, and she buys it at 90. Next year it is worth 80 and also sells for 80. She sells. The gap has closed, and she has lost 10. By the identity her gain is the gap, $+10$, plus the change in value, $-20$. If the value was as likely to rise by 20 as to fall by 20, this is luck, and on average she earns the 10. If everybody who knew the value also knew that it falls by 20 a year, and the thing paid nothing meanwhile, it was no luck. She has bought at 90 something from which 80 is all that she could expect.
+
+\Statement
+The value $\mu$ is a square integrable semimartingale, possibly with jumps. One unit has paid out $C_t$ in all up to the date $t$. A trader starts without wealth, buys at the rate $x_t$, so that she holds $n_t=\int_0^tx_s\,ds$ units, and keeps the rest in an account with the interest rate $r\ge0$. The price $p$ may be any process, right or wrong. The present value of her wealth at $H$, with the position counted at the value $\mu_H$, is
+\[
+ \mathcal W_H=-\int_0^He^{-rt}x_tp_t\,dt+\int_0^He^{-rt}n_{t-}\,dC_t+e^{-rH}n_H\mu_H .
+\]
+Let
+\[
+ R_t=\mu_t-\mu_0+C_t-r\int_0^t\mu_s\,ds
+\]
+be the \emph{excess gain} from one unit that was bought at its value with borrowed money. If $R$ is a martingale for the traders, holding is a fair game even for those who know the most.
+
+\begin{proposition}[when the gain is the gap]\label{wh:prop:gain}
+\begin{enumerate}[label=(\roman*)]
+\item For every price and every order with $\int_0^H(x^2+|xp|)\,dt<\infty$,
+\begin{equation}\label{wh:eq:id}
+ \mathcal W_H=\int_0^He^{-rt}x_t(\mu_t-p_t)\,dt+\int_0^He^{-rt}n_t\,dR_t .
+\end{equation}
+\item Let $R$ be a square integrable martingale in the filtration of the traders. Then
+\[
+ \E\,\mathcal W_H=\E\int_0^He^{-rt}x(\mu-p)\,dt
+\]
+for every order with $\E\int_0^Hx^2dt<\infty$ and every price with $\E\int_0^Hp^2dt<\infty$.
+\item Let $R$ be a square integrable martingale plus a predictable process $A$ of integrable variation with $A_0=0$. If the equality in \textup{(ii)} holds for all bounded orders and all $H$, then $A=0$. So the payout in \textup{(ii)} is the only one, up to martingales.
+\end{enumerate}
+\end{proposition}
+
+\begin{corollary}[what must be paid out]\label{wh:cor:pay}
+Let $d\mu=-a\mu\,dt+dM$ with a martingale $M$ whose moves nobody foresees, with jumps or without. Then, up to payouts that are martingales, the payout per unit of time is $(a+r)\mu_t$. If $a+r>0$ and $\E\mu^2$ is bounded, the value is the present value of these payouts,
+\[
+ \mu_t=\E\Bigl[\int_t^\infty e^{-r(s-t)}(a+r)\mu_s\,ds\Bigm|\mathcal G_t\Bigr],
+\]
+where $\mathcal G$ is what the traders know, and a position need never be sold.
+\end{corollary}
+
+\Proof
+\begin{proof}[Proof of Proposition~\ref{wh:prop:gain}]
+(i) $n$ is continuous and of finite variation, so $[n,\mu]=0$ and
+$d(e^{-rt}n\mu)=e^{-rt}(x\mu\,dt+n\,d\mu-rn\mu\,dt)$. Insert this in $\mathcal W_H$.
+
+(ii) $\sup_{t\le H}n_t^2\le H\int_0^Hx^2dt$. So $\E[(\int n^2d[R])^{1/2}]\le(\E\sup n^2)^{1/2}(\E[R]_H)^{1/2}<\infty$, and the stochastic integral in \eqref{wh:eq:id} is a martingale by the inequality of Burkholder, Davis and Gundy.
+
+(iii) The equality says $\E\int_0^He^{-rt}n\,dA=0$ for every $n=\int x\,ds$ with bounded adapted $x$. For a bounded adapted $Y$ that is left-continuous, $n^j_t=j\int_{(t-1/j)^+}^tY_sds$ is of this kind and converges to $Y_t$ for $t>0$, boundedly. So $\E\int_0^HY\,dA=0$ for all such $Y$, hence for all bounded predictable $Y$, and $A=0$.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{wh:cor:pay}]
+Here $R$ is a martingale exactly if $C_t-\int_0^t(a+r)\mu_s\,ds$ is one. For the last claim use $\E[\mu_s\mid\mathcal G_t]=e^{-a(s-t)}\mu_t$.
+\end{proof}
+
+\Credit
+That a value is the sum of what it will pay is in every textbook \known{textbook}. The identity is bookkeeping. We state it because models of trading on information often settle each trade at the value of its own date, and (iii) says which asset does that for a real holder \ours{\Door, Appendix E, Proposition E.1 and Corollary E.2}.
+
+\Meaning
+There are, on average, two ways of being paid for a gap.
+\begin{itemize}[nosep]
+\item \emph{The value is paid.} There is a day on which it is handed out, or a right to demand it, or the holding pays piece by piece what the value is expected to lose.
+\item \emph{The price comes round.} Others arrive at the same view, or those who pushed the price away leave, and she closes at a price that is right by then, or nearer to right.
+\end{itemize}
+The first way does not depend on what others do, and the second does. Most of what follows is about making the first way available, since the second cannot be ordered. The proposition leaves out risk, limits on borrowing, and the cost of holding. The next sections bring in cost and the limits on borrowing.

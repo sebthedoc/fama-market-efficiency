@@ -1,0 +1,227 @@
+\section{The law for knowledge in parts}\label{pa:sec:law}
+
+\Idea
+Somebody is paid for what she knows better than the price. She is not paid for what the price lacks. If the value is known in pieces, these are two different things, and the market looks after the first one only.
+
+Take a trader who knows one part of the value. She sees that the public is wrong about her part. But she also knows that the errors of the public about the different parts largely cancel in the sum, because the flow of orders shows the public the sum and not the single parts. What does not cancel is still large beside her own lead, but no single trader can see it. So she must conclude that the public is wrong about the other parts in the opposite direction, and that most of her discovery cancels. She trades on what is left, which is little. All others reason in the same way about their parts. Each of them is nearly level with the price, and together they know that it is far from right.
+
+How far? Traders come until being ahead of the price pays only the rent of their capacity. This fixes what each one is ahead by (Section~\ref{pa:sec:entry}). What the traders themselves do not know, although others in the market do, is a second quantity, and it has to be computed. The computation can be done exactly. The answer is that for a small rent the typical error falls only like the third root of the rent, while the lead of each trader falls like the square root. So cheaper correction makes the price better, and yet, measured against the lead of a trader, the price gets further and further off.
+
+\Example
+The value of a firm has ten independent parts of equal weight, and each is studied by other people. If nobody traded on what they know, the public would be wrong about the share by 30 per cent, as a typical size. Traders rent their capacity, and so many have come that nobody is ahead of the price by more than $0.58$ per cent, which just pays the rent. (All sizes are roots of mean squares, and the numbers are invented.) How wrong is the price?
+
+The theorem below gives the answer through one auxiliary number $y$. It has no meaning by itself: each rent belongs to one $y$, and a smaller rent to a larger one. We took $y=99$, because the sums then come out round, and this is why the lead is $0.58$:
+\begin{align*}
+ \text{capacity:}&\quad \kappa/a=\sqrt{(y-1)(y+1)^2/4}=\sqrt{98\cdot10\,000/4}=495,\\
+ \text{what a trader misses of the other parts:}&\quad v=\frac{3y+1}{(y+1)^2}=\frac{298}{10\,000}=0.030,\\
+ \text{her own error:}&\quad 30\cdot\sqrt{0.9\cdot0.0298}=4.91\ \text{per cent},\\
+ \text{the error of the price:}&\quad \sqrt{4.91^2+0.58^2}=4.95\ \text{per cent}.
+\end{align*}
+So everybody is ahead by $0.58$ per cent, and the price is wrong by $4.95$. That is more than eight times as much. A test of single traders will find that those who know one part beat the price by very little, and by nothing once the rent is paid. It says nothing about the $4.95$. If everybody knew all ten parts, the same rent would leave an error of $0.58$ per cent.
+
+Two guesses fail here. One is that the price should be about as good as its traders are close to it, which gives $0.58$. The other is that each part has its own price, so that ten parts leave ten times the square, $\sqrt{10}\cdot0.58=1.8$ per cent. That is close to a lower bound that holds for all rules of trading by which such traders cover their costs (Section~\ref{pa:sec:floor}), and it is not the answer.
+
+\Statement
+\emph{The market.} The value is a sum of $n$ parts, $\mu=\sum_{i\le n}\mu_i$. Each part follows
+\[
+ d\mu_i=-a\mu_i\,dt+dW_i,\qquad a>0,
+\]
+where the $W_i$ are Brownian motions with equal variance rates and equal correlations $\rho_W\in(-\frac1{n-1},1)$, and all processes are stationary. The value has the news rate $\Sigma$, and $V_0=\Sigma/(2a)$. What matters is one number $m$ and its companion $\theta$,
+\begin{equation}\label{pa:eq:m}
+ \frac1m=\frac{1+(n-1)\rho_W}n,\qquad\theta=1-\frac1m .
+\end{equation}
+Here $1/m$ is the share of the news of $\mu$ that somebody can foretell from one part, and $\theta$ the share that she cannot. For independent parts $m=n$. We call $m$ the number of parts, although it need not be whole if the parts overlap. We take $m>1$. If $m=1$, everybody knows the value and the error is $2k$ (\Door, Theorem~B.2).
+
+The public sees the flow $dQ=X\,dt+\sz\,dZ$ and nothing else, where $X$ is the total order of the informed and the noise $Z$ is independent of all parts. The price is its best estimate, so all errors here are hidden ones. Traders of kind $i$ see $\mu_i$ and the past flow. There is a continuum of them, so that none moves the price, and each kind has the total capacity $T>0$. A trader who orders $y$ per unit of capacity earns
+\begin{equation}\label{pa:eq:pay}
+ \E\Bigl[y\,(\mu-p)-\frac{y^2}2\Bigr]-k
+\end{equation}
+per unit of capacity and time. We look at \emph{stationary linear equilibria}. In these the order of each trader is best for her, no unit of capacity earns more or less than nothing, all processes are stationary, and the total order of kind $i$ is $G\mu_i$ plus a linear functional of the public record, with the same stable causal filter $G$ for all kinds.
+
+\begin{theorem}[the law for knowledge in parts]\label{pa:thm:law}
+Let $m>1$.
+\begin{enumerate}[label=(\roman*)]
+\item For every rent with $0<2k<V_0/m$ there is exactly one stationary linear equilibrium of the kind just described. For $2k\ge V_0/m$ there is none, and nobody trades (Section~\ref{pa:sec:entry}).
+\item Let $V_i$ be the error with which a trader knows the value. Then $V=V_i+2k$. The equilibria are the points of a curve with the parameter $y\in(1,\infty)$:
+\begin{equation}\label{pa:eq:curve}
+\begin{gathered}
+ v=\frac{3y+1}{(y+1)^2},\qquad \zeta=\frac{2\sqrt\theta}{m\,(y+1)\sqrt{y-1}},\\
+ \frac V{V_0}=1-\Bigl(\sqrt{\zeta^2+1-\theta v}-\zeta\Bigr)^2,\qquad \frac{2k}{V_0}=\frac V{V_0}-\theta v ,
+\end{gathered}
+\end{equation}
+and $V_i=\theta vV_0$. So $v$ is the share of the other parts that a trader still does not know after having watched the flow.
+\item As $k/V_0\to0$ with $m$ fixed,
+\begin{equation}\label{pa:eq:third}
+ V\ \sim\ \frac3{2^{4/3}}\,\bigl((m-1)\,2k\bigr)^{2/3}\,V_0^{1/3},\qquad\text{that is}\qquad V^3\sim\tfrac{27}4\,(m-1)^2k^2\,V_0 .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The constant is $3/2^{4/3}=1.1906$. Neither the noise $\sz$ nor the reversion $a$ appears, except through $V_0$. Figure~\ref{pa:fig:law} and Table~\ref{pa:tab:law} show the exact law.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=0.80\textwidth,height=6.8cm,xmin=0.03,xmax=30,ymin=0.03,ymax=40,axis lines=left,
+ xlabel={lead of each trader over the price, per cent},ylabel={error of the price, per cent},
+ xtick={0.03,0.1,0.3,1,3,10,30},xticklabels={0.03,0.1,0.3,1,3,10,30},ytick={0.03,0.1,0.3,1,3,10,30},yticklabels={0.03,0.1,0.3,1,3,10,30},
+ every axis plot/.append style={thick},clip=false]
+\addplot[black!45,dashed,domain=0.03:30]{x};
+\addplot[blue!80!black] table {fig_m2.dat};
+\addplot[red!75!black] table {fig_m10.dat};
+\node[font=\footnotesize,anchor=south east,red!75!black] at (axis cs:0.22,2.7){ten parts};
+\node[font=\footnotesize,anchor=north west,blue!80!black] at (axis cs:0.22,1.05){two parts};
+\node[font=\footnotesize,anchor=north west] at (axis cs:0.55,0.5){everybody knows the value};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{How wrong the price is, against what each trader is ahead by, if the public alone would be wrong by 30 per cent. A lower rent moves the market to the left. The gap between the lines and the dashed one widens as correction gets cheaper (the scales are logarithmic, so the gap shows a ratio). From \eqref{pa:eq:curve}.}\label{pa:fig:law}
+\end{figure}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Lead $\sqrt{2k}$ of each trader, per cent & 5 & 2 & 1 & 0.5 & 0.2 \\ \midrule
+Everybody knows the value & 5.0 & 2.0 & 1.0 & 0.5 & 0.2 \\
+$m=2$ & 10.9 & 5.7 & 3.5 & 2.2 & 1.2 \\
+$m=3$ & 13.2 & 7.0 & 4.4 & 2.7 & 1.5 \\
+$m=5$ & 16.1 & 8.7 & 5.5 & 3.4 & 1.9 \\
+$m=10$ & 20.5 & 11.3 & 7.1 & 4.5 & 2.4 \\
+$m=30$ & 28.6 & 16.3 & 10.4 & 6.6 & 3.6 \\ \bottomrule
+\end{tabular}
+\caption{The error $\sqrt V$ of the price in per cent, if the public alone would be wrong by 30 per cent. From \eqref{pa:eq:curve}.}\label{pa:tab:law}
+\end{table}
+
+\Proof
+The proof has four steps. The first turns the market into one equation for one function. The second ties the rent to the capacity. The third shows that the equation has a solution, and the fourth finds it.
+
+\emph{Notation for the proof.} Filters are written as functions of $s$ in the right half plane, with values on the axis $s=i\omega$. A function is \emph{outer} if it is fixed by its modulus on the axis through the Poisson integral of the logarithm. Put $A=a^2+\omega^2$, $\tilde T=nT/m$ and $\kappa=\sqrt{\theta\Sigma}\,\tilde T/\sz$. So $\kappa$ measures capacity, in units of a rate.
+
+\begin{lemma}[the equation]\label{pa:lem:eq}
+In a stationary linear equilibrium there is an outer function $E$, real on $(0,\infty)$, such that $E/(E+g)$ is stable,
+\begin{equation}\label{pa:eq:E}
+ |E(i\omega)|^2=A+\kappa^2\Bigl|\frac E{E+g}(i\omega)\Bigr|^2,\qquad g>0,\quad g\,(\eta+g)=\kappa^2,\quad\eta=E(a),
+\end{equation}
+and
+\begin{equation}\label{pa:eq:v}
+ V=V_i+2k,\qquad V_i=\theta V_0v,\qquad v=\frac\eta{\eta+g} .
+\end{equation}
+Conversely, every such $E$ belongs to a stationary linear equilibrium, whose rent is $2k=V-V_i$.
+\end{lemma}
+\begin{proof}
+\emph{The best order.} Let $q_i$ be the forecast of $\mu$ by a trader of kind $i$. Her order depends on what she knows, so she maximises $\E[y(q_i-p)-y^2/2]$, and $y=q_i-p$ is the only best order. It earns $\frac12\E(q_i-p)^2-k$. As $p$ is the best forecast from a part of what she knows, $\E(q_i-p)^2=V-V_i$. No unit earns anything net, so $V-V_i=2k$.
+
+\emph{What she learns from the flow.} The functionals of the public record in the orders are known to everybody, who can subtract them. What remains is $dY=\sum_jG\mu_j\,dt+\sz\,dZ$. Write
+\[
+ \sum_{j\ne i}\mu_j=\Bigl(\frac nm-1\Bigr)\mu_i+M .
+\]
+By \eqref{pa:eq:m} the news of $M$ is uncorrelated with that of $\mu_i$. As all parts have the same reversion, the process $M$ is independent of the process $\mu_i$, and its news has the rate $\theta\Sigma$. The trader knows $\mu_i$. So she subtracts $\frac nmG\mu_i$ from the flow and estimates $M$ from $GM\,dt+\sz\,dZ$. Let $H$ be the best causal filter for this. Then
+\[
+ q_i=\frac nm(1-HG)\mu_i+(\text{a functional of }Y) .
+\]
+All traders of kind $i$ together order $T(q_i-p)$. So $G$ must satisfy
+\begin{equation}\label{pa:eq:fix}
+ G=\tilde T\,(1-HG) .
+\end{equation}
+
+\emph{The filter.} Let $\psi=\theta\Sigma|G|^2/(\sz^2A)$ on the axis, let $D$ be the outer function with $|D|^2=1+\psi$, and put $E(s)=(s+a)D(s)$. By Wiener's formula
+\[
+ H(s)=\frac c{\sz^2E(s)},\qquad c=\frac{\theta\Sigma\,G(a)}{E(a)},\qquad V_i=\frac{\theta\Sigma}{2a}-\frac{c^2}{2a\sz^2} .
+\]
+Put $g=\tilde Tc/\sz^2$. Then $V_i=\theta V_0(1-g^2/\kappa^2)$, and \eqref{pa:eq:fix} reads $G\,(1+g/E)=\tilde T$, that is $G=\tilde TE/(E+g)$. Insert this in $|E|^2=A(1+\psi)$ to get the first part of \eqref{pa:eq:E}. At $s=a$ it gives $g=\tilde T^2\theta\Sigma/(\sz^2(\eta+g))=\kappa^2/(\eta+g)$. So $1-g^2/\kappa^2=1-g/(\eta+g)=\eta/(\eta+g)$, which is $v$. The quadratic equation for $g$ has one positive and one negative root. For the negative one $\eta+g<0$, and $v$ would be negative, which is impossible for a mean square.
+
+\emph{The converse.} Given $E$, let $G=\tilde TE/(E+g)$. By the same formulas $G$ satisfies \eqref{pa:eq:fix}, with the filter $H$ that belongs to it. Let each trader order $q_i-p$. These orders are best replies, one trader does not change the flow, and the rent $2k=V-V_i$ leaves nobody a gain or a loss. This rent is positive, since $G\ne0$ and the noise keeps the public from knowing $\mu_i$.
+\end{proof}
+
+\begin{lemma}[rent and capacity]\label{pa:lem:rent}
+In every stationary linear equilibrium
+\[
+ \frac{2k}{V_0}=2\zeta\sqrt{1-\frac V{V_0}}\qquad\text{with}\qquad\zeta=\frac{\sqrt\theta\,a}{m\kappa} .
+\]
+\end{lemma}
+\begin{proof}
+The total order $X=T\sum_i(q_i-p)$ has the mean zero given the public record, because $p$ is the public forecast of each $q_i$. So the flow is itself the news of the public, and $dp=-ap\,dt+\Lambda\,dQ$ with $\Lambda=\E[X(\mu-p)]/\sz^2$. The mean square of the price is constant, and so is that of the value. Hence $0=\Sigma-2aV-\sz^2\Lambda^2$, and all traders together take in $\E[X(\mu-p)]=\sz\sqrt{\Sigma-2aV}$. On the other hand a unit of capacity of kind $i$ takes in $\E[(q_i-p)(\mu-p)]=V-V_i=2k$, and there are $nT$ units. So $2k\,nT=\sz\sqrt\Sigma\sqrt{1-V/V_0}$. Insert $nT=m\kappa\sz/\sqrt{\theta\Sigma}$ and $\Sigma=2aV_0$.
+\end{proof}
+
+\emph{A solution exists.} We use a class of functions that the equation maps into itself. A \emph{complete Bernstein function} is a function $F$ that is analytic off $(-\infty,0]$ and nonnegative on $(0,\infty)$, with $\operatorname{Im}F\ge0$ in the upper half plane. These functions form a convex cone, closed under pointwise limits on $(0,\infty)$, and such limits are locally uniform off $(-\infty,0]$. If $F\ne0$ is in the cone, so are $F/(F+g)$ for $g>0$ and $F(s^\alpha)$ for $0<\alpha<1$, and $|\arg F(s)|\le|\arg s|$ \citep{schillingsongvondracek2012}. In particular $\operatorname{Re}F\ge0$ on the right half plane.
+
+\begin{lemma}\label{pa:lem:cbf}
+Let $F$ be a complete Bernstein function with $|F|\le1$ on the right half plane. Then the outer function $E$ with $|E(i\omega)|^2=A+\kappa^2|F(i\omega)|^2$ is a complete Bernstein function.
+\end{lemma}
+\begin{proof}
+First replace $F$ by $F(s^\alpha)$ with $\alpha<1$. This function is bounded, and continuous up to both sides of $(-\infty,0)$. Let $\Phi(s)=a^2-s^2+\kappa^2F(s)F(-s)$. On the axis $E(s)E(-s)=\Phi(s)$, and $E$ is continuous there except perhaps at $0$, since $\Phi$ is smooth and positive there. So $E(s)=\Phi(s)/E(-s)$ continues $E$ across the axis to the plane off $(-\infty,0]$. As $E$ is outer with $|E|\ge\sqrt A$ on the axis, $|E(-s)|\ge|a-s|$ on the left half plane. So the continuation is bounded near $0$ and grows at most linearly. At $s=-r+i0$ with $r>0$
+\[
+ \operatorname{Im}E=\frac{\kappa^2F(r)\operatorname{Im}F(-r+i0)}{E(r)}\ \ge\ 0,
+\]
+and $E$ is real on $(0,\infty)$. A harmonic function in the upper half plane that grows at most linearly and has nonnegative boundary values is a Poisson integral plus a multiple of $\operatorname{Im}s$. Here the multiple is $\lim E(s)/s=1$, because $|E|^2/A\to1$ at infinity. So $\operatorname{Im}E\ge0$. Now let $\alpha\to1$. The moduli on the axis converge for each $\omega\ne0$ and lie between $\sqrt A$ and $\sqrt{A+\kappa^2}$. So $E$ converges, and the cone is closed.
+\end{proof}
+
+\begin{lemma}\label{pa:lem:exist}
+For every $\kappa>0$ equation \eqref{pa:eq:E} has a solution that is a complete Bernstein function.
+\end{lemma}
+\begin{proof}
+Let $\mathcal K$ be the set of complete Bernstein functions with $s+a\le E(s)\le s+\sqrt{a^2+\kappa^2}$ for $s>0$. It is convex, and compact for locally uniform convergence off $(-\infty,0]$. For $E\in\mathcal K$ let $g$ be the positive root of $g(E(a)+g)=\kappa^2$, and let $\Theta(E)$ be the outer function with $|\Theta(E)|^2=A+\kappa^2|E/(E+g)|^2$ on the axis. As $\operatorname{Re}E\ge0$, $|E/(E+g)|\le1$. By Lemma~\ref{pa:lem:cbf} and the two bounds on the modulus $\Theta(E)\in\mathcal K$. The map $\Theta$ is continuous, by dominated convergence in the Poisson integral of $\ln|\Theta(E)|$. By the theorem of Schauder and Tychonoff it has a fixed point.
+\end{proof}
+
+\emph{The solution can be written down.} This step gives the constant.
+
+\begin{theorem}[closed form]\label{pa:thm:closed}
+Let $\kappa>0$. There is exactly one $y>1$ with
+\begin{equation}\label{pa:eq:y}
+ \frac{\kappa^2}{a^2}=\frac{(y-1)(y+1)^2}4 ,
+\end{equation}
+and equation \eqref{pa:eq:E} has exactly one solution $E$ with a stable $E/(E+g)$. It has $E(0)=a\sqrt y$,
+\begin{equation}\label{pa:eq:Ng}
+ \eta=\frac{a(3y+1)}{2\sqrt y},\qquad g=\frac{a\sqrt y\,(y-1)}2,\qquad v=\frac{3y+1}{(y+1)^2},
+\end{equation}
+and on the right half plane
+\begin{equation}\label{pa:eq:cubic}
+ s^2=a^2+\frac{E^2(E-\eta)}{E+g} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Lemma~\ref{pa:lem:exist} gives a solution. Let $E$ be any solution, $W=E+g$, and
+\[
+ J(s)=E+\frac{a^2-s^2}E+\frac{\kappa^2}W-g .
+\]
+On the axis \eqref{pa:eq:E} says $|E|^2(1-\kappa^2/|W|^2)=A$. So $A/E=\bar E(1-\kappa^2/|W|^2)$, and
+\[
+ J=E+\bar E+\frac{\kappa^2(\bar W-\bar E)}{|W|^2}-g=2\operatorname{Re}E+\frac{\kappa^2g}{|W|^2}-g
+\]
+is real. Also $|W|>\kappa\ge g$, so $|E/W|\le1+g/|W|<2$, $|E|^2\le A+4\kappa^2$ and $|E|\ge\sqrt A$. Hence $|J|$ is at most a constant times $1+|\omega|$ on the axis. On the right half plane $E/(s+1)$ and $(s+a)/E$ are bounded, because $E$ is outer. So is $1/W=(E/W)/E$: here $E/W$ is stable, $1/E$ is outer, and $|1/W|<1/\kappa$ on the axis. So $J/(s+1)$ is a bounded analytic function there. By reflection $J$ is entire. It grows at most linearly, so it is $c_0+c_1s$. It is real on $(0,\infty)$, so $c_1$ is real, and it is real on the axis, so $c_1=0$. Thus $J$ is constant, and its value is $J(a)=\eta+\kappa^2/(\eta+g)-g=\eta$. With $\kappa^2=g(\eta+g)$ the equation $J=\eta$ is \eqref{pa:eq:cubic}.
+
+It remains to find $\eta$. As $E$ is outer, $E(s)\ge s+a$ for $s>0$. Equation \eqref{pa:eq:cubic} is a cubic equation for $E$ whose coefficients are polynomials in $s^2$. $E$ is bounded and continuous near $0$, on the axis too, and its limit points at $0$ are roots of the cubic there. So it has a limit $e_0\ge a$ at $s=0$. Suppose that $e_0$ is a simple root there. Then near $0$ $E$ is an analytic function of $s^2$, and so it is real on the axis. Then $J=\eta$ and the reality of $E$ give $2E+\kappa^2g/W^2-g=\eta$, so $E$ would be constant near $0$, against \eqref{pa:eq:cubic}. So $e_0$ is a multiple root of $E^3-\eta E^2+a^2E+a^2g$. The derivative vanishes there, which gives $\eta=(3e_0^2+a^2)/(2e_0)$, and then $g=e_0(e_0^2-a^2)/(2a^2)$. With $y=e_0^2/a^2$ this is \eqref{pa:eq:Ng}. Here $y>1$ since $g>0$. Moreover $\eta+g=a(y+1)^2/(2\sqrt y)$, and $\kappa^2=g(\eta+g)$ is \eqref{pa:eq:y}. The right side of \eqref{pa:eq:y} increases from $0$ to $\infty$, so $\kappa$ fixes $y$, $\eta$ and $g$. Finally \eqref{pa:eq:cubic} reads
+\begin{equation}\label{pa:eq:double}
+ s^2=\frac{(E-e_0)^2(E+\varsigma)}{E+g},\qquad\varsigma=\frac{a(y-1)}{2\sqrt y}<g .
+\end{equation}
+For $s>a$ it has only one root $E>0$. For $0<E<\eta$ the right side of \eqref{pa:eq:cubic} is less than $a^2$, and that of \eqref{pa:eq:double} increases for $E>e_0$, where $e_0<\eta$. So $E$ is fixed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:thm:law}]
+\emph{The curve.} Let $z=2k/V_0$. By \eqref{pa:eq:y} $\kappa/a=\frac12(y+1)\sqrt{y-1}$, so the $\zeta$ of Lemma~\ref{pa:lem:rent} is that of \eqref{pa:eq:curve}. By \eqref{pa:eq:v} $1-V/V_0=1-\theta v-z$, and Lemma~\ref{pa:lem:rent} says $z=2\zeta\sqrt{1-V/V_0}$. This is a quadratic equation for $\sqrt{1-V/V_0}$, whose positive root is the one in \eqref{pa:eq:curve}. By Lemma~\ref{pa:lem:eq} and Theorem~\ref{pa:thm:closed} each $y>1$ gives one equilibrium, and there are no others.
+
+\emph{Each rent has one point.} Square $z=2\zeta\sqrt{1-\theta v-z}$ and use $1-v=\kappa^2/(\eta+g)^2$ and $1-\theta=\frac1m$:
+\begin{equation}\label{pa:eq:one}
+ \frac{m^2z^2}{4\theta a^2}-\frac1{\kappa^2}\Bigl(\frac1m-z\Bigr)=\frac\theta{(\eta+g)^2}=\frac{4\theta y}{a^2(y+1)^4} .
+\end{equation}
+The left side increases strictly in $z$. At $z=\frac1m$ it is $1/(4\theta a^2)$, and the right side is less than $\theta/(4a^2)$, since $y>1$. So $z<\frac1m$ in every equilibrium: there is none for $2k\ge V_0/m$. For $z<\frac1m$ the left side increases strictly in $\kappa$ too. The right side falls as $y$ and $\kappa$ rise. So $z$ falls strictly as $\kappa$ rises, and no rent belongs to two capacities. All rents below $V_0/(2m)$ occur, because $z$ is continuous in $\kappa$ with the limits $1-\theta=\frac1m$ as $\kappa\to0$, where $v\to1$ and $\zeta\to\infty$, and $0$ as $\kappa\to\infty$, where $v\to0$ and $\zeta\to0$.
+
+\emph{Small rents.} As $z\to0$, $y\to\infty$, $\kappa^2/a^2\sim y^3/4$ and $v\sim3/y\sim3\,(2\kappa/a)^{-2/3}$. By Lemma~\ref{pa:lem:rent} $\kappa/a\sim2\sqrt\theta/(mz)$. So
+\[
+ \theta v\ \sim\ 3\,\theta\Bigl(\frac{mz}{4\sqrt\theta}\Bigr)^{2/3}=\frac3{2^{4/3}}\,(\theta mz)^{2/3}=\frac3{2^{4/3}}\,\bigl((m-1)z\bigr)^{2/3},
+\]
+and $V/V_0=\theta v+z$, where $z$ is of smaller order.
+\end{proof}
+
+\Credit
+That traders with different information must forecast each other's forecasts goes back to \citet{townsend1983}. That each may know a part of the value and that such a market can be stationary and linear is known in discrete time and without costs \citep{bernhardtseilertaub2010}. The reason why old news is played down is theirs too: given the prices, what is left of the old signals of different traders offsets, so each trader cuts back on hers. They find it numerically; we have read a version of 2008. Finitely many traders with different signals about one fixed value are studied by \citet{fosterviswanathan1996} and \citet{backcaowillard2000}. In \citet{goldsteinyang2015}, a model of one round, traders know different parts of the value, and there this makes prices more informative. For traders who each lack a part that others know, \citet{makarovrytchkov2012} show in a related model that no finite number of state variables is enough, and compute the solution numerically. Closed forms with beliefs about beliefs, found with the same kind of transform, are in \citet{kasawalkerwhiteman2014}. The equation \eqref{pa:eq:E} is of the type of \citet{yovitsjackson1955}.
+
+The power two thirds is not ours. It is in print for a cost and free entry in other settings \citep{kyleobizhaeva2019}, and for one round of trade it can be derived from a theorem of \citet{khorramithereze2026}. A two-thirds power of a trading cost also governs how fast the private signals of competing traders about a \emph{fixed} value reach a market through its past prices. The public variance there falls like the inverse of the third root of time \citep[Proposition~5.1]{vives1993}. We have read the model and the results of this article; the book \citep{vives2008} we know from the author's lecture notes of 2009. That case differs from ours in four ways. Each trader has one noisy signal of the whole value and not one part of it. The cost is a charge on trades and not a rent. The law is about the speed of learning and not about an error that stays. And that slow rate disappears when competitive market makers set the price, while ours holds with such a price, because of the parts. The reason behind both is alike: the better the public knows, the less a trader acts on what she knows. That people come until knowing more pays only what it costs is the principle of \citet{grossmanstiglitz1980}.
+
+We are not aware of an explicit solution of a stationary market in which competing traders each know a part and pay for capacity, or of the constant $3/2^{4/3}$ in such a law, or of the comparison between what each trader is ahead by and how wrong the price is. We searched by topic and author and read the works above in part; \citet{townsend1983} we know from others. The same holds for \citet{fosterviswanathan1996}, \citet{backcaowillard2000} and \citet{goldsteinyang2015}. In the theory of channels with feedback, several senders are designed to serve one receiver, and the capacity of the best linear codes is known \citep{ardestanizadehwiggerkimjavidi2012}. We searched that literature briefly and found no law of this kind for senders who each act for themselves.
+
+\Meaning
+\emph{It means} that `nobody can beat this market' and `this price is right' are two statements, and that in a market with rents and scattered knowledge the first one says little about the second. Tests of whether professionals beat the market look at the lead. The theorem is a case in which the lead can be made as small as one likes and the price remains, by comparison, further and further off.
+
+It also says where help would work in such a market. A lower rent helps slowly: when the rent is small, it must fall to about an eighth to halve the typical error. Fewer parts help in the same way, because for small rents only the product $(m-1)k$ counts. If the ten parts were joined in five pairs, and each trader knew one pair, the error in the table would fall from $7.1$ to $5.5$ per cent at the same rent. Half the rent would do nearly as much and give $5.6$. What is different in kind is to join all parts in every head. Then the error would fall to $1$.
+
+\emph{It does not mean} that a real price is wrong by the numbers in the table. We know of no measurement of the rent of trading capacity, and nobody has counted the parts. The error is a hidden one: it is measured against what the traders know together, and the price is the best estimate from what is public. The theorem has nothing to say about prices that anybody can see to be absurd.
+
+\emph{Its conditions} are normal news, parts of equal size, equally correlated with each other, that return to their mean at one rate, many small traders who do not mind risk, equal capacity for each kind, capacity that is rented in one amount for all time, and orders that are linear in what the traders know. For other orders we have only the lower bound of Section~\ref{pa:sec:floor} and, if traders can bind themselves, the rules of Section~\ref{pa:sec:announced}. Parts of different size, and finitely many traders, are open \open. And nobody here is allowed to know all the parts. If such people may come as freely as the others, the divided part of the error is gone. Section~\ref{pa:sec:joining} asks what that takes.

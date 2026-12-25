@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{../common/preamble}
+\title{Hard to beat and still wrong\\[4pt]\large Prices in a market where each knows a part}
+\author{Sebastian Sonntag}
+\date{Edition v42.0, 25 December 2026}
+\begin{document}\maketitle
+\begin{abstract}\noindent It is common to trust a price because nobody can beat it. We study a market in which this reason fails. The value is known, but in parts, and each trader knows one of them. Traders rent the means to trade and come until being ahead of the price pays only the rent. So each of them is nearly level with the price, and any test of single traders who know one part will find the market hard to beat. Yet the price is far from what they know together. For normal news, equal parts, small traders and linear orders we solve this market exactly. If $k$ is the rent, $m$ the number of parts and $V_0$ the mean squared error that would remain without trade, each trader is ahead by the mean square $2k$, and the squared error of the price is close to $\frac32\,2^{-1/3}((m-1)2k)^{2/3}V_0^{1/3}$ when $k$ is small. As the news returns to its mean more and more weakly, the price drifts away from the value over long times, although each trader stays as close to it as before. For traders who may use any rules but must cover their costs we have a lower bound. If the traders could bind themselves to announced linear rules, the squared error would fall in proportion to a small rent; such rules would not last by themselves. Divided knowledge lasts only if joining the parts costs more than a certain share of what the informed earn; the share is computed, not proved. All these errors are hidden from the public. The work does not say how wrong any real price is.\end{abstract}
+\setcounter{tocdepth}{1}\tableofcontents
+
+\input{sections/s1_intro}
+\input{sections/s2_market}
+\input{sections/s3_entry}
+\input{sections/s4_law}
+\input{sections/s5_behaviour}
+\input{sections/s6_norevert}
+\input{sections/s7_floor}
+\input{sections/s8_sum}
+\input{sections/s9_joining}
+\input{sections/s10_learn}
+\input{sections/s11_limits}
+
+\appendix
+\input{sections/a_noisy}
+
+\input{../common/notation}
+\bibliographystyle{plainnat}\bibliography{../common/works}
+\end{document}

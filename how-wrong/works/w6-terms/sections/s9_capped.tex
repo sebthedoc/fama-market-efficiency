@@ -1,0 +1,171 @@
+\providecommand{\cF}{\mathcal F}\providecommand{\artanh}{\operatorname{artanh}}\providecommand{\capx}{\bar x}
+\section{A cap on orders}\label{tt:sec:capped}
+
+\Idea
+Up to now an order could be as large as its owner was willing to pay for. Suppose that a rule, a broker or a lender sets an upper limit to the size of any order. What does this do to the price?
+
+For one asset it hurts twice. When the news turns, the price should jump. With a cap it cannot. It has to walk, and on its way it stands at levels where it is worse than it need be. So there is a smallest error that no capped trader can beat, and at every larger error more has to be told than would otherwise be needed.
+
+With many assets the picture changes. Traders who only want prices to be right can share the work: a message about one asset may travel in the orders of all the others. No single order need be large. Then the harm in telling goes away, and errors come within reach that one asset alone could never have. This is what engineers call coding, and it needs traders who do not mind trading an asset for the sake of another.
+
+Somebody who lives from the trade may mind. Whoever takes in as much as a price taker does at the same error gains nothing from such codes, as long as the price taker's orders stay under the cap.
+
+\Example
+Shares are worth 110 or 90 dollars and each switches on average once in two units of time. One unit of value is 10 dollars, and the noise has the strength $1$. No order may be larger than the cap.
+\begin{center}\small
+\begin{tabular}{@{}rrrcc@{}}\toprule
+ & \multicolumn{2}{c}{Least typical error, dollars} & \multicolumn{2}{c@{}}{Least that must be told at the error 7.7 dollars}\\
+Cap & one share & very many shares & one share & very many shares\\ \midrule
+1 & 8.5 & 7.6 & out of reach & 0.4715\\
+2 & 6.6 & 2.5 & 0.4880 & 0.4715\\
+3 & 5.4 & 0.2 & 0.4777 & 0.4715\\
+5 & 3.9 & under 0.01 & 0.4736 & 0.4715\\ \bottomrule
+\end{tabular}
+\end{center}
+(Computed from Theorems~\ref{cp:thm:one} and~\ref{cp:thm:many} \numbers. The third and the last column are limits as the number of shares grows.) At the cap 2 one share alone can never be nearer than 6.6 dollars. Very many of them, helping each other, can come near 2.5. In what has to be told the gain is small, three to four per cent at most in the table. In the error that can be reached it is large.
+
+\Statement
+The value of each asset is $\pm1$ and switches at the rate $a/2$ in each direction, independently of the others. The orders for all $n$ assets may use the news of all, but not its future, and the public sees all $n$ flows, whose noises are independent and have the strength $\sz$. The means $V$, $\Pi$ and $\iota$ are those of Section~\ref{tt:sec:twovalues}, taken as averages over the assets. In addition every single order satisfies $|X|\le\capx$. So no leak is above $\capx^2/(2\sz^2)$ per asset. Let $\Lambda^{\capx}_n(V,\Pi)$ be the least leak per asset, or $+\infty$ if the pair cannot be approached. As before, the least rate at which a public with the error $V$ must learn is
+\[
+ R(V)=a\,r\artanh r,\qquad r=\sqrt{1-V} .
+\]
+Put $\kappa=a\sz^2/\capx^2$ and
+\[
+ J_*(y)=\exp\Bigl(-\kappa\,\frac{y^2}{1-y^2}\Bigr)\quad(0\le y<1),\qquad J_*(1)=0 .
+\]
+For $0<s\le1$ let $\nu_s$ be the symmetric law on $[-s,s]$ that has on $(0,s)$ the density $2\kappa J_*(y)(1-y^2)^{-2}/n_s$ and at $\pm s$ the mass $J_*(s)/(s\,n_s)$ each, where $n_s$ makes the total mass $1$. A price with this law moves as fast as the cap allows inside $(-s,s)$ and waits at $\pm s$. Let $V(s)=1-\int y^2d\nu_s$ and $\iota(s)=a\int y\artanh y\,d\nu_s$.
+
+\begin{theorem}[one asset with a cap]\label{cp:thm:one}
+\begin{enumerate}[label=(\roman*)]
+\item As $s$ goes from $0$ to $1$, $V(s)$ falls strictly and continuously from $1$ to $V(1)>0$. No rule with the cap $\capx$ has a smaller long-run error than $V(1)$. This is the error that price takers with the capacity $\capx$ leave without a cap.
+\item For $V(1)\le V<1$ the least leak is $\Lambda^{\capx}_1(V,0)=\iota(s)$ with $V(s)=V$. This is a strictly convex function of $V$, and $\Lambda^{\capx}_1(V,\Pi)\ge\Lambda^{\capx}_1(V,0)$ for all $\Pi$.
+\item $\Lambda^{\capx}_1(V,0)>R(V)$ for every $V\in(0,1)$ and every cap.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[many assets with a cap]\label{cp:thm:many}
+Let $0<V<1$.
+\begin{enumerate}[label=(\roman*)]
+\item $\Lambda^{\capx}_n(V,\Pi)\ge R(V)$ for all $n$ and $\Pi$. If $R(V)>\capx^2/(2\sz^2)$, no rule with the cap reaches the error $V$, for any number of assets.
+\item If $R(V)<\capx^2/(2\sz^2)$, then with zero takings the error $V$ and the leak $R(V)$ can be approached together as $n\to\infty$.
+\item If $R(V)<\capx^2/(2\sz^2)$, there are $\Pi_0>0$ and $\delta_0>0$ such that for each $\Pi\in[0,\Pi_0]$ and arbitrarily large $n$ there are rules for $n$ assets, as near to $(V,\Pi)$ as we like, whose leak per asset is at most $\Lambda^{\capx}_1(V,\Pi)-\delta_0$. (If one asset cannot reach $V$, that number is $+\infty$.)
+\end{enumerate}
+\end{theorem}
+So with a cap the least error is $V(1)$ for one asset, and with many assets every error above the solution of $R(V)=\capx^2/(2\sz^2)$ can be approached.
+
+\begin{proposition}[where codes are worth nothing]\label{cp:prop:taker}
+Let $\hat V(T)$ be the error that price takers with the capacity $T$ leave. If $T\le\capx$, then at this error and at the takings $T\hat V(T)$
+\[
+ \Lambda^{\capx}_n=\Lambda^{\capx}_1=\frac{T^2\hat V(T)}{2\sz^2}\qquad\text{for every }n .
+\]
+More generally, if the least leak without a cap at $(V,\Pi)$ is reached by orders $\frac{c(p)}{1-p^2}\,e$ with $|c(p)|\le\capx(1-p^2)$, then $\Lambda^{\capx}_n(V,\Pi)=\Lambda(V,\Pi)$ for every $n$.
+\end{proposition}
+
+\Proof
+We use from \emph{New results}: without a cap many independent assets do not lower the leak per asset (Theorem~N30.3), the lower limits \eqref{tr:eq:low} hold for $n$ assets, and rules can be played as follows (Lemma~N12.8).
+\begin{quote}
+Let $0<s<1$, let $c\ge0$ on $[-s,s]$ be positive inside and zero at $\pm s$, and let $c^2$ be Lipschitz. Then the order $\frac{c(p)}{1-p^2}\,e$ can be played, $p$ stays in $[-s,s]$ if it starts there, and its law tends to the density $2a\sz^2J/c^2$ with $J'=-y\,2a\sz^2J/c^2$, $J(\pm s)=0$.
+\end{quote}
+
+\begin{proof}[Proof of Theorem~\ref{cp:thm:one}]
+\emph{Step 1: what a cap means for the price.} Let $c=\E[Xe\mid\cF]$, so that $dp=-ap\,dt+\sz^{-1}c\,dI$. Let $x_\pm\in[-\capx,\capx]$ be the means of $X$ given $\cF$ and $\mu=\pm1$. Then $c=\frac12(1-p^2)(x_+-x_-)$. Hence
+\begin{equation}\label{cp:eq:cap}
+ |c|\le\capx(1-p^2).
+\end{equation}
+The leak is at least $\frac1{2\sz^2}$ times the mean of $c^2/(1-p^2)$, by Jensen's inequality given $\mu$ and $\cF$, with equality if $X$ is a function of the two.
+
+Consider the shares of time that $(p,c)$ spends at each place up to $H$. These laws live on the compact set given by \eqref{cp:eq:cap}. Take a limit as $H\to\infty$, let $P$ be its law of $p$, and $J(y)=\E[p;\,p>y]$. For a function $F$ with a continuous second derivative It\^o's formula gives in the limit
+\[
+ \frac1{2\sz^2}\E[c^2F''(p)]=a\,\E[pF'(p)] .
+\]
+There is equality here for every $F$, convex or not, because $c$ is bounded and nothing can escape to infinity. It follows that $\E p=0$ and $\E[c^2;\,p\in dy]=2a\sz^2J(y)\,dy$. With \eqref{cp:eq:cap},
+\begin{equation}\label{cp:eq:dens}
+ P(dy)\ \ge\ \frac{2\kappa J(y)}{(1-y^2)^2}\,dy\qquad\text{on }(-1,1).
+\end{equation}
+The function $c^2/(1-p^2)\le\capx^2(1-p^2)$ is continuous on the compact set, with the value $0$ at $p=\pm1$. So the limit of the leaks is at least
+\begin{equation}\label{cp:eq:leak}
+ a\int_{-1}^1\frac{J(y)}{1-y^2}\,dy=a\,\E_P[p\artanh p] .
+\end{equation}
+
+\emph{Step 2: all such laws are mixtures.} Let $P$ have mean $0$ and satisfy \eqref{cp:eq:dens}. Its mirror image has $J(-y)$ in place of $J(y)$ for almost all $y$, and satisfies \eqref{cp:eq:dens} too. So does the mean of the two, with the same error and the same value of \eqref{cp:eq:leak}. Hence let $P$ be symmetric. On $(0,1)$ we have $dJ=-y\,P(dy)\le-2\kappa yJ(1-y^2)^{-2}dy$, while $J_*'=-2\kappa y(1-y^2)^{-2}J_*$. So $J/J_*$ does not increase on $[0,1)$. In particular $J(1-)=0$, and $P$ has no mass at $\pm1$. Write $J(y)/J_*(y)=\rho((y,1])$ with a finite measure $\rho$ on $(0,1]$. Then on $(0,1)$
+\[
+ P(dy)=-\frac{dJ}y=\int_{(0,1]}\rho(ds)\Bigl[\frac{2\kappa J_*(y)}{(1-y^2)^2}1_{\{y<s\}}dy+\frac{J_*(s)}s\,\delta_s(dy)\Bigr]=\int\rho(ds)\,n_s\,\nu_s(dy).
+\]
+With $\nu_0$ the point mass at $0$, every symmetric $P$ with \eqref{cp:eq:dens} is therefore a mixture of the laws $\nu_s$, $0\le s\le1$.
+
+\emph{Step 3: the curve.} Write $u=1-V$. Integration by parts gives for $0<s\le1$
+\[
+ u(s)=\frac2{n_s}\int_0^sJ_*\,dy,\qquad\iota(s)=\frac{2a}{n_s}\int_0^s\frac{J_*}{1-y^2}\,dy,\qquad\frac{dn_s}{ds}=-\frac{2J_*(s)}{s^2},
+\]
+and $n_s\to\infty$ as $s\to0$. So $u$ increases strictly from $0$, with
+\[
+ u'=\frac{2J_*}{n_s}\Bigl(1+\frac u{s^2}\Bigr),\qquad\iota'=\frac{2J_*}{n_s}\Bigl(\frac a{1-s^2}+\frac\iota{s^2}\Bigr),\qquad\eta:=\frac{\iota'}{u'}=\frac{as^2/(1-s^2)+\iota}{s^2+u} .
+\]
+Differentiate $\eta\,(s^2+u)$ and use $\iota'=\eta u'$:
+\[
+ \eta'(s^2+u)=2s\Bigl[\frac a{(1-s^2)^2}-\eta\Bigr].
+\]
+As $\artanh y\le y/(1-y^2)$, we have $\iota\le au/(1-s^2)$, so $\eta\le\frac a{1-s^2}<\frac a{(1-s^2)^2}$ and $\eta'>0$. Thus $\iota$ is a strictly convex and increasing function of $u$ along the curve. The pairs $(u,\iota)$ of mixtures form the convex hull of the curve. Its lower edge is the curve itself, and its largest $u$ is $u(1)$, which is below $1$ because $\nu_1$ has a density. This gives the lower limits in (i) and (ii), for every $\Pi$.
+
+\emph{Step 4: the limits are reached.} Let $0<s<1$ and for small $\epsilon>0$
+\[
+ c_\epsilon(y)^2=\capx^2(1-y^2)^2\min\{1,(s-|y|)/\epsilon\}\qquad\text{on }[-s,s].
+\]
+The order $\frac{c_\epsilon(p)}{1-p^2}\,e$ can be played. So can $X=\frac{c_\epsilon(p)}{1-p^2}\,\mu$, which differs from it by a public number and has the same price, takings and leak. It satisfies $|X|\le\capx$. The law of $p$ belongs to $J_\epsilon$ with $J_\epsilon'/J_\epsilon=-2a\sz^2y/c_\epsilon^2$. This is $J_*'/J_*$ on $(0,s-\epsilon)$, and near $s$ the function $J_\epsilon$ is comparable with $(s-y)^{C\epsilon}$, up to factors that tend to $1$. So as $\epsilon\to0$ the laws tend to $\nu_s$, with the mass at $\pm s$, and errors and leaks tend to $V(s)$ and $\iota(s)$. Now multiply $X$ by a sign that changes at the dates $1,2,3,\dots$ The equation of $p$ contains $c$ only through $c\,dI$, so the law of $p$ and the leak stay as they are, and the mean takings tend to $0$. For $s=1$ let $s\to1$.
+
+\emph{Step 5.} The law $\nu_1$ is that of the price if $X=\capx\mu$, which has the same price as $\capx e$. This is the last sentence of (i). For (iii): if $V<V(1)$ the left side is infinite. Otherwise $y\artanh y=\phi(y^2)$ with $\phi(u)=\sum_{j\ge0}u^{j+1}/(2j+1)$, which is strictly convex. Under $\nu_s$ the square $y^2$ is not constant. So $\iota(s)>a\,\phi(1-V)=R(V)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cp:thm:many}]
+(i) The leak per asset is at least the mean of $R(V^i)$ over the assets, and $R$ is convex. And no leak is above $\capx^2/(2\sz^2)$.
+
+(ii) \emph{What is to be said.} Let $\ell(p)=\frac{1+p}2\ln(1+p)+\frac{1-p}2\ln(1-p)$, so $\ell'=\artanh$. Take a small step $\delta$ and $\beta=e^{-a\delta}$. Let $q\in\{r,-r\}$ be what the public believes about one asset, and let its value one step later, $\mu'$, have the mean $\beta q$. Choose $q'\in\{r,-r\}$ jointly with $\mu'$ such that $\E[q'\mid q]=\beta q$ and $\E[\mu'\mid q',q]=q'$. This is possible because $\beta r\le r$. The information between $\mu'$ and $q'$ given $q$ is
+\begin{equation}\label{cp:eq:rate}
+ \ell(r)-\ell(\beta r)\le(1-\beta)\,r\artanh r\le\delta R(V),
+\end{equation}
+since $\ell$ is convex.
+
+\emph{Messages.} Let $C=\capx^2/(2\sz^2)$, choose $\varrho<1$ with $R(V)<\varrho C$, and let $\vartheta>0$ be small. The trader reads the $n$ values at the dates $0=t_0<t_1<\dots<t_K$ with the gaps
+\[
+ t_1-t_0=\Delta_1,\qquad t_{k+1}-t_k=\Delta_{k+1}=\max\{\delta,\varrho\Delta_k\}.
+\]
+After a number of steps that does not depend on $n$ all gaps are $\delta$. At $t_0$ she chooses a word $q_0\in\{r,-r\}^n$ from a public list of $\exp\{n(\ell(r)+\vartheta)\}$ words. At $t_k$, $k\ge1$, she reads the values and chooses $q_k$ from a public list of $\exp\{n(\Delta_kR(V)+\vartheta)\}$ words, which depends on $q_{k-1}$; here \eqref{cp:eq:rate} is used with $\Delta_k$ in place of $\delta$. During $(t_k,t_{k+1})$ she sends the number of the word.
+
+\emph{The lists.} For each $k$ and each possible $q_{k-1}$ let a new list be drawn at random before trading starts, independently of the news, the noise and all other lists. Its words are independent of each other, and each is drawn from the law of $q'$ given $q=q^i_{k-1}$, independently over the assets $i$. If no word of the list fits, the first one is sent. `Nearly' means up to a tolerance $\epsilon_k$, with $\epsilon_0<\epsilon_1<\dots<\epsilon_K$ all small compared with $\vartheta$. This is possible because $K$ is fixed.
+
+Suppose that the pairs $(\mu^i_{t_{k-1}},q^i_{k-1})$, $i\le n$, have nearly the frequencies of the law with $q=\pm r$ equally likely and $\E[\mu\mid q]=q$. The later moves of the values are independent of $q_{k-1}$ given the values at $t_{k-1}$, and independent over the assets. By the law of large numbers the pairs $(\mu^i_{t_k},q^i_{k-1})$ have nearly the right frequencies too, except with a probability that tends to $0$ as $n\to\infty$. Given this, one random word fits, in the sense that the triples $(\mu^i_{t_k},q^i_{k-1},q^i_k)$ have nearly the right frequencies, with a probability of at least $\exp\{-n(\mathcal I+\eta)\}$. Here $\mathcal I$ is the information \eqref{cp:eq:rate} and $\eta$ tends to $0$ with the tolerance. The list has at least $\exp\{n(\mathcal I+\vartheta)\}$ independent words, so all of them fail with a probability of at most $\exp(-\exp\{n(\vartheta-\eta)\})$. (This is the covering lemma of the theory of data compression.) So the pairs $(\mu^i_{t_k},q^i_k)$ again have nearly the right frequencies. For $k=0$ the same holds with $\ell(r)$. As $K$ is fixed, all steps succeed except with a probability that tends to $0$.
+
+\emph{Sending.} Cut the time into intervals of length $\tau$ and let each of the $n$ orders be constant on them, equal to $\capx$ or $-\capx$. Each interval in each asset is one use of a channel with two inputs and normal noise. Its capacity $C_\tau$ satisfies $C_\tau/\tau\to C$ as $\tau\to0$. Take $\Delta_1$ with $\ell(r)<\Delta_1C$. Since $\Delta_{k+1}C-\Delta_kR(V)\ge\Delta_k(\varrho C-R(V))\ge\delta(\varrho C-R(V))>0$, for small $\vartheta$ and then small $\tau$ each message fits into the gap in which it is sent. (The gaps are rounded to multiples of $\tau$, which the slack allows.) By Shannon's theorem, with codes whose error is small for every message and not only on average, each message is read correctly at the end of its gap, except with a probability that tends to $0$ as $n\to\infty$. What is sent after $t_k$ depends on the values up to $t_k$ only. So nobody needs to know the future.
+
+\emph{Error and leak.} If all went well, and once the gaps are $\delta$, the public knows $q_k$ at $t\in[t_{k+1},t_{k+2})$. The estimate $e^{-a(t-t_k)}q^i_k$ has on average over the assets the squared error $1-r^2e^{-2a(t-t_k)}\le V+4a\delta$, up to a term that tends to $0$ with $n$. The price does at least as well. If something failed, the error is at most a constant. The first gaps have a share of the block that tends to $0$ as $K\to\infty$. By Duncan's identity the leak on the block, in nats, is what the flows say about the orders, and so at most the logarithm of the number of messages. Per asset and unit of time it is at most $R(V)+\vartheta/\delta$, plus a term that tends to $0$ as $K\to\infty$. The lists were random. But the mean over them of the error on the block is small, so some fixed lists do as well, and the limit on the leak holds for every choice of the lists.
+
+Play such blocks one after the other for ever, each as a function of the news and flows of the block only. The public may forget all earlier blocks, so the error is at most that of a block, and the leak is at most the logarithm of the number of messages, as before. Take $\delta$ small, then $\vartheta/\delta$ small, then $\tau$ small, then $K$ large and at last $n$ large. This gives errors of at most $V+\epsilon$ and leaks of at most $R(V)+\epsilon$. By (i) the error is then at least the $V'$ with $R(V')=R(V)+\epsilon$. So it tends to $V$, and the leak to $R(V)$.
+
+\emph{Zero takings.} Use the rule for one group of $n$ assets. For a second group play its mirror image: if $X=\xi(\mu,Q)$ is the rule, play $-\xi(\mu,-Q)$. Error and leak are the same and the takings have the opposite sign. Over the $2n$ assets the mean is $0$.
+
+(iii) Take a rule of Step 4 above without the changing sign. For one asset it has takings $\Pi_1>0$, an error $V_1$ and a leak $\iota_1$. Of a large number of assets let the share $\alpha$ be traded by this rule, each alone, and the others by the rules of (ii) with the error $V'$ for which $\alpha V_1+(1-\alpha)V'=V$. The takings are $\alpha\Pi_1$, and the leak tends to $\alpha\iota_1+(1-\alpha)R(V')$, which tends to $R(V)$ as $\alpha\to0$. By Theorem~\ref{cp:thm:one} one asset has at least the leak $\Lambda^{\capx}_1(V,0)>R(V)$, for every $\Pi$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{cp:prop:taker}]
+The order $T\mu$ differs from $Te$ by a public number, has the same error, takings and leak, and never exceeds $T$. The leak is $T^2\hat V(T)/(2\sz^2)$. For any orders in any number of assets it is at least $\Pi^2/(2\sz^2V)$, which is the same number. In the same way $\frac{c(p)}{1-p^2}\,\mu$ respects the cap, and $\Lambda^{\capx}_n\ge\Lambda$ by the theorem that without a cap many assets do not help.
+\end{proof}
+
+\subsection*{How large a cap does no harm}
+At the error $V=0.4$, which is 6.3 dollars in the example, the cap from which codes over many assets gain nothing can be computed from the best rule without a cap \numbers:
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Taken in & 0.231 & 0.462 & 0.693 & 0.800 & 0.878 & 0.915\\ \midrule
+Cap that does no harm & 78 & 12.9 & 4.5 & 3.0 & 2.3 & 8.3\\ \bottomrule
+\end{tabular}
+\end{center}
+All were computed twice, by separate programs that agree within four per cent. The last figure is sensitive: it moves by about a tenth if the takings change by $0.001$. The least cap belongs to a trader who earns about what a price taker earns. At the last column the largest orders are placed when the price is near one of the two values, and at the others when it stands in the middle.
+
+\Credit
+A summary of these results for one case, without proofs, stands in the public part of this project: `A cap $|x|\le M$ is an example. For two states with $a=\sigma=1$, one asset then has a leak above $R(V)$ at every error, while many assets come as close to $R(V)$ as we like if $R(V)<M^2/2$. At the pay $m=TV$ of the orders $x=Te$, $T\le M$, many assets gain nothing' \ours{New results, Remark~N30.13}. The statements for every cap, the explicit law $\nu_s$ and the proofs are printed here.
+
+The tools for many assets are classical: random lists of words, and Shannon's theorem on channels \citep{shannon1948}. That it can be useless to code across many copies of a source, because a simple rule already does as well, is a known theme \citep{gastparrimoldivetterli2003}. Insiders under a limit have been studied by \citet{choietal2023}, who restrict where the insider's holdings must end, and not the size of an order. We searched by topic for caps on the size of orders in such markets, and for a value with two levels sent through a noisy channel with a limited signal, and found nothing that contains the statements above. The search was short.
+
+\Meaning
+A cap on the size of orders makes a price slow after a jump, and for a single asset the harm cannot be undone by skill: at the cap $\capx$ the error is never below what price takers with the capacity $\capx$ would leave. The remedy exists on paper, for a large number of assets and for traders who take in little or nothing. It rests on codes that no market uses. For those who earn their living the cap is harmless if it is above the orders that they would place anyway.
+
+What it does not mean. The theorem on many assets is a limit and says nothing about two or ten of them. We do not know whether many assets help at all takings at which the best rule without a cap needs orders above $\capx$ \open. A cap on a \emph{position}, which is what many real rules limit, is a different thing: a trader here may go on buying for ever.

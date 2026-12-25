@@ -1,0 +1,174 @@
+\section{How alike are we?}\label{cr:sec:alike}
+
+\Idea
+Everything so far turns on one property of a crowd: how much of a person's mistake is shared, counted in money. Nobody can read minds, but some things have been published. We can see how alike people \emph{trade}, and how alike forecasters \emph{miss}. Under a condition the first is at least as large as what we want. The second is a lower limit, for people who are not investors.
+
+\Example
+Take two groups of 5,000 clients of one broker, drawn at random. In months when one group buys, the other tends to buy too: the correlation was 0.50. That sounds like a herd. But an average over 5,000 people has lost nearly all that is private, so a tiny likeness between persons is enough. The correlation between two \emph{persons} comes out between 0.0002 and 0.002, depending on how one allows for the fact that few trade in any one month and that trades differ in size. Both numbers are right, and they answer different questions.
+
+\subsection{From groups to persons}\label{cr:sec:trades}
+
+\begin{lemma}[groups and persons]\label{cr:lem:groups}
+Let the mistakes be as in Lemma~\ref{cr:lem:floor}. The averages of two disjoint groups of $n$ persons have the correlation
+\[
+ r_n=\frac{\rho}{\rho+(1-\rho)/n},\qquad\text{so}\qquad \rho=\frac{r_n}{n(1-r_n)+r_n}.
+\]
+If the members are weighted by random sizes of trades that are independent of the mistakes, $n$ is replaced by a number $n_{\mathrm{eff}}\le\pi n$, where $\pi$ is the share of members who trade in the period.
+\end{lemma}
+\begin{proof}
+Let the groups $j=1,2$ have random weights $w_{j,i}\ge0$ that sum to one and are independent of the mistakes, and let $\bar H_j$ be the mean of $\sum_iw_{j,i}^2$. Given the weights, the covariance of the two averages is $\sum_{i,l}w_{1,i}w_{2,l}\,\rho\sigma^2=\rho\sigma^2$, and by Lemma~\ref{cr:lem:floor} each has the variance $\sigma^2[(1-\rho)\sum_iw_{j,i}^2+\rho]$. The conditional means vanish, so the moments are the means of the conditional ones, and the correlation is $\rho/\sqrt{(\rho+(1-\rho)\bar H_1)(\rho+(1-\rho)\bar H_2)}$. For $\bar H_1=\bar H_2=1/n$ this is $r_n$. Solve for $\rho$. If $l$ members trade, the sum of squared weights is at least $1/l$, so by Jensen's inequality $n_{\mathrm{eff}}=1/\bar H\le\E l=\pi n$.
+\end{proof}
+\lean{the two formulas for equal weights}
+
+\emph{When to buy.} \citet[Table~II, Panel~B]{kumarlee2006} followed 62,387 clients of an American broker from 1991 to 1996. They report how the monthly balance of buying and selling of random groups moved together, after the part explained by the market return was taken out.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Size of the groups $n$ & 500 & 1,000 & 1,500 & 2,000 & 2,500 & 5,000 \\ \midrule
+Correlation $r_n$ & 0.147 & 0.210 & 0.272 & 0.326 & 0.365 & 0.496 \\
+Implied $\rho$, in units of $10^{-4}$ & 3.4 & 2.7 & 2.5 & 2.4 & 2.3 & 2.0 \\ \bottomrule
+\end{tabular}\end{center}
+
+The implied values fall as the groups grow. So the model in which all pairs are equally alike does not fit, and what follows are summaries and not estimates of one parameter. The value nearest to all six columns by least squares is $2.33\cdot10^{-4}$, so that $1/\rho$ is about 4,300.
+
+Two corrections raise it. Few clients trade in any one month: the shares by year lie between 0.20 and 0.45, with a mean of 0.29. With $n_{\mathrm{eff}}=0.29\,n$ the value is $8.0\cdot10^{-4}$, and $1/\rho$ about 1,200. Trades also differ in size. The mean trade is 8,779 dollars and the median 5,239 \citep[p.~9]{kumarlee2004wp}. If sizes follow a lognormal law, $n_{\mathrm{eff}}=0.103\,n$, the value is $2.25\cdot10^{-3}$, and $1/\rho$ about 440. This step rests on the lognormal assumption, because mean and median alone do not fix it. Appendix~\ref{cr:app:data} has the details.
+
+\emph{A second broker.} \citet{fengseasholes2004} saw seven branches of a Chinese broker in 1999 and 2000, trading 25 shares of local firms. The same lemma gives 3.0 to $5.5\cdot10^{-4}$ without the corrections, close to the American number, and 3.7 to $6.0\cdot10^{-3}$ with a correction for how many trade.
+
+\emph{Which share to buy.} In the choice of a single share people are more alike. The usual measure of herding \citep{lsv1991wp} asks how far the share of buyers in one stock lies from the average share, beyond what chance would give. It can be turned into a likeness.
+
+\begin{lemma}[herding and likeness]\label{cr:lem:herding}
+Let $n$ investors trade a stock. Given a number $q$, drawn from the beta law with the parameters $a=\bar b(1-\rho)/\rho$ and $a'=(1-\bar b)(1-\rho)/\rho$, let each be a buyer with probability $q$, independently. Then the mean share of buyers is $\bar b$, two investors' choices have the correlation $\rho$, and as $n\to\infty$ the herding measure tends to
+\[
+ \E|q-\bar b|=\frac{2\,a^{a}\,a'^{\,a'}}{\mathrm B(a,a')\,(a+a')^{a+a'+1}},
+\]
+where $\mathrm B$ is the beta function.
+\end{lemma}
+\begin{proof}
+The beta law has the mean $a/(a+a')=\bar b$ and the variance $\bar b(1-\bar b)/(a+a'+1)$. The covariance of two choices is the variance of $q$, and the variance of one choice is $\bar b(1-\bar b)$, so their correlation is $1/(a+a'+1)=\rho$. By the law of large numbers given $q$, the share of buyers tends to $q$, and under independence it tends to $\bar b$, both also in the mean. The measure is the difference of the mean distances from $\bar b$ and tends to $\E|q-\bar b|$. The formula is the mean absolute deviation of the beta law.
+\end{proof}
+\lean{the mean and the correlation}
+
+American households at one broker \citep{barberodeanzhu2009jfm} come out between 0.029 and 0.062 at a discount broker and between 0.098 and 0.16 at a retail broker, German ones \citep{dornhubermansengmueller2008} between 0.014 and 0.036, and pension funds in large shares as low as 0.002. The ranges are wide because the tables do not say how many investors traded each share.
+
+\emph{Every trade of one market.} Published tables give groups. A public blockchain gives the trades themselves. We repeated the design of Kumar and Lee on all 6.8 million swaps between two tokens in one pool (USDC and ether on Uniswap~V2), June 2020 to November 2026, by 1,320,188 wallets. Only about 2 per cent of them trade in a month. Without correction this gives $6\cdot10^{-7}$. With the effective size of the groups measured from the trades it gives 0.0126, and between 0.011 and 0.015 in six variants that give each wallet they count the same weight; the 95 per cent interval for the monthly value, from draws of whole blocks of six months, is 0.005 to 0.021. Among wallets that trade as often as the clients of Kumar and Lee, the raw number is $1.7\cdot10^{-4}$ against their $2.3\cdot10^{-4}$. So the method finds the published number where the two crowds are comparable, and the correction for who trades moves it by orders of magnitude.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}L{4.4cm}L{2.0cm}L{1.9cm}L{3.0cm}L{2.0cm}@{}}\toprule
+Source & What is chosen & raw $\rho$ & corrected $\rho$ & $1/\rho$ \\ \midrule
+Kumar and Lee, United States, 1991--96 & when to trade & $2.3\cdot10^{-4}$ & $8.0\cdot10^{-4}$; $2.3\cdot10^{-3}$ & 4,300; 1,200; 440 \\
+Feng and Seasholes, China, 1999--2000 & 25 local shares & 3.0--$5.5\cdot10^{-4}$ & 3.7--$6.0\cdot10^{-3}$ & 170--270 \\
+Barber, Odean and Zhu, United States, discount broker & which share & & 0.029--0.062 & 16--34 \\
+The same, retail broker & which share & & 0.098--0.16 & 6--10 \\
+Dorn and others, Germany, 1998--2000 & which share & & 0.014--0.036 & 28--71 \\
+One pool on a blockchain, 2020--26 & one token & $6\cdot10^{-7}$ & 0.011--0.015 & 66--89 \\
+The same, weighted by money & one token & & 0.005 (all wallets); 0.022 (active ones) & 200; 45 \\ \bottomrule
+\end{tabular}
+\caption{How alike the trades of two persons are. The rows with one share and the row about when to trade are not on the same scale. The last column is the number of independent persons whom a crowd of any size is worth at most, if mistakes were as alike as trades. Except for the last row all persons count alike. That row is by month; by week all wallets give 0.002. The theory asks for weights by money, and for the clients of brokers we know of no published ones.}\label{cr:tab:sources}
+\end{table}
+
+\subsection{What these numbers mean}
+
+\emph{They are about trades.} People also trade alike because they respond to the same public news, need cash at the same time, or know the same true things. Fund managers who meet the same firms trade alike and profit from it \citep{dong2026}, and people hold what their parents hold \citep{knupfer2023}. If such reasons make trades more alike and never less, the likeness of trades is an upper limit on the likeness of mistakes, which could be zero. Our numbers for trades are themselves on the low side (Appendix~\ref{cr:app:data}), so they are a guide to the order of magnitude and not a strict limit.
+
+\emph{They are small for an absurd price.} Suppose that mistakes are as alike as trades. Then the shared error is $\sqrt\rho$ times that of one person. For the question when to trade, at the American broker, this is between a 65th and a 21st. If each of us is wrong by 50 per cent, typically, the crowd is wrong by 0.8 to 2.4 per cent. This takes a price that is the mean opinion, as in Section~\ref{cr:sec:range}. In a market where flows move prices more than one for one, as in Section~\ref{cr:sec:units}, the figures are larger: up to five times, or 4 to 12 per cent, if all the money is exposed. That is still far from an absurd price when the question is when to trade. To be off by half as much as one person, a crowd needs a likeness of a quarter, a hundred times more than the largest of the numbers for that broker. The wallets on the blockchain give about a ninth of one person's error, or 5 to 6 per cent. In the choice of one share people are more alike: there the shared error of American households would be between a sixth and two fifths of one person's, or 9 to 20 per cent. That is a large error and still not an absurd price. But for single shares the margin is thin: at the highest of these likenesses, and with the largest effect of buying on the price that we quote (2.5, Appendix~\ref{cr:app:data}), it would be 50 per cent, if all the money is exposed. Downwards this is half of the value, which is where we begin to call a price absurd. So the likeness that was measured shows why the error does not vanish. It does not show an error of the size of the famous cases. Either the shared part grows when prices run away, or absurd prices come from somewhere else, or from other people than the clients of a broker in quiet years. Table~\ref{cr:tab:likeness} says what is known about the first.
+
+\emph{Limits of the blockchain number.} It concerns one pair of tokens. A wallet is not a person. Weights by money instead of equal weights change the likeness: among all wallets it falls from 0.013 to 0.005, and among the active ones it rises from 0.011 to 0.022. So size and direction are not independent, as the lemma wants. The price in such a pool is kept in line with other markets by traders who take the difference \citep{milionis2022lvr}, so much of the net flow is a mechanical answer to the outside price, and random groups share it. Programs that trade seldom could not be sorted out. It is an order of magnitude and no more.
+
+\subsection{In units of price}\label{cr:sec:units}
+
+How much mistaken buying does it take to move a whole market? Take $\lambda=5$ from \citet{gabaixkoijen2021}, as in Section~\ref{cr:sec:nonews}, and no correctors, since their number already contains the answer of those who trade against the flow. The size is debated. By Proposition~\ref{cr:prop:closedform} the floor is then $\lambda A\sigma\sqrt{2\rho/\pi}$. For a floor of 1 per cent of the price, mistaken demand must have a typical size $A\sigma$ of 16 per cent of the market's value at the raw likeness of Kumar and Lee, and of 9 or 5 per cent at the corrected ones \numbers. Nobody has published $A\sigma$ for a market, nor the money of the correctors as a share of the demand they meet. So these data neither confirm nor reject that the shared mistake matters at the level of 1 per cent. This is as near as we can come to a worked estimate of the floor: it turns the question of its size into a question about $A\sigma$, and any figure for $A\sigma$ would be a guess.
+
+\subsection{How it could be measured}\label{cr:sec:protocol}
+
+Registers of who holds what exist in some countries \citep{grinblattkeloharju2000}, and large investors in the United States report every quarter \citep{sias2004}. With them one could do what trades of one broker cannot: add up $B$, kind by kind. The steps are these. Take each person's trades net of what public information explains. Draw pairs of groups of several sizes, find the likeness by Lemma~\ref{cr:lem:groups} with the measured effective size, and take the uncertainty over \emph{months} and not over pairs of groups, since all pairs see the same months. A simulation shows how much this matters: intervals over pairs cover the truth in fewer than a fifth of the cases, and intervals over blocks of months in 84 to 91 per cent, where 95 was promised (Appendix~\ref{cr:app:data}). With 71 months the likeness is known to a factor of about two. Then decide by the following rule.
+
+\begin{proposition}[a rule for deciding]\label{cr:prop:rule}
+Let the demand be normal as in Proposition~\ref{cr:prop:closedform}, with $K=0$ and known $H<1$. Let the intervals $[\rho_-,\rho_+]$, $[a_-,a_+]$, $[\lambda_-,\lambda_+]$ with nonnegative ends contain $\rho$, $A\sigma$ and $\lambda$ all at once with probability at least $1-\alpha$. Put
+\[
+ \Gap_-=\lambda_-a_-\sqrt{2\rho_-/\pi},\qquad \Gap_+=\lambda_+a_+\sqrt{2[(1-\rho_+)H+\rho_+]/\pi} .
+\]
+If $\Gap\le\delta$, then $\Gap_->\delta$ happens with probability at most $\alpha$. If $\Gap>\delta$, then $\Gap_+\le\delta$ happens with probability at most $\alpha$; this also holds for every $K\ge0$, if $\lambda$ is the effect on the price before correction.
+\end{proposition}
+\begin{proof}
+When all three intervals cover, $\Gap_-\le\lambda A\sigma\sqrt{2\rho/\pi}\le\Gap\le\Gap_+$, because $\Gap$ with $K=0$ rises with $\lambda$, $A\sigma$ and $\rho$. For $K>0$ the gap is at most what it is for $K=0$.
+\end{proof}
+\lean{in full} What public information explains must be decided first, and here the question of the right model of returns comes back in. So results should be shown for several choices.
+
+\subsection{Professional forecasters}\label{cr:sec:forecasters}
+
+Here a mistake can be measured in part, because what was forecast becomes known. The difficulty is that everybody can be surprised by the same event, and that is not a mistake. In the terms of Section~\ref{cr:sec:visible}, a surprise belongs to the hidden error, and we look for the visible one.
+
+Forecaster $i$ in survey $s$ reports $f_{is}=\pub_s+\varepsilon_{is}$. The outcome is $y_s=\pub_s+\xi_s$, with a surprise $\xi_s$ that is orthogonal to public information and to the $\varepsilon_{is}$. We want the likeness of the $\varepsilon_{is}$ and see only $f_{is}-y_s=\varepsilon_{is}-\xi_s$. Let $F_s$ be the average forecast, $\sigma_y^2$ the mean square of $f_{is}-y_s$, $r$ the mean of the products of these errors for two different forecasters, and $U=\E\xi^2$. The trick is this. If a part of the error of the average forecast can be \emph{foretold}, that part was no surprise.
+
+\begin{proposition}[a lower bound on likeness]\label{cr:prop:spf}
+Let $M=\E(y-F)^2$, and let $Q$ be the mean square of the best linear forecast of $y-F$ from some public data. If $r<\sigma_y^2$ and $M-Q<\sigma_y^2$, the correlation of the mistakes satisfies
+\[
+ \rho=\frac{r-U}{\sigma_y^2-U}\ \ge\ \frac{r-(M-Q)}{\sigma_y^2-(M-Q)} .
+\]
+\end{proposition}
+\begin{proof}
+As $\xi$ is orthogonal to the $\varepsilon_i$, $\sigma_y^2=U+\E\varepsilon_i^2$ and $r=U+\E\varepsilon_i\varepsilon_j$, which gives the equality. Also $M=U+\E(F-\pub)^2$. Since $\xi$ is orthogonal to public information, the forecast of $y-F$ from public data is a forecast of $\pub-F$, so $\E(F-\pub)^2\ge Q$ and $U\le M-Q$. For $r<\sigma_y^2$ the ratio $(r-U)/(\sigma_y^2-U)$ falls as $U$ rises.
+\end{proof}
+
+The data are the individual answers to the American Survey of Professional Forecasters \citep{spfdata}, 1968 to 2026, with outcomes as first published \citep{croushorestark2001}. The public datum is the change of the average forecast since the last survey, as in \citet{coibiongorodnichenko2015}, and the average forecasts of this and the last survey count as public here. An average of people who used what is public would leave an error that this change cannot foretell. In 18 of 24 cases it can, and in 14 after a correction for looking 24 times. All moments are taken about zero, so a mistake that all share on average counts as likeness.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Forecast of & Quarters & Number & $\rho$ at least & Worth at most & 95\% bound \\ \midrule
+real growth & 0/1/2/3 & 38 & 0.05/0.01/0.09/0.07 & 13/28/9/11 & all below 0 \\
+GDP deflator & 0/1/2/3 & 38 & 0.01/0.00/0.04/0.08 & 29/--/16/10 & all below 0 \\
+consumer prices & 0 & 38 & 0.38 & 2.5 & 0.14 \\
+consumer prices & 1/2/3 & 38 & 0.04/$-0.03$/$-0.03$ & 15/--/-- & all below 0 \\
+unemployment & 0/1/2/3 & 38 & 0.19/0.24/0.31/0.32 & 4.7/3.9/3.0/3.0 & 0.14/0.10/0.12/0.08 \\
+three-month rate & 0/1/2/3 & 34 & 0.11/0.20/0.35/0.51 & 7.2/4.4/2.7/1.9 & 0.06/0.05/0.14/0.32 \\
+ten-year rate & 0/1/2/3 & 36 & 0.15/0.25/0.33/0.40 & 5.7/3.8/2.9/2.4 & 0.06/0.05/0.07/0.11 \\ \bottomrule
+\end{tabular}
+\caption{How alike the mistakes of professional forecasters are at least. `Quarters' is how far ahead the forecast looks. `Worth at most' is the number of independent forecasters with the same accuracy, $1/[(1-\rho)/n+\rho]$ at the bound. A dash means that the estimated bound is not positive. The one-sided 95 per cent bound comes from 1,999 draws of whole target years. The target quarters of 2020 and 2021 are left out.}\label{cr:tab:spf}
+\end{table}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.92\textwidth]{fig/forecasters.pdf}
+\caption{Professional forecasters. Left: how often the outcome lies outside the range of all forecasts, against panels without a shared mistake; this count decides nothing (Appendix~\ref{cr:app:data}). Right: the correlation of raw errors, which includes the common surprise (open marks), and the lower bound on the likeness of mistakes (filled marks), for forecasts of the current quarter and the next three. Where the bound is below zero the mark stands at zero.}\label{cr:fig:forecasters}
+\end{figure}
+
+At the estimated bounds some 35 professionals are worth no more than two to seven independent ones when they forecast interest rates, and three to five for unemployment (Table~\ref{cr:tab:spf}, Figure~\ref{cr:fig:forecasters}). At the 95 per cent bounds the numbers are larger, up to about thirteen. For growth and the GDP deflator no likeness is found, and for consumer prices only in the current quarter. The European survey \citep{ecbspfdata} looks similar for inflation, but it holds few independent years.
+
+Leaving out 2020 and 2021 matters, and we say so. These quarters dominate the mean squares. If they are kept, the bounds for interest rates hardly change, but those for unemployment become 0.22, 0.15, 0.05 and $-0.03$, and that for growth one quarter ahead becomes 0.22.
+
+Two more limits. The same pattern arises if every forecaster is reasonable, sees a private signal with noise and does not learn from the others; this is how \citet{coibiongorodnichenko2015} read it. One by one, forecasters often \emph{overreact} to their own news, where the average underreacts \citep{bgms2020}. So the test is about the average of people who do not learn from each other, as in Assumption~\ref{cr:ass:inside}, and not about a market price. And forecasters are not investors: no money stands behind their numbers.
+
+Still, the two halves of this section say something together. In the question when to trade, private clients in quiet years are nearly strangers to each other. Professionals who read the same data in the same way are not. (The first is a likeness of trades and the second one of errors. The two are not on one scale, so this is a contrast and not a measurement.) It is the professionals whom the usual argument asks to put prices right.
+
+\subsection{When many ask the same machine}\label{cr:sec:machines}
+
+More and more people let a language model form their view. If a million people ask one model, they have one opinion among them. In the terms of Theorem~\ref{cr:thm:comp} the model is a kind of investor with one exposure, and what counts is the money that follows it.
+
+Let the share $\varsigma$ of the money follow models and the rest follow people. Let two people's mistakes have the correlation $\rho_H$, those of two users of models $\rho_M$, and a person's and a user's $\rho_X$, and let the typical mistake of a model be $c$ times that of a person. The shared part of the variance is then proportional to
+\[
+ V(\varsigma)=(1-\varsigma)^2\rho_H+\varsigma^2c^2\rho_M+2\varsigma(1-\varsigma)c\,\rho_X ,
+\]
+and the floor of Lemma~\ref{cr:lem:floor} grows by the factor $\sqrt{V(\varsigma)/V(0)}$. For $c=1$ and $\rho_X=\rho_H$ it doubles at $\varsigma=\sqrt{3\rho_H/(\rho_M-\rho_H)}$ and reaches $\sqrt{\rho_M/\rho_H}$ times its old size when everybody follows. If $\rho_X\le\rho_H$ and $c\le\min\{1,\sqrt{\rho_H/\rho_M}\}$ the floor does not rise at any $\varsigma$, because then $V(\varsigma)\le\rho_H[(1-\varsigma)^2+\varsigma^2+2\varsigma(1-\varsigma)]=V(0)$.
+
+\emph{A pilot.} We asked nine current models, in three roles and twice each, to forecast the three-month return of a large American share from 24 months of its returns and the market's, without its name: 54 forecasters and 14,040 forecasts. The main set has 100 tasks whose outcomes came after the models were trained. As for the professionals, raw errors say nothing here: the common surprise alone would give them a correlation of 0.95. We use the correlation of the forecasts themselves. It is a lower bound on the likeness of mistakes if the average forecast does not go with the outcome, and in this sample the correlation of the two was $-0.19$.
+
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}\toprule
+Two forecasters with & likeness & 95\% interval \\ \midrule
+the same model and the same role & 0.61 & 0.53 to 0.64 \\
+different models, the same role & 0.29 & 0.20 to 0.35 \\
+the same model, different roles & 0.09 & $-0.11$ to 0.15 \\
+different models and roles & 0.03 & $-0.15$ to 0.07 \\
+any two of the 54 & 0.12 & $-0.03$ to 0.16 \\ \bottomrule
+\end{tabular}\end{center}
+
+So in this sample the role that is given matters more than the model that is asked. At the estimate for any two (0.12), the 54 are worth about seven independent forecasters, and no number of them more than about eight; but the interval includes zero, so these are not bounds. A crowd of any size with one model and one question is worth fewer than two. What the models shared was a habit: their average went with the share's last monthly return (0.69), and the outcome did not (0.03).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.96\textwidth]{fig/models.pdf}
+\caption{Forecasts by language models. Left: the likeness of two forecasters, with intervals, beside the numbers for people from their trades. The scale is logarithmic, so intervals that reach below zero are cut off at the left. Right: a scenario and not an estimate. The floor, relative to its size without models, as the share of money that follows them grows.}\label{cr:fig:models}
+\end{figure}
+
+\emph{A scenario.} Take the corrected number for private clients, $\rho_H=2.25\cdot10^{-3}$, equal sizes of mistakes and $\rho_X=\rho_H$. The floor doubles when 11 per cent of the money asks one model one question, and when 24 per cent asks a mixture of all nine models (Figure~\ref{cr:fig:models}). With the likeness of 0.48 that \citet{ross2026} find among simulated traders it doubles at 12 per cent \numbers. For the choice of single shares, where people are more alike to begin with, it takes 27, 62 and 30 per cent. That rests on a likeness of 0.014, the lowest of the values for private investors' choice of a share in Table~\ref{cr:tab:sources}. With 0.03 it takes 39, 98 and 45 per cent. With 0.16 the floor does not double in any of the three cases, however much of the money follows the models \numbers. These are scenarios. They join a likeness of trades to a likeness of forecasts, and nobody knows how large the models' mistakes are against ours. If they are three to seven times smaller, the mixture does not raise the floor at all.
+
+The pilot has six limits. It was not registered beforehand. The 100 tasks begin in two months only and share one market shock, so the intervals are too narrow. There was one form of question, no news, and no long reasoning. All shares in it still exist today. One model recognized the year of half of the older series, so the older set of 160 tasks is tainted for that model; none of the four models that we asked recognized the main set. And the models are those that one provider offered. Crowded trades by people are an older form of the same thing \citep{stein2009}, and in one experiment with trading robots under human care, mispricing was `equally large and frequent' as without them \citep{asparouhova2024}.

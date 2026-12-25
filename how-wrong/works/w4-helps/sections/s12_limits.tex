@@ -1,0 +1,23 @@
+\section{Limits, open questions, and where this work stands}\label{wh:sec:limits}
+\subsection{What is not shown}
+\begin{itemize}[nosep]
+\item That being paid is \emph{enough}. A day of payment closes a gap only if somebody knows the value, can act and can hold out.
+\item That a price without any payment never recovers. Theorem~\ref{wh:thm:band}(iii) says that no gain forces it to.
+\item That the best error of Section~\ref{wh:sec:right} is near that of any real market. It is computed for one normal value that drifts back to its mean at a constant rate, known in full to every corrector, with quadratic trading costs, capacity rented in one amount for all time, a benefit linear in the error, and a volume chosen in advance. For other news $\sz\tau(V)$ need not be the least cost, and nothing is claimed.
+\item That results on hidden errors carry over to visible ones. We know of no proof in either direction.
+\end{itemize}
+\subsection{Open questions}
+\begin{enumerate}[nosep]
+\item What closed most of the Palm gap before the day was fixed? \open
+\item Is there a case in which a day of payment was moved for reasons that had nothing to do with the gap? It would test Theorem~\ref{wh:thm:band}. We have found no study of one \open.
+\item How accurate should a price be when knowledge comes in parts? Section~\ref{wh:sec:right} assumes that each corrector knows everything \open.
+\item Which of the three equilibria in Theorem~\ref{wh:thm:pay}(iii) would real traders reach, and are there others that are not linear? \open
+\item How often should positions be reported? \open
+\item What happens to visible gaps when the cost of holding is cut from outside? We know of no such case that has been studied, and have not searched for long. \open
+\item What do the remedies cost those who must sell, pay or give way? \open
+\item Can a rule of the kind in Proposition~\ref{wh:prop:share} be run when the truth comes out late or only in part? \open
+\end{enumerate}
+\subsection{How far this has been checked}
+The statements of Sections~\ref{wh:sec:ways}, \ref{wh:sec:none}, \ref{wh:sec:right} and~\ref{wh:sec:pay} have been derived again by a second AI reader in the form in which they stood in our sources. Theorem~\ref{wh:thm:band}, Propositions~\ref{wh:prop:fund}, \ref{wh:prop:ruin} and~\ref{wh:prop:report}, Theorem~\ref{wh:thm:dry}, Lemma~\ref{wh:lem:toll} and the reason given after Proposition~\ref{wh:prop:share} were written for this work and have been derived again by a second AI reader. So has the argument after Theorem~\ref{wh:thm:dry} that the price path is the only one. Proposition~\ref{wh:prop:safe} has been derived again too. Three short remarks have been checked by a second AI reader too: how the average error without a report can be judged from earlier secrets, that a fund which pays out a share of its assets acts like the flow in Theorem~\ref{wh:thm:band}(ii), and the way of settling one trade after Proposition~\ref{wh:prop:share}. The costs named in the table of Section~\ref{wh:sec:not} have been read by a second AI reader as well, but they remain judgements. The results that Section~\ref{wh:sec:shown} quotes from the public volumes have had their readings there. All sums are in one short program, \texttt{check.py}, which is kept with the source of this work. Sources marked `abstract' or `summary' were not read in full.
+\subsection{Where this work stands among the others}
+Section~\ref{wh:sec:intro} says what the other works of the series are about. This one uses the refund and the closed markets of \WIII, and it leaves to \WV{} the question of who wins meanwhile. Behind all of them stands \Found, where it is proved that even when everything works an error must remain, because it pays the bills. So the aim of a remedy is not a price without error. It is an error whose pay reaches the one who corrects it.

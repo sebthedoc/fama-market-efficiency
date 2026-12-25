@@ -1386,6 +1386,8 @@ def main():
     print("\n" + "=" * 104)
     print("The earlier band [3e-10, 3e-9] at L_off=22 fails after corrections A and B.")
     print("Corrected bounds [interval arithmetic, dps=80]:")
+    print("  The Regime I line holds only under an unproved tail-decay hypothesis. It certifies nothing, and the book "
+          "claims nothing there.")
     print(f"  Regime I  (Tw=3.5, L_off=26, eps*=1e-11):  UB_W5_L4.hi = {regime1_rows['1e-11']['UB_W5_L4_iv']['hi']} < {UB_REF_STR}")
     print(f"  Regime II (3-cyc, L_off=34, eps*=1e-13):   UB_W5_L4.hi = {regime2_rows['1e-13']['UB_W5_L4_iv']['hi']} < {UB_REF_STR}")
     print(f"Elapsed: {elapsed}s  |  Saved JSON: {OUT_JSON}  |  EXIT 0")

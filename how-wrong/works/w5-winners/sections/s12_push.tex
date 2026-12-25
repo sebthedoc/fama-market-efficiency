@@ -1,0 +1,65 @@
+\section{What the life of a push tells}\label{wi:sec:push}
+
+\Idea
+Somebody sells a large block for a reason that has nothing to do with the thing: a fund must pay out its clients. The price falls. If the market knew the value well, the fall would be made good at once. If it takes a year and a half, the market needed a year and a half to notice. So the time that an empty push survives says something about how badly the value is known.
+
+In the simplest market it says everything, and the error can be read from it. In general it does not. What remains is a one-sided rule: a price that still remembers many empty pushes is at least as wrong as they are, taken together. A strong and lasting memory of pushes that are truly empty proves an error. A short one proves nothing.
+
+\Example
+A share swings by 35 per cent a year. Pushes without meaning fade at such a rate that half is gone after one year, so that their mean life is 1.44 years. The simple rule gives a typical error of $35\cdot\sqrt{1.44}=42$ per cent. With a mean life of one day it would be 2 per cent.
+
+Now the floor, with published figures. Money moved by Americans between bond funds and share funds pushed the whole share market by 1.95 per cent for a month's typical shift, between 1984 and 2008. After one month 78 per cent of the effect was left, after two 58, then 46, 16, 8, 9, 4, 2, 2 and 1 \known{\citealp{benrephael2012}}. The squares of these shares, with 1 for the first month, add up to 2.20. If these shifts had nothing to do with value and could not be foreseen, the market was wrong by at least $1.95\cdot\sqrt{2.20}=2.9$ per cent, as a typical size, because of them alone. \numbers
+
+\Statement
+\begin{proposition}[the simple rule]\label{wi:prop:root}
+Let $a=0$, let the value be a Brownian motion with variance rate $\Sigma$, let $p=\pub$ with the flow as the only public record, and let the correctors order $X=\beta(\mu-p)$ in the steady state. A push fades exponentially, with some mean life $\tau$, the price has the yearly variance $\Sigma$, and
+\[
+ \sqrt V=\sqrt\Sigma\cdot\sqrt\tau .
+\]
+\end{proposition}
+\begin{theorem}[the floor from remembered pushes]\label{wi:thm:floor}
+Let $\zeta_1,\dots,\zeta_n$ be pushes before the date $t$: random variables with mean zero and variances $s_i^2>0$, uncorrelated with each other and with the value $\mu_t$. Let $\psi_i=\E[p_t\zeta_i]/s_i^2$ be the mean effect that one unit of the push $i$ still has on the price at $t$. Then
+\[
+ V+U\ \ge\ \sum_{i=1}^ns_i^2\psi_i^2 .
+\]
+\end{theorem}
+Both are elementary, and we make no claim to them.
+
+\Proof
+\emph{The simple rule.} Let $e=\mu-p$. By the linear filter $dp=\lambda\,dQ$ with $\lambda=\beta V/\sz^2$, and $V$ is constant if $\lambda^2\sz^2=\Sigma$. So the price has the variance rate $\Sigma$. A push of the size $\epsilon$ in the flow moves the price by $\lambda\epsilon$ and $e$ by $-\lambda\epsilon$. As $de=d\mu-\lambda\beta e\,dt-\lambda\sz\,dZ$, its effect fades like $e^{-\lambda\beta t}$, so $\tau=1/(\lambda\beta)$. Hence $V=\lambda\sz^2/\beta=\lambda^2\sz^2\tau=\Sigma\tau$.
+
+\emph{The floor.} The error $e=\mu_t-p_t$ has $\E[e\,\zeta_i]=-s_i^2\psi_i$. For uncorrelated variables with mean zero, Bessel's inequality gives $\E e^2\ge\sum_i(\E[e\zeta_i])^2/s_i^2=\sum_is_i^2\psi_i^2$. By \eqref{wi:eq:two} the left side is $V+U$.\qed
+
+\Credit
+\citet{black1986} thought that prices are within a factor of two of value most of the time. \citet{kyleobizhaeva2016} turned this into numbers with the rule above, and the example with 35 per cent is theirs \known{printed in \citealp{kyleobizhaeva2019}}. \citet{bouchaud2017} do the like for whole markets with a model of trends and slow return: a return in 8 to 16 years and a typical distance of 35 to 50 per cent from the long trend, figures that they call rough. As far as we know nobody has measured $\tau$ for single shares and read the error from it in this way. The floor is Bessel's inequality, a standard fact on splitting a variance. A floor of the same form is used in the study of market quality: \citet{hasbrouck1993} bounds the variance of the pricing error from below by the effects that past innovations, orders among them, still have \known{read by us in abstract and in later accounts only}. His error is measured from the lasting part of the price, so an effect that never reverses is not counted. Here the pushes are assumed to be unrelated to the value, and such effects count.
+
+\Meaning
+\emph{The rule is not a law.} Theorem~\ref{wi:thm:never} shows it: add a part of the value that nobody sees (for $a=0$ take a constant that nobody knows), and the error grows while every push fades as before. It covers only an error that the public has not noticed. It also fails, in both directions, where correctors treat a gap made by news differently from one made by a push. In a model with the same volatility and the same error, a push can live as long as news takes on average to enter the price, or only a seventh of that. At an error variance 2 per cent larger it can live 4 times as long. \numbers
+
+\emph{The floor is a measuring rod for one part of the error.} It needs neither a fair price nor a model of the correctors. It counts visible errors with the hidden ones. But the pushes must be truly unrelated to value and not foreseeable, and orders of real people seldom are. Money that flows into funds follows news, and it comes in waves. So the 2.9 per cent above is an illustration.
+
+\subsection*{Published lives of pushes}
+There is no one number. Table~\ref{wi:tab:lives} lists what we found. The studies differ in what they call a push. Some effects stop fading at a plateau, and then no mean life exists.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{6.1cm}L{8.2cm}@{}}\toprule
+Push & What became of it \\ \midrule
+Forced sales by funds, US, 1980--2003 (a) & $-10.1$ per cent in the quarter; 67 per cent of it left after 6 months, 39 after 12 \\
+Shares bought by funds with new money, US (b) & a spread of 5.2 per cent between equally weighted tenths, 92 per cent left after a year, 23 after two years, gone after three (read off a figure); weighted by value it goes much faster, with a little over half left after a year and none after two \\
+Shares added to the S\&P 500, 1978--1983 (c) & $+3.1$ per cent on the first day, a fifth of it left after 30 trading days, which cannot be told from nothing \\
+The same event, 1976--1983 (d) & $+2.8$ per cent, most of it still there after 10 to 20 trading days \\
+The same event by decade (e) & first effect 7.5 per cent in the 1990s, 4.1 in the 2000s, 1.1 in the 2010s; about 80 per cent, 50 per cent and nothing of it stayed \\
+Change of weights in the Toronto index, 1996 (f) & $+2.3$ per cent in the week, no reversal seen in 15 weeks \\
+Orders of one large trader, own signals removed (g) & very little left after about ten days \\
+Eight million orders of institutions, US (h) & a third of the peak left after about 50 days, perhaps for good \\
+Shifts between bond and share funds, US, 1984--2008 (i) & 1.95 per cent, 46 per cent left after three months, 1 after ten \\
+Shocks to investors' demand for US shares as a whole, 1993--2018 (j) & no fading seen in four quarters, with wide errors \\
+Random bets, Iowa market, 2000 (k) & half left after two hours, nothing after twelve \\
+Random bets, 817 markets on Manifold (l) & 75 per cent left after a week, 56 to 59 after 60 days \\ \bottomrule
+\end{tabular}
+\caption{How long pushes last. Sources, several of them read as working papers: (a) \citealp{covalstafford2007}; (b) \citealp{lou2012}; (c) \citealp{harrisgurel1986}; (d) \citealp{shleifer1986}; (e) \citealp{greenwoodsammon2022}; (f) \citealp{kaul2000}; (g) \citealp{brokmann2015}; (h) \citealp{bucci2018}; (i) \citealp{benrephael2012}; (j) \citealp{gabaixkoijen2021w}; (k) \citealp{rhodestrumpf2006}; (l) \citealp{rasoolyrozzi2025}.}\label{wi:tab:lives}
+\end{table}
+
+Two lessons can be drawn. Pushes that everybody can see to be empty, like the entry of a share into an index, now hardly move the price, although far more money follows the index than before. And a random bet dies within a day in one market and is still half alive after two months in another. In the second market people bet a currency that cannot be turned back into dollars. This fits the thought that it matters whether it pays to correct, but the two markets differ in other ways too.
+
+For very short times there is a direct measure. About 31 per cent of the daily variance of American shares has been put down to noise \known{\citealp{brogaard2022}}. For a price that swings by 20.7 per cent a year this is noise of 0.73 per cent in a day's move, and so the error is at least 0.36 per cent. (A day's change of the error is the difference of two errors. Its typical size is at most twice that of one, so one is at least half of 0.73.) Studies of the stocks that dealers hold find pressures of about half a per cent that are half gone within a day \known{\citealp{hendershottmenkveld2014}}. These are small, fast errors. They say nothing about the slow ones.

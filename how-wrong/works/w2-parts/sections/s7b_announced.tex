@@ -1,0 +1,241 @@
+\section{If traders could bind themselves}\label{pa:sec:announced}
+
+\Idea
+In the law of Section~\ref{pa:sec:law} each trader holds back. She sees that the public is wrong about her part, concludes that it is wrong about the other parts in the opposite direction, and trades only on the little that is left. For her this is right. For the price it is a loss, because the public never gets to hear the parts one by one. The errors about the parts stay large, and only their sum is small.
+
+Suppose now that the traders could agree on rules beforehand, announce them, and keep to them. Take two traders who know one part each. They take turns, in a quick and public rhythm. While the first orders much for each unit of error about her part, the second orders little, and then the other way round. The public knows the rhythm. So it learns about each part, and not only about the sum. No large errors about the parts are left that would have to cancel, and less is spent on orders for the same error of the price. The orders are as linear as those of the law. Only the reason for them is another: each sends what helps the price, and not what is best for herself.
+
+\Example
+Two parts, 30 per cent without trade, and a rent that is paid by a lead of 1 per cent. The law leaves an error of $3.5$ per cent. With the best rule of the simple kind just described, the louder trader orders $4.8$ times as much for the same error as the quieter one. The price is then wrong by $1.9$ per cent, and the public is wrong about each part by $1.5$, where under the law it is wrong by $15$ (Section~\ref{pa:sec:behaviour}). The traders together cover their costs exactly. The gains behind these numbers were found by machine from \eqref{ar:eq:X} \numbers. By Theorem~\ref{pa:thm:floor} no rules whatever by which they cover their costs leave less than $1.4$.
+
+So nearly all of the distance between the law and the floor could be won in this case. But look at a newcomer who knows one of the parts and orders what is best for her. What is left to her after the costs of her trading is at least $1.43$ times her rent. She would come, and others like her, and those inside would do better by leaving the agreement. The rule does well only as long as nobody does what is best for her.
+
+\Statement
+This section is about stationary linear trading, with coefficients that are constant or change in a fixed rhythm. Only the orders may follow the rhythm: each group rents one amount of capacity for all time. The powers are statements about a small rent.
+
+\emph{The setting.} The value is a sum of $n\ge2$ independent parts (so $m=n$ in the law), $d\mu_i=-a\mu_i\,dt+\sqrt{\Sigma/n}\,dW_i$ with $a>0$, and $V_0=\Sigma/(2a)$. Group $i$ knows $\mu_i$ up to the present and the public record (the past flow and what the public knew at the start). It rents one amount of capacity $T_i$ for all time at the rate $k$, not drawn by lot. This holds for all rules in this section. At the start the parts are normal, and the public knows nothing but their law. Only the lower bound in Theorem~\ref{ar:thm:main}(iii) is meant for every start that Theorem~\ref{pa:thm:low} allows, for traders with coins too. An \emph{announced linear rule} fixes $T_i$ and makes the total order $x_i$ of group $i$ a linear functional of what the group knows, with coefficients that are public and constant or periodic in time. Everybody keeps to it, and the price is the best forecast from the flow. The rule \emph{pays for itself} if in the long run the revenue $\E\sum_ix_i(\mu-p)$ is at least the bill $\sum_i(\E x_i^2/(2T_i)+kT_i)$. Here and below $V$, $\E x_i^2$ and so on are long-run means. Let $V_*(k)$ be the infimum of the errors of announced linear rules that pay for themselves. The best capacity is $T_i=\sqrt{\E x_i^2/(2k)}$ and makes the bill $\sum_i\sqrt{2k\,\E x_i^2}$. If all groups have the same $\E x_i^2$ and $X=\sum_i\E x_i^2$, the rule with this capacity pays for itself if and only if
+\begin{equation}\label{ar:eq:pays}
+ 2kn\,X\ \le\ \text{revenue}^2 .
+\end{equation}
+
+\begin{theorem}[announced rules lose in proportion to the rent]\label{ar:thm:main}
+Let $n\ge2$ be fixed.
+\begin{enumerate}[label=(\roman*)]
+\item Let $c_n>1$ be the root of $c^3=(n-1)c+2$, and let
+\[
+ C_n=\bigl(1+(n-1)c_n\bigr)\Bigl(1+\frac{n-1}{c_n^2}\Bigr),\qquad C_2=3.611,\quad C_{10}=55.97 .
+\]
+If $2kC_n\,c_n<V_0$, then $V_*(k)\le2kC_n$.
+\item Let $J=\lceil\log_2n\rceil$ and $A_n=\dfrac{\frac12J^2+2\ln(1+2n)+4}{(\frac12\ln\cosh2)^2}$. If $\frac{25}{16}\,2knA_n<V_0$, then $V_*(k)\le\frac{25}{16}\,2knA_n$. As $k\to0$ the factor $\frac{25}{16}$ may be left out.
+\item Let $B_n=\bigl(n-1+\sqrt{1+0.022\,n}\bigr)^2/n^2>1$. Every rule that pays for itself, linear or not, and whose error satisfies $nV\le V_0/2000$ has
+\[
+ V\ \ge\ 2kn\,B_n\,\Bigl(1-\frac{nV}{V_0}\Bigr).
+\]
+\end{enumerate}
+So for fixed $n$ the best announced linear rules have an error of the exact order $k$. As $k\to0$
+\[
+ n\ <\ nB_n\ \le\ \liminf\frac{V_*(k)}{2k}\ \le\ \limsup\frac{V_*(k)}{2k}\ \le\ \min\{C_n,\,nA_n\},
+\]
+and the right side is $n$ up to a factor of the order $(\ln n)^2$. The floor $2kn$ is not reached, not even in the limit.
+\end{theorem}
+
+For two parts the limits lie between $2.04$ and $3.61$, and for ten between $10.2$ and $56.0$. Part (ii) serves only to show how the bound grows with $n$. For fewer than some twenty-five thousand parts (i) is better: for ten parts it gives $56$ and (ii) gives $412$. The number $C_n/n$ is the one in the last row of the table on page~\pageref{pa:tab:rules}, for rules without a memory.
+
+\begin{corollary}[how much the law loses]\label{ar:cor:ratio}
+Let $V_{\mathrm{law}}(k)$ be the error of Theorem~\ref{pa:thm:law} with $m=n$. As $k\to0$
+\[
+ \frac{V_{\mathrm{law}}(k)}{V_*(k)}\ \ge\ \bigl(1+o(1)\bigr)\,\frac{3}{2^{4/3}}\cdot\frac{(n-1)^{2/3}}{\min\{C_n,nA_n\}}\Bigl(\frac{V_0}{2k}\Bigr)^{1/3}\longrightarrow\infty ,
+\]
+and the ratio is at most $(1+o(1))\,\frac3{2^{4/3}}\,\frac{(n-1)^{2/3}}{nB_n}\,(V_0/2k)^{1/3}$.
+\end{corollary}
+This is Theorem~\ref{ar:thm:main} together with \eqref{pa:eq:third}.
+
+What does it take to do so much better? The law belongs to rules of a narrow kind: every group uses the same filter, and the filter does not change in time. Within this kind the best announced rule can be found exactly. Here the parts may overlap.
+
+\begin{theorem}[the best rule of the kind to which the law belongs]\label{ar:thm:sym}
+Let the parts be as in Section~\ref{pa:sec:law}, with the number $m>1$ of \eqref{pa:eq:m}. Consider rules in which the total order of group $i$ is $G\mu_i$ less its public forecast, with one stable causal filter $G$ for all, and equal capacities. Put $\Psi(\omega)=\Sigma|G(i\omega)|^2/(\sz^2(a^2+\omega^2))$.
+\begin{enumerate}[label=(\roman*)]
+\item If $G$ is outer and positive on $(0,\infty)$, then
+\begin{equation}\label{ar:eq:sym}
+ \frac V{V_0}=1-\exp\Bigl(-\Pm\bigl[\ln(1+1/\Psi)\bigr]\Bigr),
+\end{equation}
+and the rule, with the best capacity, pays for itself if and only if
+\begin{equation}\label{ar:eq:symbill}
+ \frac{2k}{2\pi}\int\bigl(\ln(1+\Psi)+(m-1)\Psi\bigr)\,d\omega\ \le\ \Sigma-2aV .
+\end{equation}
+Other $G$ with the same $\Psi$ leave at least as large an error.
+\item The least error among the rules of this kind that pay for themselves belongs to
+\begin{equation}\label{ar:eq:psi}
+ (m-1)\,\Psi^2+m\,\Psi=\frac{\xi\,a^2}{a^2+\omega^2},
+\end{equation}
+where $\xi>0$ is the number for which \eqref{ar:eq:symbill} is an equality. There is exactly one if $2k<V_0/m$. Otherwise no rule of this kind that trades pays for itself.
+\item As $k\to0$ this error satisfies
+\[
+ V\ \sim\ \frac{m-1}{\pi^2}\;2k\,\Bigl(\ln\frac{V_0}{2k}\Bigr)^2 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The equilibrium of Theorem~\ref{pa:thm:law} is itself a rule of this kind, and it pays for itself. So with one and the same way of trading, the error is of the order $k^{2/3}$ if each order is best for the person who sends it, and of the order $k$, up to the square of a logarithm, if the orders are agreed. The logarithm is the price of treating all alike at all times. Rules whose coefficients change in time remove it (Theorem~\ref{ar:thm:main}).
+
+Is it the orders that make the difference, or the free entry? To see this, fix the capacity by agreement too, and leave only the orders free. By a \emph{reply equilibrium} we mean a stationary linear outcome as in Theorem~\ref{pa:thm:law}, but with any given total capacity, the same for each group, in which each small trader's order is best for her.
+
+\begin{theorem}[the price of best replies]\label{ar:thm:reply}
+Let $2k<V_0/m$. Let $q_i$ be the forecast of $\mu$ by group $i$, and $V_i$ its mean squared error.
+\begin{enumerate}[label=(\roman*)]
+\item A reply equilibrium that covers its rents has an error of at least $V_{\mathrm{law}}(k)$, whatever its capacity is.
+\item Under any rules, linear or not, a group that trades and covers its own bill has $V-V_i\ge2k$. Equality holds only if it covers it exactly and $x_i=T_i(q_i-p)$ up to a difference whose long-run mean square is zero, that is, if its order is the best reply.
+\item Let a stationary linear rule treat all groups alike (each uses the same filter with constant coefficients), and let it pay for itself with an error below $V_{\mathrm{law}}(k)$. Then $V-V_i>2k$. So a small newcomer who knows a part and orders what is best for her earns more than her rent. Nor are the orders of those inside best replies.
+\end{enumerate}
+\end{theorem}
+
+\emph{At rents of a practical size} the gain is smaller than the powers suggest, and for many parts it can be nothing. The table gives typical errors in per cent, if the public alone would be wrong by 30 \numbers.
+\begin{center}\small
+\begin{tabular}{@{}L{7.9cm}ccccc@{}}\toprule
+Parts & 2 & 2 & 10 & 10 & 10\\
+Lead that pays the rent & 1 & 0.2 & 1 & 0.5 & 0.2\\\midrule
+the law & 3.52 & 1.18 & 7.09 & 4.46 & 2.42 \\
+announced, one constant filter for all, the best & 3.00 & 0.79 & 6.52 & 3.83 & 1.84\\
+announced, changing in time, no memory (Theorem~\ref{ar:thm:main}(i)) & 1.90 & 0.38 & 7.24 & 3.71 & 1.49\\
+the same with a memory (one filter, two weights), the best found & 1.88 & 0.38 & 6.36 & 3.31 & 1.34\\
+the floor for all rules & 1.41 & 0.28 & 3.01 & 1.56 & 0.63\\\bottomrule
+\end{tabular}
+\end{center}
+The rule without a memory beats the law if the lead is below $9.1$ per cent with two parts, $5.0$ with three, $2.4$ with five, $0.93$ with ten and $0.21$ with thirty. So with ten parts and a lead of 1 per cent it is slightly worse than the law, while the two other announced rules are better. The errors in the row before the last were found by search. They can be reached, but we have not shown that they are the least of their kind.
+
+\Proof
+A reader who skips the proofs can go on at the last heading of this section, on page~\pageref{pa:ann:meaning}.
+
+\begin{proof}[Proof of Theorem~\ref{ar:thm:main}(i)]
+Let $e_i=\mu_i-\E[\mu_i\mid\mathcal F]$ and $x_i=\beta_i(t)e_i$, with public periodic gains. The covariance matrix $P$ of the $e_i$ given the record solves
+\begin{equation}\label{ar:eq:ric}
+ \dot P=\frac\Sigma nI-2aP-\frac1{\sz^2}P\beta\beta^\top P .
+\end{equation}
+Fix $V\in(0,V_0]$ and $w\in(0,V_0/n]$. Let $\mathsf U$ be the projection on $(1,\dots,1)$, and $\bar P=\frac Vn\mathsf U+w(I-\mathsf U)$. Put
+\[
+ \gamma_1=\frac{\sz n}V\sqrt{\frac{\Sigma-2aV}n},\qquad \gamma_2=\frac\sz w\sqrt{\frac\Sigma n-2aw},\qquad \beta=\frac{\gamma_1}{\sqrt n}(1,\dots,1)^\top\pm\sqrt{n-1}\,\gamma_2u,
+\]
+where $u$ runs through an orthonormal basis of the vectors whose entries sum to zero, each with both signs and for equal times, over one period. (For two parts $u=(1,-1)/\sqrt2$, and the two signs are the two turns of the example.) The mean of $\beta\beta^\top$ over a period is $B=\gamma_1^2\mathsf U+\gamma_2^2(I-\mathsf U)$. With $B$ in the place of $\beta\beta^\top$ the right side of \eqref{ar:eq:ric} vanishes at $\bar P$. There the linear part of the averaged equation has the matrix $-a-\bar PB/\sz^2$ on both sides, and $\bar P$ and $B$ commute and are not negative. So $\bar P$ is exponentially stable. By the theorem on averaging \eqref{ar:eq:ric} has for a short period a periodic solution near $\bar P$. All solutions tend to it, since $a>0$, and it tends to $\bar P$ as the period goes to $0$. In the limit the error of the price is $(1,\dots,1)\bar P(1,\dots,1)^\top=V$. The revenue is the mean of $(1,\dots,1)\bar P\beta=\frac V{\sqrt n}\gamma_1=\sz\sqrt{\Sigma-2aV}$. All diagonal entries of $\bar P$ are $(\frac Vn+(n-1)w)/n$, and the mean of $|\beta|^2$ is $\gamma_1^2+(n-1)\gamma_2^2$. So
+\begin{equation}\label{ar:eq:X}
+ X=\frac{\sz^2}n\Bigl(\frac Vn+(n-1)w\Bigr)\Bigl(\frac{n(\Sigma-2aV)}{V^2}+(n-1)\frac{\Sigma/n-2aw}{w^2}\Bigr),
+\end{equation}
+and all groups have the same share of it, because the squares of the $i$th entries of the $n-1$ vectors $u$ add up to $1-\frac1n$ for every $i$. Put $w=cV/n$ with $1\le c\le V_0/V$ and divide by $\Sigma-2aV$. As $\Sigma-2acV\le\Sigma-2aV$,
+\[
+ \frac{2kn\,X}{\sz^2(\Sigma-2aV)}=\frac{2k}V\bigl(1+(n-1)c\bigr)\Bigl(1+\frac{n-1}{c^2}\cdot\frac{\Sigma-2acV}{\Sigma-2aV}\Bigr)\ \le\ \frac{2k}V\bigl(1+(n-1)c\bigr)\Bigl(1+\frac{n-1}{c^2}\Bigr).
+\]
+The last product is least where $c^3=(n-1)c+2$, that is at $c=c_n>1$. So for every $V>2kC_n$ with $Vc_n\le V_0$, \eqref{ar:eq:pays} holds strictly in the limit, and also for a short period. Such $V$ exist as near to $2kC_n$ as one likes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ar:thm:main}(ii)]
+We add a permanent flow to the block rule of Theorem~\ref{pa:thm:block}, because bursts tell much and earn nothing, and we let the value return to its mean. Fix $V\le V_0$ and choose units with $\Sigma=\sz=V=1$. Then $a=1/(2V_0)\le\frac12$ in these units. Let $\delta=\frac12$, $\tau=2^J\delta$ and $b=2$. For $s<t$ write $\Delta_i(s,t)=\mu_i(t)-e^{-a(t-s)}\mu_i(s)$. This is independent of everything up to $s$ and of the other parts, and its variance is at most $(t-s)/n$. Group $i$ sends three things.
+
+\emph{Parts.} At the dates $j\tau$ the groups in turn, each alone, order in bursts in proportion to $\mu_i-m_i$, where $m_i$ is the forecast of $\mu_i$ from her own bursts of this kind, until the variance of $\mu_i-m_i$ is $\frac1{4n}$. Before the burst it was at most $\frac1{4n}+\frac\tau n$. This variance $z_i$ falls by $dz_i=-\E x_i^2\,z_i\,dt$, so all these bursts cost in $X$ at most $n\ln(1+4\tau)/\tau\le2\ln(1+2n)$ per unit of time, since $\tau\ge n/2$.
+
+\emph{Blocks.} Divide $[j\tau,(j+1)\tau)$ into blocks of length $2^l\delta$, $0\le l<J$. At the end $t$ of every block $[s,t]$ that is the first half of a block of the next size, all groups send at once, in a burst, their $\Delta_i(s,t)$, so strongly that the public sees $\sum_i\Delta_i(s,t)$ with an independent error of variance $1/J$. This costs $J\sum_i\E\Delta_i^2\le J(t-s)$, and per unit of time $\frac12J^2$ at most.
+
+\emph{Flow.} At all other times group $i$ orders $\frac b\delta\Delta_i(s,t)$, where $s$ is the last date of the grid $\delta\mathbb Z$. This costs at most the mean of $\frac{b^2}{\delta^2}(t-s)$, which is $\frac{b^2}{2\delta}=b^2$.
+
+So $X\le F:=\frac12J^2+2\ln(1+2n)+b^2$, with equal shares for all groups.
+
+\emph{The error} is at most $1$. The price is at least as good as the forecast that uses since $j\tau$ only $m_i$ and the blocks. The binary digits write the time from $j\tau$ to the last grid date as a union of such blocks, at most one of each size, and over a period each size is used half of the time. By $\mu_i(t)=e^{-a(t-s)}\mu_i(s)+\Delta_i(s,t)$ the errors of the pieces add up with factors at most $1$. So the mean error is at most $\frac14$ from the parts, $\frac12J\cdot\frac1J$ from the blocks, and $\frac12\delta=\frac14$ from news since the last grid date.
+
+\emph{The revenue} of a burst of length $\epsilon$ is of the order $\sqrt\epsilon$ and goes to zero. Between two grid dates the flow is $\frac b\delta D\,dt+dZ$ with $D=\sum_i\Delta_i(s,t)$. Since $D$ and the noise after $s$ are independent of all that happened up to $s$, the covariance of $D$ with $\mu-p$ is the error variance $\Pi$ of $D$ alone. With $r=b/\delta$ it solves $\Pi'=1-2a\Pi-r^2\Pi^2$ and $\Pi(s)=0$. Let $\pi=\tanh(r(t-s))/r$, so that $\pi'=1-r^2\pi^2$, and let $\lambda=1/(1+a/b)$. As $\pi\le1/r=1/(2b)$,
+\[
+ 1-2a\lambda\pi-r^2\lambda^2\pi^2-\lambda\pi'=1-\lambda-2a\lambda\pi+\lambda(1-\lambda)r^2\pi^2\ \ge\ 1-\lambda-\frac{a\lambda}b=0 .
+\]
+So $\lambda\pi$ is a lower solution and $\Pi\ge\lambda\pi$. The revenue per unit of time is the mean of $r\Pi$, which is at least $\lambda$ times the mean of $\tanh$ over $[0,b]$, that is $\lambda\ln(\cosh b)/b$.
+
+By \eqref{ar:eq:pays} in the original units the rule pays for itself at an error of at most $V$ if
+\begin{equation}\label{ar:eq:order}
+ V\ >\ 2kn\,\frac{F\,b^2}{(\ln\cosh b)^2}\Bigl(1+\frac V{2bV_0}\Bigr)^2=2kn\,A_n\Bigl(1+\frac V{4V_0}\Bigr)^2,
+\end{equation}
+where the strict sign makes room for bursts of positive length. The last factor is at most $\frac{25}{16}$ for $V\le V_0$, and tends to $1$ as $V/V_0\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ar:thm:main}(iii)]
+This is the proof of Corollary~\ref{pa:cor:strict} with a return to the mean. Let $\rho_i$ be the long-run rate of $I(\mathsf W_i;\mathcal F\mid\mathsf W_{-i})$. As in the proof of Theorem~\ref{pa:thm:floor}, $\E x_i^2\ge2\sz^2\rho_i$, the bill of group $i$ is at least $\sz\sqrt{4k\rho_i}$, all revenue is at most $\sz\sqrt{\Sigma-2aV}$, and $\rho_i\ge\rho^0:=\frac12(\frac\Sigma{nV}-2a)$. We show
+\begin{equation}\label{ar:eq:excess}
+ \sum_i\rho_i\ \ge\ 1.022\,\frac\Sigma{2V}\qquad\text{if }nV\le V_0/2000 .
+\end{equation}
+Let $\delta=V/(2\Sigma)$, $\Delta\mu=\mu_t-e^{-a\delta}\mu_{t-\delta}$, and $\Delta p$ in the same way. Bars are means over dates and states, $e=\mu-p$. Define $\epsilon$ by $e^{-a\delta}\,\overline{e_te_{t-\delta}}=(1-\epsilon)V$. Then
+\[
+ \overline{(\Delta\mu-\Delta p)^2}=\overline{(e_t-e^{-a\delta}e_{t-\delta})^2}=V(1+e^{-2a\delta})-2(1-\epsilon)V\le2\epsilon V .
+\]
+$\Delta p$ is known at $t$, and $\Delta\mu$ is normal, independent of $\mathcal F_{t-\delta}$, with a variance between $\Sigma\delta(1-a\delta)$ and $\Sigma\delta$. As in the proof of Theorem~\ref{pa:thm:block}, and since $a\delta=V/(4V_0)$,
+\[
+ \sum_i\rho_i\ \ge\ \frac1{2\delta}\ln\frac{\Sigma\delta(1-a\delta)}{2\epsilon V}=\frac\Sigma{2V}\cdot2\ln\frac{1-V/(4V_0)}{4\epsilon} .
+\]
+For $\epsilon\le0.1498$ and $V/V_0\le\frac1{4000}$ this is more than $1.024\,\Sigma/(2V)$. Next, $e_t$ is orthogonal to the record, so $\overline{e_t\Delta\mu}=V-e^{-a\delta}\,\overline{e_te_{t-\delta}}=\epsilon V$. Somebody who has the record and $\mathsf W_{-i}$ can correct $p_t$ by a multiple of $\sum_{l\ne i}\Delta\mu_l$, whose variance is at most $\frac{n-1}n\Sigma\delta=\frac{n-1}{2n}V$. Let $V^{(i)}$ be her mean error about $\mu_i$. As in that proof the mean of the $V^{(i)}$ over $i$ is at most $V(1-2\frac{n-1}n\epsilon^2)\le V(1-\epsilon^2)$. By Lemma~\ref{pa:lem:rate}(i) and Jensen's inequality
+\[
+ \sum_i\rho_i\ \ge\ \sum_i\frac12\Bigl(\frac\Sigma{nV^{(i)}}-2a\Bigr)\ \ge\ \frac\Sigma{2V}\Bigl(\frac1{1-\epsilon^2}-\frac{nV}{V_0}\Bigr).
+\]
+For $\epsilon\ge0.1498$ the bracket is at least $1.0229-0.0005$. This proves \eqref{ar:eq:excess}. So $\rho_i\ge\rho^0$ and $\sum_i\rho_i\ge1.022\,n\rho^0$. The concave function $\sum_i\sqrt{\rho_i}$ is least where one group carries the whole excess, and there it is $n\sqrt{B_n\rho^0}$. Hence $\sz\sqrt{4k\rho^0}\,n\sqrt{B_n}\le\sz\sqrt{\Sigma-2aV}$, that is
+\[
+ 2k\,\frac\Sigma{nV}\Bigl(1-\frac{nV}{V_0}\Bigr)n^2B_n\ \le\ \Sigma\Bigl(1-\frac V{V_0}\Bigr)\le\Sigma .
+\]
+
+\emph{The limits.} By (i) $V_*(k)\to0$, so (iii) applies to all good rules for small $k$. The upper limits are (i) and \eqref{ar:eq:order}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ar:thm:sym}]
+(i) Write $d\omega/2\pi$ for the measure on the axis. Let $x$ be the total order of all. The public subtracts what it knows, so its record is $G\mu\,dt+\sz\,dZ$. The mean square of $x$, which is $G\mu$ less its forecast, is $\sz^2\int\ln(1+\Psi)\frac{d\omega}{2\pi}$ \citep{yovitsjackson1955}. Next $\mu_i=\mu/n+\nu_i$, where $\nu_i$ is independent of the process $\mu$, because all parts have the same reversion and equal correlations. By \eqref{pa:eq:m} the news of the $\nu_i$ has the rates $\Sigma(m-1)/n$ in sum. The $\nu_i$ add up to zero, so they do not enter the record, and the public learns nothing about them. So
+\begin{equation}\label{ar:eq:Xsym}
+ X=\sum_i\E x_i^2=\frac{\E x^2}n+\frac{m-1}n\,\sz^2\int\Psi\,\frac{d\omega}{2\pi}=\frac{\sz^2}n\int\bigl(\ln(1+\Psi)+(m-1)\Psi\bigr)\frac{d\omega}{2\pi} .
+\end{equation}
+Let $\Upsilon(s)=\sqrt\Sigma\,G(s)/(\sz(s+a))$, whose square modulus on the axis is $\Psi$, and let $D$ be outer with $|D|^2=1+\Psi$. By Wiener's formula, as in the proof of Lemma~\ref{pa:lem:eq}, $V=V_0\bigl(1-\Upsilon(a)^2/D(a)^2\bigr)$. Always $|\Upsilon(a)|^2\le\exp\Pm[\ln\Psi]$, with equality if $\Upsilon$ is outer, and $D(a)^2=\exp\Pm[\ln(1+\Psi)]$. This gives \eqref{ar:eq:sym}. The price responds to the flow with a constant $\Lambda=\E[x(\mu-p)]/\sz^2$, and $\sz^2\Lambda^2=\Sigma-2aV$. For $G(a)>0$ we have $\Lambda>0$, so the revenue is $\sz\sqrt{\Sigma-2aV}$. Insert \eqref{ar:eq:Xsym} in \eqref{ar:eq:pays} to get \eqref{ar:eq:symbill}.
+
+(ii) Put $u=\ln(1+1/\Psi)$. Then $\ln(1+\Psi)+(m-1)\Psi=-\ln(1-e^{-u})+\frac{m-1}{e^u-1}$ is a convex and decreasing function of $u>0$. The error is fixed by the linear functional $\Pm[u]$. So for a given error the integral in \eqref{ar:eq:symbill} is least where at every $\omega$ the derivatives in $u$ balance with one multiplier. As $du=-d\Psi/(\Psi(1+\Psi))$, this is
+\[
+ \Psi(1+\Psi)\Bigl(\frac1{1+\Psi}+m-1\Bigr)=\frac{\xi a^2}{a^2+\omega^2},
+\]
+which is \eqref{ar:eq:psi}. By convexity this point is the minimum. As $\xi$ rises, $\Psi$ rises and the error falls. Let $I$ be the integral of $\ln(1+\Psi)+(m-1)\Psi$ over $d\omega$ and $\ell=\Pm[u]$. By the balance of the derivatives $dI=-\pi a\xi\,d\ell$. Since $\ln(1+\Psi)<\Psi+(m-1)\Psi^2$, \eqref{ar:eq:psi} gives $I<\pi a\xi$. So $d\ln(Ie^{\ell})=\bigl(1-\frac{\pi a\xi}I\bigr)d\ell>0$, and $Ie^\ell$ rises strictly, from $4\pi am$ at $\xi\to0$ to $\infty$. As $\Sigma-2aV=\Sigma e^{-\ell}$, the rule pays for itself if and only if $\frac k\pi Ie^\ell\le\Sigma$. So the least error belongs to the one $\xi$ with equality, which exists if and only if $4kam<\Sigma$, that is $2k<V_0/m$. The $\Psi$ found belongs to a $G$ of the required kind: $\ln\Psi$ is integrable for $\Pm$, and $|G|$ is bounded and bounded away from $0$ on the axis.
+
+(iii) For a fixed $\xi$ \eqref{ar:eq:symbill} holds if $k$ is small enough, so the $\xi$ of (ii) tends to $\infty$ as $k\to0$. Let $\omega=a\sinh r$ and $\tau=\xi/\cosh^2r$. For $\tau\ge1$ \eqref{ar:eq:psi} gives $\Psi=\sqrt{\tau/(m-1)}+O(1)$ and $\ln(1+1/\Psi)=\sqrt{(m-1)/\tau}+O(1/\tau)$. For $\tau\le1$ $\Psi$ is between two multiples of $\tau$. The region $\tau\ge1$ is $|r|\le r_0$ with $\cosh r_0=\sqrt\xi$, and $2r_0=\ln\xi+O(1)$. Hence
+\[
+ \Pm[\ln(1+1/\Psi)]=\frac1\pi\int\ln(1+1/\Psi)\frac{dr}{\cosh r}=\frac{\sqrt{m-1}\,\ln\xi}{\pi\sqrt\xi}+O(\xi^{-1/2}),
+\]
+\[
+ \int\bigl(\ln(1+\Psi)+(m-1)\Psi\bigr)\frac{d\omega}{2\pi}=\frac a{2\pi}\int(\cdots)\cosh r\,dr=\frac{a\sqrt{(m-1)\xi}\,\ln\xi}{2\pi}+O(\sqrt\xi).
+\]
+In both lines the main term is $2r_0$ times a constant. In the first line the rest consists of integrals of $\cosh r/\xi$ over $\tau\ge1$ and of $(1+\ln(1/\tau))/\cosh r$ over $\tau\le1$. In the second it consists of integrals of $\cosh r\,(1+\ln(\sqrt\xi/\cosh r))$ over $\tau\ge1$ and of $\xi/\cosh r$ over $\tau\le1$. They are of the orders stated. With $\Sigma-2aV\sim2aV_0$ the equality in \eqref{ar:eq:symbill} is $2k\,\frac{a\sqrt{(m-1)\xi}\,\ln\xi}{2\pi}\sim2aV_0$. Multiply $V/V_0\sim\sqrt{m-1}\,\ln\xi/(\pi\sqrt\xi)$ by it: $V\sim2k\,\frac{m-1}{4\pi^2}(\ln\xi)^2$. Finally $\ln\xi\sim2\ln(V_0/V)\sim2\ln(V_0/(2k))$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ar:thm:reply}]
+(i) By the proof of Lemma~\ref{pa:lem:eq} a small trader orders $q_i-p$ per unit of capacity and takes in $V-V_i$ for it, half of which pays for the trading. The rents are covered if and only if $V-V_i\ge2k$. The reply equilibria are the points of the curve \eqref{pa:eq:curve} with the parameter $y$. There $V=\theta vV_0+zV_0$ with $zV_0=V-V_i$, and $y$ rises with the capacity. By the proof of Theorem~\ref{pa:thm:law} $z$ falls strictly as the capacity rises, and $v=(3y+1)/(y+1)^2$ falls too. So $V$ rises with $z$, and $z\ge2k/V_0$ means $V\ge V_{\mathrm{law}}(k)$.
+
+(ii) The group's orders depend on what it knows, so its revenue is $\E x_i(\mu-p)=\E x_i(q_i-p)\le\sqrt{\E x_i^2\,(V-V_i)}$. Its bill is at least $\sqrt{2k\,\E x_i^2}$, and $\E x_i^2>0$. So $V-V_i\ge2k$. In the case of equality $x_i=\gamma\,(q_i-p)$ with a constant $\gamma>0$, and the bill is as small as it can be, so $T_i=\sqrt{\E x_i^2/(2k)}=\gamma$.
+
+(iii) All groups are alike, so each covers its bill, and $V-V_i\ge2k$ by (ii). If equality held, all orders would be best replies, the rents would be just covered, and the outcome would be the equilibrium of Theorem~\ref{pa:thm:law}, whose error is $V_{\mathrm{law}}(k)$. A newcomer earns $\frac12(V-V_i)-k$ per unit. If the orders of those inside were best replies, the error would be at least $V_{\mathrm{law}}(k)$ by (i).
+\end{proof}
+
+\emph{The newcomer in the simple rule.} The gains of the rule in the proof of Theorem~\ref{ar:thm:main}(i) vary in time, so Theorem~\ref{ar:thm:reply}(iii) does not cover it. But one can compute directly. The covariance of $\mu-p$ with $e_i$ is $V/n$, and so, where the rule just pays for itself,
+\[
+ V-V_i\ \ge\ \frac{(V/n)^2}{\E e_i^2}=\frac V{1+(n-1)c}=2k\Bigl(1+\frac{n-1}{c^2}\cdot\frac{\Sigma-2acV}{\Sigma-2aV}\Bigr)\ >\ 2k .
+\]
+For a small rent the bracket tends to $1+(n-1)/c_n^2$, which is $1.43$ for two parts and $1.93$ for ten.
+
+\emph{Parts that overlap.} Let the news of the parts have equal correlations and let $m$ be the number of \eqref{pa:eq:m}. The rule of (i) works with the news $\frac\Sigma n$ in the direction $(1,\dots,1)$ and $\frac\Sigma n\cdot\frac{m-1}{n-1}$ in the others. The same computation gives, as $k\to0$,
+\[
+ \limsup\frac{V_*(k)}{2k}\ \le\ \min_{c>0}\bigl(1+(n-1)c\bigr)\Bigl(1+\frac{m-1}{c^2}\Bigr),
+\]
+which is $C_n$ for $m=n$. So the order $k$ is the same for every $m>1$. The lower bound (iii) needs independent parts. For overlapping ones we have only $V\ge2k$, from Theorem~\ref{ar:thm:reply}(ii).
+
+\Credit
+That a planner who prescribes decision rules on dispersed information does better than the market is classical \citep{radner1962}. We compare the equilibrium with rules that use the same information, in the spirit of this team benchmark and of \citet{angeletospavan2007}. \citet{backcaowillard2000} showed that competing traders with partial signals can leave the price less informative, late in trading, than a single trader who holds all the signals would. So it is not new that acting for oneself can cost accuracy.
+
+The nearest result that we know points the other way. In the learning model of \citet{vives1997}, where many people with private signals learn about a fixed value from a noisy public record, the team solution has gathered more precision than the market at every date, at the price of larger losses at first, and yet it learns at the same slow rate, the inverse of the third root of time. There announced rules change the size of the error and not its order. Here, where the value moves, each knows a different part and capacity carries a rent, they change the order.
+
+\emph{Which difference decides?} In our market it is that each trader knows a different part. Suppose that each of very many traders has instead her own noisy record of the whole value, which she remembers, and that the news never returns to a mean. Capacity, rent and entry are as before. Then best replies leave a mean squared error that falls like the third root of the rent. The best announced rule with one constant filter for all leaves an error of the same order, and to leading order it is only about $0.1$ per cent smaller. The reason is that with noisy knowledge of one whole a trader's lead over the price is tied to the error of the price itself, and announced linear rules can hardly change that. With parts her lead also depends on how well the price knows the other parts, and this is what rules can arrange. Rules that change in time do not change the order either. With such records no announced linear rule that covers its costs has an error that falls faster than the third root of the rent, whatever its rhythm (Proposition~\ref{pa:prop:noisyall}). The rule may be linear in each trader's own record and in the past flow, change in time in any way and differ between traders, but its coefficients do not react to the flow. The proof uses two more conditions: each trader is negligible beside the others, and each rents one amount of capacity for all time. For a small rent the mean squared error of the best constant rule is at most $3.62$ times the least that such rules can reach. Whether a rule that changes in time gains anything at all is open, and so are rules that are not linear \open. The $0.1$ per cent compares leading terms only. Appendix~\ref{pa:app:noisy} has the proof of the bound and a list of what is open.
+
+In the model of Vives something else decides: the value is fixed and the future is discounted. More precision is then worth less and less, while its cost does not vanish, and in the end the planner acts like the market. If in his model the value keeps moving, new people with fresh signals come all the time, and the mean loss in the long run counts, announced rules do change the order. For slow news the loss then falls like the power one third of the variance of the news, and in the market like the power one quarter. One force is common to both models: the better the public record, the less each person leans on what she alone knows, so that learning slows itself down. With fixed parts, a given capacity and best replies our market even learns at his rate. But his third root is a power of time, and our two thirds is a power of the rent. That both have to do with a cube root means nothing. We made these calculations to understand our own result. We have not searched for earlier work on them, and claim nothing new about his model.
+
+We are not aware of an earlier comparison of these two orders for knowledge in parts and a rented capacity. The search went by topic, author and title, in open copies, and was not exhaustive; the theory of teams in operations research and control was not searched. We have not read \citet{radner1962} and know it through Vives. Of \citet{vives1997} we know what the author's chapter of 2009 says about it, not the article. Of \citet{backcaowillard2000} we know a summary of the abstract, and of \citet{angeletospavan2007} we have read the abstract, the introduction and the definition of the benchmark.
+
+The mean square of an order in Theorem~\ref{ar:thm:sym} is the formula of \citet{yovitsjackson1955}. That a periodic system with a short period behaves like its mean is the classical theorem on averaging. The block rule and the lower bound extend those of Theorems~\ref{pa:thm:block} and \ref{pa:thm:floor} to values that return to their mean and to rules that pay for themselves.
+
+\Meaning\label{pa:ann:meaning}
+\emph{What the power two thirds is the price of, in this model.} If the traders could bind themselves to announced linear rules that pay for themselves, the error would fall in proportion to the rent. For two parts and a small rent it is at most $3.61\cdot2k$ under the best such rule, and no rule that pays for itself brings it below $2.04\cdot2k$. So in this model, that is for equal parts, a small rent and the equilibrium of Theorem~\ref{pa:thm:law}, the power two thirds is the price of each trader doing what is best for her alone. Theorem~\ref{ar:thm:sym} shows that this is not due to the rhythm: also among constant rules, alike for all, the best announced ones have the first power, up to a squared logarithm. This is no general law about such powers in markets, as noisy knowledge of one whole and the model of Vives show. In our model it is not the price of linear orders, since the better rules are linear too. Nor is it the price of free entry: if the capacity is agreed and only the orders are free, the error is no smaller as long as the rents are covered (Theorem~\ref{ar:thm:reply}).
+
+The rule behind the number $3.61$ would not last by itself. Those who follow it would gain by leaving it, since their orders are not their best replies, and newcomers with the same knowledge would earn more than their rent. So it would have to be protected twice: those inside must keep to it, and others who know the same must stay out. The same is proved for every better rule with constant coefficients that treats all groups alike. For other announced rules we have not shown it.
+
+\emph{What it does not mean.} All this compares linear rules with a linear equilibrium, in a stationary market and for a small rent. We do not know whether there are equilibria with orders that are not linear, that change in a rhythm, or in which the groups differ, and whether they would lose as much. So we cannot say that selfish traders must lose this much, only that they do in the equilibrium that we can solve \open. Nor do we know the best announced rule, or the limit of $V_*(k)/2k$ \open. The factor $(\ln n)^2$ between the bounds is a gap in our proofs, and may not be one in the market. And we do not say how real traders could bind themselves, or that it would be allowed.

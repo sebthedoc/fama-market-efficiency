@@ -10,7 +10,7 @@ This sheet is the same in every part. A definition in a section takes precedence
 \[
  d\mu_t=-a\mu_t\,dt+dM_t,\qquad dQ_t=x_t\,dt+\sigma_z\,dW_t .
 \]
-The news $M$ is a martingale with variance rate $\Sigma$. It is Brownian, $dM=\sqrt\Sigma\,dW^\mu$, unless a section allows more: jumps, a random volatility, or a value with finitely many states. The noise $W$ is a Brownian motion independent of the news. The price is the public's best estimate, $p_t=\mathbb E[\mu_t\mid\text{public record up to }t]$, and the error is $e_t=\mu_t-p_t$. An informed order at the rate $x$ earns $xe$ per unit of time before costs. In some sections trade is at discrete dates.
+The news $M$ is a martingale with variance rate $\Sigma$. It is Brownian, $dM=\sqrt\Sigma\,dW^\mu$, unless a section allows more: jumps, a random volatility, or a value with finitely many states. The noise $W$ is a Brownian motion independent of the news and of what the traders know, taken together. The price is the public's best estimate, $p_t=\mathbb E[\mu_t\mid\text{public record up to }t]$, and the error is $e_t=\mu_t-p_t$. An informed order at the rate $x$ earns $xe$ per unit of time before costs. In some sections trade is at discrete dates.
 
 \emph{Trade in a lot} is the other basic market (Parts 1, 2 and 9). The value is one fact $v$ with variance $\Sigma_0$, Gaussian unless a section says otherwise, announced at a random time with rate $\nu$. Auctions are held at intervals $\Delta$, and each is followed by another with probability $q=e^{-\nu\Delta}$. The noise in one auction has variance $\sigma^2\Delta$, and $n$ insiders know $v$.
 

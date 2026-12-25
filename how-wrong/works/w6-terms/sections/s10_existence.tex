@@ -1,0 +1,245 @@
+\providecommand{\cF}{\mathcal F}\providecommand{\cT}{\mathcal T}\providecommand{\Gen}{\mathcal L}\providecommand{\bT}{\bar T}
+\section{Does such a market exist?}\label{tt:sec:existence}
+
+\Idea
+If capacity is hired at the rent $k$ and many small traders compete, the error is driven to $2k$. That is a statement about markets in balance. For traders of no size, balance is easy to find (Section~\ref{tt:sec:market}). But suppose that each trader has some size, however small, and may hire as much as she likes. Is there a balance at all?
+
+The trading itself is not the difficulty. The choice of capacity is. A trader who hires a little more than the others gains or loses very little, and this can be controlled. But what about somebody who enters with a capacity as large as that of all the others together, or a hundred times as large? She is not small. She moves the price and knows it. If this paid, she would come, and the balance would break.
+
+It does not pay. When small traders have driven the error to $2k$, a newcomer of any size earns less than her rent. The reason is that each unit of her capacity earns at most half of the squared error that she finds while she uses it, and the more she trades, the smaller this error becomes. We prove it for a value with two levels, at every rent at which anybody would trade at all. The proof is by hand except in one bounded region, where finitely many inequalities are checked by a computer in exact arithmetic. It follows that for many traders the market has a balance, and we can say how far it is from the limit $2k$: by a term that falls like one over the number of traders.
+
+\Example
+A share is worth 110 or 90 dollars and switches on average once in two units of time. One unit of value is 10 dollars, the noise has the strength $1$, and the rent is $k=0.25$. Then traders of no size leave the typical error $10\sqrt{2k}=7.07$ dollars. Their total capacity is $1.73$.
+
+Now let one more trader enter this market and choose her orders as cleverly as she can, while the price goes on by its rule. Of each dollar of rent she gets back \numbers:
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Her capacity, as a multiple of all the others & 0.1 & 0.3 & 1 & 3 & 10 & 100\\ \midrule
+Part of the rent that she earns & 0.92 & 0.81 & 0.58 & 0.34 & 0.16 & 0.03\\ \bottomrule
+\end{tabular}
+\end{center}
+And if there are $N$ equal traders who all hire what is best for them \numbers:
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Number of traders & 1 & 2 & 3 & 10 & 30 & no size\\ \midrule
+Typical error, dollars & 8.97 & 8.33 & 7.98 & 7.36 & 7.17 & 7.07\\
+Squared error & 0.804 & 0.694 & 0.637 & 0.542 & 0.514 & 0.500\\
+First two terms of \eqref{ex:eq:exp} & & & 0.638 & 0.542 & 0.514 & 0.500\\ \bottomrule
+\end{tabular}
+\end{center}
+Ten traders are already close to the limit.
+
+\subsection*{The market with two levels}
+The value $\mu=\pm1$ switches at the rate $q$ in each direction, so $q=a/2$, and we choose units with $\sz=1$. There are $N$ traders. Trader $i$ hires the capacity $T_i$ once and for good at the rent $k$ per unit and time, and the others do not see how much. Her order is $x_i$, the total is $X=\sum x_i$, and $\cT=\sum T_i$. We write $e=\mu-p$ and $y_i=x_i/T_i$.
+
+A \emph{regular profile} consists of orders $x_i(\mu,p)$ that are continuous in the price, with $|x_i|\le3T_i$, and of the price that belongs to them:
+\begin{equation}\label{ex:eq:price}
+ dp=-2qp\,dt+G(p)\,\bigl(dQ-\hat X\,dt\bigr),\qquad G(p)=\tfrac12(1-p^2)\,\bigl(X(1,p)-X(-1,p)\bigr),
+\end{equation}
+with $\hat X=\E[X\mid p]$, and $G$ locally Lipschitz and positive on $(-1,1)$. So orders react to the past of the price only through its present value. This rules out punishments that need memory. All processes are stationary. A \emph{regular equilibrium with rent} is a regular profile with capacities in which no trader gains by any other capacity together with any other strategy of finite effort, if the others and the price go on by their rules. Her \emph{net pay} is what she takes in, less the costs of trading and the rent, in the long run.
+
+Let $\Gen$ be the generator of $(\mu,p)$ in a profile, and let $\mathsf K=G\,\partial_p$, so that an extra order $x$ adds $x\,\mathsf K$ to it.
+
+\emph{What is known} \ours{New results, Theorems~N21.4 and~N21.9 with their proofs}. Let $\hat V(\cT)$ be the error if price takers with the total capacity $\cT$ order $\cT e$.
+\begin{enumerate}[label=(K\arabic*)]
+\item With $\varepsilon=2q/\cT^2$,
+\begin{equation}\label{ex:eq:Vhat}
+ \hat V(\cT)=\frac{\int_{-1}^1(1-p^2)^{-1}e^{-\varepsilon/(1-p^2)}dp}{\int_{-1}^1(1-p^2)^{-2}e^{-\varepsilon/(1-p^2)}dp} .
+\end{equation}
+In a regular equilibrium in which $\max T_i$ is small enough, $V-\hat V(\cT)$ is as small as we like if $\sum T_i^2$ is small enough.
+\item \emph{Bounds.} For orders $x_i=T_i(e+T_iz_i)$ with $T_i\sup|z_i|\le\frac12$ and for a bounded continuous $f$, there are a number $\gamma$ and a function $w$, unique up to a constant, with $\Gen w=\gamma-f$. With $\ell=\ln\frac{1+p}{1-p}$, the functions $w$, $\partial_\ell w$, $\partial_\ell^2w$ and $\sinh\ell\;\partial_\ell w$ are at most $C\sup|f|$ after a choice of the constant, where $C$ depends on $\cT$ and $q$ only.
+\item \emph{Given capacities.} If $\max T_i$ is small enough, there is exactly one bounded solution of $y_i=e+T_i\mathsf Kw_i$, $\Gen w_i=\gamma_i-(y_ie-\frac12y_i^2)$, as the fixed point of a contraction. It is a regular equilibrium for these capacities, against every strategy of finite effort.
+\item \emph{Rent.} In every regular equilibrium with rent $2k\le V\le2k+C/\sqrt N$, where $C$ depends on $k$ and $q$ only.
+\end{enumerate}
+With $z=1/(1-p^2)$, \eqref{ex:eq:Vhat} is the mean of $1/z$ under a law whose density is $e^{-\varepsilon z}$ against a fixed measure. So $d\hat V/d\varepsilon=-\operatorname{Cov}(z,1/z)>0$. Hence $\hat V$ is smooth, $\hat V'<0$, and $\hat V$ falls from $1$ to $0$. \emph{For $0<2k<1$ let $\cT^*$ be the capacity with $\hat V(\cT^*)=2k$.}
+
+\emph{A newcomer of any size.} In the market of price takers with the capacity $\cT$ let one more trader with the capacity $\bT$ order $x$, while the price rule stays. An \emph{occupation law} is a probability $\pi$ for $(\mu,p,x)$ with $\int x^2d\pi<\infty$ and
+\begin{equation}\label{ex:eq:occ}
+ \int(\Gen f+x\,\mathsf Kf)\,d\pi=0\qquad\text{for all $f$ that are twice continuously differentiable in }p\in[-1,1].
+\end{equation}
+Let $g(\bT)$ be the largest value of $\int(ex-\frac{x^2}{2\bT})\,d\pi$. Long-run means under any strategy whose pay is not negative are dominated by such a $\pi$: the means of $x^2$ are bounded, $x\,\mathsf Kf$ grows only linearly in $x$, and $-x^2$ is upper semicontinuous. For the same reason the maximum is attained. So she cannot earn more than $g(\bT)$, before rent.
+
+\Statement
+\begin{theorem}[entry does not pay, at any size]\label{rh:thm:H}
+Let $0<2k<1$. In the market of price takers with the capacity $\cT^*$, in which the error is $2k$,
+\[
+ g(\bT)<k\,\bT\qquad\text{for every }\bT>0 .
+\]
+The proof is computer-assisted: in one bounded region finitely many inequalities are checked in exact rational arithmetic, with interval arithmetic for $k$.
+\end{theorem}
+
+\begin{theorem}[many traders who hire capacity]\label{ex:thm:exist}
+Let $0<2k<1$. There are $N_0$ and $\tau>0$ such that for all $N\ge N_0$:
+\begin{enumerate}[label=(\roman*)]
+\item There is a regular equilibrium with rent in which all $N$ traders hire the same capacity.
+\item It is the only one among the profiles with $\max T_i\le\tau$ and $|y_i-e|\le\frac12$ for everybody who hires. In particular nobody stays out, and nobody hires more than another.
+\item For this equilibrium, as $N\to\infty$, the total capacity is $\cT^*+O(\frac1N)$, and
+\begin{equation}\label{ex:eq:exp}
+ V=2k+\frac{\cT^*|\hat V'(\cT^*)|}N+O\Bigl(\frac1{N^2}\Bigr),\qquad
+ \text{total net pay}=\frac{\cT^{*2}|\hat V'(\cT^*)|}{2N}+O\Bigl(\frac1{N^2}\Bigr).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+The number $N$ is given here; it is not found from free entry.
+Only part (i) needs Theorem~\ref{rh:thm:H}. Part (ii) does not exclude balances of another kind, for example with one large trader. How large $N_0$ is we have not computed.
+
+\begin{theorem}[capacity that the others see]\label{ex:thm:seen}
+Let $0<2k<1$. There is $\tau>0$ such that for all large $N$ the following game in two steps has a symmetric equilibrium. First each trader hires $T_i\in[0,\tau]$, and all see the capacities. Then, if $\sum T_i$ lies in a fixed interval around $\cT^*$, they trade the equilibrium of \textup{(K3)}. (If $\sum T_i$ lies outside, the second step is not specified; no single deviation leads there.) The first terms of $V$ and of the net pay are those of \eqref{ex:eq:exp}.
+\end{theorem}
+To first order it makes no difference whether the others see what one hires.
+
+\Proof
+\emph{First part: entry.} In the market of price takers $G=\cT(1-p^2)$. Put $\alpha=\mu p$, $D=1-\alpha^2$ and $s=\bT\cT$.
+
+\begin{lemma}[test functions]\label{ex:lem:test}
+Let $h$ be a function of $\alpha\in[-1,1]$ whose derivative $-\varphi$ is Lipschitz. Then
+\[
+ \frac{g(\bT)}{\bT}\le\sup_{|\alpha|\le1}\Bigl\{\tfrac12\bigl(1-\alpha-sD\varphi\bigr)^2+2q\alpha\varphi+q\!\int_{-\alpha}^\alpha\!\!\varphi-\cT^2D(1-\alpha)\varphi-\tfrac12\cT^2D^2\varphi'\Bigr\}.
+\]
+\end{lemma}
+\begin{proof}
+For functions of $\alpha$,
+\[
+ \Gen h=-2q\alpha h'+\cT^2D(1-\alpha)h'+\tfrac12\cT^2D^2h''+q\bigl(h(-\alpha)-h(\alpha)\bigr),\qquad\mu\,\mathsf Kh=\cT Dh' .
+\]
+Put $f=\bT h$ in \eqref{ex:eq:occ}, add it to the pay and complete the square in $x$. If $\varphi$ is only Lipschitz, smooth it first; $\varphi'$ is then replaced by means of nearby values.
+\end{proof}
+
+\begin{lemma}[the potential of the error]\label{ex:lem:pot}
+Let $r=4q/\cT^2$ and $\hat V=\hat V(\cT)$. There is an even smooth function $\xi$ on $[-1,1]$ such that $h_0$ with $-h_0'=(1-\alpha)\xi(\alpha)$ solves $\Gen h_0=\frac12(\hat V-e^2)$. With $\Xi(\alpha)=2\int_0^\alpha\xi$, for $0<\alpha<1$,
+\begin{gather}
+ \Xi(\alpha)=\frac2{\cT^2}\,e^{\frac r{2(1-\alpha^2)}}\int_\alpha^1\frac{u^2-1+\hat V}{(1-u^2)^2}\,e^{-\frac r{2(1-u^2)}}du,\nonumber\\
+ \tfrac12\cT^2D^2\xi=q\alpha\,\Xi+\tfrac12(1-\hat V-\alpha^2).\label{ex:eq:star}
+\end{gather}
+Moreover $\xi>0$ and $D\xi<\frac1{2q}$.
+\end{lemma}
+\begin{proof}
+Insert $h_0$ in $\Gen$ and separate even and odd functions of $\alpha$. The odd part is
+\begin{equation}\label{ex:eq:odd}
+ \tfrac12\cT^2D^2\xi'=2\cT^2\alpha D\xi+2q\alpha\,\xi+q\,\Xi-\alpha,
+\end{equation}
+and the even part plus $\alpha$ times the odd part is \eqref{ex:eq:star}. Differentiating \eqref{ex:eq:star} gives \eqref{ex:eq:odd}. So \eqref{ex:eq:star}, a linear equation of first order for $\Xi$ since $\xi=\frac12\Xi'$, is all we need. The stated $\Xi$ solves it, and $\Xi(0)=0$ is exactly the formula for $\hat V$. So $\Xi$ extends to an odd smooth function near $0$. The substitution $\frac1{1-u^2}=\frac1D+t$ gives
+\[
+ \Xi(\alpha)=\frac1{\cT^2}\int_0^\infty\frac{u^2-1+\hat V}u\,e^{-rt/2}dt,\qquad1-u^2=\frac D{1+Dt},
+\]
+which is smooth up to $\alpha=1$, with $\Xi(1)=\frac{\hat V}{2q}$. By \eqref{ex:eq:odd}, $2q\,\xi(1)=1-\frac12\hat V>0$. By \eqref{ex:eq:star}, $\xi(0)=(1-\hat V)/\cT^2>0$.
+
+\emph{$\xi>0$.} At a zero $\alpha>0$ of $\xi$, \eqref{ex:eq:star} gives $q\,\Xi=\frac{\alpha^2-1+\hat V}{2\alpha}$, and then \eqref{ex:eq:odd} gives $\frac12\cT^2D^2\xi'=-\frac{\alpha^2+1-\hat V}{2\alpha}<0$. So $\xi$ can cross zero only downwards, and could not end positive at $1$.
+
+\emph{The upper bound.} It\^o's formula for $p^2$ gives $4q(1-\hat V)=\cT^2\E(1-p^2)^2<\cT^2$, so $\bar u:=1-\hat V<\frac1r$. Let $t$ be exponential with the rate $\frac r2$. As $r\cT^2=4q$, $q\,\Xi=\frac12\E[u-\frac{\bar u}u]\le\frac12(\E u-\bar u)$. Also $u^2\le\alpha^2+D^2t$, so $\alpha\,\E u\le\alpha\sqrt{\alpha^2+2D^2/r}\le\alpha^2+\frac{D^2}r$. By \eqref{ex:eq:star}, $\cT^2D^2\xi\le\frac{D^2}r+(1-\alpha)\bar u$, and therefore
+\[
+ D\xi\le\frac1{4q}\Bigl(D+\frac{r\bar u}{1+\alpha}\Bigr),\qquad0\le\alpha\le1 .
+\]
+As $r\bar u<1$, and $1-\alpha^2+\frac1{1+\alpha}$ is at most $2$ on $[0,1]$, with equality only at $0$, this is below $\frac1{2q}$.
+\end{proof}
+
+\begin{lemma}[small and large newcomers]\label{ex:lem:ends}
+Let $\cT=\cT^*$ and $s=\bT\cT^*$.
+\begin{enumerate}[label=(\roman*)]
+\item $g(\bT)<k\bT$ if $s\le\max\{4q,2\cT^{*2}\}$.
+\item If $s\ge4q$, then $\dfrac{g(\bT)}{\bT}\le\dfrac qs\Bigl(2+\ln\dfrac{4s}q\Bigr)$, for every $\cT$. The right side falls in $s$.
+\item $g(\bT)<k\bT$ for all $\bT$ if $\cT^{*2}\ge100q$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) With $f=\bT h_0$ the calculation of Lemma~\ref{ex:lem:test} bounds the pay per unit of capacity by the mean of
+\[
+ \tfrac12\hat V-\tfrac12(1-\alpha)^2\bigl[1-(1-sD\xi)^2\bigr].
+\]
+If $0\le sD\xi<2$ everywhere, the bracket is at least $CD$ with some $C>0$, and $g(\bT)\le\frac12\hat V\bT=k\bT$. Suppose that equality holds for some $\pi$. Then $(1-\alpha)^2D=0$ holds $\pi$-almost surely, so $D=0$. But \eqref{ex:eq:occ} with $f=p^2$ reads $4q\int p^2d\pi=\int(2\cT\alpha D(\cT(1-\alpha)+\mu x)+\cT^2D^2)\,d\pi$. The right side is then zero and the left side is $4q$, a contradiction. For $s\le4q$ the condition $sD\xi<2$ is Lemma~\ref{ex:lem:pot}. For $s\le2\cT^2$ it follows in another way. As $\xi>0$, $\Xi\le\Xi(1)=\frac{\hat V}{2q}$ on $[0,1]$. So \eqref{ex:eq:star} gives $\cT^2D^2\xi=2q\alpha\,\Xi+1-\hat V-\alpha^2\le D-(1-\alpha)\hat V$, and $\cT^2D\xi\le1-\frac{\hat V}{1+\alpha}<1$.
+
+(ii) Take $\varphi=\min\{\frac1{s(1+\alpha)},\frac2q\}$ in Lemma~\ref{ex:lem:test}. Where the first term is the smaller one, the square vanishes, and the two terms with $\cT^2$ add up to $-\frac{\cT^2}{2s}(1-\alpha)^2\le0$. Where the second is, they are not positive either, $1+\alpha\le\frac q{2s}\le\frac18$, the square contributes at most $2$, and $2q\alpha\varphi=4\alpha\le-\frac72$. The integral is negative for $\alpha<0$. For $\alpha>0$ it is, with the factor $q$, at most $\frac qs(1+\ln\frac{4s}q)$, and $2q\alpha\varphi\le\frac qs$.
+
+(iii) Measure time so that $q=1$, and write $x=\cT^{*2}$. By (i) and (ii) it is enough that $\frac{2+\ln(8x)}{2x}<k$. With $p=\tanh u$, \eqref{ex:eq:Vhat} becomes
+\begin{equation}\label{ex:eq:k}
+ k=\tfrac12\hat V=\frac{K_0(1/x)}{K_0(1/x)+K_1(1/x)}
+\end{equation}
+with the modified Bessel functions $K_0$ and $K_1$. Since $K_1(1/x)\le x$ and $K_0(1/x)\ge\ln(2x)-\gamma_E$, with Euler's constant $\gamma_E$, the ratio $K_0/K_1$ is at least $\varrho=\frac{\ln(2x)-\gamma_E}x$, and $k\ge\frac\varrho{1+\varrho}$. So it suffices that $(2+\ln(8x))(1+\varrho)<2(\ln(2x)-\gamma_E)$. At $x=100$ the left side is below $9.10$ and the right side above $9.44$. For larger $x$, $\varrho$ falls, so the left side grows by at most $1.05$ for each unit of $\ln x$, and the right side by $2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rh:thm:H}]
+Let $q=1$ again; in general $x=\cT^{*2}/q$ and $s=\bT\cT^*/q$. By Lemma~\ref{ex:lem:ends} there remain $0<x\le100$ and $s>\max\{4,2x\}$ with $\frac{2+\ln(4s)}s\ge k$. Put $\vartheta=\frac1s$ and $\varphi=\vartheta\psi$ with a function $\psi$ of $\alpha$ that is continuous and piecewise quadratic. The expression in Lemma~\ref{ex:lem:test} is
+\[
+ P(\alpha)=\tfrac12\bigl(1-\alpha-D\psi\bigr)^2+\vartheta\Bigl\{2\alpha\psi+\int_{-\alpha}^\alpha\psi-x\bigl(D(1-\alpha)\psi+\tfrac12D^2\psi'\bigr)\Bigr\}.
+\]
+For a fixed $\psi$ it is linear in $\vartheta$ and linear in $x$. So on a box $[x_0,x_1]\times[\vartheta_0,\vartheta_1]$ its largest value is attained at a corner. As $k$ falls in $x$, one function $\psi$ with $\sup_\alpha P<k(x_1)$ at the four corners proves $g(\bT)<k\bT$ on the whole box.
+
+The region is covered by 75 intervals in $x$, with one to three intervals in $\vartheta$ each, 113 boxes in all. For $x\ge95.9$ none is needed. For each box a function $\psi$ with rational coefficients is written down. On each of its segments $P$ is a polynomial in $\alpha$ of degree at most $8$ with rational coefficients, and its largest Bernstein coefficient is an upper bound. This is computed without rounding. The lower limit for $k(x_1)$ comes from the power series of the Bessel functions in interval arithmetic. All inequalities hold, and the largest value of the bound divided by $k(x_1)$ is $0.82$.
+\end{proof}
+The boxes are not a sample of rents: every rent between $0$ and $\frac12$ lies in one of the intervals or in Lemma~\ref{ex:lem:ends}(iii). The functions $\psi$ were found by solving the equation for the newcomer's best rule in floating point, but the proof does not use how they were found. They are stored in the file \texttt{boxes.jsonl}, and the program is \texttt{certify\_H.py}. Both are in the public repository, in the directory \url{how-wrong/works/w6-terms/existence}, with the programs named next. A second program, written separately (\texttt{cover.py}, run by \texttt{verify\_file.py} and \texttt{file\_klow.py}), checks the cover from this file alone, with other bounds for the polynomials and with $k$ and the logarithm in interval arithmetic. A third, also written separately (\texttt{exact\_file.py}), builds the polynomials again from the definition and bounds $k$ by sums instead of series.
+
+\emph{Second part: many traders.} Constants $C$ depend on $k$ and $q$ only, and $\cT$ stays in a compact interval $\mathcal J$ around $\cT^*$ in $(0,\infty)$.
+
+\begin{proof}[Proof of Theorem~\ref{ex:thm:exist}]
+\emph{Step 1: smooth dependence.} For $f$ and $w$ as in (K2) let $\gamma$ be the stationary mean of $f$. The orders enter $\Gen$ polynomially, and only next to $\partial_\ell w$ and $\partial_\ell^2w$, which are bounded by $C\sup|f|$. So for a small change of the orders the equation for $w$ is solved by a convergent Neumann series, and $\gamma$, $w$ and $\partial_\ell w$ are smooth functions of the orders and of $f$ in the sup norm, with bounded derivatives. By the implicit function theorem the fixed point in (K3) is then a smooth function of the capacities, with bounded derivatives.
+
+\emph{Step 2: two derivatives.} In the market of price takers let $\phi$ solve $\Gen\phi=\hat V-e^2$. If an order $\epsilon e$ is added and the price rule stays, the mean of $e^2$ becomes $V(\epsilon)$ with $V'(0)=\E[e\,\mathsf K\phi]$. The price is still a function of the record of $(\cT+\epsilon)\mu\,dt+dZ$, so $V(\epsilon)\ge\hat V(\cT+\epsilon)$, for $\epsilon$ of both signs, with equality at $\epsilon=0$. Hence
+\begin{equation}\label{ex:eq:deriv}
+ \E[e\,\mathsf K\phi]=\hat V'(\cT).
+\end{equation}
+A trader of a small capacity $\bT$ in a given market has the best rule $y=e+\bT\,\mathsf Kw$ with $\Gen w=\gamma-(ey-\frac12y^2)$, by the argument behind (K3). As $\bT\to0$ in the market of price takers, $w\to\frac12\phi$.
+
+\emph{Step 3: candidates.} Let $N$ equal traders with the total capacity $\cT\in\mathcal J$ trade the equilibrium of (K3), and put $j_N(\cT)=\E y^2$. The profile differs from $\cT e$ by $\frac1N$ times a smooth bounded function of $(\cT,\frac1N)$. So $j_N=\hat V+O(\frac1N)$ and $j_N'=\hat V'+O(\frac1N)$ on $\mathcal J$. For large $N$ there is exactly one $\cT_N\in\mathcal J$ with $j_N(\cT_N)=2k$, and $\cT_N=\cT^*+O(\frac1N)$. Let $T=\cT_N/N$.
+
+\emph{Step 4: small deviations.} Fix the price rule and the orders of the others in the candidate, and let $g_N(\bT)$ be the best pay, before rent, of one trader with the capacity $\bT$. For $\bT\le\tau_1$ her best rule $y_{\bT}$ is that of Step 2, with her own order part of the generator. Since $g_N$ is a supremum of affine functions of $1/\bT$, and the best order depends continuously on $\bT$, $g_N'(\bT)=\frac12\E y_{\bT}^2$. By Steps 1 and 2
+\[
+ \tfrac d{d\bT}\E y_{\bT}^2=\E[e\,\mathsf K\phi]+2\,\E[e\,\mathsf K\tfrac12\phi]+O(\bT+\tfrac1N)=2\hat V'(\cT^*)+O(\bT+\tfrac1N).
+\]
+The first term is the change of the law, the second the change of $y$. So for a small $\tau_1$ and large $N$ the function $g_N(\bT)-k\bT$ is strictly concave on $[0,\tau_1]$. Its derivative at $T$ is $\frac12j_N(\cT_N)-k=0$. So $T$ is its maximum there, and
+\[
+ g_N(T)-kT=\int_0^T(g_N'-k)\,d\bT=\tfrac12|\hat V'(\cT^*)|\,T^2+O\bigl(T^2(T+\tfrac1N)\bigr)>0 .
+\]
+
+\emph{Step 5: large deviations.} We show $g_N(\bT)<k\bT$ for $\bT\ge\tau_1$ and large $N$. The price rule and the orders of the others converge uniformly to those of the market of price takers with $\cT^*$, with an error $C/N$, and $G_N/(1-p^2)$ converges uniformly too. For large $\bT$ use the function $\varphi$ of Lemma~\ref{ex:lem:ends}(ii) in the present market. The square, which vanished there, is now at most $C/N^2$, and the other terms change by at most a factor. So $g_N(\bT)\le\frac12k\bT$ for $\bT\ge C$ and large $N$, with $C$ independent of $N$. Suppose now that $g_N(\bT_N)\ge k\bT_N$ with $\bT_N\in[\tau_1,C]$ along a sequence $N\to\infty$. Take the occupation laws $\pi_N$. As the pay is not negative, $\int x^2d\pi_N$ is bounded, and a subsequence of $(\bT_N,\pi_N)$ converges to some $(\bT,\pi)$. The coefficients of \eqref{ex:eq:occ} converge uniformly on $[-1,1]$, since $G_N$ vanishes at $\pm1$, and $x\,\mathsf K_Nf$ is uniformly integrable. So $\pi$ is an occupation law in the market of price takers, and its pay at the capacity $\bT$ is at least $k\bT$. This contradicts Theorem~\ref{rh:thm:H}. Steps 4 and 5 prove (i).
+
+\emph{Step 6: uniqueness.} Take an equilibrium as in (ii). By (K4) $V\to2k$ as $N\to\infty$; it applies because $|y_i|\le\frac52$. By (K1) $|V-\hat V(\cT)|$ is small if $\tau$ is small, since $\sum T_i^2\le\tau\cT$ and $\cT\le2\sqrt q/k$. (The last bound holds because net pay is not negative, and the revenue is $\E G\le(\E G^2)^{1/2}\le2\sqrt q$.) So $\cT\in\mathcal J$. The bounds of (K2) hold, the best rules are $y_i=e+T_i\mathsf Kw_i$ with $|\mathsf Kw_i|\le C$, and the orders are the fixed point in (K3). In this market let $y(\bT)$ solve the equation of Step 2 with the capacity $\bT$ and the generator of the equilibrium. Then $y_i=y(T_i)$, and $\frac d{d\bT}\E y(\bT)^2=\hat V'(\cT)+O(\tau)<0$ by \eqref{ex:eq:deriv}. Everybody who hires has $\E y_i^2=2k$, by the formula for $g_N'$ in Step 4. So all who hire have the same capacity, and $V=\E e^2>2k$. Somebody who does not hire would earn $\frac12V\bT-k\bT-O(\bT^2)>0$ with a small capacity $\bT$. So all hire, and Step 3 leaves one candidate.
+
+\emph{Step 7: the first terms.} $V-2k=\E e^2-\E y^2=-2T\,\E[e\,\mathsf Kw]+O(T^2)=-T\,\hat V'(\cT^*)+O(\frac1{N^2})$, and $T=\frac{\cT^*}N+O(\frac1{N^2})$. The net pay is $N$ times the last formula of Step 4.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ex:thm:seen}]
+A deviation by one trader moves $\sum T_i$ by at most $\tau$, so the total stays in the interval. As $y_i-e=T_i\mathsf Kw_i$, her pay before rent is $T_i\bigl(\frac12V-\frac12T_i^2\E(\mathsf Kw_i)^2\bigr)$. The total order is $\cT e+\sum T_j^2\mathsf Kw_j$. So by Step 1 above $V$ is a smooth function of the capacities, with $\partial_iV=\hat V'(\cT)+O(\tau)$ and a bounded second derivative in $T_i$. So the second derivative of her net pay in $T_i$ is $\hat V'(\cT)+O(\tau)<0$ on $[0,\tau]$, and it is enough to solve the first-order condition with equal capacities,
+\[
+ \tfrac12V+\tfrac12T\,\hat V'(\cT)+O\bigl(T(T+\tfrac1N)\bigr)=k .
+\]
+For large $N$ the left side is $\frac12\hat V(\cT)+O(\frac1N)$ and continuous in $\cT$. So it takes the value $k$ at some $\cT=\cT^*+O(\frac1N)$. This gives $V=2k-T\,\hat V'(\cT^*)+O(\frac1{N^2})$, and the net pay $-\frac12T^2\hat V'(\cT^*)$ to first order.
+\end{proof}
+
+\subsection*{Without a computer, near the highest rent}
+For rents close to $\frac12$, the highest at which anybody trades, Theorem~\ref{rh:thm:H} has a proof by hand.
+\begin{proposition}\label{ex:prop:hand}
+There is $k_0<\frac12$ such that the inequality of Theorem~\ref{rh:thm:H} holds for all $k\in(k_0,\frac12)$, by the following argument alone.
+\end{proposition}
+\begin{proof}
+As $k\uparrow\frac12$, $\cT^*\to0$. By Lemma~\ref{ex:lem:ends}(ii) there is $s_0$, depending on $q$ only, with $g(\bT)\le\frac18\bT$ for $s\ge s_0$. By (i) of the lemma there remain $s\in[4q,s_0]$. Let $\varphi_0(\alpha)=0$ for $\alpha\ge0$ and
+\[
+ \varphi_0(-b)=\min\Bigl\{\frac b{s(1-b^2)},\frac{2+b}{2q}\Bigr\},\qquad0\le b\le1,
+\]
+and let $F_0(\alpha)=(1-\alpha-sD\varphi_0)^2+4q\alpha\varphi_0+2q\int_{-\alpha}^\alpha\varphi_0$. We claim that $F_0(\alpha)<1$ for $\alpha\ne0$. For $\alpha=-b<0$ the integral is negative. Where the first term is the smaller one, the square is $1$ and $4q\alpha\varphi_0<0$. Where the second is, $F_0<(1+b)^2-2b(2+b)<1$. For $\alpha=b>0$, $F_0=(1-b)^2+n(b)$ with $n(b)\le\int_0^b\min\{\frac u{2(1-u^2)},2+u\}\,du$, because $s\ge4q$. The function $2b-b^2-\frac14\ln\frac1{1-b^2}$ is concave, zero at $0$ and positive at $0.9$, so $n(b)<2b-b^2$ on $(0,0.9]$. On $[0.9,1]$, $n(b)\le0.42+0.3<0.99\le2b-b^2$. This proves the claim.
+
+Now add $\epsilon(1-\alpha)$ to $\varphi_0$. The derivative in $\epsilon$ of the corresponding $F$ at $\epsilon=0$, $\alpha=0$ is $-2s<0$, and all functions are continuous in $(\alpha,s,\epsilon)$. So for a small $\epsilon$ there is $\delta>0$ with $F\le1-\delta$ for all $\alpha$ and all $s\in[4q,s_0]$. The new $\varphi$ is Lipschitz uniformly in these $s$. Lemma~\ref{ex:lem:test} gives $g(\bT)/\bT\le\frac12(1-\delta)+C\cT^2$. This is below $\frac12\hat V(\cT)\ge\frac12(1-\frac{\cT^2}{4q})$ when $\cT$ is small.
+\end{proof}
+
+\subsection*{Few traders}
+For a given small number of traders we have computations and no proof. For $N=1,2,3,10,30$ and $k=0.4$, $0.25$ and $0.1$, with $q=\frac12$, a regular profile with $\E y^2=2k$ was found, and the best rule of one trader was computed for capacities between $0.2$ and $50$ times her own. None earned more than the profile, up to the error of the computation \numbers. The squared errors, and the first two terms of \eqref{ex:eq:exp}:
+\begin{center}\small
+\begin{tabular}{@{}r@{\qquad}rrrrr@{\qquad}rr@{}}\toprule
+ & \multicolumn{5}{c}{squared error $V$} & \multicolumn{2}{c@{}}{first two terms}\\
+$k$ & $N=1$ & $2$ & $3$ & $10$ & $30$ & $10$ & $30$\\ \midrule
+0.40 & 0.929 & 0.892 & 0.870 & 0.826 & 0.809 & 0.828 & 0.809\\
+0.25 & 0.804 & 0.694 & 0.637 & 0.542 & 0.514 & 0.542 & 0.514\\
+0.10 & 0.639 & 0.421 & 0.330 & 0.230 & 0.209 & 0.226 & 0.209\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\Credit
+That free entry drives the profit of informed traders to their cost is familiar from \citet{grossmanstiglitz1980}. The error of price takers, the balance for given small capacities and the limits $2k\le V\le2k+C/\sqrt N$ belong to the public part of this project (K1 to K4). What this section adds to them is that with rent a balance exists, and the first term in $1/N$. That laws of time spent serve as upper bounds for what a strategy can earn in the long run is standard in the theory of control; we use the easy half only, and argue it above. Bounds for polynomials by Bernstein coefficients are standard too.
+
+When traders choose how much to \emph{know}, and others do not see the choice, a balance may fail to exist: \citet{banerjeebreondrish2020} show this in markets of the kind of \citet{kyle1985}. Here everybody knows the value and chooses how much to \emph{trade}. We searched by topic for entry and the choice of capacity in such markets and found nothing with a value that jumps and many traders who hire capacity. The search was short.
+
+\Meaning
+The rule `twice the rent' is not a statement about a market that could not exist. For two levels and any large given number of traders there is such a market: none of them gains by hiring more or less, however much. With $N$ traders the squared error is above the rule by a term like one over $N$, and the traders together keep a little. So one more small trader would still come if she could. Both terms go away as $N$ grows, and in the limit, the market of traders of no size, a newcomer of any size loses.
+
+It also says what a large entrant can expect. In a market where small traders just cover their costs, being big does not help: at the size of all the others together she gets back about three fifths of her rent in the example.
+
+What is left open. Whether a balance exists for each fixed number of traders is not proved, not even for two with large given capacities \open. If the others see what one hires, we do not know what happens after somebody hires a great deal \open. For values with more than two levels Steps 4 and 5 need another argument, because the public's belief then has more dimensions than the noise \open. We know of no example without a balance.

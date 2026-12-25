@@ -1,0 +1,22 @@
+$2k/V_0$ & $0.1$ & $0.02$ & $0.002$ & $2\cdot10^{-4}$ & $2\cdot10^{-5}$ \\ \midrule
+$m=1$ (all know the value) & 1 & 1 & 1 & 1 & 1 \\
+$m=2$ & 3.26 & 5.2 & 10.4 & 21.3 & 44.8 \\
+$m=3$ & 4.59 & 7.67 & 15.9 & 33.2 & 70.6 \\
+$m=5$ & 6.61 & 11.6 & 24.6 & 52.2 & 111 \\
+$m=10$ & no trade & 18.9 & 41.4 & 88.8 & 191 \\
+$m=100$ & no trade & no trade & 193 & 432 & 938 \\ \bottomrule
+kappa 0.5: error of the equation on the axis 1.6e-15; V closed 0.90664, by Poisson 0.90664; 2k closed 0.43211, by Poisson 0.43211
+kappa 5: error of the equation on the axis 1.2e-15; V closed 0.35644, by Poisson 0.35643; 2k closed 0.11345, by Poisson 0.11345
+kappa 300: error of the equation on the axis 1.1e-15; V closed 0.02302, by Poisson 0.02302; 2k closed 0.00233, by Poisson 0.00233
+example: exact, leading term [(2, 3.52, 3.39), (10, 7.09, 7.05)]
+floor ten parts 3.014
+C* 1.1905507889761495 1.1905507889761497
+gap shares [0.496, 0.209, 0.021]
+rare shock 0.5641 0.406
+KL bound 0.97 0.548 months 23 condition True
+KL bound 0.99 0.0443 months 69 condition True
+KL bound 0.995 0.00715 months 138 condition True
+KL bound 0.998 0.00054 months 346 condition True
+G 3.1915382432114616
+500 3.45; 1000 2.66; 1500 2.49; 2000 2.42; 2500 2.3; 5000 1.97; 
+corrections 8.03448275862069 22.57689655172414 [4292, 1244, 444] lognormal 2.807975415709356

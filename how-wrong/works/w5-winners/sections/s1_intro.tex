@@ -1,0 +1,45 @@
+\section{The thought}\label{wi:sec:intro}
+
+A market can be nearly impossible to beat and still feed a few people for life. This sounds like a contradiction, and it is often used as one: either the winners are lucky, or the market is not as good as they say. It need not be either.
+
+Think of a town where everybody mends their own roof and nobody can say in advance whose roof will leak. A roofer lives well there, but not because the town is foolish. There is work to do, it costs something to do it, and those with the leaks pay. A price is like the roofs. News keeps making it wrong, somebody has to notice and trade against the error, and the pay for this comes from people who trade for other reasons. If the pay went away, so would the work. So a market can be hard to beat for nearly everyone because this work is done and somebody is paid for it. It can also be hard to beat because nobody knows the error (Section~\ref{wi:sec:never}). From outside the two look alike.
+
+We call those who trade against an error \emph{correctors}. In most of this work they are the informed traders.
+
+From this thought three questions follow.
+
+\emph{Who pays, and for what?} We keep two kinds of error apart in the whole text. An error is \emph{hidden} if nobody could see it from public information, and \emph{visible} if the public could see it and does not act on it. A gain from a hidden error needs knowledge. A gain from a visible error needs only that one reads what everybody could read, and that others do not. Section~\ref{wi:sec:ledger} shows that every trader's gain is the sum of these two parts.
+
+\emph{How much is there to earn?} Less than one would think, and for reasons that have little to do with talent. Sections~\ref{wi:sec:ceiling} to~\ref{wi:sec:rare} give limits that hold for every strategy, as long as nobody foresees the news or the noise. Sections~\ref{wi:sec:hiding} and~\ref{wi:sec:last} say what a single trader earns in equilibrium. Even a perfect secret brings no more than the noise of other people's orders lets through.
+
+\emph{What can somebody see who stands outside?} We mean a regulator, a saver or a scholar, who has the prices and perhaps the orders, but neither the value nor the traders' accounts. Such a person can measure more than is usually thought about the gains, and less than is usually thought about the errors (Sections~\ref{wi:sec:settled} to~\ref{wi:sec:push}).
+
+The answers are of unequal strength. The limits are theorems about a market in a model. The evidence on winners is published by others (Section~\ref{wi:sec:evidence}). The practical part (Section~\ref{wi:sec:look}) begins with what follows, for whom, and how sure it is. Then comes a list of questions. An attempt of ours at a formula failed and is shown with its score (Section~\ref{wi:sec:failed}).
+
+Who wants the use and not the proofs can read the idea, the example and `What it means' in each section, and then Section~\ref{wi:sec:look}.
+
+\subsection*{The market in the model}
+
+Most results are set in one market. A thing has a value $\mu$ that changes as news arrives. Between two pieces of news it is pulled back to its mean at a rate $a\ge0$, and news adds variance at the rate $\Sigma$. Informed traders order at the rate $X$. Other people trade for reasons that have nothing to do with the value, and their orders are noise of the strength $\sz$. What everybody sees is the sum
+\begin{equation}\label{wi:eq:flow}
+ dQ=X\,dt+\sz\,dZ ,
+\end{equation}
+where $Z$ is a Brownian motion. Orders have finite mean squares: $\E\int_0^HX^2\,dt<\infty$ for every $H$. The public record up to $t$ is $\cF_t$. It contains the flow and may contain more. The best estimate that can be made from it is $\pub_t=\E[\mu_t\mid\cF_t]$. The hidden error is $\mu-\pub$, with the mean square $V$, and the visible error is $p-\pub$, with the mean square $U$; it is positive if the price is too high. Since the visible error is itself public, the two are uncorrelated, and
+\begin{equation}\label{wi:eq:two}
+ \E(\mu-p)^2=V+U .
+\end{equation}
+By the \emph{typical error} we mean the root of such a mean square.
+If nobody trades on information, $V=V_0$, and $V_0=\Sigma/(2a)$ if $a>0$. When a section speaks of hidden errors only, it says $p=\pub$.
+
+We need two conditions on the news, and we name them because each of them fails for some people in real markets (end of Section~\ref{wi:sec:ceiling}).
+\begin{description}[font=\normalfont,leftmargin=2.6em,labelwidth=2.2em]
+\item[(N1)] The noise is not foreseen by anybody, and it is unrelated to the value: $Z$ is a Brownian motion also for a person who knows the whole path of the value and everything that the traders and the public know.
+\item[(N2)] Nobody, the informed included, can tell in which direction the value will move next, apart from the pull to the mean: $e^{at}\mu_t$ is a martingale for the traders. The variance of the news in a short time $\delta$ is on average at most $\Sigma\delta$ to first order.
+\end{description}
+\emph{Normal news} means $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with a Brownian motion $W$ that is independent of $Z$.
+
+What the informed take in per unit of time, before their costs, is $\Pi$, the long-run mean of $\E[X(\mu-p)]$.
+
+\subsection*{Marks}
+
+\ours{place} is a result of this project with the place of its public proof. `New results', `Core' and `Book' are the public volumes of \Found{} in edition v41.2 (Section~\ref{wi:sec:where}). Where such a proof is short we tell it again here. Longer ones are only named. \known{source} is somebody else's. \open{} marks what is not settled. \numbers{} marks figures that a program of ours produced, for the case described and no other.

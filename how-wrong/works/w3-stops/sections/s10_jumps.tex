@@ -1,0 +1,247 @@
+\section{News that jumps: it pays to be slow}\label{st:sec:jumps}
+
+\Idea
+So far correction failed because the payers lost too much or the correctors earned too little. Here everybody is paid, trading may cost nothing, and the price stays wrong all the same.
+
+The corrector is here one trader who learns the news alone. The payers are those whose orders make the noise. They do not react and cannot leave.
+
+She learns of something large: a contract is won, a trial fails. The public is not told. If she uses the news at once, one large order gives it away, and the gain is gone. So she takes her time and lets her orders look like the noise around them. When news comes in many small steps this is of little use, for there is always fresh news to work on, and whatever she holds back today is soon worth little beside it. A jump is large enough to be worth hiding.
+
+There is a question of scale behind this. In a short time $\tau$ the flow of orders can carry a message of the size $\sqrt\tau$. Steady news also has the size $\sqrt\tau$ and fits. A jump has a fixed size, however short the time, and does not fit. A price that took in every jump at once would leave the trader nothing to earn from jumps. She can do better by waiting, and no price rule can take this gain from her. So no equilibrium can have a price that is right at once.
+
+\Example
+A value rises by one krona at a time, by surprise, about once in ten days. Between the jumps it sinks a little, so that nobody can expect a gain. What has happened loses its meaning at the rate of 5 per cent a day. The orders of the others are noise of the typical size of 1000 shares a day. One trader sees every jump, and trading costs her nothing. If she never traded, the price would be wrong by $\sqrt{0.1/(2\cdot0.05)}=1$ krona, as a typical size.
+
+Suppose first that the price takes in each jump at once. Then she earns nothing.
+
+Now let her wait for a day and trade on the news of the day before. The chance that a day had a jump is $1-e^{-0.1}=0.095$. A standard normal number exceeds $1.31$ with the same chance. So after a day with a jump she lets the flow of the next day, her own orders and the noise together, end at a number drawn from above $1.31$, and after a day without a jump at a number drawn from below. To the public every day ends like a day of pure noise. What does she earn? Her orders of a day add up, on average, to the number at which she lets the flow end. So her income is the average of this number times the value of a share. Only the difference between days with and without a jump brings anything, since the number has the mean zero. The first number below is the height of the normal curve at $1.31$.
+\begin{align*}
+ \text{average of the number, counted only on days above }1.31:&\quad 0.169,\\
+ \text{the share is worth more after a jump, by:}&\quad 0.1\cdot0.975/0.095=1.025\text{ kronor},\\
+ \text{what is lost while she trades:}&\quad\text{a factor }0.975,\\
+ \text{together:}&\quad 0.975\cdot0.169\cdot1.025=0.169 .
+\end{align*}
+That is 169 kronor a day, against nothing. So a price that is right at once cannot be the outcome. The theorems below turn this into numbers. The most that anybody could take in here is $\sqrt{0.1}=0.316$, and whoever earns a part of it leaves an error. With the best waiting time, about four days, she earns $0.21$. It follows that the typical error is at most $0.75$ kronor and at least $0.18$ in every equilibrium, if there is one and trading is nearly free. Better strategies, in Table~\ref{st:tab:jumps}, narrow this to between $0.25$ and $0.52$ \numbers. Two independent computations of the best strategy put it at $0.42$ to $0.45$ \numbers.
+
+\Statement
+\emph{The market changes again.} The value returns to its mean, as in Sections~\ref{st:sec:pay} to~\ref{st:sec:refund}, and each unit counts at its value. Nobody fears risk. New are the jumps, a noise that does not react, and the contract for capacity.
+
+\emph{The market.} There is one informed trader. The value moves by
+\begin{equation}\label{st:eq:jnews}
+ d\mu=-a\mu\,dt+d\Xi,\qquad a>0,\qquad \Xi=\sqrt{\Sigma_c}\,W+J ,
+\end{equation}
+where $W$ is a Brownian motion and $J$ an independent martingale with stationary independent increments and no continuous part. Let $\mathsf n(dx)$ be the rate at which jumps of the size $x$ arrive, $\Sigma_J=\int x^2\mathsf n(dx)<\infty$, $\Sigma=\Sigma_c+\Sigma_J>0$ and $V_0=\Sigma/(2a)$. The start has $\E\mu_0^2<\infty$. The trader sees $\mu$ and the flow $dQ=x\,dt+\sz\,dZ$, where $x$ is the rate of her orders. We assume
+\begin{enumerate}[label=(N\arabic*)]
+\item noise after a date $s$ is independent of all that she and the public know at $s$ and of the whole news, taken together;
+\item news after $s$ is independent of all that she and the public know at $s$, taken together.
+\end{enumerate}
+She may toss coins. Unlike in the sections before, she rents capacity only while she trades, so the rent becomes a charge on each unit. A unit traded costs $\vk=\sqrt{2k}$, since $x^2/(2T)+kT$ is least at $T=|x|/\sqrt{2k}$. All errors in this section are hidden ones: the price is the best estimate from the flow, $p=\pub$. We write
+\[
+ e=\mu-p,\qquad V_H=\frac1H\int_0^H\E e^2dt,\qquad \Pi_H=\frac1H\E\int_0^H(xe-\vk|x|)\,dt,\qquad\Pi=\liminf_{H\to\infty}\Pi_H .
+\]
+In a \emph{profile} the order has $\E\int_0^Hx^2dt<\infty$ for all $H$, and the price is the conditional mean of the value given what the public knows. That is the flow and, where we say so, more. In an \emph{equilibrium} the price is a functional of the past flow, progressively measurable, with real values and otherwise arbitrary, it is the conditional mean, and no other order earns more than $\Pi$ against this functional. An order is \emph{hidden} if $\E[x_t\mid\text{public}]=0$ at almost every date: nobody can tell from what is public on which side she is. Let $\sz\mathfrak F$ be the supremum of $\Pi$ over all profiles with hidden orders and no charge. So $\mathfrak F$ is the most that a trader can earn, per unit of noise, if nobody can tell which way she trades.
+
+\begin{theorem}[jumps leave an error]\label{st:thm:jumps}
+Let the news have jumps, $\mathsf n\ne0$.
+\begin{enumerate}[label=(\roman*)]
+\item Hiding earns more than following the steady part of the news: $\mathfrak F>\sqrt{\Sigma_c}$.
+\item There are $\vk_0>0$ and $\underline V>0$, which depend only on $a$, $\Sigma_c$ and $\mathsf n$, such that every equilibrium with $0\le\vk\le\vk_0$ has $\liminf_HV_H\ge\underline V$.
+\item Every profile with $\Pi\ge0$ has $\limsup_HV_H\le V_0\bigl(1-\frac{\Pi^2}{\sz^2\Sigma}\bigr)$. Along equilibria with $\vk\to0$ the surplus $\Pi$ tends to $\sz\mathfrak F$. So their errors are at most $V_0(1-\mathfrak F^2/\Sigma)$ in the limit, which is less than $V_0\Sigma_J/\Sigma$.
+\end{enumerate}
+\end{theorem}
+
+Without jumps the opposite is true: if the news is steady and normal and $\mu_0\sim N(0,V_0)$, every equilibrium has an error of at most $3.26\,(kV_0^2)^{1/3}$ for $0<k\le V_0/15$, which vanishes with the cost (\Found, Part~5, Theorem~5.31, with a constant found in interval arithmetic). So for news with stationary independent increments it is the jumps, and only they, that decide whether the error in the equilibria of a lone trader, where they exist, vanishes with the cost.
+
+How large is the error that is left? The next theorem says exactly what can happen in the limit. Reward the trader a little for every unit of error, or fine her for it. For real $\lambda$ let
+\[
+ \Phi_H(\lambda)=\sup\,\Bigl(\frac{\Pi_H}{\sz}+\lambda V_H\Bigr)\quad\text{over all profiles without a charge and with the given law of }\mu_0,
+\]
+where the public may see more than the flow.
+
+\begin{theorem}[the possible limits of the error]\label{st:thm:interval}
+Let $a>0$ and let the news be as in \eqref{st:eq:jnews}, with or without jumps.
+\begin{enumerate}[label=(\roman*)]
+\item $\Phi(\lambda)=\lim_{H\to\infty}\Phi_H(\lambda)$ exists for every real $\lambda$, is convex, does not depend on the law of $\mu_0$, and $\Phi(0)=\mathfrak F$.
+\item Let $V_-\le V_+$ be the left and the right derivative of $\Phi$ at $0$. For every sequence of profiles with charges $\vk_n\ge0$ and surplus tending to $\sz\mathfrak F$, all limit points of $\liminf_HV^{(n)}_H$ and of $\limsup_HV_H^{(n)}$ lie in $[V_-,V_+]$. In particular this holds for equilibria with $\vk_n\to0$.
+\item Every number $\bar V\in[V_-,V_+]$ is such a limit, along hidden orders without a charge: for each $\gamma>0$ there is a profile with $\Pi\ge\sz(\mathfrak F-\gamma)$ whose errors $V_H$ converge as $H\to\infty$, to a number within $\gamma$ of $\bar V$.
+\end{enumerate}
+So the error of all nearly best profiles has one limit if and only if $\Phi$ is differentiable at $0$.
+\end{theorem}
+
+In words: if a tiny reward for errors and a tiny fine lead to nearly the same error, there is only one possible error when trading is almost free. If they do not, every error between the two is compatible with nearly the best profit. A convex function has corners at no more than countably many points. So a corner exactly at zero would be a coincidence, but we cannot exclude it for general news. For two kinds of news we can.
+
+\begin{enumerate}[label=(\Alph*)]
+\item The value is an irreducible Markov chain on finitely many levels $\mu_1<\dots<\mu_n$, $n\ge2$. Put $l=\mu_1$. The definitions above are the same.
+\item There is no steady part, and all jumps go one way: $J_t=\sum_{i\le\mathcal J_t}X_i-R\,\E X\,t$, where $\mathcal J$ counts jumps that arrive at the rate $R>0$, with independent sizes $X_i>0$ and $\E e^{\alpha X^\beta}<\infty$ for some $\alpha>0$ and $\beta\in(0,1]$. Put $l=-R\,\E X/a$. The start has $\mu_0\ge l$ and $\E e^{\alpha(\mu_0-l)^\beta}<\infty$. For jumps downwards take $-\mu$.
+\end{enumerate}
+
+\begin{theorem}[one limit]\label{st:thm:onelimit}
+In the cases \textup{(A)} and \textup{(B)} there is a number $V(0+)>0$, which depends only on the law of the news, such that for every sequence of charges $\vk_n\ge0$ and profiles with these charges, all with the same law of $\mu_0$, whose surplus tends to $\sz\mathfrak F$,
+\[
+ \liminf_HV_H^{(n)}\to V(0+)\qquad\text{and}\qquad\limsup_HV^{(n)}_H\to V(0+).
+\]
+In particular this holds for every sequence of equilibria with $\vk_n\to0$.
+\end{theorem}
+
+\begin{theorem}[a small addition changes little]\label{st:thm:robust}
+Let $\Xi=\Xi^1+\Xi^2$ with independent parts, where $\Xi^1$ is the news of case \textup{(B)} with the limit $V^1(0+)$, and $\Xi^2$ is as in \eqref{st:eq:jnews} with the variance rate $\varepsilon^2$ and otherwise arbitrary. There is a function $\omega$ with $\omega(\varepsilon)\to0$ as $\varepsilon\to0$, which depends only on $a$ and the law of $\Xi^1$, such that $|V_\pm-V^1(0+)|\le\omega(\varepsilon)$.
+\end{theorem}
+
+\begin{theorem}[rare jumps]\label{st:thm:rare}
+In case \textup{(B)} let all jumps have one size $j$, and let $R/a\to0$. Then
+\[
+ \frac{\mathfrak F}{jR\sqrt{a^{-1}\ln(a/R)}}\to1\qquad\text{and}\qquad\frac{V(0+)}{V_0}\to1 .
+\]
+More precisely, for every $\varepsilon>0$ there are $\rho_0,c>0$ such that for $R/a\le\rho_0$ and $\vk\le cj$ every equilibrium has $\liminf_HV_H\ge(1-\varepsilon)V_0$.
+\end{theorem}
+
+So if jumps are rare compared with the time in which they lose their meaning, the public learns almost nothing in any equilibrium, although one person knows everything and trading is almost free. She does best by pushing just so hard that the evidence for a jump would become strong only when the jump no longer matters.
+
+The last statement gives numbers from below, also for jumps next to steady news. It counts jumps. For a cell of length $\delta$ let $\mathsf h(q)$ be the entropy in nats of a Poisson variable with the mean $q$, and
+\[
+ v_\delta=\frac{1-e^{-2a\delta}}{2a\delta}-\Bigl(\frac{1-e^{-a\delta}}{a\delta}\Bigr)^2\le\frac{(a\delta)^2}{12},\qquad
+ n_\delta=\frac\Sigma{2a}\Bigl(\frac{e^{2a\delta}-1}{2a\delta}-1\Bigr).
+\]
+
+\begin{theorem}[a floor by counting jumps]\label{st:thm:count}
+Let $\Xi=\Xi^0+J$ with independent parts, where $\Xi^0$ is as in \eqref{st:eq:jnews} with the variance rate $\Sigma_0\ge0$, and $J$ has jumps at the rate $R$ whose sizes $X$ take countably many values with the entropy $\mathsf h_X<\infty$ and $\E X^2=\varsigma^2$. Put $\bar{\mathsf h}_\delta=\mathsf h(R\delta)+R\delta\,\mathsf h_X$. For every profile in which the public sees only the flow and every $\delta>0$
+\begin{equation}\label{st:eq:count}
+ \frac\Pi{\sz}\ \le\ \sqrt{\Sigma_0+e^{2a\delta}R\varsigma^2v_\delta}+\sqrt{\frac{2\bar{\mathsf h}_\delta}\delta}\,\sqrt{V+n_\delta},\qquad V=\liminf_HV_H .
+\end{equation}
+\end{theorem}
+A profile that earns more than the first root can ever give must therefore leave an error. The part $\Xi^0$ may have jumps too, for example all small ones.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+ & $\mathfrak F$ & error$/V_0$, computed & floor$/V_0$ & ceiling$/V_0$\\ \midrule
+Two levels, equal rates $a/2$ & $0.924$ & $0.386$ (exact limit) & $0.096$ & $0.573$\\
+Jumps only: $a=0.5$, $R=j=1$ & $0.86$ & $0.18$ and $0.20$ & $0.064$ & $0.27$\\
+Jumps and steady news: $a=\Sigma_c=R=j=1$ & $1.36$ & $0.045$ and $0.055$ & $0.007$ & $0.08$\\ \bottomrule
+\end{tabular}
+\caption{The size of the error that one trader leaves if trading is almost free and she earns nearly the most possible. The first line, with $a=V_0=1$, is proved (\Found, Part~6, Theorem~6.11). In the other lines the error is the result of two independent computations with the best strategies found, the numbers of the two in this order, uncertain by about $0.03$ in the second line and $0.015$ in the third \numbers. In the third line one limit is not proved. Floor and ceiling there are \eqref{st:eq:count} and Theorem~\ref{st:thm:jumps}(iii) at the surpluses $0.852$ and $1.355$ of the best strategies found, also in floating point; the first column is extrapolated. The example above is the second line in other units.}\label{st:tab:jumps}
+\end{table}
+
+\Proof
+We measure orders and surplus in units of $\sz$, so $\sz=1$. The errors do not change. The proof of Theorem~\ref{st:thm:jumps} has three steps. An accurate price leaves the trader only the steady part of the news to earn on. Waiting earns more. And what waiting earns can be had against every price rule, so an equilibrium cannot pay less. Theorem~\ref{st:thm:interval} is proved on the way. The proofs of the other four theorems are longer and stand in Appendix~\ref{st:sec:longer}.
+
+\emph{Notation.} Let $\mathcal F_t$ be what the public knows and $\mathcal G_t$ what the trader knows at $t$, $y=x-\E[x\mid\mathcal F]$, $c=\E[ye\mid\mathcal F]$ and $dI=dQ-\E[x\mid\mathcal F]dt=y\,dt+dZ$. Then $I$ is a Brownian motion for $\mathcal F$, and $\E c=\E[xe]$ since $\E[e\mid\mathcal F]=0$.
+
+\begin{lemma}[the budget]\label{st:lem:budget}
+For every profile
+\[
+ \E\int_0^Hc^2dt\le\Sigma H-2aHV_H-\E e_H^2+\E e_0^2,\qquad
+ \E\int_s^{s+\tau}xe\,dt\le\sqrt{\tau\Bigl(\E e_s^2+\Sigma\,\frac{e^{2a\tau}-1}{2a}\Bigr)} .
+\]
+\end{lemma}
+\begin{proof}
+By (N1) and (N2) the martingale $e^{at}\mu_t$ is orthogonal to integrals against $Z$. So for bounded public $\varphi$, $\E[e^{at}\mu_t\int_s^t\varphi\,dI]=\E\int_s^t\varphi\,e^{ar}\E[y\mu\mid\mathcal F_r]dr$, and $\E[y\mu\mid\mathcal F]=c$. Hence the projection of the public martingale $e^{at}p_t$ on $I$ has the integrand $e^{ar}c_r$, and $e^{2at}\E p_t^2-e^{2as}\E p_s^2\ge\E\int_s^te^{2ar}c_r^2dr$. For the value $e^{2at}\E\mu_t^2-e^{2as}\E\mu_s^2=\Sigma\int_s^te^{2ar}dr$. Subtract, use $\E\mu^2=\E p^2+\E e^2$, and integrate against $e^{-2at}$. For the second bound let $\zeta=\int_s^{s+\tau}e^{a(r-s)}d\Xi_r$, the news of the block, and $\mathcal I=\int_s^{s+\tau}e^{-a(r-s)}dI_r$. In the same way $\E\int_s^{s+\tau}ye\,dt=\E[(e_s+\zeta)\mathcal I]$. Use the Cauchy--Schwarz inequality.
+\end{proof}
+
+\emph{Step 1: what an accurate price leaves.} For a block of length $\tau$ write $\zeta=\zeta^c+\zeta^J$ for the parts of its news that come from $W$ and $J$. Let
+\[
+ s_c^2=\E(\zeta^c)^2=\Sigma_c\frac{e^{2a\tau}-1}{2a},\qquad \tau_a=\frac{1-e^{-2a\tau}}{2a}\le\tau,\qquad r_J(\tau)=3^{1/4}\bigl(\E|\zeta^J|^{4/3}\bigr)^{3/4}.
+\]
+
+\begin{lemma}\label{st:lem:above}
+For every profile and every $\tau>0$, with $V=\liminf_HV_H$,
+\begin{equation}\label{st:eq:above}
+ \Pi\ \le\ \frac{\sqrt{\tau_a}}\tau\Bigl[\sqrt{V+s_c^2}+r_J(\tau)\Bigr],
+\end{equation}
+and $r_J(\tau)/\sqrt\tau\to0$ as $\tau\to0$.
+\end{lemma}
+\begin{proof}
+\emph{One block.} As in the last proof the revenue of a block is $\E[(e_s+\zeta)\mathcal I]$, and $\mathcal I\sim N(0,\tau_a)$ because its integrand is not random. The variables $e_s$ and $\zeta^c$ are orthogonal, so $\E[(e_s+\zeta^c)\mathcal I]\le\sqrt{\tau_a}\sqrt{\E e_s^2+s_c^2}$. By H\"older's inequality with the exponents $\frac43$ and $4$, and $\E\mathcal I^4=3\tau_a^2$, $\E[\zeta^J\mathcal I]\le\sqrt{\tau_a}\,r_J(\tau)$.
+
+\emph{Many blocks.} Let $\varrho_t$ be the expected revenue rate. Up to the first and the last block, $\tau\int_0^H\varrho\,dt=\int_0^{H-\tau}\int_s^{s+\tau}\varrho\,dt\,ds$. By the second bound of Lemma~\ref{st:lem:budget} and $\E e_s^2\le\E\mu_s^2$, which is bounded, the difference is bounded. Insert the bound for one block. The root is concave, so the mean of $\sqrt{\E e_s^2+s_c^2}$ is at most $\bigl(\frac H{H-\tau}V_H+s_c^2\bigr)^{1/2}$. Divide by $\tau H$ and let $H\to\infty$ along a sequence with $V_H\to V$.
+
+\emph{The jumps.} Let $\eta>0$. The compensated jumps of size at most $\eta$ contribute at most $e^{a\tau}(\tau\int_{|x|\le\eta}x^2\mathsf n(dx))^{1/2}$ to the $L^2$ norm of $\zeta^J$, and so to its $L^{4/3}$ norm. The larger ones come at a finite rate $q$, with weights of at most $e^{a\tau}$. If their number is $i$, the $\frac43$-th power of the modulus of their sum has a mean of at most $Ci^{4/3}$, by H\"older's inequality for sums, and $\E i^{4/3}\le\E i^2=q\tau+q^2\tau^2$. So their norm is $O(\tau^{3/4})$, and what is subtracted for their mean is $O(\tau)$. Divide by $\sqrt\tau$, let $\tau\to0$ and then $\eta\to0$.
+\end{proof}
+
+\emph{Step 2: waiting earns more.} For $X$ with mean zero and finite variance let $\mathsf w(X)=\sup\E[X\mathsf N]$ over all couplings of $X$ with a standard normal $\mathsf N$. The supremum is attained by the increasing coupling, in which $\{\mathsf N>z\}$ collects the largest values of $X$. So
+\begin{equation}\label{st:eq:w}
+ \mathsf w(X)=\int_{-\infty}^\infty\sup_{\Pp(E)=\Pp(\mathsf N>z)}\E[X;E]\,dz ,
+\end{equation}
+where the events may use an independent coin. For normal $X$, $\mathsf w(X)$ is the standard deviation.
+
+\begin{lemma}[waiting for a block]\label{st:lem:wait}
+Let $\zeta'=\int_0^\tau e^{-a(\tau-u)}d\Xi_u$. Then for every $\tau>0$
+\[
+ \mathfrak F\ \ge\ \mathsf g(\tau):=\frac{1-e^{-a\tau}}{a\tau}\ \mathsf w\Bigl(\frac{\zeta'}{\sqrt\tau}\Bigr).
+\]
+If $\mathsf n\ne0$, there is $c>0$ with $\mathsf g(\tau)\ge\sqrt{\Sigma_c}+c\sqrt\tau$ for all small $\tau$.
+\end{lemma}
+\begin{proof}
+\emph{The strategy.} In the first block of length $\tau$ she does not trade. In the block that starts at $s=i\tau$ she trades on the news of the block before, $\zeta'_i=\mu_s-e^{-a\tau}\mu_{s-\tau}$, which has the law of $\zeta'$. Let $Y\sim N(0,\tau)$ be coupled increasingly with $\zeta'_i$, by a private draw if needed. With $I_r=Q_{s+r}-Q_s$ she orders
+\begin{equation}\label{st:eq:bridge}
+ x_{s+r}=\frac{Y-I_r}{\tau-r}\qquad(0\le r<\tau).
+\end{equation}
+Given $Y$, $I$ is a Brownian bridge from $0$ to $Y$. So without this knowledge it is a Brownian motion, and given $I$ up to $r$, $Y\sim N(I_r,\tau-r)$. Hence the order is hidden, and the flow is pure noise to everybody else. She stops at $\tau-\epsilon$ in every block, so that $\E\int x^2$ is finite, and $\epsilon\to0$ in the end.
+
+\emph{Its surplus.} At $s+r$ the value is $e^{-ar}(\zeta'_i+e^{-a\tau}\mu_{s-\tau})$ plus news of the current block. The order depends on $\zeta'_i$, private draws and the noise of the block, so only $\zeta'_i$ counts, and the price has mean zero against a hidden order. As $\E[I_r\mid Y]=rY/\tau$, $\E[x_{s+r}\mid Y]=Y/\tau$. So a block brings $\frac1\tau\E[\zeta'Y]\int_0^\tau e^{-ar}dr=\tau\,\mathsf g(\tau)$.
+
+\emph{Jumps.} Replace $\Xi$ by $-\Xi$ if needed, so that jumps larger than $2\eta$ arrive at a rate $q>0$ for some $\eta>0$. Write $\zeta'/\sqrt\tau=\sigma_\tau\mathsf N'+Y'$ with a standard normal $\mathsf N'$ from $W$, $\sigma_\tau^2=\Sigma_c\tau_a/\tau$, and $Y'$ from $J$. Let $A=\{\sqrt\tau\,Y'\ge\eta\}$. A jump larger than $2\eta$ adds at least $\frac32\eta$ to $\sqrt\tau\,Y'$ if $\tau$ is small, and the rest of $\sqrt\tau\,Y'$ is independent of it and tends to zero in probability. So $\frac12q\tau\le\Pp(A)\le\Sigma_J\tau/\eta^2$, the latter by Chebyshev's inequality, and $\E[Y';A]\ge\eta\Pp(A)/\sqrt\tau\ge\frac12\eta q\sqrt\tau$.
+
+Let $\phi$ and $\bar\Phi$ be the normal density and upper tail. In \eqref{st:eq:w} take $E=\{\mathsf N'>z\}$ if $|z|>1$. This gives $\sigma_\tau\phi(z)$, since $Y'$ has mean zero. If $|z|\le1$, move part of the event to $A$: put $P_A=\Pp(A)$, let $b\ge z$ solve $\bar\Phi(b)+P_A\bigl(\bar\Phi(b-1)-\bar\Phi(b)\bigr)=\bar\Phi(z)$, and let $E=\{\mathsf N'>b\}$ off $A$ and $E=\{\mathsf N'>b-1\}$ on $A$. Then $\Pp(E)=\bar\Phi(z)$ and $\E[Y';E]=(\bar\Phi(b-1)-\bar\Phi(b))\,\E[Y';A]$. For small $P_A$ we have $0\le b-z\le CP_A$, so the factor is at least some $c_1>0$, and $\E[\mathsf N';E]\ge\phi(z)-CP_A$. Integrate over $z$: $\mathsf w(\zeta'/\sqrt\tau)\ge\sigma_\tau+2c_1\E[Y';A]-C\sigma_\tau P_A\ge\sqrt{\Sigma_c}+c\sqrt\tau-C\tau$. The first factor of $\mathsf g$ is at least $1-\frac12a\tau$.
+\end{proof}
+For steady news the same strategy earns $\sqrt\Sigma\,(1-O(a\tau))$, so waiting brings nothing.
+
+\emph{Step 3: the limit.} Now we prove Theorem~\ref{st:thm:interval}. For any profile without a charge, the order $y$ and the flow $I$ form a profile with a hidden order, the same public knowledge, the same errors and the same surplus. (The public then sees more than the flow. If it is shown only the flow, the surplus $\E\int y\mu$ of the hidden order stays the same.) So $\mathfrak F$ bounds the surplus of all profiles, and we may take all orders to be hidden. Then $H(\Pi_H+\lambda V_H)=\E\int_0^H(c_t+\lambda e_t^2)dt$, the flow is a Brownian motion for the public, and revenue is $\E\int x\mu\,dt$.
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:interval}]
+(i) \emph{The start.} Let $U_H(\pi)$ be the supremum of $\E\int_0^H(c+\lambda e^2)dt$ over hidden orders when $\mu_0$ has the law $\pi$. We compare two laws. Let $\mu_0\sim\pi$. Let $\tilde\mu_0\sim\pi'$ be a private draw, coupled with $\mu_0$, let $\tilde\mu$ start from it and receive the same news, and let the trader treat $\tilde\mu$ as if it were the value. The flow is a Brownian motion $Q$, and as $x\,dt=dQ-dZ$ the surplus changes by $\E\int(\mu-\tilde\mu)\,dQ=\E[(\mu_0-\tilde\mu_0)\int e^{-at}dQ]$, which is at most $\|\mu_0-\tilde\mu_0\|_2/\sqrt{2a}$. The errors of $\mu$ and $\tilde\mu$ differ in $L^2$ by at most $e^{-at}\|\mu_0-\tilde\mu_0\|_2$. So the integral of the difference of their squares is at most a constant that depends on the second moments of the two starts and not on $H$. Hence $|U_H(\pi)-U_H(\pi')|\le C_{\pi,\pi'}$.
+
+\emph{The limit.} Write $U_H$ for the start from a fixed point. The public's belief at $s$ is a random law $\pi_s$, but $\E\int y^2d\pi_s=\E\mu_s^2\le C$, and the constant of the last paragraph for $\pi_s$ and a point is at most $C(1+\int y^2d\pi_s)$. So $U_{H+H'}\le U_H+U_{H'}+C$. In the other direction let the trader after $H$ start afresh with the news after $H$ only, which is independent of the past and of $\mu_H$. Her orders are hidden and independent of $\mu_H$, and the mean squared error is that of the new part plus $e^{-2a(t-H)}$ times that of $\mu_H$ given the past, which is integrable in $t$. So $U_{H+H'}\ge U_H+U_{H'}-C$. By Fekete's lemma $U_H/H$ converges, and $|\Phi_H-\Phi|\le C/H$, locally uniformly in $\lambda$. For each $H$, $\Phi_H$ is a supremum of affine functions of $\lambda$, so $\Phi$ is convex. Every profile has $\Pi_H\le\Phi_H(0)$, so $\mathfrak F\le\Phi(0)$. Take a nearly best hidden order for $\Phi_\Theta(0)$ from a point and use it in every block of length $\Theta$, applied to the news of the block. This is a hidden order with a long-run surplus of at least $\Phi(0)-C/\Theta$. So $\Phi(0)=\mathfrak F$.
+
+(ii) Let $\lambda>0$. Every profile, with its charge left out, has $\Pi_H+\lambda V_H\le\Phi(\lambda)+C/H$, and the same with $-\lambda$. So
+\begin{equation}\label{st:eq:two}
+ \frac{\Pi_H-\Phi(-\lambda)-C/H}{\lambda}\ \le\ V_H\ \le\ \frac{\Phi(\lambda)-\Pi_H+C/H}\lambda .
+\end{equation}
+If $\Pi^{(n)}\to\mathfrak F$, then $\Pi_H^{(n)}\ge\mathfrak F-\gamma_n$ for all large $H$, with $\gamma_n\to0$. Let $H\to\infty$, $n\to\infty$ and then $\lambda\to0$. That equilibria have a surplus that tends to $\mathfrak F$ is Lemma~\ref{st:lem:guarantee} below, whose proof uses only (i).
+
+(iii) Let $0<\lambda'<\lambda$, and take profiles that are best up to $1/H$ at the weight $\lambda'$. Then $\Pi_H+\lambda'V_H\ge\Phi(\lambda')-C/H$, while $\Pi_H+\lambda''V_H\le\Phi(\lambda'')+C/H$ for $\lambda''=0$ and $\lambda''=\lambda$. So their errors lie between the difference quotients of $\Phi$ on $[0,\lambda']$ and on $[\lambda',\lambda]$, up to $C/(H\lambda')$ and $C/(H(\lambda-\lambda'))$. Let $H\to\infty$ and then $\lambda',\lambda\to0$. By convexity both quotients are at least $V_+$ and at most the right derivative of $\Phi$ at $\lambda$, which tends to $V_+$. Their surplus tends to $\mathfrak F$, because $0\le V_H\le C$. In the same way $V_-$ is reached. Now let the trader choose between the two orders by a private coin that shows $1$ with probability $q$. Under either order the flow is a Brownian motion. If the public sees more than the flow under one of them, its extra knowledge up to $t$ is, given the whole flow, a randomisation that depends on the flow up to $t$ only, because the flow after $t$ is independent of what the public knows at $t$. Show it the same randomisations under the other order too. This changes no belief there. So the public learns nothing about the coin. The surplus is linear in $q$, the price is linear in $q$ for each state of the public's knowledge, and $V_H=\frac1H\E\int_0^H(\mu^2-p^2)dt$ is continuous in $q$. So all values between are taken. By (i) the start may be a point. Let $\Theta$ be large, and use such an order for $[0,\Theta]$ in every block of length $\Theta$, applied to the news of the block. At the time $t$ of the block that starts at $s$ the mean squared error is that of the order at $t-s$ plus $e^{-2a(t-s)}$ times that at $s$. So the errors at the starts of the blocks converge, $V_H$ converges as $H\to\infty$, and its limit differs from the error of the order on $[0,\Theta]$ by at most $C/\Theta$. The long-run surplus is that of the order on $[0,\Theta]$.
+\end{proof}
+
+\begin{lemma}[what no price rule can take away]\label{st:lem:guarantee}
+\begin{enumerate}[label=(\roman*)]
+\item Let a hidden order for one block of length $\Theta$ be a functional of the news of the block, of private draws and of the flow of the block, with a bounded rate $|x|\le K$. Let it bring the revenue $\mathsf r$ and the volume $\mathsf q$ per unit of time. Then for every $\vk\ge0$, every $\eta>0$ and every real-valued progressive price rule the trader has orders with $|x|\le K$ that earn at least $\mathsf r-\vk\mathsf q-\eta$ in the long run.
+\item For every $\gamma>0$ there is $\vk_\gamma>0$, which depends only on $\gamma$, $a$ and the law of the news, such that for $\vk\le\vk_\gamma$ and against every real-valued progressive price rule the trader has orders that earn at least $\mathfrak F-\gamma$. So $\mathfrak F-\gamma\le\Pi\le\mathfrak F$ in every equilibrium with $\vk\le\vk_\gamma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) \emph{The density.} Let the block start at $s$, and let $\nu_t=\mu_t-e^{-a(t-s)}\mu_s$ be its news. We may leave out the private draws and all else she knows: replace $x$ by its mean given the news and the flow of the block up to now. It stays hidden and bounded, the revenue is the same, and the volume is not larger. What is left of the flow after this new rate is a Brownian motion $Z^\circ$ for the filtration of news and flow. It is orthogonal to $W$, because it differs from $Z$ by a process of finite variation. In one filtration a Brownian motion is independent of a process with stationary independent increments if it is orthogonal to the Gaussian part of that process. So $Z^\circ$ is independent of the whole news of the block, and it remains a Brownian motion if the whole news is made known at $s$. With the true noise in place of $Z^\circ$ the new rate, as a rule for news and flow, therefore gives the same joint law of news and flow. Let $\mathsf R$ be the law under which the news is the same and the flow is a Brownian motion independent of it. Given the news, the flow has the bounded drift $x$, so by Girsanov's theorem its density with respect to $\mathsf R$ is $\Lambda$ with $d\Lambda=\Lambda x\,dQ$ and $\Lambda_s=1$. It is continuous, whether the news jumps or not. Put $n=\Lambda x$. Then $\E^{\mathsf R}\int n^2dt\le C(K,\Theta)$, and $\E^{\mathsf R}[n_t\mid\text{flow}]=0$.
+
+\emph{High prices.} Use the order in every block, on the news of that block. Let $n_i$ be a number for the block $i$, and let $\mathsf D_i$ be the set of dates and paths of the flow with a price above $n_i$ in modulus. The construction in the proof of \Found, Part~5, Proposition~5.35(i), uses of the market only $\Lambda$, $n$ and the set $\mathsf D_i$. For $0<\rho<1$ it gives a new order with $|x''|\le K$ that vanishes on $\mathsf D_i$, is hidden, and whose $n''$ tends to $(1-\rho)n$ in the mean square over the block as $n_i\to\infty$. The mean is taken over the past flow too. Under all these orders the flow is a Brownian motion, and the price is finite. The past enters the new order only through the past flow, and under $\mathsf R$ the news and the flow of the block are independent of all that happened before. So the order has mean zero also given all that was known at $s$, and the value $\mu_s$ brings nothing. Where she trades, the price is at most $n_i$ in modulus, so it has mean zero against her order.
+
+\emph{The loss.} Hence the mean surplus of the block changes by at most
+\[
+ \E^{\mathsf R}\int_s^{s+\Theta}(|\nu_t|+\vk)\,|n''_t-n_t|\,dt\ \le\ \sqrt\Theta\,\bigl(\sqrt{V_0}+\vk\bigr)\Bigl(\E^{\mathsf R}\int_s^{s+\Theta}(n''_t-n_t)^2dt\Bigr)^{1/2},
+\]
+since $\E\nu_t^2\le V_0$. Choose $\rho$ small, the same for all blocks, and then $n_i$ large, for each block by itself and depending on the price rule. Then every block loses at most $\eta\Theta$. A block that is not finished at $H$ costs at most a constant that is the same for all blocks. Divide by $H$.
+
+(ii) By the proof of Theorem~\ref{st:thm:interval}(i) there are a length $\Theta$ and a hidden order for one block, based on the news of the block, private draws and the flow of the block, that earns at least $\mathfrak F-\frac\gamma4$ per unit of time without a charge. By \Found, Part~5, Proposition~5.35(ii), there is one with a bounded rate, $|x|\le K$, that earns at least $\mathfrak F-\frac\gamma2$. Its proof uses the density above for a square integrable rate, which is Lemma~5.39 there. With the whole news made known at the start, the proof of that lemma needs no martingales of the news. The number $K$ depends on $\gamma$, $a$ and the law of the news only. Put $\vk_\gamma=\gamma/(4K)$ and use (i) with $\eta=\frac\gamma4$. The upper bound is $\Pi\le\mathfrak F$ for all profiles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:jumps}]
+(i) is Lemma~\ref{st:lem:wait}. (ii) Let $\gamma_0=\mathfrak F-\sqrt{\Sigma_c}>0$ and let $\vk_0$ be the $\vk_\gamma$ of Lemma~\ref{st:lem:guarantee} for $\gamma=\frac12\gamma_0$. Then $\Pi\ge\sqrt{\Sigma_c}+\frac12\gamma_0$ in every equilibrium with $\vk\le\vk_0$. Choose $\tau$ so small that $\sqrt{\tau_a}\,s_c/\tau\le\sqrt{\Sigma_c}+\frac18\gamma_0$ and $r_J(\tau)/\sqrt\tau\le\frac18\gamma_0$. By \eqref{st:eq:above} and $\sqrt{V+s_c^2}\le\sqrt V+s_c$
+\[
+ \sqrt{\Sigma_c}+\tfrac12\gamma_0\ \le\ \sqrt{V/\tau}+\sqrt{\Sigma_c}+\tfrac14\gamma_0 ,
+\]
+so $V\ge\underline V:=\tau\gamma_0^2/16$. (iii) By the Cauchy--Schwarz inequality and Lemma~\ref{st:lem:budget} $\Pi_H\le(\Sigma-2aV_H+\E e_0^2/H)^{1/2}$. If $\Pi_H\ge0$, this is $V_H\le V_0(1-\Pi_H^2/\Sigma)+\E e_0^2/(2aH)$. If $\Pi=0$, drop the square. The rest is Lemma~\ref{st:lem:guarantee} and (i).
+\end{proof}
+
+\Credit
+That a lone informed trader can hide a fixed secret in the noise by steering the flow to a final value is the construction of \citet{back1992}. The number $\mathsf w$, and that the increasing coupling attains it, are in \citet{demeyer2010}, as what an informed player gains, to leading order, in a repeated exchange about one fixed value. We use the construction again and again for fresh news. That steady normal news is priced in almost at once when trading is frequent was shown by \citet{chauvayanos2008}. That one trader may leave a lasting error with some smooth normal news was found by \citet{sadzikwoolnough2021}.
+
+The method behind Theorem~\ref{st:thm:onelimit} is known in another place. A path of observations that brings the beliefs from different starts together shows that the filter of a hidden Markov model has only one steady state. This goes back to \citet{kaijser1975}, whom we know from others \known{the method}. \citet{kochman2006kaijser} give a simple proof, and \citet{chigansky2010blackwell} show that such a condition is sufficient, and necessary if the observations are countable. In these works time is discrete, the hidden chain has at most countably many states, and the law of the observation given the state is fixed. For controlled hidden Markov models, conditions under which the long-run problem for the belief is well posed are studied by \citet{demircikarayuksel2023} and by \citet{yuksel2023}, of which we have read the abstracts. In our case the path cannot be read off from a kernel. It comes from the wish to earn: a price that stayed away from the lowest value would let the trader earn too much.
+
+We are not aware of an earlier result that jumps leave an error in every equilibrium however cheap trading is, or on the limit of that error \ours{Theorems~\ref{st:thm:jumps} to~\ref{st:thm:count}}. Theorem~\ref{st:thm:jumps} stands in \Found, Part~6 (Theorem~6.1, Corollary~6.2, Proposition~6.7), in a slightly wider form.
+
+\Meaning
+\emph{It means} that there is a kind of news for which better means of correction do not help beyond a point, if only one person knows it. She is able to put the price right, and in any equilibrium she gains more by not doing so. What decides is a comparison: the error vanishes with the cost of trading only if a right price is also what pays best when trading is free. This rule holds for any value, and jumps are one way to break it. For normal values driven by finitely many stable linear factors that the trader knows we know exactly when it breaks (Core text of \Found, Theorem~CC.40).
+
+\emph{How far it reaches.} The floor stays if the rate and the size of the jumps are themselves random, under a mild condition, and it can also come from a volatility that varies (\Found, Part~6, Theorems~6.18 and~6.20). These two results are for price rules that are square integrable along paths of pure noise. The floor also holds for every irreducible Markov chain with finitely many levels (Part~5, Theorem~5.228).
+
+\emph{It does not mean} that jumps must leave an error. Three things would change this. If the public is told of each jump when it happens, only the steady news is left to learn, and then the error vanishes with the cost (Part~6, after Theorem~6.1). If a second trader knows the same and can answer at once, accurate prices become possible again in approximate equilibrium, and so does almost everything else (Section~\ref{st:sec:rivals}). And if jumps are small and frequent, or come next to much steady news, the error is small: in the third line of Table~\ref{st:tab:jumps} the typical error left is about a fifth of what it would be without any trade.
+
+\emph{Its limits.} We say what every equilibrium must satisfy, not that there is one. For a value that switches between two levels at equal rates one is known, for $0<2k<V_0$ (\Found, Part~5). If the rate of orders is capped and the value returns to its mean, approximate equilibria exist for news with a steady part or with endlessly many small jumps, and those that are accurate enough have the floor as well if the charge is small, the view is long and the cap not too low (Part~6, Theorem~6.56). There is no formula for the limit beyond two levels, and no rate at which it is reached. Whether there is one limit for jumps of both signs, or next to steady news that is not small, is open \open. The error is a hidden one, and we know of no market in which this mechanism has been isolated.
+

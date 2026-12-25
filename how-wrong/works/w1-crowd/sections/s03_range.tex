@@ -1,0 +1,101 @@
+\section{The range of opinions}\label{cr:sec:range}
+
+\Idea
+A price that is an average of opinions cannot leave their range. If all opinions lie on one side of the truth, so does the price. If the truth lies inside the range, the price \emph{can} be right. Whether it is depends on where the money sits.
+
+\Example
+Three people value a share whose best public estimate is 100. One says 80 and has 20 per cent of the money, one says 110 and has 30, one says 120 and has 50. The price is $0.2\cdot80+0.3\cdot110+0.5\cdot120=109$. Now the first person leaves the market. The price becomes 116, and with \emph{any} split of the money between the other two, or among a million people who think as one or the other does, it is at least 110.
+
+Suppose next that a share is worth 100, that half of the money knows it, and that the other half thinks 120. The price is 110. Let there be a billion people on each side. The price is 110.
+
+\Statement
+There are $N\ge1$ investors and $q\ge1$ securities. Investor $i$ values them at $X_i\in\mathbb R^q$ and has the weight $w_i$ in total demand, with $w_i\ge0$ and $\sum_iw_i=1$. Valuations are formed before trade and do not depend on the price. If demand is linear the weights are the slopes of the investors' demands. If demand grows with wealth they are shares of wealth, and we call them `money' throughout. The \emph{mistake} of investor $i$ is $\varepsilon_i=X_i-\pub$. The estimate $\pub$ and all $X_i$ are taken under the same adjustment for risk, so $\varepsilon_i$ is an error of belief. $\conv S$ is the convex hull of a set $S$, and $\dist(\pub,S)=\inf_{x\in S}\|\pub-x\|$.
+
+\begin{assumption}[the price comes from inside]\label{cr:ass:inside}
+$p\in\conv\{X_i:w_i>0\}$ almost surely.
+\end{assumption}
+
+\begin{proposition}[a closed population]\label{cr:prop:closed}
+Let $q=1$, and let the net demand $x_i(p)$ of investor $i$ be positive for $p<X_i$ and negative for $p>X_i$. If the investors trade only among themselves, so that $\sum_ix_i(p)=0$ at the price, then $\min_iX_i\le p\le\max_iX_i$. If $x_i(p)=c_i(X_i-p)$ with $c_i>0$, then $p=\sum_iw_iX_i$ with $w_i=c_i/\sum_jc_j$.
+\end{proposition}
+
+\begin{theorem}[coverage]\label{cr:thm:coverage}
+Let Assumption~\ref{cr:ass:inside} hold. For every $N$ and all weights:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\|p-\pub\|\ge\dist\bigl(\pub,\conv\{X_i:w_i>0\}\bigr)$.
+\item If $X_i\in S$ for every $i$, then $\|p-\pub\|\ge\dist(\pub,\conv S)$. If $\pub$ is not in the closure of $\conv S$, there is $\Delta>0$ with $\|p-\pub\|\ge\Delta$ for every $N$, all weights and every population drawn from $S$.
+\item If $X_i=X_1$ for every $i$, then $p-\pub=\varepsilon_1$ for every $N$.
+\item If $q=1$ and $X_i\ge\pub+\Delta$ for every $i$ with $\Delta>0$, then $p-\pub\ge\Delta$ for every $N$.
+\item Conversely, if $\pub$ lies in the closure of $\conv S$, then for every $\eta>0$ some finite population with valuations in $S$, and a weighted mean as its price, has $\|p-\pub\|\le\eta$.
+\item Coverage is not enough. For $X\ne\pub$ and $S=\{\pub,X\}$ we have $\pub\in\conv S$. Yet for every $N$ a population of $2N+2$ investors from $S$ with equal weights, $N+1$ of whom value at exactly $\pub$, has a price at the distance $\|X-\pub\|/2$ from $\pub$.
+\end{enumerate}
+\end{theorem}
+The estimate $\pub$ and the set $S$ may be random. The statements then hold state by state. The number $\Delta$ in (ii) is the same for all $N$, but not for all states.
+
+\Proof
+\begin{proof}[Proof of Proposition~\ref{cr:prop:closed}]
+If $p>\max_iX_i$, every demand is negative and the sum cannot vanish. The other case is the same. With linear demand solve $\sum_ic_i(X_i-p)=0$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cr:thm:coverage}]
+(i) $p$ is a point of the hull, so its distance from $\pub$ is at least the infimum over the hull. (ii) $\conv\{X_i\}\subseteq\conv S$. A point has the distance zero from a set only if it lies in the closure of the set, so $\Delta=\dist(\pub,\conv S)>0$ if $\pub$ is outside the closure. Neither $N$ nor the weights enter. (iii) The hull is $\{X_1\}$. (iv) The hull lies in $[\pub+\Delta,\infty)$. (v) Points of the convex hull are weighted means of finitely many points of $S$. (vi) Half of the money is at $\pub$ and half at $X$, so $p-\pub=\frac12(X-\pub)$.
+\end{proof}
+\lean{both in full, in any real normed space}
+
+So a population can price, exactly or as nearly as one likes, every point in the closure of the convex hull of what its members believe, and no other point (Figure~\ref{cr:fig:hull}). One dissenter with little money puts the truth into the range. That person does not bring the price to it.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}[scale=0.9,every node/.style={font=\footnotesize}]
+\begin{scope}
+\fill[blue!10] (0,0)--(3,-0.3)--(3.6,1.8)--(1.6,2.7)--(0.1,1.6)--cycle;
+\draw[blue!50] (0,0)--(3,-0.3)--(3.6,1.8)--(1.6,2.7)--(0.1,1.6)--cycle;
+\foreach \x/\y in {0/0,3/-0.3,3.6/1.8,1.6/2.7,0.1/1.6} \draw[fill=white] (\x,\y) circle (2pt);
+\fill (1.9,1.2) circle (2pt) node[right]{$p$};
+\node[red!70!black] at (-1.4,1.0){$\bigstar$}; \node[red!70!black,above] at (-1.4,1.1){$\pub$};
+\draw[dashed,red!70!black] (-1.3,1.0)--(0.05,0.92) node[midway,below]{$\Delta$};
+\node at (1.2,-0.9){all opinions on one side};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\fill[blue!10] (-1.4,1.0)--(0,0)--(3,-0.3)--(3.6,1.8)--(1.6,2.7)--(0.1,2.3)--cycle;
+\draw[blue!50] (-1.4,1.0)--(0,0)--(3,-0.3)--(3.6,1.8)--(1.6,2.7)--(0.1,2.3)--cycle;
+\foreach \x/\y in {0/0,3/-0.3,3.6/1.8,1.6/2.7,0.1/2.3} \draw[fill=white] (\x,\y) circle (2pt);
+\fill (1.7,1.2) circle (2pt) node[right]{$p$};
+\node[red!70!black] at (-1.4,1.0){$\bigstar$}; \node[red!70!black,above] at (-1.4,1.1){$\pub$};
+\node at (1.2,-0.9){one person is right, with little money};
+\end{scope}
+\end{tikzpicture}
+\caption{Two securities. Circles are opinions, and the price lies somewhere in the shaded hull. Left: no number of people of these opinions brings the price nearer than $\Delta$. Right: the truth is inside, and the price has hardly moved.}\label{cr:fig:hull}
+\end{figure}
+
+\emph{How much right money is enough?} Under the linear demand of Proposition~\ref{cr:prop:closed} the answer is exact.
+
+\begin{proposition}[the share of right money]\label{cr:prop:share}
+Let the price be the weighted mean of the valuations. (a) If the share $\alpha$ of the money values at $\pub$ and the rest has the weighted mean mistake $e\ne0$, then $\|p-\pub\|=(1-\alpha)\|e\|$. So the error is at most $\delta\le\|e\|$ if and only if $\alpha\ge1-\delta/\|e\|$. (b) If new investors come and hold the share $\alpha$ of the money, the price moves by $\alpha$ times the distance between their mean valuation and the old price, whatever their number. If they are exactly right, the fraction $1-\alpha$ of the error stays.
+\end{proposition}
+\begin{proof}
+(a) $p-\pub=\alpha\cdot0+(1-\alpha)e$. (b) The new price is $(1-\alpha)p+\alpha Y$, where $Y$ is the newcomers' mean valuation. Subtract $p$, and for the last claim put $Y=\pub$.
+\end{proof}
+\lean{in full}. To bring a shared mistake of 20 per cent down to 1 per cent in this way, 95 per cent of the money must be exactly right.
+
+\Credit
+That an average is good when opinions lie on both sides of the truth is called bracketing \citep{larricksoll2006,soll2009}. That the error of a crowd is the average error of its members less their diversity is the theorem of \citet{hongpage2004} and \citet{page2007}. That the price in a prediction market lies within the range of beliefs is in \citet{manski2006}; see also \citet{wolferszitzewitz2006}. That prices depend on an average of beliefs weighted by wealth or by willingness to bear risk is a standard result \citep{lintner1969,rubinstein1974,rubinstein1976,varian1985,varian1989,jouininapp2007,atmazbasak2018}. Theorem~\ref{cr:thm:coverage} is the limiting form of these facts, for all numbers and all weights at once. Its use here is what it says about an argument.
+
+\Meaning
+In a large market somebody is probably right, and then the truth is inside the range. In that case Theorem~\ref{cr:thm:coverage}(i) says nothing about the price, and (vi) says why this is no comfort. What makes a crowd narrow is not the spread of its opinions. It is the money behind them. Two crowds with the same opinions and the same number of members can differ without limit in how well they price.
+
+\subsection{When the price leaves the range}\label{cr:sec:outside}
+
+Assumption~\ref{cr:ass:inside} holds for one security if people who do not learn from the price trade among themselves, and each buys below their own valuation and sells above it. Here is what happens otherwise.
+
+\emph{People learn from the price.} A price that gathers many private signals can lie outside the range of what each believes alone, and nearer to the truth \citep{grossman1976}. The same is known of forecasts: the best summary can be more extreme than any one of them \citep{baron2014,satopaa2014}. We do not claim the theorem for such prices. Two things remain. Signals are gathered together with the error that they share, unless people share it to different and known degrees (Section~\ref{cr:sec:unequal}). And in the usual linear models the price is a weighted mean of what people believe \emph{after} they have looked at it, so (i) applies to those beliefs. Section~\ref{cr:sec:learning} works this out.
+
+\emph{People buy to resell.} If they also cannot sell short, the price can exceed every valuation \citep{harrisonkreps1978,scheinkmanxiong2003}. If the truth is not above the highest valuation, the price is then further from it than that valuation is. Section~\ref{cr:sec:resale} has the model.
+
+\emph{Only the hopeful can hold} \citep{miller1977}. This is not a failure. The price stays within the range of all opinions, but only those near its upper end decide where (Section~\ref{cr:sec:few}).
+
+\emph{Several securities.} The theorem holds for any $q$ once the assumption is made. But the proposition derives it only for $q=1$. With demands that react to each other's prices the vector of prices need not lie in the hull.
+
+\emph{Supply and insurance.} Those who supply shares from outside must be counted among the population. People who trade to insure themselves, or who already hold too much, have reasons that are not opinions. That is why value and valuations are taken under one adjustment for risk. In data the two are hard to separate: this is the joint-hypothesis problem of \citet{fama1991}.
+
+\emph{Correctors who bear risk} hold smaller positions than those who do not \citep{delong1990,shleifervishny1997}. Section~\ref{cr:sec:correctors} treats them.
+
+\emph{Demand that is not linear} changes nothing in Proposition~\ref{cr:prop:closed}, whose first part asks only for the sign of demand. For the floor see Section~\ref{cr:sec:objections}.

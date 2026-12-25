@@ -1,0 +1,135 @@
+\section{Who pays for correction}\label{st:sec:pay}
+
+\Idea
+Whoever puts a price right takes money from somebody. When she buys a share that is worth more than it costs, the other side is a person who sells for a reason that has nothing to do with the value: to pay for a house, to spread a risk, or out of a mistake. We call these people the \emph{payers}. All that the correctors take in, the payers lose.
+
+One would think that the payers are best off when the price is right. For their orders it is the other way round. If the price is to stay right, the correctors must act on every piece of news, and each time the price moves against somebody who happened to trade the wrong way just before. If nobody corrects, the price is poor, but nobody is waiting behind it either. An accurate price is dear to trade at. An inaccurate one is cheap to trade at and bad to read.
+
+This section says how much accuracy can cost the payers and how much they can be made to pay. Both answers hold for every strategy of the correctors.
+
+\Example
+Let the news move the value of a share by 30 per cent in a typical year, and let half of an old difference fade in about 17 months ($a=\frac12$). If nobody traded on information, the best public estimate would be wrong by 30 per cent, as a typical size. (Sizes are roots of mean squares, and the numbers are invented. All through this work an error in per cent is such a typical size. An error given by a letter, or as a multiple of the rent, is a mean square.) Suppose that orders are gathered once a day. How much does a payer lose per share?
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+Typical error of the price, per cent & 30 & 26 & 18 & 6 & near 0\\ \midrule
+Loss per share traded, per cent of the price & 0 & 1.19 & 1.90 & 2.33 & 2.38\\ \bottomrule
+\end{tabular}
+\end{center}
+These are the largest losses that are possible at each error, and many small correctors do bring them about. At a perfectly right price the loss is $1.25$ times the typical news of one day ($1.90$ per cent). Most of the loss comes early: with the error still at 26 per cent, half of the full loss is already there.
+
+\Statement
+\emph{The market.} The value $\mu$ returns to its mean at the rate $a>0$, and news adds variance at the rate $\Sigma$. In the \emph{normal case},
+\[
+ d\mu=-a\mu\,dt+\sqrt\Sigma\,dW,\qquad V_0=\frac\Sigma{2a},
+\]
+with a Brownian motion $W$ and a normal start. Correctors know $\mu$ and send orders at the rate $x_t$ in total. The public sees the flow
+\[
+ dQ=x\,dt+\sz\,dZ ,
+\]
+where the Brownian motion $Z$ stands for the orders of the payers, and it may know more, such as public reports. The price is the best public estimate, $p=\E[\mu\mid\mathcal F]$, where $\mathcal F_t$ is what the public knows. So every error in this section is a hidden one. We write $V$ for the long-run mean of $\E(\mu-p)^2$ and
+\[
+ s(V)=\sqrt{\Sigma-2aV} .
+\]
+Two conditions are used throughout. The payers' orders tell nothing: $Z$ is a Brownian motion also for somebody who knows the value, the public record and all that the correctors know. And nobody trades on news before it happens: for the correctors $e^{at}\mu_t$ is a martingale, and the variance of the news $e^{a(t-r)}\mu_t-\mu_r$, given what they know at $r$, is at most $\Sigma\int_0^{t-r}e^{2au}du$. The normal case satisfies the second condition with equality. The theorem below needs only the two conditions, so it covers news that comes in jumps.
+
+\emph{Volume is not turnover.} We call $\sz\ge0$ the \emph{volume} of the payers. It is the standard deviation of their orders per square root of time, and not a number of shares. If orders are gathered over intervals of length $\Delta$, the payers turn over $\sz\sqrt{2/(\pi\Delta)}$ shares per unit of time on average. Let $\Pi$ be the long-run mean of $\E[x(\mu-p)]$, which is what the correctors take in per unit of time before their costs. The payers lose the same amount, and
+\[
+ \ell=\Pi/\sz
+\]
+is their \emph{loss per unit of volume}. The loss per share is $\ell\sqrt{\pi\Delta/2}$.
+
+\emph{When the corrector is paid.} The income $\Pi$ counts each unit at its value. So it takes for granted that the corrector is paid in the end what the unit was worth when she traded it, by dividends, a redemption or a public report, with the known pull of the value to its mean allowed for, and that she does not mind waiting. Sections~\ref{st:sec:close} to~\ref{st:sec:refund}, \ref{st:sec:jumps} and~\ref{st:sec:rivals} keep this. Section~\ref{st:sec:risk} lets her fear the wait, and Section~\ref{st:sec:border} takes the payment away.
+
+In words the theorem says: at the error $V$ nobody can make the payers lose more than $s(V)$ per unit of volume. The volume may change over time, and where there is none the loss is counted as zero.
+
+\begin{theorem}[a right price allows a high tax on trading]\label{rn:thm:tax}
+Let $\sz$ be a bounded process that the public knows, and let $\ell_t=\E[x_t(\mu_t-p_t)\mid\mathcal F_t]/\sz$ where $\sz>0$ and $\ell_t=0$ where $\sz=0$. Let $\E\mu_0^2$ and, for every $H$, $\E\int_0^H(x^2+1_{\{\sz>0\}}x^2/\sz^2)\,dt$ be finite. Let $V_H$ be the mean of $\E(\mu-p)^2$ over $[0,H]$. Then for all news under the two conditions and all strategies of any number of correctors
+\[
+ \frac1H\,\E\int_0^H\ell_t^2\,dt\ \le\ \Sigma-2aV_H+\frac{\E(\mu_0-p_0)^2}H .
+\]
+So a constant volume loses at most $s(V)$ per unit in the long run, and the correctors take in at most $\sz\,s(V)$.
+\end{theorem}
+
+The ceiling does not contain the volume. It is highest at $V=0$ and falls to zero at $V=V_0$.
+
+\emph{Payers who react.} Let the volume be $D(\ell)$ if the loss per unit is $\ell$. The \emph{demand} $D$ is continuous, bounded and not increasing, with $D(0)>0$. The payers may choose $\sz=D(\Pi/\sz)$ in advance and for all time, from the loss that they expect. Or they may react at once, $\sz(t)=D(\ell_t)$.
+
+\begin{theorem}[the most that the payers can be made to pay]\label{rn:thm:pay}
+\begin{enumerate}[label=(\roman*)]
+\item If the volume is chosen in advance, $\Pi\le\max_{0\le\ell\le s(V)}\ell D(\ell)$.
+\item If it reacts at once, $\Pi\le\widehat R(\Sigma-2aV)$, where $\widehat R$ is the least concave function above $u\mapsto\sqrt u\,D(\sqrt u)$ on $[0,\infty)$. In the normal case, if trading is free and public reports are allowed, this is the least upper bound at every error $V\in(0,V_0)$.
+\item In both cases $\Pi\le\sup_\ell\ell D(\ell)$, whatever the news, the strategies and the error.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[one reason to pay: hedging]\label{rn:prop:hedge}
+Let each of $n$ small payers receive independent shocks $\alpha\,dZ_i$ to a position that they want to undo. A payer who undoes $q\,dZ_i$ bears the cost $b(\alpha-q)^2$ per unit of time for the rest, with $b>0$, and loses $\lambda q^2$ because the price moves by $\lambda=\ell/\sz$ per unit of order, which she takes as given. Then in a market with $\sz>0$
+\[
+ \sz=D(0)-\ell/b,\qquad D(0)=\sqrt n\,\alpha ,
+\]
+and there is one if and only if $\ell<bD(0)$. The correctors take in at most $\frac14bD(0)^2$, a quarter of what undoing all shocks without loss would be worth.
+\end{proposition}
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{rn:thm:tax}]
+The idea is an account of variance: the price can only vary as much as the news allows, and the payers' loss is a part of how much it varies.
+
+Let $\hat x=\E[x\mid\mathcal F]$ and $dN=1_{\{\sz>0\}}\sz^{-1}(dQ-\hat x\,dt)$. This is a square integrable martingale for the public, and its quadratic variation grows at the rate $1_{\{\sz>0\}}$. For the correctors $M_t=e^{at}\mu_t$ is a martingale, so $P_t=e^{at}p_t$ is a square integrable martingale for the public. By the first condition $M$ and $Z$ have no predictable covariation. So for the correctors the drift of $MN$ is $1_{\{\sz>0\}}M(x-\hat x)/\sz$. Its forecast by the public is $e^{at}\,\E[\mu(x-\hat x)\mid\mathcal F]/\sz=e^{at}\ell_t$, because $\E[\mu(x-\hat x)\mid\mathcal F]=\E[x(\mu-p)\mid\mathcal F]$. Hence $d\langle P,N\rangle=e^{at}\ell_t\,dt$. (The loss of the order $\sz\,dZ$, which is filled at a price that already contains its own effect, is its covariation with $p$, and so it is $\sz\ell_t\,dt$, as it should be.) By the Kunita--Watanabe inequality $d\langle P\rangle\ge e^{2at}\ell_t^2\,dt$. Since $\E p_t^2=e^{-2at}\E P_t^2$,
+\[
+ \E p_H^2-\E p_0^2\ \ge\ -2a\int_0^H\E p^2\,dt+\E\int_0^H\ell_t^2\,dt .
+\]
+By the second condition $\E\mu_t^2\le e^{-2a(t-r)}\E\mu_r^2+\Sigma\int_0^{t-r}e^{-2au}du$ for $r<t$. Sum this over a fine partition of $[0,H]$. As $e^{2at}\E\mu_t^2$ is monotone the sums converge, and $\E\mu_H^2-\E\mu_0^2\le\int_0^H(\Sigma-2a\E\mu^2)\,dt$. Subtract the two lines and use $\E(\mu-p)^2=\E\mu^2-\E p^2\ge0$. For constant volume $\Pi$ is $\sz$ times the long-run mean of $\E\ell_t$, and the mean of $\ell_t$ is at most the root of the mean of $\ell_t^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rn:thm:pay}]
+(i) $\Pi=\ell D(\ell)$, and $\ell\le s(V)$ by Theorem~\ref{rn:thm:tax}.
+
+(ii) Put $R(\ell)=\ell D(\ell)$. The mean of $\E R(\ell_t)$ is at most $\widehat R$ at the mean of $\E\ell_t^2$, by Jensen's inequality. $\widehat R$ is finite, because $R(\sqrt u)\le D(0)\sqrt u$. It is concave and not negative on $[0,\infty)$, so it does not decrease, and Theorem~\ref{rn:thm:tax} gives the bound.
+
+For the converse let $u=\Sigma-2aV>0$ and $\epsilon>0$. There are $u_1,u_2\ge0$ and $w\in[0,1]$ with $wu_1+(1-w)u_2=u$ and $wR(\sqrt{u_1})+(1-w)R(\sqrt{u_2})>\widehat R(u)-\epsilon$. Divide time into short periods and give the shares $w$ and $1-w$ of each to the two values. Let the public belief be normal with the variance $v_t$. In a phase with $D(\sqrt{u_i})>0$ the correctors order $\sqrt{u_i}\,D(\sqrt{u_i})(\mu-p)/v$. Then $\ell=\sqrt{u_i}$, the volume $D(\sqrt{u_i})$ fits, and $\dot v=\Sigma-2av-u_i$. In a phase with $D(\sqrt{u_i})=0$ nobody trades on information, and the public receives the report $(\sqrt{u_i}/v)(\mu-p)\,dt+dW'$ with a new Brownian motion $W'$. Then $\ell=0$, the revenue is $0=R(\sqrt{u_i})$, and again $\dot v=\Sigma-2av-u_i$. This equation has a periodic solution with the mean $V$, which is positive if the periods are short. Start from it. The error is $V$, and the revenue is above $\widehat R(u)-\epsilon$.
+
+(iii) If the volume is chosen in advance, this is immediate from (i). In (ii) the constant $\sup R$ is concave and above $R(\sqrt u)$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{rn:prop:hedge}]
+The cost $b(\alpha-q)^2+\lambda q^2$ is least at $q=b\alpha/(b+\lambda)$. As the shocks are independent, $\sz=\sqrt n\,q$, and so $\lambda q=\ell/\sqrt n$. The condition $bq+\lambda q=b\alpha$ becomes $\sz=\sqrt n\,\alpha-\ell/b$. Undoing everything without loss saves $nb\alpha^2=bD(0)^2$. The largest value of $\ell(D(0)-\ell/b)$ is $bD(0)^2/4$, and Theorem~\ref{rn:thm:pay}(iii) applies.
+\end{proof}
+
+\subsection*{What many small correctors do}
+
+The ceiling is reached by the simplest market that there is. An order $x$ of a trader with the capacity $T$ costs $x^2/(2T)$ per unit of time. Let there be many small correctors, none of whom moves the price, with the total capacity $\cT$. Then each orders in proportion to the error, together they order $\cT(\mu-p)$, and a unit of capacity earns $\frac12V$ after trading costs. Whoever rents capacity in Sections~\ref{st:sec:pay} to~\ref{st:sec:refund}, and in the parts of Section~\ref{st:sec:rivals} on rivals who see each other only through the flow, rents a fixed amount for good, and pays for it also when she does not use it. If it can be rented by the hour, the rent is a charge on each unit, and that is another market with another error. Section~\ref{st:sec:jumps} and the parts of Section~\ref{st:sec:rivals} on rivals who react at once or one period late use this other contract. If capacity can be rented at the rate $k$ with $2k<V_0$, they come until a unit earns its rent, and the error is $V=2k$ (\Door, Theorem~B.2, for news of any kind). We use this result in Section~\ref{st:sec:nothing}. In it the volume of the payers is given. The next lemma adds what the payers lose.
+
+\begin{lemma}[the loss under competition]\label{st:lem:loss}
+In the normal case let the volume $\sz>0$ and the total capacity $\cT>0$ of many small correctors be given. The long-run error is the only solution $V\in(0,V_0)$ of
+\[
+ \sz\,s(V)=\cT\,V ,
+\]
+and the loss per unit of volume is $s(V)$, the largest that is possible at this error.
+\end{lemma}
+\begin{proof}
+The orders are $\cT(\mu-p)$, so the public learns as much as from $dY=(\cT/\sz)\mu\,dt+dZ$. The error of the best estimate solves $\dot V_t=\Sigma-2aV_t-(\cT/\sz)^2V_t^2$ and tends to the root of $\sz^2s(V)^2=\cT^2V^2$. The left side falls in $V$ and the right side rises, so there is one root. The revenue is $\cT V$, and $\ell=\cT V/\sz=s(V)$.
+\end{proof}
+
+\Credit
+That informed traders live on others who trade for reasons of their own is the common ground of this field \citep{glostenmilgrom1985,kyle1985}. The account of variance behind Theorem~\ref{rn:thm:tax} is not new either \known{the identity}. We use it to read the ceiling as a price per unit of volume, for all strategies \ours{Theorems~\ref{rn:thm:tax} and~\ref{rn:thm:pay}}. That hedgers scale their orders down, and that a market with hedgers may fail to exist, is in \citet{spiegelsubrahmanyam1992}, which we know from its abstract and from what others say of it. In the works that we could read we did not find a bound on the revenue for all strategies and all news. Our search was short.
+
+\Meaning
+The payers' demand alone sets the most that accuracy can ever earn. No news, however wild, and no strategy brings in more than $\sup\ell D(\ell)$. If the costs of correction are above this, there is no correction. The picture is that of a tax: a higher rate may bring in less, because fewer people trade. The accuracy of the price is what sets the highest possible rate. Suppose that the payers give up at a loss $L<\sqrt\Sigma$. Then every market with many small correctors has a most accurate price that it can bear, with the error
+\begin{equation}\label{st:eq:VL}
+ V_L=\frac{\Sigma-L^2}{2a},\qquad\text{since}\qquad s(V)<L\iff V>V_L .
+\end{equation}
+What happens when correction would go beyond it is the subject of the next sections.
+
+It does not mean that a right price is always dear. The ceiling is the exact loss for normal news that arrives in a steady stream. For other news the loss at a nearly right price can be small. Take many small correctors, a value of variance $1$ and correlations that fade within about one unit of time, and let the rent $k$ fall:
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+$k$ & error $2k$ & \multicolumn{3}{c}{loss of the payers per unit of volume, if the value} \\ \cmidrule(l){3-5}
+ & & diffuses & jumps between two states & moves smoothly\\ \midrule
+0.1 & 0.2 & 1.26 & 0.81 & 0.59\\
+0.01 & 0.02 & 1.40 & 0.36 & 0.36\\
+0.001 & 0.002 & 1.41 & 0.14 & 0.19\\ \bottomrule
+\end{tabular}
+\end{center}
+\numbers\ The value that diffuses is the normal case with $a=1$ and $\Sigma=2$. The second one is $+1$ or $-1$ and has the correlation $e^{-t}$. The third is normal with the correlation $(1+t)e^{-t}$, so that it has a speed, and whoever knows the value knows where it is going. (This last kind does not satisfy the second condition.) So a nearly right price is a heavy tax only if news keeps trickling in, and the closures in the next sections are for that kind of news.
+
+Nor does it mean that payers lose from a right price in every way. They lose on their orders. If they also use the price for other decisions, they gain there, and we come back to this in Section~\ref{st:sec:last}.

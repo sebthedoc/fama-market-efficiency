@@ -1,0 +1,31 @@
+\section{When nothing is paid out}\label{wh:sec:none}
+So far everybody could see the error. In this section and the next two only some can: they are about hidden errors. The price is the best estimate from the flow of orders, $p=\pub$.
+\Idea
+Suppose that no day exists and no payout. What can somebody still earn who knows the value? It depends on whether what she knows remains true. If the value drifts back to its usual level, her knowledge melts in her hands. She must sell what she bought, and by then it is worth less. If the value lasts, she can wait until the market has learned what she knew, and sell then.
+\Example
+Knowledge fades at the rate $a$, so that $1/a$ years is its life. A trader earns the income $I$ a year as long as each trade is settled at the value of its date. If she must hold instead and nothing is paid, she keeps after one life $63$ per cent of what the settlement would have given, and after four lives $24.5$. In all she never gets more than $I/a$, one life of income, if she goes on for a hundred years.
+\Statement
+\begin{proposition}[a bounded wage]\label{wh:prop:none}
+Let $r=0$ and $d\mu=-a\mu\,dt+dM$ with a martingale $M$ whose moves nobody foresees. Let the asset pay nothing before $H$, when the position is counted at $\mu_H$. Let the public be unable to forecast the orders, $\E[x\mid\mathcal F^Q]=0$, let them be integrable as in Proposition~\ref{wh:prop:gain}\textup{(ii)}, and let the income $\E[x(\mu-p)]=I$ be the same at all dates.
+\begin{enumerate}[label=(\roman*)]
+\item If $a>0$, the mean gain up to $H$ is $\frac Ia(1-e^{-aH})\le\frac Ia$. With payouts as in Corollary~\ref{wh:cor:pay}, or with each trade settled at the value of its date, it is $IH$.
+\item If $a=0$, the mean gain is $IH$. Closing the whole position at the market price $p_H$ in the place of $\mu_H$ changes it by at most
+\[
+ 2\sz\sqrt{H\,\E(\mu_H-p_H)^2} .
+\]
+\end{enumerate}
+\end{proposition}
+\Proof
+\begin{proof}
+(i) By \eqref{wh:eq:id} with $C=0$ and $r=0$ the mean gain is $IH-a\int_0^H\E[n_t\mu_t]\,dt$. The price is known to the public, which cannot forecast $x$, so $\E[xp]=0$ and $\E[x\mu]=I$. As the moves of $M$ are not foreseen, $\frac d{dt}\E[n_t\mu_t]=I-a\,\E[n_t\mu_t]$, so $\E[n_t\mu_t]=I(1-e^{-at})/a$. Insert this.
+
+(ii) The first claim is (i) with $a=0$. The two ways of closing differ by $n_H(\mu_H-p_H)$. As the public cannot forecast the orders, the flow $Q$ is $\sz$ times a Brownian motion in its own record. So $n_H=Q_H-\sz Z_H$ has $\E n_H^2\le4\sz^2H$. Use the Cauchy--Schwarz inequality.
+\end{proof}
+\Credit
+\ours{\Door, Proposition E.3 and the paragraph after it}. We have not searched for the first part under other names.
+\Meaning
+If the mean squared error stays bounded, the correction in (ii) grows like $\sqrt H$ and the gain like $H$. So in the long run the coming round of the others is as good as a payment. This leaves out what her closing sale does to the price. It also rests on a public that learns from the orders. Where people follow the price itself and not the orders behind it, the second way of being paid is not there.
+
+The bound in (i) is on what a corrector \emph{earns}. It does not say that a price without a payment never recovers. It says that knowledge which goes stale is worth little to anybody who cannot turn it into a payment in time, and so little of it will be bought.
+
+For a rule-maker the reading is this. A thing whose value fades needs a payout that follows the value, or trades that are settled soon. A payout that everybody sees at once would give the value away, and with it the pay. Each holder can be credited in secret and told later.

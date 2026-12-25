@@ -1,0 +1,6 @@
+(3) N traders with rent k: total capacity, error, 2k+|Vhat'|C*/N, net pay each; max over S of g(S)-kS relative to it, and its place S/T
+  k=0.25 N= 1 C=0.9669 V=0.8039 (first order 0.9151) net 0.12926  best/net 1.0000 at S/T=1.0  G<0 for all S/T>=2.7  E y^2 decreasing: True
+  k=0.25 N= 2 C=1.2598 V=0.6941 (first order 0.7076) net 0.05598  best/net 1.0000 at S/T=1.0  G<0 for all S/T>=2.5  E y^2 decreasing: True
+  k=0.25 N= 3 C=1.4008 V=0.6372 (first order 0.6384) net 0.03003  best/net 1.0000 at S/T=1.0  G<0 for all S/T>=2.4  E y^2 decreasing: True
+  k=0.25 N=10 C=1.6284 V=0.5422 (first order 0.5415) net 0.00336  best/net 0.9999 at S/T=1.0  G<0 for all S/T>=2.1  E y^2 decreasing: True
+  k=0.25 N=30 C=1.6952 V=0.5139 (first order 0.5138) net 0.00039  best/net 0.9996 at S/T=1.0  G<0 for all S/T>=2.1  E y^2 decreasing: True

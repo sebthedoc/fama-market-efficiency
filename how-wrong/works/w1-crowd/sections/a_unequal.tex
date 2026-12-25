@@ -1,0 +1,107 @@
+\section{Proofs for unequal exposures}\label{cr:app:unequal}
+
+This appendix proves Theorem~\ref{cr:thm:unlearn}(a) and the remarks after it.
+
+\subsection{Existence, the exact error and the rate}
+
+Put $m_0=0$, $\tau_0=1/\sigma_0^2$, $\tau_u=1/\sigma_u^2$, $M^2=\sup\beta'\Sigma_f\beta$ and $G_0=\bigl(1+\tau_u(\sigma_0^2+M^2)\bigr)^{-1}$. Let $d_0$ be the least eigenvalue of $\Eb\binom{-1}{\beta}\binom{-1}{\beta}'$. The appendix proves more than the theorem says.
+
+\begin{proposition}[the error at a given noise]\label{cr:prop:unlearnexact}
+Let~\eqref{cr:eq:C} hold. Then $d_0>0$. In every equilibrium the price is a multiple of $\pub+b'f-z/r$ with $r>0$. With $T=r^2/\sz^2$ and $L=1+T\,b'\Sigma_fb$,
+\begin{equation}\label{cr:eq:uexact}
+ \E(p-\pub)^2=\frac{L}{T+L\tau_0}+\frac{\sz^2}{(A+R_B)^2(L+T\sigma_0^2)},
+\end{equation}
+\begin{equation}\label{cr:eq:ubounds}
+ G_0d_0\,A\tau_u\ \le\ \sz\sqrt T\,(T+L\tau_0)\ \le\ A\tau_u,\qquad 1\le L\le(d_0G_0)^{-1/2}.
+\end{equation}
+\end{proposition}
+\begin{proof}[Proof of the proposition and of Theorem~\ref{cr:thm:unlearn}(a)]
+\emph{What a person does.} Let a price be linear and clear the market. Let $h(\beta)$ be the weight that a person gives to $X$. Clearing reads
+\[
+ Wp=Z:=r\pub+t'f-z,\qquad r=A\,\Eb h,\quad t=A\,\Eb[h\beta],
+\]
+with a number $W$. As $\sz >0$, $Z\ne0$, so $W\ne0$, and $p$ and $Z$ carry the same information. Write $Y_\beta=\pub+\beta'f$. Then
+\[
+ h(\beta)=\frac{\Cov(\pub,Y_\beta\mid Z)}{\Var(Y_\beta\mid Z)+\sigma_u^2}=\tau_u\,G(\beta)\,\Cov(\pub,Y_\beta\mid Z),
+\]
+where $G(\beta)=\bigl(1+\tau_u\Var(Y_\beta\mid Z)\bigr)^{-1}\in[G_0,1]$.
+If $r=0$, $Z$ is independent of $\pub$, the covariance is $\sigma_0^2$, and $r=A\,\Eb h>0$, a contradiction. So $r\ne0$. Let $b=t/r$, $T=r^2/\sz^2$, $\alpha=T\,\Sigma_f b$ and $L=1+T\,b'\Sigma_f b=1+\alpha'b\ge1$. As $\Var(Z/r)=\sigma_0^2+b'\Sigma_f b+1/T=(L+T\sigma_0^2)/T$,
+\begin{equation}\label{cr:eq:uh}
+ \Cov(\pub,Y_\beta\mid Z)=\sigma_0^2-\frac{T\sigma_0^2(\sigma_0^2+\beta'\Sigma_f b)}{L+T\sigma_0^2}=\frac{L-\alpha'\beta}{T+L\tau_0},\qquad
+ h(\beta)=\frac{\tau_u\,G(\beta)\,(L-\alpha'\beta)}{T+L\tau_0} .
+\end{equation}
+So $(r,t)$ gives an equilibrium if and only if
+\begin{equation}\label{cr:eq:ufix}
+ \Eb\bigl[G\,(L-\alpha'\beta)(\beta-b)\bigr]=0,\qquad r=A\,\Eb h .
+\end{equation}
+($W$ is then found from clearing; see below.) Note that $L-\alpha'\beta=1-\alpha'(\beta-b)$.
+
+\emph{The sign of $r$, and bounds.} Fix $T$ and $b$ that satisfy the first half of \eqref{cr:eq:ufix}, and hold $G$ fixed. The first half says that $\alpha$ minimises the convex function $a\mapsto\Eb[G(1-a'(\beta-b))^2]$. Let $m$ be the minimum. Then $m=\Eb[G(1-\alpha'(\beta-b))]$, so by \eqref{cr:eq:uh} $\Eb h=\tau_um/(T+L\tau_0)$. The choice $a=0$ gives $m\le\Eb G\le1$. On the other side, by the definition of $d_0$,
+\[
+ m\ \ge\ G_0\,\Eb(L-\alpha'\beta)^2\ \ge\ G_0\,d_0\,(L^2+|\alpha|^2)\ \ge\ G_0\,d_0 .
+\]
+Hence $r>0$, $L^2+|\alpha|^2\le1/(G_0d_0)$, and the second half of \eqref{cr:eq:ufix}, which is
+\begin{equation}\label{cr:eq:us}
+ \sz \sqrt T\,(T+L\tau_0)=A\,\tau_u\,m ,
+\end{equation}
+gives \eqref{cr:eq:ubounds}. That $d_0>0$ under \eqref{cr:eq:C}: if $c_0$ and $c$ are not both zero and $c'\beta=c_0$ for almost all the money, then $c_0\ne0$ contradicts \eqref{cr:eq:C}, and $c_0=0$ contradicts that no direction is unused. The same for $\kappa_\beta$.
+
+\emph{Existence.} For $T>0$ and $b\in\mathbb R^J$ let $\Psi_T(b)$ be the left side of the first half of \eqref{cr:eq:ufix}, a continuous function, since $G$ depends continuously on $(T,b)$. If $b'\Sigma_f b>M^2$, then $\beta'\Sigma_f b<b'\Sigma_f b$ for almost all the money by the Cauchy--Schwarz inequality, so $q=(\beta-b)'\Sigma_f b<0$ and
+\[
+ (\Sigma_f b)'\Psi_T(b)=\Eb\bigl[G\,(q-T q^2)\bigr]<0 .
+\]
+So all zeros lie in the ellipsoid $b'\Sigma_f b\le M^2$, and on the boundary of a larger one $-\Psi_T$ has the degree one, for every $T$. By the continuation theorem of Leray and Schauder, for all $0<T_1<T_2$ there is a connected set of zeros $(T,b)$ which meets $T=T_1$ and $T=T_2$. On it
+\[
+ S(T,b)=\frac{A\tau_um}{\sqrt T\,(T+L\tau_0)}
+\]
+is continuous. By the bounds on $m$ and $L$ it is as large as we like if $T_1$ is small and as small as we like if $T_2$ is large. So it takes the given value $\sz$, and there \eqref{cr:eq:us} holds. With $r=\sz \sqrt T$ and $t=rb$ we have a solution of \eqref{cr:eq:ufix}.
+
+\emph{The price and its error.} Write $\E_Z$ for the mean given $Z$. The mean of all estimates is $\E_Z\pub+\Eb\bigl[h\,(Y_\beta-\E_ZY_\beta)\bigr]$, since private parts average out. By the definition of $r$ and $t$ the second term is $\frac1A\bigl(r\pub+t'f-\E_Z[r\pub+t'f]\bigr)=\frac1A(z-\E_Zz)$. So clearing, $A(\text{mean estimate}-p)+R_B(\E_Z\pub-p)=z$, gives
+\[
+ p=\E_Z\pub-\frac{\E_Zz}{A+R_B} .
+\]
+This is a multiple of $Z$, and the multiple is not zero, since both $\E_Z\pub$ and $-\E_Zz$ have positive coefficients on $Z$. So the price exists and is linear. Now $\pub-\E_Z\pub$ is uncorrelated with $Z$. So $\E(p-\pub)^2=\Var(\pub\mid Z)+\Var(\E_Zz)/(A+R_B)^2$. The first term is \eqref{cr:eq:uh} at $\beta=0$, that is $L/(T+L\tau_0)$. The second has $\Var(\E_Zz)=\sz^4/\Var Z=\sz^2/(L+T\sigma_0^2)$. This is~\eqref{cr:eq:uexact}. The proposition and the existence are proved.
+
+\emph{The rate, and uniqueness.} By \eqref{cr:eq:ubounds}, $T\to\infty$ as $\sz \to0$, in all equilibria at once. As $|\alpha|$ is bounded, $b=\Sigma_f^{-1}\alpha/T\to0$ and $L=1+\alpha'\Sigma_f^{-1}\alpha/T\to1$. Then $\Var(Y_\beta\mid Z)\to\Var(\pub+\beta'f\mid\pub)=\beta'\Sigma_f\beta$ uniformly, so $m\to\kappa_\beta$. By \eqref{cr:eq:us}, $\sz T^{3/2}\to A\tau_u\kappa_\beta$, and by \eqref{cr:eq:uexact} $T\,\E(p-\pub)^2\to1$, because the last term there is of the order $\sz^2/T$. This is the law.
+
+For uniqueness put $\epsilon=1/T$ and $b=\epsilon\,\Sigma_f^{-1}\alpha$. Then
+\[
+ \Var(Y_\beta\mid Z)=\sigma_0^2+\beta'\Sigma_f\beta-\frac{(\sigma_0^2+\epsilon\,\beta'\alpha)^2}{\sigma_0^2+\epsilon+\epsilon^2\alpha'\Sigma_f^{-1}\alpha}
+\]
+is smooth in $(\epsilon,\alpha)$ up to $\epsilon=0$, and so is the first half of \eqref{cr:eq:ufix}. At $\epsilon=0$ it reads $\Eb[G\beta]=\Eb[G\beta\beta']\alpha$ with $G=(1+\tau_u\beta'\Sigma_f\beta)^{-1}$, which has one solution, and the matrix is invertible. Since $\alpha$ is bounded in all equilibria, for small $\epsilon$ there is exactly one solution $\alpha(\epsilon)$, and it is smooth. By \eqref{cr:eq:us}, $\sz =\epsilon^{3/2}Q(\epsilon)$ with $Q$ smooth and $Q(0)=A\tau_u\kappa_\beta>0$. This increases strictly in $\epsilon$ near zero. And small $\sz$ forces small $\epsilon$.
+\end{proof}
+
+\subsection{Finite crowds}
+
+\begin{proposition}[a large finite crowd]\label{cr:prop:unlearnfinite}
+Let the law of $\beta$ have finitely many values with rational weights, let \eqref{cr:eq:C} hold, and let $\sz$ be small enough for uniqueness in Theorem~\ref{cr:thm:unlearn}(a). In a crowd of $N$ people in these proportions, with $A/N$ each, there is for all large $N$ (with whole numbers of each kind) an equilibrium whose mean square error tends to that of Theorem~\ref{cr:thm:unlearn} as $N\to\infty$. For fixed $N$ no price that depends on the readings and on independent noise has a mean square error below $1/(\tau_0+N\tau_u)$.
+\end{proposition}
+\begin{proof}
+Let people of one kind $j$ use one weight $h_j$. Now $Z$ also contains $\frac AN\sum_ih_iu_i$. The conditions on $(h_j)$ are $h=\Phi(h,1/N)$ with a smooth $\Phi$, and $\Phi(h,0)$ depends on $h$ through $(r,t)$ only. So the equation at $1/N=0$ is nondegenerate if the one for $(r,t)$ is. In the coordinates $(\epsilon,\alpha)$, which are smooth for $r>0$, the latter is the pair \eqref{cr:eq:ufix}, \eqref{cr:eq:us}. Its derivative is invertible for small $\sz$, since the first equation is invertible in $\alpha$, and along its solution $\sz$ has a positive derivative in $\epsilon$. The implicit function theorem gives a solution near the old one for large $N$, and $W$, $p$ and the error depend on it continuously. The last claim: if $f$ were known as well, the readings would give $\pub$ the precision $\tau_0+N\tau_u$.
+\end{proof}
+So the order matters: first many people, then little noise.
+
+\subsection{What each assumption does}
+
+\emph{Nearly equal exposures.} Let there be one mistake and let the exposures have the mean $\beta_0\ne0$ and a small variance $v$. Then $\kappa_\beta=\frac{v}{\beta_0^2(1+\tau_u\beta_0^2\sigma_f^2)}(1+o(1))$ as the support shrinks to $\beta_0$. The law of the theorem holds for every $v>0$, but it needs little noise: if the error is at most $\eta$, and $\eta'=\eta/(1-\eta\tau_0)$ satisfies $0<\eta'\le\frac14\beta_0^2\sigma_f^2$, then $\sz\le4A\tau_u\,v\,\eta'^{3/2}/\beta_0^2$. For a fixed $\sz$ the error tends, as $v\to0$, to that with equal exposures. So nearly equal exposures behave like equal ones unless the noise is very small.
+\begin{proof}
+The weight in $\kappa_\beta$ is $(1+\tau_u\beta_0^2\sigma_f^2)^{-1}(1+o(1))$ uniformly, and $\min_a\Eb(1-a\beta)^2=v/(v+\beta_0^2)$. For fixed $\sz$, \eqref{cr:eq:uh} and $r=A\,\Eb h$, $t=A\,\Eb[h\beta]$ show that $(r,t)$ stays bounded, and that every limit solves the equations with all exposures equal to $\beta_0$. These have one solution (the cubic in the proof of Proposition~\ref{cr:prop:learn}). The limit has $r>0$: if $r\to0$, then $t-\beta_0r\to0$ gives $t\to0$, so $Z$ becomes pure noise and $h$ tends to a positive number. If the error is at most $\eta$, then $L/T=1/T+b^2\sigma_f^2\le\eta'$, so $|b|\le\frac12|\beta_0|$ and $m\le v/(v+(\beta_0-b)^2)\le4v/\beta_0^2$. By \eqref{cr:eq:us} $\sz\le A\tau_u\,m\,T^{-3/2}$.
+\end{proof}
+
+\emph{Exposures known roughly.} Let each have a guess $\hat\beta$ with $\E[\beta\mid\hat\beta]=\hat\beta$, let~\eqref{cr:eq:C} hold for the law of the guesses, and let all use the rule of the theorem for this law. Then $t=A\,\E[h(\hat\beta)\beta]=A\,\E[h(\hat\beta)\hat\beta]$. So price and error are exactly those of the theorem for the law of $\hat\beta$. This is a rule that people could follow, and not shown to be their best one. If instead all take their exposure to be $\beta+c$ with the same $c$, and everybody, the money $R_B$ too, uses the rule of the theorem for the law of $\beta+c$, then $t=A\,\Eb[h(\beta+c)(\beta+c)]-rc$. So the price is that of the theorem for the law of $\beta+c$ (if~\eqref{cr:eq:C} holds for it), with $b-c$ in the place of $b$ in what it shows. As $\sz\to0$, this $b$ tends to $0$, and the error tends to $c'\Sigma_fc$: a mistake about the exposures that all share does not go away.
+
+\emph{Exposures not known to their owners.} If all give the same weight $h$ to their own reading, for instance because each believes to be like the average, the price depends on $\pub+\beta_m'f$ and noise only, with the mean exposure $\beta_m=\Eb\beta$. Then for every $\sz$
+\[
+ \E(p-\pub)^2\ \ge\ \Bigl(\tau_0+\frac1{\beta_m'\Sigma_f\beta_m}\Bigr)^{-1}\qquad(\beta_m\ne0),
+\]
+by the argument of Theorem~\ref{cr:thm:unlearn}(b). That covers every linear rule that is the same for all. Best forecasts are then not linear, since $\beta'f$ is a product of two unknowns, and what they achieve is \open. The spread of all readings does show the \emph{size} of $f$, but if exposures lie symmetrically around their mean, it does not show its sign.
+
+\emph{Money that does not learn.}
+\begin{proposition}[money that does not learn]\label{cr:prop:unlearnmoney}
+Let further money $A_0>0$ demand $A_0(\Eb X-p)$, where $\Eb X=\pub+\beta_m'f$, and let $\beta_m\ne0$. Then along equilibria the error does not tend to zero as $\sz \to0$.
+\end{proposition}
+\begin{proof}
+Now $r=A_0+A\,\Eb h$ and $t=A_0\beta_m+A\,\Eb[h\beta]$, and $\E(p-\pub)^2\ge\Var(\pub\mid Z)$. If this tended to zero along some sequence, then $r\ne0$, and with $b=t/r$, $\Var(\pub\mid Z)=L/(T+L\tau_0)\to0$ means $L/T=1/T+b'\Sigma_f b\to0$. By \eqref{cr:eq:uh}, $h(\beta)=\tau_u\,G(\beta)\,(L/T-b'\Sigma_f\beta)/(1+L\tau_0/T)\to0$ uniformly. So $r\to A_0$, $t\to A_0\beta_m$ and $b\to\beta_m\ne0$, a contradiction.
+\end{proof}
+
+\emph{Not shown.} Uniqueness for every $\sz$: in 400 random markets, each searched from 25 starts, there was never more than one equilibrium, and a second search, in 74 markets with two kinds, most of them with nearly equal exposures, found no second one either \numbers. How people would come to the equilibrium by trading. What happens if the slopes of demand depend on what people learn.

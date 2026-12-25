@@ -1,0 +1,80 @@
+\section{How such a trader behaves}\label{pa:sec:behaviour}
+
+\Idea
+The law of the last section comes from a habit that all traders in this market share. They react to news of their part at once and in full, and then they take it back, faster than the news itself loses its worth.
+
+It looks like impatience, and it is the only sensible thing to do. When a piece of news is fresh, nobody else has seen it, and the public is wrong by all of it. After a while the flow has told something. A trader who still sees a mistake of the public about her part knows more by then: the mistakes about the different parts largely cancel in the sum, since what does not cancel is what the flow shows most clearly. So on old news her mistake is matched by others that she cannot see but must expect. What she knows about her part is still true. It is no longer worth much.
+
+\Example
+In the introduction Anna knows that sales are worth 6 more than people believe, and Bo knows that costs take away 3 more. If each traded on the known part alone, the public would see buying for $6-3=3$. But Anna expects bad news elsewhere, puts the share at 101 and trades on a lead of 1. Bo trades on a lead of a half, in the other direction. The public sees buying for $1-\frac12=\frac12$. The push has the right sign, and it is six times weaker than the two facts together.
+
+The law is of the same kind and even stronger. Take two independent parts, 30 per cent without trade and a lead of 1 per cent. The price is then wrong by $3.5$ per cent, and the public is wrong by $15$ about each part, against $21$ if nobody traded. The flow tells the public about the sum only, and the mistakes about the two parts nearly undo each other. (For $n$ independent parts the mean squared error of the public about one part is $(V+(n-1)V_0)/n^2$, by the proof of Theorem~\ref{ar:thm:sym}(i).)
+
+Now the firm with ten parts of Section~\ref{pa:sec:law}, where $y=99$. Let a piece of news about one part arrive, and suppose that such news loses half of its effect on the value in a year. By Proposition~\ref{pa:prop:shape} a trader who knows the part orders at first as if nobody else knew anything about the firm. Half of this order is gone in less than a day (the 391st part of a year). After a year, when half of the news is still in the value, $0.6$ per cent of the order is left. Added up over all time, she trades on the news for $2/(y+1)=2$ per cent of what she would if she held on to it as long as it lasts.
+
+\Statement
+In a stationary linear equilibrium the order of kind $i$ is $G\mu_i$ plus a functional of the public record. The second part is known to everybody and tells the public nothing. We look at the first, which carries what she knows. Let $y$ be the parameter of the equilibrium in Theorem~\ref{pa:thm:law}, and let $E(0)=a\sqrt y$, $\eta$, $g$ and $\varsigma$ be as in Theorem~\ref{pa:thm:closed} and \eqref{pa:eq:double}.
+
+\begin{proposition}[old news is played down]\label{pa:prop:shape}
+\begin{enumerate}[label=(\roman*)]
+\item The part of the order that carries her knowledge is
+\begin{equation}\label{pa:eq:shape}
+ \tilde T\Bigl(\mu_i(t)-\int_0^\infty h(u)\,\mu_i(t-u)\,du\Bigr),\qquad \qquad\int_0^\infty h(u)\,du=\frac{y-1}{y+1}<1 .
+\end{equation}
+Here $h(u)=\int xe^{-xu}\,\tau(dx)$, where $\tau$ is a positive measure on speeds $x$, and it lies on $[a,x_*]$ with the finite number
+\[
+ x_*^2=\min_{E<-g}\frac{(E-E(0))^2(E+\varsigma)}{E+g} .
+\]
+\item Let a piece of news of size one about part $i$ arrive at the time $0$. It is worth $e^{-at}$ at the time $t$. The part of the order that answers it is $\tilde T\varrho(t)$ with
+\[
+ \varrho(t)=\int\frac x{x-a}\,e^{-xt}\,\tau(dx),\qquad\varrho(0)=1,\qquad\int_0^\infty\varrho(t)\,dt=\frac2{(y+1)\,a} .
+\]
+So $\varrho$ is positive and falls, and so does $\varrho(t)/e^{-at}$, the order per unit of what the news is still worth.
+\item No linear system with constant coefficients and finitely many state variables produces these orders from what the trader knows.
+\end{enumerate}
+\end{proposition}
+
+By (i) she compares her part with an average of its past, and trades on the difference. The memory in this average is never longer than that of the news itself. For small rents $x_*$ is close to $\frac{\sqrt{27}}2\,g=2.6\,g$, and $g$ to $\kappa$: there the shortest memory is set by how much capacity the market has.
+
+\Proof
+\begin{proof}
+Let $F=E/(E+g)$, so $G=\tilde TF$. By Section~\ref{pa:sec:law} $E$ is a complete Bernstein function, and so is $F$. At infinity $E\sim s$ and $F\to1$. A bounded function of this class has the form $F(s)=1-\int\frac x{s+x}\,\tau(dx)$ with a positive measure $\tau$ on $(0,\infty)$ \citep{schillingsongvondracek2012}. This is \eqref{pa:eq:shape}, and
+\[
+ \int_0^\infty h=\int\tau(dx)=1-F(0)=\frac g{E(0)+g}=\frac{y-1}{y+1},
+\]
+by \eqref{pa:eq:Ng}. The measure $\tau$ has no mass where $F$ continues to a real analytic function on the negative axis. So we have to follow $E$ there.
+
+\emph{The speeds.} By \eqref{pa:eq:cubic} and \eqref{pa:eq:double} $E$ solves $f(E)=s^2$ with
+\[
+ f(E)=a^2+\frac{E^2(E-\eta)}{E+g}=\frac{(E-E(0))^2(E+\varsigma)}{E+g},\qquad -g<-\varsigma<0<E(0)<\eta .
+\]
+For $0<c<a^2$ the equation $f(E)=c$ has a root in each of the intervals $(-\varsigma,0)$, $(0,E(0))$ and $(E(0),\infty)$, since $f$ is $0$, $a^2$, $0$ and $\infty$ at their ends. It is a cubic equation, so these are all, and they are simple. Hence $f'\ne0$ on $(0,E(0))$ and on $(E(0),\infty)$, and
+\[
+ s=(E-E(0))\sqrt{\frac{E+\varsigma}{E+g}}
+\]
+is an increasing analytic function of $E>0$ with a positive derivative, which maps $(0,\infty)$ onto $(-a,\infty)$. Its inverse agrees with $E$ for $s>a$. So $E$ is real and analytic on $(-a,\infty)$, with values in $(0,\infty)$, and
+\begin{equation}\label{pa:eq:zero}
+ E(s)\to0\quad\text{as }s\downarrow-a .
+\end{equation}
+On $(-\infty,-g)$ $f$ tends to $\infty$ at both ends. For $r>x_*$ the equation $f(E)=r^2$ thus has two different roots there and one in $(E(0),\infty)$. So all roots are real and simple, and $E$ continues to one of them, real and analytic, near $s=-r$. Also $E+g\ne0$, since $f$ is infinite at $-g$. So $\tau$ lies on $[a,x_*]$.
+
+\emph{The answer to a piece of news.} By \eqref{pa:eq:zero} $F(s)\to0$ as $s\downarrow-a$. By monotone convergence $\int\frac x{x-a}\,\tau(dx)=1$, and $\tau$ has no mass at $a$. Subtract this from $F$:
+\[
+ F(s)=\int\Bigl(\frac x{x-a}-\frac x{s+x}\Bigr)\tau(dx),\qquad\text{so}\qquad \frac{F(s)}{s+a}=\int\frac x{(x-a)(s+x)}\,\tau(dx) .
+\]
+The left side is the transform of the answer to a jump of $\mu_i$ that fades like $e^{-at}$, and the right side is that of $\varrho$. At $s=0$ it is $F(0)/a=\frac2{(y+1)a}$. In $e^{at}\varrho(t)$ all exponents are negative.
+
+\emph{No finite system.} Such a system has a rational filter. If $G$ were rational, so would be $F$ and $E=gF/(1-F)$. By \eqref{pa:eq:zero} $E$ would be analytic and real on the whole axis near $s=-a$, with $E(-a)=0$. But just to the left of $-a$ we have $f(E(s))=s^2>a^2$, while $f(E)\le a^2$ for all real $E$ near $0$.
+
+\emph{Small rents.} As $y\to\infty$, $a$, $\varsigma$, $\eta$ and $E(0)$ are small against $g$, and $f(E)$ is close to $E^3/(E+g)$. On $E<-g$ this is least at $E=-\frac32g$, with the value $\frac{27}4g^2$.
+\end{proof}
+
+\Credit
+That traders cut back on older signals, because what is left of them offsets across traders once prices are known, was found numerically by \citet{bernhardtseilertaub2010} for a few large traders in discrete time. Ours is the exact form in a market with a rent. For traders who each lack a part that others know, \citet{makarovrytchkov2012} show in a related model that no finite number of state variables is enough. Part (iii) is the same finding here. For (iii) there are by now two different short proofs, the one above and one in \Door, Appendix~C.4. Both have been derived by a second reader, and so have the exact range of speeds in (i) and part (ii).
+
+\Meaning
+\emph{It means} that a market can fall silent about what its people still know. The orders show news. They hardly show a mistake that has lasted, although everybody who could correct a part of it is present, informed and trading. This is where the error of the price comes from: it is made of old news.
+
+\emph{It does not mean} that these traders are short-sighted or timid. Each of them does what is best for her, with an endless horizon, no fear of risk and no limit on what she may hold. If one of them went on trading on old news in full, she would not earn her rent.
+
+\emph{Its conditions} are those of Theorem~\ref{pa:thm:law}. The statements are about the part of the order that the public cannot foretell. What a trader does in all depends on the record too: if the price has overshot her part, she trades against it like anybody else.

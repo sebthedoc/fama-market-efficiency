@@ -1,0 +1,206 @@
+\section{News that jumps: the longer proofs}\label{st:sec:longer}
+
+Here we prove Theorems~\ref{st:thm:onelimit}, \ref{st:thm:robust}, \ref{st:thm:count} and~\ref{st:thm:rare} of Section~\ref{st:sec:jumps}, with its letters. The proof of Theorem~\ref{st:thm:rare} uses the one of Theorem~\ref{st:thm:count}, which therefore comes first. Again $\sz=1$. The first two proofs have three steps. A function $v$ of the public's belief says how much the trader can still gain from that belief beyond the long-run rate. It is strongly concave where prices differ, so if two nearly best profiles had different prices, mixing them would pay more than the best. And in the cases (A) and (B) the flow drives the beliefs of any two nearly best profiles close together again and again, so their prices cannot stay apart. An order is called \emph{centred} here if it is hidden in the sense above.
+
+\subsection{The value function}
+
+\emph{Systems.} A \emph{centred system} from a law $\pi$ consists of filtrations $\mathcal F\subset\mathcal G$, a $\mathcal G$-Brownian motion $Z$, a fundamental $\mu$ with the given dynamics in $\mathcal G$ and conditional law $\pi$ given $\mathcal F_0$, such that (N1) and (N2) hold (in case (A): $\mu$ is not foreseen and is independent of the noise), and a rate $x$ with $\E\int_0^{\Theta}x^2dt<\infty$ for all $\Theta$, $\E[x_t\mid\mathcal F_t]=0$, for which $Q=\int x\,dt+Z$ is $\mathcal F$-adapted. Then $Q$ is an $\mathcal F$-Brownian motion. Let $\pi_t$ be the law of $\mu_t$ given $\mathcal F_t$, $p_t$ its mean and $c_t=\E[x_t\mu_t\mid\mathcal F_t]$. For any profile, with public filtration $\mathcal F$ and innovation $I$, the rate $y=x-\E[x\mid\mathcal F]$ and the flow $I$ form a centred system with the same $\mathcal F$, the same beliefs and $\E c_t=\E[x_te_t]$. If $\mathcal F$ is replaced by the filtration of $Q$ alone, the system stays centred and $\E c_t$ does not change. A regular conditional law given $\mathcal F_s$ turns the system after $s$ into one that starts from $\pi_s$.
+
+\emph{Mixing.} If two centred systems start from $\pi^0$ and $\pi^1$, a trader who draws a private label, $1$ with probability $\lambda$, and then follows the system with this label, has a flow that is a Brownian motion under either label. So the public learns nothing about the label, the system is centred, starts from $(1-\lambda)\pi^0+\lambda\pi^1$, and its belief along a path of the flow is $(1-\lambda)\pi^0_t+\lambda\pi^1_t$, with $c=(1-\lambda)c^0+\lambda c^1$. If the first public sees more than the flow, its extra information up to $t$ is, given the whole flow, a randomisation that depends on the flow up to $t$ only, because the increments of $Q$ after $t$ are independent of $\mathcal F_t$. The same randomisation is shown under the other label. Both systems then live on one space with the same $\mathcal F$ and $Q$. We call them \emph{coupled}.
+
+In case (B) let $\mathcal P$ be the set of laws $\pi$ on $\mathbb R$ with all moments, with the distance $\mathsf d(\pi,\pi')$ equal to the least $L^2$ norm of $Y-Y'$ over couplings; in case (A) let $\mathcal P$ be the simplex and $\mathsf d$ the square root of the total variation distance. Write $\mathsf s(\pi)$ for the standard deviation, and in case (A) put $\mathsf s=1$. Constants $C,c$ depend only on the law of the news.
+
+\begin{lemma}\label{st:lem:value}
+There are a number $F$ and a function $v$ on $\mathcal P$ with the following properties.
+\begin{enumerate}[label=(\roman*)]
+\item $|v(\pi)-v(\pi')|\le C\,\mathsf d(\pi,\pi')$. In case \textup{(B)} $v$ does not change under translations, and for a law $\pi$ of a variable $Y$ and a point mass $\delta$, $0\le v(\pi)-v(\delta)\le\sup\E[Y\mathsf N]/\sqrt{2a}$ over all couplings with $\mathsf N\sim N(0,1)$.
+\item $v$ is concave.
+\item For every centred system and $s\le t$, $\E[v(\pi_t)+\int_s^t(c_u-F)du\mid\mathcal F_s]\le v(\pi_s)$. The same holds for bounded stopping times.
+\item For all $\pi$, $\Theta$ and $\varepsilon>0$ there is a centred system from $\pi$ with $\E[\int_0^{\Theta}c\,dt+v(\pi_\Theta)]\ge v(\pi)+F\Theta-\varepsilon$.
+\item $F=\mathfrak F$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For $r>0$ let $v_r(\pi)$ be the supremum of $\E\int_0^\infty e^{-rt}c_t\,dt$ over the centred systems from $\pi$. It is finite, since $\E\int_s^{s+1}c\,dt\le C(1+(\E\mu_s^2)^{1/2})$ by the argument of Lemma~\ref{st:lem:budget}.
+
+\emph{Continuity.} Let a centred system from $\pi'$ be given. A trader whose state starts from $\pi$ draws $\tilde\mu_0\sim\pi'$ privately, coupled with $\mu_0$, runs from it a private copy $\tilde\mu$ of the fundamental and applies the rate of the system to $\tilde\mu$. In case (B) $\tilde\mu$ has the same news as $\mu$, so $\mu_t-\tilde\mu_t=e^{-at}(\mu_0-\tilde\mu_0)$. In case (A) the two chains are independent until they meet, at a time $\theta$, and equal afterwards. The flow is a Brownian motion $Q$, the rate is centred, and since $x\,dt=dQ-dZ$ the two payoffs differ by
+\[
+ \E\int_0^\infty e^{-rt}(\mu_t-\tilde\mu_t)\,dQ_t .
+\]
+In case (B) this is $\E[(\mu_0-\tilde\mu_0)\,\mathcal N]$ with $\mathcal N$ centred Gaussian of variance at most $1/(2a)$. In case (A) $\mu-\tilde\mu$ is bounded, zero after $\theta$, and changes a number $i$ of times before. So the difference is at most $C\,\E[\mathbf 1\{\mu_0\ne\tilde\mu_0\}(1+i)\sup_{t\le\theta}|\int_0^te^{-ru}dQ_u|]$. Both $\theta$ and $i$ have exponential tails uniformly in the starting states, and the fourth moment of the supremum is at most $\sum_j\Pp(\theta\ge j)^{1/2}C(j+1)^2$. By H\"older's inequality the difference is at most $C\,\Pp(\mu_0\ne\tilde\mu_0)^{1/2}$. Taking the best coupling we get (i) for $v_r$, uniformly in $r$. In case (B) the copy may also be started from a translate of $\pi$ by a constant $z$: the difference is then $z\,\E\mathcal N=0$. So $v_r$ is invariant under translations, and the upper bound in (i) follows with $\pi'=\delta$. The lower one follows from concavity and translation invariance: $v_r(\pi)\ge\int v_r(\delta_y)\pi(dy)$.
+
+\emph{Concavity} of $v_r$ is mixing.
+
+\emph{Dynamic programming.} $v_r(\pi_s)$ is at least the conditional mean of $\int_s^te^{-r(u-s)}c_u\,du+e^{-r(t-s)}v_r(\pi_t)$: after $t$ continue with a nearly optimal system. As $\mathcal P$ is separable and $v_r$ continuous, countably many systems suffice, each used, through the private copy above, when $\pi_t$ falls into a small set. Conversely $v_r(\pi)$ is the supremum of $\E[\int_0^{\Theta}e^{-rt}c\,dt+e^{-r\Theta}v_r(\pi_\Theta)]$.
+
+\emph{Limit.} Fix a law $\pi^*$. The functions $v_r-v_r(\pi^*)$ are uniformly Lipschitz for $\mathsf d$. The numbers $rv_r(\pi^*)$ are bounded, again by Lemma~\ref{st:lem:budget}. Along a sequence $r\to0$ they converge to some $F$, and $v_r-v_r(\pi^*)\to v$ on $\mathcal P$, uniformly on sets that are compact for $\mathsf d$. In case (B) laws with a bounded third moment form a relatively compact set, and $\E\int|y|^3d\pi_\Theta(y)=\E|\mu_\Theta|^3$ does not depend on the system. So $\E|v_r(\pi_\Theta)-v_r(\pi^*)-v(\pi_\Theta)|\to0$ uniformly over all systems from a given $\pi$. Since $(1-e^{-r\Theta})v_r(\pi^*)\to F\Theta$, (iii) and (iv) follow from dynamic programming; for a fixed system in (iii) use dominated convergence, for (iv) take a system that is optimal up to $\varepsilon$ for $v_r$ on $[0,\Theta]$ and put $J(t)=\E\int_t^{\Theta}e^{-ru}c_u\,du$. The supermartingale property on $[0,t]$ gives $J(t)\ge\E[e^{-rt}v_r(\pi_t)-e^{-r\Theta}v_r(\pi_\Theta)]-\varepsilon\ge-C$ with $C$ independent of $r\le1$ and $t$, so $\E\int_0^{\Theta}c\,dt=J(0)+\int_0^{\Theta}re^{rt}J(t)\,dt\ge J(0)-C(e^{r\Theta}-1)$; and for stopping times approximation from above and the continuity of $t\mapsto\E[\,\cdot\,]$ along right limits of $\pi_t$.
+
+(v) By (iii) and reduction to centred systems every profile has $\Pi_H\le F+(\E v(\pi_0)-\E v(\pi_H))/H$, so $\Pi\le F$. Concatenation of the systems in (iv), with $\Theta=1$ and $\varepsilon$ small, gives centred profiles with $\Pi\ge F-2\varepsilon$.
+\end{proof}
+
+\begin{lemma}[strong concavity]\label{st:lem:strong}
+Let $\pi^0,\pi^1\in\mathcal P$, let $\Delta$ be the modulus of the difference of their means and $S=1+\mathsf s(\pi^0)+\mathsf s(\pi^1)$. Then
+\[
+ 2v\bigl(\tfrac12(\pi^0+\pi^1)\bigr)-v(\pi^0)-v(\pi^1)\ \ge\ c\,\min\{\Delta,\Delta^2/S\}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathsf P_t\pi$ be the law of $\mu_t$ when $\mu_0\sim\pi$. First,
+\begin{equation}\label{st:eq:jdrift}
+ v(\mathsf P_t\pi)\ge v(\pi)-C\,(1+\mathsf s(\pi))\,t .
+\end{equation}
+In case (A) $\mathsf P_t\pi=e^{-\Lambda t}\pi+(1-e^{-\Lambda t})\pi''$ with a law $\pi''$ and the greatest exit rate $\Lambda$, and $v$ is concave and bounded. In case (B) $\mathsf P_t\pi$ is a mixture of translates of the law of $e^{-at}\mu_0$. By concavity and invariance $v(\mathsf P_t\pi)$ is at least the value at this law, which differs from a translate of $\pi$ by at most $(1-e^{-at})\mathsf s(\pi)$ in $\mathsf d$.
+
+Let $\Delta>0$ and let $\pi^1$ have the larger mean. The trader draws a label $\iota\in\{0,1\}$ with equal odds and her state from $\pi^\iota$. Let $\lambda_t$ be the public probability of $\iota=1$. She trades at the rate $\varrho/\lambda$ if $\iota=1$ and $-\varrho/(1-\lambda)$ if $\iota=0$, with a constant $\varrho\ge1$, until $\lambda$ reaches $0$ or $1$, at the time $\theta$. Then $d\lambda=\varrho\,dQ$, the order is centred, and its energy is $\E\int_0^\theta\varrho^2/(\lambda(1-\lambda))dt<\infty$, because the Green function of Brownian motion on $[0,1]$ vanishes linearly at the ends. The order does not depend on the state given the label, so $\pi_t=\mathsf P_t((1-\lambda_t)\pi^0+\lambda_t\pi^1)$, and $c_t=\varrho\,(\E^{\pi^1}\mu_t-\E^{\pi^0}\mu_t)$. This is at least $\varrho(\Delta-Ct)$ in case (A) and $\varrho e^{-at}\Delta\ge\varrho\Delta(1-at)$ in case (B). Here $\E\theta=1/(4\varrho^2)$ and $\E\theta^2\le C/\varrho^4$, and $\lambda_\theta$ is $0$ or $1$ with equal odds. Lemma~\ref{st:lem:value}(iii) at $\theta\wedge \Theta$, $\Theta\to\infty$, and \eqref{st:eq:jdrift} give
+\[
+ v\bigl(\tfrac12(\pi^0+\pi^1)\bigr)\ \ge\ \tfrac12\bigl(v(\pi^0)+v(\pi^1)\bigr)+\frac\Delta{4\varrho}-\frac{C S}{\varrho^2}-\frac{C(1+\Delta)}{\varrho^3}.
+\]
+Take $\varrho=K(1+S/\Delta)$ with a large constant $K$, and use $S\ge1$. If $\Delta\le S$, then $\varrho\le2KS/\Delta$, the gain is at least $\Delta^2/(8KS)$, and the losses are at most $C\Delta^2/(K^2S)$, with $\Delta^3/S^3\le\Delta^2/S$ and $\Delta^4/S^3\le\Delta^2/S$. If $\Delta>S$, then $K\le\varrho\le2K$, the gain is at least $\Delta/(8K)$, and the losses are at most $C\Delta/K^2$. A large $K$ gives the claim.
+\end{proof}
+
+This is the step that replaces the explicit solution. If $v$ were affine between two beliefs with different prices, the trader could move the belief back and forth between them as fast as she likes and earn without bound.
+
+\begin{corollary}[one price process]\label{st:cor:same}
+Two coupled centred systems that start from the same belief and attain equality in Lemma~\ref{st:lem:value}(iii) for all $t$ have the same price at almost every time.
+\end{corollary}
+\begin{proof}
+Let $D_t=2v(\frac12(\pi_t+\pi_t'))-v(\pi_t)-v(\pi_t')\ge0$. By mixing and (iii) $\E D_t\le D_0=0$. Use Lemma~\ref{st:lem:strong}.
+\end{proof}
+
+The proofs of Lemmas~\ref{st:lem:value} and~\ref{st:lem:strong} in case (B), and the corollary, use of the news only that it is a martingale L\'evy process with moments. So they hold for $a>0$ also with a Gaussian part and jumps of both signs. The next step is where the restriction in (B) enters.
+
+\subsection{Beliefs merge}
+
+Consider coupled centred systems with beliefs $\pi,\pi'$, and let $D$ be as in the last proof. For $\Theta>0$ let
+\[
+ \epsilon_s=v(\pi_s)+F\Theta-\E\Bigl[\int_s^{s+\Theta}c\,du+v(\pi_{s+\Theta})\Bigm|\mathcal F_s\Bigr]\ge0
+\]
+be the loss of the first system on $[s,s+\Theta]$, and $\epsilon'_s$ that of the second. On a shorter interval that starts at $s$ the loss is not larger. So
+\begin{equation}\label{st:eq:jD}
+ \E[D_{s+u}\mid\mathcal F_s]\le D_s+\epsilon_s+\epsilon_s'\qquad(0\le u\le \Theta).
+\end{equation}
+In case (B) let $\mathsf m(\pi)=\int e^{\alpha'(y-l)^\beta}\pi(dy)$ for a fixed $\alpha'<\alpha$; in case (A) let $\mathsf m=1$.
+
+\begin{lemma}[both prices can be driven to the bottom]\label{st:lem:merge}
+For all $\omega>0$ and $m_0$ there are $\Theta$, $q>0$ and $\epsilon_0>0$ such that, on the event that $\epsilon_s+\epsilon'_s\le\epsilon_0$ and $\mathsf m(\pi_s)+\mathsf m(\pi_s')\le m_0$,
+\[
+ \int_0^{\Theta}\Pp(D_{s+u}\le\omega\mid\mathcal F_s)\,du\ \ge\ q .
+\]
+\end{lemma}
+\begin{proof}
+Condition on $\mathcal F_s$ and write $s=0$. Let $0<\eta<1$. Constants $C$ now may depend on $m_0$, but not on $\eta$.
+
+\emph{A test strategy.} Let $\Theta=\Theta_0+1$ and let $x^\dagger$ be silent on $[0,\Theta_0]$. If $\mu_{\Theta_0}-l\le\eta$, it sells at the rate $M$ from $\Theta_0$ until the first switch or jump of $\mu$, or until $\Theta$; otherwise it stays silent. Let $\varpi$ be the probability that $\mu_{\Theta_0}-l\le\eta$. While $x^\dagger$ sells, $\mu-l\le\eta$. In case (A) take $\Theta_0=1$; then $\varpi\ge1/C$. In case (B) $\mu_0-l\le C$ with probability at least $\frac12$, and with $\Theta_0=a^{-1}\ln(C/\eta)$ we get $\varpi\ge\frac12e^{-R\Theta_0}\ge\eta^{C}/C$. In both cases, given that it starts to sell, it still sells at each $t\le \Theta$ with a probability at least $1/C$, and the switch or jump is independent of the noise.
+
+Let $\mathsf R$ be the law under which the flow is a Brownian motion independent of $\mu$, let $\mathsf R^M$ be the law of the flow with drift $-M$ on $[\Theta_0,\Theta]$, and let $\mathsf f_t$ and $\mathsf f^M_t$ be the densities on $\mathcal F^Q_t$ of the law of the flow under $x^\dagger$ and of $\mathsf R^M$ with respect to $\mathsf R$. Then $\E^{\mathsf R}\mathsf f_t^2\le e^{M^2}$, $\E^{\mathsf R}(\mathsf f^M_t)^2\le e^{M^2}$ and so $\E^{\mathsf R^M}\mathsf f_t\le e^{M^2}$.
+
+\emph{The price in the first system.} First let the public see only the flow after time $0$. The trader follows her system with probability $1-\kappa$ and $x^\dagger$ with probability $\kappa$, by a private draw. This profile need not be centred. Let $\pi^\kappa$ and $p^\kappa$ be its belief and price. By Bayes' rule
+\[
+ \pi^\kappa_t=\frac{(1-\kappa)\pi_t+\kappa \mathsf f_t\pi^\dagger_t}{1-\kappa+\kappa \mathsf f_t},
+\]
+where $\pi^\dagger$ is the belief that belongs to $x^\dagger$. As $v$ is concave, the mean of $v(\pi^\kappa_\Theta)$ is at least $(1-\kappa)\E v(\pi_\Theta)+\kappa\,\E^\dagger v(\pi^\dagger_\Theta)$. In the part of the profile that follows the system the flow is a Brownian motion and the order is centred, so $p^\kappa$, a square integrable functional of the flow, has mean zero against it, and the revenue is $(1-\kappa)(v(\pi_0)+F\Theta-\E v(\pi_\Theta)-\epsilon_*)$, where the loss $\epsilon_*$ of the system is at most $\epsilon_0$. By Lemma~\ref{st:lem:value}(iii), applied to the whole profile, and because $v$ is bounded from below,
+\[
+ \kappa\,\E^\dagger\int_0^{\Theta}x^\dagger(\mu-p^\kappa)\,dt\ \le\ \kappa\bigl(v(\pi_0)+F\Theta-\inf v\bigr)+\epsilon_0\ \le\ \kappa C\Theta+\epsilon_0 .
+\]
+The left side is at least $\kappa\varpi M\bigl(C^{-1}\E^{\mathsf R^M}\int_{\Theta_0}^{\Theta}(p^\kappa-l)dt-\eta\bigr)$, since $p^\kappa\ge l$. Hence
+\[
+ \E^{\mathsf R^M}\int_{\Theta_0}^{\Theta}(p^\kappa_t-l)\,dt\ \le\ C\Bigl(\eta+\frac{\Theta+\epsilon_0/\kappa}{\varpi M}\Bigr).
+\]
+By the formula for $\pi^\kappa$ and $\pi^\dagger\ge l$, $p-l\le(1+\frac{\kappa}{1-\kappa}\mathsf f_t)(p^\kappa-l)$. Choose $M=\Theta/(\varpi\eta)$, which is at most $C\eta^{-C}$, then $K_0=Ce^{M^2}$ so that $\mathsf R^M(\mathsf f_t>K_0)\le\frac1{100}$ for each $t$, then $\kappa=1/(2K_0)$ and $\epsilon_0=\kappa$. Then
+\begin{equation}\label{st:eq:jbottom}
+ \E^{\mathsf R^M}\int_{\Theta_0}^{\Theta}(p_t-l)\mathbf 1\{\mathsf f_t\le K_0\}\,dt\ \le\ C\eta .
+\end{equation}
+If the public sees more than the flow, replace $\pi_t$ by its mean $\hat\pi_t$ given $\mathcal F_0$ and the flow up to $t$. The loss does not grow, because $\E v(\hat\pi_\Theta)\ge\E v(\pi_\Theta)$. So \eqref{st:eq:jbottom} holds for the mean of $\hat\pi_t$, and then for $p_t$ if $\mathsf R^M$ is read as the law of the system changed by the density $\mathsf f^M$, a functional of the flow. The same holds for the second system. Its $\varpi$ and $\mathsf f_t$ may differ; let $\varpi$ in the choice of $M$ be the common lower bound, so that $M$, $K_0$ and $\mathsf R^M$ are the same, and leave out the paths where either density exceeds $K_0$.
+
+\emph{Small $D$.} Let $\bar\pi=\frac12(\pi+\pi')$. By \eqref{st:eq:jbottom} and Markov's inequality there is a set of $(t,\text{path})$ in $[\Theta_0,\Theta]$ of $dt\otimes\mathsf R^M$ measure at least $\frac12$ on which $\bar\pi_t$ has mean at most $l+C\eta$. In case (A) the mass of $\bar\pi_t$ off $\mu_1$ is then at most $C\eta$, and Lemma~\ref{st:lem:value}(i) gives $D_t\le C\sqrt\eta$. In case (B) let $Y\ge0$ have the law of $\mu-l$ under $\bar\pi_t$, so $\E Y\le C\eta$. For $K\ge1$
+\[
+ \E^{\mathsf R^M}\int(y-l)^2\mathbf 1\{y-l>K\}\,\bar\pi_t(dy)\ \le\ e^{M^2/2}\Bigl(\E(\mu_t-l)^4\mathbf 1\{\mu_t-l>K\}\Bigr)^{1/2}\ \le\ Ce^{M^2/2-cK^\beta},
+\]
+where the fourth moment is the average for the two systems, and we used $(\sum z_i)^\beta\le\sum z_i^\beta$, which bounds $\E e^{\alpha'(\mu_t-l)^\beta}$ by a constant uniformly in $t$. With $K=CM^{2/\beta}$, a power of $1/\eta$, this is at most $\eta$. So on a subset of measure at least $\frac14$, $\E Y^2\le K\,\E Y+C\eta\le\eta^{-C}$. For $\mathsf N\sim N(0,1)$ and any coupling
+\[
+ \E[Y\mathsf N]\le n\,\E Y+(\E Y^2)^{1/2}\bigl(\E\mathsf N^2\mathbf 1\{\mathsf N>n\}\bigr)^{1/2}\le Cn\eta+\eta^{-C}(1+n)e^{-n^2/4},
+\]
+which is at most $C\eta\sqrt{\ln(1/\eta)}$ for $n=C\sqrt{\ln(1/\eta)}$ and small $\eta$. By Lemma~\ref{st:lem:value}(i) $D_t\le2(v(\bar\pi_t)-v(\delta))\le C\eta\sqrt{\ln(1/\eta)}$.
+
+So for small $\eta$ $D_t\le\omega$ on a set of $dt\otimes\mathsf R^M$ measure at least $\frac14$. By the Cauchy--Schwarz inequality its measure under $dt\otimes\Pp$ is at least $\frac1{16}e^{-M^2}=:q$.
+\end{proof}
+
+\begin{proposition}\label{st:prop:merge}
+For all $\varepsilon>0$ and $m_0$ there are $\gamma>0$ and $H_0$ such that any two profiles with $\E\mathsf m(\pi_0)\le m_0$ and surpluses $\Pi_H\ge\mathfrak F-\gamma$ for some $H\ge H_0$ have errors with $|V_H-V'_H|\le\varepsilon$. Here $\Pi_H$ may include a charge.
+\end{proposition}
+\begin{proof}
+Leave out the charge and pass to coupled centred systems. This does not change the two laws of the belief. All moments of $\mu_t$ and of $\mathsf m(\pi_t)$ in the mean are bounded in $t$; in particular $\E D_t^2\le C$, by $D\le C(1+\mathsf s(\pi)+\mathsf s(\pi')+|p-p'|)$. Let $\langle\cdot\rangle$ be the mean of expectations over $s\in[0,H]$. Let $\omega>0$, $m_1$ and $\Theta,q,\epsilon_0$ be given, with $\Theta,q,\epsilon_0$ from Lemma~\ref{st:lem:merge} for $m_1$. By telescoping, $\langle\epsilon_s\rangle+\langle\epsilon'_s\rangle\le2\gamma \Theta+C(\Theta)/H$; to have $\epsilon_s$ defined near $H$ continue the systems beyond $H$ almost optimally.
+
+Let $0\le u\le \Theta$ and $g_s=\E[D_{s+u}\mid\mathcal F_s]-D_s$. By \eqref{st:eq:jD} $|g|\le2(\epsilon+\epsilon')-g$, and $\langle g\rangle=O(\Theta/H)$, so $\langle|g|\rangle\to0$ as $\gamma\to0$, $H\to\infty$. Now
+\[
+ \langle(D_{s+u}-D_s)^2\rangle=\langle D_{s+u}^2-D_s^2\rangle-2\langle D_sg_s\rangle\le\frac{C(\Theta)}H+2K\langle|g|\rangle+2\langle D_s|g_s|\mathbf 1\{D_s>K\}\rangle .
+\]
+$D$ has bounded moments of order four, so the last term is at most $C/K$ for every $K$. Hence $\langle(D_{s+u}-D_s)^2\rangle\to0$ uniformly in $u\le \Theta$. By Lemma~\ref{st:lem:merge}, on the event stated there, the integral over $u$ of the conditional mean of $(D_{s+u}-D_s)^2$ is at least $q((D_s-\omega)^+)^2$. The complement of the event has $\langle\cdot\rangle$-measure at most $C/m_1+(\langle\epsilon\rangle+\langle\epsilon'\rangle)/\epsilon_0$. So the upper limit of $\langle D_s\rangle$, as $\gamma\to0$ and $H\to\infty$, is at most $\omega+Cm_1^{-1/2}$, for all $\omega$ and $m_1$. It is zero.
+
+By Lemma~\ref{st:lem:strong} $\min\{\Delta,\Delta^2/S\}\to0$ in $\langle\cdot\rangle$-mean, where $\Delta=|p-p'|$. As $S$ and $\Delta$ have bounded fourth moments, $\langle\Delta^2\rangle\to0$, and $\langle p^2\rangle-\langle p'^2\rangle\to0$. Since $V_H=\langle\mu^2\rangle-\langle p^2\rangle$ and the influence of the start on $\langle\mu^2\rangle$ is $O(1/H)$, the claim follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:onelimit}]
+Let $\mathcal V(\gamma,H)$ be the set of the errors $V_H$ of all profiles, with a given bound $m_0$ on the start, for which $\Pi_H\ge\mathfrak F-\gamma$. It is not empty, and by Proposition~\ref{st:prop:merge} its diameter tends to zero as $\gamma\to0$, $H\to\infty$. One profile with $\Pi\ge\mathfrak F-\gamma$ has $\Pi_H\ge\mathfrak F-2\gamma$ for all large $H$. So for large $H$ and $H'$ the sets at $H$ and $H'$ can be compared through the errors of one near-optimal profile whose date is made uniform: replace the start of this profile by a start at a date that is uniform on $[0,H'']$, $H''\gg H$, announced to the public. Its surplus over $[0,H]$ and over $[0,H']$ is then at least $\mathfrak F-3\gamma$, and its mean errors over $[0,H]$ and $[0,H']$ differ by $O((H+H')/H'')$. So the sets converge to one number $V(0+)$. This gives the statement about sequences, since $\Pi^{(n)}=\liminf_H\Pi_H^{(n)}\to\mathfrak F$.
+
+\emph{Equilibria.} By Lemma~\ref{st:lem:guarantee} the surplus of equilibria with $\vk_n\to0$ tends to $\mathfrak F$. In case (A) there is no news of a block. There the proof of Theorem~5.228 in \Found, Part~5, shows that repeating a nearly best hidden order with a bounded rate in blocks, from a private start, earns at least $\mathfrak F-C/\Theta-\vk K$ against every real-valued price rule.
+
+\emph{Positivity.} In case (A) $V(0+)>0$ by \Found, Part~5, Theorem~5.228. In case (B) use \eqref{st:eq:above} with $s_c=0$: since $\mathfrak F>0$ and $r_J(\tau)=o(\sqrt\tau)$, $V$ is bounded from below along sequences with $\Pi\to\mathfrak F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:robust}]
+By Theorem~\ref{st:thm:interval}(i) the numbers $V_\pm$ do not depend on the start. So let $\mu_0=-R\,\E X/a$, the least value of the fundamental in case (B). Let $\mu=\mu^1+\mu^2$ be the parts that come from $\Xi^1$ (with the start) and from $\Xi^2$, and let $\mathfrak F$ and $\mathfrak F^1$ be the best surpluses for $\Xi$ and $\Xi^1$. A trader with the news $\Xi$ can use a strategy for $\Xi^1$ and ignore $\Xi^2$, which is then independent of her order. So $\mathfrak F\ge\mathfrak F^1$.
+
+Let a centred system for $\Xi$ be given, with $\Pi_H\ge\mathfrak F-\gamma$. Read it as a system for the fundamental $\mu^1$ alone, in which the trader draws $\Xi^2$ privately. The flow, the order and the public information are the same. The surplus is
+\[
+ \frac1H\E\int_0^Hx_t\mu^1_tdt=\Pi_H-\frac1H\E\int_0^Hx_t\mu^2_tdt\ \ge\ \Pi_H-\varepsilon-\frac CH\ \ge\ \mathfrak F^1-\gamma-\varepsilon-\frac CH,
+\]
+since by the argument of Lemma~\ref{st:lem:budget} for the fundamental $\mu^2$ the revenue from it is at most $\varepsilon$ per unit of time. By Proposition~\ref{st:prop:merge} the error $V^1_H$ of the public about $\mu^1$ is then within $\omega_1(\gamma+\varepsilon)$ of $V^1(0+)$ for large $H$, with a function $\omega_1$ that tends to zero at zero. The two errors $\mu-\E[\mu\mid\mathcal F_t]$ and $\mu^1-\E[\mu^1\mid\mathcal F_t]$ differ by $\mu^2-\E[\mu^2\mid\mathcal F_t]$, so $|\sqrt{V_H}-\sqrt{V^1_H}|\le\varepsilon/\sqrt{2a}+C/\sqrt H$. Let $\gamma\to0$ and use Theorem~\ref{st:thm:interval}(ii),(iii).
+\end{proof}
+
+\subsection{Counting jumps next to other news}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:count}]
+Take $\sz=1$. Divide time into cells of length $\delta$, and let $\mathsf C$ be the numbers of jumps of $J$ of each size in the cells. At the end $t$ of a cell $\mu_t=\mu^0_t+m_t+D_t$, where $\mu^0$ is the part that comes from $\mu_0$ and $\Xi^0$, $m_t$ is the conditional mean given $\mathsf C$ of the part that comes from $J$, and $D_t$ is the rest. Here $m$ and $D$ start from zero. As in the proof of \Found, Part~6, Theorem~6.12 and Proposition~6.15, given $\mathsf C$ the ages in a cell are independent and uniform, and $D_t$ is a sum over cells of centred variables that are independent given $\mathsf C$, with the variance $R\delta \varsigma^2v_\delta$ in the last cell.
+
+For $r$ in the cell that ends at $t$ let $y_r=x_r-\E[x_r\mid\mathcal F^Q_r]$ and split it,
+\[
+ y_r=y^{\mathsf C}_r+y''_r,\qquad y^{\mathsf C}_r=\E[y_r\mid\mathcal F^Q_r,\mathsf C].
+\]
+News after $r$ has mean zero and is independent of $y_r$, so $\E[x_re_r]=e^{a(t-r)}\E[y_r\mu_t]=e^{a(t-r)}\bigl(\E[y^{\mathsf C}_r\mu_t]+\E[y''_r\mu_t]\bigr)$.
+
+\emph{The part $y^{\mathsf C}$.} It has mean zero given $\mathcal F^Q_r$. So its term is $\E[y^{\mathsf C}_rz_r]$ with $z_r=e^{a(t-r)}(\mu_t-\E[\mu_t\mid\mathcal F^Q_r])$, which is $e_r$ plus news after $r$. This news is orthogonal to $e_r$ and has the variance $\Sigma(e^{2a(t-r)}-1)/(2a)$, with mean $n_\delta$ over the cell. So $\E z_r^2$ is on average $V_H+n_\delta$ over $[0,H]$. By (N1) the noise is a Brownian motion also given $\mathsf C$, and by Duncan's identity $\frac12\E\int_0^H(y^{\mathsf C})^2dr\le I(\mathsf C;Q_{[0,H]})\le(H/\delta+1)\bar{\mathsf h}_\delta$. The Cauchy--Schwarz inequality gives the second term of \eqref{st:eq:count}.
+
+\emph{The part $y''$.} Let $\mathcal H_r=\mathcal F^Q_r\vee\sigma(\mathsf C)$. Then $y''_r=x_r-\E[x_r\mid\mathcal H_r]$ has mean zero given $\mathcal H_r$, so $m_t$ drops out and $\E[y''_r\mu_t]=\E[y''_r(\mu^0_t+D_t)]$. The noise is a Brownian motion for $\mathcal G\vee\sigma(\mathsf C)$, and $I^{\mathsf C}=Q-\int\E[x\mid\mathcal H]dr$ is an $\mathcal H$-Brownian motion with $dI^{\mathsf C}=y''dr+dZ$. The sums of the news of $\Xi^0$ and of the variables in $D$, each weighted with $e^{at}$ at its time, define a martingale $\mathsf K$ of $\mathcal G\vee\sigma(\mathsf C)$, orthogonal to $Z$: given $\mathsf C$, the news of $\Xi^0$ and the times of the jumps are independent of each other and of the noise. For $r$ in the cell that ends at $t$, $e^{at}\E[y''_r(\mu_t^0+D_t)]=\E[y''_r\mathsf K_r]$. Let $\int\vartheta\,dI^{\mathsf C}$ be the projection of $\mathsf K$ on the stochastic integrals with respect to $I^{\mathsf C}$. Then $\vartheta_r=\E[y''_r\mathsf K_r\mid\mathcal H_r]$, and $\int_0^{\Theta}\E\vartheta^2dr\le\E\mathsf K_{\Theta}^2$, which is at most $\E\mu_0^2+\Sigma_0\int_0^{\Theta}e^{2ar}dr+\sum e^{2at}R\delta \varsigma^2v_\delta$, the sum over the cells that began before $\Theta$. As $e^{-2ar}$ decreases, partial integration shows that the long-run mean of $e^{-2ar}\E\vartheta_r^2$ is at most $\Sigma_0+e^{2a\delta}R\varsigma^2v_\delta$. The term is $\E[e^{-ar}\vartheta_r]$, and the Cauchy--Schwarz inequality gives the first term of \eqref{st:eq:count}. Let $H\to\infty$ along a sequence with $V_H\to V$.
+\end{proof}
+
+\subsection{Rare jumps}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:rare}]
+Take $a=j=1$ by the choice of units, so that $V_0=R/2$. Put $\mathsf L=\ln(1/R)$. The symbol $o(1)$ refers to $R\to0$.
+
+\emph{A strategy.} Let $\varepsilon\in(0,\frac14)$, $\Theta\ge1$ and $A=2\sqrt{(1-2\varepsilon)\mathsf L}$. Consider a block $[0,\Theta]$ and the first jump in it, at the time $s$ if there is one. Under the law $\mathsf R$, for which $Q$ is a Brownian motion independent of the news, let $M^s=1$ on $[0,s]$ and
+\[
+ dM^s_t=M^s_tAe^{-(t-s)}\mathbf 1\{t<\theta_s\}\,dQ_t\quad(t\ge s),\qquad\theta_s=\inf\{t:M^s_t\ge R^{-(1-\varepsilon)}\}.
+\]
+Write $dM^s=n^s\,dQ$. Define processes $\Lambda^\varnothing$, for the case that no jump has come up to now, and $\Lambda^s$ by
+\[
+ \Lambda^\varnothing_t=1+\int_0^tn^\varnothing dQ,\quad n^\varnothing_t=-(1-\varepsilon)e^{Rt}\int_0^tRe^{-Rs}n^s_t\,ds,\qquad\Lambda^s_t=\Lambda^\varnothing_s+(1-\varepsilon)(M^s_t-1).
+\]
+Let $\Lambda_t$ be the one that belongs to the state of the news at $t$, and $n_t$ its integrand. $\Lambda$ is continuous, and $\E^{\mathsf R}[n_t\mid\mathcal F^Q_t]=0$. With $\mathcal M_t=\int_0^tRe^{-Rs}(M^s_t-1)ds$ partial integration gives $\Lambda^\varnothing_t-1=-(1-\varepsilon)\bigl(e^{Rt}\mathcal M_t-\int_0^tRe^{Ru}\mathcal M_u\,du\bigr)$, and $-R\Theta\le\mathcal M\le R\Theta\,R^{-(1-\varepsilon)}=\Theta R^\varepsilon$. So $|\Lambda^\varnothing-1|\le C\Theta R^\varepsilon\le\varepsilon/2$ for small $R$, and $\Lambda^s\ge\varepsilon/2$. The rate $x=n/\Lambda$ is bounded, because $M^s/\Lambda^s\le C/\varepsilon$ and $|n^\varnothing|\le CA\Theta R^{\varepsilon}$. So $x$ is a centred strategy with density $\Lambda$, by Girsanov's theorem.
+
+\emph{Its revenue.} It is $\E^{\mathsf R}\int_0^{\Theta}n_t\mu_tdt$. Parts of $\mu_t$ that are not random or independent of $n$ contribute nothing, as $\E^{\mathsf R}n_t=0$. Given a first jump at $s$, the later jumps are independent of $n^s$, and they contribute a nonnegative amount because $n^s\ge0$; if there is no jump up to $t$, nothing else is left. So the revenue is at least
+\[
+ (1-\varepsilon)\int_0^{\Theta}Re^{-Rs}\,\E^{\mathsf R}\int_s^{\Theta}M^s_tAe^{-2(t-s)}\mathbf 1\{t<\theta_s\}\,dt\,ds .
+\]
+Under the law with density $M^s$ the flow has the drift $Ae^{-(t-s)}$ up to $\theta_s$, and $\ln M^s$ is up to $\theta_s$ at most $\frac14A^2$ plus a Gaussian martingale with a total variance of at most $\frac12A^2$. As $\frac14A^2=(1-2\varepsilon)\mathsf L$, the bound $(1-\varepsilon)\mathsf L$ is reached with a probability $o(1)$. So the double integral is at least $(1-o(1))R\,\frac A2(\Theta-C)$. Per unit of time the revenue is at least $(1-\varepsilon)(1-C/\Theta-o(1))R\sqrt{(1-2\varepsilon)\mathsf L}$. The volume is $\E^{\mathsf R}\int|n|dt\le2\int_0^{\Theta}RA\,ds$, that is $2RA$ per unit of time, so the charge takes at most $4\vk R\sqrt{\mathsf L}$. In every block apply the strategy to the news of the block. The order is bounded. So by Lemma~\ref{st:lem:guarantee}(i) an equilibrium earns at least as much, and by the definition of $\mathfrak F$ so does the best hidden order if $\vk=0$. With $\varepsilon\to0$ and $\Theta\to\infty$ after $R\to0$,
+\begin{equation}\label{st:eq:rarelow}
+ \Pi\ \ge\ (1-o(1)-4\vk)\,R\sqrt{\mathsf L}.
+\end{equation}
+
+\emph{The bound from above.} Let $\delta\in(0,1)$ be fixed and let $\delta'\le\sqrt R$ be the largest number of the form $\delta/i$. Let $\mathsf C$ and $\mathsf C'$ be the counts in the cells of length $\delta$ and $\delta'$. In the last proof split $y=y^{\mathsf C}+(y^{\mathsf C'}-y^{\mathsf C})+(y-y^{\mathsf C'})$ and use for $t$ the end of the coarse cell. The first and the last part are treated as there. In the last part the uncertain variables are the ages in the fine cells, so its revenue is at most $e^{\delta}\sqrt{Rv_{\delta'}}\le CR$. In the first part $\sqrt{2\mathsf h(R\delta)/\delta}=(1+o(1))\sqrt{2R\mathsf L}$. The middle part has mean zero given $\mathcal F^Q_r$ and $\mathsf C$, so it earns $e^{t-r}\E[(y^{\mathsf C'}_r-y^{\mathsf C}_r)D_t]$ with $\E D_t^2\le CR\delta^2$, and $\E(y^{\mathsf C'}_r)^2$ is on average at most $2\mathsf h(R\delta')/\delta'\le CR\mathsf L$. Together, for every profile in which the public sees only the flow,
+\[
+ \Pi\ \le\ (1+o(1))\sqrt{2R\mathsf L}\,\sqrt{V+CR\delta}+C\delta R\sqrt{\mathsf L}+CR .
+\]
+With $V\le R/2$ and $\delta\to0$ after $R\to0$ this gives $\mathfrak F\le(1+o(1))R\sqrt{\mathsf L}$, and with \eqref{st:eq:rarelow} the first limit. For an equilibrium, if there is one, insert \eqref{st:eq:rarelow}. For $\delta$ and $\vk$ small and then $R$ small, $\sqrt{2(V+CR\delta)/R}\ge1-o(1)-4\vk-C\delta$, so $V\ge(1-\varepsilon)R/2$. The limit $V(0+)$ does not need an equilibrium. Take hidden orders without a charge whose surplus tends to $\mathfrak F$, and let the public see only the flow, which does not change their surplus. By \eqref{st:eq:rarelow} with $\vk=0$, $\mathfrak F\ge(1-o(1))R\sqrt{\mathsf L}$, and the same inequality gives $V(0+)\ge(1-\varepsilon)R/2$ for small $R$. Also $V(0+)\le V_0$, since the long-run mean of $\E e^2$ is at most that of the variance of the value.
+\end{proof}

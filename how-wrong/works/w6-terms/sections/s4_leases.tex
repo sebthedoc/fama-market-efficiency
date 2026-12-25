@@ -1,0 +1,329 @@
+\section{Leases of any length}\label{tt:sec:leases}
+
+\Idea
+Real capacity is not rented for ever. A credit line runs for a year, a contract with a trader for a month, a borrowed share for a day. Does the length matter?
+
+One rule covers all lengths, as long as those who sign do not choose the moment by what they know of the value:
+\begin{quote}
+A lease that somebody signs meets, over its own life, a mean squared error of exactly $2k$. No lease that could be signed would meet more.
+\end{quote}
+So the length of the lease decides \emph{which average} of the error is fixed. That sounds like a detail, and for a steady market it is one. It is not when the market has a beginning, or news of a special kind. Two things then change. The path of the error changes: those who sign on the first day come for the rich early gains and stay when there is little left to earn, so the price ends better than hire for each moment could keep it. And, above all, what the noise traders pay changes. Under a long lease they pay for as long as the learning takes. Under a contract for each moment a crowd can teach the public in an instant, and an instant of teaching costs them almost nothing.
+
+There is a catch in the shortest contract of all. If somebody can hire any amount for a moment, on the strength of the public record alone, she can write what she knows into the record by a short burst of orders and hire on the strength of that. So `by the record' turns into `by what she knows', and the market of small traders loses its footing.
+
+\Example
+A firm is worth something that is settled now and will be shown at the end of the year. The public is wrong by 10 per cent, as a typical size, and the rent is such that an error of $4.5$ per cent just pays it ($2k=0.2\,S_0$). The numbers are invented. Small traders who know the value rent their capacity in one of two ways.
+\begin{center}\small
+\begin{tabular}{@{}L{5.6cm}ccc@{}}\toprule
+ & \multicolumn{2}{c}{Typical error, per cent} & What the noise\\
+Terms & over the year & at the end & traders pay\\ \midrule
+Lease for the whole year & 4.5 & 2.6 & 0.73\\
+Hired for each moment, by the record (limit) & 4.5 & 4.5 & nearly 0\\ \bottomrule
+\end{tabular}
+\end{center}
+The second line is the limit as the most that one may hire grows: the error is then 4.5 almost from the first moment on. The payment is in units of $\sz\sqrt{S_0H}$, the most that they could ever pay. The mean error is the same in both markets, and it is the squared error that is averaged. The long lease ends with the better price and costs the noise traders almost three quarters of the most that they could ever pay. If instead the value can only be high or low, with equal chances, the lease for the year ends at $1.2$ per cent and costs $0.52$.
+
+\Statement
+The rule of the idea is Proposition~\ref{rd:prop:lease}. The first line of the example is Theorem~\ref{ch:thm:lease}(iv), with part (ii) for two values, and the second line is Theorem~\ref{ch:thm:fact}. The catch in the shortest contract is Theorem~\ref{rd:thm:band}.
+
+Traders are small and know the value, orders cost $x^2/(2T)$, and the market runs over $[0,H]$ unless we say that it goes on for good. A \emph{lease} of the length $\ell$ costs $k\ell$ and gives one unit of capacity for $[t,t+\ell]$. Those who sign at $t$ know the public record $\mathcal F_t$, but do not choose by what they know of the value: they cannot tell the lender, or they sign before they look. The best order per unit is $y=e$, so the lease is worth
+\begin{equation}\label{ch:eq:rule}
+ \frac12\,\E\Bigl[\int_t^{t+\ell}v_s\,ds\Bigm|\mathcal F_t\Bigr]-k\ell .
+\end{equation}
+\emph{Free entry} means that this is never positive, and zero whenever leases are signed. With the total capacity $\cT_t$ in use the flow has $X=\cT e$, and the noise traders lose $\E\int\cT v\,dt$, half of which is spent on trading.
+
+\emph{Any length, any news.}
+\begin{proposition}[leases of any length]\label{rd:prop:lease}
+Let small traders sign leases of the length $\ell$ at any dates in $[0,H-\ell]$, with free entry, for any news of finite variance. If any lease is signed,
+\[
+ \frac{\E\int_0^H\cT v\,dt}{\E\int_0^H\cT\,dt}=2k ,
+\]
+and the noise traders pay $2k\,\E\int_0^H\cT\,dt$. And for $n=1,2,\dots$ with $t+n\ell\le H$
+\[
+ \frac1{n\ell}\int_t^{t+n\ell}S_s\,ds\le2k .
+\]
+\end{proposition}
+So leases never leave more than $2k$ over any whole number of their lengths. They leave less, on average over time, exactly when capacity is in use mostly while the error is above its average. For steady normal news with $4ak<\Sigma$ there is for each $\ell$ an equilibrium with the error at $2k$ throughout, if it starts there and $H$ is a multiple of $\ell$ or infinite: all sign at the date $0$ and renew together. Whether waves of leases die out after another start is not settled \open.
+
+\emph{A lease for the whole horizon.} For $s\ge0$ let $I_H(s)$ be the information between $\mu$ and $Y$ on $[0,H]$, with $dY=s\mu\,dt+dZ$.
+\begin{theorem}[a lease for the horizon]\label{ch:thm:lease}
+Let the news have any law with $\E\int_0^H\mu^2dt<\infty$, and let $\frac1H\int_0^H\Var \mu_t\,dt>2k$.
+\begin{enumerate}[label=(\roman*)]
+\item There is exactly one equilibrium, with constant capacity $\cT=\sz s$ and the mean error $2k$. Here $s$ is the only positive root of
+\begin{equation}\label{ch:eq:told}
+ I_H(s)=k\,s^2H .
+\end{equation}
+The noise traders pay $2k\cT H=2\sz\sqrt{kH\,I_H(s)}$ in total. This is the least bill, for rent and trading, with which $I_H(s)$ nats can be told by a constant capacity at the rent $k$.
+\item \emph{One fact.} Let $\mu$ not change, let $I(\Gamma)$ be the information between $\mu$ and $\sqrt\Gamma\mu+N(0,1)$, and $M(\Gamma)$ the mean variance that remains. Then $\Gamma=s^2H$ is the positive root of $I(\Gamma)=k\Gamma$. It depends on the law of $\mu$ and on $k$ only. The end error $M(\Gamma)$ is less than $2k$ and does not depend on $H$ or $\sz$. The payment is $2\sz\sqrt{kH\,I(\Gamma)}$.
+\item For every fact the payment is at most $q\,\sz\sqrt{S_0H}$ with $q=\max_{z>0}\frac{\ln(1+z)}{\sqrt z}=0.8047\ldots$, and it tends to $0$ as $k\to0$.
+\item \emph{A normal fact.} With $z=S_0\Gamma$: $\ \dfrac{\ln(1+z)}z=\dfrac{2k}{S_0}$, $\ S_t=\dfrac{S_0}{1+zt/H}$, and the payment is $\sz\sqrt{S_0H}\,\dfrac{\ln(1+z)}{\sqrt z}$. As $k\to0$ the end error is $(1+o(1))\,2k/\ln\frac{S_0}{2k}$.
+\item \emph{Normal news}, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with a normal $\mu_0$: with $\rho=\sqrt{a^2+s^2\Sigma}$ the equation for $s$ is
+\begin{equation}\label{ch:eq:both}
+ 2k\,s^2=\frac1H\ln\Bigl(\cosh\rho H+\frac{a+s^2S_0}\rho\sinh\rho H\Bigr)-a .
+\end{equation}
+For $H\to\infty$ and $4ak<\Sigma$ it gives $s\to\sqrt{\Sigma-4ak}/(2k)$, the steady market.
+\end{enumerate}
+\end{theorem}
+Each unit of capacity needs a mean squared error of $2k$ to live. When the market opens on a fact the error is large, so more is rented than the end can feed: the early gains pay for the late losses.
+
+One would think that shorter leases cure this. They do not.
+\begin{proposition}[shorter leases for one fact]\label{ch:prop:short}
+Let there be one fact with $S_0>2k$, and leases of the length $\ell\le H$ that may be signed at any date in $[0,H-\ell]$, on dates fixed in advance (for a normal fact they may also depend on the record, if signings do not accumulate at the date $0$). In equilibrium all leases are signed at the start, and Theorem~\ref{ch:thm:lease}(ii) holds with $\ell$ in the place of $H$. The end error is $M(\Gamma)<2k$ for every length $\ell$, and the payment $2\sz\sqrt{k\ell\,I(\Gamma)}$ tends to $0$ with $\ell$.
+\end{proposition}
+So the limit of short leases is not the contract for each moment alone. A lease of any length, however short, lets the entrants of the first moment overshoot. Rent for each moment stops them at $2k$.
+
+\emph{Rent for each moment, by the public record.} Now let capacity be hired for each date alone. For $C\le\infty$ an \emph{equilibrium with the limit} $C$ has a capacity $0\le\cT\le C$ that depends on the record, with $\E\int_0^H\cT^2v\,dt<\infty$, $\cT=C$ where $v>2k$ and $\cT=0$ where $v<2k$. For $C=\infty$ this is $v\le2k$, with equality where $\cT>0$.
+
+\begin{lemma}[correction with full force is cheap]\label{ch:lem:burst}
+Let $D$ be the variance of the part of the price path that is a martingale, up to $H$. Let $\cT=C$ on a set $A$ of dates and states on which $v\ge2k$. Then
+\[
+ \E\int_A\cT v\,dt\le\frac{\sz^2D}{2kC},\qquad\E\int_Adt\le\frac{\sz^2D}{4k^2C^2}.
+\]
+If $\cT$ takes only the values $0$ and $C$, the noise traders pay exactly $2\sz^2I/C$, where $I$ is the information told up to $H$.
+\end{lemma}
+The noise pays for the time that the public takes to learn. Learning a given amount with a strong burst takes little time, and so it earns little.
+
+\begin{theorem}[one fact, by the date]\label{ch:thm:fact}
+Let $\mu$ be one fact with $S_0>2k$.
+\begin{enumerate}[label=(\roman*)]
+\item For $C=\infty$ there is no equilibrium.
+\item For $C<\infty$ there is this one: $\cT=C$ until the first date $\tau$ with $v=2k$, and nobody rents after it. As $C\to\infty$, $\tau\to0$ in the mean, the error after $\tau$ is $2k$, the payment is at most $\sz^2S_0/(2kC)$, and all net gains together vanish.
+\item The information told tends to that of the experiment $\gamma\mu+W_\gamma$, stopped when the remaining variance is $2k$. For two equally likely values $\pm1$ it is $\ln2-h_2\bigl(\frac{1+\sqrt{1-2k}}2\bigr)$, the least with which any record can leave the error $2k$; $h_2$ is the entropy of a yes or no question in nats.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[normal news, by the date]\label{ch:thm:gauss}
+Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $4ak<\Sigma$, $C=\infty$ and a normal $\mu_0$.
+\begin{enumerate}[label=(\roman*)]
+\item If $S_0\le2k$ there is exactly one equilibrium. Nobody rents until the date $t_0$ at which the error, growing by $S'=\Sigma-2aS$, reaches $2k$. From then on the error is $2k$, the capacity is $\sz\sqrt{\Sigma-4ak}/(2k)$, and the noise traders pay $\sz\sqrt{\Sigma-4ak}$ per unit of time.
+\item If $S_0>2k$ there is none. With the limit $C\to\infty$ the error falls to $2k$ at once, at a cost to the noise that tends to $0$, and then \textup{(i)} holds with $t_0=0$.
+\end{enumerate}
+\end{theorem}
+
+For part (iii) of the next theorem the record may also contain draws that \emph{react to the flow}: each draw is, given the record before it, independent of the news and of the noise that comes later. Formally, under a measure equivalent on $[0,H]$ the flow divided by $\sz$ is a Brownian motion for the record, and the news is independent of the record.
+
+\begin{theorem}[two values that switch, by the date]\label{ch:thm:two}
+Let $\mu=\pm1$ switch at the rate $a/2$ in each direction, $0<2k<1$, $r=\sqrt{1-2k}$, and let the public start from the chances $\frac12$.
+\begin{enumerate}[label=(\roman*)]
+\item In every equilibrium with the limit $C<\infty$ the noise traders pay at most $\sz^2(1+2aH)/(2kC)$ in total.
+\item Let capacity be hired with full force when the error has risen to $2k+\epsilon$, and until it is $2k$ again, $\epsilon<1-2k$. Entry is then free up to $\epsilon/2$ per unit of capacity and time. The payment has the bound in \textup{(i)}, the error is in $[2k,2k+\epsilon]$ except during a time whose mean is at most $\sz^2(1+2aH)/(4k^2C^2)$, and as $C\to\infty$, $\epsilon\to0$, the information told tends to
+\[
+ \ln2-h_2\bigl(\tfrac{1+r}2\bigr)+a\,H\,r\artanh r .
+\]
+Its rate is the least at which any record can hold the error $2k$.
+\item In every equilibrium with the limit $C<\infty$, $|p|\le r$ at every date, so the error is at least $2k$. All of them have the same law of the price, which solves
+\begin{equation}\label{ch:eq:sticky}
+ dp=-ap\,dt+\tfrac C\sz(1-p^2)\,1_{\{|p|<r\}}\,d\bar Z
+\end{equation}
+with a Brownian motion $\bar Z$ of the record, and the information told tends to the limit in \textup{(ii)} as $C\to\infty$. Such an equilibrium exists if the record may contain draws that react to the flow. The belief then rests at $\pm r$ for a positive share of the time.
+\end{enumerate}
+\end{theorem}
+So the belief stands at $r$ or $-r$, drifts a little towards doubt, and is thrown back to $r$ or, rarely, across to $-r$.
+
+The two contracts can therefore differ by a whole order. In a steady market with $2k=0.2$, $\sz=1$ and a value $\pm1$ that switches at the rate $\frac12$ each way, a lease for good costs the noise traders $0.81$ per unit of time \numbers. By the date it costs them nothing in the limit $C\to\infty$. For normal news both cost $\sz\sqrt{\Sigma-4ak}$. The reason for the difference is symmetry. The variance $v$ has the martingale part $\int\frac{\cT}{\sz}\kappa\,d\bar Z$, where $\kappa=\E[e^3\mid\mathcal F]$ measures the skewness of the belief, if third moments exist. By the argument in the proof below, $\cT\kappa=0$ at almost every date with $v=2k$. So a lasting and moderate force can hold the error at $2k$ only where the belief is not skewed. In fact it can do so only where the belief is normal.
+
+\begin{lemma}[only a normal belief can be held at a level]\label{dec:lem:normal}
+Let the record be the flow alone, and let $X=\cT_t(\mu-p)$, where $\cT_t\ge0$ depends on the record and $\E\int_0^t\cT_s^2(\mu_s-p_s)^2ds<\infty$ for each $t$. Let $\mu$ have moments of all orders, bounded on bounded intervals, and let each power $\mu^n$ be the sum of an integral over time of an integrable process and of a martingale for the traders. If $v$ equals one constant at almost every date at which $\cT_t>0$, then at almost every such date the law of $\mu_t$ given the record is normal.
+\end{lemma}
+
+\emph{A few traders, with a timetable.} So far nobody counted. Now let $N$ traders of positive size each fix in advance, unseen by the others, how much capacity $T_i(t)$ to rent at each date. An equilibrium is \emph{linear} if $dp=-ap\,dt+\lambda_t\,dQ$ and $x_i=\beta_i(t)\,e$ with functions of time $\lambda,\beta_i>0$. Deviations are not restricted: any order with $\E\int x^2dt<\infty$ on every interval that ends before the end, and any timetable.
+
+\begin{theorem}[steady normal news, few traders]\label{rd:thm:steady}
+Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $\Sigma>0$, $a\ge0$, $V_0=\Sigma/(2a)\in(2k,\infty]$, long-run means, and $N\ge2$, or $N=1$ and $a>0$. With timetables there is exactly one stationary linear equilibrium. Its error is the root $V_N\in(2k,V_0)$ of
+\begin{equation}\label{rd:eq:root}
+ \sqrt{\frac{2k}V}=1-\frac{1-v}{N(2-v)-(1-v)},\qquad v=\frac V{V_0},
+\end{equation}
+the same as for capacity rented for good (New results, Theorem~N16.4). For $a=0$ it is $2k\bigl(\frac{2N-1}{2N-2}\bigr)^2$.
+\end{theorem}
+In a steady market nobody gains by renting more at some dates and less at others. So with a timetable the length of the contract does not matter, neither for what the cost leaves nor for what a lack of rivals adds. For $a=0$ and $2$, $3$, $5$ and $10$ traders the error is $2.25$, $1.56$, $1.27$ and $1.11$ times $2k$.
+
+\begin{theorem}[one normal fact on {$[0,H]$}, few traders]\label{rd:thm:fact}
+Let $\mu$ be a normal fact, $S_0>2k$, and timetables.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{One trader.} Let
+\[
+ \zeta(s)=\int_{2k}^s\Bigl(1-\sqrt{\tfrac{2k}u}\Bigr)^2du=s-4\sqrt{2ks}+6k+2k\ln\frac s{2k} .
+\]
+There is a linear equilibrium with $\zeta(S_t)=\zeta(S_0)(1-t/H)$. The end error is $2k$, the price impact $\lambda=\sz^{-1}\sqrt{\zeta(S_0)/H}\,\big/\bigl(1-\sqrt{2k/S_t}\bigr)$ grows without bound towards the end, the noise traders pay $\sz\sqrt H\,\bigl(\sqrt{S_0}-\sqrt{2k}\bigr)^2/\sqrt{\zeta(S_0)}$, and she keeps
+\[
+ \sz\sqrt{H\,\zeta(S_0)} .
+\]
+\item \emph{Two traders.} There is a linear equilibrium with
+\[
+ \frac1{S_t}=\frac1{S_0}+A\frac tH,\qquad A=\frac1{2k}-\frac1{S_0},\qquad\lambda_t=\frac{S_t}\sz\sqrt{\frac AH} .
+\]
+The end error is $2k$, the mean error $\frac1A\ln\frac{S_0}{2k}$, the noise traders pay $\sz\sqrt{H/A}\,\ln\frac{S_0}{2k}$, and the two together keep $\sz\sqrt{H/A}\,\bigl[\ln\frac{S_0}{2k}-2\bigl(1-\sqrt{2k/S_0}\bigr)\bigr]$.
+\item \emph{Three or more.} There is no symmetric linear equilibrium in which $\lambda$ is positive and continuously differentiable on $[0,H)$.
+\end{enumerate}
+\end{theorem}
+For $k\to0$ the profit in (i) tends to $\sz\sqrt{S_0H}$, which is that of the lone trader of \citet{kyle1985}. In (ii) all that the noise traders pay tends to $0$: with two rivals and nearly free capacity the fact is told almost at once. What three do instead we have not shown \open. In units of $S_0$ and $\sz\sqrt{S_0H}$:
+\begin{center}\small
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{mean error} & \multicolumn{2}{c}{end error} & \multicolumn{3}{c}{noise traders pay}\\
+$k/S_0$ & one & two & many & one, two & many & one & two & many\\
+\midrule
+0.05 & 0.666 & 0.256 & 0.100 & 0.100 & 0.027 & 0.908 & 0.768 & 0.601\\
+0.15 & 0.778 & 0.516 & 0.300 & 0.300 & 0.127 & 0.771 & 0.788 & 0.787\\
+0.30 & 0.888 & 0.766 & 0.600 & 0.600 & 0.388 & 0.564 & 0.626 & 0.754\\
+\bottomrule
+\end{tabular}
+\end{center}
+`Many' have a lease for $[0,H]$. So for one fact a lack of rivals shows in the mean error and not in the end error.
+
+\emph{Hiring by the record, without a limit.} Last, let anybody hire any amount for a moment, on the basis of the public record. Nobody, the one who sets the price included, sees what others hire. Strategies are functions of what each trader knows and of the path of the flow, and the record may contain public draws. Let $\mathcal H_s$ contain the whole news, all draws made up to $s$ and $Z$ up to $s$. We assume that $Z$ is a Brownian motion for $\mathcal H$: draws and news say nothing about later noise, though a draw may react to the flow before it.
+
+\begin{theorem}[the record can be written]\label{rd:thm:band}
+Let the value have a variance that is bounded on bounded intervals. Let capacity be hired by the record without a limit, and let nobody see what others hire. In every equilibrium over a finite horizon, or with a positive weight on every date, in which the total order $X$ has $\E\int X^2dt<\infty$ on bounded intervals, and in which some trader who knows the value is idle throughout,
+\[
+|\mu_t-p_t|\le\sqrt{2k}\qquad\text{almost surely, for almost every }t .
+\]
+\end{theorem}
+A lender who looks only at public data learns, through the data, whatever a borrower wants to say. If capacity can be had in any amount for an instant, saying it costs nothing. So this contract gives the corridor of Section~\ref{tt:sec:contracts}, as if capacity were hired after seeing the gap.
+
+\begin{corollary}[where there is none]\label{rd:cor:none}
+Let the assumptions of Theorem~\ref{rd:thm:band} hold, and let the public draws be independent of the news, the noise and the traders' private draws taken together.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{One fact} of finite variance. If $|\mu-\E\mu|>\sqrt{2k}$ has a positive probability, there is no equilibrium as in Theorem~\ref{rd:thm:band}. Otherwise nobody trades in any such equilibrium, and not to trade is one.
+\item \emph{Two values.} If $\mu$ switches between $1$ and $-1$ at positive rates and $2k<1$, there is no such equilibrium.
+\end{enumerate}
+\end{corollary}
+This does not contradict Theorem~\ref{ch:thm:two}(iii), where two values have an equilibrium. There capacity has a limit and no single trader moves the flow, so nobody can write into the record, and larger gaps remain. The draws there react to the flow, and the corollary does not treat such draws.
+
+A normal belief with the variance $2k$ (Theorem~\ref{ch:thm:gauss}) is no equilibrium of the last kind either, once one single trader can hire without a limit and unseen. A normal gap is larger than $\sqrt{2k}$ with the probability $0.32$, and each unit hired then earns $0.48\,k$ per unit of time, on average over all states. So the law for small traders is a law for traders who are small in what they can \emph{hire}, and not only many. How large is too large? A count of sizes, not a theorem: with at most the capacity $\bar T$ a trader needs a time of the order $\sz^2/(\bar T^2\cdot2k)$ to write one nat into the record, and for normal news with the error $2k$ a gap lasts for a time of the order $2k/\Sigma$. So the trick should pay only from $\bar T\approx\sz\sqrt\Sigma/(2k)$ on, which is the capacity of the whole market. It is a trick for somebody who can hire, for a moment, as much as all others together.
+
+\Proof
+\begin{proof}[Proof of Proposition~\ref{rd:prop:lease}]
+Every lease that is signed has $\E[\int_t^{t+\ell}v\,ds\mid\mathcal F_t]=2k\ell$. Add up over all leases; $\int\cT v$ is the sum of these integrals and $\int\cT$ the sum of the lengths. Every lease on offer has at most $2k\ell$. Add up over $n$ successive windows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch:thm:lease}]
+(i) By \Door, Theorem~B.2, with the weight $1/H$ on $[0,H]$ there is one equilibrium, $\cT=\sz s$, the belief is the filter of $Y$, and the mean error is $2k$. By Duncan's identity \citep{duncan1970} $I_H(s)=\frac{s^2}2\int_0^HS\,dt$, which gives \eqref{ch:eq:told}. The payment is $\cT\int S\,dt=2k\sz sH$, and $sH=\sqrt{H\,I_H/k}$. For the bill: telling $I$ nats needs $\E\int X^2dt\ge2\sz^2I$, so with the capacity $\cT$ the bill is at least $\sz^2I/\cT+k\cT H\ge2\sz\sqrt{kHI}$.
+(ii) For one fact $Y_t/\sqrt t$ holds all that $Y$ says up to $t$, so $S_t=M(s^2t)$ and $I_H(s)=I(s^2H)$, with $I'=\frac12M$ \citep{guoshamaiverdu2005}. $I$ is strictly concave with $I'(0)=S_0/2>k$ and $I(\Gamma)/\Gamma\to0$, so there is one root. $M$ decreases strictly, so its end value is less than its mean.
+(iii) Put $z=S_0\Gamma$. With $k=I/\Gamma$ the payment is $2\sz I\sqrt{H/\Gamma}$, and $I\le\frac12\ln(1+z)$, the value of a normal fact of the same variance. For $k\to0$ we have $\Gamma\to\infty$, and $\ln(1+z)/\sqrt z\to0$.
+(iv) $M(\Gamma)=S_0/(1+S_0\Gamma)$. For small $k$, $z\sim\frac{S_0}{2k}\ln\frac{S_0}{2k}$.
+(v) The error solves $S'=\Sigma-2aS-s^2S^2$. With $s^2S=u'/u-a$, $u(0)=1$, this is $u''=\rho^2u$, $u'(0)=a+s^2S_0$, and $s^2\int_0^HS\,dt=\ln u(H)-aH$. For large $H$ the right side of \eqref{ch:eq:both} tends to $\rho-a$, and $(2ks^2+a)^2=a^2+s^2\Sigma$ gives the limit of $s$; the convergence is uniform for $s$ in compact sets of $(0,\infty)$ and after division by $s^2$ the right side is the mean error, which decreases strictly in $s$, also in the limit, so the root converges.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{ch:prop:short}]
+The error $S$ does not increase, and it falls strictly while capacity is in use. If the first leases were signed after a date $t_0>0$, or never, a lease at $0$ would meet a larger mean error than one at $t_0$, which is $2k$, or $S_0$ throughout; both contradict free entry. After a first signing at $0$ the function $t\mapsto\int_t^{t+\ell}S$ is less than $2k\ell$ for $t>0$. So nobody signs later. The capacity is constant on $[0,\ell]$ and zero afterwards. For a normal fact let leases depend on the record, let $\tau$ be the first signing after the date $0$, and suppose that $\tau<\infty$ has a positive probability. Until $\tau$ the error follows the path $v^0$ that the leases of the date $0$ alone give, and it is never above $v^0$. Where $\tau<\infty$, $\int_0^\ell v\,ds>\int_\tau^{\tau+\ell}v\,ds$, whose mean given $\mathcal F_\tau$ is $2k\ell$. Where $\tau=\infty$, $\int_0^\ell v\,ds=\int_0^\ell v^0ds$, which is at least the mean of $\int_0^\ell v\,ds$ on $\tau<\infty$. So a lease at $0$ would meet more than $2k$, against free entry. (The argument needs a first signing after the date $0$. That is why signings that accumulate at $0$ were excluded; we have not settled that case.)
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{ch:lem:burst}]
+The martingale part of $p$ is $\int g\,d\bar Z$ with $g=\cT v/\sz$, so $g\ge2kC/\sz$ on $A$ and $\E\int_Ag^2dt\le D$. Now $g\le g^2\sz/(2kC)$ and $1\le g^2\sz^2/(4k^2C^2)$. For the last claim, $\cT^2=C\cT$, and $I=\frac1{2\sz^2}\E\int\cT^2v\,dt$ by Duncan's identity \citep{duncan1970}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch:thm:fact}]
+(i) By Girsanov's theorem the law of the flow is absolutely continuous with respect to that of $\sz Z$, so $\mathcal F_{0+}$ is trivial, and the martingales $\E[\mu\mid\mathcal F_t]$ and $\E[\mu^2\mid\mathcal F_t]$ have continuous versions. So $v_t\to S_0>2k$ as $t\to0$, against $v\le2k$. (ii) In the clock $\gamma=C^2t/\sz^2$ the record until $\tau$ is the experiment in (iii), whose remaining variance is continuous and tends to $0$, so $\tau<H$ with a probability that tends to one. The rest is Lemma~\ref{ch:lem:burst} with $D\le S_0$; if $\tau\ge H$ the error is at most $S_0$ in the mean over a set of vanishing probability, and $v$ is uniformly integrable. (iii) The first statement is the clock. For two values $v=1-p^2$, so the belief at $\tau$ is $\pm\sqrt{1-2k}$, and the information told is $\varphi(p)=\ln2-h_2(\frac{1+p}2)=\sum_{n\ge1}\frac{p^{2n}}{2n(2n-1)}$ at this $p$. As $\varphi$ is a convex function of $p^2$, no record with the mean remaining variance $1-\E p^2=2k$ tells less.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch:thm:gauss}]
+For a capacity that depends on the record the filter is conditionally normal \citep{liptsershiryaev2001}, and $v'=\Sigma-2av-\cT^2v^2/\sz^2$ on every path. So $v$ is absolutely continuous. Where $v=2k$, $v'=0$ almost everywhere, which fixes $\cT$; where $v<2k$, $\cT=0$. As $\Sigma-4ak>0$, $v$ cannot return below $2k$. This is (i), and the capacity is bounded, so the profile exists. In (ii) $v$ would jump. With $C$ large $v$ falls until $2k$, and Lemma~\ref{ch:lem:burst} bounds the payment before. The time this takes tends to $0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{dec:lem:normal}]
+Let $\pi(f)$ be the conditional mean of $f(\mu_t)$. The price is the best estimate, so $\bar Z=Q/\sz$ is a Brownian motion for the record. The martingales of the record are integrals against it, and $\pi(\mu^n)$ has the martingale part $\int\frac{\cT}{\sz}\bigl(\pi(\mu^{n+1})-\pi(\mu^n)\pi(\mu)\bigr)d\bar Z$ \citep{fujisakikallianpurkunita1972}. Write $\mathsf Df$ for the integrand of the martingale part of $f$, divided by $\cT/\sz$. By It\^o's formula $\mathsf D$ obeys the rules of a first derivative. Let $K(\theta)=\ln\pi(e^{\theta\mu})=\sum_n\kappa_n\theta^n/n!$ as a formal series. Its coefficients $\kappa_n$, the cumulants, are polynomials in the moments. Then
+\[
+ \mathsf DK(\theta)=\frac{\pi(\mu e^{\theta\mu})}{\pi(e^{\theta\mu})}-\pi(\mu)=K'(\theta)-\kappa_1,\qquad\text{so}\qquad\mathsf D\kappa_n=\kappa_{n+1}\quad(n\ge1).
+\]
+A continuous semimartingale has no quadratic variation on the set of dates at which it equals a given constant, by the occupation time formula. On the set where $\cT_t>0$ the variance $\kappa_2$ is constant, so $\kappa_3=0$ almost everywhere on it. Then $\kappa_4=0$ almost everywhere on it by the same argument, and so on. All moments of the belief are those of a normal law, and a normal law is determined by its moments.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ch:thm:two}]
+The belief $p=\E[\mu\mid\mathcal F]$ solves $dp=-ap\,dt+g\,d\bar Z$, $g=\cT v/\sz$, $v=1-p^2$, and $D=\E p_H^2+2a\E\int p^2dt\le1+2aH$.
+(i) On $\{v=2k\}$, that is $|p|=r$, the quadratic variation of the continuous semimartingale $p$ does not grow, by the occupation time formula. So $g=0$ almost everywhere there, and nothing is paid. Where $v>2k$ use Lemma~\ref{ch:lem:burst}, and where $v<2k$ nobody trades.
+(ii) The rule switches capacity on and off at separate levels of $p$, finitely often, so it defines a market by successive filters. Starting from $v=1$ we have $|p|\le r$ always. While capacity is in use $v\ge2k$, so Lemma~\ref{ch:lem:burst} applies. While it is not, $v\in[2k,2k+\epsilon]$. The loss of a trader who does not rent is at most $\frac12v-k\le\epsilon/2$ then; while capacity is at its limit no more can be had. Let $\varphi(p)=\ln2-h_2(\frac{1+p}2)$, so that $\varphi(0)=0$, $\varphi^{\prime}(p)=\artanh p$ and $\varphi^{\prime\prime}(p)=1/(1-p^2)$. It\^o's formula and Duncan's identity give the information told, $I=\frac1{2\sz^2}\E\int\cT^2v\,dt=\E\varphi(p_H)+a\,\E\int p\artanh p\,dt$. The functions are bounded and even on $|p|\le r$. By the bounds on the error the time average of $\E p^2$ over any interval tends to $r^2$. As $\frac d{dt}\E p^2=\E g^2-2a\E p^2\ge-2a$, also $\E p_H^2\to r^2$, so $|p_H|\to r$ in probability. That $a\,r\artanh r$ is the least rate follows from the same formula, since $p\artanh p$ is a convex function of $p^2$ (New results, Theorem~N29.7).
+(iii) On $\{|p|\ge r\}$ the martingale part of $p$ does not grow: beyond $r$ nobody trades, and at $r$ by (i). So by Tanaka's formula $(p-r)^+$ and $(-p-r)^+$ have no local time and cannot increase; they start at $0$. As $\cT=0$ almost everywhere on $\{v=2k\}$, $p$ solves \eqref{ch:eq:sticky}. Without the dates at which $|p|=r$ it is the diffusion with these coefficients reflected at $\pm r$, and the time spent at the border is the reflecting push divided by $ar$. The law of the reflected diffusion is unique, so that of $p$ is. The limit is found as in (ii), since $v\ge2k$, and $v>2k$ only for the short time of Lemma~\ref{ch:lem:burst}. For existence take the reflected diffusion and insert these times at the border. With an independent Brownian motion for the time at the border this gives a solution $(p,\bar Z)$. Let $Q=\sz\bar Z$, let $\mu$ be independent of $(p,\bar Z)$, and change the measure with the density of the drift $\cT(\mu-p)$, $\cT=C1_{\{|p|<r\}}$, which is bounded. The law of $\mu$ does not change, $dQ=\cT(\mu-p)\,dt+\sz\,dZ$ with a Brownian motion $Z$ for one who knows the record and the news, and $\E[\mu_t\mid\mathcal F_t]$ and $p$ solve the same filter equation, which has one solution for the given $\cT$. So the price is right, and capacity follows the rule.
+\end{proof}
+
+For the two theorems on a few traders put $\psi(m)=m-2\sqrt{2km}$, so that $\psi'(m)=1-\sqrt{2k/m}$. (This $\psi$ is not the cost of Section~\ref{tt:sec:contracts}.) It is convex with the least value $-2k$ at $m=2k$, and $\psi'$ is concave.
+
+\begin{lemma}\label{rd:lem:one}
+Fix a linear price rule and rivals with the total order $\hat\beta e$. For any order $x$ and timetable $T$ of one trader let $m=\E e^2$ and $r=\E[xe]$. Then
+\[
+ m'=f_0-f_1m-2\lambda r,\qquad f_0=\Sigma+\sz^2\lambda^2,\quad f_1=2(a+\lambda\hat\beta),
+\]
+and she earns at most $r\,\psi'(m)$ per unit of time, with equality if and only if $x=\beta e$, $\beta\ge0$, $T=\beta\sqrt{m/(2k)}$. With $L=1/(2\lambda)$ absolutely continuous her pay on $[0,h]$ is at most
+\begin{equation}\label{rd:eq:pay}
+ L_0\psi(m_0)-L_h\psi(m_h)+\int_0^h\bigl[L'\psi(m)+L\,(f_0-f_1m)\,\psi'(m)\bigr]dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+It\^o's formula for $e^2$ gives $m'$. Since $T$ is not random, the cost is $\E x^2/(2T)+kT\ge\sqrt{2k\,\E x^2}\ge|r|\sqrt{2k/m}$, by $r^2\le m\,\E x^2$. And $r-|r|\sqrt{2k/m}\le r\psi'(m)$ for both signs of $r$. Insert $r=L(f_0-f_1m-m')$ and integrate $L\psi(m)'$ by parts.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rd:thm:steady}]
+In a stationary linear equilibrium $\sz\lambda=\sqrt{\Sigma-2aV}$ and, with $B=\sum\beta_i$, $BV=\sz^2\lambda$. By Lemma~\ref{rd:lem:one} and $\psi\ge-2k$, the long-run pay of a deviation is at most the largest value of $L(f_0-f_1m)\psi'(m)$. In equilibrium $V>2k$: she trades with $r>0$ and must not lose, so $\psi'(V)\ge0$, and $V=2k$ does not satisfy the first-order condition below. As $f_0-f_1V=2\lambda\beta_iV>0$, both factors are never negative at the same $m$. Where the product is positive, $m>2k$ and $f_0>f_1m$, and there it is strictly concave: it is decreasing affine times increasing concave, both positive. So there is one maximiser, and her own rule must keep $m=V$ there. With $q=\sqrt{2k/V}$ the first-order condition is
+\[
+ (f_0-f_1V)\frac q{2V}=f_1(1-q),\qquad f_0-f_1V=2\lambda\beta_iV .
+\]
+Hence $f_1$, and so $\beta_i$, is the same for all $i$: with $f_1=2(a+\lambda B-\lambda\beta_i)$ the condition reads $\lambda\beta_iq=2(1-q)(a+\lambda B-\lambda\beta_i)$. Put $\beta_i=B/N$, $\lambda BV=\Sigma-2aV$, $\theta=\frac{\Sigma-2aV}{\Sigma-aV}=\frac{2(1-v)}{2-v}$. It becomes $q=\frac{2N-2\theta}{2N-\theta}$, which is the equation stated. Its left side falls in $V$, from $1$ at $V=2k$. Its right side rises, stays below $1$ for $V<V_0$ and is $1$ at $V=V_0$ (it is constant if $a=0$). So there is exactly one root, and it lies in $(2k,V_0)$. Conversely, at the root the first-order condition holds and the maximiser is reached by her own rule.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rd:thm:fact}]
+In a symmetric linear equilibrium $N\beta S=\sz^2\lambda$ and $S'=-\sz^2\lambda^2$. For one trader's problem $f_0=\sz^2\lambda^2$ and $f_1=2\sz^2\lambda^2\frac{N-1}{NS}$. Fix a date, measure $m$ in units of $S$, and divide the bracket in \eqref{rd:eq:pay} by $L\sz^2\lambda^2$. With $q=\sqrt{2k/S}$, $b=\frac{2(N-1)}N$ and $\iota=\frac{L'}L\cdot\frac S{\sz^2\lambda^2}$ it is, up to a constant,
+\[
+ \Phi(m)=(\iota-b)\,m+q(b-2\iota)\sqrt m-\frac q{\sqrt m} .
+\]
+Her own rule must have $m=1$ at each date, so $\Phi'(1)=0$: this is
+\begin{equation}\label{rd:eq:ell}
+ \iota=b+c,\qquad c=\frac{N-2}{2N}\cdot\frac q{1-q},\qquad\text{and then}\qquad\Phi''(1)=\frac q4(b+2c-3).
+\end{equation}
+
+(ii) $N=2$: $b=1$, $c=0$, $\Phi=-q(\sqrt m+1/\sqrt m)$, which is largest at $m=1$ only. $\iota=1$ means $L'/L=-S'/S$, so $\lambda$ is proportional to $S$, and $S'=-\sz^2\lambda^2$ gives the path. The factor is chosen so that $S_H=2k$. At the end $-L_H\psi(m_H)$ is largest at $m_H=2k$. So \eqref{rd:eq:pay} is largest for her own rule, which reaches it. The integrals follow with $dt=-dS/(\sz^2\lambda^2)$.
+
+(i) $N=1$: $b=0$, $c=-\frac q{2(1-q)}<0$, and $\Phi=c\,m-2cq\sqrt m-q/\sqrt m$ is strictly concave. $\iota=c$ means $L$ proportional to $1-q$: indeed $\frac{d\ln(1-q)}{d(-\ln S)}=-\frac q{2(1-q)}$. So $\sz^2\lambda^2(1-q)^2=-\frac d{dt}\zeta(S)$ is constant. With $S_H=2k$ this is the path stated. $L_h\to0$ and $\psi\ge-2k$, so the end term in \eqref{rd:eq:pay} is at most $2kL_h\to0$, and it tends to $0$ for her own rule. She earns $\int\sz^2\lambda(1-q)\,dt=\sz\int\sqrt{-\zeta'}\,dt=\sz\sqrt{H\,\zeta(S_0)}$, and the noise traders pay $\int\sz^2\lambda\,dt=\sz\sqrt{H/\zeta(S_0)}\int_{2k}^{S_0}(1-\sqrt{2k/s})\,ds$, which is the number stated.
+
+(iii) Let $N\ge3$. As her orders are positive, $m$ can be moved a little in both directions at each date in $(0,H)$. So \eqref{rd:eq:ell} is necessary as long as $S>2k$, and so is $\Phi''(1)\le0$. $S$ cannot reach $2k$ before $H$: there \eqref{rd:eq:ell} would need $\iota\to\infty$, but $\iota$ is bounded on every $[0,h]$, $h<H$. If $S$ stayed above a number larger than $2k$, then, since $\iota>0$, $L$ increases, and at the end she could gain by a last strong order: by \eqref{rd:eq:pay} a small decrease of $m_h$ on a short last interval raises $-L_h\psi(m_h)$ to first order. So $S_t\to2k$ and $q\to1$. Then $c\to\infty$ and $\Phi''(1)>0$ from some date on, a contradiction. For $N=3$ this happens where $q>\frac56$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rd:thm:band}]
+Suppose not. Then there are $\epsilon>0$ and $M$ such that $A_t=\{k+\epsilon\le\frac12e_t^2,\ |e_t|\le M\}$ has a positive probability for a set of dates $t$ of positive measure. Take such a $t$ that is also a Lebesgue point of $s\mapsto e_s$ in $L^2$ and of $s\mapsto\E X_s^2$, and put $A=A_t$. Let $\Pp$ and $\E$ belong to the equilibrium, without her. Constants are chosen in the order $h$, $\Delta$, $\eta$, $\delta$.
+
+\emph{What she does.} On $[t,t+\delta]$ she hires $C=h\sz/\sqrt\delta$, and orders $C$ if $A$ holds and $|e_s|\le2M$, and nothing otherwise. Let $J=(Q_{t+\delta}-Q_t)/(\sz\sqrt\delta)$, which is in the record. If $J>h/2$ she hires $\eta$ on $[t+\delta,t+\Delta]$ and orders $\eta e_s$ while $|e_s|\le2M$. After that, and if $J\le h/2$, she is idle.
+
+\emph{The burst.} It costs at most $(k+\frac12+2M)C\delta$, which tends to $0$ with $\delta$. Put $U=(Z_{t+\delta}-Z_t)/\sqrt\delta$, where $\sz Z=Q-\int X\,ds$. The burst has the density
+\[
+R_\delta=\exp\Bigl(\frac h{\sqrt\delta}\int_t^{t+\delta}1_{\{|e_s|\le2M\}}dZ_s-\frac{h^2}{2\delta}\int_t^{t+\delta}1_{\{|e_s|\le2M\}}ds\Bigr)\text{ on }A,\qquad R_\delta=1\text{ off }A .
+\]
+On $A$ we have $|e_t|\le M$, so $|e_s|>2M$ needs $|e_s-e_t|>M$. The share of such $s$ in $[t,t+\delta]$ tends to $0$ in probability, because $t$ is a Lebesgue point. As $\E R_\delta^2\le e^{h^2}$, it follows that $R_\delta-e^{hU-h^2/2}\to0$ on $A$ in $L^1(\Pp)$. Further $J-U=\int_t^{t+\delta}X\,ds/(\sz\sqrt\delta)$, and $\E|J-U|\le\sz^{-1}\bigl(\int_t^{t+\delta}\E X_s^2ds\bigr)^{1/2}\to0$. As $U$ has a continuous distribution, $1_{J>h/2}-1_{U>h/2}\to0$ in probability.
+
+\emph{What comes later does not notice it.} Let $Y$ be bounded, and $\varphi$ a fixed function with $\E\varphi(U)^2<\infty$. Then
+\[
+\E[Y\varphi(U)]\to\E Y\;\E\varphi(U)\qquad(\delta\to0).
+\]
+Indeed $U$ is known at $t+\delta$, and it is independent of $\mathcal H_{t+}=\bigcap_{s>t}\mathcal H_s$, since $Z_{t+\delta}-Z_u$ is independent of $\mathcal H_u$ for every $u>t$. So the difference of the two sides is $\E\bigl[\bigl(\E[Y\mid\mathcal H_{t+\delta}]-\E[Y\mid\mathcal H_{t+}]\bigr)\varphi(U)\bigr]$, and the bracket tends to $0$ in $L^2$ by the convergence of martingales with decreasing index.
+
+\emph{What she earns.} While she orders $\eta e$ she earns $\eta(\frac12e^2-k)$, and $-\eta k$ while $|e|>2M$. Put $Y=\frac1\Delta\int_t^{t+\Delta}\bigl(\frac12e_s^21_{\{|e_s|\le2M\}}-k\bigr)ds$, so $|Y|\le2M^2+k$. Leave out first the effect of her later order on the law. By the last two steps, used for $1_AY$ with $\varphi(n)=e^{hn-h^2/2}1_{n>h/2}$ and for $1_{A^c}Y$ with $\varphi(n)=1_{n>h/2}$, her later pay tends, as $\delta\to0$, to
+\[
+\eta\Delta\bigl[\Phi(\tfrac h2)\,\E1_AY+\Phi(-\tfrac h2)\,\E1_{A^c}Y\bigr]\ \ge\ \eta\Delta\bigl[\Phi(\tfrac h2)\,\E1_AY-k\,\Phi(-\tfrac h2)\bigr],
+\]
+$\Phi$ the normal distribution function. On $A$, $e_s^21_{\{|e_s|>2M\}}\le4(e_s-e_t)^2$. So $\E1_AY\to\E1_A(\frac12e_t^2-k)\ge\epsilon\Pp(A)$ as $\Delta\to0$. Take $h$ large and then $\Delta$ small, so that the bracket is at least $c=\frac14\epsilon\Pp(A)$. Her later order has a drift of at most $2M\eta/\sz$ for a time of at most $\Delta$. By Pinsker's inequality it changes the law by at most $2M\eta\sqrt\Delta/\sz$ in $L^1$, and so her pay by at most $\eta\Delta(2M^2+k)\,2M\eta\sqrt\Delta/\sz$. For small $\eta$ this is less than $\frac12c\,\eta\Delta$. For small $\delta$ she then earns more than nothing in all. An idle trader earns nothing, so she would deviate.
+\end{proof}
+The price may jump on any pattern in the flow, and the other traders may answer it. They do not know at which date to look. A burst of the size $h\sz\sqrt\delta$ with $h$ fixed is as large as the noise itself, and such moves occur on the path all the time. If others see what she hires, the theorem can fail. Then nobody idle hires in equilibrium, so an answer to a hire that is seen costs nothing on the path, and the rivals may close every gap at once.
+
+\begin{proof}[Proof of Corollary~\ref{rd:cor:none}]
+Reveal all draws at the date $0$. This changes neither $p$ nor what is known of the news.
+
+(i) Given draws and news, the law of the flow on $[0,s]$ is absolutely continuous with respect to that of $\sz Z$, since $\int X^2dt<\infty$. Under the latter each event of the flow just after $0$ has probability $0$ or $1$, so it has the same probability under the former, whatever the news. So $\mathcal F_{0+}$ says nothing about $\mu$, and $p_t\to\E \mu$ as $t\to0$. By the theorem $|\mu-\E \mu|\le\sqrt{2k}$ almost surely. This is the first claim. For the second, a trader earns $xe-x^2/(2T)-kT\le|x|(|e|-\sqrt{2k})\le0$ at almost every date. Nobody accepts a loss, so equality holds: $x\ne0$ only where $|e|=\sqrt{2k}$, and there $xe>0$. The filter equation is $dp=\sz^{-1}\E[eX\mid\mathcal F]\,d\bar Z$ with $\bar Z$ the innovation, and $\E[eX\mid\mathcal F]\ge0$. Write $\lambda=\sz^{-1}\E[eX\mid\mathcal F]$. The continuous semimartingale $e=\mu-p$ has $d\langle e\rangle=\lambda^2dt$, and by the occupation time formula $\int1_{\{|e|=\sqrt{2k}\}}\lambda^2dt=0$. So $\lambda=0$ at almost every date at which $X\ne0$, that is, $X=0$ where $\lambda>0$. Then $\sz\lambda=\E[eX1_{\{\lambda>0\}}\mid\mathcal F]=0$ on $\{\lambda>0\}$, so $\lambda=0$ almost everywhere. As $eX\ge0$ has the mean $0$, nobody trades. Last, if nobody trades then $p=\E \mu$ whatever the flow does, and by the same bound nobody gains by trading.
+
+(ii) Since $\E\int X^2dt<\infty$, every martingale of the record is an integral with respect to the innovation, so $p$ is continuous. By the theorem, at almost every date $p\ge1-\sqrt{2k}>0$ where $\mu=1$ and $p\le-(1-\sqrt{2k})<0$ where $\mu=-1$. At a switch $p$ would have to jump.
+\end{proof}
+
+\Credit
+For one normal fact and one round the relation between the cost of knowing and the error that remains is in \citet{grossmanstiglitz1980}, \citet{verrecchia1982} and \citet{kyle1989}. The relation between information and error is due to \citet{duncan1970} and \citet{guoshamaiverdu2005}. That rivals who know the same thing reveal it at once is found by \citet{holdensubrahmanyam1992} in the limit of frequent auctions, and that no linear equilibrium exists in continuous time by \citet{backcaowillard2000}; we know both from abstracts and restatements only. With a rent two such rivals do have a linear equilibrium, and it ends at $2k$ (Theorem~\ref{rd:thm:fact}(ii)). In Theorem~\ref{ch:thm:fact} the race is the same, but it stops at $2k$. The lone trader without costs is that of \citet{kyle1985}. The least information for two values is in New results, Theorem~N29.7.
+
+That an unseen choice of the moment to become informed can leave a market with no equilibrium is shown by \citet{banerjeebreondrish2020} for one strategic trader who buys information \known{statements read, proofs not}. In Theorem~\ref{rd:thm:band} and Corollary~\ref{rd:cor:none} the choice is the moment to hire, on the strength of a record that the trader can write into herself. Whether short horizons make prices less or more informative is answered by \citet{vives1995rfs} for risk-averse investors with no cost of trading: less when all private information arrives at the start, more in the last round when it arrives evenly over time and is passed on. Capital that moves slowly, or that its owners can take back at any time, is studied by \citet{duffiestrulovici2012} and \citet{stein2005} \known{both from summaries of the abstracts only}.
+
+A public timetable has been studied in \Found, Theorem~4.29. There a group of traders who only have to cover their bills can go below $2k$, because they need not rent the same amount at all dates. That does not contradict what stands here: with free entry the error is $2k$ on average over the capacity in use.
+
+What we have not seen elsewhere are equation \eqref{ch:eq:told} with its consequences for one fact, the overshoot that does not depend on the length of the lease, the markets by the date with a rent, and the theorem that the record can be written. A short search did not find them; we do not say that they are new. For Lemma~\ref{dec:lem:normal} we have made no search. The proofs have been read by a second reader, and the last theorem and its corollary by a third \ours{proved here}.
+
+\Meaning
+For a steady market the length of the contract hardly matters: the error is $2k$ over the capacity in use, and for normal news a lack of rivals adds the same whether capacity follows a timetable or is rented for good, as long as nobody chooses the moment by what she knows.
+
+For a single piece of news it matters a great deal who can hire how fast. Many traders with cheap means tell it quickly, and those who trade for other reasons pay little. One trader with cheap means tells it slowly, and they pay the most. So `correction got cheaper' says nothing about what others lose, unless one also knows how many can use the means and for how long they must commit.
+
+What it does not mean. The results by the date are limits in which any amount can be hired for an instant. Nobody can do that, and the last theorem shows that a market in which one person could would not be the market of small traders any more. And as everywhere in this work the errors are hidden ones, the news is known to the traders without cost, and nobody fears risk.
+
+\emph{Not shown:} Proposition~\ref{ch:prop:short} for leases that depend on the record, if signings crowd together just after the start; a few traders with leases of a length between a moment and the whole horizon; whether two values have an exact equilibrium by the date if the record is the flow alone; that the equilibrium in Theorem~\ref{ch:thm:fact}(ii) is the only one; leases between $0$ and $H$ for news that arrives, beyond Proposition~\ref{rd:prop:lease}; whether an equilibrium inside the band exists for news that starts and arrives there; the band if only active traders know the value. On the second point, a simpler equation of the same kind has no solution that is a function of the driving path \citep[Theorem~6 of the preprint]{engelbertpeskir2014}, but near $\pm r$ the coefficients of \eqref{ch:eq:sticky} vary with $p$, so that theorem does not cover it.

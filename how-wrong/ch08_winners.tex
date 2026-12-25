@@ -1,0 +1,36 @@
+\section{Why trading works, for some}\label{sec:winners}
+
+\subsection{Who pays}
+
+Beyond what the market as a whole earns, one person's gain is another's loss. If some win steadily, others lose steadily. In our market the informed are paid by those who trade for other reasons, and the pay is the wage for correcting. It is not removed by competition, since without it the work would not be done. What competition removes is the part above the cost.
+
+Why do the losers not disappear? In part because they trade for good reasons and accept the loss as a price, as somebody does who must sell to buy a house. In part because losing is slow and learning is weak (Section~\ref{sec:conditions}). But they are not without limit. If they trade less when they lose more, there is a largest amount that they can be made to pay in all. It is a property of their demand alone, and no news, however wild, and no cleverness can bring in more, as long as that demand stays the same. If the bills of the correctors are above it, there are no correctors (Section~\ref{sec:stops}). The amount is the highest value of loss times volume along the demand, as with any tax \ours{our arithmetic}.
+
+This gives an answer to an old riddle. Markets can be hard to beat for nearly everyone and still feed a few, and there is no contradiction. The few are the ones who are paid for putting the price right, or who are quicker, cheaper or better placed than others in taking the other side.
+
+\subsection{How few}
+
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item In Taiwan about 360,000 people a year traded within the day between 1992 and 2006. In a given year about 13 per cent gained after costs. But only about 1,000, less than 1 per cent, could be expected to gain again \known{\citealp{barber2014}, working paper version}.
+\item Of American equity funds, over their lives up to 2006, 75.4 per cent had no skill left after fees, 24.0 per cent were worse than that, and 0.6 per cent better, a share that cannot be told from zero \known{\citealp{barras2010}; the method has been disputed}. No gain after fees need not mean no skill: if savers move their money to good managers until nothing extra is left for them, skill differs and the savers' gains do not \known{\citealp{berkgreen2004}}.
+\item Published rules for beating the market earned 26 per cent less after the period in which they were found, and 58 per cent less after they had been published \known{\citealp{mcleanpontiff2016}}. They faded. They did not vanish, and they faded less where trading against them is dear \known{same}. In a study of 39 markets the United States was the only one where such rules reliably faded after publication \known{\citealp{jacobsmuller2020}, abstract}.
+\item Following trends in 58 futures and currencies earned well for holding times of up to a year, and then partly gave it back \known{\citealp{moskowitz2012}}. In shares the same idea has had sudden crashes: buying winners and selling losers lost 42 and 46 per cent in two successive months of 2009 \known{\citealp{danielmoskowitz2016}, working paper version}.
+\end{itemize}
+
+\subsection{How much, at most}
+
+What correctors can earn has limits that hold for every strategy.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Revenue is at most $c(V)$, the dashed curve in Figure~\ref{fig:worth} \ours{Core, Section C5}. Income is bounded by the noise of others and by the news, not by how clever one is. The limit holds if nobody, the informed included, can tell in which direction the value will move next. It fails for somebody who foresees news, and it takes another form for a value that changes smoothly.
+\item For a contract that pays one or nothing, let $S$ be the size of the noise trade over its life, as a standard deviation. Let $M_0$ and $M_1$ be the mean squared miss of the price as a forecast of the outcome, at the start and just before the end. Then all the informed together gain at most, before fees,
+\begin{equation}\label{eq:record}
+\text{gain}\ \le\ S\sqrt{M_0-M_1}
+\end{equation}
+\ours{New results, Proposition N28.1}. No model of the value is needed, but the noise must not know the outcome, and the price must be the best forecast that the public record allows. At even odds this is at most $0.5\,S$, and if the size of the noise is fixed in advance a sharper bound holds, $0.4\,S$. A related product of price moves and trade has been measured by \citet{kadanmanela2026}. For American shares they put the gain of the informed at about 0.04 per cent of the value of a share a year, against 0.67 per cent that active investors pay in fees and costs. They call the difference a puzzle, and our limit, which is a ceiling on that gain, does not solve it. Nor has \eqref{eq:record} been tested on a contract: the net flow of the uninformed per contract is not published \open. The orders of those who accept a posted price are not a stand-in for it: on the betting market Polymarket the successful traders tend to post offers which others accept \known{\citealp{akeyetal2026}, working paper, abstract}. With published numbers the limit rules out very little.
+\item What the correctors take can be seen from outside, in principle. If the price is the best public forecast, nobody foresees the news, and those who trade without knowledge do not trade in step with it, it equals the common movement of price and flow, which are both public \ours{Core, Theorem CC.54}. One path of one price is never enough for this unless one knows from elsewhere how large such movements normally are. In a computation a path of forty times the life of a piece of news still missed by 0.22 where the truth was 0.75. A test needs many claims or a very long time.
+\item Suppose that somebody watches a trader's orders and learns from them. The less the watcher is still mistaken about the value, the less the trader can gain, and if the watcher's error goes to zero so does the gain. This holds for a value with finitely many states \ours{Book Part 7, Theorem 7.4}.
+\end{itemize}
+
+\subsection{What we do not explain}
+
+Profit from \emph{public} records, such as trends, cannot occur in our market. There the price is by assumption the best forecast from the public record. So where such profits are real after costs, our theory is silent, and something else has to be brought in. Such theories are in print. If news spreads slowly and some people trade on the rise alone, there are trends first and prices that go too far afterwards, both from one mechanism \known{\citealp{hongstein1999}}. If followers are expected, those who know better may push the price further away before they sell \known{\citealp{delong1990feedback}}. Followers may also be paid for a risk, or for being faster than large and slow money \openw{we have looked at this only in passing}. What we lack is the link to our account: how large an error can grow in a market where some of the pay goes to those who make it larger.

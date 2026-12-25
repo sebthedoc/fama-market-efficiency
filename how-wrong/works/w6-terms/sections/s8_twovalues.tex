@@ -1,0 +1,181 @@
+\providecommand{\cF}{\mathcal F}\providecommand{\cL}{\mathcal L}\providecommand{\artanh}{\operatorname{artanh}}
+\section{News of two values}\label{tt:sec:twovalues}
+
+\Idea
+Somebody who trades on what she knows does two things at once. She takes in money, and she tells the public something. How much must she tell in order to take in a given sum, if the price is to keep a given error?
+
+There are two easy answers, and both are lower limits. To hold the price at the error $V$, the public must be told at least what is needed to follow the news that closely. And to take in $\Pi$ at the error $V$, the orders must have a certain size, and orders of that size tell a certain amount. The truth is at least the larger of the two. How much more can it be?
+
+At most the sum. She can do both side by side: teach in short, strong bursts, and trade calmly on the gap that is left in between. The bursts take almost no time, so they hardly disturb the trade, and the trade does not spoil what the bursts have said. Since a sum is at most twice the larger part, the easy answer is right up to a factor of two. This holds for news that can be taught at the least rate by somebody who need not earn, and as long as she takes in no more than small traders would who leave the same error. We know the first condition to hold for two kinds of news. This gives the capacity that is needed to keep a price at a given error without a loss, up to a factor of two.
+
+If the value has two levels and jumps between them, much more can be said. The most that can be taken in at each error solves one equation. And the first money that a teacher takes in costs her almost nothing in extra telling.
+
+\Example
+A share is worth 110 or 90 dollars and switches now and then, on average once in two units of time. One unit of value is 10 dollars, and the noise has the strength $1$. The price is to be wrong by 6.3 dollars, as a typical size, so $V=0.4$. Table~\ref{tr:tab:ex} shows how much must be told, in nats per unit of time, if the orders take in $\Pi$.
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Taken in, $\Pi$ & 0.462 & 0.700 & 0.800 & 0.850 & 0.900 \\ \midrule
+Least that must be told & 0.807 & 0.839 & 0.880 & 0.923 & 1.022 \\
+First limit: to follow the news & 0.799 & 0.799 & 0.799 & 0.799 & 0.799 \\
+Second limit: to earn $\Pi$ & 0.267 & 0.613 & 0.800 & 0.903 & 1.013 \\
+Their sum & 1.066 & 1.412 & 1.599 & 1.702 & 1.812 \\ \midrule
+Capacity with which this breaks even & 1.75 & 1.20 & 1.10 & 1.09 & 1.14 \\ \bottomrule
+\end{tabular}
+\caption{Telling and earning for a value that switches between two levels, at the error $V=0.4$ \numbers. More than $0.924$ cannot be taken in at this error. Theorem~\ref{tr:thm:sum} covers takings up to $0.884$; in the last column the comparison with the sum is a computation.}\label{tr:tab:ex}
+\end{table}
+A teacher who takes in nothing tells $0.799$. One who takes in half of the most that is possible tells one per cent more. The last line is the capacity at which the takings just pay for the trading. The least of these is about $1.09$. Corollary~\ref{tr:cor:solv} alone, without solving anything, says that the least capacity is between $1.0$ and $2.0$.
+
+\subsection*{The region}
+\emph{News.} The value $\mu$ is stationary with finite variance $V_0$ and continuous in mean square, and nobody knows more about its future than its past tells. We assume \emph{fading memory}:
+\begin{quote}(M) the information between $(\mu_s)_{s\le0}$ and $(\mu_s)_{s\ge\ell}$ tends to $0$ as $\ell\to\infty$.\end{quote}
+It holds for values that move between finitely many levels, each of which can be reached from each other, and for normal news of finite order. It is used only to play one rule after another.
+
+\emph{Three means.} The traders act as one and commit to a rule. In the long run let $V$ be the mean squared error, $\Pi$ the mean of $Xe$, which is what the orders take in before costs, and
+\[
+ \iota=\text{the long-run mean of }\frac1{2\sz^2}\,\E(X-\hat X)^2,\qquad\hat X=\E[X\mid\cF].
+\]
+By Duncan's identity \citep{duncan1970,kadotazakaiziv1971} $\iota$ is the rate at which the flow tells the public about what the traders know. We call it the \emph{leak}. Let $\mathcal S$ be the set of all limits of the three means on $[0,H]$ as $H\to\infty$, and let $\Lambda(V,\Pi)$ be the least $\iota$ with $(V,\Pi,\iota)\in\mathcal S$. Let $R(V)$ be the least rate of information with which the value can be followed with the error $V$.
+
+\emph{What is known about $\mathcal S$} \ours{New results, Theorems~N30.2 and~N30.4 and Lemma~N30.8}. Under (M):
+\begin{enumerate}[label=(S\arabic*)]
+\item $\mathcal S$ is closed and convex, and each of its points is reached by one rule for all horizons, as a long-run mean. With a point it contains every point with the same $V$, a smaller $|\Pi|$ and a larger $\iota$. For $V>0$
+\begin{equation}\label{tr:eq:low}
+ \Lambda(V,\Pi)\ \ge\ \max\Bigl\{R(V),\ \frac{\Pi^2}{2\sz^2V}\Bigr\}.
+\end{equation}
+\item \emph{Bursts.} Suppose that the trader could also send signals through a second flow with the same noise, which the public sees and on which nothing is earned. For every rule on $[0,H]$ in that richer market there is one with a single flow whose error, takings and leak are as near as we like to the first, if the leak is summed over both flows. (The signal is sent in a share $\theta$ of the time, enlarged by $\theta^{-1/2}$. It then tells as much as before, and as $\theta\to0$ it disturbs the takings less and less.)
+\item With the cost $x^2/(2T)$ the greatest surplus at the error $V$ is $\max_\Pi\{\Pi-\frac{\sz^2}T\Lambda(V,\Pi)\}$.
+\end{enumerate}
+
+\subsection*{The statements}
+For $T\ge0$ let $\hat V(T)$ be the error of somebody who watches $T\mu\,dt+\sz\,dZ$. This is the price that price takers with the capacity $T$ leave. It is continuous in $T$ and does not increase \ours{New results, Theorem~N31.1}.
+
+\begin{theorem}[the sum is enough]\label{tr:thm:sum}
+Assume \textup{(M)}, let $T>0$ and $0<V\le\hat V(T)$. Then
+\begin{equation}\label{tr:eq:sum}
+ \Lambda(V,TV)\ \le\ \Lambda(V,0)+\frac{T^2V}{2\sz^2} .
+\end{equation}
+So for all news with $\Lambda(V,0)=R(V)$ and every $0\le\Pi\le TV$ with $\hat V(T)\ge V$,
+\[
+ \max\Bigl\{R(V),\frac{\Pi^2}{2\sz^2V}\Bigr\}\ \le\ \Lambda(V,\Pi)\ \le\ R(V)+\frac{\Pi^2}{2\sz^2V},
+\]
+and the two sides differ by a factor of at most $2$.
+\end{theorem}
+The hypothesis $\Lambda(V,0)=R(V)$ says that somebody who need not earn can teach at the least rate. We know it for normal news of order one, that is, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, and for two values \ours{New results, Proposition~N30.9 and Remark~N30.13}. For all news it is not proved \open.
+
+\begin{corollary}[how much capacity an error needs]\label{tr:cor:solv}
+Let \textup{(M)} hold, $\Lambda(V,0)=R(V)$ and $0<V<V_0$. With the cost $x^2/(2T)$ the error $V$ can be kept without a loss if
+\[
+ T\ \ge\ T_0:=\sz\sqrt{2R(V)/V},
+\]
+and it cannot if $T<T_0/2$. If $V\le\hat V(T)$, the greatest surplus is at least $\frac{TV}2-\frac{\sz^2}TR(V)$.
+\end{corollary}
+
+For the rest of the section the value is $\pm1$ and switches at the rate $a/2$ in each direction, and we choose the units so that $a=\sz=1$. In general $\Pi$ is measured in units of $\sz\sqrt a$ and $\iota$ in units of $a$. In these units
+\[
+ R(V)=\sqrt{1-V}\,\artanh\sqrt{1-V}
+\]
+\ours{Book, Theorem~1.64}. Let $\mathsf M(\alpha,\gamma,z)=\sum_{n\ge0}\frac{(\alpha)_n}{(\gamma)_n}\frac{z^n}{n!}$ be Kummer's function, where $(\alpha)_n=\alpha(\alpha+1)\cdots(\alpha+n-1)$.
+
+\begin{theorem}[the most that can be taken in]\label{tr:thm:edge}
+At the error $V\in(0,1)$ the most that can be taken in is
+\[
+ \Pi_{\max}(V)=\min_{\omega\in\mathbb R}\{\Gamma(\omega)-\omega(1-V)\}.
+\]
+Here $\Gamma=\Gamma(\omega)$ is the only number above $\max(\omega,0)$ that satisfies
+\begin{equation}\label{tr:eq:edge}
+ 2\Gamma\nu\,\mathsf M\bigl(1-\omega\Gamma,\tfrac32,-\nu^2\bigr)=\mathsf M\bigl(-\omega\Gamma,\tfrac12,-\nu^2\bigr),\qquad\nu=\Gamma-\omega,
+\end{equation}
+and for which $u(t)=\mathsf M(-\omega\Gamma,\frac12,-t^2)$ is positive on $[0,\nu]$.
+\end{theorem}
+The condition on $u$ is needed, since the equation can have other roots. For $\omega=0$ it reads $2\Gamma\,\mathsf D(\Gamma)=1$ with Dawson's integral $\mathsf D(z)=e^{-z^2}\int_0^ze^{t^2}dt$, and $\Gamma=0.92414$, which is the known greatest gain over all errors.
+
+\begin{theorem}[the first money is cheap]\label{tr:thm:small}
+Let $a_1=-2.33811\ldots$ be the first zero of the Airy function $\operatorname{Ai}$. For fixed $V\in(0,1)$, as $\Pi\to0$,
+\[
+ \Lambda(V,\Pi)=R(V)+(1+o(1))\,\frac{27}{32\,|a_1|^3}\,R''(V)\,\Pi^4,\qquad\frac{27}{32|a_1|^3}=0.0660\ldots
+\]
+In general units $\Pi^4$ is replaced by $\Pi^4/(\sz^4a^2)$.
+\end{theorem}
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{tr:thm:sum}]
+Take rules on horizons $H\to\infty$ whose means tend to $(V,0,\Lambda(V,0))$, and call the orders of such a rule $z$. Give the public a second, independent flow. On it send $z$, computed from the news and from the past of this second flow alone. On the flow of the asset order $X=T\mu$, which needs no forecast. Let $p$ be the best estimate of $\mu$ from both flows. The public's estimate of $X$ is $Tp$, so $X-\hat X=Te$ and $\E[Xe]=T\,\E e^2$. The public knows at least as much as from the second flow, so the error is at most $V+o(1)$. The leak on the second flow is at most $\Lambda(V,0)+o(1)$, since the estimate of $z$ can only improve. On the flow of the asset the takings are $T$ times the error, and the leak is $T^2/(2\sz^2)$ times the error. By (S2) one flow does as well. So with some $V'\le V$ and some $\iota\le\Lambda(V,0)+T^2V'/(2\sz^2)$ the point $(V',TV',\iota)$ is in $\mathcal S$.
+
+The order $T\mu$ alone gives the point $(\hat V(T),T\hat V(T),T^2\hat V(T)/(2\sz^2))$ of $\mathcal S$. Since $V'\le V\le\hat V(T)$ and $\mathcal S$ is convex, mix the two so that the error is $V$. The takings are then $TV$, and the leak is at most $\Lambda(V,0)+T^2V/(2\sz^2)$. For smaller takings use $\Pi/V\le T$ in place of $T$, which is allowed because $\hat V$ does not increase. With \eqref{tr:eq:low}, the sum of two numbers that are not negative is at most twice the larger.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{tr:cor:solv}]
+Let $V\le\hat V(T)$ and use $\Pi=TV$ in (S3) with \eqref{tr:eq:sum}. This gives the last claim, and at $T=T_0$ the number is $0$. We have $V\le\hat V(T_0)$. Otherwise the order $T_0\mu$ would leak $T_0^2\hat V(T_0)/(2\sz^2)=R(V)\hat V(T_0)/V<R(V)\le R(\hat V(T_0))$, which is less than the least leak at its error. So $T_0$ is enough, and a larger capacity only lowers the cost. Conversely, let $Y\ge2\sz^2R(V)$ be the mean of $X^2$. By the Cauchy--Schwarz inequality the surplus is at most $\sqrt{VY}-\frac Y{2T}$, which is negative if $Y>4T^2V$, and so if $T<T_0/2$.
+\end{proof}
+
+\emph{Two values: what is used.} Let $F$ be a convex function of the price, and put $c=\E[Xe\mid\cF]$. Then $dp=-p\,dt+c\,dI$ with a Brownian motion $I$ of the public. In the long run It\^o's formula for $F(p)$ gives the account $\frac12\E[c^2F''(p)]\le\E[pF'(p)]$. These accounts are all there is \ours{New results, Theorems~N12.7 and~N12.11 and Corollary~N12.9}:
+\begin{enumerate}[label=(P\arabic*)]
+\item For a law $P$ on $[-1,1]$ let $J(y)=\E[p;\,p>y]$, and let $\lambda$ be the density of its absolutely continuous part. $\Lambda(V,\Pi)$ is the least value of $\int_{-1}^1\frac{J}{1-y^2}dy=\E[p\artanh p]$ over the laws with mean $0$, second moment $1-V$ and $\int\sqrt{2J\lambda}\,dy\ge|\Pi|$, and a law attains it.
+\item For $\omega\ge0$ the greatest value of $\Pi+\omega\,\E p^2$ over all rules is the least $\Gamma$ for which the solution of
+\[
+ v'=\frac1{2D},\quad v(0)=0,\qquad D=\Gamma-\omega y^2-y\,v(y),
+\]
+exists on $[0,1)$ with $D>0$. At this $\Gamma$, $D\to0$ as $y\to1$, and the greatest value is reached by the law with $c=2D$ and $\lambda=2J/c^2$.
+\end{enumerate}
+
+\begin{proof}[Proof of Theorem~\ref{tr:thm:edge}]
+Let $\Gamma(\omega)$ be the greatest value in (P2). The proof of (P2) uses $\omega\ge0$ only to see that small $\Gamma$ are not good. For $\omega<0$, if the solution lasted up to a fixed $y$ as $\Gamma\downarrow0$, then $v(y)$ would be at least of the order $\Gamma^{-1/2}$, and $D$ would be negative there, so small $\Gamma$ are not good either, and (P2) holds for every $\omega$. The set of pairs $(\E p^2,\Pi)$ is convex, so the greatest $\Pi$ at a given $\E p^2=1-V$ is $\min_\omega\{\Gamma(\omega)-\omega(1-V)\}$.
+
+\emph{The equation.} Take $v$ as the variable. Then $y'=2(\Gamma-\omega y^2-vy)$ and $y(0)=0$. This is a Riccati equation. With $y=u'/(2\omega u)$ it becomes $u''+2vu'=4\omega\Gamma u$, whose even solution is $u=\mathsf M(-\omega\Gamma,\frac12,-v^2)$, and
+\[
+ y=2\Gamma v\,\frac{\mathsf M(1-\omega\Gamma,\frac32,-v^2)}{\mathsf M(-\omega\Gamma,\frac12,-v^2)},
+\]
+which is right for $\omega=0$ too. $D=0$ at $y=1$ says that $v=\Gamma-\omega=\nu$ there. So $\Gamma(\omega)$ solves \eqref{tr:eq:edge} with $u>0$.
+
+\emph{No other root.} Let $\Gamma$ be a root with $u>0$ on $[0,\nu]$, so that $y$ is smooth there and $y(\nu)=1$. Then $y'(\nu)=0$ and $y''(\nu)=-2$, so $y<1$ just before $\nu$. If $\Gamma>\Gamma(\omega)$, $y$ reaches $1$ with $D>0$, that is, at some $v<\nu$. It can come back to $1$ from above only where $D\le0$, and at $y=1$ this is not before $\nu$. This contradicts $y<1$ just before $\nu$. If $\Gamma<\Gamma(\omega)$, $D=0$ at some $y<1$. There $y''=-2y<0$. As long as $y>0$, every later zero of $y'$ is a maximum too, so $y$ keeps falling, and it cannot pass $0$ again, because $y'=2\Gamma>0$ at $y=0$. So $y$ never reaches $1$.
+\end{proof}
+
+\emph{The law at the edge.} The law that takes in $\Pi_{\max}(V)$ is explicit. With $v\in(0,\nu)$ as the variable, $|p|=y(v)$ has the weight $u(v)^2e^{v^2}dv$, normalised, and both signs are equally likely. So the leak is
+\begin{equation}\label{tr:eq:leak}
+ \int_0^\nu y\,\artanh(y)\,u^2e^{v^2}dv\Big/\int_0^\nu u^2e^{v^2}dv .
+\end{equation}
+Indeed $\lambda\,dy=2J\,dy/c^2=2J\,dv/y'$, because $c=2D=y'$, and $dJ=-y\lambda\,dy$. So $J'=-2yJ/y'$ in the variable $v$. By the Riccati equation $-2y/y'=y''/y'+2u'/u+2v$. So $J$ is a constant times $y'u^2e^{v^2}$, and $\lambda\,dy$ is a constant times $u^2e^{v^2}dv$. This gives the following table \numbers.
+\begin{center}\small
+\begin{tabular}{@{}l@{\quad}rrrrrrrr@{}}\toprule
+$\omega$ & $-2$ & $-1$ & $-0.5$ & $0$ & $0.5$ & $1$ & $3$ & $8$\\ \midrule
+error $V$ & 0.878 & 0.682 & 0.530 & 0.386 & 0.276 & 0.200 & 0.074 & 0.019\\
+most taken in & 0.494 & 0.774 & 0.887 & 0.924 & 0.898 & 0.843 & 0.620 & 0.364\\
+leak there & 0.149 & 0.531 & 0.928 & 1.394 & 1.836 & 2.211 & 3.163 & 4.167\\
+over the larger limit in \eqref{tr:eq:low} & 1.07 & 1.21 & 1.25 & 1.26 & 1.25 & 1.24 & 1.21 & 1.18\\ \bottomrule
+\end{tabular}
+\end{center}
+In all our computations, also inside the region, the least leak was at most $1.26$ times the larger limit. That this is so everywhere is not proved.
+
+\begin{lemma}\label{tr:lem:airy}
+Let $P$ be a law on $\mathbb R$ with the second moment $m_2$, $f$ the density of its absolutely continuous part, and $\bar F(s)$ the mass above $s$. Then
+\[
+ \Bigl(\int\sqrt{\bar Ff}\,ds\Bigr)^4\le K^4\,m_2,\qquad K^4=\tfrac{16}{27}|a_1|^3,
+\]
+and there is equality for one density with mean zero.
+\end{lemma}
+\begin{proof}
+Let $\vartheta>0$ and define $s(w)$ for $w>0$ by $s=-\vartheta^{-2/3}\operatorname{Ai}'(z)/\operatorname{Ai}(z)$ with $z=a_1+\vartheta^{1/3}w$. Since $\operatorname{Ai}''=z\operatorname{Ai}$, $\frac{ds}{dw}=2g_0+\vartheta s^2-w$ with $g_0=\frac12|a_1|\vartheta^{-1/3}$. This is positive, because $z\operatorname{Ai}^2-\operatorname{Ai}'^2$ has the derivative $\operatorname{Ai}^2$ and tends to $0$ at infinity. So $w$ is an increasing function of $s\in\mathbb R$ with $w(-\infty)=0$ and $\frac1{w'}=2g_0+\vartheta s^2-w$. Now
+\[
+ \int\sqrt{\bar Ff}\,ds\le\frac12\int\Bigl(\bar Fw'+\frac f{w'}\Bigr)ds\le\frac12\int\Bigl(w+\frac1{w'}\Bigr)dP=g_0+\frac\vartheta2m_2 .
+\]
+A singular part of $P$ only adds to the right side. With $\vartheta=(|a_1|/(3m_2))^{3/4}$ the right side is $2\vartheta m_2=2(|a_1|/3)^{3/4}m_2^{1/4}$, which is the claim. Equality holds if the law has the density $f=\bar Fw'^2$, that is, $\bar F=\exp(-\int_{-\infty}^sw'^2)$. Near $w=0$, $\frac{ds}{dw}\sim\vartheta^{-1}w^{-2}$, and for large $w$ it is of the order $w^{-1/2}$. So $\int w'^2ds=\int(\frac{ds}{dw})^{-1}dw$ converges at the lower end and diverges at the upper. Hence $f$ is a density. It falls like $s^{-4}$ on the left, so its variance is finite. A shift changes $m_2$ and not the left side, and equality means that $m_2$ is least, so the mean is zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tr:thm:small}]
+Let $r=\sqrt{1-V}$ and $\kappa(t)=\sqrt t\artanh\sqrt t$. This function is strictly convex, and $R(V)=\kappa(1-V)$. By (P1) $\Lambda(V,\Pi)$ is the least value of $\E\kappa(p^2)$ over laws with mean $0$, $\E p^2=r^2$ and $\int\sqrt{2J\lambda}\,dy\ge\Pi$. So $\Lambda-R$ is the least value of $\E\psi(p^2)$ with $\psi(t)=\kappa(t)-\kappa(r^2)-\kappa'(r^2)(t-r^2)\ge0$, and $\psi(p^2)=2r^2\kappa''(r^2)(|p|-r)^2(1+o(1))$ as $|p|\to r$.
+
+\emph{Upper bound.} Let $f$ be the density of Lemma~\ref{tr:lem:airy} for $\vartheta=1$, cut to $|s|\le\delta/\epsilon$ and normalised. Let $|p|=r_\epsilon+\epsilon s$ with this law of $s$, both signs equally likely, and $r_\epsilon\to r$ such that $\E p^2=r^2$. For $y>0$, $J(y)=(1+O(\delta))\frac r2\bar F$ and $\lambda=\frac1{2\epsilon}f$. So the takings are $(1+O(\delta))\sqrt{2r\epsilon}\int\sqrt{\bar Ff}\,ds$, and $\Pi^4=(1+O(\delta)+o(1))\,4r^2K^4\epsilon^2m_2$. The excess leak is $(1+O(\delta)+o(1))\,2r^2\kappa''\epsilon^2m_2=(1+O(\delta)+o(1))\frac{\kappa''}{2K^4}\Pi^4$, and $\frac1{2K^4}=\frac{27}{32|a_1|^3}$. Let $\epsilon\to0$ and then $\delta\to0$.
+
+\emph{Lower bound.} Take best laws for $\Pi\to0$. As $\E\psi(p^2)=O(\Pi^4)$, the mass outside $\{||p|-r|\le\delta\}$ is $O(\Pi^4)$ for a fixed $\delta$. By the Cauchy--Schwarz inequality this part adds at most $(\int2J\,dy\int_{\rm out}\lambda\,dy)^{1/2}=O(\Pi^2)$ to the takings. For $y$ near $r$, $J(y)\le(r+\delta)\Pp(p>y,|p-r|\le\delta)+O(\Pi^4)$, and the last term again adds $O(\Pi^2)$. The same holds near $-r$, where $J(y)=-\E[p;p<y]$. If the parts near $\pm r$ have the masses $\pi_\pm$ and the second moments $s_\pm$ about $\pm r$, the lemma gives $\int\sqrt{\bar Ff}\,ds\le K\pi_\pm^{3/4}s_\pm^{1/4}$ for each. By H\"older's inequality the two together are at most $K(s_++s_-)^{1/4}$. So $\Pi\le\sqrt{2(r+\delta)}\,K(s_++s_-)^{1/4}+O(\Pi^2)$, and $\E\psi(p^2)\ge(1-o_\delta(1))\,2r^2\kappa''(s_++s_-)$. This is the lower bound, as $\Pi\to0$ and then $\delta\to0$. Finally $\kappa''(1-V)=R''(V)$.
+\end{proof}
+As a check, at $V=0.4$ the computed excess over the limit law is $0.981$, $0.995$ and $0.9987$ at $\Pi=0.048$, $0.022$ and $0.010$ \numbers.
+
+\Credit
+The two limits in \eqref{tr:eq:low} and the region belong to the public part of this project \ours{New results, Section~N30}. The least rate at which a source must be described if it is to be followed with a given error is an old subject. For normal news of order one the least rate of a follower who may not look ahead is known in closed form, and for a source with two values in \emph{discrete} time, with the share of wrong guesses as the measure of error, \citet{stavrouetal2014} give the solution. The value that switches between two levels is a standard test signal in filtering \citep{wonham1964}. We searched by topic for work on telling and earning together, and for closed forms in continuous time with two values, and found nothing that contains the statements above. The search was short, and we say no more than that.
+
+\Meaning
+A price can be kept near the truth by people who earn from it, and they tell little more than they must. What they must tell is the larger of two amounts: what it takes to follow the news, and what it takes to earn so much. For two levels the excess over this was never more than about a quarter in what we computed, and for all news and takings covered by Theorem~\ref{tr:thm:sum} it is at most a factor of two. Somebody who only wants to teach may tell a good deal less: at the greatest takings of all the rate is $1.39$, and a teacher at the same error needs $0.83$. So an estimate of the capacity that a good price needs may use the plain formula $\sz\sqrt{2R(V)/V}$ and be too high by at most that factor. It is never too low. More noise makes it larger, in proportion.
+
+The cheapest teacher keeps the public's confidence at one level and only turns its direction: seldom when it points the right way, and soon when it points the wrong way. She earns nothing. She is a limit, since a price that moves with the flow cannot jump from one side to the other. A little spread in the confidence brings in money like the square root of the spread and costs telling like its square. This is why the first money is almost free.
+
+What it does not mean. All rules here are rules to which the traders commit. Nothing says that rivals or a lone trader in equilibrium would choose them. And the capacity in Corollary~\ref{tr:cor:solv} covers the costs of trading, not a rent.

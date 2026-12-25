@@ -1,0 +1,53 @@
+\section{The argument, read closely}\label{cr:sec:argument}
+
+\subsection{Three steps}
+
+In textbooks the argument that prices are right has three steps \citep{shleifersummers1990,shleifer2000,malkiel2003}. If investors are rational, the price equals the value. If some are not, their mistakes are random and cancel. If the mistakes are alike, rational traders bet against them and remove what is left. A later addition says that those who err lose their money and disappear \citep{friedman1953,alchian1950}. This version is a reconstruction, made largely by critics. We keep it apart from what Fama wrote.
+
+\subsection{What Fama wrote}\label{cr:sec:fama}
+
+\emph{January 1965.} The long article gives the crowd a mechanism and then questions it. `There is no strong reason to expect that each individual's estimates of intrinsic values will be independent of the estimates made by others' \citep[p.~37]{fama1965a}. Dependent noise `would tend to produce ``bubbles''', and `if there are enough of these sophisticated traders, they may tend to prevent these ``bubbles'' from ever occurring' (p.~38). `If there are enough superior analysts, their existence will be sufficient to insure that actual market prices are, on the basis of all available information, best estimates of intrinsic values.' The next sentence asks `How many superior analysts are necessary to insure independence?' A firm answer, he says, is impossible, since their power `probably depends more on the extent of their resources than on their number' (p.~40). Number is offered, questioned and replaced by resources within one page.
+
+\emph{The short version of the same year} \citep{fama1965sp,fama1965faj} keeps the number and drops the question. An efficient market is one `where there are large numbers of rational profit-maximizers actively competing' (pp.~3--4 of the first printing), and `the actions of the many competing participants should cause the actual price of a security to wander randomly about its intrinsic value' (p.~4). Resources come back once, with an if: many analysts `who are fairly good at this sort of thing', who also `have substantial resources at their disposal' (p.~11).
+
+\emph{1970.} The review first gives conditions that are enough: no costs of trading, information that is free to all, and agreement on what it means. Then the price `obviously ``fully reflects'' all available information' \citep[p.~387]{fama1970}. `Speaking, as above, somewhat loosely', the conditions are then relaxed. The market
+\begin{quote}
+may be efficient if `sufficient numbers' of investors have ready access to available information. And disagreement among investors about the implications of given information does not in itself imply market inefficiency unless there are investors who can consistently make better evaluations of available information than are implicit in market prices. (p.~388)
+\end{quote}
+By the last clause a market is efficient if nobody can do better than its prices. This is not the same as prices being right, and Section~\ref{cr:sec:tests} shows how far the two can lie apart. In the first clause access is kept, and being right is dropped. From here on the weight moves from the conditions to the tests. Efficiency can be tested only together with a model of expected returns, and `precise inferences about the degree of market efficiency are likely to remain impossible' \citep[p.~1576]{fama1991}; the two are `the Siamese twins of asset pricing' \citep[p.~1467]{fama2014}. In the reply to behavioural finance it is no longer investors that cancel but anomalies: `apparent overreaction to information is about as common as underreaction' \citep[p.~283]{fama1998}.
+
+\emph{2007.} Fama and French state the missing condition themselves. Following \citet{lintner1969} they note that prices are set as if all agreed on the truth if `the relevant weighted averages of investor assessments are equal to the true expected values'. `The way they must be correct is, however, quite specific, and thus unlikely, except perhaps as an approximation' \citep[Section~1]{famafrench2007}. In their own model misinformed investors must `in aggregate hold the market portfolio' (Section~2.1), and what limits the damage is the informed investors' `share of invested wealth' (Section~4.1). The model has a share of wealth and no number of investors.
+
+So Fama's considered view is not our target. It is an ally: he named the premise that the popular version leaves out, and judged it unlikely to hold exactly. He also gave a reason to doubt it. `The same biases that plague college students \dots\ also occur among experts' \citep[p.~296]{fama1998}. \citet[p.~23]{shleifersummers1990} drew the same conclusion: `judgment biases afflicting investors in processing information tend to be the same'. And of the returns to momentum Fama and French say that `relatively little wealth is controlled by informed investors who understand momentum, perhaps because almost all investors are subject to the underreaction' (Section~4.2). Biases that many people have are shared mistakes in the sense of this work.
+
+\subsection{Five ways to read `sufficient numbers'}\label{cr:sec:readings}
+
+Write $P^\ast$ for the crowd that really exists. The sentence of 1970 can be read in five ways (Table~\ref{cr:tab:readings}).
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{1.9cm}L{5.7cm}L{6.7cm}@{}}\toprule
+Reading & What it says & What follows \\ \midrule
+Possible & some crowds with many informed people price rightly & true, and silent on $P^\ast$ (Theorem~\ref{cr:thm:coverage}(v)) \\
+Universal & every crowd with so many informed people does & false: all may make one mistake (Theorem~\ref{cr:thm:coverage}(iii)); with a given likeness it holds only above a floor (Theorem~\ref{cr:thm:count}) \\
+Generic & normally such crowds do & true only if in normal crowds the money behind shared mistakes cancels, or correctors swallow it \\
+Evidential & the tests are the support; the conditions only say that frictions do not imply error & then all rests on what tests can show (Theorem~\ref{cr:thm:tests}) \\
+Money & enough money of people who value rightly & the question of 1965 (Theorem~\ref{cr:thm:comp}, Corollary~\ref{cr:cor:capital}) \\ \bottomrule
+\end{tabular}
+\caption{Five readings of the condition of 1970.}\label{cr:tab:readings}
+\end{table}
+
+The first, inside a programme of tests, is the most faithful to the text, and we do not ascribe the second to Fama. The second is what the short version of 1965 and later restatements suggest. The clearest is `Markets can be efficient even if many market participants are quite irrational' \citep[p.~60]{malkiel2003}. The generic reading tolerates exceptions, as laws of economics must \citep{hausman1992}. But the exceptions are not scattered at random. They are the crowds whose money follows a shared mistake, and number does not tell which crowds these are. So this reading moves the premise and does not remove it.
+
+\subsection{Where the step fails}\label{cr:sec:step}
+
+Take the premises in their strongest form. The price of $N$ investors is the plain average of their valuations, the valuations are independent draws from one law, and $N$ grows without end. Does the price tend to the best public estimate $\pub$?
+
+\begin{proposition}[the missing premise]\label{cr:prop:missing}
+Let $\pub$ be a number and let $X_1,X_2,\dots$ be independent draws from one law with a finite mean. Then $\frac1N\sum_{i\le N}X_i\to\pub$ almost surely if and only if the law has the mean $\pub$.
+\end{proposition}
+\begin{proof}
+By the strong law of large numbers the average tends almost surely to the mean of the law. This is $\pub$ if and only if the mean is $\pub$.
+\end{proof}
+\lean{in full}. Many people, competition and even independence are not enough. The premise that is missing, that people are right on average, carries the whole weight. That it is equivalent to the conclusion is not a circle. The premise is about \emph{one} person's valuation, the conclusion about the price of a growing crowd, and the law of large numbers is the bridge. But the bridge carries only what is put on it. In logic such an argument is called an enthymeme: invalid as it stands, and valid once a premise that was not stated is added.
+
+The argument is a transfer. Something is proved for an ideal crowd whose mistakes are independent and centred, and it is then said of $P^\ast$, one given crowd with common causes of error. We know of no proof of the transfer in Fama's work or elsewhere. Number does not supply it (Sections~\ref{cr:sec:range} and~\ref{cr:sec:crowd}). Money can, if it is on the right side, but that it is on the right side is then the premise (Section~\ref{cr:sec:money}). Free information does not supply it (Section~\ref{cr:sec:correctors}), nor do tests on returns (Section~\ref{cr:sec:tests}). This does not make the conclusion false. It leaves it unproved, and Fama himself called it an `extreme null hypothesis' that `we do not expect \dots\ to be literally true' \citep[p.~388]{fama1970}.

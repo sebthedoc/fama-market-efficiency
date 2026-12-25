@@ -1,0 +1,148 @@
+\section{Whatever rules they use, if they cover their costs: a floor}\label{pa:sec:floor}
+
+\Idea
+The law of Section~\ref{pa:sec:law} is about one way of trading: orders that are linear in what the trader knows, each of them best for the person who sends it. Perhaps cleverer rules would bring the price nearer to the value. Traders might take turns, or send signals in bursts, or agree beforehand on a code. How much could be gained at most?
+
+There is a bound for all rules. A price learns from orders, and what orders can say in the noise of a market is limited by how large they are. If ten people know the same thing, their orders point the same way without any agreement, and ten orders together are heard ten times as loud. If ten people know ten independent things, their orders agree only by accident or because of what all have already seen in the flow. Then ten people are together no better than one of them would be who knew everything.
+
+\Example
+We take the firm of Section~\ref{pa:sec:law}. It has ten independent parts, the public alone would be wrong by 30 per cent, and the rent is paid by a lead of $0.58$. Under the linear equilibrium the price is wrong by $4.95$ per cent. Inequality \eqref{pa:eq:floor} below says for equal parts
+\[
+ V\ \ge\ 2k\,n\,\frac{1-nV/V_0}{1-V/V_0} .
+\]
+The last factor is near $1$ here. So $V$ is at least about ten times $0.34$, and the typical error is at least about $\sqrt{3.4}=1.84$. With the factor it is $1.81$. No rules by which these people cover their costs bring the price nearer than that.
+
+With a lead of 1 per cent the floor is $3.0$ and the law gives $7.1$. More parts do not always mean a higher floor. It is $3.9$ for thirty parts and $2.9$ for a hundred, because the factor falls when single parts become so small that the public can hardly be wrong about them by $V$.
+
+\Statement
+\emph{The setting.} The value is $\mu=\sum_{i\le n}\mu_i$. Trader $i$, who here stands for a whole kind, knows the process $\mu_i$ up to the present, private coins (chance of her own, by which she may mix her orders) and the public record (the past flow and what the public knew at the start). The coins are independent of all parts, and the value has a finite variance at the start. The pairs $\mathsf W_i$ of part and coins are independent of each other and of the noise. The flow is $dQ=\sum_ix_i\,dt+\sz\,dZ$, and the price is the best forecast from it. An order of trader $i$ costs $x_i^2/(2T)$, where $T$ is her own capacity. Orders have a finite mean square on bounded intervals and may depend in any way on what the trader knows, also on her whole past. Rules are fixed in advance and known to all. The \emph{bill} at the error $V$ is the long-run mean of $\sum_i\E x_i^2/(2T)$. Information is counted in nats, the unit that belongs to the natural logarithm, and $I(\cdot\,;\cdot)$ is mutual information.
+
+\begin{theorem}[a bound for all rules]\label{pa:thm:low}
+Let the public see only the flow after the start. What it knows at the start is, together with the parts and the coins, independent of the noise. It holds finite information about the parts and coins, and it tells no more about the later parts than their past does, also to somebody who knows the coins. Let $R(V)$ be the least rate of information about $(\mu_1,\dots,\mu_n)$, in nats per unit of time, of a record that holds the error of $\mu$ at $V$ and that is, given the parts up to any date, independent of the parts after it. For every rule with the long-run error $V$
+\begin{equation}\label{pa:eq:low}
+ \text{bill}\ \ge\ \frac{\sz^2}T\,R(V).
+\end{equation}
+This is the bound for one trader with the capacity $T$ who knows all parts. With unequal capacities it holds with the largest of them in the place of $T$. If $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with a Brownian motion $W$ for the filtration of all parts together, for instance if all parts return to their means at the same rate $a$ and have normal news, then $R(V)=(\Sigma-2aV)/(2V)$.
+\end{theorem}
+
+So the capacities of people who know different things do not add up. If the parts were known to all of them, $n$ traders would do the work of one with the capacity $nT$, and the bill could be $n$ times smaller. The theorem needs independent parts. If one part foretells another, orders can agree without help from the flow, and the bound fails.
+
+\begin{theorem}[a price for each piece]\label{pa:thm:floor}
+Let $\mu=\sum_{i\le n}\mu_i$ with independent parts $d\mu_i=-a\mu_i\,dt+\sqrt{\Sigma_i}\,dW_i$, $a\ge0$ and $\Sigma=\sum\Sigma_i$. Let the traders be divided into $n$ groups. Group $i$ knows $\mu_i$ up to the present, private coins that are independent across groups and of all parts, and the public record (the past flow and what the public knew at the start). The public starts as in Theorem~\ref{pa:thm:low}. Orders cost $x^2/(2T)$, and each group rents one amount of capacity for all time at the rate $k$, not drawn by lot. If the groups together cover their bills in the long run, with any rules, then the long-run error satisfies
+\begin{equation}\label{pa:eq:floor}
+ \sum_i\sqrt{2k\,(\Sigma_i/V-2a)^+}\ \le\ \sqrt{\Sigma-2aV} .
+\end{equation}
+For $a=0$ this is $V\ge2k\bigl(\sum_i\sqrt{\Sigma_i/\Sigma}\bigr)^2$, and for equal parts $V\ge2kn$.
+\end{theorem}
+
+The number $\bigl(\sum_i\sqrt{\Sigma_i/\Sigma}\bigr)^2$ lies between $1$ and $n$. It counts the parts, and small parts count less. For $a>0$ the floor is lower than $2kn$, and near it if $k$ is small. Then it grows in proportion to the number of parts. At a given rent it does not always grow, as the example shows. For equal parts it is the inequality of the example. The theorem is proved for normal news and one rate of return. The sizes of the parts may differ.
+
+Is the bound of Theorem~\ref{pa:thm:low} the truth, so that clever rules come as near to it as one likes? No, but it is not far from it either. For the next theorem let the parts be independent Brownian motions with the rates $\Sigma/n$, let the public start as in Theorem~\ref{pa:thm:low}, and let $\varphi$ be the least bill, over all rules, all laws of the parts at the start with a finite variance, and all that the public may then know, for an error of at most $V$, divided by the bill $\frac{\sz^2}T\frac\Sigma{2V}$ in \eqref{pa:eq:low}. By scaling $\varphi$ depends on $n$ only.
+
+\begin{theorem}[the bound is not reached, and nearly right]\label{pa:thm:block}
+For all $n\ge2$
+\[
+ 1.022\ \le\ \varphi\ \le\ \tfrac12\lceil\log_2n\rceil^2+2\ln(1+2n) .
+\]
+\end{theorem}
+
+\begin{corollary}\label{pa:cor:strict}
+In Theorem~\ref{pa:thm:floor} let $a=0$ and let the $n\ge2$ parts be equal. Then
+\[
+ V\ \ge\ 2kn\,\Bigl(\frac{n-1+\sqrt{1+0.022\,n}}n\Bigr)^2\ >\ 2kn .
+\]
+\end{corollary}
+
+\Proof
+We begin with a lemma that says what an error costs in information, and what it can pay.
+
+\begin{lemma}\label{pa:lem:rate}
+Let $W$ be a Brownian motion for a filtration to which $\mu$ and the record $\mathcal F_t$ are adapted, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$ and $\E\mu_0^2<\infty$. Let $V$ be the long-run mean of the error $V_t$ of the best estimate of $\mu_t$ from $\mathcal F_t$.
+\begin{enumerate}[label=(\roman*)]
+\item The information of the record about $\mu$ grows in the long run at least at the rate $\frac12(\Sigma/V-2a)^+$. The same holds given further variables $U$, if error and information are taken given $U$ and $W$ is still such a Brownian motion when $U$ is known from the start. The record $dY=\frac{\sqrt{\Sigma-2aV}}V\,\mu\,dt+dB$, with a Brownian motion $B$ independent of $\mu$ and a normal $\mu_0$, attains the rate for $0<V\le\Sigma/(2a)$ (any $V>0$ if $a=0$).
+\item Let the record be a flow $dQ=x\,dt+\sz\,dZ$, with what is known at the start, where $x$ is adapted to the same filtration, $\E\int x^2dt$ is finite up to every date, and $Z$ is a Brownian motion for this filtration, independent of $W$. Then the long-run mean of $\E[x(\mu-p)]$ is at most $\sz\sqrt{\Sigma-2aV}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) All entropies are taken given $U$, if there is such a variable. Let the information be finite up to each date; otherwise nothing is to be shown. Let $\mathsf h$ be differential entropy, and $u_t=\frac1{2\pi e}e^{2\mathsf h(\mu_t\mid\mathcal F_t)}$, so $u_t\le V_t$. Fix $\delta>0$ and put $q=\Sigma\int_0^\delta e^{-2aj}\,dj$. From $t$ to $t+\delta$ the information grows at least by $\mathsf h(\mu_{t+\delta}\mid\mathcal F_t)-\mathsf h(\mu_{t+\delta}\mid\mathcal F_{t+\delta})$. Given $\mathcal F_t$, $\mu_{t+\delta}$ is $e^{-a\delta}\mu_t$ plus an independent normal variable of variance $q$. By the entropy power inequality \citep{stam1959} the growth is at least
+\[
+ \tfrac12\ln\frac{e^{-2a\delta}u_t+q}{u_{t+\delta}}=\beta(u_t)+\tfrac12\ln\frac{u_t}{u_{t+\delta}},\qquad\beta(u)=\tfrac12\ln\bigl(e^{-2a\delta}+q/u\bigr).
+\]
+Add this over the dates $t_0+j\delta\le\bar t$ and take the mean over $t_0\in[\delta,2\delta)$. The logarithms telescope. The first one is bounded from below, since the information up to $2\delta$ is finite. By Jensen's inequality the mean of the last one is at most $\frac12\ln$ of the mean of $V_t$ over a last stretch of length $\delta$, which grows more slowly than $\bar t$. The function $\beta$ is convex and decreasing, so after division by $\bar t$ the rate is at least $\beta(V)/\delta$. Let $\delta\to0$: $\beta(V)/\delta\to\frac12(\Sigma/V-2a)$. Information never falls, so the rate is not negative. For the record in the statement the error solves $\dot V_t=\Sigma-2aV_t-(\Sigma-2aV)V_t^2/V^2$, so it tends to $V$, and by Duncan's theorem the rate is $\frac12(\Sigma-2aV)/V$.
+
+(ii) The price $p=\E[\mu\mid\mathcal F]$ follows $dp=-ap\,dt+\Lambda\,dI$, where $I$ is the Brownian motion of the news in the flow and $\sz\Lambda=\E[x(\mu-p)\mid\mathcal F]$. By It\^o's formula for $\mu^2$ and $p^2$, $\frac d{dt}V_t=\Sigma-2aV_t-\E\Lambda^2$. So the long-run mean of $\E\Lambda^2$ is at most $\Sigma-2aV$, because $V_t\ge0$ and the error at the start is finite. The mean of $\E[x(\mu-p)]=\sz\E\Lambda$ is then at most $\sz\sqrt{\Sigma-2aV}$ by the Cauchy--Schwarz inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:thm:low}]
+Let $\mathcal F$ be the record up to $\bar t$ and $\mathsf W_{-i}$ the pairs other than $\mathsf W_i$. By the chain rule and independence
+\begin{equation}\label{pa:eq:chain}
+ I(\mathsf W_1,\dots,\mathsf W_n;\mathcal F)=\sum_iI(\mathsf W_i;\mathcal F\mid\mathsf W_1,\dots,\mathsf W_{i-1})\ \le\ \sum_iI(\mathsf W_i;\mathcal F\mid\mathsf W_{-i}).
+\end{equation}
+Given $\mathsf W_{-i}$ and the public record the orders of the others are known. The noise is still a Brownian motion, because it is independent of the parts, the coins and the start together. What is left is a white Gaussian channel with feedback and the input $x_i$. So by \citet{kadotazakaiziv1971} the $i$th term is at most $\frac1{2\sz^2}\E\int_0^{\bar t}x_i^2dt$, up to the information at the start. The left side is at least $I(\mu_1,\dots,\mu_n;\mathcal F)$. The record up to any date is made of the parts so far, the coins, the noise and what is known at the start. Here we use the condition on the start: given the parts so far, the record is independent of the later parts. So it is one of the records over which $R$ is the least rate, and $I(\mu_1,\dots,\mu_n;\mathcal F)$ grows in the long run at least at the rate $R(V)$. Divide by $\bar t$. The formula for $R(V)$ is Lemma~\ref{pa:lem:rate}(i): a record tells at least as much about all parts as about $\mu$, and a noisy record of $\mu$ alone tells about the parts only what it tells about $\mu$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:thm:floor}]
+Let $x_i$ be the total order of group $i$ and $T_i$ its capacity. By Cauchy's inequality its trading costs are at least $x_i^2/(2T_i)$. By the proof of Theorem~\ref{pa:thm:low} the mean of $x_i^2$ is at least $2\sz^2$ times the rate at which the record tells about $\mu_i$ to somebody who knows the other parts and coins. Her error about $\mu_i$ is at most $V$, since the public forecast of $\mu$ less the other parts is one estimate. By the condition on the start $W_i$ is still a Brownian motion for somebody who knows the record and $\mathsf W_{-i}$. So the rate is at least $\frac12(\Sigma_i/V-2a)^+$, by Lemma~\ref{pa:lem:rate}(i) with $U=\mathsf W_{-i}$. The bill of group $i$ is at least
+\[
+ \frac{\sz^2}{2T_i}(\Sigma_i/V-2a)^++kT_i\ \ge\ \sz\sqrt{2k(\Sigma_i/V-2a)^+}\ .
+\]
+All revenue together is at most $\sz\sqrt{\Sigma-2aV}$ by Lemma~\ref{pa:lem:rate}(ii). The lemma applies, because the noise is independent of the parts, the coins and the start together.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:thm:block}, the lower bound]
+Let $e=\mu-p$, let bars denote means over dates and states, let $\delta=cV/\Sigma$ with a number $c$ to be chosen, and let $\Delta$ stand for the change over $[t-\delta,t]$. Define $\epsilon$ by $\overline{e_te_{t-\delta}}=(1-\epsilon)V$. Then $\overline{(\Delta\mu-\Delta p)^2}=\overline{(e_t-e_{t-\delta})^2}=2\epsilon V$, so $\epsilon\ge0$. Let $\rho_i$ be the rate of $I(\mathsf W_i;\mathcal F\mid\mathsf W_{-i})$ and $\rho_\Sigma=\sum_i\rho_i$. By the proof of Theorem~\ref{pa:thm:low} the bill is at least $\sz^2\rho_\Sigma/T$, and by \eqref{pa:eq:chain} $\rho_\Sigma$ is at least the rate of $I(\mu;\mathcal F)$. So $\varphi\ge\rho_\Sigma\big/\frac\Sigma{2V}$.
+
+\emph{If $\epsilon$ is small, much has been taught.} $\Delta p$ is known at $t$, and $\Delta\mu$ is normal with variance $\Sigma\delta$ and independent of $\mathcal F_{t-\delta}$. So $I(\mu;\mathcal F_t\mid\mathcal F_{t-\delta})\ge\frac12\ln\bigl(\Sigma\delta/\E(\Delta\mu-\Delta p)^2\bigr)$. Add over a grid with step $\delta$ and average over its position. By Jensen's inequality
+\[
+ \rho_\Sigma\ \ge\ \frac1{2\delta}\ln\frac{\Sigma\delta}{2\epsilon V}=\frac\Sigma{2V}\cdot\frac1c\ln\frac c{2\epsilon} .
+\]
+
+\emph{If $\epsilon$ is large, the parts of the others help.} Since $e_t$ is orthogonal to the record at $t$, $\overline{e_t\Delta\mu}=\overline{e_te_t}-\overline{e_te_{t-\delta}}=\epsilon V$. Let $\alpha_j=\overline{e_t\Delta\mu_j}$, so $\sum_j\alpha_j=\epsilon V$. Somebody who has the record and $\mathsf W_{-i}$ can correct $p_t$ by a multiple of $\sum_{j\ne i}\Delta\mu_j$, whose variance is $(n-1)cV/n$. So her mean error $V^{(i)}$ about $\mu_i$ is at most $V-\bigl(\sum_{j\ne i}\alpha_j\bigr)^2n/((n-1)cV)$. By Jensen's inequality the mean of $V^{(i)}$ over $i$ is at most $V\bigl(1-\frac{n-1}n\frac{\epsilon^2}c\bigr)$. By Lemma~\ref{pa:lem:rate}(i) with $U=\mathsf W_{-i}$, $\rho_i\ge\Sigma/(2nV^{(i)})$, and by Jensen's inequality again
+\[
+ \rho_\Sigma\ \ge\ \sum_i\frac\Sigma{2nV^{(i)}}\ \ge\ \frac\Sigma{2V}\Bigl(1-\frac{n-1}n\frac{\epsilon^2}c\Bigr)^{-1}.
+\]
+Take $c=\frac12$. For $\epsilon\ge0.1498$ the second bound gives the factor $1/(1-\epsilon^2)>1.022$, since $\frac{n-1}n\ge\frac12$. For $\epsilon\le0.1498$ the first gives $2\ln(1/(4\epsilon))>1.022$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:thm:block}, the upper bound]
+By scaling let $\Sigma=\sz=V=1$. We give a rule with orders in bursts, so short that news during a burst can be neglected. Let $J=\lceil\log_2n\rceil$, $\delta=\frac12$ and $\tau=2^J\delta$.
+
+\emph{Parts.} At the dates $j\tau$ each trader in turn, alone, orders in proportion to $\mu_i-m_i$, where $m_i$ is the forecast of $\mu_i$ from her own earlier bursts of this kind alone, until the variance of $\mu_i-m_i$ is $\frac1{4n}$. Before, it was $\frac1{4n}+\frac\tau n$. These errors are independent for different traders. The variance $w$ of the error about a part falls by $dw=-\E x_i^2\,w\,dt$. So this costs at most $\ln(1+4\tau)$ in $\int\E x_i^2dt$ for each trader, and $n\ln(1+4\tau)/\tau$ per unit of time.
+
+\emph{Sums.} Divide $[j\tau,(j+1)\tau)$ into blocks of length $2^l\delta$, $0\le l<J$. At the end of every block that is the first half of a block of the next size, all traders send at once, in one burst, the change of their own parts over the block, so strongly that the public sees the change of $\mu$ over the block with an independent error of variance $1/J$. The cost in $\sum_i\int\E x_i^2dt$ is the length of the block times $J$. Such blocks fill half of the time at each level, so the cost per unit of time is $\frac12J^2$.
+
+\emph{Error.} The public's forecast is at least as good as the one that uses, in $[j\tau,(j+1)\tau)$, only the $m_i$ and the blocks since $j\tau$. For this forecast: the binary digits of $l$ write $[j\tau,j\tau+l\delta]$ as a union of such blocks, at most one for each level, and over the grid each level is used half of the time. The mean error is at most $\frac14$ from the parts, $\frac12J\cdot\frac1J=\frac12$ from the blocks and $\frac12\delta=\frac14$ from news since the last grid date. Together this is $1$, so $V\le1$.
+
+\emph{Bill.} In these units $\varphi$ is at most $\sum_i\int\E x_i^2dt$ per unit of time, which is $\frac12J^2+n\ln(1+4\tau)/\tau$. As $\tau\ge n/2$ and $\ln(1+4\tau)/\tau$ decreases in $\tau$, the last term is at most $2\ln(1+2n)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{pa:cor:strict}]
+As in the proof of Theorem~\ref{pa:thm:floor} the bill of group $i$ is at least $\sz\sqrt{4k\rho_i}$. Let $\rho^0=\Sigma/(2nV)$. We know that $\rho_i\ge\rho^0$, and from the proof of the lower bound in Theorem~\ref{pa:thm:block} that $\sum_i\rho_i\ge1.022\,n\rho^0$. The function $\sum_i\sqrt{\rho_i}$ is concave, so on this set it is least at a corner, where one trader carries the whole excess. So all bills together are at least $\sz\sqrt{4k\rho^0}\,\bigl(n-1+\sqrt{1+0.022\,n}\bigr)$. They are at most $\sz\sqrt\Sigma$. Insert $\rho^0$ and square.
+\end{proof}
+
+\phantomsection\label{pa:tab:rules}\emph{What better rules cost.} The table gives $\varphi$ for rules that we found by numerical search \numbers. In both kinds the traders change the strength and the sign of their orders quickly in an agreed pattern, so that the public can tell the parts from their sum. In the third row each orders, at any moment, in proportion to the present error of the public about her part. In the second she also uses one average of the past of her part, and plays down old errors. The entries are bills that such rules reach. The last row is the number $C_n/n$ of Theorem~\ref{ar:thm:main}(i), which is proved there to be within reach for a small rent. That nothing better exists without a memory is not shown.
+
+\begin{center}\small
+\begin{tabular}{@{}lccccccc@{}}\toprule
+$n$ & 2 & 3 & 5 & 10 & 20 & 100 & 1000\\\midrule
+lower bound for all rules, rounded down & 1.02 & 1.03 & 1.03 & 1.04 & 1.04 & 1.04 & 1.04\\
+rules with a memory & 1.77 & 2.37 & 3.23 & 4.49 & 5.80 & 9.30 & 16.6\\
+rules without a memory & 1.81 & 2.48 & 3.58 & 5.60 & 8.38 & 19.7 & 63.2\\\bottomrule
+\end{tabular}
+\end{center}
+
+To compare with $n$ traders who all know all parts, multiply by $n$. Two traders who each know one of two parts then need $3.6$ times the bill if they trade without a memory, $3.5$ times with such a memory, and never less than $2.04$ times. With the rules of the second row the least error that pays for itself, at a given capacity of each trader, is $\varphi$ times that of one trader who knows everything: $1.8$ times for two traders and nine times for a hundred.
+
+\Credit
+That scattered knowledge is brought together by prices is the idea of \citet{hayek1945}. The proof of Theorem~\ref{pa:thm:low} is made of known pieces. The step \eqref{pa:eq:chain} is close to the dependence balance of \citet{hekstrawillems1989}. \citet{ozarow1984} found the capacity of the Gaussian channel with two senders and feedback, for independent messages. The least energy for sending two correlated Gaussian sources over a channel of this kind is studied by \citet{jainetal2012}, and that a sum can sometimes be sent with less than its parts goes back to \citet{kornermarton1979}. We know these four works from abstracts only. In all of them the senders are designed to serve one receiver, as in the best linear codes for many senders \citep{ardestanizadehwiggerkimjavidi2012}.
+
+In economics, that traders with different knowledge must forecast each other is the subject of \citet{townsend1983}, \citet{fosterviswanathan1996} and \citet{backcaowillard2000}, and stationary linear equilibria with independent pieces exist in discrete time without costs \citep{bernhardtseilertaub2010}. In \citet{goldsteinyang2015}, a market of one round whose traders fear risk, knowledge of different parts makes prices more informative, because trade on one part lowers the risk of trading on the other. Our traders do not fear risk, so this force is absent here. Of these works we have read only \citet{bernhardtseilertaub2010}, in part; what we say of the others is from summaries. We are not aware of an earlier floor of this kind for a market in which knowledge is divided and trading must pay.
+
+\Meaning
+\emph{It means} that the error of divided knowledge is not only the fault of linear rules or of selfishness, although selfishness has its share. Even people who agree on their rules beforehand, and only have to cover their costs together, leave at least about $2k$ for every part, if the rent is small.
+
+\emph{There is a gap.} The floor grows with the first power of the rent, and the law of Section~\ref{pa:sec:law} with the power two thirds. So for a small rent the law is far above the floor. In this market a large part of the gap is the price of selfishness. The law is about people who each do what is best for them. If they could bind themselves to rules that are announced beforehand and kept, the best linear rules would leave an error that grows with the first power of the rent too. Section~\ref{pa:sec:announced} shows this and says under which conditions. The floor itself is not reached (Corollary~\ref{pa:cor:strict}). We do not know the best rule. Nor do we know whether there are equilibria with orders that are not linear, that change in a rhythm, or in which the groups differ, and whether they leave less than the law \open.
+
+\emph{Its conditions} are independent parts, a cost that grows with the square of the order, and noise that nobody can foretell. The bound \eqref{pa:eq:low} holds for other news too, with its own $R(V)$, but the floor \eqref{pa:eq:floor} is proved only for normal news with one rate of return, and for traders who cover their costs and rent one amount of capacity for all time. The last condition matters. If a single trader who knows the whole value may change the amount by a public timetable that is fixed in advance, the floor $2k$ fails (\Found, Theorem 4.29). Whether the floor also fails with a timetable for two or more parts is open \open. The theorems say nothing about people who may tell each other what they know outside the market.
+
+\input{sections/s7b_announced}

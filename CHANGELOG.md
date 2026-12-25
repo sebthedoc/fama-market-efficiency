@@ -2,6 +2,97 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v42.0, 25 December 2026
+
+Added, in `how-wrong/`:
+
+- A text of 71 pages, *How wrong can a price be?*: why a price can become absurd, what keeps it there, and what
+  brings it back. It is the place to start.
+- Its appendices, 43 pages, with full statements and proofs: when the mistakes of a crowd cancel and when they do
+  not; open competition among those who correct; knowledge held in parts; two conversions of published data into
+  a measure of how alike mistakes are; what a corrector is paid; and when correction stops.
+- A claims register of the text (`how-wrong/claims.json`: known, ours, argued, open).
+- Check scripts with their expected output, among them one that redoes the data conversions of the appendices from
+  the published tables and the public forecaster file.
+- Six companion works and a record (sources and check scripts in `how-wrong/works/`):
+
+  - [*A billion investors*](https://github.com/sebthedoc/the-price-of-being-right/blob/v42.0/how-wrong/a-billion-investors-v42.0.pdf), 88 pages: many investors do not make a price
+    right, because what they get wrong together stays in it.
+  - [*Hard to beat and still wrong*](https://github.com/sebthedoc/the-price-of-being-right/blob/v42.0/how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf), 57 pages: a model in which each
+    trader knows a part; each is nearly level with the price, and the price is far from what they know together.
+  - [*When correction stops*](https://github.com/sebthedoc/the-price-of-being-right/blob/v42.0/how-wrong/when-correction-stops-v42.0.pdf), 84 pages: how the pay for putting prices
+    right can fail, for errors that the public cannot see.
+  - [*What helps*](https://github.com/sebthedoc/the-price-of-being-right/blob/v42.0/how-wrong/what-helps-v42.0.pdf), 37 pages: who pays whom for bringing a wrong price back, and
+    remedies that work against themselves.
+  - [*Who wins, and what can be seen from outside*](https://github.com/sebthedoc/the-price-of-being-right/blob/v42.0/how-wrong/who-wins-v42.0.pdf), 47 pages: limits on gains, and what
+    prices and orders can and cannot show about the error.
+  - [*When the terms change*](https://github.com/sebthedoc/the-price-of-being-right/blob/v42.0/how-wrong/when-the-terms-change-v42.0.pdf), 75 pages: what is left of a price's error when those who correct it pay for their means on other terms than a rent committed in advance.
+  - [*The record*](https://github.com/sebthedoc/the-price-of-being-right/blob/v42.0/how-wrong/the-record-v42.0.pdf), 62 pages: cases with numbers and sources, open questions, and
+    ideas that were found false, empty or already known.
+
+Second AI readers have read the companion works and the record in parts; not every statement in them has had a second
+reading, and they have no claims register. No human referee has examined them.
+
+No formula in the text foretells how large an error will be. We tried one, and it failed. The proofs were written and checked by AI systems under the direction of the author, who is responsible for
+the text. In the text of 71 pages and its appendices, each was checked by a reader other than its own author except one short proof, which is marked; a few steps also with the proof checker Lean.
+No human referee has examined them. Where the text says that something was not found in print, it means: not found
+in the works that we could read.
+
+Corrected in the book and in its Part 4 (Section 4.15): at a = 0.15 the computations do not determine the sign
+of the gap between the threshold rules and F_c(k/3); the introduction of the section and `claims_v410.json` said
+that the gap is negative there. No result number or page number changes.
+
+Corrected in the new results (the paragraph after the proposition on short foresight): the revenue of at least
+1.5 c_0 for news in equal steps, known one period ahead, holds at every error of at least 1.875 times the variance
+of one step. The old sentence named no error, and for errors below a tenth of a step it is false.
+
+Corrected in the book, its Part 1, the core text and the new results (capacity rented in advance). The floor of twice the rent
+on the pricing error holds when one amount of capacity is rented for all time. It is not enough that the amounts are
+fixed in advance: with a public timetable of capacity, fixed beforehand, the floor is gone (Theorem 4.29 of the book).
+Two sentences of the core text and three statements of the new results were false as worded; other places now say the
+same condition in full. No theorem of the book changes.
+
+Corrected in the new results (two statements on noise of random size). Proposition N28.1(iv) asked that the size of
+the noise be independent of the outcome, of the noise increments and of the private records. That is not enough: with a
+public random draw the size can follow the price, and the gain can reach 0.5 S against the stated 0.399 S. The size must
+also be independent of all public signals other than the order flow and the size itself. Proposition N32.5(iv) had a
+related gap and now asks that the public record hold only the flow and the noise size. The cases of a noise size fixed in
+advance or capped are unchanged. `claims_v412.json` carries the same corrected statements.
+
+Corrected in the new results (information through links): two published statements that were false as worded.
+First, the formula for the links. The theorem and its table of cases asked separately that the coins of the observers
+and the public starting record be independent of the noises, and that the noises be independent of the signal and of the
+coins. Read one by one, these conditions allow the value to be told to the public at an effort as small as one likes. They
+must hold for coins, starting record, signal and noises taken together. Second, the corollary of the theorem: it fails
+when somebody who sees the same data without trading stands on the public's side, and it now excludes that. The bound of
+the theorem stands, and so do the two uses of the corollary in the table. A third line of that table, on bills for research and capacity, named the corollary
+as a ground it does not use; the line now says what those results rest on. No theorem on bills or discovery changes.
+
+Also now worded "taken together" (new results, and the reference page that the book and every part print): where a coin,
+another public signal, a noise size or the noise was said to be independent of several things.
+
+arXiv ([arXiv:2612.40434](https://arxiv.org/abs/2612.40434), v1, 24 December 2026) holds Edition v40.1, 769 pages.
+Later editions, and this one, are on GitHub and Zenodo, not on arXiv.
+
+Known errors of arXiv v1 (Edition v40.1) include:
+
+- it says that the gap between the threshold rules and F_c(k/3) is negative for a <= 0.15; at a = 0.15 the
+  computations do not determine the sign (corrected here);
+- it prints the bounds 0.01752 and 0.00849, replaced by 0.024 and 0.026 in v41.0 (see the v41.0 entry below, with the
+  other corrections made after v40.1).
+
+Also repaired: a `make filters` target that builds the compiled
+filters of the check programs; `analyse_balance.py` runs without an argument; four missing rows added to the saved
+output `verify_law4_reg.out`.
+
+Also repaired: `make verify-cert525-full` stopped at once on macOS when the path of `PYTHON` was long; it now calls
+`verification/generators/cert5_25/run_tile.sh` for each tile. The check of Certificate 8.23 (run by `make verify-certs`)
+printed `NOT_CERTIFIED_AS_SHIPPED` for the amplitude band [0.8e-11, 1.2e-11] without saying that nothing is claimed
+there. The book says it: the certificate holds on [1.5e-13, 2.5e-13] only. The printed lines now say so. No claim and no
+number changes.
+
+Apart from these, unchanged: the book, its parts, the core text of 90 pages and the 219 pages of new results.
+
 ## v41.2, 24 December 2026
 
 This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results.

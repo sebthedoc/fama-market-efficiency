@@ -1,0 +1,160 @@
+\section{The crowd: when mistakes cancel and when they do not}\label{app:crowd}
+
+These proofs stand behind Sections~1.4, 1.5, 3.1 and 5.1 of the text. The question is what the number of investors can do for a price. The answer: as long as they do not learn from the price, it removes what is private in their mistakes and nothing else.
+
+\subsection{Setting}\label{app:a:set}
+
+There are $N\ge1$ investors and $q\ge1$ securities. Investor $i$ values them at $X_i\in\mathbb R^q$ and has the weight $w_i$ in total demand, $w_i\ge0$, $\sum_iw_i=1$. Valuations are formed before trade and do not depend on the price. With linear demand the weights are the investors' demand slopes. They are shares of wealth if demand grows with wealth, and we say `money' for the weights throughout. The value that public information justifies is $\mu$, the mistake of investor $i$ is $\varepsilon_i=X_i-\mu$, and the price is $p$. The value and all $X_i$ are taken under the same adjustment for risk, so that $\varepsilon_i$ is an error of belief. $\operatorname{conv}S$ is the convex hull of a set $S$, and $\operatorname{dist}(\mu,S)=\inf_{x\in S}\|\mu-x\|$. Put $H(w)=\sum_iw_i^2$. For equal weights $H=1/N$.
+
+\begin{assumption}[the price comes from inside]\label{app:A0}
+$p\in\operatorname{conv}\{X_i:w_i>0\}$ almost surely.
+\end{assumption}
+
+This assumption has a reason: it holds for one security whenever people who do not learn from the price trade among themselves, and each buys below their own valuation and sells above it. People who trade to insure themselves, or who already hold too much, do not.
+
+\begin{proposition}[a closed population]\label{app:closed}
+Let $q=1$, and let the net demand $x_i(p)$ of investor $i$ be positive for $p<X_i$ and negative for $p>X_i$. If the investors trade only among themselves, so that $\sum_ix_i(p)=0$ at the price, then $\min_iX_i\le p\le\max_iX_i$. If $x_i(p)=a_i(X_i-p)$ with $a_i>0$, then $p=\sum_iw_iX_i$ with $w_i=a_i/\sum_ja_j$.
+\end{proposition}
+\begin{proof}
+If $p>\max_iX_i$, every demand is negative and the sum cannot vanish. The other case is the same. With linear demand solve $\sum_ia_i(X_i-p)=0$.
+\end{proof}
+
+\emph{Where the assumption fails.} If investors learn from the price, it can lie outside the range of what each believes alone, and it can be nearer to the value. If they buy in order to resell and cannot sell short, the price can exceed every valuation \citep{harrisonkreps1978}. It is then further from the value than the highest valuation is, if the value is not above that valuation. If only the hopeful can hold \citep{miller1977}, the assumption does not fail: it holds with their weights only. The text treats these cases in Section~3. For several securities the assumption is made and not derived.
+
+\subsection{The range of opinions}
+
+A price that is an average of opinions cannot leave their range, and it need not be near the value even if the value lies inside. That opinions on both sides of the truth are what makes an average good is known as bracketing \citep{larricksoll2006,soll2009}. The value and the set $S$ may be random. The statements then hold state by state, and the $d$ below is the same for all $N$ but not for all states.
+
+\begin{theorem}[coverage]\label{app:coverage}
+Let Assumption~\ref{app:A0} hold. For every $N$ and all weights:
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\|p-\mu\|\ge\operatorname{dist}\bigl(\mu,\operatorname{conv}\{X_i:w_i>0\}\bigr)$.
+\item If $X_i\in S$ for every $i$, then $\|p-\mu\|\ge\operatorname{dist}(\mu,\operatorname{conv}S)$. If $\mu$ is not in the closure of $\operatorname{conv}S$, there is $d>0$ with $\|p-\mu\|\ge d$ for every $N$, all weights and every population drawn from $S$.
+\item If $X_i=X_1$ for every $i$, then $p-\mu=\varepsilon_1$ for every $N$.
+\item If $q=1$ and $X_i\ge\mu+b$ for every $i$ with $b>0$, then $p-\mu\ge b$ for every $N$.
+\item Conversely, if $\mu$ lies in the closure of $\operatorname{conv}S$, then for every $\eta>0$ some finite population with valuations in $S$ and a weighted mean as its price has $\|p-\mu\|\le\eta$.
+\item Coverage is not enough. For $X\ne\mu$ and $S=\{\mu,X\}$ we have $\mu\in\operatorname{conv}S$. Yet for every $N$ a population of $2N+2$ investors from $S$ with equal weights, $N+1$ of whom value at exactly $\mu$, has a price at the distance $\|X-\mu\|/2$ from $\mu$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $p$ is a point of the hull, so its distance from $\mu$ is at least the infimum over the hull. (ii) $\operatorname{conv}\{X_i\}\subseteq\operatorname{conv}S$, and $d=\operatorname{dist}(\mu,\operatorname{conv}S)>0$ if $\mu$ is outside the closure. (iii) The hull is $\{X_1\}$. (iv) The hull lies in $[\mu+b,\infty)$. (v) Points of the convex hull are weighted means of finitely many points of $S$. (vi) Half of the money is at $\mu$ and half at $X$, so $p-\mu=\frac12(X-\mu)$.
+\end{proof}
+
+So a population can price, exactly or as nearly as one likes, every point in the closure of the convex hull of what its members believe, and no other point. Where in the hull the price falls is a question of money. Proposition~\ref{app:closed} and all six parts of the theorem have been checked in the proof assistant Lean~4.
+
+\subsection{The money behind the shared mistake}
+
+Mistakes that are equally alike do not average out. This is old, and it is the formula of Section~1.4 of the text.
+
+\begin{lemma}[the floor of likeness]\label{app:div}
+Let $\E\varepsilon_i=0$, $\E\varepsilon_i^2=\sigma^2$ and $\operatorname{Corr}(\varepsilon_i,\varepsilon_j)=\rho\in[0,1]$ for all $i\ne j$. Then
+\[
+ \operatorname{Var}\Bigl(\sum_iw_i\varepsilon_i\Bigr)=\sigma^2\bigl[(1-\rho)H(w)+\rho\bigr]\ \ge\ \rho\,\sigma^2 .
+\]
+\end{lemma}
+\begin{proof}
+The variance is $\sigma^2\sum_iw_i^2+\rho\sigma^2\sum_{i\ne j}w_iw_j$, and $\sum_{i\ne j}w_iw_j=1-H(w)$.
+\end{proof}
+The identity, for equal weights, is in \citet{clemenwinkler1985}. \citet[eqs.~8 and 9]{greenwoodthesmar2011} have it for owners of a share, with unequal and with equal weights. What they measure is the variance of demand that comes from flows, and not an error against the value. Lemma~\ref{app:div} is checked in Lean. We claim no part of it.
+
+Now let people push back, and drop the assumption that all pairs are equally alike.
+
+\begin{assumption}[demand and correction]\label{app:A3}
+Investor $i$ demands $c_i\varepsilon_i$, where $c_i=Aw_i$ is the money that she exposes to her mistake and $A>0$ is the total. Correctors absorb the net mistaken demand $D=\sum_ic_i\varepsilon_i$ up to the amount $K\ge0$. Each unit that is left over moves the price by $\lambda>0$. So the price is off by $\lambda(|D|-K)^+$.
+\end{assumption}
+
+The \emph{gap} of the population is $G=\lambda\,\E(|D|-K)^+$. The total $A$ is held fixed as $N$ grows. If new investors bring new mistaken money, $A$ grows and so does the gap. New money that is simply right changes nothing in this model, because it demands nothing. Right money lowers the gap in two ways only: it takes the place of mistaken money while $A$ stays fixed, or it acts as correctors' money and raises $K$. New money that errs in the opposite direction lowers the net exposure $|B|$ below, as long as it does not outweigh the first.
+
+The next theorem says that the gap has a floor which is fixed by the size of the shared mistake, by the money that follows it after the money on the other side has been subtracted, and by the correctors' money, and that more investors shrink only what is above the floor.
+
+\begin{theorem}[composition, not number]\label{app:comp}
+Let $\varepsilon_i=\beta_if+u_i$ for $i\le N$, with $\beta_i\in\mathbb R$, $\E|f|<\infty$, $\E[u_i\mid f]=0$, $\E[u_iu_j]=0$ for $i\ne j$ and $\E u_i^2\le\bar\sigma^2$. Put
+\[
+ B=\sum_ic_i\beta_i,\qquad L(B)=\lambda\,\E\bigl[(|Bf|-K)^+\bigr].
+\]
+Then for every $K\ge0$
+\[
+ L(B)\ \le\ G\ \le\ L(B)+\lambda A\,\bar\sigma\sqrt{H(w)} .
+\]
+Hence no population with the net exposure $B$ has a gap below $L(B)$, whatever $N$ and the weights are. If $\delta>L(B)$, every such population with $H(w)\le1/n$ has $G\le\delta$ as soon as $n\ge(\lambda A\bar\sigma)^2/(\delta-L(B))^2$. $L$ does not decrease in $|B|$.
+\end{theorem}
+\begin{proof}
+Let $h(x)=\lambda(|x|-K)^+$. It is convex and changes by at most $\lambda$ per unit of $x$. We have $D=Bf+\sum_ic_iu_i$ and $\E[\sum_ic_iu_i\mid f]=0$. The conditional Jensen inequality gives
+\[
+ G=\E\,\E\Bigl[h\Bigl(Bf+\sum_ic_iu_i\Bigr)\Bigm|f\Bigr]\ \ge\ \E h(Bf)=L(B) .
+\]
+By the bound on the slope, the Cauchy--Schwarz inequality and $\E[u_iu_j]=0$,
+\[
+ G-L(B)\le\lambda\,\E\Bigl|\sum_ic_iu_i\Bigr|\le\lambda\Bigl(\sum_ic_i^2\bar\sigma^2\Bigr)^{1/2}=\lambda A\bar\sigma\sqrt{H(w)} .
+\]
+The two statements about $\delta$ follow. $L$ depends on $B$ through $|B|$, and $(|B||f|-K)^+$ does not decrease in $|B|$ at any value of $f$.
+\end{proof}
+The theorem has been checked in Lean within Assumption~\ref{app:A3}. Its pieces are known. $B$ is the bias of the average belief weighted by money, which is studied in the literature on markets with different beliefs, and the split into a shared part and private parts is the logic of arbitrage pricing \citep{ross1976}. What is added is the pair of bounds with the correctors' money inside, without equal correlations and without a normal distribution.
+
+\emph{How the two theorems connect.} For one security with linear demand the price error under Assumption~\ref{app:A0} is $\sum_iw_i\varepsilon_i=D/A$. It has the size of the gap when $K=0$ and $\lambda A=1$. If at every state of the world the valuations lie in a set whose hull is at least $d_0$ from the value, then $|D|\ge Ad_0$, and the gap is at least $\lambda(Ad_0-K)^+$ for every number of investors.
+
+\subsection{A closed form for normal demand}
+
+If the mistaken demand is normal, the gap can be written down. This is the source of the table in Section~5.1 of the text.
+
+\begin{proposition}[closed form]\label{app:closedform}
+In the setting of Lemma~\ref{app:div} and Assumption~\ref{app:A3} let $D$ be normal with mean zero and standard deviation $s>0$. Let $\phi$ and $\Phi$ be the density and the distribution function of the standard normal law and $\psi(\kappa)=\phi(\kappa)-\kappa(1-\Phi(\kappa))$. Then
+\[
+ G=2\lambda s\,\psi(K/s),\qquad s^2=A^2\sigma^2\bigl[(1-\rho)H(w)+\rho\bigr].
+\]
+$G$ increases strictly in $s$, decreases strictly in $K$ and is proportional to $\lambda$. If $\rho>0$, then for every $N$ and all weights $G\ge2\lambda s_\infty\psi(K/s_\infty)>0$ with $s_\infty=A\sigma\sqrt\rho$.
+\end{proposition}
+\begin{proof}
+With a standard normal $Y$, symmetry gives $\E(|D|-K)^+=2s\,\E(Y-K/s)^+=2s\,\psi(K/s)$. Since $\phi'(\kappa)=-\kappa\phi(\kappa)$, $\psi'(\kappa)=-(1-\Phi(\kappa))<0$. So
+\[
+ \frac{\partial}{\partial s}\,s\psi(K/s)=\phi(K/s)>0,\qquad \frac{\partial}{\partial K}\,s\psi(K/s)=\psi'(K/s)<0 .
+\]
+The formula for $s$ and $s\ge s_\infty$ are Lemma~\ref{app:div}. As $\psi$ decreases strictly to $0$, it is positive.
+\end{proof}
+If $f$ is normal with mean zero, $B\ne0$ and there are no private parts, $D=Bf$, and the same formula with $s^2=B^2\operatorname{Var}f$ is $L(B)$ of Theorem~\ref{app:comp}. Relative to a market without correctors the gap is $\psi(K/s)/\psi(0)$, which is $0.50$, $0.21$ and $0.02$ for $K/s=\frac12,1,2$. The directions in $s$ and $K$, in the weak sense and for any fixed law of $D/s$ with a finite mean, are checked in Lean. The normal formula is not.
+
+Without the normal law the gap still does not rise with $K$, and it does not fall with $s$ as long as the law of $D/s$ stays the same. But a change in $\rho$ can change that law, and then the gap can fall as $\rho$ rises at a fixed $\sigma$, although $s$ rises. Let $\varepsilon_i=\sqrt\rho\,Y+\sqrt{1-\rho}\,Z_i$ with standard normal $Z_i$ and a rare shared shock, $Y=\pm10^2$ with probability $\frac12\cdot10^{-4}$ each and $Y=0$ otherwise. With $K=0$, $\lambda=A=1$ and two equal investors, $G$ falls from $0.564$ to $0.406$ as $\rho$ goes from $0$ to $\frac12$. A shared mistake that is rare and huge does little harm to the mean size of the gap. The mean square rises all the same, from $0.50$ to $0.75$.
+
+\subsection{Tests on returns}
+
+A gap that closes slowly enough leaves almost no trace in returns. So a record of returns that looks fair cannot show that prices are right.
+
+\begin{theorem}[no test on returns can certify a price]\label{app:tests}
+Let the value $\mu_t$ be a Gaussian random walk whose steps have the variance $\sigma_\xi^2>0$. Let $K=0$, let the gap carry its sign, $d_t=\lambda D_t$, and let
+\[
+ \varepsilon_{i,t}=\vartheta\,\varepsilon_{i,t-1}+\sqrt{1-\vartheta^2}\,\sigma\bigl(\sqrt\rho\,\eta_t+\sqrt{1-\rho}\,\zeta_{i,t}\bigr),
+\]
+stationary, with $0<\vartheta<1$ and $\eta_t,\zeta_{i,t}$ independent of each other and of the value and standard normal. With equal weights the gap $d_t=p_t-\mu_t$ is then a stationary normal autoregression with variance $v=\lambda^2A^2\sigma^2[(1-\rho)/N+\rho]$, and its mean size is $G=\sqrt{2v/\pi}$ in every period.
+
+Let $P$ be the law of $T$ returns $r_t=p_t-p_{t-1}$, and $P^0$ the law of $T$ independent normal returns with mean zero and the same variance $\sigma_r^2=\sigma_\xi^2+2(1-\vartheta)v$. If $2(1-\vartheta)v\le\sigma_\xi^2$, then the relative entropy satisfies
+\[
+ \mathrm{KL}(P\,\|\,P^0)\ \le\ T\Bigl(\frac v{\sigma_r^2}\Bigr)^2\frac{(1-\vartheta)^3}{1+\vartheta},
+\]
+and every test of level $\alpha$ that uses the $T$ returns has at most the power $\alpha+\sqrt{\mathrm{KL}/2}$. So for every length $T$, every size $G>0$ and every $\eta>0$ there is $\vartheta<1$ at which no such test has a power above $\alpha+\eta$.
+\end{theorem}
+\begin{proof}
+The mean of the errors is an autoregression with the coefficient $\vartheta$ and the variance $\sigma^2[(1-\rho)/N+\rho]$ (Lemma~\ref{app:div}), and $G$ follows from Proposition~\ref{app:closedform} with $K=0$. The autocovariances of $d_t-d_{t-1}$ are $\gamma_0=2(1-\vartheta)v$ and $\gamma_h=-v(1-\vartheta)^2\vartheta^{h-1}$ for $h\ge1$, and the steps of the value are independent of $d$. So the correlation matrix of the returns is $I+E$, where $E$ has a zero diagonal and the entries $E_{t,t+h}=\gamma_h/\sigma_r^2$. The two laws have the same variances. With the eigenvalues $e_j$ of $E$,
+\[
+ \mathrm{KL}=-\tfrac12\ln\det(I+E)=\tfrac12\sum_j\bigl(e_j-\ln(1+e_j)\bigr).
+\]
+By Gershgorin's theorem $|e_j|\le2\sum_{h\ge1}|\gamma_h|/\sigma_r^2=2(1-\vartheta)v/\sigma_r^2\le\frac12$ under the stated condition. On $[-\frac12,\frac12]$ we have $x-\ln(1+x)\le x^2$. So
+\[
+ \mathrm{KL}\le\tfrac12\sum_je_j^2=\tfrac12\sum_{t,t'}E_{t,t'}^2\le T\sum_{h\ge1}\frac{\gamma_h^2}{\sigma_r^4},
+\]
+which is the bound. By Pinsker's inequality the total variation distance is at most $\sqrt{\mathrm{KL}/2}$, and power minus level is at most that distance. Given $T$, $G$ and $\eta$, choose first $\lambda A\sigma$, $\rho$ and $N$ with $v=\pi G^2/2$ and then $\vartheta$ in $(0,1)$ with
+\[
+ 1-\vartheta\le\min\Bigl\{\Bigl(\frac{2\eta^2\sigma_\xi^4}{Tv^2}\Bigr)^{1/3},\ \frac{\sigma_\xi^2}{2v}\Bigr\}. \qedhere
+\]
+\end{proof}
+Only the last arithmetic step, the choice of $\vartheta$, has been checked in Lean. The theorem extends \citet{summers1986}, who showed for the usual tests that they have almost no power against errors of this kind. The nearest known result is that of \citet{blough1992}, read by us in abstract only: a generic test for a unit root has at best a power equal to its level against any stationary alternative. What we add is an explicit bound for this pair of models. The length of the record is fixed first and the slowness second: for a given slowness a longer record does find the gap in the end. An example: let the mean gap be $3.2$ times the monthly standard deviation of news about the value, let it halve in 69 months, and take 600 months of data. The best of all tests at the level of 5 per cent finds the gap with probability $0.065$ (Table~\ref{app:tab:power}). The theorem is about tests on returns. It says nothing against comparing a price directly with something that has the same value, as with twin shares.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$\vartheta$ (months in which the gap halves) & KL & bound on KL & power of the best test & $\alpha+\sqrt{\mathrm{KL}/2}$ \\ \midrule
+0.97 (23) & 0.357 & 0.548 & 0.173 & 0.473 \\
+0.99 (69) & 0.023 & 0.044 & 0.065 & 0.157 \\
+0.995 (138) & 0.0032 & 0.0072 & 0.055 & 0.090 \\
+0.998 (346) & 0.0002 & 0.0005 & 0.051 & 0.059 \\ \bottomrule
+\end{tabular}
+\caption{A slow gap against a fair game. $T=600$ months, $v/\sigma_\xi^2=16$, so that $G=3.2\,\sigma_\xi$; level $\alpha=0.05$. Computed from the exact covariance; the best test is that of Neyman and Pearson, its power computed exactly and confirmed by simulation.}\label{app:tab:power}
+\end{table}

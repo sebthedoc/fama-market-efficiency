@@ -1,0 +1,38 @@
+A. rent such that 2k=(3 per cent)^2; typical errors in per cent
+ for good 3.00  on demand, walk 1.73  largest gap on demand 3.00
+ both: k2/k at the border 3.0
+ both contracts, price on demand twice the rent: 2.45 ; four times: 3.00
+ cap |x|<=1, k=0.02: in advance value two states 14.14  walk 2.83  on demand walk 1.15
+B. fee per person: k=2e-4 (error 2%), rho*chi so that error is
+  rho chi 0e+00 3.00
+  rho chi 1e-09 3.15
+  rho chi 1e-08 3.44
+  rho chi 1e-07 4.24
+C. rent k=0.01*capacity: V for noise 0.5,1,2,4; Gaussian, bound (ii), two states, smooth
+  0.5  0.115 0.119 0.078 0.070
+  1.0  0.161 0.168 0.118 0.104
+  2.0  0.223 0.238 0.177 0.151
+  4.0  0.307 0.336 0.261 0.218
+  most by doubling the noise, beta=1: 1.5874010519681994  beta=2: 2.0
+D. one fact, S0=sigma=H=1, lease for H: capacity, end error, noise pays
+  k 0.25  normal 1.59 0.2847 0.793  coin 1.41 0.2309 0.707  mean error 0.5
+  k 0.1  normal 3.65 0.0699 0.729  coin 2.61 0.0139 0.522  mean error 0.2
+  k 0.01  normal 16.80 0.0035 0.336  coin 8.33 0.0000 0.167  mean error 0.02
+  k 0.001  normal 64.56 0.0002 0.129  coin 26.33 0.0000 0.053  mean error 0.002
+  ceiling 0.8047423425494115 at z 3.9215539734599827
+E. one normal fact, timetable: k, mean error one, two, many(lease), end error, noise pays one, two; profit one, two
+   0.05 0.666 0.256 0.100 0.100 0.908 0.768 0.515 0.312
+      many: end error 0.027, noise pays 0.601
+   0.15 0.778 0.516 0.300 0.300 0.771 0.788 0.265 0.196
+      many: end error 0.127, noise pays 0.787
+   0.3 0.888 0.766 0.600 0.600 0.564 0.626 0.090 0.074
+      many: end error 0.388, noise pays 0.754
+F. normal news, Sigma=1,a=1/2,k=0.1,S0=1: pays per unit of time with a lease for H; by the date 0.8944271909999159
+  H 0.2 1.83
+  H 1 1.13
+  H 5 0.94
+  H 50 0.90
+G. steady normal news, timetable, a=0: V_N/2k ['2.25', '1.56', '1.27', '1.11']
+H. two values, a=1,k=.1,H=2: by the date with limit C: payment, mean error, information; limit
+  limit of information 3.069  pays with a lease for good: see 2k*s*, s*= 4.03 -> 0.805 per unit of time
+I. share of a normal gap of variance 2k beyond sqrt(2k): 0.3173106000000001  and what a unit earns there / k: 0.48394144903828673

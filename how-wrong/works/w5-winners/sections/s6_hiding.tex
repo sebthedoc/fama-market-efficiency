@@ -1,0 +1,38 @@
+\section{Hiding costs nothing extra only when the cost grows with the square}\label{wi:sec:hiding}
+
+\Idea
+An order that everybody expects earns nothing, since the price has already allowed for it. Does it also cost nothing to avoid such orders? Suppose that a trader takes whatever they wanted to do and removes the part that the public could foresee. What they take in stays the same. What they pay for trading may go up or down. If the cost grows with the square of the order it always goes down. For every other cost there are cases in which it goes up, and then it can pay to be partly understood.
+
+For a lone trader with free trading or a quadratic cost the consequence is clean. In equilibrium this trader earns exactly what they could have secured by hiding completely. Nothing that the market believes about them is worth anything to them.
+
+\Example
+Let the plan for one moment be: sell 1 with probability $\frac34$ and buy 3 with probability $\frac14$. The mean is zero, so nothing can be foreseen. Now add 1 to both, which gives: do nothing with probability $\frac34$ and buy 4 with probability $\frac14$. The public can foresee the added 1, so both plans take in the same. If each unit costs 1, the first plan costs $\frac34\cdot1+\frac14\cdot3=1.5$ and the second $\frac14\cdot4=1$. Being partly understood saves a third. If the cost is the square, the first costs 3 and the second 4, and hiding is cheaper.
+
+\Statement
+Assume \textup{(N1)}. There is one trader. The price is $p=\pub$ and depends on the past flow by a rule. An order costs $C(X)$ per unit of time, where $C$ is convex and even with $C(0)=0$. An order is \emph{hidden} if $\hat X=\E[X\mid\cF]=0$. Let $G_{\mathrm{hid}}$ be the most that hidden orders can earn on $[0,H]$ after cost. An \emph{equilibrium} is a strategy together with a price rule that is the best estimate given this strategy, such that no other strategy earns more against the rule. We admit rules with $\E\int_0^Hp_t(\sz Z)^2dt<\infty$.
+
+\begin{theorem}[hiding]\label{wi:thm:hide}
+\begin{enumerate}[label=(\roman*)]
+\item Take away from a strategy $X$ the part $\hat X$ that is foreseen. The strategy $y=X-\hat X$ is hidden, takes in the same, and changes the cost by $\E\int(C(y)-C(X))\,dt$.
+\item If trading is free or costs $x^2/(2T)$, every equilibrium earns exactly $G_{\mathrm{hid}}$, for every kind of news. If $T<\infty$, its orders cannot be foreseen at all.
+\item $\E C(Y-\E Y)\le\E C(Y)$ holds for all bounded random variables $Y$ if and only if $C(x)=\alpha_0x^2$ with $\alpha_0\ge0$.
+\end{enumerate}
+\end{theorem}
+\ours{New results, Theorems~N2.1 and~N2.2 and Proposition~N2.3}
+
+\Proof
+(i) The process $\hat X$ is known from the flow $Q$. So the new flow $dQ'=y\,dt+\sz\,dZ$ can be computed from $Q$, and the record of $Q'$ is contained in that of $Q$. An order that is hidden from the larger record is hidden from the smaller one. Because $\hat X$ and $p$ are public, $\E[Xp]=\E[\hat Xp]=\E[\hat X\mu]$. So $\E[X(\mu-p)]=\E[y\mu]$, and this is what $y$ takes in against any price rule, since $\E[yp']=0$ for whatever $p'$ is computed from $Q'$.
+
+(ii) For $C(x)=x^2/(2T)$ we have $\E y^2=\E X^2-\E\hat X^2$. So by (i) every strategy, at the price that belongs to it, earns at most $G_{\mathrm{hid}}-\frac1{2T}\E\int\hat X^2dt$, where the last term is absent if trading is free. On the other hand let $X'$ be any hidden strategy. Its flow is $\sz$ times a Brownian motion \citep{liptsershiryaev2001}, so against the equilibrium rule the mean of $X'p$ exists and is zero, and $X'$ earns there what it earns anywhere. So the equilibrium earns at least $G_{\mathrm{hid}}$. Hence it earns exactly this much, and $\hat X=0$ if $T<\infty$.
+
+(iii) For $\alpha_0x^2$ this is the minimum property of the mean. Conversely let $Y$ have mean zero and the values $a_1>0$ and $-a_2<0$, at which $C$ is differentiable. By assumption $w\mapsto\E C(Y+w)$ is least at $w=0$, so $\E C'(Y)=0$. That is $a_2C'(a_1)=-a_1C'(-a_2)=a_1C'(a_2)$. So $C'(a_1)/a_1$ does not depend on $a_1$.\qed
+
+\Credit
+For one period and free trading, that the equilibrium price is the worst rule for the insider is due to \citet{rochetvila1994}. \citet{monteirotourky2026} show for one normal value that every equilibrium takes the most that can be taken, and \citet{bernhardtboulatov2023} say when commitment pays more than equilibrium in one period. What is added here is continuous time, any news, noise that the trader does not see, and the quadratic cost.
+
+\Meaning
+It is often said that insiders gain by misleading the market. In this market, if trading is free or its cost grows with the square, a lone trader gains nothing by it: no bluff, no reputation and no habit adds to what silence would have earned. The theorem needs one trader. Under a charge for each unit traded it changes. For a value with two states the equilibria that we know earn more than hiding, but by an amount that is small against what the charge costs a trader who hides, when the charge is small \ours{New results, Theorems~N3.5 and~N3.6}. If the price reacts to an order within the same auction, it fails too.
+
+For somebody who watches a market the theorem has a use. If the cost grows with the square, the orders of a lone insider cannot be foreseen at all. So a pattern in the total of all orders will not betray such a person. The theorem does not speak of what can be seen in a single account. What shows from outside is that price and orders move \emph{together}, as long as the uninformed do not trade in step with the news (Section~\ref{wi:sec:outside}).
+
+It does not say that an equilibrium exists for each kind of news.

@@ -1,0 +1,51 @@
+Part 1. Likeness of two persons from the correlation of random groups
+  group   500  r = 0.147  implied rho = 3.45 e-4
+  group  1000  r = 0.210  implied rho = 2.66 e-4
+  group  1500  r = 0.272  implied rho = 2.49 e-4
+  group  2000  r = 0.326  implied rho = 2.42 e-4
+  group  2500  r = 0.365  implied rho = 2.30 e-4
+  group  5000  r = 0.496  implied rho = 1.97 e-4
+  trade sizes: mean 8779, median 5239 dollars; lognormal mean square / squared mean = 2.81
+  all clients trade, equal sizes       rho = 0.000233, 1/rho = 4287
+  29 per cent trade in a month         rho = 0.000804, 1/rho = 1244
+  29 per cent trade, lognormal sizes   rho = 0.00225, 1/rho = 444
+Data files
+  c944045b567ab58e53af3dc7e065356d9befb9da8a57eecce0e767ce464be17a  SPFmicrodata.xlsx
+  f4713b7a4bdf718500b415ca8e0b55b624af1211daeb286a1703b07776003764  routputqvqd.xlsx
+  642b1be1c4aa3cca4ec56fb5c8969c75eca6a0986e5ba2313c50dd6aabf3d797  pqvqd.xlsx
+  d83439e6f95fd1e9751fad49da233d6e7d5d0aefd9fc87be4511c19c0ebe24f6  cpiqvmd.xlsx
+  6d71ed02af7c0615104702115554c99f52e470a022c461b6acb56d5c8c5c4072  rucqvmd.xlsx
+  276cea746442ecdea400333337901c0c566676a3b8e1626db2f6700ab2932f91  TB3MS.csv
+  8c689104d326b3d239b5cfd4af2c6e6843aee6f8cb50d9476447a0adeaf8157a  GS10.csv
+Part 2. Professional forecasters; target quarters of 2020 and 2021 left out unless said
+  forecast of       ahead surveys number  rho at least  95% bound  worth at most  with 2020-21
+  real growth           0     223   38.1         0.051     -0.021           13.1         0.044
+  real growth           1     222   38.2         0.010     -0.032           28.2         0.222
+  real growth           2     221   38.1         0.086     -0.014            9.1         0.036
+  real growth           3     215   38.0         0.070     -0.019           10.6         0.038
+  GDP deflator          0     223   37.5         0.008     -0.028           28.8         0.023
+  GDP deflator          1     222   37.6        -0.003     -0.031             --         0.001
+  GDP deflator          2     221   37.6         0.037     -0.030           15.9         0.043
+  GDP deflator          3     215   37.5         0.078     -0.006            9.8         0.077
+  consumer prices       0     121   37.6         0.383      0.126            2.5         0.403
+  consumer prices       1     121   37.7         0.041     -0.028           15.1         0.132
+  consumer prices       2     121   37.7        -0.027     -0.028             --        -0.027
+  consumer prices       3     121   37.5        -0.027     -0.028             --        -0.027
+  unemployment          0     222   38.3         0.192      0.140            4.7         0.224
+  unemployment          1     221   38.3         0.239      0.101            3.9         0.150
+  unemployment          2     220   38.4         0.314      0.118            3.0         0.049
+  unemployment          3     214   38.2         0.316      0.093            3.0        -0.028
+  three-month rate      0     172   33.6         0.112      0.058            7.2         0.109
+  three-month rate      1     171   33.7         0.204      0.048            4.4         0.209
+  three-month rate      2     170   33.7         0.352      0.144            2.7         0.367
+  three-month rate      3     169   33.6         0.505      0.321            1.9         0.520
+  ten-year rate         0     130   36.4         0.153      0.070            5.7         0.149
+  ten-year rate         1     129   36.5         0.245      0.049            3.8         0.250
+  ten-year rate         2     128   36.5         0.331      0.059            2.9         0.345
+  ten-year rate         3     127   36.3         0.403      0.106            2.4         0.425
+second decimal: unemployment, 2 ahead: computed 0.314, printed 0.32
+second decimal: unemployment, 3 ahead: computed 0.316, printed 0.31
+second decimal: three-month rate, 2 ahead: computed 0.352, printed 0.34
+second decimal: three-month rate, 3 ahead: computed 0.505, printed 0.49
+second decimal: ten-year rate, 1 ahead: computed 0.245, printed 0.24
+all numbers within tolerance of the appendix

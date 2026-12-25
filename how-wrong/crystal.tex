@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage[margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,longtable,microtype}
+\usepackage[round,authoryear]{natbib}
+\usepackage{etoolbox}\AtEndEnvironment{longtable}{\addtocounter{table}{-1}}
+\usepackage{pgfplots}\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{4pt plus 1pt}\setlength{\parindent}{0pt}
+\newcommand{\known}[1]{{\small\textsf{[known: #1]}}}
+\newcommand{\ours}[1]{{\small\textsf{[ours: #1]}}}
+\newcommand{\open}{{\small\textsf{[open]}}}
+\newcommand{\openw}[1]{{\small\textsf{[open: #1]}}}
+\newcommand{\proved}[1]{{\small\textsf{[proved: #1]}}}
+\newcommand{\docu}[1]{{\small\textsf{[documented: #1]}}}
+\newcommand{\argued}[1]{{\small\textsf{[argued: #1]}}}
+\newcommand{\guess}{{\small\textsf{[guess]}}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title{How wrong can a price be?\\[4pt]\large Why a price can become absurd, what keeps it there, and what brings it back}
+\author{Sebastian Sonntag}
+\date{Edition v42.0, 25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Prices are said to be right because mistakes cancel and because anyone who spots a wrong price can earn by correcting it. Both reasons have a condition. Mistakes cancel by themselves only if they are not alike, and those who correct must know the value, be able to act, gain by it, hold out until they are paid, and have something to compare the price with. This text follows the two conditions to their end. It asks why a price can become absurd, what keeps it there, and what it needs in order to recover. For each cause it gives the mechanism, a published case with numbers, what was known before and by whom, what we have proved, and what nobody knows. It shows, in models and for errors that the public cannot see, that correction can stop altogether, and that better correction can bring this about. Whether the same holds for absurd prices, which the public can see, is open. It also tells four cases in full: technology shares around 2000, American houses to 2012, bonds that were too cheap in 2008, and GameStop in 2021. A closing section gives the three answers in one place, each sentence marked as proved, documented, argued or guessed. It is an entrance to a much longer work. The proofs are there, in an appendix, or in shorter works beside this text. It does not contain a formula that foretells the size of an error: we tried one, and it failed.
+\end{abstract}
+
+\subsection*{How to read this}
+Every claim that matters carries a mark.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \known{source}: found in print by others.
+\item \ours{place}: ours, and proved at the place named, unless the mark says `computed' or `simulated'. Those are results of our own programs and not theorems. `Core' is the core text and `Book' the book in nine parts; `New results' is their companion volume. All three are public (Section~\ref{sec:where}). `Appendix' is the appendix to this text, a separate file with full statements and full proofs of the results that are in none of the three. A few proofs are in shorter works beside this text, which are named where they are used and listed in Section~\ref{sec:where}. `Our arithmetic' marks a sum that you can repeat.
+\item \open: nobody has shown it, as far as we know. Sometimes words follow that say what is missing, for instance a second reader.
+\item Section~\ref{sec:answers} has four marks of its own. \proved{where}: there is a proof, ours or somebody else's, in a model. \docu{cases}: observed in the cases named. \argued{where}: a reasoning in words, without a model. \guess: we believe it and cannot show it.
+\end{itemize}
+Where we say that something was not found in print, we mean the works that we could read. The proofs were written by AI systems under the direction of the author. Most of those cited here have been read by a second AI reader, and some steps have been checked by the proof checker Lean; Section~\ref{sec:where} says more. No human referee has examined them. Section~\ref{sec:question} needs no background, and a reader in a hurry can go from there to Section~\ref{sec:answers}. Section~\ref{sec:account} has most of the formulas and can be skipped at first; the rest can be read without it. A few letters serve twice, and are explained where they occur: $f$ is a shared mistake in Section~\ref{sec:birth} and a yearly cost in Sections~\ref{sec:holdout} and~\ref{sec:stops}; $T$ is trading capacity in Section~\ref{sec:account} and, for the fund with a last day in Section~\ref{sec:gain}, a number of years; $g$ is a gap in Section~\ref{sec:gain} and the fear of risk in Sections~\ref{sec:holdout} and~\ref{sec:stops}; $S$ is news in these two sections and the trade of others in Section~\ref{sec:winners}; $m$ is a common mistake in Section~\ref{sec:teacher} and the number of parts of knowledge in Section~\ref{sec:parts}; $c$ is a yearly cost, and $c(V)$ in Section~\ref{sec:account} the revenue at the error $V$; $d$ is always a speed at which value is paid or shown.
+
+\setcounter{tocdepth}{1}\tableofcontents
+
+\input{ch01_question}
+\input{ch02_account}
+\input{ch03_birth}
+\input{ch04_block}
+\input{ch05_together}
+\input{ch06_recovery}
+\input{ch07_cases}
+\input{ch08_winners}
+\input{ch09_look}
+\input{ch10_cannot}
+\input{ch11_answers}
+\input{ch12_where}
+
+\subsection*{A note on sources}
+Works marked `abstract', `summary', `as reported by' or `for its idea only' have not been read in full. For several cases we used the working paper version, and numbers in the printed article may differ slightly. The formula for alike mistakes is credited in Section~\ref{sec:billion}. The cases were chosen because they are extreme. They show what can happen and not how often.
+
+\bibliographystyle{plainnat}
+\bibliography{crystal}
+\end{document}

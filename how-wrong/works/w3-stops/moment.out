@@ -1,0 +1,7 @@
+A.   r   error: exact, simulated   pay: formula, simulated
+  0.8  0.250 0.257   0.0800 0.0764
+  0.5  1.000 0.997   0.1250 0.1267
+  0.3  2.333 2.159   0.1050 0.1077
+B. top 0.125000 at v=1.000
+   group of the joint aversion G: G*n-condition gives R=sqrt(1-r^2): [0.0447, 0.866, 1.0]
+   two errors at the cost 0.10: 0.382 2.618

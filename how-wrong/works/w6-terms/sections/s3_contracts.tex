@@ -1,0 +1,294 @@
+\section{Other contracts, other constants}\label{tt:sec:contracts}
+
+\Idea
+Suppose that anybody who knows the news may start to correct the price, on any scale, and may stop again. How wrong does the price stay? One thing is the same under all terms. As long as an error pays more for a unit of capacity than the unit costs, somebody comes. So free entry fixes what an error \emph{pays}, and this number is the price of the capacity.
+
+What does not follow is how \emph{large} the error is. It depends on two things that the word `rent' hides.
+
+The first is when the capacity is paid for. Somebody who rents in advance needs the error to pay the rent \emph{on average}. Good days pay for bad ones, and the average comes out at $2k$. Somebody who can rent at the moment of need waits until the error is large enough and then comes. So the error can never pay more than the rent, not even for a moment. An average has become a ceiling, and below a ceiling there is room.
+
+The second is what trading costs. If twice the pace costs four times as much, what a unit earns is half of the squared error, and an average of what is earned is an average of the squared error. With any other cost it is an average of something else, and then the kind of news comes back into the answer.
+
+\Example
+Let the rent be such that an error of 3 per cent, held for ever, would just pay it. (Typical sizes, invented numbers.) The value is a random walk.
+\begin{center}\small
+\begin{tabular}{@{}L{8.6cm}c@{}}\toprule
+How capacity is paid for & Typical error, per cent\\ \midrule
+Rented in one amount for good & 3.00\\
+Hired at the moment of use, at the same price & 1.73\\
+Both on offer, the hired unit twice as dear & 2.45\\
+Both on offer, the hired unit four times as dear & 3.00\\ \bottomrule
+\end{tabular}
+\end{center}
+The second line is a third of the first in squares. In that market no gap is ever larger than 3 per cent, and all gaps up to it are equally likely. In the third line everybody hires at the moment of use, and in the fourth capacity is also rented in advance: the change comes where the hired unit is three times as dear. If the value were not a random walk but could only be high or low, the second line would be close to zero. So the same price of capacity goes with 3 per cent, 1.73 per cent or almost nothing.
+
+\Statement
+Theorem~\ref{gl:thm:entry} is the rule behind all lines of the example. The first line is then Proposition~\ref{gl:prop:level}(i), the second Corollary~\ref{gl:cor:band}, and the other two are Theorem~\ref{gl:thm:mix}. The rest says how far each of them reaches.
+
+\emph{Costs.} With $T$ units an order $x$ costs $T\psi(x/T)$ per unit of time on use. Here $\psi\ge0$ is even, convex and lower semicontinuous, $\psi(0)=0$, and it may be infinite. What is paid in advance is in $k$, and what is paid on use is in $\psi$. The function
+\[
+ \psi^*(z)=\sup_x\{xz-\psi(x)\}
+\]
+is the most that a unit can earn per unit of time from the error $z$. We take it to be finite, except where a charge $\vk|x|$ on each unit traded is the only cost. Then $\psi^*=0$ on $[-\vk,\vk]$ and $\infty$ outside, Theorem~\ref{gl:thm:entry}(i) holds with the same proof, and it says $|e|\le\vk$. Let $\xi(z)$ be a maximiser, not decreasing and odd. The cost of the earlier section, $\psi=\frac12x^2$, gives $\psi^*=\frac12z^2$. A cap $|x|\le1$ gives $\psi^*=|z|$. A charge $\vk|x|$ under a cap gives $(|z|-\vk)^+$.
+
+\emph{Contracts.} Capacity is rented at a date $s$ for a time $\ell>0$. The decision may use the information $\mathcal H_s$, which is part of what a trader knows at $s$ and grows with $s$. Contracts start at dates from a countable set, except on demand. The two extreme cases are \emph{in advance}, where $\mathcal H_s$ is trivial, and \emph{on demand}, where $\mathcal H_s$ is all that she knows and $\ell$ may be as short as one likes.
+
+\emph{Who sees what.} Here the total order may also come in bursts: $dQ=dL+\sz\,dZ$, where $L$ is adapted and of finite variation, and $dL=X\,dt$ if the orders have a rate. The orders of those in the market, and the price, are functions of news, private coins and the past flow. Nobody sees who trades or what capacity is rented. There may be few traders inside, they may be large, and they may threaten each other. \emph{Free entry} means that no outsider can gain by renting some amount $\tau>0$ of capacity at a date $s$ for the time $\ell$, and trading at a rate.
+
+\begin{theorem}[free entry]\label{gl:thm:entry}
+\begin{enumerate}[label=(\roman*)]
+\item If there is free entry, then for all dates $s$
+\begin{equation}\label{gl:eq:up}
+ \E\Bigl[\frac1\ell\int_s^{s+\ell}\psi^*(e_t)\,dt\Bigm|\mathcal H_s\Bigr]\le k .
+\end{equation}
+In particular, for a stationary error and capacity rented in advance $\E\psi^*(e)\le k$, and on demand $\psi^*(e_t)\le k$ almost surely, for almost every $t$.
+\item If moreover the traders in the market do not lose together, over a finite horizon or with a finite weight on time, then each of them earns zero after all costs, \eqref{gl:eq:up} is an equality for every contract that is in use, and they trade as price takers: $x=T\xi(e)$, where the maximiser is unique.
+\end{enumerate}
+\end{theorem}
+If dates are weighted, the mean over the contract is taken with the weight $w$, and a contract for good has $\ell=\infty$. The proof is the same: the outsider stops trading at a late date, after which the rent has little weight. So for one lease for good $\int w\,\E\psi^*(e_t)\,dt\le k$, with equality if such leases are in use and nobody loses.
+
+So with capacity rented in advance, and an error that is stationary or a lease for good (with the mean over dates weighted by $w$), the competitive market in which capacity is in use has
+\begin{equation}\label{gl:eq:law}
+ \E\,\psi^*(\mu-p)=k .
+\end{equation}
+In words: an outsider who comes with a small amount for a finite time cannot be noticed in the noise. Neither the restraint nor the threats of those inside matter to her, and she comes as long as the error pays for a unit. The bound (i) holds for any number of traders inside. The equality is another matter, and the next two statements say for whom it holds.
+
+\begin{corollary}[how small, how long]\label{gl:cor:finite}
+Let $\psi=\frac12x^2$, $|\mu|\le M$, and let the error be stationary. Suppose that only amounts of at least $\tau$ can be rented, in advance, for the time $\ell $. If no outsider gains by such a contract, then
+\[
+ V\ \le\ 2k+\frac{2M^2\tau\sqrt{V\ell}}\sz  .
+\]
+If anyone inside rents in advance without a loss, $V\ge2k$.
+\end{corollary}
+
+So no number of rivals has to be large. What has to be small is the entrant, compared with the noise during her contract. The corollary does not treat contracts without an end. There a push may have effects for ever.
+
+\begin{proposition}[no exact equilibrium with a trader of positive size]\label{gl:prop:noexact}
+Let the cost be quadratic, let capacity be rented in advance, let dates be weighted as in Section~\ref{tt:sec:market}, and let the news have any law with $0<V_0<\infty$. Suppose that finitely many traders with capacities $T_i>0$, $\cT=\sum T_i$, all order $x_i=T_i(\mu-p)$. Then none of them answers optimally. So under free entry at every scale there is no equilibrium in which finitely many traders, at least one, rent and do not lose together. If capacity is rented for good and $2k\ge V_0$, the market in which nobody rents is an equilibrium.
+\end{proposition}
+
+A trader of positive size holds back a little, since she sees what her orders do to the price. So $V=2k$ is the exact law of a crowd in which nobody counts, and for a few traders it is a limit: they leave $2k$ and a term that depends on the smallest size at which one can enter. We have this proof for the quadratic cost only.
+
+\begin{proposition}[what follows for the error]\label{gl:prop:level}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Quadratic cost, rent in advance.} $V=2k$, for all news with $V_0>2k$ and all noise.
+\item \emph{Other costs, rent in advance.} Traders who cover their bills leave $\E\psi^*(e)\ge k$, whatever their strategies, and \eqref{gl:eq:law} is the case of equality. It implies $V\ge\inf\{v:\bar H(v)\ge k\}$, where $\bar H$ is the least concave function above $v\mapsto\psi^*(\sqrt v)$. But $V$ depends on the news. For a cap $|x|\le1$ the law is $\E|e|=k$. For a value $\pm1$ with even chances and $k<1$ this gives $V=k$. For a random walk (Theorem~\ref{gl:thm:gibbs}) it gives $V=2k^2$.
+\item \emph{Rent on demand.} Let $\vk =\sup\{z:\psi^*(z)\le k\}=\inf_{x>0}(k+\psi(x))/x$. Then $|e|\le\vk$ at almost every date, and $V\le\vk^2$. For the quadratic cost $\vk =\sqrt{2k}$: the bound for the largest squared error is the mean squared error of rent in advance.
+\item \emph{Nothing in advance.} If $k=0$, then $|e|\le\vk =\psi'(0+)$, the charge on the first unit. If the first unit is free, $\vk =0$ and free entry would need $V=0$. If the error is zero, orders with a rate earn nothing before costs. So if every order costs something, nobody orders, and the record says nothing. So there is then no equilibrium with such orders. For the quadratic cost with rent $k$ in advance, the error of the competitive market tends to zero as $k\to0$.
+\item \emph{A menu.} If several technologies $(k_j,\psi_j)$ are offered, in advance, then $\E\psi_j^*(e)\le k_j$ for all of them, with equality for those in use.
+\end{enumerate}
+\end{proposition}
+
+\emph{The zeros are limits.} On demand free entry can also ask for the error zero although trading is costly. Let $\mu=\pm1$ and $\vk <1$. If $\mu=1$, then $p\ge1-\vk >0$, and if $\mu=-1$, then $p<0$. So the sign of the price would tell the news, and $V=0$. The same holds for a value with finitely many values if any two differ by more than $2\vk$. But an error of zero pays for no orders. If orders have a rate and each costs something, correctors who do not lose together would send none, and then the record says nothing. So $0$ is a limit and not an equilibrium. It is not the noise that forbids it, as Proposition~\ref{tt:prop:coin} shows. For a random walk orders with a rate can keep the error inside the band: with $X=\frac{\pi\sz \sqrt\Sigma}{\vk}\tan\frac{\pi e}{2\vk}$ the error has the density $\frac1\vk \cos^2\frac{\pi z}{2\vk}$ on $(-\vk,\vk)$, by the reversal in the proof of Theorem~\ref{gl:thm:gibbs}, and $\E X^2=\pi^2\sz^2\Sigma/\vk^2$ is finite. But they are sent where the error is smaller than $\vk$, and there they do not pay. Orders that pay come only at the edge, and for a random walk this means bursts (Corollary~\ref{gl:cor:band}).
+
+\begin{proposition}[a coin told for certain]\label{tt:prop:coin}
+Let $\mu$ be $1$ or $-1$ with equal chances, and settled. For every $H>0$ there are orders $X$, functions of $\mu$ and the past flow, for which $\sgn Q_H=\mu$ almost surely, while the public never sees more than a Brownian motion $Q/\sz$. Their expected effort is
+\[
+ \E\int_0^HX_t^2\,dt=2\sz^2\ln2 ,
+\]
+and no orders that tell the coin for certain up to $H$ have less. With the cost $x^2/(2T)$ this is the finite bill $\sz^2\ln2/T$.
+\end{proposition}
+So the truth about a yes or no question can be told in full, with a finite effort, in as short a time as one likes. What stands in the way of an equilibrium is free entry. While the coin is being told, some gaps are larger than $\vk$, and others would come. To leave no such gap it would have to be told at once, and an error that is gone at once pays for no orders: for the orders of the proposition the income is $\E\int_0^H(\mu-p)X\,dt=\E\int_0^H|X|\,dt=\sz\sqrt{2H/\pi}$, which tends to $0$ with $H$, while the effort does not.
+
+As a fact about channels the proposition is known in substance: with feedback one bit can be sent over a channel with Gaussian noise without any error at an expected energy as near as one likes to Shannon's limit, and not below it \citep[Theorem~7]{polyanskiypoorverdu2011} \known{read: the abstract, Theorem 7 and the start of its proof}. Orders that steer the flow of an insider to the truth while the public cannot forecast them are those of the continuous-time models of informed trading \citep{back1992,backbaruch2004}; these have no charge on orders and do not speak of the least effort \known{the first by its abstract and by what later work says of it, the second read in part}. We write it out for a fixed date, at which the least effort is reached exactly, to show that the noise is not what forbids an error of zero.
+
+\emph{A random walk, for every cost.} Let $d\mu=\sqrt\Sigma\,dW$ and put $\varsigma=\sz \sqrt\Sigma$, the largest revenue that the noise pays. There is a continuum of traders, each too small to move the price. A \emph{competitive equilibrium} consists of a total capacity $\cT$ and a price that is the best forecast from the flow with $X=\cT\xi(\mu-p)$, such that \eqref{gl:eq:law} holds.
+
+\begin{theorem}[a random walk, any cost]\label{gl:thm:gibbs}
+Let $\psi^*$ be finite and not identically zero, and $k>0$. There is a competitive equilibrium with a stationary error, in which the price is $dp=\frac{\sqrt\Sigma}\sz \,dQ$. At every time the error is independent of all that the public has seen, and has the density
+\begin{equation}\label{gl:eq:gibbs}
+ f(z)=\frac1c\exp\Bigl(-\frac{\cT}{\varsigma}\,\psi^*(z)\Bigr),
+\end{equation}
+where $\cT$ is the only number for which $\E\psi^*(e)=k$. The law of the error, and $V$, depend on $\psi$ and $k$ only, not on $\sz$ or $\Sigma$. The capacity is proportional to $\varsigma$, and the noise traders pay $\varsigma$.
+\end{theorem}
+
+The error behaves like a particle at rest in a bowl of the shape $\psi^*$. We use this only as a formula.
+
+\begin{corollary}[everything on demand]\label{gl:cor:band}
+Let capacity be rented on demand, or let a charge $\vk$ be paid on use and nothing in advance. For the random walk there is a competitive equilibrium with orders of finite variation. The traders push the price only when the error reaches $\pm\vk$, and there just enough to keep it inside. The error is uniform on $[-\vk,\vk]$ and independent of all that the public has seen. So
+\[
+ V=\frac{\vk^2}3,
+\]
+the volume is $\varsigma/\vk$, and all revenue is spent on the charge.
+\end{corollary}
+
+For a charge this is exact. For capacity on demand the cost $\vk$ of each unit traded is the least that hire for ever shorter times can reach, and the corollary is meant in this limit.
+
+What is known about this band, and whether competing traders of positive size reach it, is the subject of Section~\ref{tt:sec:charge}. For four costs the numbers are these.
+
+\begin{center}\small
+\begin{tabular}{@{}L{4.4cm}L{3.7cm}L{3.0cm}c@{}}
+\toprule
+Random walk; cost on use, per unit & What free entry fixes, rent $k$ in advance & $V$, in advance & $V$, on demand\\\midrule
+$\frac12x^2$ & $\E e^2=2k$ & $2k$ & $\frac23k$\\
+cap $|x|\le1$ & $\E|e|=k$ & $2k^2$ & $\frac13k^2$\\
+$|x|^q/q$, with $\frac1q+\frac1r=1$ & $\E|e|^r=rk$ & $(r^2k)^{2/r}\,\Gamma(\frac3r)/\Gamma(\frac1r)$ & $\frac13(rk)^{2/r}$\\
+charge $\vk|x|$ only, $k=0$ & $|e|\le\vk$ & \multicolumn{2}{c}{$\frac13\vk^2$}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $\Gamma(\cdot)$ is Euler's gamma function and not the bound on news below. For the power cost the rent takes the share $1/r$ of the revenue and the cost of trading $1/q$, because $\cT\,\E[e\,\xi(e)]=\varsigma$ and $e\,\xi(e)=r\psi^*(e)$.
+
+\emph{Both contracts at once.} If the same capacity can be had in advance at the rent $k$ and on demand at the price $k'$, free entry gives for all news
+\begin{equation}\label{gl:eq:mix}
+ \E\psi^*(e)\le k,\qquad |e|\le\vk ,
+\end{equation}
+with equality in the first if capacity rented in advance is in use, and with trades on demand only at $|e|=\vk$. So for the quadratic cost $V=2k$ still holds, for all news, as long as somebody rents in advance. If nobody does, only the corridor is left, and the news decides where in it the error lies.
+
+\begin{theorem}[which contract is used]\label{gl:thm:mix}
+Let the value be a random walk, let the same capacity be offered in advance at the rent $k$ and on demand at the price $k'$, let $\vk=\sup\{z:\psi^*(z)\le k'\}$, let $\bar k=\frac1\vk \int_0^\vk \psi^*(z)\,dz$, and suppose $0<\vk <\infty$.
+\begin{enumerate}[label=(\roman*)]
+\item If $0<k<\bar k$, there is an equilibrium in which both contracts are used. The error is independent of the public record and has the density proportional to $\exp(-\cT\psi^*(z)/\varsigma)$ on $[-\vk,\vk]$, where $\cT>0$ is the only number with $\E\psi^*(e)=k$.
+\item If $k\ge\bar k$, there is an equilibrium in which all capacity is hired on demand. The error is uniform on $[-\vk,\vk]$.
+\end{enumerate}
+For the quadratic cost $\bar k=\frac13k'$, and
+\[
+ V=\min\bigl\{2k,\tfrac23k'\bigr\}.
+\]
+\end{theorem}
+
+So for a random walk and the quadratic cost capacity is held in advance, in these equilibria, only if its rent is below one third of the price on demand. For other news the border is another one. If the market that hires on demand only has $\E\psi^*(e)\le k$, it stays an equilibrium when rent in advance is offered as well. For the value $\pm1$ and $\vk<1$ this holds, in the limit of orders in bursts, for every $k>0$: there capacity would never be held in advance, however cheap.
+
+\emph{What one knows when one rents} makes the difference, and not the date. Let capacity be rented for short times on the basis of the public record. Then \eqref{gl:eq:up} says $\E[\psi^*(e_t)\mid\text{public}]\le k$ at all times, with equality where capacity is in use. For the random walk the error is independent of the public record. So this market has the equilibrium of Theorem~\ref{gl:thm:gibbs}, as if capacity were rented once and for all. For the value $\pm1$ with quadratic cost it says $1-p_t^2\le2k$ at all times, where rent in advance says it on average. Section~\ref{tt:sec:leases} follows this case.
+
+\emph{Bills of other forms.} Now capacity is rented in one amount for good again, and trading costs $x^2/(2T)$.
+
+\begin{proposition}[fees, limits to size, ignorance, dearer capacity]\label{cl:prop:costs}
+Consider competitive markets, any news with $V_0<\infty$, and equilibria in which some but not all potential traders are active.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Any bill.} A trader with the capacity $T$ pays $K(T)$ per unit of time in all, for rent, a fee or learning. Then $V=2\min_TK(T)/T$; if there is no minimum there is no such market. For $K(T)=\chi+kT+\frac\varrho2T^2$ with $k,\chi,\varrho>0$ it is $2k+2\sqrt{2\varrho\chi}$. Here $T$, $\chi$ and $1/\varrho$ are measured per trader and are small beside the market: the statement is the limit in which the best size $T$ is a vanishing share of $\cT$.
+\item \emph{A charge on the pace of orders}, $\frac\varrho2x^2$ besides $\frac{x^2}{2T}$, and a fee $\chi$, with $k,\chi,\varrho>0$. Then $V=2(\sqrt k+\sqrt{\varrho\chi})^2$, with the same remark on size.
+\item \emph{Traders who do not know the value.} If a trader knows only part of the news and the public record, and $V_j$ is the error with which she knows $\mu$, then $V=V_j+2k$ if she is active.
+\item \emph{Capacity that becomes dearer.} If the rent is $k(\cT)$, increasing and continuous in the total capacity, and $2k(0)<V_0$, the capacity is the only solution of
+\begin{equation}\label{tt:eq:rise}
+ \hat V(\cT/\sz)=2k(\cT),
+\end{equation}
+and the error is twice the rent that is actually paid.
+\end{enumerate}
+\end{proposition}
+
+Part (iii) is the entrance to \WII, where knowledge comes in parts. Part (iv) brings news and noise back, through the rent. How much? Take $k(\cT)=k_*\cT^\beta$ with $k_*,\beta>0$, so that $\beta$ says by what percentage the rent rises if one per cent more is used. In (ii) below the news is bounded, $|\mu|\le\bar\mu$, and moves as $d\mu=\alpha\,dt+dM$, where nobody foresees the moves of the martingale $M$, and $\Gamma^2=\bar\mu^2w(0)+2\bar\mu\int w\,\E|\alpha|\,dt$.
+
+\begin{proposition}[what noise and news do if capacity is scarce]\label{pc:prop:rise}
+Let $V(\sz)$ be the competitive error, for any news with $0<V_0<\infty$.
+\begin{enumerate}[label=(\roman*)]
+\item More noise raises the error and lowers what the price tells per unit of time. For $\sz<\sz'$
+\[
+ 1\ \le\ \frac{V(\sz')}{V(\sz)}\ \le\ \Bigl(\frac{\sz'}\sz\Bigr)^{\frac{2\beta}{2+\beta}} .
+\]
+\item For bounded news as above, $V\le(2k_*)^{\frac1{1+\beta}}(\sz\Gamma)^{\frac\beta{1+\beta}}$. For stationary normal news with one rate of return, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, and long-run means this holds with $\Gamma=\sqrt\Sigma$, and the ratio of the two sides tends to one as $k_*\to0$.
+\item Traders earn nothing net. The owners of capacity earn $\cT k(\cT)-\int_0^{\cT}k$, that is the share $\frac\beta{1+\beta}$ of the rent. If the owners were content with their costs, price takers could live at an error lower by a factor of at most $1+\beta$, and no lower than that.
+\end{enumerate}
+\end{proposition}
+
+So doubling the noise raises the error by less than a factor of four, whatever the news and however fast the rent rises as a power of the capacity in use. It is at most a factor of two if $\beta\le2$, and $2^{2/3}=1.59$ if the rent rises in proportion to use. Table~\ref{tt:tab:rise} has three kinds of news, each with variance 1.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+Noise $\sz$ & normal & bound (ii) for it & two values & smooth\\\midrule
+0.5 & 0.115 & 0.119 & 0.078 & 0.070\\
+1 & 0.161 & 0.168 & 0.118 & 0.104\\
+2 & 0.223 & 0.238 & 0.177 & 0.151\\
+4 & 0.307 & 0.336 & 0.261 & 0.218\\\bottomrule
+\end{tabular}
+\caption{The squared error if the rent is $0.01$ times the capacity in use. Normal news with $a=1$; a value $\pm1$ that switches at the rate $\frac12$ each way; smooth news $\ddot\mu=-\mu-2\dot\mu+2\dot W$. With a rent that does not rise, each column would be one number, the same for all news \numbers.}\label{tt:tab:rise}
+\end{table}
+
+A few traders who foresee that their own demand raises the rent do not change this by much. For the capacity $T$ put $\theta(T)=2\sqrt2\,\bar\mu\,\sqrt m\,T/\sz$, where $m=\sup_s\frac1{w(s)}\int_s^\infty w\,dt$ is the longest expected remaining life of the market.
+
+\begin{proposition}[few rivals and a rising rent]\label{pc:prop:riseN}
+Let dates be weighted and capacities be chosen without chance. Let $|\mu|\le\bar\mu$, let $N$ traders rent, let the rent be $k(\cT)$ with a derivative of at most $k_1$, and let each foresee how the rent reacts to her own demand. In every equilibrium, with the least capacity $T$ that any of them rents and $\theta=\theta(T)$,
+\[
+ 0\ \le\ V-2k(\cT)\ \le\ 2V(\theta+\theta^2)+4k_1T .
+\]
+\end{proposition}
+If $\cT$ stays bounded as $N$ grows, $T\le\cT/N$ makes the right side of order $1/N$.
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{gl:thm:entry}]
+(i) Let $A\in\mathcal H_s$. The outsider rents $\tau$ units on $A$ and orders $\tau\xi_m(e)$ during the contract, where $\xi_m$ is a bounded maximiser over $|x|\le m$, $\psi^*_m$ is the maximum, and $e$ is the error along the actual flow. All others go on by their rules, as functions of the flow. The new law $\Pp'$ of news, coins and flow has a density with respect to the old law $\Pp$, and by Girsanov's theorem the relative entropy of $\Pp$ with respect to $\Pp'$ on $[s,s+\ell ]$ is at most $\tau^2m^2\ell /(2\sz^2)$. So $\Pp'\to\Pp$ in total variation as $\tau\to0$. The gain per unit is
+\[
+ \E'\Bigl[1_A\int_s^{s+\ell}(\psi^*_m(e_t)-k)\,dt\Bigr],\qquad 0\le\psi^*_m(z)\le m|z| .
+\]
+The density of $\Pp'$ is bounded in $L^2(\Pp)$ for $\tau\le1$, and $\E e_t^2$ is integrable on the interval, so the gain tends to the same expression under $\Pp$. Free entry makes this at most $0$. Let $m\to\infty$. The bound for contracts in advance makes $\psi^*(e_t)$ locally integrable. On demand the inequality holds for all $s$, $\ell $ and $A$, so $\E\int h_t(\psi^*(e_t)-k)\,dt\le0$ for all finite sums $h$ of functions $1_A1_{(s,s+\ell ]}$ with values in $[0,1]$, and by approximation, first with $\psi^*_m$ in place of $\psi^*$, for all predictable $h$ with values in $[0,1]$. As $e$ agrees for almost all $t$ with a predictable process, $h=1_{\{\psi^*_m(e)>k\}}$ may be taken for each $m$.
+
+(ii) A trader with the contract $T$ earns at time $t$ at most $T(\psi^*(e_t)-k)$. As $T$ is known at the date of the contract, the mean of this over the contract is at most $0$ by (i). The total is not negative, so all these inequalities are equalities. For long-run averages the same holds on average.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{gl:cor:finite}]
+Order $\tau e$, $|e|\le2M$. The relative entropy is $\tau^2V\ell/(2\sz^2)$, and by Pinsker's inequality the distance in total variation is at most $\tau\sqrt{V\ell}/(2\sz)$. As $0\le\frac12e^2\le2M^2$, $\frac V2-\frac{M^2\tau\sqrt{V\ell}}\sz \le k$. The second claim is $x e-\frac{x^2}{2T}\le\frac T2e^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{gl:prop:noexact}]
+Put $s=\cT/\sz$. The price is the filter of $dY=\sz^{-1}(dQ+\cT p\,dt)=s\mu\,dt+dZ$. Let trader $i$ order $T_ie-\varepsilon(\mu-\E\mu)$ instead, with $e$ the error along the new flow. The public goes on to use the filter for $s$, but up to a known drift $Y$ now has the strength $s-\varepsilon/\sz$. So the new error $V'$ is at least $\hat V(s-\varepsilon/\sz)$, and before rent she earns
+\[
+ \tfrac{T_i}2V'-\tfrac{\varepsilon^2}{2T_i}V_0\ \ge\ \tfrac{T_i}2\hat V(s-\varepsilon/\sz)-\tfrac{\varepsilon^2}{2T_i}V_0 .
+\]
+By the proof of Lemma~B.1 of \Door, $\hat V(s)=s^{-2}\int_0^{s^2}M(g)\,dg$, where $M$ does not increase and $M(g)<M(0)$ for $g>0$. Moreover $M(g)\to M(0)$ as $g\to0$, because the law of the news and $Y$ tends in total variation to that of independent news and $Z$, and the news has finite variance. So $M$ is not constant on $(0,s^2)$. Hence $M(s^2-)<\hat V(s)$ for $s>0$, and $\hat V(s-\delta)-\hat V(s)$ is at least a positive multiple of $\delta$ for small $\delta$. The gain is of order $\varepsilon$ and the cost of order $\varepsilon^2$. The last claim follows from Theorem~\ref{gl:thm:entry}(ii).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{gl:prop:level}]
+(i) and (v) are \eqref{gl:eq:law} and \eqref{gl:eq:up}. (ii) The first claim is $xe-T\psi(x/T)\le T\psi^*(e)$. The second is Jensen's inequality. If $\mu=\pm1$, then $\E[|e|\mid p]=\frac{1+p}2(1-p)+\frac{1-p}2(1+p)=1-p^2=\E[e^2\mid p]$. For the random walk see below. (iii) $\psi^*$ is even, convex and $0$ at $0$, so $\psi^*(e)\le k$ means $|e|\le\vk$, and $xz-\psi(x)\le k$ for all $x$ means $z\le(k+\psi(x))/x$ for all $x>0$. (iv) is (iii) with $k=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{tt:prop:coin}]
+Let $B$ be a Brownian motion on $[0,H]$ and put $\mu=\sgn B_H$, a fair coin. Given the past of $B$, the chance of $B_H>0$ is $h(t,B_t)$ with $h(t,b)=\Phi(b/\sqrt{H-t})$, $\Phi$ the normal distribution function. By Girsanov's theorem, for one who knows $\mu$ as well, $B$ has at $t<H$ the drift
+\[
+ u_t=\mu\,\frac{\Phi'(z)}{\sqrt{H-t}\;\Phi(z)},\qquad z=\frac{\mu B_t}{\sqrt{H-t}},
+\]
+and $Z=B-\int u\,dt$ is a Brownian motion for her. So $Z$ is independent of $\mu$. Conversely, given $\mu$ and $Z$, the equation $dB=u\,dt+dZ$ has one solution on $[0,H)$, because $u$ is smooth in $B$. So the orders $X=\sz u$ produce the flow $Q=\sz B$. The public sees a Brownian motion, so $\hat X=\E[X\mid\mathcal F]=0$. By Duncan's identity, in the form with feedback \citep{duncan1970,kadotazakaiziv1971}, the information about $\mu$ in the flow up to $t$ is $\frac1{2\sz^2}\E\int_0^tX^2ds$. It equals $\ln2-\E\,h_2(h(t,B_t))$, where $h_2(q)=-q\ln q-(1-q)\ln(1-q)$, and tends to $\ln2$ as $t\to H$, because $h(t,B_t)$ tends to $0$ or $1$. For any orders, private coins included, $\E\int X^2\ge\E\int(X-\hat X)^2\ge2\sz^2I$, where $I$ is the information about $\mu$, and $I=\ln2$ if the flow tells the coin for certain.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gl:thm:gibbs}]
+Put $\beta=\sqrt\Sigma\cT/\sz$ and start with $\mu_0=p_0+e_0$, $e_0$ with the density $f$. With $M=(W-Z)/\sqrt2$ and $N=(W+Z)/\sqrt2$, two independent Brownian motions,
+\[
+ de=-\beta\xi(e)\,dt+\sqrt{2\Sigma}\,dM,\qquad dp=\beta\xi(e)\,dt+\sqrt\Sigma\,dZ=-de+\sqrt{\Sigma/2}\,(dM+dN).
+\]
+The drift of $e$ is monotone and points inwards, so $e$ is well defined. Since $\xi=(\psi^*)'$ almost everywhere, its stationary density is proportional to $\exp(-\beta\psi^*/\Sigma)=\exp(-\cT\psi^*/\varsigma)$. A stationary diffusion on the line is reversible.
+
+\emph{The price is the best forecast.} Fix $t$ and let $\hat e_r=e_{t-r}$. By reversibility $\sqrt{2\Sigma}\,d\hat M=d\hat e+\beta\xi(\hat e)\,dr$ defines a Brownian motion $\hat M$ that is independent of $\hat e_0=e_t$. For the same piece of time the forward increments satisfy $de=-d\hat e$ and
+\[
+ \sqrt{2\Sigma}\,dM=de+\beta\xi(e)\,dt=\sqrt{2\Sigma}\,d\hat M-2\,d\hat e .
+\]
+So $dp=d\hat e+\frac12(\sqrt{2\Sigma}\,d\hat M-2d\hat e)+\sqrt{\Sigma/2}\,dN=\sqrt{\Sigma/2}\,(d\hat M+dN)$. The increments of $p$ before $t$ are therefore functions of $\hat M$ and $N$, which are independent of $e_t$. As $f$ is even, $\E[\mu_t\mid p_s,s\le t]=p_t$. The flow and the price tell the same.
+
+\emph{Capacity.} The derivative of $\E\psi^*(e)$ in $\cT$ is $-\Var\psi^*(e)/\varsigma<0$. As $\cT\to\infty$ the mean tends to $0$, and as $\cT\to0$ to infinity, because $\psi^*$ grows at least linearly. A trader without influence earns most with $\xi(e)$, and nothing after the rent. The revenue is $\cT\E[\xi(e)e]=\varsigma\int(-f')z\,dz=\varsigma$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{gl:cor:band}]
+Replace $X\,dt$ by $dL$, where $L$ grows at $e=\vk$ and falls at $e=-\vk$ and keeps $e$ in the band. Then $e$ is a reflected Brownian motion, stationary with the uniform law and reversible, and the push has the same increments when time is reversed. The proof of the theorem applies with $\cT\xi(e)\,dt$ replaced by $dL$. A trader without influence earns $|e|-\vk \le0$ on each unit traded, and zero at the edges. The account of $e^2$ gives $2\Sigma=2\vk \frac{\sqrt\Sigma}\sz \cdot(\text{volume})$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{gl:thm:mix}]
+Let the total order be $\cT\xi(e)\,dt+dL$ with $L$ as in Corollary~\ref{gl:cor:band}. Then $e$ is a diffusion with the drift $-\beta\xi(e)$ reflected at $\pm\vk$. It is stationary and reversible with the stated density, and the proofs of Theorem~\ref{gl:thm:gibbs} and Corollary~\ref{gl:cor:band} together show that the price is the best forecast. The mean of $\psi^*(e)$ falls strictly from $\bar k$ to $0$ as $\cT$ runs from $0$ to $\infty$. In (i) this gives $\cT$. In both cases no contract gains and those in use break even. For the quadratic cost $\vk^2=2k'$, $\bar k=\vk^2/6$, and $V=\vk^2/3$ in (ii).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{cl:prop:costs}]
+(i) and (ii) With the best orders a trader earns $\frac T2V-K(T)$ in (i), and $\frac V{2(1/T+\varrho)}-kT-\chi$ in (ii). Free entry makes the largest value over $T$ zero. In (ii) it is $\frac1\varrho(\sqrt{V/2}-\sqrt k)^2-\chi$ for $V\ge2k$. (iii) Her best order is $\mu_j-p$ with her estimate $\mu_j$. The price is known to her, so the mean square of $\mu_j-p$ is $V-V_j$, and half of it equals the rent. (iv) If capacity is in use, half of the error equals the rent. The left side of \eqref{tt:eq:rise} falls strictly from $V_0$ to $0$ and the right side rises.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pc:prop:rise}]
+(i) Let $s,s'$ be the values of $\cT/\sz$ at the two levels of noise. If $s'>s$, then $\hat V(s')<\hat V(s)$ although $k(\sz's')>k(\sz s)$, a contradiction. So $s'\le s$ and $V(\sz')\ge V(\sz)$. The number $\frac12s^2\hat V(s)$ is a weighted mean over horizons of the information in $Y$ \citep{duncan1970}, so it does not fall as $s$ grows. This gives the second claim and $s'/s\le(V/V')^{1/2}$. So $\frac{V'}V=\bigl(\frac{\sz's'}{\sz s}\bigr)^\beta\le\bigl(\frac{\sz'}\sz\bigr)^\beta\bigl(\frac V{V'}\bigr)^{\beta/2}$.
+
+(ii) The revenue is $\cT V\le\sz\Gamma$ (\Door, proof of Theorem~B.3(iii)), so $V=2k_*\cT^\beta\le2k_*(\sz\Gamma/V)^\beta$. For the normal news $\cT V=\sz\sqrt{\Sigma-2aV}$, and $V\to0$ as $k_*\to0$.
+
+(iii) The first claims are clear. Let $\cT_b$ solve $\frac12\cT\hat V(\cT/\sz)=\int_0^{\cT}k=\frac{\cT k(\cT)}{1+\beta}$. Then $\hat V(\cT_b/\sz)=\frac{2k(\cT_b)}{1+\beta}$, so $\cT_b\ge\cT$ and $\hat V(\cT_b/\sz)\ge\frac{2k(\cT)}{1+\beta}=\frac V{1+\beta}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pc:prop:riseN}]
+Two facts are taken from \Door, proof of Theorem~B.3. In equilibrium the order $x_i$ of a trader with the capacity $T_i$ lies within $\theta(T_i)T_i\sqrt V$ of $T_i(\mu-p)$, in the norm $\|f\|^2=\int w\,\E f^2dt$. And if she orders $\eta(\mu-p)$ instead, with the capacity $\eta$, she earns before rent at least $\frac\eta2\bigl(V-\frac{2\sqrt2\,\bar\mu\sqrt m}\sz\sqrt V\,\|\delta\|\bigr)$ with $\delta=\eta(\mu-p)-x_i$.
+
+Let the trader with the least capacity $T$ rent $2T$ and order $2T(\mu-p)$. Then $\|\delta\|\le T\sqrt V(1+\theta)$, and she earns at least $TV(1-\theta-\theta^2)$ before rent. The rent of each unit goes up by at most $k_1T$. So her net gain is at least $2Ta-TV(\theta+\theta^2)-2k_1T^2$ with $a=\frac V2-k(\cT)$. Without the change she earns at most $Ta$. So $a\le V(\theta+\theta^2)+2k_1T$. And $a\ge0$, since she does not lose.
+\end{proof}
+
+\Credit
+That free entry takes away profit is classical, and \eqref{gl:eq:law} is such a condition. That a price must stay wrong by what correction costs is the point of \citet{grossmanstiglitz1980}. That the mere possibility of entry and exit can discipline a market with few firms is the idea of contestable markets of Baumol, Panzar and Willig, a literature that we have not read. For a price that is quoted by a fixed rule and seen by all, it is known that competing traders who pay a proportional fee leave a gap which, for a random walk, is uniform between the fees, so that its mean square is a third of the squared fee \citep{milionismoallemiroughgarden2023}. In Corollary~\ref{gl:cor:band} the price is the best estimate from the flow and the gap is not public. The step in the proof of Theorem~\ref{gl:thm:gibbs} by which the past price tells nothing about the present error is known for a Brownian queue \citep[Theorem~2]{oconnellyor2001}, where it is traced to earlier work of Harrison and Williams. For a class of one-sided convex potentials the same two equations, up to scale, are in \citet{landonetal2020}, who state a product form of the stationary law. That noise makes prices less informative is an old result; Proposition~\ref{pc:prop:rise} gives its limits in this market.
+
+We are not aware of this property of the past used for a price, of outsiders who enter for a finite time in a market with private information, or of the comparison of the two contracts in Theorem~\ref{gl:thm:mix}. Our search was short and by topic. Proposition~\ref{tt:prop:coin} is known in substance, as said there. The proofs in this section have been read by a second AI reader in the form before the last corrections. The four cases of the random walk were also simulated in an earlier reading \ours{proved here}.
+
+\Meaning
+The number $2k$ belongs to one contract. What is general is that an error pays, at the margin, what capacity costs. If capacity is bought before the need for it is known, the error pays this on average. If it is bought when it is needed, the error never pays more.
+
+This has a consequence for anybody who would measure. Take two markets with the same price of capacity. If one rents in advance and the other at the moment of use, their squared errors differ by a factor of three for a random walk, and by more for a value that jumps between a few levels. A comparison of errors and costs that does not know the contract can therefore be off by such a factor, and the ratio of the squared error to the rent is two only under the terms of Section~\ref{tt:sec:market}. If the rent rises with use, that ratio stays two, but the rent has to be the one actually paid, and it is higher where the noise is stronger and, in our examples, where the news diffuses.
+
+What it does not mean: nothing here says which contract is the usual one for real correctors. A fund with its own staff and money looks like the first, somebody who borrows shares for a single trade like the second \openw{our guess}. And all of this is about errors that the public cannot see.

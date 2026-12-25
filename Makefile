@@ -6,7 +6,7 @@
 PYTHON ?= python3 -B
 LEAN_DIR ?= lean
 
-.PHONY: help verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all
+.PHONY: help verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all filters
 
 help:
 	@echo "Available targets:"
@@ -16,6 +16,7 @@ help:
 	@echo "  make verify-certs      Tractable interval certificates (~12 to 16 min; excludes 800-tile Cert 5.25)"
 	@echo "  make verify-mr-radii   Macroscopic uniqueness radii, 3 worker processes (~6 min)"
 	@echo "  make verify-docs       Check docs/*.html relative links and local-path hygiene (< 1 s)"
+	@echo "  make filters           Compile the C filters that some programs load (winfilt.c needs macOS)"
 	@echo "  make verify-all        Run verify-fast, verify-docs, and verify-lean"
 	@echo "  make verify-g1         Gap certificate (G1) violation, interval arithmetic (~5 min)"
 	@echo "  make verify-fb4        Two-state equilibrium certificates, needs a C++17 compiler (~2 min)"
@@ -55,6 +56,18 @@ verify-mr-radii:
 verify-docs:
 	$(PYTHON) verification/check_docs.py
 
+# The shared libraries are not shipped. Each is built next to the program that loads it.
+GEN = verification/generators
+filters:
+	cd $(GEN)/v400_fc_bifurcation && $(CC) -O3 -shared -fPIC -o latfilt.dylib latfilt.c
+	cd $(GEN)/v410_threshold_sign && $(CC) -O3 -shared -fPIC -o cu_filter.dylib cu_filter.c
+	cd $(GEN)/v400_law4_eq_floor && $(CC) -O3 -march=native -shared -fPIC -o memfilt.dylib memfilt.c
+	if [ "$$(uname)" = Darwin ]; then \
+	  for d in v400_fc_bifurcation v410_threshold_sign; do \
+	    (cd $(GEN)/$$d && $(CC) -O3 -shared -fPIC -o winfilt.dylib winfilt.c -framework Accelerate) || exit 1; \
+	  done; \
+	else echo "winfilt.c needs Apple's Accelerate framework: not built"; fi
+
 verify-all: verify-fast verify-docs verify-lean
 
 G1C = verification/generators/v410_g1_certificate
@@ -86,5 +99,5 @@ CERT525_DIR ?= build/cert525
 .PHONY: verify-cert525-full
 verify-cert525-full:
 	mkdir -p $(CERT525_DIR)
-	-seq 0 799 | xargs -P $(JOBS) -I{} sh -c 'f=$(CERT525_DIR)/tile_$$(printf %03d {}).json; test -f $$f || { $(PYTHON) verification/generators/cert5_25/repro_g3_tile_sample.py --tiles {} --workers 1 --record verification/g3_800_canonical_tiles.jsonl --out $$f.tmp >$$f.log 2>&1 && mv $$f.tmp $$f; }'
+	-seq 0 799 | xargs -P $(JOBS) -n 1 sh verification/generators/cert5_25/run_tile.sh "$(CERT525_DIR)" "$(PYTHON)"
 	$(PYTHON) verification/generators/cert5_25/check_g3_full.py $(CERT525_DIR) --out $(CERT525_DIR)/summary.json

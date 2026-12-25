@@ -1,0 +1,183 @@
+\section{The last corrector}\label{st:sec:last}
+
+\Idea
+Many markets are not watched by a crowd. There may be a handful of people who know what the thing is worth, and sometimes there is one. Such a person has a bill for just being there: data, staff, a licence, her own time. She stays if her income covers it.
+
+Her income has the same source as before. As her means get cheaper she corrects more sharply. The payers lose more, some of them go, and in the end her income goes with them. It can fall below the bill, and then she leaves. This time the payers do not disappear. Those who had left come back, because nobody takes anything from them any more. The market is busier than before, and its price means nothing.
+
+Whether this happens depends on what she foresees. We say exactly what it needs, because the story is easily told in too strong a form. After that we ask what a few correctors do to each other and to the payers, and how many of them the payers would want.
+
+\Example
+The share is wrong by 30 per cent without correctors, and the payers react in a straight line and give up at $0.8$ of the largest loss. Income is measured in units of what the full volume would lose at the largest loss. One corrector has the bill $\chi=0.02$. While she is there she leaves the squared error $V_1=(2kV_0^2)^{1/3}$, whatever the volume is. When $2k/V_0$ has fallen to $0.072$, this is $0.072^{1/3}=0.42$ of $V_0$, a typical error of 19 per cent. The payers have shrunk to $4.5$ per cent of their full volume, and her income is just $0.02$. If the rent falls further and she leaves for good, the error goes to 30 per cent and the volume to its full size.
+
+Is it wise to leave? With the full volume back she would earn $0.45$, more than twenty times her bill. But this volume would not stay if she came. If she had thought of that when she chose how sharply to correct, she would have left an error of 28 per cent, kept half of the volume and earned $0.14$. She would then have no reason to go, however cheap her means become.
+
+\Statement
+\emph{One corrector.} Normal case, demand as in Theorem~\ref{st:thm:close}, volume chosen in advance. One corrector announces her rule, rents one amount of capacity for all time at the rate $k$ with $0<2k<V_0$, and pays the bill $\chi>0$ per unit of time for being there. Put
+\[
+ V_1=(2kV_0^2)^{1/3},\qquad P(k)=s(V_1)\,D(s(V_1))\Bigl(1-\sqrt{2k/V_1}\Bigr).
+\]
+
+She makes two decisions: how sharply to correct, and whether to be there. In each she may count on the reaction of the payers or take their volume as given. Part (i) is about the first decision. In (ii) she foresees the reaction only in the second, in (iii) in neither, and in (iv) in both.
+
+\begin{proposition}[the last corrector]\label{st:prop:last}
+\begin{enumerate}[label=(\roman*)]
+\item If she takes the volume as given when she sets her rule and she is there, the error is $V_1$, the volume $D(s(V_1))$, and her income before the bill is $P(k)$. If $V_1>V_L$ and $P(k)\ge\chi$, there is a market with her. If $P(k)<\chi$, there is no outcome in which she is there for certain.
+\item Suppose that $P(k)<\chi$ and that she stays away for good, because she knows that the volume would follow her. Then the error is $V_0$, and the payers trade the full volume $D(0)$ at no loss.
+\item Suppose instead that she takes the volume as given in both decisions, and that it is chosen before the payers know whether she is there. Everybody learns this when trading starts, and it does not change later. Let $P(k)<\chi<D(0)\,s(V_1)(1-\sqrt{2k/V_1})$, and let $D$ fall strictly where it is positive. Then there is exactly one outcome. She is there with a certain probability between $0$ and $1$, and this probability tends to $1$ as $P(k)$ rises to $\chi$.
+\item If she foresees the volume in both decisions, her best income does not fall when $k$ falls. So cheaper means never drive her away.
+\end{enumerate}
+\end{proposition}
+
+What does she do in (iv)? She corrects less.
+
+\begin{theorem}[a corrector who counts on the reaction]\label{rn:thm:V1}
+Let the demand be any continuous function that does not increase, with $D(\ell)>0$ for some $\ell>0$, and let $0<2k<V_0$. A lone corrector who announces her rule and foresees the volume earns at most
+\[
+ \max_{2k\le V\le V_0}s(V)\,D(s(V))\Bigl(1-\sqrt{2k/V}\Bigr)
+\]
+before her bill, and she can earn this.
+\begin{enumerate}[label=(\roman*)]
+\item Every error $V_D$ at which the maximum is reached satisfies $V_D\ge V_1$.
+\item If $D(\ell)=A\ell^{-\delta}$ on $(0,\sqrt\Sigma]$ with $0\le\delta<1$, there is one such $V_D$, and $V_D/V_1\to(1-\delta)^{-2/3}$ as $k\to0$.
+\item If $\ell D(\ell)$ does not increase from $\ell_0$ to $\sqrt\Sigma$, then $V_D\ge V_0-\ell_0^2/(2a)$ for every $k$.
+\end{enumerate}
+\end{theorem}
+So the rule that the squared error of a lone corrector grows like the third root of the rent survives payers who react, as long as a rise of the loss by one per cent makes them trade less by a fixed fraction of one per cent. The constant grows without bound as this fraction $\delta$ goes to one.
+
+\emph{A few correctors.} Now let $N$ equal correctors know the value. Each takes the orders of the others as given and counts her own effect on the price. We need two facts about their steady linear outcome with a given volume. They are proved in \Found{} (New results, Corollary~N15.4 for a given capacity and Theorem~N16.4 for a rented one). Write $V=V_0(1-z^2)$ as before and
+\[
+ g_N(z)=1-\frac{z^2}{N(1+z^2)-z^2},\qquad g_\infty=1 .
+\]
+If the $N$ share the total capacity $\cT$, the error solves $\sz s(V)=g_N(z)\,\cT V$, and there is only one. If they rent capacity at the rate $k$ with $0<2k<V_0$, the error $V_N$ is the only root of $\sqrt{2k/V}=g_N(z)$. It does not depend on the volume, it is $V_1$ for $N=1$, and it falls to $2k$ as $N$ grows. Each then earns $\frac1N\sz s(V_N)(1-\sqrt{2k/V_N})$ before the bill, and with given capacity $T$ each earns $TVg_N(1-\frac12g_N)$. In both cases the loss per unit of volume is $s(V)$.
+
+\begin{theorem}[rivals close the market earlier]\label{sc:thm:given}
+Let $N\le\infty$ equal correctors share the total capacity $\cT$, let $D$ be zero from $L<\sqrt\Sigma$ on and positive before, and put $\Phi_N=\Phi/g_N$ with $\Phi$ from Theorem~\ref{st:thm:close}.
+\begin{enumerate}[label=(\roman*)]
+\item The open markets are the solutions of $\Phi_N(z)=\cT$ with $D(\sqrt\Sigma\,z)>0$. They exist if and only if $\cT\le\cT_N:=\max\Phi_N$, and for every $N$ the market closes by a jump.
+\item $\cT_N$ falls strictly in $N$, down to $\cT_\infty=\cT_c>0$. At a given capacity, in the market with the largest open volume, the error falls strictly in $N$ as long as it is open, and the volume does not rise.
+\item If $D$ is continuously differentiable where it is positive, more correctors never lower the error just before the end: no point at which $\Phi_{N+1}$ is largest has a smaller error than a point at which $\Phi_N$ is largest.
+\end{enumerate}
+\end{theorem}
+
+For linear demand the capacity at which the market closes is as follows, in units of $D(0)\sqrt\Sigma/V_0$.
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+The payers give up at the loss & $N=1$ & 2 & 3 & 10 & very many\\ \midrule
+$0.95\sqrt\Sigma$ & 1.31 & 0.46 & 0.42 & 0.38 & 0.36\\
+$0.8\sqrt\Sigma$ & 0.37 & 0.28 & 0.27 & 0.26 & 0.25\\
+$0.5\sqrt\Sigma$ & 0.145 & 0.139 & 0.137 & 0.135 & 0.134\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[entry one by one]\label{sc:thm:entry}
+Let each entrant pay the bill $\chi>0$ per unit of time. The number $N$ becomes known, then the volume is chosen, then trading starts. The payers give up at a loss $L\le\infty$. Capacity is either rented at the rate $k$ with $0<2k<V_0$, or each entrant has the same given capacity and the volume is the largest open one (zero if none is open).
+\begin{enumerate}[label=(\roman*)]
+\item The income of each before the bill falls strictly in $N$ as long as it is positive. So the number of those who enter is unique. It is not larger than with the fixed volume $D(0)$.
+\item If anybody enters, the market is open and $s(V)<L$. So the error is above $V_L$, however small the bill and the rent are.
+\item With rented capacity let $L<\sqrt\Sigma$ and $\chi\to0$. If $V_L\le2k$, the number of entrants grows without limit and the error tends to $2k$. If $2k<V_L<V_1$, the number is in the end the largest $N$ with $V_N>V_L$. If $V_L\ge V_1$, nobody enters at any bill.
+\end{enumerate}
+\end{theorem}
+
+\emph{How many correctors would the payers choose?} They lose from correction on their orders. Let them also gain from a better price, for instance because their firms use it, by $\omega\ge0$ for each unit by which $V$ is lower. If demand comes from many small people who take $\ell$ as given, their gain from trading is $\int_\ell^\infty D$, which we assume to be finite. So they compare $\int_\ell^\infty D-\omega V$ over the number of correctors, with $\ell=0$ and $V=V_0$ if there is none.
+
+\begin{theorem}[none, or as many as possible]\label{sc:thm:choice}
+Let the market be open for the numbers $1,\dots,\bar N$ of correctors and for no others, with the losses $\ell_1<\dots<\ell_{\bar N}$, in either setting of Theorem~\ref{sc:thm:entry} or with a given total capacity. The best number for the payers is $0$ or $\bar N$. Correctors are wanted at all if and only if
+\[
+ \omega>\frac{2a}{\ell_{\bar N}^2}\int_0^{\ell_{\bar N}}D(\ell)\,d\ell .
+\]
+\end{theorem}
+
+\Proof
+\begin{proof}[Proof of Proposition~\ref{st:prop:last}]
+(i) At the volume $\sz$ and the error $V$ her revenue is $\Pi\le\sz s(V)$ by Theorem~\ref{rn:thm:tax}. Let $X$ be the mean square of her orders and $T$ her capacity. Trading and rent cost $X/(2T)+kT\ge\sqrt{2kX}$, and $X\ge\Pi^2/V$ by the Cauchy--Schwarz inequality. So she keeps at most
+\begin{equation}\label{st:eq:keep}
+ \Pi\bigl(1-\sqrt{2k/V}\bigr)\le\sz\,s(V)\bigl(1-\sqrt{2k/V}\bigr)\qquad\text{for }V\ge2k,
+\end{equation}
+and nothing for $V<2k$. The orders $\frac{\sz s(V)}V(\mu-p)$ with the best $T$ attain this, by Lemma~\ref{st:lem:loss}. The derivative of the logarithm of the right side vanishes only where $V^{3/2}=\sqrt{2k}\,V_0$. This is $V_1$, it lies between $2k$ and $V_0$, and it does not depend on $\sz$. The loss is $s(V_1)$, so the volume is $D(s(V_1))$, which is positive if and only if $V_1>V_L$. If she is there for certain, this is the volume, and her income is $P(k)$.
+
+(ii) If nobody corrects, nobody is taxed.
+
+(iii) Put $P_1=s(V_1)(1-\sqrt{2k/V_1})$. If she is there, she leaves $V_1$ and earns $\sz P_1$. She is there with a probability $w$ strictly between $0$ and $1$ only if $\sz P_1=\chi$. The payers expect the loss $w\,s(V_1)$, so $D(w\,s(V_1))=\chi/P_1$. The left side falls from $D(0)>\chi/P_1$ at $w=0$ to $D(s(V_1))<\chi/P_1$ at $w=1$. It is continuous, and it falls strictly while it is positive. So there is one such $w$. She is not there for certain by (i), and she is not away for certain, since at the volume $D(0)$ she would earn $D(0)\,P_1>\chi$. As $P(k)=D(s(V_1))\,P_1$ rises to $\chi$, the root tends to $1$, since $D$ falls strictly where it is positive.
+
+(iv) If she foresees the volume, the error $V$ brings her at most $D(s(V))\,s(V)(1-\sqrt{2k/V})$ or what a lower tax brings (see the next proof). For each choice this rises or stays as $k$ falls, and so does the largest value.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{rn:thm:V1}]
+Put $R(\ell)=\ell D(\ell)$. At the error $V$ her loss per unit of volume may be any $\ell\le s(V)$, so by \eqref{st:eq:keep} she keeps at most $R(\ell)(1-\sqrt{2k/V})$. If $0<\ell<s(V)$, the error $V'>V$ with $s(V')=\ell$ gives at least as much. So the maximum over $\ell=s(V)$ is a bound, and it is attained as in \eqref{st:eq:keep}, with $\sz=D(s(V))$.
+
+(i) Let $2k<V<V_1$. Then $s(V_1)<s(V)$ and $R(s(V))=s(V)D(s(V))\le s(V)D(s(V_1))$. So the income at $V$ is at most $D(s(V_1))\,s(V)(1-\sqrt{2k/V})$. The factor after $D(s(V_1))$ has its only maximum at $V_1$. So $V$ is worse than $V_1$ if $D(s(V_1))>0$. If $D(s(V_1))=0$, the income at $V$ is zero, and $V$ is no maximum, since an error near $V_0$ gives a positive income.
+
+(ii) The logarithm of the income is $\frac{1-\delta}2\ln(V_0-V)+\ln(1-\sqrt{2k/V})$ up to a constant. Its derivative has the sign of
+\[
+ \sqrt{2k}\,(V_0-V)-(1-\delta)\bigl(V^{3/2}-\sqrt{2k}\,V\bigr).
+\]
+For $V\ge2k$ this falls strictly, from a positive value at $2k$ to a negative one at $V_0$. So there is one root, with $(1-\delta)V^{3/2}+\delta\sqrt{2k}\,V=\sqrt{2k}\,V_0$. As $k\to0$ it tends to zero, and then the middle term is small against the last one. So $(1-\delta)V_D^{3/2}\sim\sqrt{2k}\,V_0=V_1^{3/2}$.
+
+(iii) If $s(V)>\ell_0$, a larger $V$ does not lower $R(s(V))$, and it raises the other factor strictly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sc:thm:given}]
+(i) Insert $\sz=D(\sqrt\Sigma\,z)$ in $\sz s(V)=g_N(z)\cT V$. The function $\Phi_N$ is continuous, zero at $0$ and at $L/\sqrt\Sigma$ and positive between them. The rest is as in Theorem~\ref{st:thm:close}(i) and (ii).
+
+(ii) $g_N(z)$ rises strictly in $N$ for $0<z<1$, so $\Phi_N$ falls at each point. The largest volume belongs to the least root of $\Phi_N=\cT$. This root rises in $N$.
+
+(iii) With $y=z^2$, $g_N=\frac{N+(N-2)y}{N+(N-1)y}$, and
+\[
+ -z\,(\ln g_N)'(z)=\frac{2Ny}{\bigl(N+(N-2)y\bigr)\bigl(N+(N-1)y\bigr)}=\frac{2y}{N\bigl(1+(1-\frac2N)y\bigr)\bigl(1+(1-\frac1N)y\bigr)} .
+\]
+This falls strictly in $N$. So $\Phi_{N+1}/\Phi_N=g_N/g_{N+1}$ falls strictly in $z$. Let $z_1$ be a point where $\Phi_N$ is largest and $z_2>z_1$. Then $\Phi_{N+1}(z_2)/\Phi_{N+1}(z_1)<\Phi_N(z_2)/\Phi_N(z_1)\le1$, so $\Phi_{N+1}$ is not largest at $z_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sc:thm:entry}]
+(i) \emph{Rented capacity.} $V_N$ does not depend on the demand. Each earns $\frac1N D(s(V_N))\,s(V_N)(1-\sqrt{2k/V_N})$. As $N$ grows, $V_N$ falls from $V_1$ towards $2k$, and the function $s(V)(1-\sqrt{2k/V})$ rises on $(2k,V_1]$. So no factor rises, and $\frac1N$ falls. The volume is at most $D(0)$, so each income is at most what it would be at the volume $D(0)$, and no more people enter.
+
+\emph{Given capacity $T$ for each.} The open markets solve $\Phi(z)=Ng_N(z)\,T$, and $Ng_N$ rises in $N$. So the least root $z$ rises in $N$, and the largest open volume does not rise. Put $u=1-g_N(z)$. Solving the definition of $g_N$ for $N$ gives $N(1+z^2)=z^2(1+u)/u$. Insert this in $\sz s(V)=g_N\,NT\,V$, with $s(V)=\sqrt\Sigma\,z$ and $V=V_0(1-z^2)$:
+\[
+ TV_0\,\frac{1-u^2}u=\frac{\sz\sqrt\Sigma\,(1+z^2)}{z\,(1-z^2)} .
+\]
+So the income of each, $TVg_N(1-\frac12g_N)$, can be written in two ways:
+\[
+ \tfrac12TV_0\,(1-z^2)(1-u^2)\ =\ \tfrac12\,\sz\sqrt\Sigma\;u\;\frac{1+z^2}z .
+\]
+Let $N$ grow. Then $z$ rises and $\sz$ does not. If $u$ does not fall, the first form shows that the income falls. If $u$ falls, the second one does, since $(1+z^2)/z$ falls on $(0,1)$.
+
+The same holds if $N$ is kept and the volume is made smaller: $z$ rises, and so does $u=z^2/(N(1+z^2)-z^2)$, so the first form falls. Hence each income is at most what it would be at the volume $D(0)$, and no more people enter.
+
+In both settings the number of those who enter is the largest $N$ at which the income covers the bill.
+
+(ii) The bill is covered only if $\sz>0$, that is $s(V)<L$.
+
+(iii) The income is positive if and only if $D(s(V_N))>0$, that is $V_N>V_L$. As $V_N$ falls strictly from $V_1$ to $2k$ without reaching it, this holds for all $N$ if $V_L\le2k$, for a finite number of them if $2k<V_L<V_1$, and for none if $V_L\ge V_1$. As $\chi\to0$ every $N$ with a positive income is reached.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sc:thm:choice}]
+In all these markets $\ell=s(V)$, so $V=V_0-\ell^2/(2a)$, and this holds also for $N=0$. The payers compare the values of
+\[
+ f(\ell)=\int_\ell^\infty D+\frac{\omega\,\ell^2}{2a}-\omega V_0 .
+\]
+The derivative $-D(\ell)+\omega\ell/a$ does not fall in $\ell$, so $f$ is convex. The derivative at $\ell=0$ is $-D(0)<0$. So the largest of the values at $0,\ell_1,\dots,\ell_{\bar N}$ is at an end, and it is at $\ell_{\bar N}$ if and only if $f(\ell_{\bar N})>f(0)$ (or both are equal). That is the stated condition. A closed market gives $-\omega V_0<f(0)$.
+\end{proof}
+
+\Credit
+That too many or too active informed traders harm each other and the uninformed is known. In \citet{biaisfoucaultmoinas2015}, read in part in the working paper of 2013, private investment in fast trading is above what is best for all, and a tax corrects it. In \citet{glodegreenlowery2012}, read in part in a working paper, firms invest in expertise up to the point where more of it would break trade down, which is close to Theorem~\ref{sc:thm:entry}(ii). That a trader who foresees the end holds back is in \citet{kyleouyangwei2011} and \citet{mendelsontunca2004}. That the welfare of hedgers falls with the number of informed traders is in \citet{spiegelsubrahmanyam1992}, for one period, by its abstract. The steady outcome of $N$ correctors is taken from \Found, where its own history is told. The rest is, as far as we know, added here \ours{Proposition~\ref{st:prop:last}, Theorems~\ref{rn:thm:V1} to~\ref{sc:thm:choice}}. We made no search of our own for the effect of the number of informed traders on a market that the uninformed can leave.
+
+\Meaning
+\emph{The last corrector.} The jump in the example needs a person of a particular kind. She thinks of the volume when she decides whether to stay, and not when she decides how sharply to correct. If she thought of it in neither decision, she would come back whenever the full volume returned. There is then only an outcome by chance: in the example she is there with the probability $0.98$ when $2k/V_0=0.06$, and $0.91$ when it is $0.02$, and this chance moves away from one without a jump. If she thinks of it when she sets her rule, cheaper means never make her go, whatever she thinks when she decides whether to stay. We do not know which of these cases describes real people best. So the claim is only this: cheaper means can drive the last corrector away, and whether they do is a question of what she foresees. Nor does every fall of the rent bring her nearer to leaving. While the rent is high, a lower one first raises her income. In the example her income is largest at $2k/V_0=0.26$, and it covers the bill of $0.02$ from $0.72$ down to $0.072$.
+
+\emph{A few correctors.} With the same means in total, two correctors bring the market to its end sooner than one. A merger can keep open a market that rivals would close. This matters if the payers bear nearly the full loss, and hardly at all if they give up at half of it, as the table shows.
+
+A corrector who would drive the payers away earns nothing and does not come. So where people enter one by one, and their number is known before the volume is chosen, correctors stop coming before the payers are gone. Correction can still end at a stroke, when the last one no longer covers her bill. And for the reader of the price the end of entry is no comfort: if news is normal and the payers give up below $\sqrt\Sigma$, tiny bills do not lead to a nearly right price.
+
+\emph{None, or as many as possible.} The first bit of accuracy costs the payers the most. Their loss grows like the root of the variance that is corrected, and their benefit in proportion to it. So a middle number of correctors is never best for them. This rests on what we let them care about. Here a wrong price does not harm their own trades, and they do not mind the uncertainty that remains. In \citet[Proposition~4.3 of the working paper]{mendelsontunca2004} liquidity traders do mind it, and they are best off with a positive amount of private information that is not larger than the informed trader would choose. So with payers who fear risk a middle amount can be best.
+
+\emph{Three ways to enter, and one that announces.} With free entry and a low rent, $2k<V_L$, we have now met different ends. They do not contradict each other. What differs is who sees what, and when capacity is chosen.
+\begin{center}\small
+\begin{tabular}{@{}L{4.6cm}L{4.7cm}L{4.4cm}@{}}\toprule
+Who corrects, and what they see & When capacity is chosen & The error \\ \midrule
+many small ones, who take the volume as given (Theorem~\ref{st:thm:entry}) & together with the volume & $V_0$: no market \\ \addlinespace[4pt]
+many small ones, each of whom sees what her entry does to the volume (Theorem~\ref{st:thm:seen}) & one after the other, and the volume follows & $V_c$, above $V_L$ \\ \addlinespace[4pt]
+a few who count their own effect on the price and pay a tiny bill (Theorem~\ref{sc:thm:entry}(iii)) & after their number is known and the volume is chosen & $V_N$ for the last number $N$ with $V_N>V_L$. Nobody comes if $V_L\ge V_1$ \\ \addlinespace[4pt]
+one who announces her rule and foresees the volume (Theorem~\ref{rn:thm:V1}) & before the volume is chosen & at least $V_1$, and above $V_L$ \\ \bottomrule
+\end{tabular}
+\end{center}

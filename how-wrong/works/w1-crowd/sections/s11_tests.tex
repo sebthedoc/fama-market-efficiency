@@ -1,0 +1,259 @@
+\section{Fair returns do not show right prices}\label{cr:sec:tests}
+
+\Idea
+The best defence of prices is their record. Economists have tested returns for sixty years, and have found them hard to foretell. But returns are \emph{changes} of prices. An error that closes slowly changes the price a little each month, and the little is lost in the news. So a price can be far from the truth for years while its changes look as they should.
+
+\Example
+Let the error be typically 4 times as large as a typical month's news about the value (3.2 times on average), and let it halve in 69 months. If a month's news is 4 per cent, the error is typically 16. Take fifty years of monthly returns. The best of all tests that err in one case out of twenty when there is no error finds this one with probability 0.065. That is hardly more than the 0.05 with which it would cry wolf.
+
+\Statement
+First, there is one situation in which fair returns do show it.
+
+\begin{proposition}[a last day, and an exactly fair game]\label{cr:prop:terminal}
+Let the thing pay $Y$ at a time $n$, and let $\pub_t=\E[Y\mid\mathcal F_t]$, where $\mathcal F_t$ is what is public at $t$, prices included. If $\E[p_{t+1}-p_t\mid\mathcal F_t]=0$ for every $t<n$ and $p_n=Y$, then $p_t=\pub_t$ almost surely for every $t\le n$.
+\end{proposition}
+\begin{proof}
+Both $p$ and $\pub$ are martingales, so $p_t-\pub_t=\E[p_n-\pub_n\mid\mathcal F_t]=0$.
+\end{proof}
+\lean{in full} So the step from fair returns to right prices is valid if there is a last day and if returns are \emph{exactly} fair. No test establishes the second.
+
+For tests we use three words. The \emph{level} of a test is the chance that it cries wolf, and its \emph{power} the chance that it finds an error that is there. The \emph{relative entropy} of two laws says how far they are apart, as seen by the best test between them. If it is small, no test tells them apart well.
+
+\begin{theorem}[no test on returns can certify a price]\label{cr:thm:tests}
+Let the best public estimate $\pub_t$ be a Gaussian random walk whose steps have the variance $\sigma_\xi^2>0$. Let $K=0$, let the error carry its sign, $d_t=p_t-\pub_t=\lambda D_t$, and let
+\[
+ \varepsilon_{i,t}=\vartheta\,\varepsilon_{i,t-1}+\sqrt{1-\vartheta^2}\,\sigma\bigl(\sqrt\rho\,\eta_t+\sqrt{1-\rho}\,\zeta_{i,t}\bigr),
+\]
+stationary, with $0<\vartheta<1$ and $\eta_t,\zeta_{i,t}$ standard normal and independent of each other and of $\pub$. With equal weights $d_t$ is then a stationary normal autoregression with variance $v=\lambda^2A^2\sigma^2[(1-\rho)/N+\rho]$, and the gap is $\Gap=\sqrt{2v/\pi}$ in every period.
+
+Let $\Pp_1$ be the law of $n$ returns $r_t=p_t-p_{t-1}$, and $\Pp_0$ the law of $n$ independent normal returns with mean zero and the same variance $\sigma_r^2=\sigma_\xi^2+2(1-\vartheta)v$. If $2(1-\vartheta)v\le\sigma_\xi^2$, the relative entropy satisfies
+\begin{equation}\label{cr:eq:kl}
+ \mathrm{KL}(\Pp_1\,\|\,\Pp_0)\ \le\ n\Bigl(\frac v{\sigma_r^2}\Bigr)^2\frac{(1-\vartheta)^3}{1+\vartheta},
+\end{equation}
+and every test of level $\alpha$ that uses the $n$ returns has at most the power $\alpha+\sqrt{\mathrm{KL}/2}$. So for every length $n$, every gap $\Gap>0$ and every $\eta>0$ there is $\vartheta<1$ at which no such test has a power above $\alpha+\eta$.
+\end{theorem}
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{cr:thm:tests}]
+The mean of the mistakes is an autoregression with the coefficient $\vartheta$ and the variance $\sigma^2[(1-\rho)/N+\rho]$ (Lemma~\ref{cr:lem:floor}), and the gap follows from Proposition~\ref{cr:prop:closedform} with $K=0$. The autocovariances of $d_t-d_{t-1}$ are $\gamma_0=2(1-\vartheta)v$ and $\gamma_h=-v(1-\vartheta)^2\vartheta^{h-1}$ for $h\ge1$, and the steps of $\pub$ are independent of $d$. So the correlation matrix of the returns is $I+E$, where $E$ has a zero diagonal and the entries $E_{t,t+h}=\gamma_h/\sigma_r^2$. The two laws have the same variances. With the eigenvalues $e_j$ of $E$,
+\[
+ \mathrm{KL}=-\tfrac12\ln\det(I+E)=\tfrac12\sum_j\bigl(e_j-\ln(1+e_j)\bigr).
+\]
+By Gershgorin's theorem $|e_j|\le2\sum_{h\ge1}|\gamma_h|/\sigma_r^2=2(1-\vartheta)v/\sigma_r^2\le\frac12$ under the stated condition. On $[-\frac12,\frac12]$ we have $x-\ln(1+x)\le x^2$. So
+\[
+ \mathrm{KL}\le\tfrac12\sum_je_j^2=\tfrac12\sum_{t,t'}E_{t,t'}^2\le n\sum_{h\ge1}\frac{\gamma_h^2}{\sigma_r^4},
+\]
+which is the bound. By Pinsker's inequality the total variation distance is at most $\sqrt{\mathrm{KL}/2}$, and power minus level is at most that distance. Given $n$, $\Gap$ and $\eta$, choose first $\lambda A\sigma$, $\rho$ and $N$ with $v=\pi\Gap^2/2$ and then $\vartheta$ in $(0,1)$ with
+\[
+ 1-\vartheta\le\min\Bigl\{\Bigl(\frac{2\eta^2\sigma_\xi^4}{nv^2}\Bigr)^{1/3},\ \frac{\sigma_\xi^2}{2v}\Bigr\}. \qedhere
+\]
+\end{proof}
+\lean{only the last step, the choice of $\vartheta$}
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$\vartheta$ (months in which & KL & bound~\eqref{cr:eq:kl} & power of the & $\alpha+\sqrt{\mathrm{KL}/2}$ & variance ratio, \\
+the error halves) & & & best test & & 12 months \\ \midrule
+0.97 (23) & 0.357 & 0.548 & 0.173 & 0.473 & 0.063 \\
+0.99 (69) & 0.023 & 0.044 & 0.065 & 0.157 & 0.049 \\
+0.995 (138) & 0.0032 & 0.0072 & 0.055 & 0.090 & 0.049 \\
+0.998 (346) & 0.0002 & 0.0005 & 0.051 & 0.059 & 0.050 \\ \bottomrule
+\end{tabular}
+\caption{A slow error against a fair game. 600 months, $v/\sigma_\xi^2=16$, so that $\Gap=3.2\,\sigma_\xi$; level $\alpha=0.05$. The best test is that of Neyman and Pearson, its power computed exactly. The last column is the power of a test in common use, by simulation.}\label{cr:tab:power}
+\end{table}
+
+The length of the record is fixed first and the slowness second. For a given slowness a longer record does find the error in the end, but not soon: with $\vartheta=0.99$ the best power is 0.07 after 50 years, 0.11 after 250 and 0.16 after 500 \numbers.
+
+\subsection{Many shares do not help}\label{cr:sec:many}
+
+One could hope that a thousand shares show together what one cannot. They do if their errors are separate, because then the evidence adds up. They do not if all share one error along the risk that they have in common.
+
+\begin{proposition}[one error in many shares]\label{cr:prop:panel}
+Let $q$ securities have news $\gamma\xi_t+\tilde\xi_t$, independent over time, where $\xi_t\sim N(0,\sigma_\xi^2)$ is the news common to all, $\gamma\ne0$ is the vector of exposures to it, and $\tilde\xi_t\sim N(0,\tilde\Sigma)$ is independent of $\xi_t$, with $\tilde\Sigma$ positive definite. Let the errors be $\gamma d_t$ with $d_t$ as in Theorem~\ref{cr:thm:tests}. Then the relative entropy of $n\ge2$ periods of all $q$ returns, against independent normal returns with the same covariance, is that of \emph{one} security whose news has the variance
+\[
+ \sigma_\xi^2+(\gamma'\tilde\Sigma^{-1}\gamma)^{-1}>\sigma_\xi^2 .
+\]
+The relative entropy of one security falls strictly as the variance of its news rises. So if $2(1-\vartheta)v\le\sigma_\xi^2$, then for every $q$ the relative entropy is less than $n(v/\sigma_\xi^2)^2(1-\vartheta)^3/(1+\vartheta)$.
+\end{proposition}
+\begin{proof}
+Let $W=\sigma_\xi^2\gamma\gamma'+\tilde\Sigma$. Multiply returns by $W^{-1/2}$, and turn the axes so that the first points along $W^{-1/2}\gamma$. Under both laws all other components are white noise with unit variance and independent of the first. So the first component carries all the relative entropy. Scaled by $(\gamma'W^{-1}\gamma)^{-1/2}$ it is $d_t-d_{t-1}$ plus news with the variance $1/(\gamma'W^{-1}\gamma)$, and this is $\sigma_\xi^2+(\gamma'\tilde\Sigma^{-1}\gamma)^{-1}$ by the formula of Sherman and Morrison.
+
+For one security with news of variance $y$, let $\mu_1,\dots,\mu_n\ge0$ be the eigenvalues of the covariance matrix of $d_t-d_{t-1}$. Their mean is $\gamma_0$. Then $2\,\mathrm{KL}=n\ln(y+\gamma_0)-\sum_j\ln(y+\mu_j)$, with the derivative $n/(y+\gamma_0)-\sum_j1/(y+\mu_j)$ in $y$. By Jensen's inequality for $1/x$ this is negative, strictly because the $\mu_j$ are not all equal, as $\gamma_1\ne0$. The bound is~\eqref{cr:eq:kl} at the variance $\sigma_\xi^2$, with $\sigma_r^2\ge\sigma_\xi^2$.
+\end{proof}
+\lean{the step with Jensen's inequality} In the example of the table ($\vartheta=0.99$) and with separate news as large as the common news, the relative entropy rises from 0.0070 with one share to 0.0229 with infinitely many, and no further \numbers. An error with a part off $\gamma$ is not covered. There the evidence does add up.
+
+\subsection{What free correctors leave behind}
+
+The next result shows how small, against the news, the errors are that free correctors leave, and why returns then hardly show them. Correctors remove what can be spread over many shares. They leave what all shares have in common, because betting against it is one large risk.
+
+\begin{proposition}[free entry with many securities]\label{cr:prop:many}
+Let $q$ securities pay $\pub+\gamma\xi+\tilde\xi$, where $\xi$ and $\tilde\xi$ have mean zero, are uncorrelated with each other and independent of the mistakes, $\Var\xi=\omega_m^2>0$, the parts of $\tilde\xi$ are uncorrelated with variance $\omega_0^2>0$, and $\|\gamma\|^2=q$. Mistaken money demands $A(\pub+e-p)$ with $e=\gamma f_\gamma+e^\perp$, where $e^\perp$ is orthogonal to $\gamma$, $\E f_\gamma^2<\infty$ and $\E\|e^\perp\|^2=(q-1)s_\perp^2$. Correctors know $\pub$, have the risk aversion $g$, take the best position, and come freely at the cost $\chi>0$ of a sure loss. Net supply is zero. Then there is exactly one equilibrium, and in it:
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{Separate errors vanish.} The part of $p-\pub$ orthogonal to $\gamma$ has a mean square per security of at most $2\chi g\,\omega_0^2/q$, which tends to $0$ as $q$ grows.
+\item \emph{The common error stays.} Let $F$ be the mean square per security of the part along $\gamma$. If $s_\perp=0$,
+\[
+ F=\min\{\E f_\gamma^2,\ 2\chi g(\omega_m^2+\omega_0^2/q)\}\ \ge\ \min\{\E f_\gamma^2,\ 2\chi g\,\omega_m^2\}.
+\]
+In general $F\ge\min\{\chi g\,\omega_m^2,\ \psi_q^2\,\E f_\gamma^2\}$ with $\psi_q=\bigl(1+\omega_0s_\perp/(\omega_m^2\sqrt{q\chi g})\bigr)^{-1}$, and $F\to\min\{\E f_\gamma^2,2\chi g\,\omega_m^2\}$ as $q\to\infty$ with the rest fixed.
+\item \emph{Returns do not show it.} Let this market be repeated each period, and let every period's claim be settled at its value at the end of the period, so that a corrector need not wait for the error to fade. This is an assumption, and a strong one. Let the news be normal, of the covariance above, and let $f_\gamma$ and $e^\perp$ be stationary normal autoregressions with the coefficient $\vartheta$, independent of each other. If $4(1-\vartheta)\chi g\le1$, the relative entropy of $n$ periods of all $q$ returns against independent normal returns with the same covariance is at most
+\[
+ n\,(2\chi g)^2\,\frac{(1-\vartheta)^3}{1+\vartheta}
+\]
+for every $q$ and every number of investors.
+\end{enumerate}
+If $f_\gamma=\bar\beta f+\bar u$, with a private remainder $\bar u$ uncorrelated with $f$, then $\E f_\gamma^2\ge\bar\beta^2\E f^2$, whatever the number of investors is.
+\end{proposition}
+\begin{proof}
+Let $\Omega=\omega_m^2\gamma\gamma'+\omega_0^2I$. It has the eigenvalue $\Lambda=\omega_0^2+q\omega_m^2$ on $\gamma$ and $\omega_0^2$ on what is orthogonal to it. Let $y$ be the number of correctors divided by $g$. They hold $y\,\Omega^{-1}(\pub-p)$. Clearing gives $(AI+y\Omega^{-1})(p-\pub)=Ae$, so
+\[
+ p-\pub=\zeta_\gamma\gamma f_\gamma+\zeta_\perp e^\perp,\qquad \zeta_\gamma=\frac{A\Lambda}{A\Lambda+y},\quad\zeta_\perp=\frac{A\omega_0^2}{A\omega_0^2+y}.
+\]
+One corrector gains, in sure money and on average over the errors,
+\begin{equation}\label{cr:eq:gammamany}
+ \Gamma(y)=\frac1{2g}\,\E\bigl[(p-\pub)'\Omega^{-1}(p-\pub)\bigr]=\frac1{2g}\Bigl[\frac{q\,\zeta_\gamma^2\,\E f_\gamma^2}{\Lambda}+\frac{\zeta_\perp^2(q-1)s_\perp^2}{\omega_0^2}\Bigr].
+\end{equation}
+This falls continuously and strictly to zero (if there is any error at all). So the equilibrium is unique: $y=0$ if $\Gamma(0)\le\chi$, and otherwise $\Gamma(y)=\chi$. In either case $\Gamma\le\chi$.
+
+(a) The second term of~\eqref{cr:eq:gammamany} is at most $\chi$. (b) $F=\zeta_\gamma^2\E f_\gamma^2$, and the first term is $F/(2g(\omega_m^2+\omega_0^2/q))$. If $s_\perp=0$ this gives the formula for $F$ at once. If $s_\perp>0$ and $y>0$, one of the two terms is at least $\chi/2$. If it is the first, $F\ge\chi g\,\omega_m^2$. If it is the second, $(A\omega_0^2+y)^2\le A^2\omega_0^2(q-1)s_\perp^2/(\chi g)$, so $y/A\le\omega_0s_\perp\sqrt{q/(\chi g)}$. With $\Lambda\ge q\omega_m^2$ this gives $\zeta_\gamma\ge\psi_q$. If $y=0$, $F=\E f_\gamma^2$. For the limit, put $y=Aqc$. For fixed $c>0$ the second term of~\eqref{cr:eq:gammamany} is at most $\omega_0^2s_\perp^2/(2gc^2q)\to0$, and the first tends to $\omega_m^2\E f_\gamma^2/(2g(\omega_m^2+c)^2)$. So $c$ tends to the solution of $\omega_m^2\E f_\gamma^2/(\omega_m^2+c)^2=2\chi g$, or to $0$ if there is none. Put this into $F\to\E f_\gamma^2\,\omega_m^4/(\omega_m^2+c)^2$.
+
+(c) Choose orthonormal axes, the first along $\gamma$ and the others such that the parts of $e^\perp$ are uncorrelated. Along each axis news and error are independent of those along the others, so the relative entropies add. Let $v_j$ be the variance of the error along axis $j$, and $\omega_{(j)}^2$ that of the news. By~\eqref{cr:eq:gammamany}, $\sum_jv_j/\omega_{(j)}^2=2g\Gamma\le2\chi g$. So $2(1-\vartheta)v_j\le\omega_{(j)}^2$, and Theorem~\ref{cr:thm:tests} bounds each term by $n(v_j/\omega_{(j)}^2)^2(1-\vartheta)^3/(1+\vartheta)$. The sum of the squares is at most the square of the sum. The last claim is clear.
+\end{proof}
+\lean{the bounds in (a) and the floor in (b) without separate errors, given the entry condition} With $\chi g=0.02$, a common risk of 20 per cent, a separate risk of 30, and common and separate mistakes of 20 per cent each, the common error settles at 4 per cent, and the separate errors are 0.8 per cent with ten shares and 0.1 with a hundred \numbers.
+
+\begin{corollary}[no free gain, and wrong prices]\label{cr:cor:twofold}
+In the market of Proposition~\ref{cr:prop:many}(c), where each period's claim is settled at its value, and with $\bar\beta\ne0$ and $\E f^2>0$: nobody who could come would gain by coming; for every length $n$ of the record and every $\eta>0$ there is $\vartheta<1$ such that no test of level $\alpha$ on the returns of all securities has a power above $\alpha+\eta$, whatever $q$ and $N$; and yet the mean square error per security stays above a positive floor that depends on neither $N$ nor, for large $q$, on $q$.
+\end{corollary}
+\begin{proof}
+The first is $\Gamma\le\chi$. For the second choose $\vartheta$ close to 1 in (c) and use Pinsker's inequality. The third is (b).
+\end{proof}
+\lean{for one security: equilibrium with no net gain and a positive error} Why does the public not see the error when the claims are settled? The tests here see the returns only. Somebody who also sees the values at which the claims are settled, and sets them beside the prices, has more to go on, and the corollary says nothing about them.
+
+\subsection{Correctors who must sell again}\label{cr:sec:sellagain}
+
+The settlement matters. Somebody who has to sell at the next price gains on average only the share $1-\vartheta$ of the error, and for a slow error that is little. Fewer correctors come then, and the bounds of (c) do not hold as they stand. The conclusion survives in another form. The point itself is known. \citet{summers1986} argued that errors which tests on returns cannot detect are also unlikely to be removed by speculators who dislike risk, and \citet{shleifervishny1990} that an error which fades slowly is dearer to bet against, and therefore larger. Proposition~\ref{cr:prop:nextprice} states it exactly in one case.
+
+How the corrector is paid makes the difference. Table~\ref{cr:tab:paid} shows it before the statements, for one security.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{5.2cm}L{1.8cm}L{2.2cm}L{2.5cm}L{2.0cm}@{}}\toprule
+How the corrector is paid & $\vartheta=0.5$ & $\vartheta=0.77$ & $\vartheta=0.9$ & Where \\ \midrule
+settled at the value each period & 4 & 4 & 4 & Prop.~\ref{cr:prop:many} \\[2pt]
+must sell at the next price, decides before seeing the error & 8.5 & 20, nobody comes & 20, nobody comes & Prop.~\ref{cr:prop:nextprice} \\[2pt]
+must sell at the next price, decides after seeing it & 6.9 & 14.3 & 19.7 & Prop.~\ref{cr:prop:seefirst} \\[2pt]
+pays once and stays a few periods & not shown & not shown & 20 is possible, for up to 4 periods & end of this section \\[2pt]
+pays once and may trade for ever & open & open & open & end of this section \\ \bottomrule
+\end{tabular}
+\caption{The typical error that is left, in per cent, when the crowd's mistake and the news of one period are both 20 per cent and $\chi g=0.02$. The letter $\vartheta$ is the share of an error that is left after one period. The first two rows follow from formulas. The third is computed and not proved, and at $\vartheta=0.5$ and $0.77$ the condition of its proposition does not hold.}\label{cr:tab:paid}
+\end{table}
+
+The propositions hold for a period of any length. In the table a period is about a year, since the news of one period is 20 per cent. At $\vartheta=0.77$ the error then halves in less than three years. This is not the scale of Table~\ref{cr:tab:power}, which counts months.
+
+\begin{proposition}[selling at the next price]\label{cr:prop:nextprice}
+Let one security have a public estimate that is a random walk with normal steps of variance $\omega^2>0$. Let mistaken money demand $A(\pub_t+f_t-p_t)$, where $f_t$ is a stationary normal autoregression with the coefficient $0<\vartheta<1$ and the variance $\phi>0$, independent of the news. In each period correctors with the risk aversion $g$ come freely at the cost $\chi>0$, before they know the size of the error. They buy at $p_t$ and must sell at $p_{t+1}$. Net supply is zero. Among stationary prices with a constant conditional variance there is exactly one equilibrium, and in it $p_t-\pub_t$ is a constant times $f_t$ with the variance
+\[
+ v=\min\Bigl\{\phi,\ \frac{2\chi g\,\omega^2}{(1-\vartheta)^2-2\chi g(1-\vartheta^2)}\Bigr\}\ \ge\ \min\{\phi,\,2\chi g\,\omega^2\},
+\]
+where $v=\phi$ if the denominator is not positive. If $\vartheta$ is close enough to $1$, no corrector comes and $v=\phi$. For every length $n$ of the record and every $\eta>0$ there is $\vartheta<1$ such that no test of level $\alpha$ on the $n$ returns has a power above $\alpha+\eta$.
+\end{proposition}
+\begin{proof}
+Let $d_t=p_t-\pub_t$, let $S$ be the variance of $p_{t+1}$ given what is known at $t$, and let $y$ be the number of correctors divided by $g$. Together they hold $y(\E_td_{t+1}-d_t)/S$. Clearing is $A(f_t-d_t)+y(\E_td_{t+1}-d_t)/S=0$. Its only stationary solution with finite variance is $d_t=\zeta f_t$ with $\zeta=A/(A+y(1-\vartheta)/S)$. So $\E_td_{t+1}=\vartheta d_t$ and $S=\omega^2+(1-\vartheta^2)v$ with $v=\zeta^2\phi$. One corrector gains on average $\Gamma=(1-\vartheta)^2v/(2gS)$, which rises strictly with $v$. Each $v$ in $(0,\phi]$ belongs to exactly one $y\ge0$, and $v=\phi$ to $y=0$. If $\Gamma\le\chi$ at $v=\phi$, nobody comes. Otherwise $\Gamma=\chi$ has exactly one solution $v<\phi$, and this is the formula. Its denominator is at most $1$. For $\vartheta\to1$ and $v=\phi$, $\Gamma\to0$. For the tests use Theorem~\ref{cr:thm:tests} with $v\le\phi$: once $2(1-\vartheta)\phi\le\omega^2$, the relative entropy is at most $n(\phi/\omega^2)^2(1-\vartheta)^3/(1+\vartheta)$.
+\end{proof}
+So a slow error is not only hard to find, but also not worth correcting for somebody who has to sell soon. This is Summers's thought, and the proposition puts numbers to it. With $\chi g=0.02$ and with news and mistakes of 20 per cent each, 4 per cent is left if claims are settled at their value. If correctors must sell at the next price, 8.5 per cent is left at $\vartheta=0.5$, and at $\vartheta=0.77$ or more nobody comes and all 20 are left \numbers. With a period of about a year the border lies at an error that halves in about two and a half years. The errors that Summers imagined, which take some three years, are beyond it.
+
+With many securities the shared error stays, and returns still do not show it. Proposition~\ref{cr:prop:nextmany} claims that there is one equilibrium only under a condition, and only among equilibria of one kind. Without the condition there can be several, as is known for markets of this type \citep{spiegel1998}, and the three parts hold in each equilibrium of that kind.
+
+\begin{proposition}[selling at the next price, many securities]\label{cr:prop:nextmany}
+Take the market of Proposition~\ref{cr:prop:many}(c) with $f_\gamma$ and $e^\perp$ normal, but let correctors buy at $p_t$ and sell at $p_{t+1}$, as in Proposition~\ref{cr:prop:nextprice}. Choose axes as in the proof of~(c), and consider equilibria in which the price error along each axis is a constant times the crowd's error along this axis. Let $F$ be the mean square of the shared error per security.
+\begin{enumerate}[label=(\alph*),nosep]
+\item \emph{The shared error stays.} For every $q$
+\[
+ F\ \ge\ \min\Bigl\{\frac{\chi g\,\omega_m^2}{(1-\vartheta)^2},\ \psi^2\,\E f_\gamma^2\Bigr\},\qquad \psi=\Bigl(1+\frac{(1-\vartheta)^2s_\perp^2}{4\chi g\,\omega_m^2}\Bigr)^{-1}.
+\]
+So for $\vartheta\to1$ the whole shared error stays, uniformly in $q$.
+\item \emph{Returns do not show it.} The relative entropy of $n$ periods of all $q$ returns against independent normal returns with the same covariance is at most
+\[
+ \tfrac12\chi g\,n(n-1)\,\frac{1-\vartheta}{1+\vartheta},
+\]
+whatever $q$, $n$ and the sizes of the errors are. It is also at most $\chi g(n-1)$, for every $\vartheta$.
+\item \emph{Separate errors need very many securities.} Let the variance of $e^\perp$ along every axis be at most $\phi_s$. Then the part of $p-\pub$ orthogonal to $\gamma$ has a mean square per security of at most $2\chi g\,(\omega_0^2+(1-\vartheta^2)\phi_s)/((1-\vartheta)^2q)$. If $(1-\vartheta)^2\bigl(\E f_\gamma^2/\omega_m^2+(q-1)s_\perp^2/\omega_0^2\bigr)\le2\chi g$, it is an equilibrium that nobody comes, and then all errors stay.
+\end{enumerate}
+If the variance of the crowd's error along each axis is at most $27/(1-\vartheta^2)$ times that of the news, there is exactly one equilibrium of this kind.
+\end{proposition}
+\begin{proof}
+Let axis $j$ have news of variance $\omega_{(j)}^2$, a crowd error of variance $\phi_j$ and a price error of variance $v_j=\zeta_j^2\phi_j$. Put $S_j=\omega_{(j)}^2+(1-\vartheta^2)v_j$. As in the last proof, clearing gives $\zeta_j=(1+\mathsf k/S_j)^{-1}$ with $\mathsf k=y(1-\vartheta)/A$, the same for all axes. A corrector gains $\frac{(1-\vartheta)^2}{2g}\sum_jv_j/S_j$, and this is at most $\chi$. So
+\begin{equation}\label{cr:eq:nextbudget}
+ \sum_j\frac{v_j}{S_j}\ \le\ \frac{2\chi g}{(1-\vartheta)^2},
+\end{equation}
+with equality if anybody comes.
+
+(a) If nobody comes, $F=\E f_\gamma^2$. Otherwise the axis of $\gamma$ or all others together give at least half of the sum. On the axis of $\gamma$, $v_1=qF$ and $S_1\ge q\,\omega_m^2$. If it gives half, $F\ge\chi g\,\omega_m^2/(1-\vartheta)^2$. On the others $v_j/S_j=\phi_jS_j/(S_j+\mathsf k)^2\le\phi_j/(4\mathsf k)$, and $\sum_{j>1}\phi_j\le qs_\perp^2$. If they give half, $\mathsf k\le qs_\perp^2(1-\vartheta)^2/(4\chi g)$, and $\zeta_1\ge(1+\mathsf k/(q\,\omega_m^2))^{-1}\ge\psi$.
+
+(b) Along axis $j$ a return is $-(1-\vartheta)d_{t-1}$ plus a part that is independent of the past and has the variance $S_j$. So its variance is $\sigma_j^2=S_j+(1-\vartheta)^2v_j$. Given the returns before it, its variance is $\sigma_j^2-(1-\vartheta)^2v_jR_t\ge S_j$, where $R_t$ is the share of the variance of $d_{t-1}$ that the $t-1$ earlier returns explain. These returns are the $t-1$ differences of $d$ plus independent news, so $R_t$ is at most the share that the differences alone explain, which is
+\[
+ \frac{(t-1)(1-\vartheta)}{1+\vartheta+(t-1)(1-\vartheta)}\ \le\ (t-1)\frac{1-\vartheta}{1+\vartheta}
+\]
+by the formula for the inverse covariance matrix of an autoregression. By the chain rule the relative entropy along the axis is
+\[
+ \sum_{t=2}^n\frac12\ln\frac{\sigma_j^2}{\sigma_j^2-(1-\vartheta)^2v_jR_t}\ \le\ \sum_{t=2}^n\frac{(1-\vartheta)^2v_jR_t}{2S_j}\ \le\ \frac{n(n-1)}4\cdot\frac{1-\vartheta}{1+\vartheta}\cdot\frac{(1-\vartheta)^2v_j}{S_j}.
+\]
+As $R_t\le1$, it is also at most $\frac{n-1}2(1-\vartheta)^2v_j/S_j$. Entropies add over the axes. Now use~\eqref{cr:eq:nextbudget}.
+
+(c) The first claim is~\eqref{cr:eq:nextbudget} with $S_j\le\omega_0^2+(1-\vartheta^2)\phi_s$. The second is the gain at $\zeta_j=1$ for all $j$.
+
+\emph{One equilibrium.} Let $b=(1-\vartheta^2)\phi_j$ and $s=b\zeta^2$. For given $\zeta$, $\mathsf k=(1/\zeta-1)(\omega_{(j)}^2+s)$. This can fail to fall in $\zeta$ only where $s>\omega_{(j)}^2$ and $\zeta\le(s-\omega_{(j)}^2)/(2s)$, hence only if $b\ge4s^3/(s-\omega_{(j)}^2)^2\ge27\,\omega_{(j)}^2$; at equality it still falls strictly. So under the condition every $\zeta_j$ is a continuous, strictly falling function of $\mathsf k$, from $1$ to $0$, and so is the gain where there is an error. Now argue as in Proposition~\ref{cr:prop:many}.
+\end{proof}
+With the data after Proposition~\ref{cr:prop:many} and $\vartheta=0.99$, nobody comes for a hundred shares: the shared error is 20 per cent and the separate error 19.9 (not 20, because one direction in a hundred belongs to the shared error), against 4 and 0.1 with settlement. With ten thousand shares the shared error is still 20 per cent and the separate one 6.0 \numbers. So the split between separate and shared errors in Proposition~\ref{cr:prop:many} is a result for claims that are settled, for errors that fade fast, or for a number of securities that is large against $1/(1-\vartheta)^2$, if the separate errors share no second direction.
+
+\emph{What if correctors see the error first?} So far correctors decided before they saw the error. This fits if part of the cost is that of finding the best estimate, since who has not paid it cannot see the error. If the cost is only that of committing money, which is how Section~\ref{cr:sec:correctors} explains it, people could look first, although Theorem~\ref{cr:thm:risk}(d) has them decide beforehand. So we also let correctors come after they have seen the error.
+
+\begin{proposition}[coming after seeing the error]\label{cr:prop:seefirst}
+In the market of Proposition~\ref{cr:prop:nextprice} let correctors with constant absolute risk aversion $g$ come in each period after they have seen $p_t$, $\pub_t$ and $f_t$. They come as long as this gains them at least $\chi$ in sure money, and nobody comes who would gain less. Let the next steps of $f$ and of the news be independent of all that is known at $t$. Let $a=\omega\sqrt{2\chi g}$ and $(1-\vartheta)\sqrt\phi<a$. Then in every equilibrium in which $d_t=p_t-\pub_t$ is stationary together with $f_t$, has a finite mean and is independent of the news,
+\[
+ |d_t-f_t|\ \le\ \frac{1-\vartheta}{2a(1+\vartheta)}\,f_t^2,\qquad\text{so}\qquad \sqrt{\E d_t^2}\ \ge\ \sqrt\phi-\frac{\sqrt3\,(1-\vartheta)}{2a(1+\vartheta)}\,\phi .
+\]
+For $\vartheta\to1$ the whole error stays. For every $n$ and $\eta>0$ there is $\vartheta<1$ such that no test that has the level $\alpha$ against independent normal returns with equal variances has a power above $\alpha+\eta$ on $n$ returns.
+\end{proposition}
+\begin{proof}
+\emph{Who comes.} The gain per unit is $\xi+\delta$, with the news $\xi$ and $\delta=d_{t+1}-d_t$, which are independent. By Jensen's inequality the sure gain of a position $x$ is at most $x\,\E_t\delta-\frac12gx^2\omega^2\le(\E_t\delta)^2/(2g\omega^2)$. So somebody comes only if $|\E_t\delta|\ge a$. Then all take the side of the sign of $\E_t\delta$. If they sell, $d_t\ge\E_td_{t+1}+a$. If they buy, clearing gives $d_t>f_t$. If nobody comes, $d_t=f_t$. In all cases $d_t\ge\min\{f_t,\ \E_td_{t+1}+a\}$.
+
+\emph{The bound.} Let $c_1=(1-\vartheta)/(2a(1+\vartheta))$. Since $(1-\vartheta)^2\phi<a^2$, there is $c_0>0$ with
+\[
+ c_1 z^2\ \ge\ (1-\vartheta)z-a+c_1\bigl(\vartheta^2z^2+(1-\vartheta^2)\phi\bigr)+c_0\qquad\text{for all real }z,
+\]
+because the discriminant of the difference is negative for small $c_0$. Let $u_t=d_t-f_t+c_1 f_t^2$. The two inequalities give $u_t\ge\min\{0,\ \E_tu_{t+1}+c_0\}$. So the negative part $u^-$ satisfies $u_t^-\le(\E_tu^-_{t+1}-c_0)^+$. Take means. As $\E u^-_t=\E u^-_{t+1}<\infty$, $u^-=0$. This is $d_t\ge f_t-c_1 f_t^2$. The other side follows by changing all signs. Use $\E f_t^4=3\phi^2$ and the triangle inequality.
+
+\emph{Tests.} Given all errors, the returns are normal with the variance $\omega^2$ and the means $d_t-d_{t-1}$. So the relative entropy of their law against that of returns with $f$ in place of $d$ is at most $2n\,\E(d_t-f_t)^2/\omega^2$, which tends to $0$ as $\vartheta\to1$. For $f$ use Theorem~\ref{cr:thm:tests}, and Pinsker's inequality for each step.
+\end{proof}
+\begin{lemma}[such an equilibrium exists]\label{cr:lem:seeexists}
+If $(1-\vartheta)\sqrt\phi<a$, the market of Proposition~\ref{cr:prop:seefirst} has an equilibrium in which $d_t=\Delta(f_t)$ for a function $\Delta$.
+\end{lemma}
+\begin{proof}
+Let $c_1$ be as in the last proof. For a function $\Delta$ with $f-c_1 f^2\le\Delta(f)\le f+c_1 f^2$ let $f'$ be the next value after $f$, and
+\[
+ h(f)=\inf_{s>0}\frac{\chi g+\frac12s^2\omega^2+\ln\E e^{s\Delta(f')}}s,\qquad l(f)=\sup_{s>0}\frac{-\chi g-\frac12s^2\omega^2-\ln\E e^{-s\Delta(f')}}s .
+\]
+Somebody who sells $s/g$ units at the error $d$ gains at least $\chi$ for some $s$ if $d\ge h(f)$, and at most $\chi$ if $d\le h(f)$. The same holds for buyers, $l(f)$ and the opposite signs. By Jensen's inequality $l(f)\le\E\Delta(f')-a<\E\Delta(f')+a\le h(f)$. Let $\Theta\Delta(f)$ be the middle one of the three numbers $l(f)$, $f$ and $h(f)$. A fixed point of $\Theta$ is an equilibrium: where it is $f$ nobody would gain more than $\chi$ by coming. Where it is $h(f)<f$ the best sellers gain just $\chi$, and as many come as clearing asks for. Where it is $l(f)>f$ the same holds for buyers. $\Theta$ is increasing. It maps the functions between $f-c_1 f^2$ and $f+c_1 f^2$ into themselves: for $\Delta\le f+c_1 f^2$ the quadratic inequality of the last proof gives $l(f)\le\E(f'+c_1 f'^2)-a<f+c_1 f^2$, and the other side follows in the same way. These functions, taken up to null sets, form a complete lattice. So there is a fixed point up to null sets by the theorem of Tarski. As $f'$ has a density, $\Theta\Delta$ does not depend on null sets, so $\Theta\Delta$ itself is a fixed point everywhere.
+\end{proof}
+Correctors then come only when the error is expected to fall by at least $a$ in one period. So with free entry a fixed cost of coming acts like a cost of at least $a$ on each unit that is traded: there is a band in which nobody moves, of the same shape as under a cost in proportion to the trade. With the numbers above the error left is 6.9 per cent at $\vartheta=0.5$ and 19.7 at $\vartheta=0.9$ (the condition of the proposition holds only for the second) \numbers. In the cases that we computed, $\vartheta=0.85$, $0.9$ and $0.95$, there is only one such equilibrium \numbers. In general we have not shown it, nor have we treated many securities in this case \open.
+
+\emph{What if they stay longer?} Suppose a corrector pays $\chi$ once, before seeing the error, and stays for a fixed number $m$ of periods, and nobody else has come. If they buy once and sell at the end, they gain on average
+\[
+ \frac{(1-\vartheta^m)^2\phi}{2g\,(m\,\omega^2+(1-\vartheta^{2m})\phi)}\ \le\ \frac{(1-\vartheta)\phi}{2g\,\omega^2},
+\]
+since $(1-\vartheta^m)^2\le1-\vartheta^m\le m(1-\vartheta)$. If they may trade in every period, they gain at most $m(1-\vartheta)^2\phi/(2g\,\omega^2)$. (Change the law of the news so that the price becomes a fair game. The relative entropy of this change is $m(1-\vartheta)^2\phi/(2\omega^2)$ on average, and it bounds $g$ times the sure gain.) Both tend to $0$ as $\vartheta\to1$, the second even if $m$ grows like $1/(1-\vartheta)$, the time in which the error fades. So it is an equilibrium that nobody comes, and the whole error stays, as long as $m(1-\vartheta)^2\phi\le2\chi g\,\omega^2$. With the numbers above this is 4 periods at $\vartheta=0.9$ and 400 at $\vartheta=0.99$. For longer stays we have not shown it, and for no stay of several periods have we shown that this is the only equilibrium \open. Somebody who pays once and may trade for ever is another matter. If they are in no hurry, their cost per period is zero, and their total gain grows without limit if the error closes at all. So for them it is not an equilibrium that nobody comes, however slow the error is. But they have to wait: their gain is at most $(1-\vartheta)^2\phi/(2g\,\omega^2)$ in a period, so with the numbers above and $\vartheta=0.99$ it takes at least 400 periods to earn the cost back. What error is left, with or without impatience, we have not worked out \open.
+
+So two meanings of `efficient' must be kept apart. In one, nobody can gain by acting on what is known, once costs are counted. This is the sense of \citet{jensen1978}, and the one that \citet[p.~1575]{fama1991} prefers. In the other, the price is near the best public estimate. The usual evidence, returns that cannot be foretold and professionals who do not win, speaks for the first. Corollary~\ref{cr:cor:twofold} shows a market, with claims that are settled each period, in which the first holds exactly and the second fails, and in which the returns cannot tell.
+
+\Credit
+\citet{summers1986} imagined a market whose price is typically about 30 per cent away from value, with errors that take some three years to halve. For an even chance of catching this with a usual test one would need just over 5,000 years of data. He concluded that a failure to reject is no evidence that prices are right. Theorem~\ref{cr:thm:tests} extends this from the usual tests to all tests on returns, for one pair of models. The nearest known result is that of \citet{blough1992}, read by us in abstract only: a generic test for a unit root has at best a power equal to its level against any stationary alternative. What we add is the explicit bound. Slow returns to the mean were studied by \citet{poterbasummers1988} and \citet{famafrench1988}. That fair returns are neither necessary nor sufficient for right prices is older \citep{leroy1973,lucas1978,demeyersaley2003}, and Proposition~\ref{cr:prop:terminal} is the reason why bubbles need a world without a last day \citep{tirole1982,santoswoodford1997}.
+
+That short horizons weaken correction against slow errors is well known \citep{shleifervishny1990,shleifervishny1997,delong1990}, and \citet{summers1986} argued that errors which tests cannot detect are unlikely to be removed by speculators. In the model of De Long and others correctors who must sell at the next price leave the crowd's error standing, although the payoff itself bears no risk. The nearest to a border beyond which nobody comes is in \citet{dowgorton1994}: with a cost for each trade, arbitrageurs who live briefly do not act on what they know about distant dates. Proposition~\ref{cr:prop:nextprice} states the known point exactly in one case. With free entry at a cost, the error that is left is given in closed form, it rises with its persistence, and beyond a border nobody comes. In the works that we read we did not find this form, nor the bound on tests in the same model. Overlapping generations with many securities are in \citet{spiegel1998}, where without a cost of entry there are many equilibria. The choice between paying for being in the market in advance and coming after one has seen what there is to trade on is studied by \citet{huangwang2010}. Those who come late there have a need to trade, and are not correctors of a lasting error. In the works that we read we found neither the floor of Proposition~\ref{cr:prop:nextmany}, for many securities with free entry, nor the bound of Proposition~\ref{cr:prop:seefirst} for correctors who come after seeing the error.
+
+That separate errors go and common ones stay is known as Samuelson's dictum: markets are right about one share against another and wrong about the whole. \citet{jungshiller2005} tested it. \citet{danielhirshleifersubrahmanyam2001} and \citet{kozaknagelsantosh2018} have the split in models, and \citet{garleanupedersen2022} for delegated money, where nearly all inefficiency sits in common factors. What Proposition~\ref{cr:prop:many} adds is that the floor does not depend on the number of investors, that it is the smaller of two things, the shared mistake with the money behind it and what the common risk and the cost of coming leave uncorrected, and that, if claims are settled each period, what is left is below what returns can show.
+
+There is a consequence for likeness. If mistakes become more alike while each stays as large as before, the error of the whole market grows and the differences between shares become \emph{more} exact. A market can look sharper share by share while it drifts as a whole.
+
+A price can also be the best forecast that its own record allows and still be wrong by an amount that can be written down \citep{martinnagel2022}: those who set it do not yet know the law by which values arise. Nobody need err for that.
+
+\Meaning
+These are statements about tests on returns, and only about them. They say nothing against comparing a price directly with something that has the same value: twin shares, a fund and what it holds, a parent firm and its subsidiary \citep{lamontthaler2003}. Such comparisons are the evidence that bears on our question, and they show gaps where correcting is costly. Nor do the statements cover tests with other data. A price that is too low and a high demanded return look the same in returns, and \citet{cochrane2011} reads nearly all movement of prices against dividends as the second. Surveys can tell the two apart: what people say they expect goes \emph{against} what such models say they demand \citep{greenwoodshleifer2014}. And the table shows how large an error tests can miss. It does not show that there is one.

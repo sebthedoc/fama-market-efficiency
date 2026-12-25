@@ -1,0 +1,33 @@
+\section{The market}\label{pa:sec:market}
+
+\emph{The value.} A thing has the value $\mu_t$ at time $t$. News changes it. The value is a sum of $n$ parts, $\mu=\sum_{i\le n}\mu_i$, and a trader of \emph{kind} $i$ knows the part $\mu_i$ up to the present and nothing of the others, except what she can infer. In the leading case each part returns to its mean at a rate $a>0$, and the parts are equally large and independent. Section~\ref{pa:sec:law} states it exactly, and allows parts that overlap.
+
+\emph{The flow.} The public does not see who trades or why. It sees the total of all orders,
+\[
+ dQ=X\,dt+\sz\,dZ .
+\]
+Here $X$ is the total order of those who know something, $Z$ is a Brownian motion, and $\sz\,dZ$ are the orders of people who trade for other reasons. We call these orders the noise. The noise is independent of the value.
+
+\emph{The price.} The price is the best estimate from what is public,
+\[
+ p_t=\E[\mu_t\mid\mathcal F_t],
+\]
+where $\mathcal F_t$ is the record of the flow up to $t$ with what the public knew at the start. The \emph{error} is $V=\E(\mu-p)^2$, or the long-run mean of this if the market is not stationary. Without any trade on knowledge it would be $V_0$. We speak of $\sqrt V$ as the typical error and often give it in per cent of the price.
+
+\emph{Capacity and rent.} It costs something to trade fast. A trader with the capacity $T$ who orders $x$ per unit of time pays $x^2/(2T)$ for it: twice the pace costs four times as much. Capacity is rented in advance, in one amount for all time, at the rate $k$ per unit and unit of time. It stands for the money, the lines of credit and the people that trading needs. It is easier to count per unit of capacity. If $y=x/T$ is the order per unit, a unit earns
+\begin{equation}\label{pa:eq:unit}
+ \E\Bigl[y\,(\mu-p)-\frac{y^2}2\Bigr]-k .
+\end{equation}
+The first term is what she gains because the price is not the value. She may know $\mu$ only in part. She is paid all the same by the true $\mu$, since that is what the thing is worth.
+
+\emph{Small traders.} There are very many traders, and none of them moves the price or is noticed by the others. All traders of one kind together have a capacity that does count.
+
+\emph{Equilibrium.} The market is in \emph{competitive equilibrium} if three things hold. The price is the best estimate from the flow, given how all trade. Each active trader's order depends only on what she knows (her part, her own coins and the record) and is best for her at this price. And entry has come to rest: no unit of capacity of an active kind earns less than its rent, and no unit that anybody of any kind, active or not, could rent in addition would earn more than its rent.
+
+\emph{The case with one part.} If everybody knows the whole value, this market has a simple law. For news of any kind with $2k<V_0$ the error is
+\begin{equation}\label{pa:eq:2k}
+ V=2k ,
+\end{equation}
+and no traders who cover their bills leave a smaller one, whatever their rules (\Door, Theorem~B.2). The size of the news and the strength of the noise are not in the formula. They decide how much capacity comes, and not how wrong the price is. The reason takes two lines. The best order of somebody who knows the value is $y=\mu-p$, and by \eqref{pa:eq:unit} it earns $\frac12V-k$ on average. People come until this is zero.
+
+The number $2k$ will stand beside the error in all that follows. It is what a reader who trusts the test of single traders would expect the error to be.

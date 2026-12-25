@@ -1,6 +1,26 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v41.2`, 24 December 2026. This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is assigned after the release. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v42.0`, 25 December 2026; start with `how-wrong/`. This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the version DOI of `v41.0` is `10.5281/zenodo.25613552`; that of `v41.1` is `10.5281/zenodo.25614131`, that of `v41.2` `10.5281/zenodo.25614494`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## New in v42.0: start here
+
+- `how-wrong/how-wrong-can-a-price-be-v42.0.pdf`: "How wrong can a price be?", 71 pages. Why a price can become absurd, what keeps it there, what brings it back.
+- `how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf`: its appendices, 43 pages, with full statements and proofs.
+- `how-wrong/claims.json`: 276 claims, marked known (found in print by others), ours (proved in this work), argued (in words, without a model) or open (not shown, as far as we know). The text also uses "documented" (observed in named cases) and "guess" (believed, not shown); do not report either as proved.
+- `how-wrong/a-billion-investors-v42.0.pdf`: "A billion investors", 88 pages, companion work.
+- `how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf`: "Hard to beat and still wrong", 57 pages, companion work.
+- `how-wrong/when-correction-stops-v42.0.pdf`: "When correction stops", 84 pages, companion work.
+- `how-wrong/what-helps-v42.0.pdf`: "What helps", 37 pages, companion work.
+- `how-wrong/who-wins-v42.0.pdf`: "Who wins, and what can be seen from outside", 47 pages, companion work.
+- `how-wrong/when-the-terms-change-v42.0.pdf`: "When the terms change", 75 pages, companion work.
+- `how-wrong/the-record-v42.0.pdf`: "The record", 62 pages: cases, open questions, and ideas found false, empty or already known.
+- The companion works and the record have been read by a second AI reader in parts only and have no claims register. Sources and check scripts: `how-wrong/works/`.
+- Main content of the text: mistakes of a crowd cancel only if they are not alike; correctors must know, be able to act, gain, hold out until paid, and have something to compare with.
+- It gives no formula for the size of an error: one was tried and it failed.
+- Proofs were written and checked by AI systems under the author's direction. No human referee has examined them. "Not found in print" means: not in the works that could be read.
+- The book and its nine parts (`v41.0`) and the core text (`v41.2`) have corrections: the floor of twice the rent needs one amount of capacity
+  rented for all time, and in Section 4.15 the sign at a = 0.15 is not determined. The new results (`v41.2`)
+  have corrections (the bound with foresight now names its error; two statements on noise of random size have a stronger condition). The floor condition is corrected there too. Also corrected in the new results: the formula for the information carried by links was false as worded (the noises, the signal, the coins and the starting record must be independent taken together), and so was the corollary of that theorem (it fails when somebody who sees the same data without trading is on the public side); the bound of the theorem stands. The reference page of the book and of every part now says "taken together" for the noise.
 
 ## New in v41.2
 

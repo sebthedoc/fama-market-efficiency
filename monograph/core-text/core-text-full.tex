@@ -84,7 +84,7 @@ The \emph{worth} of the error $V>0$ is
 \]
 \end{definition}
 
-We write $W_0$ for free trading and $W_T$ for $\psi(x)=x^2/(2T)$, which is trading with a capacity $T$ fixed in advance. If capacity is rented in advance at the rate $k$, the worth is $W_k(V)=\sup_{T>0}(W_T(V)-kT)$. If it is rented only while it is used, an order $x$ costs $x^2/(2T)+kT$ at the best $T$, which is $\varkappa|x|$ with $\varkappa=\sqrt{2k}$. This is a proportional charge, and its worth is $W_\varkappa$.
+We write $W_0$ for free trading and $W_T$ for $\psi(x)=x^2/(2T)$, which is trading with a capacity $T$ fixed in advance. Renting in advance always means one $T$ for all time. At the rate $k$ the worth is $W_k(V)=\sup_{T>0}(W_T(V)-kT)$. If it is rented only while it is used, an order $x$ costs $x^2/(2T)+kT$ at the best $T$, which is $\varkappa|x|$ with $\varkappa=\sqrt{2k}$. This is a proportional charge, and its worth is $W_\varkappa$.
 
 \emph{In plain words.} The worth is what the best way to trade earns, net of the cost of trading, among all that leave exactly this error. The way of trading is fixed at the start and the public knows it. So $W$ is a quantity \emph{with commitment}, and an equilibrium may earn less. Fixed bills $F$, such as the cost of research, can be covered at the error $V$ only if $F\le W_\psi(V)$.
 
@@ -150,7 +150,7 @@ The numbers of the laws are those of the book \emph{The Price of Being Right}; t
 
 \begin{description}[font=\normalfont\itshape,nosep,leftmargin=1.2em]
 \item[Law I (step 0, the price is some function of the public record).] $\ m-\dfrac X{2T}\le\dfrac{TV}2$. Bills $F$ can be paid only if $TV\ge2F$.
-\item[Law IV (step 1, the price is the best public forecast).] $\ m\le c(V)$, for news with \textup{(N1)} and \textup{(N2)}. This is a ceiling on revenue. It gives a threshold for bills: with rented capacity and $2k<V_0$ none above $F_c=\sigma_z\sqrt\Sigma\,(1-V_1/V_0)^{3/2}$ can be paid, and trading on information stops there.
+\item[Law IV (step 1, the price is the best public forecast).] $\ m\le c(V)$, for news with \textup{(N1)} and \textup{(N2)}. This is a ceiling on revenue. It gives a threshold for bills: with capacity rented in advance and $2k<V_0$ none above $F_c=\sigma_z\sqrt\Sigma\,(1-V_1/V_0)^{3/2}$ can be paid, and trading on information stops there.
 \item[Law II (step 2, the news is Gaussian and the public sees only the flow).] $\ VX\ge c(V)^2$. If traders limit their effort by $X\le\bar QV$, the error is at least the number $\underline V$ with $c(\underline V)=\sqrt{\bar Q}\,\underline V$ (Theorem~\ref{core:thm:II}).
 \item[Law III, share (step 3, one trader who follows own interest).] A single Gaussian fact with the variance $\Sigma_0$, announced at an exponential date, keeps on average the error $\frac13\Sigma_0$ if trading is free.
 \item[Law III, count (step 4, several traders, each in own interest).] For entry costs in the range of Theorem~\ref{core:thm:III} exactly one trader enters, if those who enter then play the equilibrium with linear orders.
@@ -171,7 +171,7 @@ Step & Hypothesis added & Triples $(V,m,X)$ with $V,m>0$ that occur\\\midrule
 \caption{The ladder. Rows 0 to 2 are Theorem~\ref{ma:thm:ladder}. Each of the rows 0 to 3 builds on the one before. Step~4 stands on step~1 and is an alternative to steps~2 and~3.}\label{sw:tab:ladder}
 \end{table}
 
-\emph{Steps 0 to 2.} Law~I is the Cauchy--Schwarz inequality $m^2\le VX$ and a completed square. If capacity is rented, the rent is among the bills, and so $V\ge2k$. A form of Law~I for users of any forecast, without a market, is in the book. At step~1 the axiom gives, for all news with \textup{(N1)} and \textup{(N2)}, $W_0(V)\le c(V)$ and, for $V>2k$, $W_k(V)\le c(V)(1-\sqrt{2k/V})$, whose right side has its maximum $F_c$ at $V_1$. At step~2 the public learns from the orders alone, so an error $V$ needs the effort $c(V)^2/V$. For news that comes in rare large jumps with the same variance rate this fails (Theorem~\ref{ma:thm:sep}). If the news has a Brownian part that is independent of its volatility and of the rest, Law~II holds with that part alone (Theorem~\ref{el:thm:diff}).
+\emph{Steps 0 to 2.} Law~I is the Cauchy--Schwarz inequality $m^2\le VX$ and a completed square. If one amount of capacity is rented for all time, the rent is among the bills, and so $V\ge2k$. (This fails if the amount may change over time, even by a timetable that is fixed in advance: Book, Theorem 4.29.) A form of Law~I for users of any forecast, without a market, is in the book. At step~1 the axiom gives, for all news with \textup{(N1)} and \textup{(N2)}, $W_0(V)\le c(V)$ and, for $V>2k$, $W_k(V)\le c(V)(1-\sqrt{2k/V})$, whose right side has its maximum $F_c$ at $V_1$. At step~2 the public learns from the orders alone, so an error $V$ needs the effort $c(V)^2/V$. For news that comes in rare large jumps with the same variance rate this fails (Theorem~\ref{ma:thm:sep}). If the news has a Brownian part that is independent of its volatility and of the rest, Law~II holds with that part alone (Theorem~\ref{el:thm:diff}).
 
 \emph{Step 3.} Up to here nothing picks an error: for Gaussian news and bills $F<F_c$ every error in the interval where $W_k\ge F$ can be paid for. Own interest picks one (Section~\ref{sw:sec:fixes}).
 
@@ -853,7 +853,7 @@ I, in this market & Cauchy--Schwarz, $m^2\le VX$; the trading cost $x^2/(2T)$; s
 II & Nobody foresees the news; the price is the conditional mean; learning is at most $X_y/(2\sz^2)+\rho V/2$; Gaussian news raises the entropy of the belief at the rate $(\Sigma-2aV)/(2V)$ at least; the response bound $X_y\le\bar QV$. Not used: solvency, interest.\\
 III, count for $k_{\rm e}>\frac12\pi_1$ & The price is the conditional mean, the noise is independent (one orthogonality per auction), summation over auctions, entry costs are recovered. Not used: the law of the value, interest.\\
 III, window and share & In addition: each trader maximises own profit.\\
-IV, floor $2k$ & As Law I, with the rent $kT$ among the bills.\\
+IV, floor $2k$ & As Law I, with the rent $kT$ of one fixed capacity $T$ among the bills.\\
 IV, ceiling $F\le c(V)$, $F_c$ & As Law I, and $m\le c(V)$, which needs the price rule, the variance rate of the news, and that nobody foresees the news.\\
 IV, choice of $V_1$ & In addition: own interest of a single trader.\\
 \hline

@@ -1,0 +1,78 @@
+\section{The money behind the shared mistake}\label{cr:sec:money}
+
+\Idea
+Now let people differ in wealth, let some follow the shared mistake more than others and some go against it, and let somebody push back. Add up the money that follows the mistake, and subtract the money that goes against it. For a given amount of correction this one sum decides. Correctors can swallow mistaken demand up to a limit, and what is left moves the price. More people make their \emph{own} mistakes cancel better. The sum stays as it was.
+
+\Example
+Investors have 100 million at stake. A story goes round that moves those who believe it to value the share 20 per cent too high, or in other times 20 per cent too low. Believers have 60 million, people who always bet against the story have 20, and 20 are indifferent to it. The net sum is 40 million, and it produces mistaken demand for shares worth $0.2\cdot40=8$ million. Correctors can take 3 million. The remaining 5 move the price, say by 1 per cent for each million: 5 per cent.
+
+Everybody also has a private mistake of typically 30 per cent. With a hundred equal investors the theorem below puts the expected error between 5 and 8 per cent, with ten thousand between 5 and 5.3, and with a million between 5 and 5.03. (By simulation it is 5.02, 5.00 and 5.00.) No crowd brings it below 5. But if 20 million of the believers' money passes to people who are right, the net sum falls to 20 and the demand to 4, and the floor is 1 per cent. If the correctors had 8 million, the floor would be zero.
+
+\Statement
+\begin{assumption}[demand and correction]\label{cr:ass:demand}
+There is one security. Investor $i$ demands $c_i\varepsilon_i$, where $c_i=Aw_i$ is the money that they expose to their mistake and $A>0$ is the total. Correctors absorb the net mistaken demand $D=\sum_ic_i\varepsilon_i$ up to the amount $K\ge0$. Each unit that is left over moves the price by $\lambda>0$, so the price is off by $\lambda(|D|-K)^+$.
+\end{assumption}
+
+The \emph{gap} of the population is the expected size of the visible error, $\Gap=\lambda\,\E(|D|-K)^+$. For a tolerance $\delta$ we say that the population prices \emph{within $\delta$} if $\Gap\le\delta$.
+
+We say that investor $i$ \emph{leans} on the shared mistake $f$ with the \emph{exposure} $\beta_i$, if the mistake of $i$ is $\beta_if$ plus a part of their own.
+
+\begin{theorem}[money, not number]\label{cr:thm:comp}
+Let $\varepsilon_i=\beta_if+u_i$ for $i\le N$, with $\beta_i\in\mathbb R$, $\E|f|<\infty$, $\E[u_i\mid f]=0$, $\E[u_iu_j]=0$ for $i\ne j$ and $\E u_i^2\le\bar\sigma^2$. Put
+\[
+ B=\sum_ic_i\beta_i,\qquad \Floor(B)=\lambda\,\E\bigl[(|Bf|-K)^+\bigr].
+\]
+Then for every $K\ge0$
+\begin{equation}\label{cr:eq:bounds}
+ \Floor(B)\ \le\ \Gap\ \le\ \Floor(B)+\lambda A\,\bar\sigma\sqrt{H(w)} .
+\end{equation}
+Hence no population with the net exposure $B$ has a gap below $\Floor(B)$, whatever $N$ and the weights are. If $\delta>\Floor(B)$, every such population with $H(w)\le1/n$ prices within $\delta$ as soon as $n\ge(\lambda A\bar\sigma)^2/(\delta-\Floor(B))^2$. $\Floor$ does not decrease in $|B|$.
+\end{theorem}
+
+\Proof
+\begin{proof}
+Let $h(x)=\lambda(|x|-K)^+$. It is convex and changes by at most $\lambda$ per unit of $x$. We have $D=Bf+\sum_ic_iu_i$ and $\E[\sum_ic_iu_i\mid f]=0$. The conditional Jensen inequality gives
+\[
+ \Gap=\E\,\E\Bigl[h\Bigl(Bf+\sum_ic_iu_i\Bigr)\Bigm|f\Bigr]\ \ge\ \E h(Bf)=\Floor(B) .
+\]
+By the bound on the slope, the Cauchy--Schwarz inequality and $\E[u_iu_j]=0$,
+\[
+ \Gap-\Floor(B)\le\lambda\,\E\Bigl|\sum_ic_iu_i\Bigr|\le\lambda\Bigl(\sum_ic_i^2\bar\sigma^2\Bigr)^{1/2}=\lambda A\bar\sigma\sqrt{H(w)} .
+\]
+The two statements about $\delta$ follow. $\Floor$ depends on $B$ through $|B|$, and $(|B||f|-K)^+$ does not decrease in $|B|$ at any value of $f$.
+\end{proof}
+\lean{in full, within Assumption~\ref{cr:ass:demand}}
+
+The upper bound needs two parts of Assumption~\ref{cr:ass:demand}: demand is linear in the mistake, and the money of each investor is fixed. In words: a gap that is flat until the correctors' money is used up, and then climbs, is a convex function. Noise that averages zero can only raise the expected value of such a function. So private mistakes never help the crowd below its floor.
+
+\subsection{Three ways in which a crowd can grow}
+
+The total $A$ is held fixed as $N$ grows. A crowd can grow in three ways, and it matters which.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The same money is spread over more people. Then number acts only through $H(w)$.
+\item New people bring new money that follows the old mistake. Then $A$ and $|B|$ grow. The floor does not fall, and it rises once the correctors' money is used up. \emph{More people can make the price worse.}
+\item New people are right, or err in the opposite direction. Whether right newcomers help depends on whether they trade against the price. New money that is simply right changes nothing in this model, because it demands nothing. Right money lowers the gap in two ways only: it takes the place of mistaken money while $A$ stays fixed, or it acts as correctors' money and raises $K$. New money that errs in the opposite direction lowers $|B|$, as long as it does not outweigh the first.
+\end{enumerate}
+In the averaging market of Proposition~\ref{cr:prop:share} right newcomers do lower the error, because there everybody's demand answers to the price, and each unit of money moves it less as the market grows. In the terms of the theorem $\lambda$ falls as $1/A$.
+
+\subsection{How the two theorems connect}
+
+For one security with linear demand the price error under Assumption~\ref{cr:ass:inside} is $\sum_iw_i\varepsilon_i=D/A$. It has the size of the gap when $K=0$ and $\lambda A=1$. If at every state of the world the valuations lie in a set whose hull is at least $\Delta$ from $\pub$, then $|D|\ge A\Delta$, and the gap is at least $\lambda(A\Delta-K)^+$ for every number of investors. \lean{in full} The difference between the theorems is that between a set and a measure on it. One person who is right puts the truth into the range, and moves $B$ only in proportion to the money that they hold.
+
+\emph{Kinds of investors.} Let the money consist of kinds $j$ with the shares $\pi_j$ and the mean exposures $b_j$ to the shared mistake. With many investors of each kind, $B$ tends to $A\sum_j\pi_jb_j$. People who are right are a kind with $b_j=0$, and people who bet against the crowd are a kind with $b_j<0$. In the register of Finnish shares different types of investors do trade in opposite directions \citep{grinblattkeloharju2000}. Money that follows one computer model is one kind with one exposure, whatever the number of accounts that hold it.
+
+\emph{The mean square.} With no correctors the split is exact in one line. If $\varepsilon_i=f+u_i$, where the $u_i$ are uncorrelated with each other and with $f$, and $\E u_i^2\le\bar\sigma^2$, then in the averaging market
+\[
+ \E f^2\ \le\ \E(p-\pub)^2\ \le\ \E f^2+\bar\sigma^2H(w).
+\]
+Number removes the second term and never the first. \lean{in full}
+
+\Credit
+$B$ is the bias of the average belief weighted by money, which is studied in the literature on markets with different beliefs \citep{rubinstein1974,jouininapp2007,atmazbasak2018}. That a price is right when the errors of investors, weighted by wealth, average to zero, and that this asks for more than a zero plain average, since error must also be unrelated to wealth, is in \citet{shefrinstatman1994}, as they restate it in \citet{shefrinstatman2011}. Our $B$ is this weighted average taken over the shared part of the mistakes. The split into a shared and a private part is the logic of arbitrage pricing \citep{ross1976}. That shared noise does not wash out is the first premise of the models of noise traders \citep{shleifersummers1990,delong1990}. \citet{shiller1984} already wrote the price as a mixture of value and the demand of ordinary investors. That independent parts weighted by size fade with the square root of the Herfindahl index, and slowly if a few are large, and not with the count, is \citet{gabaix2011}. The private parts cancel here because demand is linear in the mistake and the money is fixed. With nonlinear demand, or with wealth that shifts towards the lucky, mistakes that are independent can still move a price \citep{yan2010}. What we add is the pair of bounds with the correctors' money inside, which needs neither equal correlations nor a normal law, and which puts number and money into separate terms.
+
+\Meaning
+What Fama called resources in 1965, and Fama and French the wealth share of the informed in 2007, is $B$, seen from the side of those who err, or $K$, seen from the side of those who correct. How large they are is a question of fact about one crowd. The theorem does not answer it. It says that counting heads is no answer either. If correctors may come and go, the money behind the mistake loses its place to their risk and their cost: Table~\ref{cr:tab:sets} at the end of Section~\ref{cr:sec:correctors} puts the cases side by side.
+
+Two warnings. The floor can be zero: if $|Bf|$ never exceeds $K$, the correctors swallow everything. And the theorem speaks of the expected \emph{size} of the error over the possible states of the world. On a given day the shared mistake may be absent.
+
+A practical consequence concerns likeness. If doubters can sell as freely as the hopeful can buy, what moves the price is the \emph{mean} mistake weighted by money. A correlation compares that mean with how far people differ from each other. The mean can stay large while people come to differ more, and then the correlation falls while the price is as wrong as before. Section~\ref{cr:sec:likeness} has numbers.

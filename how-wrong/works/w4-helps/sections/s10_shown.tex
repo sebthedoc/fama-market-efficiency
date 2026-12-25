@@ -1,0 +1,74 @@
+\section{Showing the public more, or later}\label{wh:sec:shown}
+If the trouble is that the public does not know, why not tell it? This section collects what is known about showing things. Each part says which kind of error it treats.
+
+\subsection{A better report can drive out the one who corrects (hidden)}\label{wh:sec:report}
+\emph{The idea.} Somebody pays to find out the value because she can earn on what the public does not know. A public report leaves less to be found. At some point what is left no longer pays for the search. She stays at home, and the public has the report and nothing else.
+
+\emph{An example.} The value has the variance $1$ for the public. One person can buy the truth. If she does, her trading brings the average error down to a third of what the report left. Let the cost be such that she just buys when no report is given. Without a report the error is $\frac13$. Now a report is published that removes one per cent of the variance. She no longer buys, and the error is $0.99$.
+
+\emph{The statement.} One normal value is announced at an unknown time that comes at the rate $d$. A public report leaves the variance $\Sigma_1\le\Sigma_0$. One person may then pay $\chi$ to learn the value, and everybody sees whether she has. Trading is continuous, with noise of the strength $\sz$.
+\begin{proposition}[the exit]\label{wh:prop:report}
+If the value is bought, the buyer earns $\sz\sqrt{\Sigma_1/(2d)}$ in all before her cost, and the average error until the announcement is $\Sigma_1/3$. So with $\Sigma_\chi=2d\chi^2/\sz^2$ the error is $\Sigma_1/3$ for $\Sigma_1>\Sigma_\chi$ and $\Sigma_1$ for $\Sigma_1\le\Sigma_\chi$. A better report that crosses $\Sigma_\chi$ from above can, if $\Sigma_\chi<\Sigma_0$, raise the error by any amount below $\frac23\Sigma_\chi$, and by no more.
+\end{proposition}
+\begin{proof}
+The profit and the error of one insider are the limits, as auctions follow each other quickly, of Lemma DR0 in Section~2.2 of the Book. She buys if and only if $\sz\sqrt{\Sigma_1/(2d)}>\chi$. If nobody buys, nothing is told before the announcement. From $\Sigma_1>\Sigma_\chi$ to $\Sigma_1'\le\Sigma_\chi$ the error rises by $\Sigma_1'-\frac13\Sigma_1<\frac23\Sigma_\chi$, and the difference comes as close to this as one likes for $\Sigma_1'=\Sigma_\chi$ and $\Sigma_1\downarrow\Sigma_\chi$.
+\end{proof}
+For any number of possible buyers and any spacing of auctions the rise is less than $\frac23\Sigma_0$, and this number cannot be lowered (Book, Section~2.4, Theorem DR6).
+
+\emph{Which reports are safe?} A rule-maker who does not know $\chi$ can still say something.
+\begin{proposition}[safe reports]\label{wh:prop:safe}
+Let the market be as before, with any number of possible buyers who all pay the same $\chi$, enter as long as entry pays when the others' entries are seen, and trade in auctions at any fixed spacing, in the symmetric linear equilibrium of the Book. (Part (i) needs only that the price is the best public estimate, whatever the traders do.)
+\begin{enumerate}[label=(\roman*),nosep]
+\item A report that leaves a variance no larger than the average error without it never raises the error.
+\item With one possible buyer, a report that leaves at most $\frac13\Sigma_0$ never raises the error. For every share above $\frac13$ and below $1$ there is a cost $\chi$ at which a report that leaves this share of $\Sigma_0$ raises it, if the auctions follow each other quickly enough.
+\item With two possible buyers or more, no share is safe. For every $\theta$ with $0<\theta<1$ there are a spacing of the auctions and a cost $\chi$ at which a report that leaves $\theta\Sigma_0$ raises the error.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We use Lemmas DR0 and DR0$'$ in Section~2.2 of the Book. If the report leaves $\Sigma_1$ and $n$ persons have bought, each earns $b_n\sqrt{\Sigma_1}$ before her cost and the average error is $f_n\Sigma_1$. Here $b_n$ and $f_n$ do not depend on $\Sigma_1$, both fall strictly in $n$ (for $b_n$ this is the theorem on the descent of rents, Book, Section~1.17), and $f_0=1$. The $n$th buyer enters if and only if $b_n\sqrt{\Sigma_1}>\chi$. We leave out the costs at which she would be indifferent.
+
+(i) After the report the error is $f_n\Sigma_1\le\Sigma_1$, whoever stays.
+
+(ii) $f_1>\frac13$ at every spacing, so the error without the report is more than $\frac13\Sigma_0$, whether she buys or not. Use (i). For the second claim let $\frac13<\theta<1$. As the spacing goes to zero, $f_1\to\frac13$, so $f_1<\theta$ for a small spacing. Choose $\chi$ with $b_1\sqrt{\theta\Sigma_0}<\chi<b_1\sqrt{\Sigma_0}$. She buys without the report and not with it, and the error goes from $f_1\Sigma_0$ to $\theta\Sigma_0$.
+
+(iii) As the spacing goes to zero, $f_2\to0$. Take it so small that $f_2<\theta/3$, and $\chi$ with $b_2\sqrt{\theta\Sigma_0}<\chi<b_2\sqrt{\Sigma_0}$. Without the report at least two buy, and the error is at most $f_2\Sigma_0<\frac13\theta\Sigma_0$. With it at most one buys, and the error is at least $f_1\theta\Sigma_0>\frac13\theta\Sigma_0$.
+\end{proof}
+So `remove at least two thirds of what the public does not know' is a rule for a market with a single possible corrector. Where two might compete it fails, since two rivals bring the price much nearer to the value than one, and a report can cost the market one of them. With a hundred auctions in the average life of the secret two rivals leave an average error of $0.021$. If a report removes half of the variance and one of them stays away, the error is $0.173$. The rule that holds in both cases is (i): \emph{compare what the report leaves unknown with how wrong the price would be without it, on average over the life of the secret, future corrections included}. The error of the price on the day of the report is not the right measure. In the example before Proposition~\ref{wh:prop:report} it is $1$ before anybody has traded, and a report that leaves $0.99$ does harm. A report that passes the test cannot raise the average error, although late in the life of the secret the price may be worse than it would have been. Nobody can see this average for a secret that is still alive. It can only be judged from earlier secrets of the same kind: when the value has come out, take the squared distance between the price and the value on every day before, and average over all days of all of them. This helps only if the number of possible buyers and their costs have stayed the same, and if there was no such report then. The record must also be long compared with the life of a secret. Those that have not come out yet are missing from it, and they are the long ones, on whose later days the error is small. So a short record makes the average look too large, and a harmful report look safe.
+
+\emph{Credit and meaning.} That public information can crowd out private information is well known \known{for instance \citealp{banerjeedavisgondhi2018,dugastfoucault2018}, abstracts}. Ours is the exact size of the jump \ours{Book, Sections 2.2 to 2.4}. It needs that others see who has bought. If people decide by chance and unseen, the jump disappears. The lesson is not to publish less. It is that a report which goes half the way competes with the person who would have gone further, and that a full report does not have this trouble. Proposition~\ref{wh:prop:safe} says how good a report must be.
+
+\subsection{Letting the price be right later (hidden)}\label{wh:sec:later}
+\emph{The idea.} Correcting at once is dear, since a piece of news must be pressed into the price quickly. Would it be much cheaper if the price could be right only after some delay?
+
+\emph{The statement.} The trader commits to a rule, and trading at the rate $x$ costs $\psi(x)$. Now the public may learn the value with the delay $d_0$. Then (New results, Theorems N33.2 and N33.4):
+\begin{itemize}[nosep]
+\item If the cost is $x^2/(2T)$, a price that is exact after the delay costs $\sz^2\mathcal I/T$ per unit of time, whatever the delay is, where $\mathcal I$ is the information in the news per unit of time, if this is finite. For news that moves like a random walk pulled to its mean, a delay saves at small errors at most the share $1-4/\pi^2=59$ per cent of the cost.
+\item If the cost grows more slowly than the square, an exact price is as good as free with any delay, and also without one.
+\item If it grows like $|x|^{q_0}$ with $q_0>2$ and the news comes in independent draws at known dates, each with finitely many possible values and learned by the trader on its date, an exact price at once costs infinitely much. With a delay up to the time between two draws the cost is finite and falls like $d_0^{\,1-q_0/2}$.
+\end{itemize}
+\emph{Meaning.} Delay is a remedy only where haste is punished more than in proportion to the square. Otherwise it saves a part at best. So a rule-maker should not expect much from allowing delay, unless haste is punished more than quadratically. These are the costs to a trader who commits. What rivals who watch each other can agree on when the truth comes late or never is another matter. It belongs to \WIII, Section~\wref{W3}{st:sec:rivals}, and we make no statement about it here.
+
+\subsection{Checks at known and at secret dates (hidden)}\label{wh:sec:checks}
+\emph{The idea.} A rule-maker who wants a trader to keep to an agreed behaviour can look at the flow of orders, or compare the price with the truth at some date. A trader who knows the date behaves well shortly before it.
+
+\emph{The statement.} In the market of Section~\ref{wh:sec:right} a trader can deviate from the recommended order and leave the law of the order flow exactly as it was. So no charge that is computed from the flow alone can find her out. A look at the value at a \emph{known} date helps little: if she returns to the recommended behaviour for the time $u$ before it, what the look can find shrinks like $e^{-au}$ (Book, Sections 8.3 and 8.4). A look at a \emph{secret} date cannot be prepared for. With a deposit of a given size, the most that she can still gain by a deviation is then the value of a game of two persons, in which one chooses the test and the other the deviation (Book, Theorem 8.40). The deposit deters her fully if this value is zero. In the long run a small deposit leaves her something, and what is left tends to zero as the deposit grows (Book, Corollary~8.48, and the bounds for all parameters in Appendix~8D).
+
+\emph{An example.} If half of any difference fades in a year, three years of good behaviour leave one eighth of the trace.
+
+\emph{Meaning.} The day of a \emph{payment} should be known, as Section~\ref{wh:sec:band} shows. The day of a \emph{check} should not be.
+
+\subsection{Reports of positions (either kind)}
+Should the positions of traders be published? The studies do not separate visible from hidden errors, and neither can we here. The evidence we know of goes both ways. When the total of shares sold short in America was published twice a month and not once, prices took up information faster \known{\citealp{kahramanpachare2016}, by a summary}. When the \emph{names} of those with large short positions were published in Europe, they sold less, and prices became less informative \known{\citealp{jonesreedwaller2016}, abstract}. The two findings agree with the thought of this work. A total helps others to learn and takes little from any one person. A name takes away the advantage of the one who corrects. We have calculations of our own that point the same way. They have had no second reader, and so the question is \open.
+
+\subsection{Printing the value beside the price (visible)}
+Since 2013 the sellers of certain complicated notes in America have had to state their own estimate of what a note is worth, next to its price. A buyer could read what he paid too much. The overcharge went from 6.4 to 6.0 per cent, which cannot be told from no change \known{\citealp{vokata2021}}. When dealers in bonds had to print their mark-up on the bill, it fell by about 5 per cent of itself against other trades \known{\citealp{cunyeventovwatts2021}}. When trades in American company bonds had to be made public from 2002, the cost of trading fell for all kinds of bonds, and there was no more trading than before \known{\citealp{asquithcovertpathak2013}, abstract}. So showing \emph{prices} can make trading cheaper. Whether it brings prices nearer to values is a different question. And when Israeli funds were no longer allowed to show their returns over the last month, their clients traded about 30 per cent less \known{\citealp{shaton2017}, working paper}, so that \emph{hiding} a number changed what people did. It is a different thing that was measured there, trading and not overcharge.
+
+For the notes this is no surprise. A visible value is where Theorem~\ref{wh:thm:band} \emph{starts}. What limits the gap there is that somebody can act on the value and is paid for it, and a printed number gives neither. It helps only somebody who can act on it. These notes cannot easily be sold short, so the one thing left to a reader was not to buy. Notes of this kind normally end on a day on which they pay by a formula. Then a day of payment was not what was missing, and the case shows a missing \emph{means to act}. We have not checked the terms of the notes in the study.
+
+\subsection{Joining markets (hidden)}\label{wh:sec:join}
+If one value is traded in several places, should they be joined? For a single trader who commits to a rule the answer has two halves (New results, Theorem N23.9 and Proposition N23.10).
+\begin{itemize}[nosep]
+\item For any news and any rule in the split market there is a rule in the joined market that earns at least as much at every date, and whose error is at least as large, if the public sees all flows. So joining never lowers what being informed can earn.
+\item For normal news a small error costs at least as much to keep in the joined market. Let place $j$ have the noise $\sigma_j$ and the capacity $T_j$. The payment that keeps a small error grows in proportion to $\min_j\sigma_j^2/T_j$ in the split market, and to $\sum_j\sigma_j^2/\sum_jT_j$ in the joined one, which is never smaller. The two are equal only if all ratios are the same.
+\end{itemize}
+The reason is that a small error can be bought in the place where noise is weakest compared with capacity. Whether traders with different access gain or lose is a different question \known{\citealp{lourahi2026}, abstract}. So `one large market is more accurate' is not a law. Accuracy alone, in this model, is no reason to join markets. It is no reason to split them either, since a joined market lets the informed earn at least as much, and with several correctors we have no result.

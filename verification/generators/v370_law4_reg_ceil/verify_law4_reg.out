@@ -30,4 +30,8 @@ PASS 4b surplus matches the second-order expansion  diff 0.0000
 PASS 5 expansion: threshold profiles stay below F_c(k/3) for small a
   scan A: 24 profiles, best linear extrapolation 0.5599 at M=20 L=1.2
 PASS 6a innovations identity in every scan run (|D| < 0.02) and Pi <= c(V)
+  scan B[main] M=20 L=1.15 dx=0.025: P(dt)=0.55934 P(2dt)=0.55905 P(4dt)=0.55801  linear 0.55964 (0.00006)  quadratic 0.55950 (0.00007)  minus F_c(k/3): +0.00102
+  scan B[main] M=30 L=1.15 dx=0.025: P(dt)=0.55804 P(2dt)=0.55714 P(4dt)=0.55484  linear 0.55894 (0.00008)  quadratic 0.55877 (0.00009)  minus F_c(k/3): +0.00029
+  scan B[main] M=30 L=1.25 dx=0.025: P(dt)=0.55752 P(2dt)=0.55657 P(4dt)=0.55434  linear 0.55847 (0.00009)  quadratic 0.55836 (0.00011)  minus F_c(k/3): -0.00012
+  scan B[main] M=40 L=1.20 dx=0.025: P(dt)=0.55709 P(2dt)=0.55529 P(4dt)=0.55158  linear 0.55890 (0.00010)  quadratic 0.55887 (0.00016)  minus F_c(k/3): +0.00039
 14 of 14 checks passed

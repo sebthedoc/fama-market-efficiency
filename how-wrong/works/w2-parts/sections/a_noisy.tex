@@ -1,0 +1,79 @@
+\section{Noisy knowledge of one whole: no linear rule changes the order}\label{pa:app:noisy}
+
+This appendix proves what Section~\ref{pa:sec:announced} says about announced rules for traders who each have a blurred picture of the whole value, and not a part of it. What it says about best replies is a calculation that is only reported here.
+
+\emph{The setting.} The value moves as $d\mu=\sqrt\Sigma\,dW$ and never returns to a mean. The flow, the price, the cost $x^2/(2T)$ of an order and the rent $k$ are those of Section~\ref{pa:sec:market}. The public knows nothing but the flow and the law of the value, which is normal with a finite variance at the start. There are very many traders. Trader $i$ has the private record $dz_i=\mu\,dt+s\,dB_i$ and remembers it. The noises $B_i$ are independent of each other, of the value and of the noise in the flow. Each trader is negligible: in the limit of very many the private noise cancels in the total order, and the noise of one trader is independent of the flow. Each rents one amount of capacity for all time. An announced linear rule gives trader $i$ the order
+\begin{equation}\label{pa:eq:noisyrule}
+ x_i(t)=\int^ta_i(t,u)\,dz_i(u)+\text{a linear functional of the past flow},
+\end{equation}
+where the coefficients are fixed and public. They may change in time in any way, not only in a fixed rhythm as in Section~\ref{pa:sec:announced}, and may differ between traders. They do not react to the flow. The rule pays for itself if all traders together cover their costs in the long run. $V$ is the long-run mean of the squared error. We take it that the long-run means exist.
+
+\begin{proposition}[no linear rule changes the order]\label{pa:prop:noisyall}
+For every rent $k>0$, every announced linear rule that pays for itself has
+\[
+ V^3\ \ge\ \frac{16}{3\pi^4}\cdot2k\,\Sigma s^2 .
+\]
+\end{proposition}
+\begin{proof}
+Let $a=\sum_ia_i$ and $\|a(t)\|^2=\int^ta(t,u)^2\,du$.
+
+\emph{The bill.} As $B_i$ is independent of the value and of the flow, $\E x_i(t)^2\ge s^2\|a_i(t)\|^2$. Trader $i$ rents one amount for all time, so with the best amount her bill is $\sqrt{2k}$ times the root of the long-run mean of $\E x_i^2$. By Minkowski's inequality, for functions of $t$ and $u$ together, the bills add up to at least $\sqrt{2k}\,s$ times the root of the long-run mean of $\|a(t)\|^2$.
+
+\emph{The revenue.} What the public can foretell of the total order $X$ earns nothing. Put $c=\E[(X-\E[X\mid\mathcal F_t])(\mu-p)]$. Then $\frac{d}{dt}\E(\mu-p)^2=\Sigma-c^2/\sz^2$. So the long-run mean of $c^2$ is at most $\sz^2\Sigma$, and the revenue, which is the mean of $c$, is at most $\sz\sqrt\Sigma$. Since the rule pays for itself, the long-run mean of $\|a(t)\|^2/\sz^2$ is at most
+\[
+ \mathsf A:=\frac{\Sigma}{2ks^2} .
+\]
+
+\emph{An estimate that is better than the price.} Private noise cancels in the sum. So up to what is public the flow is $\int^ta(t,u)\mu_u\,du\,dt+\sz\,dZ$. Take an interval $[0,H]$, and let somebody estimate $\mu_u$ for $0<u<H$ from the whole flow on $[0,H]$ and from the values of $\mu$ outside $(0,H)$. She does at least as well as the price: the price at the time $u$ uses no later flow, and the flow before $0$ tells about $\mu$ inside only what the values outside tell. Given the values outside, $\mu$ inside is a Brownian bridge plus a known function. The covariance operator of the bridge is the inverse of $L=-\Sigma^{-1}d^2/du^2$ on $[0,H]$ with the value zero at both ends. $L$ has orthonormal eigenfunctions $\epsilon_j$ with the eigenvalues $\lambda_j=j^2\pi^2/(\Sigma H^2)$. So the integral over $[0,H]$ of the mean squared error of her estimate is the trace of $(L+M)^{-1}$. Here $M\ge0$ is $\sz^{-2}$ times the operator with the kernel $a$, restricted to $[0,H]$, multiplied by its adjoint from the left. Its trace is at most $\int_0^H\|a(t)\|^2dt/\sz^2\le H(\mathsf A+o(1))$ as $H\to\infty$.
+
+\emph{Mode by mode.} By Jensen's inequality for the spectral measure
+\[
+ \langle\epsilon_j,(L+M)^{-1}\epsilon_j\rangle\ \ge\ \frac1{\lambda_j+m_j},\qquad m_j=\langle\epsilon_j,M\epsilon_j\rangle,\qquad\sum_jm_j\le H(\mathsf A+o(1)).
+\]
+Let $w>0$. Since $1/x$ is convex, $\frac1{\lambda+m}\ge\frac1y+\frac{y-\lambda-m}{y^2}$ for every $y>0$. With $y=\max(\lambda,w)$ this gives
+\[
+ \frac1{\lambda+m}\ \ge\ \frac1{\max(\lambda,w)}+\frac{(w-\lambda)^+-m}{w^2}.
+\]
+Sum over $j$, divide by $H$ and let $H\to\infty$. With $w=W^2/\Sigma$ and $\lambda=\omega^2/\Sigma$ the sums over $j$ become integrals over $\omega>0$ with the density $H/\pi$, and
+\[
+ V\ \ge\ \frac{2\Sigma}{\pi W}+\frac{\Sigma}{W^4}\Bigl(\frac{2W^3}{3\pi}-\Sigma\mathsf A\Bigr).
+\]
+Choose $W$ with $\Sigma\mathsf A=2W^3/(3\pi)$. Then $V\ge2\Sigma/(\pi W)$, so $V^3\ge\frac{16}{3\pi^4}\,\Sigma^2/\mathsf A$, which is the claim.
+\end{proof}
+
+How near do simple rules come? Let all traders use one and the same causal filter of their own records, constant in time, less its public forecast.
+
+\begin{proposition}[the best constant rule]\label{pa:prop:noisyconst}
+As $k\to0$ with $\Sigma$, $\sz$ and $s$ fixed, the least error among these constant rules that pay for themselves satisfies
+\[
+ V^3\ \sim\ C\cdot2k\,\Sigma s^2,\qquad C=\Bigl(\frac{\mathsf B(\frac14,\frac14)}{\sqrt2\,\pi}\Bigr)^3\,\frac{\mathsf B(\frac14,\frac32)}{2\pi}=2.5880\ldots,
+\]
+where $\mathsf B$ is Euler's beta function. So for a small rent its error is at most $3.62$ times the least that announced linear rules can reach.
+\end{proposition}
+\begin{proof}
+Choose units with $\Sigma=\sz=1$. Let $\hat a$ be the filter of the total order and $h=|\hat a|^2$ on the axis. The public learns from $\hat a\mu\,dt+dZ$. As in Theorem~\ref{ar:thm:sym}, with the rate of return going to zero,
+\[
+ V=\frac1{2\pi}\int\ln\Bigl(1+\frac{\omega^2}h\Bigr)\frac{d\omega}{\omega^2}
+\]
+if $\hat a$ has no zero in the right half plane, and $V$ is larger otherwise. The mean squares of the orders give, with the best capacity, that the rule pays for itself if and only if
+\[
+ 2k\int\Bigl(\ln\bigl(1+h/\omega^2\bigr)+s^2h\Bigr)\frac{d\omega}{2\pi}\ \le\ 1 .
+\]
+For the rules below the first term gives an integral of the order $1/V$ and the second one of the order $V^{-3}$. So the second alone counts as $V\to0$, and dropping the first can only lower the error. As a function of $\ln(1+\omega^2/h)$, $h$ is convex, and $V$ is linear. So at a given $V$ the integral of $h$ is least where $h(h+\omega^2)$ is a constant. By scaling let it be $1$. Put $h=e^{-2\phi}$. Then $\omega^2=2\sinh2\phi$ and $1+\omega^2/h=e^{4\phi}$, and integration by parts gives
+\[
+ V=\frac4\pi\int_0^\infty\frac{d\phi}{\sqrt{2\sinh2\phi}}=\frac{\mathsf B(\frac14,\frac14)}{\sqrt2\,\pi},\qquad \int h\,\frac{d\omega}{2\pi}=\frac2\pi\int_0^\infty e^{-2\phi}\sqrt{2\sinh2\phi}\,d\phi=\frac{\mathsf B(\frac14,\frac32)}{2\pi}.
+\]
+If $h(\omega)$ is replaced by $\lambda^2h(\omega/\lambda)$, $V$ is divided by $\lambda$ and the integral of $h$ is multiplied by $\lambda^3$. So $V^3\int h\,\frac{d\omega}{2\pi}$ is the same for all of them, and the condition for the bills gives $C$. Finally $(C\cdot3\pi^4/16)^{1/3}=3.616$.
+\end{proof}
+
+\emph{If each does what is best for her.} Let entry be free and let each order be the best for the trader who sends it. A calculation of the leading term for a small rent then gives $V^3\sim\frac{3\sqrt3}2\cdot2k\,\Sigma s^2$, where $\frac{3\sqrt3}2=2.5981$. This is the same order, and $V$ is larger than for the best constant rule by $0.13$ per cent. The calculation is not printed here. Among filters that are constant in time and the same for all, the equations for the leading term have exactly one solution, but we have not shown that there is an exact equilibrium near it \openw{an exact equilibrium with this leading term}.
+
+\emph{What is open.} The following is open \open.
+\begin{enumerate}
+\item Whether a rule that changes in time gains anything over the best constant one. Of the rules that we tried on a computer (bursts, blocks and random periodic ones) none did beyond the error of the time grid \numbers.
+\item Orders that are not linear, and coefficients that react to the past flow.
+\item Capacity that varies in time. Then the bill no longer limits the mean of $\|a\|^2$, and the proof stops there.
+\item A few large traders, whose own noise shows in the flow.
+\item A value that returns to its mean, and knowledge in parts that is noisy as well.
+\end{enumerate}
+\emph{What was known.} Many observers with independent noise who cannot pool what they see are the CEO problem of information theory \citep{bergerzhangviswanathan1996,viswanathanberger1997,oohama1998}, and sending noisy observations as they are is optimal in a simple Gaussian network \citep{gastpar2008}. Filling the modes of a Brownian motion up to a level, to find the least error under a limit, is how the least error at a given rate is found for it: with the news rate $\Sigma$, at $R$ nats per unit of time, the mean squared error is $2\Sigma/(\pi^2R)$ \citep{berger1970}. Our limit is of another kind: it is on the size of the signal and not on the rate. We did not find, in a short search, the bound $V^3\ge\mathrm{const}\cdot k\,\Sigma s^2$. Of these five works we have read the abstracts only.

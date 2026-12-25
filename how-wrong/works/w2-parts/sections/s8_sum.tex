@@ -1,0 +1,155 @@
+\section{Where the error of a price comes from}\label{pa:sec:sum}
+
+\Idea
+This section steps back from the market of Section~\ref{pa:sec:law}. It asks which part of an error division is to blame for, whatever the market.
+
+Divided knowledge is one reason why a price can be wrong. There are others. It can be wrong because nobody knows better. It can be wrong because correcting it costs something, and because those who could correct it have too few rivals. In our market these causes add up, exactly, in the mean squared error. The sum itself is bookkeeping, and it holds for every market, also for a foolish one. What says something is which terms vanish when people may enter freely, and how large the others are.
+
+\Example
+Take again the firm with ten parts from Section~\ref{pa:sec:law}. Suppose in addition that a good deal about it is known to nobody, and that this alone would leave an error of 20 per cent. Competition is open. Then
+\[
+ \underbrace{20^2}_{\text{unknown}}+\underbrace{4.91^2}_{\text{divided}}+\underbrace{0.58^2}_{\text{cost}}+\underbrace{0}_{\text{lack of rivals}}=400+24.1+0.3=424.5=20.6^2 .
+\]
+Squares add, and typical errors do not. If the ten parts came together in every head, the error would fall from $20.6$ to $20.0$ per cent, and nobody would notice. The largest cause hides the others. In a firm where nothing is unknown to all, the same step would take the error from $4.95$ to $0.58$.
+
+\Statement
+\emph{The setting} is wider here than in the other sections. The value $\mu$ has any law. $\mathcal F_t$ is the public record and the price $p_t$ is any function of it. It need not be the best forecast. There are $N$ traders. Trader $j$ has the information $\mathcal G^j_t\supseteq\mathcal F_t$, her private coins included, and $\mathcal G_t$ is what all of them know together. Write
+\[
+ q_j=\E[\mu\mid\mathcal G^j],\qquad q=\E[\mu\mid\mathcal G] .
+\]
+Trader $j$ rents the capacity $T_j>0$, one amount for the whole time, and pays $K_j$ for it per unit of time. Her order $x_j$ depends on $\mathcal G^j$ only and costs $x_j^2/(2T_j)$. Put $\cT=\sum T_j$. The brackets $\langle f\rangle$ stand for the mean of $f$ over chance and over dates, with weights on time that sum to one, or in the long run if the means exist. All squares have finite means. The error is $V=\langle(\mu-p)^2\rangle$, and the net pay of trader $j$ is $\langle x_j(\mu-p)\rangle-\langle x_j^2\rangle/(2T_j)-K_j$. Let $\Pi$ be the net pay of all together.
+
+\begin{definition}[five terms]\label{pa:def:terms}
+\begin{align*}
+ V_{\rm unknown}&=\langle(\mu-q)^2\rangle &&\text{what all traders together do not know;}\\
+ V_{\rm divided}&=\sum\tfrac{T_j}\cT\,\langle(q-q_j)^2\rangle &&\text{what they know together and one alone does not;}\\
+ V_{\rm cost}&=2\sum K_j/\cT &&\text{twice the bill per unit of capacity, $2k$ for a rent $k$;}\\
+ V_{\rm kept}&=2\,\Pi/\cT &&\text{twice the net pay per unit of capacity;}\\
+ V_{\rm held}&=\sum\tfrac{T_j}\cT\Bigl\langle\Bigl(\frac{x_j}{T_j}-(q_j-p)\Bigr)^2\Bigr\rangle &&\text{how far the orders are from those of price takers.}
+\end{align*}
+\end{definition}
+
+A trader who takes the price as given orders $T_j(q_j-p)$. So $V_{\rm held}=0$ if and only if all trade in this way. The factor $2$ stands there because such a trader spends half of her revenue on trading, so that one unit of rent needs two units of revenue. We write $V_{\rm rivals}=V_{\rm kept}+V_{\rm held}$ and call it the \emph{lack of rivals}. Theorem~\ref{pa:thm:terms} justifies the name for traders who answer as is best for them and may rent any amount. For others $V_{\rm held}$ also holds mistakes, limits on capacity and fear of risk.
+
+\begin{theorem}[the sum]\label{pa:thm:sum}
+In every market as above, with any news, any information, any orders and any price,
+\begin{equation}\label{pa:eq:sum}
+ V=V_{\rm unknown}+V_{\rm divided}+V_{\rm cost}+V_{\rm rivals} .
+\end{equation}
+All terms except $V_{\rm kept}$ are never negative. If the traders together cover their bills, $V_{\rm kept}\ge0$ as well.
+\end{theorem}
+
+For the next statements let the public see only the flow $dQ=X\,dt+\sz\,dZ$. Here $X$ depends on the data of the traders, their coins and the past of $Q$, and $Z$ and the coins are independent of data and news. Let the data not react to the market. (Data are what traders know from elsewhere, like $\mu_i$ in Section~\ref{pa:sec:law}.)
+
+\emph{Free entry for the information $\mathcal G^e$} means: nobody who has private data that do not react to the market, and with them and the record the information $\mathcal G^e$, gains by renting some amount of capacity in advance at the rent $k$ per unit and trading. If time has a finite weight, she rents for the whole life of the market, as the active traders do. For long-run means she may rent for any finite time. Nobody sees who trades or rents. All active traders pay the rent $k$ per unit too.
+
+\begin{theorem}[which terms free entry removes]\label{pa:thm:terms}
+\begin{enumerate}[label=(\roman*)]
+\item If entry is free for the information $\mathcal G^e$, then $V\le V_e+2k$, where $V_e=\langle(\mu-\E[\mu\mid\mathcal G^e])^2\rangle$ in the market without the newcomer.
+\item If entry is free for what each active trader knows (her coins included), and the active traders do not lose together, then $V_{\rm rivals}=0$ and
+\[
+ V=V_{\rm unknown}+V_{\rm divided}+2k ,
+\]
+and $V=\langle(\mu-q_j)^2\rangle+2k$ for each of them.
+\item If entry is free for one who knows all that the active traders know together, and these do not lose together, then $V_{\rm divided}=V_{\rm rivals}=0$ and
+\[
+ V=V_{\rm unknown}+2k .
+\]
+\end{enumerate}
+\end{theorem}
+
+So divided knowledge is not a lack of rivals of the ordinary kind. More people who know the same parts do not remove it. Somebody who joins the parts does, if people who know them all may enter freely. The theorem needs only that the smallest such newcomer would gain nothing. A single large buyer does not suffice (Section~\ref{pa:sec:joining}).
+
+\begin{proposition}[a part is not enough]\label{pa:prop:part}
+\begin{enumerate}[label=(\roman*)]
+\item The number $V_{\rm unknown}$ does not depend on the price, the orders, the noise, the rent, or the number of traders among whom the data are divided.
+\item If the total order is bounded and $q_t$ is not a function of the data that trader $j$ herself has up to $t$, then $\E(q_t-q_{j,t})^2>0$. So $V_{\rm divided}>0$ if this holds for an active trader on a set of dates of positive weight.
+\item Let time run over a bounded interval with a constant weight, and let the price be the best forecast. In the case of Theorem~\ref{pa:thm:terms}(iii) the data of each active trader alone determine $q$ at almost every date. So a trader who knows only a part is not active.
+\end{enumerate}
+\end{proposition}
+In (ii) `bounded' cannot be replaced by `of finite expected cost', as an example after the proof shows.
+
+\begin{proposition}[few rivals]\label{pa:prop:few}
+Let the rent be $k$ per unit.
+\begin{enumerate}[label=(\roman*)]
+\item Let finitely many traders share the same data, let the price be the best forecast, let time run over a bounded interval with a constant weight, and let the variance $V_0$ of the value be larger than $V_{\rm unknown}$. In every equilibrium in which at least one of them rents and they do not lose together, $V_{\rm rivals}>0$.
+\item Let $|\mu|,|p|\le b$ and let the market be stationary. If no newcomer with all the data gains by renting the amount $T$ for the time $\bar t$ in advance, then
+\[
+ V_{\rm divided}+V_{\rm rivals}\ \le\ \frac{8\,b^2\,T\sqrt{(V-V_{\rm unknown})\,\bar t}}{\sz} .
+\]
+\end{enumerate}
+\end{proposition}
+So $V=V_{\rm unknown}+2k$ is a law for very many small traders. A market with a few comes near to it if a small amount can enter, and does not reach it.
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{pa:thm:sum}]
+Fix a date. $q_j-p$ and $x_j$ depend on $\mathcal G^j$, and $q-p$ on $\mathcal G\supseteq\mathcal G^j$. So $\E(\mu-p)^2=\E(\mu-q)^2+\E(q-p)^2$, and $\E(q-p)^2=\E(q-q_j)^2+\E(q_j-p)^2$ for each $j$. With the weights $T_j/\cT$
+\[
+ V=V_{\rm unknown}+V_{\rm divided}+\sum\tfrac{T_j}\cT\langle(q_j-p)^2\rangle .
+\]
+For the same reason $\E x_j(\mu-p)=\E x_j(q_j-p)$. Completing the square, the net pay of trader $j$ is
+\[
+ \frac{T_j}2\langle(q_j-p)^2\rangle-\frac{T_j}2\Bigl\langle\Bigl(\frac{x_j}{T_j}-(q_j-p)\Bigr)^2\Bigr\rangle-K_j .
+\]
+Solve for $\langle(q_j-p)^2\rangle$, multiply by $T_j/\cT$ and add.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:thm:terms}]
+(i) Put $y=\E[\mu\mid\mathcal G^e]-p$, a function of her data and the record, and let $y_c=y$ where $|y|\le c$ and $0$ elsewhere. The newcomer rents $\varepsilon$ and orders $\varepsilon y_c$ up to the date $\bar t$ and nothing later. The others go on by their rules. Compare the law of data, coins, news and flow with her and without her. By Girsanov's theorem the density of the first with respect to the second is
+\[
+ D_\varepsilon=\exp\Bigl(\frac\varepsilon\sz\int_0^{\bar t}y_c\,dZ-\frac{\varepsilon^2}{2\sz^2}\int_0^{\bar t}y_c^2\,dt\Bigr),
+\]
+where $Z$ is a Brownian motion under the second. As $y_c$ is bounded, $\E D_\varepsilon^2\le e^{\varepsilon^2c^2\bar t/\sz^2}$, so $D_\varepsilon\to1$ in $L^2$ as $\varepsilon\to0$. Since $y_c(\mu-p)$ is square integrable, its mean under the first law tends to that under the second. There $\E[y_c(\mu-p)-\frac12y_c^2]=\frac12\E y_c^2$. So with a weight $w$ on time her gain divided by $\varepsilon$ tends to
+\[
+ \int_0^{\bar t}w\,\bigl(\tfrac12\E y_c^2-k\bigr)\,dt-k\int_{\bar t}^\infty w\,dt\ \le\ 0 .
+\]
+Let $\bar t\to\infty$ (or to the end of the market), and then $c\to\infty$. This gives $\langle y^2\rangle\le2k$, and $\langle y^2\rangle=V-V_e$. For long-run means use successive windows of the length $\bar t$, in each of which $\int(\frac12\E y_c^2-k)\,dt\le0$.
+
+(ii) By (i) $\langle(q_j-p)^2\rangle\le2k$ for every active $j$. So by the formula in the last proof her net pay is at most $\frac{T_j}2\langle(q_j-p)^2\rangle-kT_j\le0$. Since all together do not lose, these are equalities: each net pay is $0$, the square in it vanishes, and $\langle(q_j-p)^2\rangle=2k$.
+
+(iii) By (i) $V\le V_{\rm unknown}+2k$. By Theorem~\ref{pa:thm:sum}, in which $V_{\rm cost}=2k$ and no term is negative, there is equality and the other terms vanish.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pa:prop:part}]
+(i) Given the data up to $t$, the flow up to $t$ is a function of the data, the coins and $Z$. So given the data it is independent of the news, and $q_t=\E[\mu_t\mid\text{the data up to }t]$.
+
+(ii) Write $D$ for all data up to $t$, $D_j$ for those of trader $j$, and $C_j$ for her coins. As the total order is bounded, Girsanov's theorem gives an equivalent law under which $Q/\sz$ is a Brownian motion on $[0,t]$ independent of data and coins, whose joint law is the old one. If $q_t=q_{j,t}$ almost surely, then $q_t$ is a function of $(D_j,C_j,Q)$ under both laws. Under the second $(C_j,Q)$ is independent of $D$. So for almost every fixed value of $(C_j,Q)$ this makes $q_t$ a function of $D_j$.
+
+(iii) Now $V_{\rm divided}=V_{\rm held}=0$, so $X=\cT(q-p)$. The price is the best forecast of $q$ too, because orders and data tell nothing about $\mu$ beyond $q$. By \Door, Theorem~B.2(i), with $q$ as the value, the price and so the flow is a function of $dY=\frac\cT\sz q\,dt+dZ$. As $q$ is independent of $Z$ and $\int q^2dt<\infty$, the law of data, coins and $Y$ is equivalent to one in which $Y$ is a Brownian motion independent of the rest. Continue as in (ii), with $q_j=q$ at almost every date.
+\end{proof}
+
+\emph{Why `bounded'.} Let the value be $0$ up to the date $2$ and $\alpha+\beta$ afterwards, with two independent fair coins $\pm1$. Trader $1$ knows $\alpha$ and trader $2$ knows $\beta$ from the start. On $[0,1]$ trader $1$ orders so that the flow, given $\alpha$, is a Brownian motion conditioned to have the sign $\alpha$ at the date $1$. This order has a finite mean square, $\E\int x^2dt=2\sz^2\ln2$, and it tells $\alpha$ for certain. On $[1,2]$ trader $2$ does the same for $\beta$. From then on everybody knows $q$, and before it $q=0$. So $V_{\rm divided}=0$, although neither knows $\alpha+\beta$ from her own data.
+
+\begin{proof}[Proof of Proposition~\ref{pa:prop:few}]
+(i) As the price is the best forecast and orders depend on the data, orders earn as if $q$ were the value. So let $q=\mu$. If $V_{\rm rivals}=0$, all order $T_j(\mu-p)$. Put $\gamma=\cT/\sz$. The price is the best forecast from $dY=\gamma\mu\,dt+dZ$. Let $\hat V(\gamma)$ be its error. We show that trader $j$ gains by ordering a little less. Let her order $T_je-\varepsilon(\mu-\E\mu)$ instead, where $e$ is the error of the price along the new flow. The public goes on to use the forecast for the strength $\gamma$, but up to a known drift $Y$ now has the strength $\gamma-\varepsilon/\sz$. So the new error $V'$ is at least $\hat V(\gamma-\varepsilon/\sz)$, and before rent she earns
+\[
+ \tfrac{T_j}2V'-\tfrac{\varepsilon^2}{2T_j}V_0\ \ge\ \tfrac{T_j}2\hat V(\gamma-\varepsilon/\sz)-\tfrac{\varepsilon^2}{2T_j}V_0 .
+\]
+By a theorem of \citet{guoshamaiverdu2005}, $\hat V(\gamma)=\gamma^{-2}\int_0^{\gamma^2}M(u)\,du$, where $M(u)$ is the mean error of the best estimate of the path of $\mu$ from the whole record of strength $\sqrt u$. $M$ does not increase, $M(u)<M(0)$ for $u>0$, and $M(u)\to M(0)$ as $u\to0$. So $M(\gamma^2-)<\hat V(\gamma)$, and $\hat V(\gamma-\delta)-\hat V(\gamma)$ is at least a positive multiple of $\delta$ for small $\delta$. The gain is of the order $\varepsilon$ and the cost of the order $\varepsilon^2$. This contradicts equilibrium.
+
+(ii) She rents $T$ and orders $Ty$ with $y=q-p$. The relative entropy of the laws without and with her over the time $\bar t$ is $T^2\langle y^2\rangle\bar t/(2\sz^2)$. So by Pinsker's inequality their distance in total variation is at most $T\sqrt{(V-V_{\rm unknown})\bar t}/(2\sz)$. As $|y|$ and $|\mu-p|$ are at most $2b$, the number $y(\mu-p)-\frac12y^2$ lies in $[-6b^2,2b^2]$. So her gain per unit of capacity and time is at least
+\[
+ \tfrac12(V-V_{\rm unknown})-\frac{4\,b^2\,T\sqrt{(V-V_{\rm unknown})\,\bar t}}\sz-k ,
+\]
+which is at most $0$. Use \eqref{pa:eq:sum} with $V_{\rm cost}=2k$.
+\end{proof}
+
+\emph{How large are the terms?} The cost term is $2k$ if capacity is rented for good. For the divided term the law of Section~\ref{pa:sec:law} is an exact answer in one model, $V_{\rm divided}=V_i$. As capacity becomes cheaper both terms fall, but the ratio of the divided one to $2k$ grows without bound. So the cost of correcting enters twice, once as $2k$ and once through what traders do not learn from each other. The sum stays exact, but the causes cannot be changed one at a time.
+
+The lack of rivals is known exactly for normal news that all correctors share. With $N\ge2$ equal rivals and a small rent the whole error is close to $\bigl(\frac{2N-1}{2N-2}\bigr)^2\,2k$ (\Found, New results, Theorem~N16.4). For two rivals this is $\frac94\cdot2k$, of which the cost makes $\frac49$, the rent that they keep $\frac49$, and holding back $\frac19$. For ten rivals it is $1.11\cdot2k$. A sole corrector leaves about $(2k\,V_0^2)^{1/3}$, which is many times $2k$ for a small rent. So a lack of rivals can add any multiple of $2k$.
+
+Who leaves more, then: one person who knows everything, or a crowd of rivals who each know a part? With 30 per cent for the public alone and a lead of 1 per cent, the sole corrector leaves about $9.7$ per cent, by the formula for a small rent. The crowd leaves $3.5$ with two parts and $7.1$ with ten, but $10.4$ with thirty. At a lead of 5 per cent the same formula, which is rougher there, gives $16.5$ for the sole corrector, and the crowd leaves $20.5$ with ten parts. So with few parts and cheap capacity the crowd does better, and with many parts or dear capacity the single person does. Free entry of people who know everything always leaves the least.
+
+\emph{The other outcome.} If the price is the best forecast, a market without informed orders has the error $V_0$. If $V_0<V_{\rm unknown}+2k$, no traders who rent capacity for good and cover their bills can be there: $V\le V_0$, and by \eqref{pa:eq:sum} $V\ge V_{\rm unknown}+2k$. There is a second way to an empty market. Informed traders live on what the noise traders lose, and these may leave. If the correctors share their data and enter freely, the error is then $V_{\rm unknown}+2k$ or it is the whole of $V_0$, and nothing in between (\WIII, Theorem~\wref{W3}{st:thm:entry}, for normal news, with their common estimate in the place of the value). With few correctors a lack of rivals can keep a market open that free entry would close. The last term is then not only a loss. It is the price of having a market.
+
+\Credit
+That prices stay wrong by what correction costs is the point of \citet{grossmanstiglitz1980}. The proof of the sum is two uses of the theorem of Pythagoras and one completed square. Splitting a measure of how good a price is into causes is not new either. \citet{kacperczyknosalsundaresan2025}, of whom we have read a manuscript in part, separate two effects of market power, what large investors learn and how much of it they pass into their orders, by holding one of them fixed. Their second effect plays the part of our $V_{\rm held}$. In the parts that we read there is no term for a cost or for rent kept, and no free entry. We make no claim to be first with such a sum.
+
+\Meaning
+\emph{Four levers.} Better data lower the unknown part. Cheaper trading lowers the cost, and with it the divided part. Entry of rivals removes the lack of rivals. Bringing the parts together removes the divided part. The levers hang together, and cheaper trading and entry can also close the market.
+
+\emph{What can be seen.} If the traders report what they believe, one can compute the mean square of $q_j-p$, which is $V-V_{\rm unknown}-V_{\rm divided}$. The first term cannot be found in this way. One may add to the value a part that nobody ever sees, and no order, price or gain changes, while $V_{\rm unknown}$ grows by any amount. So prices, orders and gains cannot tell an unknown part from none. That takes a market in which the value is settled in the end, like a contract that pays $0$ or $1$. There the whole error can be measured, and the unknown part is what is left when the others are taken away.
+
+\emph{It does not mean} that the causes of a real error have been measured. And the sentence `the error is mostly what nobody knows' is empty if nothing is said about how one would find out.
+
+\emph{Its conditions.} The sum in squares needs a cost that grows with the square of the order. For other costs a similar sum holds for the money that the error offers, not for its square. The term $2k$ needs capacity that is rented for good. If capacity can be hired at the moment when the gap is seen, $2k$ is only an upper bound, and the news decides the rest. Both are in \Found. The traders here do not mind risk. What if they do? We have computed this for one asset. Its value does not return to a mean, positions are paid out at the true value at a steady rate, and the traders take the price as given. A rent and a fear of risk together then leave nearly the sum of their two errors while the rent term is small against the risk term. When it is not small they leave more than the sum: a few per cent more if the fear is weak, and several times the sum if it is strong \numbers.

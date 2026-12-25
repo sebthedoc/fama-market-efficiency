@@ -1,0 +1,305 @@
+\section{Rivals who answer each other}\label{st:sec:rivals}
+
+\Idea
+The usual answer to a trader who is slow is a second trader. If one holds back, the other takes the gain. With open competition this works, and the error stops at twice the rent of a unit of capacity (\Door, Theorem~B.2). But the answer assumes that rivals do not answer each other.
+
+Suppose that a few traders know the same news and meet again and again. All of them would earn more if all were slower, because a price that stays wrong for longer pays longer. Each of them would like to be quick while the others are slow. What can hold her back is that the others notice and stop holding back themselves. So everything depends on whether they can notice.
+
+They do not see who trades. They see the total flow, and it is full of noise. What one trader adds in a day drowns in it. But her additions all go the same way, against the error, and the noise does not. Over $H$ rounds of news her additions grow like $H$ and the noise like $\sqrt H$. So a small trader can be found out if the market lasts long enough. With $N$ traders each has about a share $1/N$ of the capacity, and the evidence against her is of the order $\sqrt H/N$. This gives a line: with many more than $\sqrt H$ rivals nobody can be watched, and competition does its work. With many fewer, but at least three, the rivals can keep the price almost as wrong as they like, in an equilibrium that is approximate: nobody gains more than a little by breaking it.
+
+The rest of the section asks what happens to this line if the truth never comes out, if rivals react late, and if the traders are programs.
+
+\Example
+Every day there is a new fact that is worth plus or minus one krona. Five traders know it in the morning, the public hears it in the evening. Capacity is rented, and $2k=0.1$. The competitive error is then $0.1$, a typical size of $\sqrt{0.1}=0.32$ kronor, and nobody earns anything net.
+
+The five agree on an error of $0.5$, a typical size of $0.71$ kronor. To hold it, each uses only a part of her full speed:
+\begin{align*}
+ \text{share of full speed:}&\quad \sqrt{0.1/0.5}=0.447,\\
+ \text{net pay per unit of capacity and day:}&\quad 0.5\cdot0.447\cdot(1-0.447)=0.124,\\
+ \text{at full speed, if nobody answers:}&\quad 0.5/2-0.05=0.200 .
+\end{align*}
+So cheating pays $62$ per cent more. Can it be seen? The capacity that gives this error is $0.63$ for each of the five, if the noise of a day has the size one. In the evening everybody can work out what the extra orders of the day would have earned. A cheater who is always at full speed adds $0.553\cdot0.63\cdot0.5=0.175$ a day to this count, and the noise adds plus or minus $\sqrt{0.5}=0.71$. After $H$ days the ratio is $0.247\sqrt H$:
+\[
+ 100\text{ days: }2.5,\qquad\qquad 1600\text{ days: }9.9 .
+\]
+After a hundred days she may have been lucky. After sixteen hundred, luck no longer explains it. (This is a cheater of a simple kind. One who watches the count and stops in time does better, as we report at the end of the section.) With twenty traders each has a quarter of the capacity, and the same certainty takes sixteen times as long, $25\,600$ days.
+
+\Statement
+The market of Section~\ref{st:sec:jumps} stays for the first part of this statement, now with several traders. After that the news is simpler, new in each period, and capacity is again rented for good. Rivals who react one period late pay a charge once more. All through, each unit counts at its value, and nobody fears risk. The payers are again those who make the noise, and they do not react.
+
+\emph{Several settings follow one another.} This is what changes. The last part, on programs that learn, reports computations and is not in the table.
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}@{}}\toprule
+Rivals & What they see of each other & Charge on trades, or rent of capacity & When the public is told the value & Which errors, and in which equilibrium\\ \midrule
+who react at once & the flow, without delay & charge & never & two or more: as small as one likes, and for symmetric news any up to $V_0$; approximate\\ \addlinespace[4pt]
+who see only the flow (Theorem~\ref{st:thm:line}) & the flow & rent & after each block & many: near twice the rent, in every equilibrium, exact or approximate, with capacities not drawn by chance; at least three, but few for the life of the market: any from there to $V_0$, approximate\\ \addlinespace[4pt]
+with a rising rent (Proposition~\ref{st:prop:rise}) & the flow & rent that rises with use & after each block & many: near twice the rent that they bring about; every equilibrium with capacities not drawn by chance\\ \addlinespace[4pt]
+when the value never comes out (Proposition~\ref{st:prop:record}, Theorem~\ref{st:thm:free}) & the flow, and what each remembers & rent & never & many who go by the record alone, with orders that nobody can forecast from it: near twice the rent, every equilibrium of this kind; at least three who also use their memory, in a long life: any from there to $V_0$, approximate\\ \addlinespace[4pt]
+who react one period late & the flows of earlier periods & charge & never & two or more, news new in each period, a charge close to zero: from nearly none to more than in a single period, and nearly up to $V_0$ if they are patient; exact, in public strategies\\ \bottomrule
+\end{tabular}
+\end{center}
+
+\emph{Rivals who react at once.} In approximate equilibrium nothing is left of the floor of Section~\ref{st:sec:jumps}. Let two or more traders know the same news and react without delay, let trading cost $\vk>0$ per unit, and judge them by long-run averages. For every $\varepsilon>0$ there are $\varepsilon$-equilibria with prices as accurate as one likes, for all news of Section~\ref{st:sec:jumps} (\Found, Part~6, Theorem~6.27). If the value returns to its mean and the news has a symmetric law, there are also $\varepsilon$-equilibria with every error between $0$ and $V_0$ (Theorem~6.28 there). In an \emph{$\varepsilon$-equilibrium} nobody can gain more than $\varepsilon$ by a deviation. In this paragraph the gain is counted in money per unit of time. If traders discount the future at a fixed rate, an agreement to hold back that rests on nothing but a small $\varepsilon$ is no longer such an equilibrium for small $\varepsilon$: an error above the charge can last only if each trader's later payoff varies with the flow, so that she has something to lose (Theorem~6.33 there). These results are proved in that volume and not repeated here.
+
+\emph{Rivals who rent, and see each other only through the flow.} Now we find the line. The value is $\mu=\pm1$ in each unit of time, a \emph{block}, with equal chances and independent of the other blocks. The traders learn it when the block begins and the public when it ends. The market lives for $H$ blocks of equal weight. At the start each of $N$ traders rents a capacity $T_i$ at the rent $k$ per unit and block, and the others do not see how much. An order at the rate $x$ then costs $x^2/(2T_i)$. The public sees the flow $dQ=X\,dt+dZ$; we measure orders and capacities in units of $\sz$, so $\sz=1$. It may also see reports that are functions of past news. The price is the conditional mean, all errors are hidden ones, $e=\mu-p$, and $V$ is the mean of $e^2$ over the life of the market. In this part, up to and including Theorem~\ref{st:thm:free}, we measure the gain against her own pay, which is at most of the order $T_iV$. So a profile is an \emph{$\varepsilon$-equilibrium} here if no trader $i$ gains more than $\varepsilon T_iV$ per block by another capacity and another strategy.
+
+Let $\hat V(\rho)$ be the mean error over a block if the public sees $dY=\rho\mu\,dt+dZ$. We call $\rho$ the \emph{loading}. $\hat V$ falls strictly and continuously from $1$ to $0$ (\Door, Lemma~B.1), and $\frac12\rho^2\hat V(\rho)$, the information in $Y$ in nats, is at most $\ln2$ \citep{duncan1970}.
+
+\begin{theorem}[the line is at the square root of the life]\label{st:thm:line}
+Let $0<2k<1$.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Many rivals.} In every $\varepsilon$-equilibrium with $0\le\varepsilon\le\frac k2$ in which the capacities are not drawn by chance,
+\[
+ -2\varepsilon\ \le\ 1-\frac{2k}V\ \le\ 2\vartheta\bigl(1+\vartheta+\sqrt{2\varepsilon}\bigr)+2\varepsilon,\qquad
+ \vartheta=2\sqrt{2H}\;T_{\min}\ \le\ \frac{4\sqrt2}k\,\frac{\sqrt H}N ,
+\]
+where $T_{\min}$ is the least capacity that any of the $N$ traders rents.
+\item \emph{A long life.} For every error $V_*\in(2k,1)$ and every $\varepsilon>0$ there is a number $C$, which depends on $k$, $V_*$ and $\varepsilon$ only, such that for all $N\ge3$ and all
+\[
+ H\ \ge\ C\,N^2
+\]
+there is an $\varepsilon$-equilibrium with $(1-\varepsilon)V_*\le V\le V_*$ in which every trader earns a positive net pay.
+\end{enumerate}
+\end{theorem}
+
+In words: if the number of rivals is large against the square root of the life of the market, the price is as right as the rent allows. If it is small against it, three or more traders can agree on any larger error below $1$, and none of them gains more than a small share of her pay by breaking the agreement, however many they are. More noise does not move the line when capacity is rented: it hides each trader better, and it also feeds more capacity, in the same proportion. For given capacities it does move the line, which then lies at $T\sqrt H$ of the order $\sz$.
+
+A threat that lasts for the rest of the life is a crude tool. A shorter one is enough.
+
+\begin{corollary}[threats that need not last]\label{st:cor:phase}
+Divide the life into phases of $M\ge CN^2$ blocks. Let the evidence be counted anew in each phase, and let a punishment last only until its phase ends. Then the conclusion of Theorem~\ref{st:thm:line}(ii) holds. Moreover, for given $M$ and $N$, after every history in which the traders have rented the agreed capacities, the gain from any deviation in orders, averaged over the remaining life, is at most $\varepsilon TV$ if the remaining life is long enough. Here $T$ is the agreed capacity.
+\end{corollary}
+
+\emph{If the rent rises with use.} So far capacity could be had at one price. Let the rent be $k(\cT)$, continuous and increasing in the total capacity $\cT$ that is rented. With a continuum of traders each unit still earns $\frac12V-k$, so the competitive error is the only solution of $\hat V(\cT/\sz)=2k(\cT)$, if $2k(0)<V_0$. Here $\hat V(\rho)$ is the error from $dY=\rho\mu\,dt+dZ$ for the news at hand. Now noise and news come back into the error. Take $k(\cT)=k_0\cT^\eta$ with $k_0,\eta>0$ (so $k(0)=0$, and $k_0$ is the rent when one unit is in use), so that one per cent more use raises the rent by $\eta$ per cent. Let $\Gamma$ be a number such that the revenue of all is at most $\sz\Gamma$ per unit of time. For the block news $\Gamma=1$, and for long-run averages and news with the rate $\Sigma$ one may take $\Gamma=\sqrt\Sigma$ (Lemma~\ref{st:lem:budget}).
+
+\begin{proposition}[a rent that rises]\label{st:prop:rise}
+\begin{enumerate}[label=(\roman*)]
+\item Let $V(\sz)$ be the competitive error. For $\sz<\sz'$
+\[
+ 1\ \le\ \frac{V(\sz')}{V(\sz)}\ \le\ \Bigl(\frac{\sz'}{\sz}\Bigr)^{\frac{2\eta}{2+\eta}} .
+\]
+\item $V\le(2k_0)^{\frac1{1+\eta}}(\sz\Gamma)^{\frac\eta{1+\eta}}$. For stationary normal news as in Section~\ref{st:sec:jumps} without jumps, long-run averages and $\Gamma=\sqrt\Sigma$ the ratio of the two sides tends to one as $k_0\to0$.
+\item The traders earn nothing net. The owners of capacity earn the share $\frac\eta{1+\eta}$ of the rent beyond their costs $\int_0^{\cT}k$.
+\item In the market of Theorem~\ref{st:thm:line}, let the derivative of $k(\cdot)$ be at most $k_1$, and let each of the $N$ traders foresee how the rent reacts to her own demand, and let the rent be settled at the end of the life, so that nobody learns from it what the others have rented. In every equilibrium in which the capacities are not drawn by chance
+\[
+ 0\ \le\ V-2k(\cT)\ \le\ 2V(\vartheta+\vartheta^2)+4k_1T_{\min} .
+\]
+\end{enumerate}
+\end{proposition}
+So twice the noise raises the error by less than a factor of four, whatever the news and however fast the rent rises. The factor is at most two if $\eta\le2$, and at most $2^{2/3}=1.59$ if the rent rises in proportion to use. In (iv) both terms on the right are small if there are many traders and the life is not too long.
+
+\emph{If the truth never comes out.} In Theorem~\ref{st:thm:line} the traders count evidence with the help of a truth that all hear in the evening. Much news is never settled in this way. Let the public now never learn the values. The traders know the value of the block from its start and remember it. The first half of the answer is that threats that listen to the public record alone lose their force when the traders are many, however long the market lives.
+
+\begin{proposition}[many rivals: no threat from the record alone]\label{st:prop:record}
+Consider an equilibrium with rented capacities $T_i$, of which the least is $T>0$, in which every order is a function of the past record and the value of the present block. Let $|x_i|\le c_0T_i$, and let nobody be able to forecast orders from the record: $\E[x_i\mid\text{record}]=0$. Then, for every life $H$,
+\[
+ 2k\ \le\ V,\qquad \sqrt{2kV}\ \ge\ V-C\,T,\qquad T\le\frac1{kN},
+\]
+where $C$ depends on $c_0$ and $k$ only. So $V\to2k$ as $N\to\infty$, uniformly in $H$.
+\end{proposition}
+The constant $C$ is far too large to be of use, and the statement is about the limit only. It also needs its condition on forecasts.
+
+The second half is that threats that use what the traders remember do work.
+
+\begin{theorem}[a threat that costs nothing until it is used]\label{st:thm:free}
+Let $0<2k<V_*<1$ and $\varepsilon>0$, and let the public see the flow and nothing else. There is a number $C$, which depends on $k,V_*,\varepsilon$ only, such that for all $N\ge3$ and $H\ge C\,N^3\ln N$ there is an $\varepsilon$-equilibrium with $|V-V_*|\le\varepsilon$ in which every trader earns a positive net pay.
+\end{theorem}
+
+The rule is short. If the evidence speaks against somebody, the others do not fall silent. For one phase they press harder than agreed. The price then learns too fast, and the public can see this. A cheater who wants to hide it must trade against them, and so against the truth, and loses by it. As long as nobody cheats, almost nothing is lost. The statement is approximate, and gains are judged at the start: it does not say that after every history the traders would still wish to carry out the threat.
+
+\emph{Rivals who react one period late.} Let time run in periods. In each there are one round of orders and one price, traders see the flows of earlier periods, trading costs $\vk$ per unit in units of $\sqrt{V_0}$, and payoffs are discounted. We call $\mathcal N=1/(1-\text{discount factor})$ the patience; it is the number of periods that count. The value has two levels. Here exact equilibria are known (Core text of \Found, Appendices~CK and~CL), and we quote them. All of them, also where we write `every equilibrium', are public ones: what a trader orders depends on the present value and on the public record, and on nothing else that she remembers. $N\ge2$ is fixed, and $V_{\rm st}(N)$ is the error if the game is played once without charge; in units of $V_0$ it is $0.231$ for $N=2$ and $0.124$ for $N=3$ \numbers.
+\begin{itemize}
+\item \emph{No floor at a fixed delay.} For every patience there are equilibria whose error tends to $0$ with the charge (Theorem~CK.3).
+\item \emph{A floor if the delay grows.} If the future is worth less than the charge, that is, if the discount factor over one period is at most a small constant times $\vk$, every equilibrium has an error above a positive number that does not depend on the charge (Theorem~CK.5). So the critical delay grows like the logarithm of $1/\vk$.
+\item \emph{The whole range.} If the news is fresh in each period, the errors that are possible as $\vk\to0$ fill an interval that begins at $0$ and ends above $V_{\rm st}(N)$. For patient traders its end lies between $1-C\sqrt{\ln\mathcal N/\mathcal N}$ and $1-c\,\mathcal N^{-4/3}$ (Theorems~CL.4 and~CL.6). So patience makes almost every error possible, also errors so large that the traders themselves earn less than in a single period.
+\end{itemize}
+These equilibria may use a lot drawn in public. At a given patience the errors between the ends are reached with one such draw at the start, and we do not know whether it is needed. As the patience grows without limit it is not: errors below $V_{\rm st}(N)$ are then means over accurate and ordinary periods, and errors above it are approached in all but a small share of the periods. If trading goes on within the period while rivals are blind, only approximate equilibria are known, and with a given tolerance they have a floor only as long as the charge is not too small (\Found, Part~6, Theorem~6.36 and Proposition~6.37; see also Theorem~6.42).
+
+\emph{Programs that learn.} \citet{dougoldsteinji2025} let programs learn to trade on the same news in a repeated market and find that prices stay less accurate than under competition, in some regions by something like a price trigger and in others because the programs learn to be timid. In our own runs, in the market of this section with one order per block and a charge in proportion to the order, programs of a kind that in the long run does as well as the best fixed rule would have done came to about the error of the game played once, whose excess over the competitive error falls like $1/N$, while programs of the kind used in that paper stayed above it by an amount that depended on their tuning \numbers. The numbers that follow belong to one tuning, the middle one described below. If one program of the kind used in that paper is replaced in its group by one that answers best, the newcomer earns $1.2$ to $2.4$ times what the replaced one did, most in a group of ten. One that is added to the group instead earns $0.6$ to $1.9$ times what each of the others did before. If three that answer best are added to ten programs with memory, in one setting, the error falls from $3.0$ to $1.3$ times the competitive one, and from $3.4$ to $1.4$ times in a second set of runs. All this is computed from the mean orders of the runs, on the assumption that the learning programs do not react \numbers.
+
+The assumption matters. When the programs went on learning, with the same tuning, the replacement earned $1.5$ to $4.4$ times what the replaced one had earned in groups of ten, but only $0.8$ to $1.2$ times in groups of two, and three newcomers brought the error to about $1.6$ times the competitive one. With one other tuning a single replacement among ten programs without memory even made the error rise, from $2.7$ to $3.2$ times the competitive one, because the others drew back \numbers. A second reader made the runs again with a separate program and the same middle tuning, and only that reader ran the case in which the programs react.
+
+\emph{The settings of these runs.} The value is $\pm1$, new in each block, and the noise in the flow of a block has the size one. Groups have $2$, $3$, $5$ or $10$ programs. An order costs a charge $\vk$ per unit, $0.1$ or $0.3$, in proportion to its size, and not the quadratic cost of a rented capacity. So the competitive error is here $\vk$ itself. The price is the public's best forecast from the flow of the block, given a running mean of past orders in which the newest block has the weight $0.001$. Each program chooses among $15$ equally spaced orders. The smallest is $0.8$ times its share of the total that would earn a cartel most, the largest $1.2$ times its share of the competitive total. The programs of the kind used in that paper are Q-learners. Those with memory know in which of five equal classes the error of the last price fell, and discount by $0.95$ per block. Those without memory look at the pay of the block only. A run has two million blocks, and the last fifth is measured. In the middle tuning the newest experience has the weight $0.05$, and an order is drawn at random with probability $e^{-8t}$, where $t$ is the share of the run that has passed. The second reader's four other tunings have the weight $0.01$ or $0.2$, or $4$ or $25$ in place of $8$. Over all five the replacement earns $1.0$ to $3.7$ times what the replaced one did, if the others do not react. The first runs had $20$ sessions for each setting, the second $10$. Where the programs react, they learn for another million blocks without random tries, and the newcomers renew their best answer every $500$ blocks. The one setting with three newcomers has $\vk=0.1$. The programs that do as well as the best fixed rule raise the weight of an order with what it earned or would have earned. The two readers used different rules of this kind, and both came within a few per cent of the error of the game played once.
+
+\Proof
+We prove Theorem~\ref{st:thm:line} in four steps: a deviation is hard to notice, so many rivals compete; a bound for what any order can earn in one block; a punishment; and an agreement with a count. Then come the corollary, the rising rent, and the two results for a truth that never comes out. Norms are $\|f\|^2=\frac1H\E\int_0^Hf^2dt$.
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:line}(i)]
+\emph{A deviation is hard to notice.} Let trader $i$, with some capacity $T'>0$, replace $x_i$ by $T'(\mu-p)$, with the price as a function of the record, and let $\delta=T'(\mu-p)-x_i$. Let $\tau_n$ be the first time at which $\int_0^\tau\delta^2dt\ge n$; from then on she orders nothing. By Girsanov's theorem the relative entropy of the law $\Pp$ of news and record up to $t\wedge\tau_n$ with respect to the law $\Pp'$ after the deviation is $\frac12\E\int_0^{t\wedge\tau_n}\delta^2ds$. Reports do not depend on orders, so they add nothing. Let $\varphi=(\mu_t-p_t)^2\mathbf 1\{t<\tau_n\}\le4$. The squared distance $\int(\sqrt f-\sqrt{f'})^2$ of the densities is at most the entropy. So by the Cauchy--Schwarz inequality
+\[
+ \E\varphi-\E'\varphi\ \le\ \Bigl(\tfrac12\E\int_0^t\delta^2ds\Bigr)^{1/2}\bigl(2\E\varphi^2+2\E'\varphi^2\bigr)^{1/2}.
+\]
+If the left side is positive, the last factor is at most $4(\E\varphi)^{1/2}$, as $\varphi^2\le4\varphi$. Average over $[0,H]$, use the Cauchy--Schwarz inequality and $\frac1H\int_0^H\int_0^t\E\delta_s^2\,ds\,dt\le H\|\delta\|^2$, and let $n\to\infty$. The deviation brings before rent at least
+\begin{equation}\label{st:eq:dev}
+ \frac{T'}2\Bigl(V-2\sqrt{2H}\,\sqrt V\,\|\delta\|\Bigr).
+\end{equation}
+
+\emph{How far she may be from full speed.} Let $\delta_i=T_i(\mu-p)-x_i$. Trader $i$ earns $\frac{T_i}2V-\frac1{2T_i}\|\delta_i\|^2-kT_i$. Compare with \eqref{st:eq:dev} for $T'=T_i$. With $u=\|\delta_i\|/(T_i\sqrt V)$ and $\vartheta_i=2\sqrt{2H}\,T_i$, a gain of at most $\varepsilon T_iV$ means $u^2\le\vartheta_iu+2\varepsilon$, so $u\le\vartheta_i+\sqrt{2\varepsilon}$.
+
+\emph{Renting twice as much.} Put $a_*=\frac V2-k$. Let $i$ be the trader with the least capacity $T$, and first let $T>0$. She earns at most $Ta_*$. If she rents $2T$ and orders $2T(\mu-p)$, then $\|\delta\|\le T\sqrt V(1+u)$, and by \eqref{st:eq:dev} she earns at least $2Ta_*-TV\vartheta(1+u)$. The gain is at most $\varepsilon TV$. So $a_*\le V\vartheta(1+\vartheta+\sqrt{2\varepsilon})+\varepsilon V$, which is the upper bound. If $T=0$, she could rent a small $T'$; divide \eqref{st:eq:dev} by $T'$ and let $T'\to0$ to see that $a_*\le0$. For the lower bound, some trader rents: if nobody did, then $V=1>2k$ and a small capacity would earn something. Not to rent earns zero, so $T_ia_*\ge-\varepsilon T_iV$ for her.
+
+\emph{How large the least capacity is.} Within a block the price is a martingale of the public that begins at $0$, because reports about the past say nothing about the present value, and ends within $[-1,1]$. As in Lemma~\ref{st:lem:budget} the revenue rate has the mean $\E c$, where $c$ is the integrand of the price with respect to the innovation of the flow, and $\E\int c^2dt\le1$ over a block. So revenue is at most $1$ per block. All pays together are at least $-\varepsilon V\cT$, so $(k-\varepsilon V)\cT\le1$ and $\cT\le2/k$. The least capacity is at most $2/(kN)$.
+\end{proof}
+
+\emph{One block.} Let the price rule be the filter for the loading $\rho$: $p=\tanh(\rho Y)$ with $dY=dQ+\rho p\,dt$ and $Y=0$ at the start of the block. This is the conditional mean if the total order is $\rho(\mu-p)$.
+
+\begin{lemma}[what an extra order can earn]\label{st:lem:id}
+If the total order is $\rho(\mu-p)+x$, then on every path
+\begin{equation}\label{st:eq:id}
+ \int e\,(x\,dt+dZ)\ =\ \frac{\ln2}\rho-\frac1\rho\ln\bigl(1+e^{-2\rho\mu Y_{\rm end}}\bigr)-\frac \rho2\int e^2dt\ \le\ \frac{\ln2}\rho-\frac \rho2\int e^2dt ,
+\end{equation}
+with integrals over the block.
+\end{lemma}
+\begin{proof}
+Take $\mu=1$; the case $\mu=-1$ is the mirror image. Then $dY=(\rho+x)dt+dZ$. For $f(y)=\frac1\rho\ln(1+e^{-2\rho y})$ we have $f'=-(1-\tanh \rho y)$ and $f''=\rho(1-\tanh^2\rho y)$. By It\^o's formula $-df(Y)=e\,(x\,dt+dZ)+\bigl(\rho e-\frac \rho2(1-p^2)\bigr)dt$, and $\rho e-\frac \rho2(1-p^2)=\frac \rho2(1-p)(2-1-p)=\frac \rho2e^2$.
+\end{proof}
+So whatever a trader does, what she earns beyond the prescribed order is limited, and a larger error lowers it.
+
+\begin{lemma}[punishment]\label{st:lem:pun}
+Let $N\ge3$ and $\rho_S^2\ge3\ln2/k$. If all order $\frac{\rho_S}Ne$ and the price has the loading $\rho_S$, the error is below $2k$, and no trader can earn anything net in the block, by any order and with any capacity.
+\end{lemma}
+\begin{proof}
+The error is $\hat V(\rho_S)\le2\ln2/\rho_S^2\le\frac23k$. If one trader orders $z$ instead, with the capacity $T'$, put $v'=\E\int e^2dt$ and use \eqref{st:eq:id} with $x=z-\frac{\rho_S}Ne$. Her revenue is at most $\frac{\ln2}{\rho_S}-\rho_S\bigl(\frac12-\frac1N\bigr)v'$. If $v'\le2k$, her net pay is at most $T'(\frac{v'}2-k)\le0$. If $v'>2k$, her revenue is at most $\frac{\ln2}{\rho_S}-\rho_S\bigl(1-\frac2N\bigr)k\le0$, since $1-\frac2N\ge\frac13$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:line}(ii)]
+\emph{The agreement.} Write $v=V_*$. Let $\rho$ be the loading with $\hat V(\rho)=v$, let $\mathsf b=\sqrt{2k/v}<1$, and let each trader rent $T=\rho/(\mathsf bN)$ and order $\mathsf bTe$, with the price of the loading $\rho$. The error is $v$. As $k=\frac12\mathsf b^2v$, she earns net per block
+\[
+ T\bigl(\mathsf b-\tfrac12\mathsf b^2\bigr)v-kT=T\gamma_*,\qquad\gamma_*=v\,\mathsf b(1-\mathsf b)>0 .
+\]
+At the end of block $n$ the value is known, and everybody can compute
+\[
+ u_n=\int e\,(dQ-\rho e\,dt),\qquad w_n=\int e^2dt .
+\]
+If all keep to the agreement, $\E u_n=0$, $\E u_n^2=v\le1$, $\E w_n=v$ and $\E w_n^2\le4$. Let $q\in(0,1)$ and $A=\sqrt{5H/q}$. An alarm occurs at the end of the first block at which $\sum u_n>A$ or $\sum(w_n-v)>A$. From then on all play the punishment of Lemma~\ref{st:lem:pun}, with $\rho_S^2=3\ln2/k$. By Doob's inequality an alarm occurs with a probability of at most $q$ if nobody deviates. Everybody knows whether there has been one, so the prices are conditional means.
+
+\emph{No deviation gains much.} Let a trader have the capacity $T'$ and use any strategy. Let $n$ be the mean number of blocks before the punishment. By \eqref{st:eq:id} $u\le\ln2/\rho$ in each block, and $w\le4$. So by the definition of the alarm her expected revenue $R$ in these blocks and $W=\E\sum\int e^2dt$ satisfy
+\[
+ W\le vn+A+4,\qquad R\le\mathsf bTW+A+\tfrac{\ln2}\rho\le\mathsf bTvn+\varsigma,\qquad\varsigma:=\mathsf bT(A+4)+A+\tfrac{\ln2}\rho .
+\]
+If $R\le0$ she earns nothing. If $R>0$, her orders cost at least $R^2/(2T'W)$, and with the rent $kT'n$ at least $R\sqrt{2kn/W}$. Let $vn\ge A+4$. As $2k=\mathsf b^2v$, $\sqrt{2kn/W}\ge\mathsf b\bigl(1-\frac{A+4}{vn}\bigr)$. So she earns net at most
+\[
+ \bigl(\mathsf bTvn+\varsigma\bigr)\Bigl(1-\mathsf b+\mathsf b\,\frac{A+4}{vn}\Bigr)\ \le\ \mathsf bTvn(1-\mathsf b)+\mathsf b^2T(A+4)+\varsigma\ \le\ T\gamma_*n+2\varsigma ,
+\]
+and nothing after the alarm. If $vn<A+4$, the same bound holds, because she earns at most $R\le T\gamma_*n+\mathsf b^2Tvn+\varsigma$. In the agreement she earns at least $T\gamma_*(1-q)H-qC_1TH$, where $C_1T$ bounds the loss per block of one who takes part in a punishment; $C_1$ depends on $k,v$ only. So a deviation gains per block at most $\frac{2\varsigma}H+q(\gamma_*+C_1)T$. Here $\varsigma\le C_2\sqrt{H/q}$ and $T=\rho/(\mathsf bN)$. So the gain is at most $\varepsilon T(1-\varepsilon)V_*$ if $q$ is small and $H\ge CN^2$ with a large $C$. The error is $v$ before an alarm and below $2k<v$ after it, so $(1-q)v\le V\le v$.
+\end{proof}
+
+For given capacities the construction is the same without rent, for errors between $\hat V(\cT)$ and $1$: take $\mathsf b=\rho/\cT$ and a punishing loading so large that a punished trader earns next to nothing.
+
+\begin{proof}[Proof of Corollary~\ref{st:cor:phase}]
+A deviator with any capacity earns at most $T\gamma_*M+2\varsigma$ in each phase, with $A=\sqrt{5M/q}$, by the proof above, and the profile earns nearly this much. In the phase that has begun a deviation in orders gains at most a number that depends on $M$, $N$, $k$ and $V_*$, since by \eqref{st:eq:id} revenue per block beyond the prescribed order is bounded, and so are the prescribed orders. Divide by the remaining life. The rent of the agreed capacity is the same on both sides of the comparison.
+\end{proof}
+After a history in which a trader has secretly rented much more, this fails. Her rent is then sunk, and she may prefer the punishment.
+
+\begin{proof}[Proof of Proposition~\ref{st:prop:rise}]
+(i) Let $\rho,\rho'$ be the values of $\cT/\sz$ at $\sz$ and $\sz'$. If $\rho'>\rho$, then $\hat V(\rho')<\hat V(\rho)$ although $k(\sz'\rho')>k(\sz \rho)$, a contradiction. So $\rho'\le \rho$ and $V(\sz')\ge V(\sz)$. The information $\frac12\rho^2\hat V(\rho)$ per unit of time does not fall when the signal gets clearer, so $\rho'/\rho\le(V/V')^{1/2}$, with $V'=V(\sz')$. Hence $\frac{V'}V=\bigl(\frac{\sz'\rho'}{\sz \rho}\bigr)^\eta\le\bigl(\frac{\sz'}{\sz}\bigr)^\eta\bigl(\frac V{V'}\bigr)^{\eta/2}$. Solve for $V'/V$.
+
+(ii) Revenue is $\cT V\le\sz\Gamma$, so $V=2k_0\cT^\eta\le2k_0(\sz\Gamma/V)^\eta$. For the normal news the price is the filter of $dY=\frac\cT{\sz}\mu\,dt+dZ$, so that $\cT V=\sz\sqrt{\Sigma-2aV}$, and $V\to0$ as $k_0\to0$.
+
+(iii) Each unit earns $\frac12V-k(\cT)=0$. The rent is $\cT k(\cT)=k_0\cT^{1+\eta}$, and $\int_0^{\cT}k=k_0\cT^{1+\eta}/(1+\eta)$.
+
+(iv) Follow the proof of Theorem~\ref{st:thm:line}(i) with $\varepsilon=0$. If the trader with the least capacity $T$ rents $2T$, the rent of each of her units rises by at most $k_1T$, which costs at most $2k_1T^2$ more. The others do not see this before the end, so their orders stay the same functions of the news and the record. So $Ta_*\le TV(\vartheta+\vartheta^2)+2k_1T^2$ with $a_*=\frac V2-k(\cT)$. No trader pays to take part, so $a_*\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:prop:record}]
+Let $x_i^\pm$ be the order of trader $i$ if $\mu=\pm1$, given the record, and $X^\pm$ the totals. As before, revenue is at most $1$ per block. Everybody covers the rent, so $\cT\le1/k$, $T\le1/(kN)$, and $|X^\pm|\le K:=c_0/k$. A trader earns at most $T_i(\frac V2-k)$, so $V\ge2k$.
+
+\emph{A deviation that does not show.} Let $D_X=X^+-X^-$, so $|D_X|\le2K$, and let $\hat X=\frac{1+p}2X^++\frac{1-p}2X^-$ be the public mean of the total order. Within a block $dp=\frac12(1-p^2)D_X\,dI$ with $dI=dQ-\hat X\,dt$. For small $\zeta>0$ let $p'$ solve
+\[
+ dp'=\tfrac12(1-p'^2)(D_X+2\zeta)\,dI ,\qquad p'=0\text{ at the start of the block.}
+\]
+This is a causal function of the record. Let trader $i$, in this block, add to her order
+\[
+ \delta=\zeta(\mu-p')+c',\qquad c'=\tfrac12(p-p')D_X .
+\]
+If $p'$ is the mean of $\mu$ given the record under the new law, the new total has the mean $\frac{1+p'}2X^++\frac{1-p'}2X^-+c'=\hat X$. And with this drift the filter equation for the mean is the one that defines $p'$. So both statements hold together, by uniqueness for the filter with bounded orders. The flow is therefore $\hat X\,dt$ plus a Brownian motion of the public, as before, and $\hat X$ is a bounded function of the record. By Girsanov's theorem the law of the record is unchanged. Later news is independent of all this. So everything that happens in later blocks has the same law as without the deviation.
+
+\emph{What it earns.} Let $\dot p=\partial p'/\partial\zeta$ at $\zeta=0$. Then $d\dot p=\bigl((1-p^2)-p\dot pD_X\bigr)dI$, so $\frac d{dt}\E\dot p^2\le2+8K^2\E\dot p^2$ and $\E|\dot p|\le C_K:=\sqrt2\,e^{4K^2}$ in the block. The revenue is that of $x_i+\delta$ against $\mu-p$, and given the record the value now has the mean $p'$. The derivative at $\zeta=0$ of the revenue rate is
+\[
+ \E\bigl[\tfrac{\dot p}2\bigl(x_i^+(1-p)+x_i^-(1+p)\bigr)\bigr]+\E(1-p^2)\ \ge\ \E e^2-c_0T_iC_K ,
+\]
+since $c'$ is known to the public and contributes nothing in first order. The derivative of the trading cost is
+\[
+ \frac1{T_i}\E\,x_ie-\frac1{2T_i}\E[x_i\dot pD_X]+\frac1{4T_i}\E\bigl[\dot p\bigl((x_i^+)^2-(x_i^-)^2\bigr)\bigr] .
+\]
+The middle term is zero, because $\dot pD_X$ is known from the record and orders cannot be forecast. The last is at most $\frac{c_0^2}4T_iC_K$. In equilibrium the deviation does not pay in any block. The average over the blocks gives $V-\frac1{T_i}\E\,x_ie\le C\,T_i$ with $C=(c_0+c_0^2/4)C_K$.
+
+\emph{Rent.} The capacity is best for the orders she gives, so $\E x_i^2=2kT_i^2$. By the Cauchy--Schwarz inequality $\E x_ie\le T_i\sqrt{2kV}$. Take the trader with the least capacity.
+\end{proof}
+A trader who had to give orders that the public expects would pay in first order for the correction $c'$. So nothing is shown for such orders.
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:free}]
+Constants $C,C'$ depend on $k,V_*,\varepsilon$ only and may change from line to line. The proof describes the profile, shows that the price is right, bounds what one phase can bring, and adds up the phases.
+
+\emph{The profile.} Let $\rho,\mathsf b,T,\gamma_*$ be as in the proof of Theorem~\ref{st:thm:line}(ii). Let $dY=dQ+\rho p_0\,dt$ with $Y=0$ at the start of each block, $p_0=\tanh(\rho Y)$, and from now on $e=\mu-p_0$. These are functions of the record and the value. Phases have $M$ blocks, and $A=C\sqrt{M\ln H}$. There are two public states, \emph{calm} and \emph{end}, and the traders keep a flag that the public does not see. The market starts calm, with the flag down. In the calm state each trader orders $\mathsf bTe$ if the flag is down, and $\frac{\rho'}Ne$ if it is up, with a constant $\rho'\ge \rho$ chosen below. At the end of a phase with the flag down the traders raise it for the next phase if
+\[
+ \sum\int e\,(dQ-\rho e\,dt)>A\qquad\text{or}\qquad\sum\int e^2dt>V_*M+A ,
+\]
+with sums over the phase. They remember the values, so they all know this. After a phase with the flag up it goes down.
+
+The market goes over to the state \emph{end}, in which all play the punishment of Lemma~\ref{st:lem:pun} for ever,
+\begin{enumerate}[label=(\arabic*)]
+\item at the end of a phase with $\sum\int p_0^2dt>(1-V_*)M+A$, and
+\item from the next block on, once $\pi_t\ge\eta$, where $\pi_t$ is the public's probability that the flag is up, computed as if all kept to the profile, and $\eta\le\min(\frac14,\frac k4)$ is a small constant.
+\end{enumerate}
+Both are functions of the record. The fewer than $M$ blocks that remain at the end of the life are played in the state \emph{end} too.
+
+\emph{The price in the calm state.} The flag depends on past values and the past record, and the present value does not. If the flag is down, $dY=\rho\mu\,dt+dZ$, and the mean of $\mu$ is $p_0$. So $p=(1-\pi)p_0+\pi p_1$, where $p_1$ is the mean if the flag is known to be up, and $|p-p_0|\le2\pi\le2\eta$ until (2) occurs. A trader with the capacity $T'$ and the orders $z$ gains from this difference at most $2\eta\int|z|dt\le\eta\int\frac{z^2}{T'}dt+\eta T'$ per block. The share $2\eta$ of her trading cost and the share $\eta/k$ of her rent pay for it. In the one block in which (2) occurs she earns at most $2T'$, because $|\mu-p|\le2$.
+
+\emph{Bounds for one phase.} Let $R=\sum\int ez\,dt$, $W=\sum\int e^2dt$, and let $\Gamma=\frac{\ln2}\rho$. If the flag is up, the others order $\rho_1e$ with $\rho_1=\rho'(1-\frac1N)\ge\frac23\rho'$. The identity \eqref{st:eq:id} with the extra order $(\rho_1-\rho)e+z$ gives
+\begin{equation}\label{st:eq:up}
+ R\ \le\ \Gamma M-\Bigl(\rho_1-\frac \rho2\Bigr)W-\sum\int e\,dZ .
+\end{equation}
+Suppose that (1) does not occur. By the Cauchy--Schwarz inequality $\sum\int\mu p_0dt\le\bigl(M\sum\int p_0^2dt\bigr)^{1/2}$. So on every path
+\[
+ W\ \ge\ M\Bigl(1-\sqrt{1-V_*+A/M}\Bigr)^2\ \ge\ z_0M,\qquad z_0=\tfrac12\bigl(1-\sqrt{1-V_*}\bigr)^2>0,
+\]
+if $M$ is large against $\ln H$. So we can choose $\rho'$ such that $R\le-2\Gamma M+|\sum\int e\,dZ|$, whatever she does and with any capacity. If the flag is down, the others order $(1-\frac1N)\rho e$, and the same identity gives $R\le\Gamma M+|\sum\int e\,dZ|$. The mean of $|\sum\int e\,dZ|$ is at most $2\sqrt M$.
+
+First let her capacity $T'$ be large. Her revenue against $p_0$ in the calm state is at most $\Gamma$ per block in the mean, and in the state \emph{end} it is at most $\ln2/\rho_S$. So over the life she earns at most $C'H+2T'$ before rent, and her rent is at least $(1-\frac\eta k)kT'H\ge\frac34kT'H$. If $T'$ exceeds a constant $\bar T$ and $H\ge8/k$, she nets less than nothing. So let $T'\le\bar T$. Put
+\[
+ \varsigma=C\,(A+\sqrt M+\eta TM).
+\]
+In terms of what she nets in a phase, rent included and the block of (2) left out:
+\begin{enumerate}[label=(\alph*)]
+\item In any phase, whole or cut short, it is at most $\Gamma M+\varsigma$.
+\item In a phase with the flag down after which it stays down, it is at most $T\gamma_*M+\varsigma$. Then $W\le V_*M+A$ and $R\le\mathsf bTW+A+|\sum\int e\,dZ|$ on the path. The costs are at least $(1-C\eta)R\sqrt{2kM/W}=(1-C\eta)\,\mathsf bR\sqrt{V_*M/W}$ if $R>0$, by the choice of the best capacity. The function $W-\mathsf b\sqrt{V_*MW}$ is at most its value at $W=V_*M+A$ or $0$, and $\mathsf bT(W-\mathsf b\sqrt{V_*MW})\le T\gamma_*M+CA$ there.
+\item In a phase with the flag up after which the state is still calm it is at most $-2\Gamma M+\varsigma$.
+\end{enumerate}
+All three are to be read as bounds on a path, up to the terms $|\sum\int e\,dZ|$, whose mean is counted once in $\varsigma$. As $T\ge c/N$, $\varsigma\le T\gamma_*M$ if $\eta$ is small and $M\ge C_1N^2\ln H$ with a large $C_1$.
+
+\emph{Adding up.} Let $\Upsilon=T\gamma_*M+\varsigma$. With $j$ phases left let $U_0(j)$ and $U_1(j)$ be the most that she can net from now on if the flag is down or up, without the block of (2). We claim
+\[
+ U_0(j)\le j\Upsilon+2(\Gamma M+\varsigma),\qquad U_1(j)\le j\Upsilon+\Gamma M+\varsigma .
+\]
+This holds for $j=0$. If it holds for $j-1$, the next phase leads
+\begin{itemize}
+\item from down to down: $\Upsilon+(j-1)\Upsilon+2(\Gamma M+\varsigma)$;
+\item from down to up: $\Gamma M+\varsigma+(j-1)\Upsilon+\Gamma M+\varsigma$;
+\item from up to down: $-2\Gamma M+\varsigma+(j-1)\Upsilon+2(\Gamma M+\varsigma)=(j-1)\Upsilon+3\varsigma\le j\Upsilon+\Gamma M+\varsigma$, since $\varsigma\le T\gamma_*M$;
+\item from either to the state \emph{end}: $\Gamma M+\varsigma$, and nothing later by Lemma~\ref{st:lem:pun}.
+\end{itemize}
+So the claim holds for $j$. The block of (2) adds at most $2\bar T$ once.
+
+\emph{The agreement.} If nobody deviates, the flag goes up after a given phase with a probability of at most $H^{-c'}$, with $c'$ as large as we like if the constant in $A$ is large. This is the exponential inequality for martingales with bounded brackets for the first count, and for sums of independent bounded variables with the mean $V_*$ for the second. The same holds for (1), as $\E\int p_0^2dt=1-V_*$. Within a phase $\pi$ is a martingale, so (2) occurs with a probability of at most $H\cdot H^{-c'}/\eta$ in all. In these rare cases, and in the last blocks, each trader loses at most $CT$ per block. So for any $\varepsilon_1>0$ all net at least $T\gamma_*H(1-\varepsilon_1)$ if $H$ is large against $M$. The price differs from $p_0$ by at most $2\eta$ in the calm state, so $|V-V_*|\le\varepsilon$ for small $\eta$. With $M=\lceil C_1N^2\ln H\rceil$ a deviator gains per block at most
+\[
+ \varepsilon_1T\gamma_*+\frac\varsigma M+\frac{CM}H\ \le\ \varepsilon TV
+\]
+if $\eta,\varepsilon_1$ are small, $C_1$ is large and $H\ge C\,N^3\ln N$. Indeed $\varsigma/M\le C\sqrt{\ln H/M}+C\eta T$, and the root is at most $C/(\sqrt{C_1}N)$, while $T=\rho/(\mathsf bN)$.
+\end{proof}
+
+\Credit
+That competitors with the same information reveal it quickly is due to \citet{holdensubrahmanyam1992} \known{competition}. That they may nevertheless hold back together is an old theme of repeated games. Price wars that are set off by a noisy public price go back to \citet{greenporter1984}, which we have not read. That collusion is impossible when rivals can change their output at any time and see only a public signal with continuous noise is shown by \citet{sannikovskrzypacz2007}, of which we have read the abstract and the introduction. That many players who are seen only through a noisy total cannot sustain threats is known since \citet{green1980} and \citet{sabourian1990}, and \citet{sugayawolitzky2023} give a condition of the same kind as Theorem~\ref{st:thm:line}(i), with the discount rate, the number of players and the information in the signal. Of these three we have seen summaries only. Counting over a block and judging at its end is the idea of review strategies \citep{radner1985}, which we know from others.
+
+That private memory, late news and hidden checks can restore collusion is known too. \citet{abreumilgrompearce1991}, read in part, show what is gained if signals are released late. \citet{kandoriobara2006}, of which we have seen the first page, use strategies that depend on private memory. That collusion which fails on public news can be restored by hiding when rivals are watched, or by announcing late and scoring whole blocks, is shown by \citet{rahman2014}, whose published text we have read in part. There the secrecy is among the firms, through a mediator or delayed announcements. Our traders send nothing: they check one another from what they alone remember, and what is hidden is hidden from the price.
+
+For informed traders in a repeated market \citet{dougoldsteinji2025}, read in part, show when collusion through price triggers is possible and when it is not. We are not aware of an earlier statement of the line at the square root of the life of a market with a matching construction, or of a threat that works through the price while the public never learns the truth \ours{Theorems~\ref{st:thm:line} and~\ref{st:thm:free}}. We made no search of the literature for the line, or for this threat, beyond the works named here and the titles of works that cite \citet{sannikovskrzypacz2007}.
+
+\Meaning
+\emph{It means} that the number of rivals is not a fact about competition by itself. What counts is their number against the square root of the rounds in which they meet. News that is settled once a quarter gives forty rounds in ten years, whose root is about six. News that is settled every day gives twenty-five hundred, whose root is fifty. The constants matter, and those of the theorem are poor: with $2k=0.1$ and forty rounds it speaks only about thousands of rivals. In the simulations below, five rivals and forty rounds are already too few rounds for the threat that we tried \numbers.
+
+\emph{How large.} For $V_*=0.5$ and $2k=0.1$ we have tried deviations in simulation \numbers. The outcome depends on $N$ and $H$ through $T\sqrt H$, as the theorem says. Trading faster all the time stops paying at $T\sqrt H$ of about $10$ to $15$. A trader who is faster only until the count comes near the alarm still gains $13$ to $19$ per cent at $12.7$, about $5$ per cent at $25$, and nothing at $50$. At $25$ we have the $1600$ rounds for five traders of the example, and sixteen times as many for twenty. This is one kind of alarm and one family of deviations, and a better alarm may do with less.
+
+\emph{It does not mean} that traders will find such an agreement, or that prices are wrong for this reason in any market. The section shows what threats can hold up, not what happens. It also shows how little the usual laws say about few rivals: with the same news, noise and costs the error may be twice the rent or almost all there is. For a prediction one has to know that the rivals are many for the life of their market, and then Theorem~\ref{st:thm:line}(i) gives one.
+
+\emph{What it does not cover.} For two traders the punishment above is not available. The capacities are chosen without chance. In Theorem~\ref{st:thm:free} the threat is for ever once the market has reached its end state, and those who press harder lose money by it, so it is not shown to be credible after every history. With a hidden truth we do not know what happens for lives between $N^2$ and $N^3\ln N$ blocks, for news that lasts longer than a block, or for threats that are credible later on \open.

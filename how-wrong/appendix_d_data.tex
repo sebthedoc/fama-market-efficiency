@@ -1,0 +1,77 @@
+\section{How alike are mistakes? Two conversions of published data}\label{app:data}
+
+The text uses two sets of numbers on likeness in Section~1.4. Here is how they were obtained, and what they cannot show.
+
+\subsection{From groups to persons}
+
+Two large random groups of investors move together even if any two persons hardly do. The next lemma turns the first number into the second.
+
+\begin{lemma}[groups and persons]\label{app:groups}
+Let the mistakes be as in Lemma~\ref{app:div}. The averages of two disjoint groups of $n$ persons have the correlation
+\[
+ r_n=\frac{\rho}{\rho+(1-\rho)/n},\qquad\text{so}\qquad \rho=\frac{r_n}{n(1-r_n)+r_n}.
+\]
+If the members are weighted by random trade sizes that are independent of the mistakes, $n$ is replaced by a number $n_{\mathrm{eff}}\le\pi n$, where $\pi$ is the share of members who trade in the period.
+\end{lemma}
+\begin{proof}
+Let the groups $g=1,2$ have random weights $w_{g,i}\ge0$ that sum to one and are independent of the mistakes, and let $\bar H_g$ be the mean of $\sum_iw_{g,i}^2$. Given the weights, the covariance of the two averages is $\sum_{i,j}w_{1,i}w_{2,j}\,\rho\sigma^2=\rho\sigma^2$, and by Lemma~\ref{app:div} each has the variance $\sigma^2[(1-\rho)\sum_iw_{g,i}^2+\rho]$. The conditional means vanish, so the moments are the means of the conditional ones, and the correlation is
+\[
+ \frac\rho{\sqrt{(\rho+(1-\rho)\bar H_1)(\rho+(1-\rho)\bar H_2)}} .
+\]
+For $\bar H_1=\bar H_2=1/n$ this is $r_n$. Solve for $\rho$. If $l$ members trade, the sum of squared weights is at least $1/l$, so by Jensen's inequality $n_{\mathrm{eff}}=1/\bar H\le\E l=\pi n$.
+\end{proof}
+The two formulas for equal weights have been checked in Lean. The statement about $n_{\mathrm{eff}}$ has not.
+
+\emph{The data.} \citet[Table~II, Panel~B]{kumarlee2006} report how the monthly balance of buying and selling of random groups of clients of an American broker moved together, 1991 to 1996, after the part explained by the market return was taken out.
+
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Size of the groups $n$ & 500 & 1,000 & 1,500 & 2,000 & 2,500 & 5,000 \\ \midrule
+Correlation $r_n$ & 0.147 & 0.210 & 0.272 & 0.326 & 0.365 & 0.496 \\
+Implied $\rho$, in units of $10^{-4}$ & 3.4 & 2.7 & 2.5 & 2.4 & 2.3 & 2.0 \\ \bottomrule
+\end{tabular}\end{center}
+
+The implied values fall as the groups grow. So the model in which all pairs are equally alike does not fit these data, and the numbers are summaries and not estimates of one parameter. The value that fits all six columns best by least squares is $2.33\cdot10^{-4}$. Then $1/\rho$ is about 4,300.
+
+\emph{Two corrections.} Few clients trade in any one month. The authors' Table~I gives shares between 0.20 and 0.45 by year, with a mean of 0.29. With $n_{\mathrm{eff}}=0.29\,n$ the value becomes $8.0\cdot10^{-4}$, and $1/\rho$ about 1,200. Trades also differ in size. The mean trade is 8,779 dollars and the median 5,239 \citep[p.~9]{kumarlee2004wp}. If sizes follow a lognormal law, the mean square is 2.81 times the square of the mean, so $n_{\mathrm{eff}}=0.29\,n/2.81=0.103\,n$. The value becomes $2.25\cdot10^{-3}$, and $1/\rho$ about 440. This step rests on the lognormal assumption: mean and median alone do not fix the ratio.
+
+\emph{What the numbers do not show.} They measure how alike \emph{trades} are. People also trade alike because they respond to the same public news, need cash at the same time or know the same true things. If these other reasons make trades more alike and never less, the numbers are upper limits on the likeness of mistakes, which could be zero.
+
+\subsection{Professional forecasters}
+
+Here a mistake can be measured in part, because the quantity that was forecast becomes known. The difficulty is that everybody can also be surprised by the same event, which is not a mistake.
+
+\emph{Model.} Forecaster $i$ in survey $s$ reports $f_{is}=\mu_s+\varepsilon_{is}$, where $\mu_s$ is the best forecast from public information. The outcome is $y_s=\mu_s+u_s$ with a surprise $u_s$ that is orthogonal to public information and to the $\varepsilon_{is}$. We want the likeness of the $\varepsilon_{is}$, and we see only $f_{is}-y_s=\varepsilon_{is}-u_s$. Let $F_s$ be the average forecast, $\sigma_y^2$ the mean square of $f_{is}-y_s$, $r$ the mean of the products of these errors for two different forecasters, and $U=\E u^2$.
+
+A part of the error of the average forecast can be foretold. That part cannot be surprise, and this bounds the surprise from above and the likeness of the mistakes from below.
+
+\begin{proposition}[a lower bound on likeness]\label{app:spf}
+Let $M=\E(y-F)^2$, and let $Q$ be the mean square of the best linear forecast of $y-F$ from some public data. If $r<\sigma_y^2$, the correlation of the mistakes satisfies
+\[
+ \rho=\frac{r-U}{\sigma_y^2-U}\ \ge\ \frac{r-(M-Q)}{\sigma_y^2-(M-Q)} ,
+\]
+as long as $M-Q<\sigma_y^2$.
+\end{proposition}
+\begin{proof}
+As $u$ is orthogonal to the $\varepsilon_i$, $\sigma_y^2=U+\E\varepsilon_i^2$ and $r=U+\E\varepsilon_i\varepsilon_j$, which gives the equality. Also $M=U+\E(F-\mu)^2$. Since $u$ is orthogonal to public information, the forecast of $y-F$ from public data is a forecast of $\mu-F$, so $\E(F-\mu)^2\ge Q$ and $U\le M-Q$. For $r<\sigma_y^2$ the ratio $(r-U)/(\sigma_y^2-U)$ falls as $U$ rises.
+\end{proof}
+
+\emph{The data} are the individual answers to the Survey of Professional Forecasters \citep{spfdata}, 1968 to 2026, with first published outcomes \citep{croushorestark2001}. The target quarters of 2020 and 2021 are left out, because they dominate the mean squares. The choice matters. If they are kept, the bounds for interest rates hardly change, but those for unemployment become 0.22, 0.15, 0.05 and $-0.03$, and that for growth one quarter ahead becomes 0.22. The public datum is the change of the average forecast since the last survey, as in \citet{coibiongorodnichenko2015}, and the average forecasts of this and the last survey count as public here. All moments are taken about zero, so a mistake that all forecasters share on average counts as likeness. $Q$ is corrected for the number of fitted coefficients. `Quarters' is how far ahead the forecast looks and `Number' the average number of forecasters. The one-sided 95 per cent confidence bound comes from 1,999 draws of whole target years with replacement.
+
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}\toprule
+Forecast of & Quarters & Number & $\rho$ at least & Worth at most & 95\% bound \\ \midrule
+real growth & 0/1/2/3 & 38 & 0.05/0.01/0.09/0.07 & 13/28/9/11 & all below 0 \\
+GDP deflator & 0/1/2/3 & 38 & 0.01/0.00/0.04/0.08 & 29/--/16/10 & all below 0 \\
+consumer prices & 0 & 38 & 0.38 & 2.5 & 0.14 \\
+consumer prices & 1/2/3 & 38 & 0.04/$-0.03$/$-0.03$ & 15/--/-- & all below 0 \\
+unemployment & 0/1/2/3 & 38 & 0.19/0.24/0.31/0.32 & 4.7/3.9/3.0/3.0 & 0.14/0.10/0.12/0.08 \\
+three-month rate & 0/1/2/3 & 34 & 0.11/0.20/0.35/0.51 & 7.2/4.4/2.7/1.9 & 0.06/0.05/0.14/0.32 \\
+ten-year rate & 0/1/2/3 & 36 & 0.15/0.25/0.33/0.40 & 5.7/3.8/2.9/2.4 & 0.06/0.05/0.07/0.11 \\ \bottomrule
+\end{tabular}
+\caption{How alike the mistakes of professional forecasters are at least. `Worth at most' is the number of independent forecasters with the same accuracy, $1/[(1-\rho)/n+\rho]$ at the bound. A dash means that the estimated bound is not positive.}\label{app:tab:spf}
+\end{table}
+
+So at the estimated bounds some 35 forecasters are worth no more than about two to seven independent ones for interest rates, and about three to five for unemployment if 2020 and 2021 are left out. At the 95 per cent bounds the numbers are larger, up to about thirteen. For growth and the GDP deflator no likeness is found. For consumer prices it is found for the current quarter only.
+
+\emph{Two limits.} The same pattern arises if every forecaster is reasonable, sees a private signal with noise and does not learn from the others; this is how \citet{coibiongorodnichenko2015} read it. So the test is about the average of people who do not learn from each other, as in Assumption~\ref{app:A0}, and not about a market price. And forecasters are not investors. No money stands behind their numbers.

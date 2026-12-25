@@ -1,0 +1,134 @@
+\section{News that never reverts}\label{pa:sec:norevert}
+
+\Idea
+In the last sections old mistakes healed by themselves. A piece of news faded, and with it the mistake that the public had made about it. What if news stays? A patent is granted, a competitor dies, and nothing pulls the value back.
+
+If everybody knew the value this would change nothing: the error would be $2k$ for lasting news as for any other. With knowledge in parts it changes a good deal. For the price to stay near the value for ever, the flow of orders must go on telling the public about old news, since old mistakes do not go away. But each trader is paid for her lead alone, and on old news her lead is almost gone. She stops trading on it before the public has understood it. So the flow says ever less about slow movements, and the mistakes about them add up. The price is pulled towards the value over days, and drifts away from it over years. This is what the equilibria of Section~\ref{pa:sec:law} come to when the return to the mean is very weak.
+
+\Example
+The value of a firm has nine independent parts. In a typical year news moves the whole by 27 pounds, and it fades so slowly that we may take it as lasting. Traders are ahead of the price by 1 pound, which pays the rent. (The numbers are invented.) How much does the error of the price change from one year to the next? The theorem below says that over a long time $t$ the mean square of this change is close to
+\[
+ 2.24\,\bigl((m-1)\,2k\bigr)^{2/3}(\Sigma t)^{1/3}.
+\]
+For one year $(8\cdot1)^{2/3}=4$ and $(27^2)^{1/3}=9$. So the mean square is $2.24\cdot36=81$, and the typical change is 9 pounds. The exact limit is $8.98$. For 64 years the last factor is four times as large and the typical change is twice as large, 18 pounds, while the value has typically moved by $8\cdot27=216$.
+
+The drift is slow. In 64 years it only doubles. But it has no end, and all the time the lead of each trader over the price is 1 pound.
+
+\Statement
+The market is that of Section~\ref{pa:sec:law}, with $m>1$ parts and the same capacity $T$ of each kind, but with $a=0$: the parts are Brownian motions, $d\mu_i=dW_i$. Let $\theta=1-1/m$, $\tilde T=nT/m$ and $\kappa=\sqrt{\theta\Sigma}\,\tilde T/\sz$ as before. The value has no stationary law now, but the error may have one.
+
+\begin{definition}
+Let $a=0$. A \emph{stationary linear equilibrium with finite error} is a competitive equilibrium in which the total order of each kind $i$ is $\int_{-\infty}^tK(t-u)\,d\mu_i(u)$ plus a linear functional of the public record, with one square integrable $K\ne0$ for all kinds, and in which $\mu-p$ and $\mu-q_i$ are stationary with finite variance. Here $q_i$ is the forecast of a trader of kind $i$.
+\end{definition}
+
+Let $H$ be the causal filter with which a trader forecasts the parts that she does not know from what is left of the flow after she has taken out everything that she knows.
+
+\begin{theorem}[no finite error, apart from an odd case]\label{pa:thm:none}
+Let $a=0$ and $m>1$. In every stationary linear equilibrium with finite error
+\[
+ \tilde T\operatorname{Re}H(i\omega)>-\tfrac12\ \text{ for almost all }\omega,\qquad\text{and}\qquad \operatorname*{ess\,inf}_{0<\omega<\omega_0}\tilde T\operatorname{Re}H(i\omega)=-\tfrac12\ \text{ for every }\omega_0>0 .
+\]
+In particular there is none with $\operatorname{Re}H\ge0$ on the axis, as it is in all equilibria of Section~\ref{pa:sec:law}, and none with $\tilde T\operatorname{Re}H\ge-\frac12+c$ at low frequencies for some $c>0$.
+\end{theorem}
+
+An exception would have to come, at ever lower frequencies, arbitrarily near to the edge of what the equation of the equilibrium allows. We do not know whether such equilibria exist \open.
+
+The second theorem says what happens instead. Take the equilibria of Theorem~\ref{pa:thm:law}, keep the news $\Sigma$, the rent $k$ and $m$ fixed, and let the return to the mean become weaker and weaker.
+
+\begin{theorem}[drift of the price]\label{pa:thm:drift}
+Let $\Delta_a(t)$ be the variance of the change of the error $\mu-p$ over a time $t$ in the equilibrium with the rate of return $a$. As $a\to0$, $V\to\infty$, and $\Delta_a(t)$ tends to a finite limit $\Delta(t)$ for every $t$. As $t\to\infty$
+\begin{equation}\label{pa:eq:drift}
+ \Delta(t)=\bigl(c_0+o(1)\bigr)\,\bigl((m-1)\,2k\bigr)^{2/3}(\Sigma t)^{1/3},\qquad c_0=\frac{3\sqrt3\,\Gamma(2/3)}\pi=2.2397\ldots,
+\end{equation}
+where $\Gamma$ is Euler's function.
+\end{theorem}
+
+Up to the constant, the law is the one of Theorem~\ref{pa:thm:law} with the news of the time $t$, $\Sigma t$, in the place of $V_0$. Over a long time $t$ the error of the price typically changes by an amount of the order $t^{1/6}$, while the value moves by the order $t^{1/2}$. So the changes of the price follow those of the value ever better in proportion, and ever worse in absolute terms.
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{pa:thm:none}]
+\emph{The equation.} As in the proof of Lemma~\ref{pa:lem:eq}, let $M$ be the part of $\mu$ whose news is independent of that of $\mu_i$. It has the news rate $\theta\Sigma$. A trader of kind $i$ takes what she knows out of the flow, and $\int K\,dM\,dt+\sz\,dZ$ is left. Let $\hat K$ be the transform of $K$, $\psi=\theta\Sigma|\hat K|^2/\sz^2$ on the axis, $D$ the outer function with $|D|^2=1+\psi$, and $E(s)=sD(s)$. Let $I_i$ be the news that she gets from this record, a standard Brownian motion. The changes of her forecast $\hat M$ of $M$ are $d\hat M=\ell_i\,dI_i$, with a constant $\ell_i$ because everything is stationary. The error of $M$ has the variance rate $\theta\Sigma-\ell_i^2$, and its variance is constant. So $\ell_i^2=\theta\Sigma$, and
+\[
+ H=\frac{\ell_i}{\sz E} .
+\]
+Put $G(s)=s\hat K(s)$, so that the order on $\mu_i$ is $G\mu_i$. The best order is $q_i-p$, and as in \eqref{pa:eq:fix} $G=\tilde T(1-HG)$. So with $g=\tilde T\ell_i/\sz=\pm\kappa$
+\begin{equation}\label{pa:eq:E0}
+ G=\frac{\tilde TE}{E+g},\qquad |E|^2=\omega^2+\kappa^2\Bigl|\frac E{E+g}\Bigr|^2 .
+\end{equation}
+The error of $M$ is a response to the noise and one to the news. Their transforms are $\ell_i/E$ and $\sqrt{\theta\Sigma}\,(1-HG)/s=\sqrt{\theta\Sigma}\,E/(s(E+g))$, up to signs. As the variance is finite, both are in the Hardy space $H^2$ of the right half plane. So $f=1/E$ is in $H^2$.
+
+\emph{The sign of $g$.} By \eqref{pa:eq:E0} $|E+g|>\kappa=|g|$ almost everywhere on the axis. Divide by $|E|$ and square: $1+2g\operatorname{Re}f>0$. As $f\in H^2$, $\operatorname{Re}f$ is the Poisson integral of its boundary values, and the inequality holds in the right half plane too. Suppose that $g=-\kappa$. Then $0<f(x)<1/(2\kappa)$ for $x>0$, so $E(x)>2\kappa$ and $E/(x(E-\kappa))>1/x$. But a function in $H^2$ is at most a multiple of $x^{-1/2}$ at $s=x$, which is less than $1/x$ for small $x$. So $g=\kappa$, and $\tilde TH=\kappa f$. This is the first claim.
+
+\emph{Low frequencies.} Let $u=1+2\kappa\operatorname{Re}f$ and $h=\omega^2|f|^2=1/|D|^2\le1$. Since $|E+\kappa|^2|f|^2=u+\kappa^2|f|^2$, \eqref{pa:eq:E0} divided by $|E|^2$ says $1-h=\kappa^2|f|^2/(u+\kappa^2|f|^2)$, that is
+\[
+ u\,(1-h)=\kappa^2\omega^2|f|^4 .
+\]
+Suppose that $u\ge c>0$ on $(0,\omega_0)$. Where $h\le\frac12$, this gives $|f|^2\ge\sqrt{c/2}\,/(\kappa\omega)$. Where $h>\frac12$, $|f|^2>1/(2\omega^2)$. So $\int_0^{\omega_0}|f|^2d\omega=\infty$, against $f\in H^2$. Hence $u$ comes arbitrarily near to $0$ on every interval $(0,\omega_0)$.
+\end{proof}
+
+For the drift we need the solution of Section~\ref{pa:sec:law} on the axis. It is explicit there.
+
+\begin{lemma}[the solution on the axis]\label{pa:lem:axis}
+Let $E$, $\eta$ and $g$ be as in Theorem~\ref{pa:thm:closed}, $A=a^2+\omega^2$ and $\omega\ne0$. There is exactly one $r\in(0,g)$ with
+\begin{equation}\label{pa:eq:r}
+ r^2(r+\eta)=A\,(g-r),
+\end{equation}
+and $\operatorname{Re}E=\frac12(\eta+r)$, $|E|^2=Ag/r$. So $\psi=|E|^2/A-1$ satisfies
+\[
+ \frac1\psi=\frac r{g-r}\ \le\ 1+\frac{4A}{g^2} .
+\]
+As $a\to0$ with $\Sigma$, $k$ and $m$ fixed, $\eta\to0$ and $g\to\kappa_0=\sqrt\theta\,\Sigma/(2km)$. The numbers $r$ tend to the root $r_0$ of $r_0^3=\omega^2(\kappa_0-r_0)$, and $E$ tends to the solution $E_0$ of $E_0^3=s^2(E_0+\kappa_0)$ with a positive real part and an imaginary part of the sign of $\omega$.
+\end{lemma}
+\begin{proof}
+The left side of \eqref{pa:eq:r} increases in $r$ from $0$ and the right side decreases to $0$ at $r=g$. So there is one root. On the axis the cubic \eqref{pa:eq:cubic} is $E^3-\eta E^2+AE+Ag=0$, and $-r$ is a root of it. The other two have the sum $\eta+r$ and the product $Ag/r$. The value $E(i\omega)$ is one of these two, because $\operatorname{Re}E\ge0$. It is not real: by \eqref{pa:eq:double} a real root $E\ge0$ would make $s^2\ge0$, but $s^2=-\omega^2$. So the two are conjugate, which gives $\operatorname{Re}E$ and $|E|^2$. If $r\le g/2$, then $1/\psi\le1$. Otherwise $1/\psi=A/(r(r+\eta))\le A/r^2\le4A/g^2$.
+
+By Lemma~\ref{pa:lem:rent} $2k=\frac{\sqrt\theta\,\Sigma}{m\kappa}\sqrt{1-V/V_0}$. As $a\to0$, $V_0\to\infty$ and $V/V_0\to0$ by Theorem~\ref{pa:thm:law}(iii). So $\kappa\to\kappa_0$, and $\kappa/a\to\infty$. By \eqref{pa:eq:y} $y\to\infty$ and $a\,y^{3/2}\to2\kappa_0$. So $a\sqrt y\to0$, and $\eta\to0$ by \eqref{pa:eq:Ng}. From $g(\eta+g)=\kappa^2$ we get $g\to\kappa_0$. The roots of \eqref{pa:eq:r} and of the cubic depend continuously on the coefficients.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{pa:thm:drift}]
+By \eqref{pa:eq:third} $V$ grows like $V_0^{1/3}$, so $V\to\infty$.
+
+\emph{The spectrum.} Let $\lambda=\sqrt{1-V/V_0}$. By the proof of Lemma~\ref{pa:lem:rent} the price follows $dp=-ap\,dt+\lambda\sqrt\Sigma\,dI$, where $I$ is a standard Brownian motion, the news of the public. The public sees $G\mu\,dt+\sz\,dZ$, up to what it knows. The spectrum of this record is $\sz^2(1+\psi/\theta)$. So the response of $dI$ to the news $dW/\sqrt\Sigma$ of $\mu$ is the outer function $b$ with
+\[
+ |b|^2=\frac{\psi/\theta}{1+\psi/\theta}=\Bigl(1+\frac\theta\psi\Bigr)^{-1},
+\]
+and the noise contributes the remaining share $1-|b|^2$ to $I$. So $\mu-p$ has the spectrum
+\begin{equation}\label{pa:eq:spec}
+ \Sigma\,\frac{|1-\lambda b|^2+\lambda^2(1-|b|^2)}A=\Sigma\,\frac{1+\lambda^2-2\lambda\operatorname{Re}b}{a^2+\omega^2},
+\end{equation}
+and $\Delta_a(t)=\frac1\pi\int_{-\infty}^\infty(1-\cos\omega t)$ times this $d\omega$.
+
+\emph{The limit.} As $a\to0$, $\lambda\to1$. By Lemma~\ref{pa:lem:axis} $\ln|b|=-\frac12\ln(1+\theta/\psi)$ converges at each $\omega\ne0$, and for $a\le1$ it is bounded by $\frac12\ln(2+4(1+\omega^2)/g^2)$, which grows like a logarithm. By dominated convergence in the Poisson integral of $\ln|b|$, $b$ converges at every point of the right half plane to the outer function $b_0$ with $\ln|b_0|=-\ell$,
+\[
+ \ell(\omega)=\frac12\ln\Bigl(1+\frac{\theta\,r_0}{\kappa_0-r_0}\Bigr) .
+\]
+As $|b|\le1$, $b$ then converges weakly on the axis, that is in the mean against every integrable function. The functions $(1-\cos\omega t)/(a^2+\omega^2)$ converge in $L^1$. So
+\begin{equation}\label{pa:eq:Delta}
+ \Delta(t)=\frac{2\Sigma}\pi\int_{-\infty}^\infty\frac{1-\cos\omega t}{\omega^2}\,(1-\operatorname{Re}b_0)\,d\omega ,
+\end{equation}
+which is finite.
+
+\emph{Long times.} Write $b_0=e^{-\ell-i\varphi}$ on the axis. As $\omega\to0$, $r_0\sim(\kappa_0\omega^2)^{1/3}$, so $\ell\sim\frac\theta2(\omega/\kappa_0)^{2/3}$. As $\omega\to\infty$, $\ell$ grows like $\ln\omega$. So $\ell/\omega$ is square integrable. The phase of an outer function is the conjugate function of the logarithm of its modulus. Since $\ell$ is even,
+\[
+ \frac{\varphi(\omega)}\omega=\frac1\pi\,\mathrm{p.v.}\!\int_0^\infty\frac{2\,\ell(u)}{\omega^2-u^2}\,du=\frac1\pi\,\mathrm{p.v.}\!\int_{-\infty}^\infty\frac{\ell(u)}u\,\frac{du}{\omega-u} .
+\]
+This is the Hilbert transform of $\ell/\omega$, which has the same norm. So $\varphi/\omega$ is square integrable too. Now $1-\operatorname{Re}b_0=1-e^{-\ell}\cos\varphi$ differs from $\ell$ by at most $\ell^2+\varphi^2$, and this difference contributes a bounded amount to $\Delta(t)$. Hence, with $\omega=x/t$,
+\[
+ \Delta(t)=\frac{4\Sigma}\pi\int_0^\infty\frac{1-\cos\omega t}{\omega^2}\,\ell(\omega)\,d\omega+O(1)\ \sim\ \frac{2\theta\Sigma}{\pi\kappa_0^{2/3}}\,t^{1/3}\int_0^\infty\frac{1-\cos x}{x^{4/3}}\,dx .
+\]
+Dominated convergence applies, because $\ell$ is at most a multiple of $\omega^{2/3}$ everywhere. Integration by parts gives $3\int_0^\infty x^{-1/3}\sin x\,dx=3\,\Gamma(\frac23)\sin\frac\pi3=\frac{3\sqrt3}2\Gamma(\frac23)$ for the last integral. Finally $\theta\Sigma\kappa_0^{-2/3}=\theta\Sigma\,(2km)^{2/3}\theta^{-1/3}\Sigma^{-2/3}=(\theta m\,2k)^{2/3}\Sigma^{1/3}$, and $\theta m=m-1$.
+\end{proof}
+
+\emph{How fast the formula is reached.} Integral \eqref{pa:eq:Delta} can be computed. Divided by $((m-1)2k)^{2/3}(\Sigma t)^{1/3}$ it is $2.66$, $2.37$, $2.27$, $2.25$ for $m=2$ and $2.12$, $2.25$, $2.24$, $2.24$ for $m=10$, at $\kappa_0t=10,10^3,10^5,10^7$ \numbers. In the example $\kappa_0$ is $76$ per year.
+
+\Credit
+The exponents are familiar. For a fixed value, competing traders with a trading cost learn from prices with a variance that falls like one over the third root of time and grows like the two-thirds power of the cost \citep{vives1993,vives2008}. We have read the model and the results of the article, and the author's notes to the book. The reason is alike: the more the prices tell, the less each trader relies on what she alone knows, and the less new prices tell. Here the value moves, each trader knows a part and the price is the best forecast from the flow, and the same two powers describe how the price drifts away. In the notes just named, competing market makers who set the price as the best forecast bring back the usual fast rate. In our market the price is a best forecast, and the slowness comes from the parts.
+
+That traders cut back on old signals because, given the prices, what is left of them offsets across traders was found numerically for a value that reverts \citep{bernhardtseilertaub2010}. For one insider who knows the whole value, news that keeps arriving and never reverts leaves a stationary market \citep{chauvayanos2008}. We are not aware of an earlier form of the two theorems. The search was made by topic, author and title. It did not follow up the works that cite these.
+
+\Meaning
+\emph{It means} that a market can hold its traders on a short lead for ever and lose the value slowly out of sight. At $m=1$ the error is $2k$ for news that never reverts as well. So the loss of a finite error is due to the parts, when each trader orders what pays her.
+
+\emph{It does not mean} that the parts cannot be followed. A flow with noise can carry enough about them. The next section has rules with a finite error for just this kind of news (Theorem~\ref{pa:thm:block}). But for each trader another order would pay better than these rules.
+
+\emph{What is not shown.} We do not show that the limit in Theorem~\ref{pa:thm:drift} is itself an equilibrium for $a=0$. What is proved is that the filters of the traders and the law of the changes of the error converge. Along the way every trader has the lead $2k$ in the mean square. In the limit the gap between a trader and the price keeps this size numerically \numbers. We also do not know what happens in a market that opens at a date with a known value and has lasting news from then on. Formula \eqref{pa:eq:drift} suggests an error that grows like the third root of the age of the market, in the mean square \open.

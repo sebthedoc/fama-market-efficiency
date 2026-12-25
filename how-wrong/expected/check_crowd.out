@@ -1,0 +1,35 @@
+T1: hull distance never exceeds the price error; random clouds in the plane
+  smallest (price error - hull distance) = 2.1e-05
+  (vi) N=3: price of 4 at 0 and 4 at 2 = 1.0 ; open set S=(1,2), value 1: closure touches 1, every price > 1
+T3: exact G by quadrature against both bounds; t4 factor, sign-type and normal private parts, unequal weights
+  N=   2 B= 1.474  L=0.8846 G=1.0889 U=1.6372
+  N=   3 B= 0.182  L=0.0709 G=0.5453 U=0.7935
+  N=   5 B= 0.731  L=0.3553 G=0.4792 U=0.7782
+  N=  10 B= 1.186  L=0.5861 G=0.6294 U=0.8826
+  N=  30 B= 1.932  L=0.9899 G=1.0143 U=1.2689
+  N= 100 B= 0.348  L=0.0657 G=0.1297 U=0.3244
+  N= 300 B= 0.802  L=0.2665 G=0.2776 U=0.3987
+  N=1000 B= 0.635  L=0.1574 G=0.1755 U=0.3230
+  violations: 0
+  adding correct money (beta=0,u=0) to a population, A3 as written: D = sum c_i eps_i is unchanged, so G is unchanged.
+    correct money 0 : A = 1 , B = 1.0, E|D| = 0.7979 ; price as weighted mean (Prop A.1): error = 0.7979
+    correct money 1 : A = 2 , B = 1.0, E|D| = 0.7979 ; price as weighted mean (Prop A.1): error = 0.3989
+    correct money 4 : A = 5 , B = 1.0, E|D| = 0.7979 ; price as weighted mean (Prop A.1): error = 0.1596
+P2: closed form
+  psi(k)/psi(0), k=.5,1,2: [np.float64(0.4958), np.float64(0.2088), np.float64(0.0213)]
+  s,K 1 0.5 quad 0.39559311 formula 0.39559311
+  s,K 2 3 quad 0.11722718 formula 0.11722718
+  s,K 0.3 0.1 quad 0.15254167 formula 0.15254167
+  f normal with mean 1, sd 1, B=1, K=.5: true L = 0.7271  formula with Var f = 0.3956
+  rare shock: G(0),G(.5) = 0.5642 0.406 ; mean square 0.5 -> 0.75
+T5: exact KL, bound, exact power of the likelihood-ratio test (numerical inversion), T=600, v=16
+  theta=0.970 half-life 23 cond True maxabs(e-1)=0.478 KL=0.3572 bound=0.5480 power=0.1730 pinsker=0.473
+  theta=0.990 half-life 69 cond True maxabs(e-1)=0.209 KL=0.0229 bound=0.0443 power=0.0655 pinsker=0.157
+  theta=0.995 half-life 138 cond True maxabs(e-1)=0.096 KL=0.0032 bound=0.0072 power=0.0545 pinsker=0.090
+  theta=0.998 half-life 346 cond True maxabs(e-1)=0.025 KL=0.0002 bound=0.0005 power=0.0508 pinsker=0.059
+  same gap, theta=.99, longer records: power
+   months 1200 0.078
+   months 3000 0.11
+   months 6000 0.157
+  mean AR: var sim 0.4443 formula 0.4400; gamma_1,2 sim -0.00424 -0.00415 formula -0.00440 -0.00396
+  max of x-ln(1+x)-x^2 on [-.5,.5]: 0.0

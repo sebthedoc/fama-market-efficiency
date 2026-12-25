@@ -1,0 +1,31 @@
+A. risk, value paid to holders: R(r), V/D; earlier solver gives .9995 .987 .951 .846 .672 .441
+  R=0.05: V/D=0.9995
+  R=0.27: V/D=0.9867
+  R=0.54: V/D=0.9508
+  R=1.08: V/D=0.8459
+  R=2: V/D=0.6717
+  R=4: V/D=0.4410
+B. quadratic equations, residuals at random r
+  -2.7e-15 -5.6e-17
+  1.7e-15 5.9e-17
+  0.0e+00 6.7e-16
+  5.6e-16 -1.7e-17
+C. simulated income (Riccati position, integrates the equation of the proof along simulated paths; checks the algebra after that equation), nu=S=g=1, r=.6
+  never shown: 0.1496513164926519 0.15
+  paid to holders: 0.824257485453257 0.8253905296791061
+  silence with truth d=.1: 0.09965337810950743 0.1
+  market simulated: V=0.6738 (formula 0.6667); variance rate of price 1.0005 (1); mean gain per year 0.2946 (n*r*V=0.3000)
+D. border: 3-2sqrt2 = 0.1715728752538097 ; V there / (S/nu) = 1.4142135623730951 ; (sqrt2-1)/2 = 0.20710678118654757
+  max r(1-r)/(1+r): 0.17157287525234852   max (1-r2)/(5-2r+r2): 0.20710678118538464
+  gf/nu=0.05: small error 0.118, tipping point 16.88 (S/nu); capacity share to lose 0.75
+  gf/nu=0.1: small error 0.298, tipping point 6.70 (S/nu); capacity share to lose 0.59
+  gf/nu=0.15: small error 0.667, tipping point 3.00 (S/nu); capacity share to lose 0.35
+E. payers who leave, linear demand, units Sigma=V0=1 (a=1/2), sigma0=1
+  L=0.5: V_L=0.750 closes at capacity 0.1340 (grid 0.1340), last volume 0.464, V_c=0.928 formula 0.928
+  L=0.8: V_L=0.360 closes at capacity 0.2500 (grid 0.2500), last volume 0.375, V_c=0.750 formula 0.750
+  L=0.95: V_L=0.098 closes at capacity 0.3620 (grid 0.3620), last volume 0.238, V_c=0.476 formula 0.476
+  lone corrector, L=.8, fee .02: leaves at k=0.0360, error 0.416, volume 0.045
+  L=0.8, k=0.001: 2k=0.002, V_L=0.36, V_P=0.0031, V_R=0.0033
+  L=0.8, k=0.01: 2k=0.02, V_L=0.36, V_P=0.0303, V_R=0.0319
+  L=0.6, k=0.001: 2k=0.002, V_L=0.64, V_P=0.0055, V_R=0.0097
+  L=0.6, k=0.01: 2k=0.02, V_L=0.64, V_P=0.0526, V_R=0.0797

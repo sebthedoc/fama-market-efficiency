@@ -1,0 +1,242 @@
+\providecommand{\cF}{\mathcal F}\providecommand{\cL}{\mathcal L}\providecommand{\artanh}{\operatorname{artanh}}
+\section{A last day}\label{tt:sec:lastday}
+
+\Idea
+So far the market never closed. Now it has a last day: the truth comes out at the date $H$, or trading stops then. What can the informed earn up to that day, and how wrong is the price when it comes?
+
+Two things pay. One is the ignorance that is there at the start. It can be used up once. The other is the news that keeps coming, which renews the ignorance. The noise of the other people's orders pays for both, and it pays best if the public learns evenly over time. On the other side stands a bill. To earn, one has to trade, and by trading one tells. The information that the public ends up with has to be carried through the noise, and each piece of it costs trading. For steady news the bill is a rate, so much for each month. For a single fact it is a sum, paid once.
+
+This leads to one inequality for every kind of news, every number of traders and every cost. It is exact for one fact with a normal law. Then it tells how much of the fact is \emph{not} in the price on the last day: somebody who trades at a cost stops short of the full truth, although the day is known. In most other cases the inequality is not exact, and we say what takes its place.
+
+\Example
+A fact is worth 30 per cent of the share price, as a typical size, and one person knows it. The truth comes out in a year. The noise has the strength one, and money is counted so that the insider would earn 1 if trading cost nothing. With a cost $x^2/(2T)$ for orders at the rate $x$ she earns less and leaves more. (Capacity $T$ is in the units that belong to these choices.)
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Capacity $T$ & 0.5 & 1 & 3 & 10 & no cost \\ \midrule
+Fact with a normal law: pay & 0.226 & 0.377 & 0.636 & 0.834 & 1 \\
+\quad error on the last day, per cent & 27.3 & 23.6 & 15.9 & 9.3 & 0 \\
+Fact with two equally likely values: pay & 0.226 & 0.375 & 0.602 & 0.732 & 0.798 \\
+\quad error on the last day, per cent & 27.3 & 23.3 & 15.1 & 8.5 & 0 \\ \bottomrule
+\end{tabular}
+\end{center}
+The first two rows come from the formulas of Theorem~\ref{fh:thm:bd}, the others from solving the problem of Theorem~\ref{fh:thm:fact} on a grid \numbers. At $T=3$ the price is still typically 16 per cent wrong when the truth comes out, and the insider, who could have made it better, chooses not to: the last units of information would cost more than they bring.
+
+\subsection*{The market with an end}
+Trading takes place on $[0,H]$. All that the traders know at $t$, private draws included, is the record $\cL_t$. The value is
+\begin{equation}\label{fh:eq:g}
+ \mu_t=\mu_0+\int_0^tb_s\,ds+M_t,\qquad \E\mu_0^2+\E\int_0^Hb^2dt<\infty,
+\end{equation}
+where $b$ is known from $\cL$ and $M$ is a square integrable martingale for $\cL$ that starts at $0$ and may jump. Let $N_H=\E M_H^2$ be the variance of the news that arrives. The flow is $dQ=X\,dt+\sz\,dZ$, where the noise $Z$ is independent of $\cL_H$, the total order $X$ uses only $\cL$ and the past flow, and $\E\int_0^HX^2dt<\infty$. The public has a record $\cF_t$, which consists of a starting record $\cF_0\subset\cL_0$ and the flow up to $t$. The price is $p=\E[\mu\mid\cF]$, so all errors here are hidden ones. We write $e=\mu-p$ and $\hat X=\E[X\mid\cF]$. Traders commit to their rules. Let
+\[
+ S_t=\E e_t^2,\quad V=\frac1H\int_0^HS_t\,dt,\quad Y=\E\int_0^H(X-\hat X)^2dt,\quad A=S_0-S_H+N_H+2\,\E\int_0^Hb\,e\,dt .
+\]
+$Y$ is the \emph{effort} that the public did not foresee. All traders together pay at least $\E\int_0^H\Psi(X)\,dt$, where $\Psi\ge0$ and $\Psi(0)=0$, and $\bar\Psi$ is the largest convex, lower semicontinuous function with $\bar\Psi(x^2)\le\Psi(x)$. For $\Psi(x)=x^2/(2T)$ it is $\bar\Psi(z)=z/(2T)$. The \emph{pay} is the revenue $\E\int_0^HXe\,dt$ less the cost.
+
+\emph{Foresight.} In \eqref{fh:eq:g} $M$ is a martingale for what the \emph{traders} know. If the news is forgotten at the rate $a$ and nobody knows any of it before it happens, then $b=-a\mu$, and
+\[
+ A=S_0-S_H+N_H-2aHV .
+\]
+If somebody knows a part of the future, $b$ is something else and this formula is false. If $\mu$ has no form \eqref{fh:eq:g} for the traders' record, only the second bound in (i) below remains.
+
+\emph{Demand for information.} Let $\mathcal I_H(V',S')$ be the greatest lower bound of the information $I(\mu;\cF'_H\mid\cF_0)$ over all records $\cF'\supset\cF_0$ which such a market allows, with extra independent draws, and which have the mean error at most $V'$ and the error at most $S'$ at the end. Information is counted in natural units, or nats.
+
+\Statement
+\begin{theorem}[one inequality up to a last day]\label{fh:thm:main}
+For every number of traders and every rule:
+\begin{enumerate}[label=(\roman*)]
+\item $A\ge0$, and $\displaystyle\E\int_0^HXe\,dt\le\min\bigl\{\sz\sqrt{HA},\ \sqrt{HVY}\bigr\}$;
+\item $Y\ge2\sz^2\,I(\mu;\cF_H\mid\cF_0)\ge2\sz^2\,\mathcal I_H(V,S_H)$;
+\item hence the pay is at most
+\[
+ \sup_{Y\ge2\sz^2\mathcal I_H(V,S_H)}\Bigl[\min\bigl\{\sz\sqrt{HA},\sqrt{HVY}\bigr\}-H\,\bar\Psi\bigl(Y/H\bigr)\Bigr].
+\]
+\end{enumerate}
+\end{theorem}
+We call $\sz\sqrt{HA}$ the first leg of the bound and $\sqrt{HVY}$ the second.
+
+\begin{proposition}[the demand for information]\label{fh:prop:ends}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{One fact.} Let $\mu$ not change. Then $A=S_0-S_H$, $S_t$ does not increase, and for $S_H<V\le S_0$ the demand $\mathcal I_H(V,S_H)$ depends neither on $H$ nor on $V$: it is the least information $\mathcal R(S_H)$ about $\mu$, given $\cF_0$, that leaves the error $S_H$. For a normal fact $\mathcal R(S)=\frac12\ln(S_0/S)$. For two equally likely values $\pm1$ it is $\mathcal R(S)=\ln2-h_2\bigl(\frac12(1+\sqrt{1-S})\bigr)$ with $h_2(q)=-q\ln q-(1-q)\ln(1-q)$.
+\item \emph{Steady news.} Let the value be stationary with the news rate $\Sigma$, forgotten at the rate $a$, with $b=-a\mu$. If $H\to\infty$, $V\to V_\infty$ and $S_0$ stays bounded, then the first leg divided by $H$ tends to $\sz\sqrt{\Sigma-2aV_\infty}$. Suppose further that memory fades: for some $\ell$ the value up to $0$ and the value after $\ell$ have finite information about each other. And let whatever is known at any date tell no more about the later value than the whole past of the value does. Let $R(V)$ be the lower limit, for long horizons, of the least information per unit of time over all such records with a mean error of at most $V$, where what is known at the start is counted too, and let $R$ be continuous at $V_\infty$. Then the lower limit of $\mathcal I_H/H$ is at least $R(V_\infty)$.
+\item \emph{Normal news.} Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ without foresight, with $\mu_0$ normal of variance $S_0$ given $\cF_0$. Then
+\[
+ \mathcal I_H(V,S_H)\ \ge\ H\,R(V)+\tfrac12\ln\frac{S_0}{S_H},\qquad R(V)=\frac\Sigma{2V}-a .
+\]
+\end{enumerate}
+\end{proposition}
+The last line shows both kinds of bill side by side: $HR(V)$ for the news that keeps coming, and a logarithm for what was there at the start.
+
+\begin{theorem}[one normal fact]\label{fh:thm:bd}
+Let the value be one normal fact with the variance $S_0$, and let the cost be $x^2/(2T)$, $0<T\le\infty$. The largest pay over all rules with the error $S_H$ on the last day is
+\[
+ \sz\sqrt{H(S_0-S_H)}-\frac{\sz^2}{2T}\ln\frac{S_0}{S_H},
+\]
+which is the first leg of the bound less the least bill. The largest over all rules is
+\[
+ P^*=\sz^2\Bigl[\lambda H-\frac1{2T}\ln(1+T\lambda H)\Bigr],\qquad \lambda=\sqrt{\frac{S_0}{\sz^2H}+\frac1{4T^2H^2}}-\frac1{2TH} .
+\]
+Its error falls on a straight line to $S_H=\sz^2\lambda/T$. For $T<\infty$ it is reached. For $T=\infty$ it is $P^*=\sz\sqrt{S_0H}$ with $S_H=0$. This is a least upper bound: no rule with finite effort on $[0,H]$ reaches it, and the rule of the proof does if the effort need be finite only on every $[0,h]$ with $h<H$.
+\end{theorem}
+
+\begin{theorem}[normal news that keeps arriving]\label{fh:thm:exact}
+Let the news be as in Proposition~\ref{fh:prop:ends}(iii) with $\Sigma>0$, the cost $x^2/(2T)$ and $T<\infty$. Let $U(V,S_H)$ be the least upper bound of the pay at the errors $V$ and $S_H$. Then
+\[
+ U(V,S_H)\le\bar U(V,S_H):=\sz\sqrt{H(S_0-S_H)+H^2(\Sigma-2aV)}-\frac{\sz^2}T\Bigl[HR(V)+\frac12\ln\frac{S_0}{S_H}\Bigr],
+\]
+with equality if and only if $S_0=S_H=V\le\Sigma/(2a)$. For every finite $H$, if the largest value of $U$ over $(V,S_H)$ is attained, it is smaller than the largest value of $\bar U$, and also smaller than that of the full bound of Theorem~\ref{fh:thm:main} with $HR(V)+\frac12\ln(S_0/S_H)$ in place of $\mathcal I_H$.
+\end{theorem}
+So steady news and one fact do not mix without loss. Steady news wants the error to stand still. One fact wants it to fall evenly. With both, the best path is a compromise.
+
+\begin{theorem}[all news: causal plans]\label{fh:thm:plan}
+Let there be one trader without foresight, whose record is the past of the value and private draws, with the cost $x^2/(2T)$, $T<\infty$, and $\E\int_0^H\mu^2dt<\infty$. The public starts without a record. A \emph{causal plan} $\pi$ is a joint law of the path of $\mu$ and of a Brownian motion $I$ on $[0,H]$ under which, for each $t$, the path of $I$ up to $t$ and the news after $t$ are independent given the news up to $t$. Let $I(\pi)$ be the information between the two paths, and if it is finite let $u$ be the drift of $I$ given $\mu$.
+\begin{enumerate}[label=(\roman*)]
+\item The least upper bound of the pay over all rules is
+\begin{equation}\label{fh:eq:plan}
+ P^*_H=\sup_\pi\Bigl\{\sz\,\E_\pi\int_0^H\mu_tu_t\,dt-\frac{\sz^2}T\,I(\pi)\Bigr\},
+\end{equation}
+over causal plans with $I(\pi)<\infty$. At most one plan attains it.
+\item In every equilibrium with $\E\int X^2dt<\infty$ and with a price rule that is square integrable on Brownian paths, the pay is $P^*_H$, the flow is $Q=\sz I$, and the law of $(\mu,I)$ is the best plan. So the joint law of the value and the price is the same in all of them. If no plan attains the supremum, there is no such equilibrium.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[one fact with any law]\label{fh:thm:fact}
+In the market of Theorem~\ref{fh:thm:plan} let $\mu$ be one fact with mean $0$ and variance $S_0\in(0,\infty)$. Let $\gamma$ run over the joint laws of $(\mu,y)$ in which $\mu$ has its law and $y$ is normal with mean $0$ and variance $\sz^2H$, and let $I_\gamma$ be the information between the two.
+\begin{enumerate}[label=(\roman*)]
+\item $\displaystyle P^*_H=\max_\gamma\Bigl\{\E_\gamma[\mu y]-\frac{\sz^2}T\,I_\gamma\Bigr\}$, attained by exactly one $\gamma^*$. With respect to the product of the two laws it has the density $\exp\bigl(\frac T{\sz^2}(\mu y-\alpha(\mu)-\varphi(y))\bigr)$, where $\varphi$ is smooth and convex.
+\item There is an equilibrium, with the price $p_t=\E[\varphi'(Q_H)\mid Q_t]$. In every equilibrium of the class of Theorem~\ref{fh:thm:plan}(ii) the pay is $P^*_H$, $(\mu,Q_H)$ has the law $\gamma^*$, and given these two the flow is a Brownian bridge. The error on the last day is positive.
+\item $P^*_H$ is at most the pay for a normal fact with the same variance, and at most $\max_S\{\sz\sqrt{H(S_0-S)}-\frac{\sz^2}T\mathcal R(S)\}$. In both cases equality holds only for a normal fact. The second leg does not make the bound of Theorem~\ref{fh:thm:main} exact either.
+\end{enumerate}
+\end{theorem}
+\emph{In words.} The insider chooses how closely the total flow of the year follows the fact. If it follows closely, she earns more and has to carry more information, and to the public the total must look like noise. For a normal fact the choice is one number, a correlation. For another law it is a plan that says which total goes with which fact. Such a plan is what is called entropic transport.
+
+\Proof
+We use three things that are proved elsewhere. \emph{Duncan's identity with feedback} \citep{duncan1970,kadotazakaiziv1971}: the information that the flow carries about all that the traders know is $Y/(2\sz^2)$. \emph{Hiding} \ours{New results, Theorems~N2.1 and~N2.2}: with the cost $x^2/(2T)$ the rule $X-\hat X$ can be played by one trader, nobody can forecast it, and it earns at least as much as $X$, strictly more unless $\hat X=0$. In every equilibrium with a price rule that is square integrable on Brownian paths the pay is the least upper bound over rules with $\hat X=0$, and $\hat X=0$. \emph{Error paths} \ours{New results, Theorem~N1.1}: for normal news with the cost $x^2/(2T)$ and one normal starting fact, a rule with the error path $S$ has the harvest $h=\Sigma-2aS-S'\ge0$ and earns at most
+\begin{equation}\label{fh:eq:J}
+ J(S)=\int_0^H\Bigl(\sz\sqrt h-\frac{\sz^2h}{2TS}\Bigr)dt ,
+\end{equation}
+and every such path with $h\ge0$ belongs to the rule $X=\beta e$ with $\beta=\sz\sqrt h/S$, which earns $J(S)$.
+
+\begin{proof}[Proof of Theorem~\ref{fh:thm:main}]
+(i) Let $\sz\,dI=dQ-\hat X\,dt$. Then $I$ is a Brownian motion for $\cF$. Let $\hat b=\E[b\mid\cF]$. The process $m_t=p_t-p_0-\int_0^t\hat b\,ds$ is a square integrable martingale for $\cF$. Write $m=\int\Gamma\,dI+m'$ with $m'$ orthogonal to $I$. Let $\theta$ be known from $\cF$ and such that $\theta$ and $\zeta=\int\theta\,dI$ are bounded. Since $\sz\,dI=(X-\hat X)dt+\sz\,dZ$, and $M$ and $Z$ are orthogonal martingales,
+\[
+ \E[\mu_H\zeta_H]=\E\int_0^Hb\,\zeta\,dt+\frac1\sz\,\E\int_0^H\mu\,\theta\,(X-\hat X)\,dt,\qquad \E\Bigl[\zeta_H\int_0^H\hat b\,dt\Bigr]=\E\int_0^Hb\,\zeta\,dt .
+\]
+As $\E[p_H\zeta_H]=\E[\mu_H\zeta_H]$, this gives $\E\int\theta\,\Gamma\,dt=\sz^{-1}\E\int\theta\,\mu(X-\hat X)\,dt$. So $\sz\Gamma=\E[\mu(X-\hat X)\mid\cF]=\E[Xe\mid\cF]$.
+
+Next, $\E\mu_H^2=\E\mu_0^2+N_H+2\E\int b\mu\,dt$ and $\E p_H^2=\E p_0^2+\E m_H^2+2\E\int\hat b\,p\,dt$. Since $\E\hat b\,p=\E b\,p$ and $S=\E\mu^2-\E p^2$, the difference of the two lines is $\E m_H^2=A$. So $A\ge\E\int\Gamma^2dt\ge0$, and
+\[
+ \E\int_0^HXe\,dt=\sz\,\E\int_0^H\Gamma\,dt\le\sz\sqrt{H\,\E\int_0^H\Gamma^2dt}\le\sz\sqrt{HA}.
+\]
+The other bound is $\E Xe=\E(X-\hat X)e$ and the Cauchy--Schwarz inequality.
+
+(ii) Given $\cF_0$ the noise is independent of $\cL_H$. The public learns about $\mu$ at most what the flow tells about $\cL_H$, and by Duncan's identity this is $Y/(2\sz^2)$. The second inequality is the definition of $\mathcal I_H$.
+
+(iii) $\E X^2\ge\E(X-\hat X)^2$, and Jensen's inequality gives a cost of at least $H\,\bar\Psi(Y/H)$.
+\end{proof}
+If trading is free, a rule may have finite effort only on every $[0,h]$ with $h<H$. Then use (i) on $[0,h]$ and let $h$ go to $H$.
+
+\begin{proof}[Proof of Proposition~\ref{fh:prop:ends}]
+(i) A record with the error $S_H$ at the end has at least the information $\mathcal R(S_H)$. A record that is given at once, or a little later, has exactly this information and any mean error between $S_H$ and $S_0$. (With finite effort the error falls continuously. So $V=S_H<S_0$ is a limit only, and we left it out.) The formula for the normal law is classical. For two values let $q=\E[\mu\mid\cF]$. The information is $\ln2-\E h_2(\frac{1+q}2)$ and the error is $1-\E q^2$. The function $u\mapsto\ln2-h_2(\frac{1+\sqrt u}2)$ is convex, because its derivative $\operatorname{artanh}(\sqrt u)/(2\sqrt u)$ increases. So the least information belongs to a constant $q^2$.
+
+(ii) $N_H=\Sigma H$, and $(S_0-S_H)/H\to0$. For the second claim let $\cF'$ be a record as in the definition of $\mathcal I_H$, and let $\mu^\ell$ be the path of the value on $[\ell,H]$. By the chain rule for information
+\[
+ I(\mu;\cF'_H\mid\cF_0)\ \ge\ I(\mu^\ell;\cF'_H\mid\cF_0)\ =\ I(\mu^\ell;\cF'_H)-I(\mu^\ell;\cF_0) .
+\]
+The last term is at most the information between the value up to $0$ and the value after $\ell$, because $\cF_0$ tells no more about the later value than its past does. So it stays below a bound that does not depend on $H$. On $[\ell,H]$ the mean error is at most $VH/(H-\ell)$, which is below $V_\infty+\epsilon$ for large $H$. The news is stationary, so by the definition of $R$ the lower limit of the least $I(\mu^\ell;\cF'_H)/(H-\ell)$ is at least $R(V_\infty+\epsilon)$. Let $\epsilon\to0$.
+
+The condition on what is known cannot simply be dropped. Let the value be the sum of two independent parts, both forgotten at the rate $a>0$. The first is moved at random dates, at a given rate, by $+c$ or $-c$. The signs are independent and have even chances, and between these dates it decays. The second is normal, with a variance of at most $V/2$. As both decay at the same rate, the later sum depends on the past only through its present level. The normal news that arrives before $\ell$ blurs that level, so the information between past and later value is finite. Let the starting record list all dates of jumps up to $H$. The sign of each jump is still open, so $b=-a\mu$. Then $\ln2$ for each jump, and a finite amount for the start, is enough for the error $V$: the normal part is left unread, and the other $V/2$ covers the start and a short delay after each jump. Somebody without the list has to learn the dates as well. Whoever follows the sum with the error $V$ follows the first part with an error of at most $(\sqrt V+\sqrt{V/2})^2<4V$. Cut the time into short cells of length $\delta$. If $V$ is small against $c^2\delta$ times the rate of jumps, such a record shows for nearly every jump in which cell it lies. This takes about $\ln(1/\delta)$ for each jump, if $\delta$ is small and measured in units of the mean time between jumps. So choose in this order: first $c$ and the rate of jumps, then $\delta$ so small that this is well above $\ln2$, then a small $V$, and last the normal part, with a variance of at most $V/2$. For this news $R(V)$ is larger than the rate of the cheap record. The same holds for all errors a little above $V$, and $R$ is continuous at one of them, since it does not increase.
+
+(iii) Let $q_t$ be the entropy power of $\mu_t$ given the record, so $q\le S$ and $q_0=S_0$. The news of a short step is independent of the record before it. By the entropy power inequality \citep{shannon1948,stam1959} $q$ grows in the step at least at the rate $\Sigma-2aq$, before the public learns, and learning the amount $dI$ of information divides it by at most $e^{2dI}$. Adding up over fine steps, the information is at least $\frac12\int_0^H(\Sigma/q-2a)\,dt+\frac12\ln(S_0/q_H)$, and this does not rise if $q$ is replaced by the larger $S$. (Written out in \emph{New results}, proof of Theorem~N1.1.) Now use that $1/S$ is convex.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fh:thm:bd}]
+The bound is Theorem~\ref{fh:thm:main} with Proposition~\ref{fh:prop:ends}(i). Let $X=\beta e$ with $\beta_tS_t=\sz\sqrt{(S_0-S_H)/H}$. The linear filter gives $S'=-\beta^2S^2/\sz^2=-(S_0-S_H)/H$. The revenue is $\int\beta S\,dt=\sz\sqrt{H(S_0-S_H)}$, and the effort is $\int\beta^2S\,dt=\sz^2\int(-S'/S)\,dt=\sz^2\ln(S_0/S_H)$. So the bound is reached. Put $S_0-S_H=\sz^2\lambda^2H$. The pay is concave in $S_H$, and its derivative vanishes for $S_H=\sz^2\lambda/T$, that is, for $\sz^2\lambda^2H+\sz^2\lambda/T=S_0$. Then $S_0/S_H=1+T\lambda H$. For $T=\infty$ a rule with finite effort tells finitely much, so $S_H>0$ and its pay is below $\sz\sqrt{S_0H}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fh:thm:exact}]
+$U(V,S_H)$ is the least upper bound of \eqref{fh:eq:J} over the paths with these errors. Here $\int h\,dt=A$ is fixed, and $\int h/S\,dt=\int(\Sigma/S-2a)\,dt+\ln(S_0/S_H)$. The inequalities of Cauchy--Schwarz and Jensen give $J\le\bar U$.
+
+\emph{Equality.} Let $J(S_n)\to\bar U(V,S_H)$. Then $\int\sqrt{h_n}\,dt\to\sqrt{HA}$, hence $\int(\sqrt{h_n}-\sqrt{A/H})^2dt\to0$. So $h_n\to A/H$ in the mean, and $S_n$ tends uniformly to the path $\bar S$ with the constant harvest $A/H$. Also $\int\Sigma/S_n\,dt\to H\Sigma/V$. By Fatou's lemma $\int1/\bar S\,dt\le H/V$, and since $V$ is the mean of $\bar S$, $\bar S=V$ is constant. For a constant path with $h=\Sigma-2aV\ge0$ equality is seen at once.
+
+\emph{A constant path is not the best.} If $h=0$, a small constant harvest $\epsilon$ raises $J$ by the order $\sqrt\epsilon$. If $h>0$, change the harvest by $\epsilon\,\eta(t)$. Then $S$ changes by $-\epsilon\int_0^te^{-2a(t-r)}\eta_r\,dr$, and $J$ changes to first order by
+\begin{equation}\label{fh:eq:first}
+ \epsilon\int_0^H\eta_t\Bigl[\frac\sz{2\sqrt{h_t}}-\frac{\sz^2}{2TS_t}-\frac{\sz^2}{2T}\int_t^He^{-2a(r-t)}\frac{h_r}{S_r^2}\,dr\Bigr]dt .
+\end{equation}
+For a constant path the first two terms do not depend on $t$ and the third does. So the bracket is not zero for all $t$, and some change is an improvement.
+
+\emph{The bound $\bar U$.} If both largest values agreed and that of $U$ were attained by $S$, there would be equality at the errors of $S$. So $S$ would be constant and the best, which is impossible.
+
+\emph{The full bound.} Let $S$ attain the largest value of $U$, with the effort $Y$, and suppose that its pay equals the full bound at its own errors. Then its revenue is the smaller leg at $Y$, and $Y$ is a best effort in the bound. Suppose first that the first leg is not larger than the second. Equality in (i) makes the harvest constant. A smaller $Y$ would be better in the bound unless the legs are equal or $Y$ is the least effort allowed. If they are equal, $X=\beta e$ with a constant $\beta$, and since $h=\beta^2S^2/\sz^2$ is constant, so is $S$. If $Y$ is the least effort, equality in Jensen's inequality makes $S$ constant. Both were excluded. Suppose now that the second leg is the smaller one. Then $X=\beta e$ with a constant $\beta$. Either $Y$ is the least effort, and $S$ is constant again, or $Y$ is the free maximum $T^2HV$ of $\sqrt{HVY}-Y/(2T)$, and $\beta=T$. In that case $\sqrt h=TS/\sz$, the first two terms of the bracket in \eqref{fh:eq:first} cancel, and the third is negative for $t<H$. So a smaller harvest is better, and $S$ is not the best path.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fh:thm:plan}]
+(i) By hiding, the pay of a rule is at most that of a rule with $\hat X=0$, which is $\E\int(X\mu-X^2/(2T))\,dt$, because $p$ is public and $\E Xp=0$. Let $X$ be such a rule. Then $I=Q/\sz$ is a Brownian motion for $\cF$. As the trader has no foresight and $Z$ is independent of $\mu$ and the draws, the law of $(\mu,I)$ is a causal plan, with the drift $u=\E[X/\sz\mid\mu,\cF]$. So $\E\int X\mu\,dt=\sz\E\int u\mu\,dt$, and by Girsanov's theorem $\E\int X^2dt\ge\sz^2\E\int u^2dt=2\sz^2I(\pi)$. Conversely, let $\pi$ be a causal plan with $I(\pi)<\infty$. Its drift depends on $\mu$ and $I$ up to $t$ only. Given $\mu$, $Z=I-\int u\,dt$ is a Brownian motion for the past of $I$. So $Z$ is independent of $\mu$, and $X=\sz u$ is a rule. Its flow $\sz I$ is $\sz$ times a Brownian motion in its own record, so $\hat X=0$, and its pay is the bracket in \eqref{fh:eq:plan}.
+
+\emph{At most one.} The causal plans are a convex set: both marginal laws are fixed, and causality is a linear property of the kernel from $\mu$ to $I$. The first term of \eqref{fh:eq:plan} is affine in $\pi$. To see this let $\theta^n$ be simple functions of the past of $\mu$ that tend to $\mu$ in mean square. Then $\E_\pi\int\theta^nu\,dt=\E_\pi\int\theta^n\,dI$ is affine, and it differs from $\E_\pi\int\mu u\,dt$ by at most $\|\mu-\theta^n\|\,(2I(\pi))^{1/2}$. The information is strictly convex in $\pi$, as a relative entropy with respect to a fixed law.
+
+(ii) By hiding, the pay in such an equilibrium is the least upper bound over rules with $\hat X=0$, and its own rule is one of them. So its plan attains \eqref{fh:eq:plan}. The price $\E[\mu_t\mid I_s,s\le t]$ is a function of the plan.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{fh:thm:fact}]
+Write $P_\mu$ for the law of the fact and $\nu$ for the normal law with variance $\sz^2H$.
+
+(i) \emph{Reduction.} For a plan put $y=\sz I_H$. As $\mu$ is known at the start, $\sz\E\int\mu u\,dt=\E[\mu y]$. And $I(\pi)\ge I(\mu;y)$, with equality only if $\mu$ and the path of $I$ are independent given $I_H$, that is, if the path is a Brownian bridge given $(\mu,y)$. Every $\gamma$ with finite information arises in this way.
+
+\emph{Maximum.} Both laws have second moments. So $\gamma\mapsto\E_\gamma[\mu y]$ is continuous on the compact set of joint laws. The information is lower semicontinuous and strictly convex. So there is exactly one maximiser. That its density has the product form, with $\alpha$ and $\varphi$ integrable, is a classical theorem \citep{ruschendorfthomsen1993}, used in this way by \citet{cetin2025}. As the two laws are the right ones,
+\begin{equation}\label{fh:eq:sch}
+ \int e^{\frac T{\sz^2}(\mu y-\varphi(y))}\nu(dy)=e^{\frac T{\sz^2}\alpha(\mu)},\qquad\int e^{\frac T{\sz^2}(\mu y-\alpha(\mu))}P_\mu(d\mu)=e^{\frac T{\sz^2}\varphi(y)}
+\end{equation}
+for almost every $\mu$ and $y$. The second left side is a Laplace transform that is finite for almost every $y$, hence for every $y$. Let it define $\varphi$ everywhere. Then $\varphi$ is smooth and convex, and $\varphi'(y)=\E_{\gamma^*}[\mu\mid y]$. Inserting the density, the maximum is $\E\alpha(\mu)+\int\varphi\,d\nu$.
+
+(ii) Let $\phi(t,q)=\E\varphi(q+\sz Z_{H-t})$ for $t>0$ and $\phi_0=\int\varphi\,d\nu$. It is finite, because the normal law around $q$ with variance $\sz^2(H-t)$ has a bounded density with respect to $\nu$. Let the price rule be $p_t=\partial_q\phi(t,Q_t)$. If $Q/\sz$ is a Brownian motion, then $p_t=\E[\varphi'(Q_H)\mid Q_t]$, which is square integrable, and by It\^o's formula $\phi(t,Q_t)=\phi_0+\int_0^tp\,dQ$. The flow of a rule with $\E\int X^2dt<\infty$ has a law that is absolutely continuous with respect to that of $\sz Z$. So the equation holds for it as well, up to and including $H$, where the left side is $\varphi(Q_H)$, and $\int_0^Hp^2dt<\infty$.
+
+\emph{No rule earns more against this price rule.} Let $X$ be a rule for which $\int|X(\mu-p)|\,dt$ is integrable; to the others we assign the pay $-\infty$. Then $\E\int|Xp|\,dt<\infty$. Let $\tau_n\uparrow H$ stop $\int p^2dt$ at $n$. Then $\E\int_0^{\tau_n}Xp\,dt=\E\phi(\tau_n,Q_{\tau_n})-\phi_0$. By convexity $\phi(t,q)\ge\varphi(0)+\varphi'(0)q$, and $\sup|Q|$ is integrable, so Fatou's lemma gives $\E\int_0^HXp\,dt\ge\E\varphi(Q_H)-\phi_0$. Moreover $\E\int X\mu\,dt=\E[\mu Q_H]$. Let $\nu_\mu$ be the law of $Q_H$ given $\mu$, and let $D(\cdot\|\cdot)$ be the relative entropy. As the end of a path tells no more than the path, $\E\int X^2dt\ge2\sz^2\,\E D(\nu_\mu\|\nu)$. So the pay is at most
+\begin{align*}
+ \phi_0+\E\Bigl[\int(\mu y-\varphi(y))\,\nu_\mu(dy)-\frac{\sz^2}TD(\nu_\mu\|\nu)\Bigr]
+ &\le\phi_0+\E\,\frac{\sz^2}T\ln\int e^{\frac T{\sz^2}(\mu y-\varphi(y))}\nu(dy)\\
+ &=\phi_0+\E\alpha(\mu)=P^*_H .
+\end{align*}
+The inequality is the variational principle of Gibbs.
+
+\emph{The best plan reaches it.} Let the trader use the rule of $\gamma^*$, which is $X_t=\sz^2\partial_q\ln\E\exp\{\frac T{\sz^2}(\mu q'-\varphi(q'))\}$ with $q'=q+\sz Z_{H-t}$ and $q=Q_t$. The flow is $\sz$ times a Brownian motion, so $\E\int Xp\,dt=0$ and the pay is $P^*_H$. The price is right: given $Q_H$ the past flow says nothing more about $\mu$, so $\E[\mu\mid Q_s,s\le t]=\E[\varphi'(Q_H)\mid Q_s,s\le t]=p_t$. The rest of (ii) is Theorem~\ref{fh:thm:plan}(ii) and the reduction in (i). The error on the last day is positive, since the density of $\gamma^*$ is positive and $\mu$ is not a constant.
+
+(iii) \emph{Against the first leg.} Use Theorem~\ref{fh:thm:main}(i) and $I(\mu;Q_H)\ge\mathcal R(S_H)$ for $\gamma^*$. Equality needs $\E\int\Gamma\,dt=\sqrt{H(S_0-S_H)}$ for the equilibrium of (ii). So $\Gamma=\sz\,\partial_q^2\phi(t,Q_t)$ is constant in time and chance, and $\varphi'$ is affine. By the first equation in \eqref{fh:eq:sch} $\alpha$ is then quadratic, and by the second the Laplace transform of $e^{-T\alpha/\sz^2}P_\mu$ is the exponential of a quadratic function, so this measure is a multiple of a normal law, or of a point mass, which is excluded. So $P_\mu$ has a density of the form $e^{\text{quadratic}}$ and is normal.
+
+\emph{The second leg does not help.} Suppose that the pay equals the bound of Theorem~\ref{fh:thm:main} at the errors of the best plan, and that at the effort $Y$ of the plan the second leg alone is the smaller one. (If the first leg is not larger, the last paragraph applies.) Then $X=\beta e$ with a constant $\beta$ and $Y=\beta^2HV$. If $\beta<T$, a slightly larger $Y$ would be better in the bound, a contradiction. So $\beta\ge T$. The best order is $X_t=T\bigl(\mu-\E[\varphi'(Q_H)\mid\mu,Q_t]\bigr)$. At $t=0$ the price is $0$, and $X_0=\beta\mu$ gives $\E[\varphi'(Q_H)\mid\mu]=(1-\frac\beta T)\mu$. Multiply by $\mu$ and take means. As $\varphi'(Q_H)=\E[\mu\mid Q_H]$, this is $\E\,\varphi'(Q_H)^2=(1-\frac\beta T)S_0\le0$. So nothing would have been told, and nothing earned, which is false.
+
+\emph{Against a normal fact.} Take $(\mu,y)$ under $\gamma^*$ and let $r$ be their correlation. Then
+\[
+ \E[\mu y]-\tfrac{\sz^2}TI(\mu;y)\ \le\ \sup_r\Bigl\{r\,\sz\sqrt{HS_0}+\tfrac{\sz^2}{2T}\ln(1-r^2)\Bigr\} .
+\]
+Indeed, $y$ is normal, the best linear estimate of $y$ from $\mu$ leaves the variance $(1-r^2)\sz^2H$, and the normal law has the largest entropy at a given variance, so $I(\mu;y)\ge-\frac12\ln(1-r^2)$. The right side is the pay for a normal fact, with $S_H=S_0(1-r^2)$. Equality needs that $y$ given $\mu$ is normal, with a mean linear in $\mu$ and a variance free of $\mu$. As $y$ is normal, so is $\mu$, by division of characteristic functions.
+\end{proof}
+
+\subsection*{How far the inequality is from the truth}
+For normal news with $\sz=\Sigma=1$ and $a=\frac12$, so that the error without trade tends to $1$ \numbers:
+\begin{center}\small
+\begin{tabular}{@{}rr@{\qquad}rrr@{\qquad}rrr@{}}\toprule
+ & & \multicolumn{3}{c}{error at the start $S_0=1$} & \multicolumn{3}{c}{error at the start $S_0=3$}\\
+$T$ & $H$ & best pay & bound & gap$/H$ & best pay & bound & gap$/H$\\ \midrule
+1 & 0.1 & 0.0478 & 0.0479 & 0.000 & 0.1296 & 0.1299 & 0.002\\
+1 & 1 & 0.3989 & 0.4049 & 0.006 & 0.7466 & 0.7785 & 0.032\\
+1 & 5 & 1.7507 & 1.7842 & 0.007 & 2.1741 & 2.3547 & 0.036\\
+3 & 0.1 & 0.1161 & 0.1164 & 0.003 & 0.2674 & 0.2687 & 0.013\\
+3 & 1 & 0.7161 & 0.7384 & 0.022 & 1.1561 & 1.2306 & 0.075\\
+3 & 5 & 2.8914 & 2.9667 & 0.015 & 3.3754 & 3.6593 & 0.057\\ \bottomrule
+\end{tabular}
+\end{center}
+`Best pay' is the largest value of \eqref{fh:eq:J}. `Bound' is the largest value of the bound of Theorem~\ref{fh:thm:main} with $HR(V)+\frac12\ln(S_0/S_H)$ for $\mathcal I_H$. The bound is a few per cent too high, and at worst 8. For one fact with two equally likely values it is weaker: with $\sz=H=S_0=1$ it gives $0.240$, $0.434$, $0.770$ and $0.931$ at $T=0.5$, $1$, $3$ and $10$, against the true $0.226$, $0.375$, $0.602$ and $0.732$. There the comparison with a normal fact is the better bound.
+
+The second leg can be exact for news that keeps arriving, although the error moves: the order $X=Te$ earns $\frac12THV$, and no bound with $\sqrt{HVY}$ allows more at this $V$. It is not the best order.
+
+\Credit
+One fact, one insider, a known day and free trading are the market of \citet{kyle1985} and \citet{back1992}. With a cost that grows with the square, \citet{bargerdonnelly2021} give the linear equilibrium for a normal fact. The numbers $\lambda$, $S_H$ and $P^*$ of Theorem~\ref{fh:thm:bd} are theirs. What the theorem adds is that no rule to which the insider could commit earns more, at any error on the last day. \citet{cetin2025} has the equilibrium for a general continuous law. \citet{acciaiocetin2026} show that in it the law of the fact and the total flow solves an entropic transport problem, and that the order is the drift of the bridge that belongs to it; they also treat default and the limit in which the cost vanishes. So for continuous laws the plan and the order of Theorem~\ref{fh:thm:fact} are theirs. With free trading the pay is the value of a transport problem \citep{backcocquemasekrenlioui2021}. For a normal fact and random strength of the noise, \citet{ekrenetal2026} use a problem over error paths, inspired by causal transport. Equilibria in which the insider's knowledge moves are older \citep{backpedersen1998}, and \citet{danilovalizhdvoy2025} treat them with aversion to risk. The identity of Duncan, the entropy inequalities and the existence of $\alpha$ and $\varphi$ are classical.
+
+We have not found the following in the works on transport just named, of which some proofs and parts were not read: the inequality with an error at the start, an error at the end and news between; that the transport value bounds every rule of an insider who commits; that every equilibrium of the class has this pay and this joint law; laws with atoms; the comparison with a normal fact; and the form with causal plans for news that moves, with a cost.
+
+\Meaning
+A known day does not by itself make the price right on that day. It does if trading is free. If trading costs grow with the square of the order, the insider trades to the end but more gently, and stops short of the truth. The error that is left is larger when trading is dearer. In the example it is half of the first error at $T=3$. So a gap that is still open on the eve of an announcement does not show that nobody knew.
+
+At equal variance a normal fact is worth most to the insider. A fact that is mostly dull and rarely dramatic is worth less: if one of the two values has the probability one tenth, she earns $0.49$ at $T=3$, in place of $0.64$ \numbers.
+
+What it does not mean. The inequality holds for any number of traders, but the theorems on equilibrium are about one. For several, and for capacity that is hired by the date, see Section~\ref{tt:sec:leases}. A best plan for news that moves and is not normal has not been shown to exist \open. For costs other than the square we have the inequality only. And if the date is not known, or if somebody sees the news coming, this section does not apply: for a random day see \WV, Section~\wref{W5}{wi:sec:last}.

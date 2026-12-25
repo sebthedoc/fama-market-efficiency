@@ -1,0 +1,9 @@
+\begin{table}[ht]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccccc@{}}\toprule
+Design & $\rho$ & raw$/\rho$ & corrected$/\rho$ & sd of log & pairs & months & approx. \\ \midrule
+Control, i.i.d. common component & $2.33\cdot 10^{-4}$ & 0.99 & 0.99 & 0.17 & 0.19 & 0.89 & 0.94 \\
+Sparse, size-weighted, i.i.d. & $2.43\cdot 10^{-3}$ & 0.093 & 1.00 & 0.17 & 0.19 & 0.91 & 0.94 \\
+Sparse, size-weighted, AR(1) 0.3 & $2.53\cdot 10^{-3}$ & 0.093 & 1.00 & 0.20 & 0.16 & 0.84 & 0.90 \\ \bottomrule
+\end{tabular}
+\caption{A test of the method on simulated data with the design of Kumar and Lee: six sizes of groups, 71 months, 100 pairs of groups per size, 400 repetitions. In the sparse designs people trade with a probability drawn from a beta law and with lognormal sizes, so $n_{\mathrm{eff}}/n=0.092$. The last three columns say how often intervals that promise 95 per cent cover the truth: draws of pairs of groups, draws of blocks of six months, and the approximation in the text.}\label{cr:tab:mc}
+\end{table}

@@ -1,0 +1,45 @@
+\section{News that comes seldom pays little}\label{wi:sec:rare}
+
+\Idea
+The ceiling of Section~\ref{wi:sec:ceiling} depends on the news only through its variance. One might conclude that a rare but huge surprise is worth as much to an insider as a steady stream of small ones with the same variance. It is not. A rare event is easy to tell: a single strong push in the flow says `it has happened', and then the price jumps to where it belongs. There is almost no time to earn.
+
+Teaching the public and earning from it are different aims. The orders that inform the public at the least cost need not be the orders that earn the most. For some kinds of news they are the same, for others they have little in common.
+
+\Example
+Two firms have values with the same variance and the same rate of forgetting. The value of the first moves a little all the time. The second is almost always worth just what everybody thinks, but in one case out of a thousand it is worth very much more or less. The table gives the most that anybody can take in from the second firm, as a share of the ceiling $\sz\sqrt{2aV_0}$ that its variance alone would allow.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Share of time out of the ordinary & 1 in 10 & 1 in 100 & 1 in 1{,}000 & 1 in 10{,}000 \\ \midrule
+Gain, as a share of the ceiling, at most & 0.69 & 0.30 & 0.12 & 0.04 \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\Statement
+Let $\mu$ be stationary with mean zero and satisfy \textup{(N1)} and \textup{(N2)} with $a>0$, and let $\alpha=\E|\mu|>0$. The price is $p=\pub$.
+
+\begin{proposition}[rare news pays little]\label{wi:prop:rare}
+For every strategy, with free trading, and at every error,
+\[
+ \Pi\ \le\ 2\sz\sqrt{a\,\alpha\,\E\bigl[|\mu|\ln(1+|\mu|/\alpha)\bigr]} .
+\]
+In particular let the value be drawn afresh at random dates that come at the rate $a$: it is $\pm z$ with probability $\rho_0/2$ each and $0$ otherwise, with $\rho_0z^2=V_0$. Then $\Pi\le2\sz\sqrt{aV_0\,\rho_0\ln(1+1/\rho_0)}$, which goes to zero with $\rho_0$, although the variance does not change.
+\end{proposition}
+\ours{New results, Proposition~N31.10 and Theorem~N31.11}
+
+\Proof
+Let $f$ be the even function with $f(0)=f'(0)=0$ and $f''(q)=1/(\alpha+|q|)$, so that $f'(q)=\sgn(q)\ln(1+|q|/\alpha)$ and $f(q)\le q^2/(2\alpha)$. The price moves back to the mean at the rate $a$, and it reacts to the surprise in the flow with a loading $\lambda_t$, so $dp=-ap\,dt+\lambda\,dI+(\text{other surprises})$, where $I$ is the innovation of Section~\ref{wi:sec:secret}. By It\^o's formula $f(p)$ changes on average at the rate $-a\E[pf'(p)]$ plus at least $\frac12\E[\lambda^2f''(p)]$. Other surprises and jumps can only add to this, as $f$ is convex. Since $\E f(p)$ stays bounded, in the long-run average
+\[
+ \tfrac12\,\E[\lambda^2f''(p)]\ \le\ a\,\E[p\,f'(p)]\ \le\ a\,\E\bigl[|\mu|\ln(1+|\mu|/\alpha)\bigr].
+\]
+The second step is Jensen's inequality for the convex function $q\mapsto|q|\ln(1+|q|/\alpha)$ and $p=\E[\mu\mid\cF]$. The pay is the common movement of price and flow, $\Pi=\sz\E\lambda$ (Theorem~\ref{wi:thm:pay} below). Finally $(\E\lambda)^2\le\E[\lambda^2f''(p)]\cdot\E[1/f''(p)]$ and $\E[1/f''(p)]=\alpha+\E|p|\le2\alpha$. Put together, this is the claim. For the special law $\alpha=\rho_0z$ and $\E[|\mu|\ln(1+|\mu|/\alpha)]=\rho_0z\ln(1+1/\rho_0)$.\qed
+
+\Credit
+We are not aware of the proposition elsewhere.
+
+\subsection*{More of our own on this}
+The proposition belongs to a larger picture that is proved in \emph{New results}. For a given error and a given pay there is a least amount that the orders must tell the public. It is at least $\max\{R(V),\,\Pi^2/(2\sz^2V)\}$ per unit of time \ours{New results, Theorem~N30.2}. For normal news with a pull to the mean this bound is reached at every error. For a value that switches between two states it is reached at none, and up to 12 per cent more must be told (computed; New results, Proposition~N30.9 and Numerical result~N30.10). For a value that changes smoothly, as a process of order two, the orders that inform most cheaply earn at most 63 per cent of the ceiling as the error vanishes, and near $V_0$ the share can be close to nothing \ours{New results, Theorems~N31.8 and~N31.9}. Somebody who trades many such things at once does not escape this: for the same pay and the same error the orders tell the public no less for each thing \ours{New results, Theorem~N30.3, for a class of values named there}.
+
+\Meaning
+This speaks against a common picture, in which the great gains come from knowing the great events. In this market, with a price that is watched, somebody who knows of rare and dramatic changes earns little \emph{per unit of time} for the variance of the news, averaged over the long waits. A single hit can still be large, and it is the hit that people remember.
+
+The proposition is about orders that are seen in the total flow. If others have promised to trade at old prices, as with an option written long ago, a rare event can pay in full. That is a gain from a contract and lies outside this market.

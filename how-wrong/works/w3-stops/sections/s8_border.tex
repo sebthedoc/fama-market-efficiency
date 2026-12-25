@@ -1,0 +1,212 @@
+\section{A border, and correction or silence below it}\label{st:sec:border}
+
+\Idea
+In the last section, and in all sections before it, somebody paid at the value in the end. Often nobody does. A share never matures, and the person who knows better can only sell it to other people at the price of the day. Then her knowledge pays only if the price comes round to it while she holds the share.
+
+What brings the price round? The public learns from the orders of those who know. If many of them trade, the orders tell much and the price follows them. If few do, the orders are mostly noise, the public pays little attention, and the price stays where it is. So each corrector lives off the attention that all of them together have earned. The more wrong the price, the larger the prize, but the slower it is paid. This gives the pay of a corrector a top. It is small when the price is nearly right, because there is little to earn, and it is small when the price is very wrong, because nobody listens.
+
+From the top three things follow for a market in one asset. If being there costs more than the top, no small corrector stays in a steady outcome of this kind. If it costs less, there are two levels of the error at which the pay just covers the cost, a small and a large one. And there is always a third outcome, silence, in which nobody corrects, nobody listens, and both are right to do so. Two markets with the same people and the same costs can then be one of them nearly right and the other lost.
+
+With many assets a person who knows them all collects her pay in each, and pays one bill. So the border moves up, and the assets need not share one fate. It can happen that shares are kept right against each other while nobody corrects the market as a whole.
+
+\Example
+A corrector has the risk aversion $3$ and pays one per cent of her wealth a year for being there. A mistaken trade lives $4.4$ years on average. The value swings by 20 per cent a year. (The numbers are invented.) What counts is (the wealth drops out, as in Section~\ref{st:sec:risk})
+\[
+ \frac{g\chi}\nu=3\cdot0.01\cdot4.44=0.133 .
+\]
+Measure the squared error in units of the news that comes in during the life of a mistaken trade, $0.2^2\cdot4.44=0.178$, and call it $v$. The theorem below says that the pay, in the units of the cost, is $\dfrac v{(1+v)(2+v)}$. Try two values:
+\[
+ v=\tfrac12:\quad\frac{0.5}{1.5\cdot2.5}=0.133,\qquad\qquad v=4:\quad\frac4{5\cdot6}=0.133 .
+\]
+Both just pay the bill. The first is a typical error of $\sqrt{0.5\cdot0.178}=30$ per cent, the second one of $\sqrt{4\cdot0.178}=84$ per cent. The larger error is kept up by fewer people: it needs 55 per cent of the correctors who are there at the smaller one.
+
+Suppose that people join when the pay is above the bill and leave when it is below. In the market with the error of 30 per cent a few who leave are replaced, since with fewer correctors the pay goes up. If the error had time to settle, a loss of more than about 45 per cent would silence it: the rest would earn too little, more would leave, and nobody would be left. A sudden loss while the price is still good can be larger and be survived (Section~\ref{st:sec:moves}). The limit depends on how fast people come and go. And if mistaken trades lived $6$ years and not $4.4$, the cost would be $0.18$, above the top of the pay, which is $0.17$. Then no error, small or large, pays a small corrector's bill in a steady linear outcome.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.82\textwidth,height=6.3cm,xmin=0.03,xmax=60,ymin=0,ymax=0.205,axis lines=left,
+ xlabel={squared error $v$, in units of $\Sigma/\nu$},ylabel={pay and cost, in units of $\nu/g$},
+ xtick={0.1,0.5,1.414,4,10,40},xticklabels={0.1,0.5,1.41,4,10,40},ytick={0,0.05,0.10,0.15},yticklabels={0,0.05,0.10,0.15},
+ every axis plot/.append style={thick},clip=false]
+\addplot[blue!80!black,domain=0.03:60,samples=120]{x/((1+x)*(2+x))};
+\addplot[red!75!black,domain=0.03:60,samples=2]{0.13333};
+\addplot[only marks,mark=*,mark size=2pt,black] coordinates {(0.5,0.13333)(4,0.13333)};
+\node[font=\footnotesize,anchor=south east,red!75!black] at (axis cs:0.2,0.134){cost of being there};
+\node[font=\footnotesize,anchor=west,blue!80!black] at (axis cs:11,0.085){pay of a corrector};
+\node[font=\footnotesize,anchor=north west] at (axis cs:0.54,0.131){small error};
+\node[font=\footnotesize,anchor=south west] at (axis cs:4.2,0.134){tipping point};
+\node[font=\footnotesize,anchor=south] at (axis cs:1.414,0.173){top: $3-2\sqrt2$};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{The pay of a small corrector who is never shown the value, against the error of the price. Between the two dots the pay is above the cost. To the right of the second one the price is so wrong, and so deaf, that nobody earns her bill.}\label{st:fig:pay}
+\end{figure}
+
+\Statement
+The market is that of Section~\ref{st:sec:risk}: news without a return to a mean, mistaken positions that are undone at the rate $\nu$, a price that is the best public estimate, and small correctors who look ahead and trade without cost. One thing changes. The value is never shown to the holder, so a corrector gains $\int n\,dp$ and nothing else. Those who pay her are the same as before, the holders of the mistaken positions. They lose only what the price takes from them while it comes round. \emph{Silence} is the outcome in which nobody corrects and the public ignores the flow.
+
+\begin{theorem}[a border, and two outcomes besides silence below it]\label{st:thm:silence}
+Let the value be never shown to the holder, let each corrector have the risk aversion $g$, and let the public know how strongly the correctors trade together.
+\begin{enumerate}[label=(\roman*)]
+\item The pay in a steady linear outcome is $\dfrac\eta g\cdot\dfrac{1-r}{1+r}$, with $\eta$ and $r$ from Lemma~\ref{st:lem:filter}. Without an outside signal it is
+\begin{equation}\label{st:eq:hump}
+ \frac\nu g\cdot\frac{r(1-r)}{1+r}=\frac\nu g\,\psi(v),\qquad \psi(v)=\frac v{(1+v)(2+v)},\qquad v=\frac{V\nu}\Sigma .
+\end{equation}
+\item \emph{No outside signal, a fixed group} with the joint risk aversion $G$. Put $\mathcal R=G\sz\sqrt\Sigma/\nu$. Silence is always consistent. A steady linear outcome with correction exists if and only if $\mathcal R<2$. It is unique among steady linear outcomes with correctors, and
+\[
+ V=\frac\Sigma\nu\cdot\frac{2\mathcal R^2}{4-\mathcal R^2} .
+\]
+\item \emph{No outside signal, anybody may join} at a bill $\chi>0$ per unit of time. If
+\[
+ \frac{g\chi}\nu>3-2\sqrt2=0.1715\ldots,
+\]
+there is no steady linear outcome with small correctors. At equality there is one, with $V=\sqrt2\,\Sigma/\nu$. If the left side is smaller there are two. Their errors are the roots of $v^2+\bigl(3-\frac\nu{g\chi}\bigr)v+2=0$, so the product of the two errors is always $2(\Sigma/\nu)^2$. At the smaller error, which is about $2g\chi\Sigma/\nu^2$ for small $\chi$, one corrector more lowers the pay of all. At the larger one, one more raises it. Silence is consistent for every $\chi$.
+\item \emph{With an outside signal of the rate $d>0$} silence means that the price follows this signal alone, with $V=\Sigma/d$. It lasts if and only if $g\chi\ge d$. There are bills $\chi$ with $g\chi>d$ at which an outcome with correction exists as well if and only if
+\[
+ \frac d\nu<\frac{\sqrt2-1}2=0.2071\ldots .
+\]
+\end{enumerate}
+\end{theorem}
+
+In (iii) neither the size of the news nor that of the mistakes enters the border. Table~\ref{st:tab:two} gives the two errors. The errors of silence have no limit: with no signal from outside the gap goes on growing with the news.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$g\chi/\nu$ & 0.05 & 0.10 & 0.133 & 0.15 & above 0.1716\\ \midrule
+smaller error $V$, in units of $\Sigma/\nu$ & 0.12 & 0.30 & 0.50 & 0.67 & none\\
+larger error (the tipping point) & 17 & 6.7 & 4.0 & 3.0 & none\\
+correctors at the larger against the smaller, per cent & 25 & 41 & 55 & 65 & \\ \bottomrule
+\end{tabular}
+\caption{The two outcomes with correction, without a signal from outside. From \eqref{st:eq:hump}. The percentages compare steady states. They do not say how large a sudden loss a market survives (Section~\ref{st:sec:moves}).}\label{st:tab:two}
+\end{table}
+
+\emph{Correctors who are judged at every moment} have another border, and it is lower. In a steady linear outcome without an outside signal such a person holds $n=\eta e/(g\Sigma)$, with $\eta=\nu r$, and her pay is the mean of $n\eta e-\frac g2n^2\Sigma$, that is
+\[
+ \frac{\eta^2V}{2g\Sigma}=\frac\nu g\cdot\frac{r(1-r)}2=\frac\nu g\cdot\frac v{2(1+v)^2}.
+\]
+This is largest at $v=1$. So no small corrector of this kind stays in such an outcome if $g\chi/\nu>\frac18$, and below this border there are again two errors, whose product is $(\Sigma/\nu)^2$. For a given group, setting $\beta=\nu r/(G\Sigma)$ equal to its value in Lemma~\ref{st:lem:filter} gives $\mathcal R=\sqrt{1-r^2}$. So an outcome with correction exists if and only if $\mathcal R<1$, where those who look ahead have $\mathcal R<2$. The border $0.1716$ in the rest of this work is that of people who look ahead.
+
+\emph{What the public must know.} The theorem says which states are consistent. It takes it that the public knows how strongly the correctors trade, and in silence that nobody does. Here we ask which of these states last if the public has to learn this from the flow. The answer depends on whether being there costs something.
+
+Consistent and lasting are two things. Theorem~\ref{st:thm:silence} says that silence is consistent for a given group. Our computations say that it does not last if being there is free and $\mathcal R$ is below a limit. The two lasting states of this section belong to the case with a bill.
+
+\emph{If it costs nothing,} a given group of correctors has one lasting outcome and not two: the one with correction if $\mathcal R$ is below a limit, and silence if it is not. A public that gives the flow no weight at all would still leave the price where it is. But below the limit the smallest attention ends this state. How the public learns decides only how long it takes. The limit is $1$ for correctors who are judged at every moment and $2$ for those who look ahead, as in (ii) \numbers.
+
+\emph{If it costs something,} the state without correctors does last. The first few are paid too little to stay, even when the public knows them exactly, though they can earn much for a while before it has noticed them \numbers.
+
+All this is from computations with linear orders. Learning, by a simple rule, was computed for correctors who are judged at every moment. For correctors who look ahead we have only the case in which the public has already learned, computed and derived to first order for a large error. We have not computed looking ahead and learning together.
+
+A border in words: with the risk aversion $3$ and a bill of one per cent of wealth a year, correction by small correctors ends when mistaken trades live longer than $5.7$ years. With a bill of $3.4$ per cent it ends at $1.7$ years.
+
+\emph{Several assets.} The number $3-2\sqrt2$ is the border for one asset and not for a whole market. A person who trades in many assets pays her bill once and is paid in each. Take the portfolios of Theorem~\ref{st:thm:budget}, with independent news of the variance rate $1$ and independent mistakes of the variance rates $\lambda_i>0$, all undone at the rate $\nu$. Each portfolio may be silent or corrected on its own. A \emph{pattern} is the set $A$ of portfolios that are corrected. In portfolio $i\in A$ the correctors together hold $\beta_ie_i$ with $\beta_i>0$. In a silent one they hold nothing and the public ignores the flow. There the price stands still, and the gap is its starting value plus the news. So \emph{steady} and \emph{linear} refer to the portfolios in $A$. A corrector may hold any positions that depend on the past and are at most a constant times one plus the largest past gap in any portfolio, silent ones included. Here $r_i$ is the number $r$ of Lemma~\ref{st:lem:filter} for it.
+
+\begin{lemma}[the pay adds up]\label{st:lem:add}
+Let each corrector be small, have the risk aversion $g$, know the values of all portfolios and trade in all of them free of charge. Let the value be never shown, let there be no outside signal, and let the outcome be steady and linear with the pattern $A$. Then the pay of one corrector before her bill is
+\[
+ \frac\nu g\sum_{i\in A}\frac{r_i(1-r_i)}{1+r_i}\ \le\ \frac\nu g\,(3-2\sqrt2)\,|A| .
+\]
+This is the most that she can get with any admissible positions, also if she lets her position in one portfolio depend on what happens in the others.
+\end{lemma}
+
+\begin{theorem}[the whole can be silent while the parts are corrected]\label{st:thm:pattern}
+Let the value be never shown, and let there be no outside signal.
+\begin{enumerate}[label=(\roman*)]
+\item For a group with the joint risk aversion $G$, a pattern $A\ne\emptyset$ has a steady linear outcome if and only if $G\sqrt{\lambda_i}<2\nu$ for all $i\in A$. The outcome is unique, and each portfolio in $A$ is a market of its own as in Theorem~\ref{st:thm:silence}(ii).
+\item Let anybody join at one bill $\chi$ for all portfolios, and let
+\[
+ w_A=\sup\Bigl\{\sum_{i\in A}\psi(v_i):\ 0<G<\frac{2\nu}{\max_{i\in A}\sqrt{\lambda_i}}\Bigr\},\qquad v_i=\frac{2\mathcal R_i^2}{4-\mathcal R_i^2},\quad \mathcal R_i=\frac{G\sqrt{\lambda_i}}\nu .
+\]
+The pattern $A$ has an outcome if $g\chi/\nu<w_A$, and none if $g\chi/\nu>w_A$. At $g\chi/\nu=w_A$ there is one if and only if the supremum is reached at some $G$ in the interval. Always $w_A\le(3-2\sqrt2)\,|A|$. If the $\lambda_i$ in $A$ are all equal, then $w_A=(3-2\sqrt2)\,|A|$, and the pattern has an outcome if and only if $g\chi/\nu\le(3-2\sqrt2)\,|A|$. If they are not all equal, $w_A$ is smaller.
+\item Silence in all portfolios is consistent at every bill.
+\end{enumerate}
+\end{theorem}
+
+Take the ten portfolios of the example in Section~\ref{st:sec:risk}: the variance of the mistakes is $100$ in the market as a whole and $1$ in each of the nine others. The nine alone can be corrected up to $g\chi/\nu=9\cdot0.1716=1.54$. No pattern that contains the market as a whole exists above $0.2114$ \numbers. So over the whole range from there to $1.54$ people can keep the shares right against each other, and nobody corrects the market as a whole. At $g\chi/\nu=0.5$, for instance, each of the nine has the squared error $0.135/\nu$ in the better of two outcomes (their news has the rate $1$), and the error of the whole grows without end.
+
+This needs mistakes about the whole that are much larger than those about the differences. Otherwise the pay from the differences keeps people there who correct the whole as well. Take one whole and $499$ equal differences. If the typical mistake about the whole is $188$ times that about one difference, an outcome in which the whole and all differences are corrected exists up to $g\chi/\nu=0.177$. If it is $30$ times as large, up to about $0.55$, and if it is $10$ times, up to about $4.9$. The differences alone can be corrected up to $85.6$ in each case \numbers. The number $188$ comes from the rough numbers for 500 shares in Section~\ref{st:sec:risk}. It is the same finding as the $113$ there, since the market swings by 15 per cent and a share by 25, and $188\cdot15/25=113$. The other two are invented. How unequal these mistakes really are is not known, and the same split failed a first look in Section~\ref{st:sec:risk}.
+
+The lemma leans on three things. Each corrector must know all the values. If each knows one portfolio only and pays a bill of her own, every portfolio has its own border at $0.17$. One bill must cover all portfolios. And trading must be free: a rent of capacity would have to be paid in each. Which of the consistent patterns occurs is not said, and silence is among them at every bill.
+
+In Sections~\ref{st:sec:last} and~\ref{st:sec:jumps} a lone corrector is paid the value. Here she is not, and that changes everything.
+
+\begin{proposition}[a lone corrector has no reason to correct]\label{st:prop:lone}
+Let one corrector of any size trade against noise that is independent of the value. Let the price be any fixed functional of the past of the total position, and let nothing else about the value ever become public, nor be paid to her. Then for each plan that uses the value there is one that does not and is at least as good for her. So if her best plan is unique, it does not depend on the value, and she corrects nothing.
+\end{proposition}
+
+\Proof
+Lemma~\ref{st:lem:pay} gives the pay in one asset, and the same argument adds it up over many. The rest is the shape of one function, and a comparison of what the correctors hold with what the public takes them to hold.
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:silence}]
+(i) With $j=\eta$ and $u=g\Sigma q/\eta$ \eqref{st:eq:q} is $(1-r^2)u^2+2ru-1=0$, so $u=1/(1+r)$, and the pay is $\frac\eta g\,u(1-r)$. Without a signal $\eta=\nu r$ and $r=1/(1+v)$, so $\frac{r(1-r)}{1+r}=\frac v{(1+v)(2+v)}$.
+
+(ii) If nobody trades on information, the flow tells nothing, the price does not answer to it, and a position earns nothing. So silence is consistent. Otherwise each holds $\frac\nu{g\Sigma}\cdot\frac{2r}{1+r}e$ by Lemma~\ref{st:lem:pay}, and the group holds $\beta e$ with $\beta=\frac\nu{G\Sigma}\cdot\frac{2r}{1+r}$. With $\beta$ from Lemma~\ref{st:lem:filter} this reads
+\[
+ \mathcal R=2\sqrt{\frac{1-r}{1+r}},
+\]
+which falls strictly from $2$ to $0$ as $r$ goes from $0$ to $1$. So there is a solution if and only if $\mathcal R<2$, and it is $r=\frac{4-\mathcal R^2}{4+\mathcal R^2}$. Insert it in $V=\frac\Sigma\nu\cdot\frac{1-r}r$.
+
+(iii) As $1/\psi(v)=v+3+2/v$, $\psi$ has its only maximum at $v=\sqrt2$, with the value $1/(3+2\sqrt2)=3-2\sqrt2$. The equation $\psi(v)=g\chi/\nu$ is the quadratic one of the theorem, whose roots have the product $2$. For small $\chi$ the smaller root is near $2g\chi/\nu$. More correctors mean a smaller $\mathcal R$, and by (ii) a smaller $v$. So one more raises the pay if $v>\sqrt2$ and lowers it if $v<\sqrt2$.
+
+(iv) In silence $r=0$, $\eta=d$ and $V=\Sigma/d$ by Lemma~\ref{st:lem:filter}, so the first small corrector would earn $d/g$. The two equations for $\eta$ in Lemma~\ref{st:lem:filter} give $\eta(\eta-\nu r)=(1-r)d^2$. So for fixed $r$ and $\nu$ the ratio $\eta/d$ falls as $d$ rises. The pay at $r$ equals $d/g$ where $\eta=d\,\frac{1+r}{1-r}$. Inserted, this is $\frac d\nu=\frac{1-r^2}{5-2r+r^2}$, and the pay exceeds $d/g$ if $d/\nu$ is smaller than that. An outcome with correction at a bill with $g\chi>d$ needs such an $r$. It is also enough, because each $r\in(0,1)$ is the outcome for some group. The fraction has its maximum at $r=3-2\sqrt2$, where it is $(\sqrt2-1)/2$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:lem:add}]
+In a silent portfolio the price does not move. A position there earns nothing and carries no risk, so holding nothing is a best choice, and her gain comes from the portfolios in $A$ alone. Her positions there may still depend on the gap of a silent one. For $i\in A$ the public's problem is separate from the others, since news and mistakes are independent, and Lemma~\ref{st:lem:filter} holds with $\Sigma=1$ and $\eta_i=\nu r_i$. Let $q_i(t)$ and $\gamma_i(t)$ be the functions in the proof of Lemma~\ref{st:lem:pay} for portfolio $i$, with $j_i=\eta_i$, let $w$ be her gain so far from all portfolios, and let
+\[
+ \Theta=\exp\Bigl(-g\Bigl[w+\sum_{i\in A}\bigl(\tfrac12q_i(H-t)\,e_i^2+\gamma_i(H-t)\bigr)\Bigr]\Bigr).
+\]
+The pairs $(p_i,e_i)$ of different portfolios are driven by independent Brownian motions, so all covariance rates between them are zero. By It\^o's formula the drift of $\Theta$, divided by $-g\Theta$, is therefore a sum over $i\in A$ of the expression in the proof of Lemma~\ref{st:lem:pay}, with $n_i$, $e_i$, $q_i$ in it. The $i$th term is a concave quadratic function of the number $n_i$ alone. It is at most zero, whatever $n_i$ was made to depend on, and it is zero for $n_i=\bigl(j_i+g(1-r_i)q_i(H-t)\bigr)e_i/g$. So the sum is at most zero, with equality for these positions. Fix the starting values. On $[0,H]$ all gaps are linear functionals of the Brownian motions of news and mistakes: in $A$ through a stable linear equation, and in a silent portfolio the gap is its starting value plus the news. So the largest past gap is at most a constant times one plus the largest past value of these Brownian motions, although a silent gap grows with the horizon. The integrand of the stochastic exponential that remains therefore grows at most linearly in their past, and the exponential is a martingale on $[0,H]$ by the same criterion of Bene\v s. Hence $\E e^{-gw_H}\ge\E\Theta_0$ for all admissible positions, with equality for the stated ones. As the horizon grows, $\gamma_i(H)/H$ tends to the pay in portfolio $i$ alone, which is $\frac\nu g\cdot\frac{r_i(1-r_i)}{1+r_i}$ by Theorem~\ref{st:thm:silence}(i), and $q_i(H)$ stays bounded. This gives the sum. Each term is at most $\frac\nu g(3-2\sqrt2)$ by Theorem~\ref{st:thm:silence}(iii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:pattern}]
+(i) By the last proof the best position in portfolio $i$ is the one of Lemma~\ref{st:lem:pay} for this portfolio alone. So Theorem~\ref{st:thm:silence}(ii) applies to each $i\in A$. (ii) By Lemma~\ref{st:lem:add} the bill is just covered if $\sum_{i\in A}\psi(v_i)=g\chi/\nu$. Let $G$ run from $0$ to its upper limit. The sum is continuous and tends to $0$ as $G\to0$, so it takes every value between $0$ and its supremum. Each term is at most $3-2\sqrt2$. It reaches this number only where $\mathcal R_i^2=4(\sqrt2-1)$, and it tends to $0$ at the upper end of its own range of $G$, so for unequal $\lambda_i$ the sum stays below $|A|$ times the number. If all $\lambda_i$ in $A$ are equal, all terms reach this number at the same $G$, where $v_i=\sqrt2$, that is $\mathcal R_i^2=4v_i/(2+v_i)=4(\sqrt2-1)<4$. So the supremum is attained. (iii) If the public ignores the flow in every portfolio, no position earns anything, and no bill is worth paying.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:prop:lone}]
+Her plan gives a position from the past of the noise and from the value. Fix one path of the value and insert it into the plan. The result is a plan that uses the noise only. The noise is independent of the value, and both the price and her gain are functionals of the noise and of her position. So the expected utility of the original plan is the mean, over the paths of the value, of the expected utilities of these plans. At least one of them is as good as the mean. If the best plan is unique, it is therefore one that does not use the value. Then the total position is independent of the value.
+\end{proof}
+
+\emph{How far these proofs have been read.} Theorem~\ref{st:thm:silence} has been derived again by a second reader. The form \eqref{st:eq:hump}, Lemma~\ref{st:lem:add}, Theorem~\ref{st:thm:pattern} and Proposition~\ref{st:prop:lone} have been derived again by a second reader too, with a separate program for the numbers, and the lemma and the theorem by a third.
+
+\subsection*{Rent, a few large correctors, and one}
+
+The theorem is about small correctors who trade free of charge. The numbers in this part were computed twice, by two readers with separate programs, and none is proved \numbers.
+
+\emph{Rent.} If trading capacity must be rented, the border is lower. At a rent of $0.01$ for a unit of capacity, in units of $\Sigma/\nu$, it falls from $0.172$ to $0.139$, and at $0.1$ to $0.095$.
+
+\emph{A few persons who count their own effect} can bear more. If each pays for her capacity what it is worth to her at the margin, the border is
+\begin{center}\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+number of correctors & 2 & 3 & 4 & 6 & many small ones, no rent\\ \midrule
+largest $g\chi/\nu$ & 0.232 & 0.203 & 0.193 & 0.183 & 0.172\\ \bottomrule
+\end{tabular}\end{center}
+If capacity costs them nothing it is higher, up to $0.36$ for two and $0.27$ for six, and up to $0.25$ for many small ones, if their capacity is free but limited. The border $0.172$ is for trading without any limit. So a limit on capacity that costs nothing raises the border, and capacity that has to be paid for lowers it. The row cannot be continued to one corrector. With two, each is paid as the orders of the other bring the price round. One alone would have to be paid by her own orders.
+
+\emph{One large corrector whom everybody knows.} Without any truth from outside Proposition~\ref{st:prop:lone} applies. If nobody knows of her, the price does not answer to her orders and she earns nothing. If positions are paid out at the value at a small rate $\nu'$, besides being undone at the rate $\nu$, she may correct, but the price stays far off. At $G\sz\sqrt\Sigma/(\nu+\nu')=1$ her error is $0.63$, $0.90$, $0.96$ and $0.98$ times $\Sigma/\sqrt{\nu\nu'}$ when $\nu'/(\nu+\nu')$ is $0.1$, $0.01$, $0.001$ and $0.0001$. So the error grows without limit as the truth gets rare. With a weak public signal in place of payment she leaves a large error too, at the risk $0.3$ and $1$. Where the signal alone would hold the squared error at $10$, in units of $\Sigma/\nu$, she brings it to between $3.1$ and $3.5$, and where it would hold it at $100$, to between $18$ and $20$. At $\mathcal R=3$ the equations have several solutions, and we have not sorted out which of them are outcomes \openw{one large corrector with a weak signal at high risk}.
+
+\emph{Three further computations} bear on the border. All three were made again by another reader. With many small correctors, rent and a finite speed of trading together leave the limit $\mathcal R=2$ where it is, as far as the computations reach, and lower the largest bearable $g\chi/\nu$, to $0.04$ at a rent of $0.5\,\Sigma/\nu$. For a value that does return to its mean, and positions that are paid at the value, there is no such limit: one linear outcome for every $\mathcal R$, with an error that rises smoothly. The limit belongs to a value that nobody ever shows. And if the public believes that the value never changes, it listens less and less, and at any fixed capacity the squared error grows in proportion to time. The same holds if its price does not answer to the flow at all.
+
+\emph{Without fear of risk.} One can ask whether risk is needed for silence. Take one hidden fact, correctors who do not mind risk and pay a quadratic cost of trading, and no truth from outside. Let each be small, and able to sell at the price without a trace in the flow. Then any cost $c$ per unit and year of holding a position makes silence the only equilibrium in which orders depend on nothing but the fact and the public's belief. An argument in outline, derived twice: let $m$ be what one more unit is worth to its holder, $l$ the log odds that the public gives the truth, and $D$ the size of the fact. Orders are in proportion to $m$, so $l$ moves at a speed in proportion to $m^2$, and, as a function of $l$, $m''+m'=C/m^2-2Dq(1-q)^2$ with $C>0$ in proportion to $c$, and $q$ the public's chance for the truth. Where correction ends, $m$ must fall to zero. But $C/m^2$ then grows so fast that $m$ turns up before it gets there. In words: near the end orders fade, the public learns ever more slowly, and the cost of waiting eats the gain. So nobody buys for the last step, hence not for the one before. Impatience alone is no such reason. If news keeps arriving and there is a discount rate but no holding cost, silence lasts only if the truth from outside comes very rarely. Take a value that swings by 21 per cent a year, a discount rate of 10 per cent a year, and trading so cheap that competition alone would leave an error of 0.12 per cent: less than once in about three million years. If competition alone would leave 5 per cent, less than once in about 1700 years \numbers. So what silences a market is a cost or a fear of holding on, not haste.
+
+\Credit
+That a market can have several lasting states is well known, and also that a passing shock can move it for good \known{\citealp{dowhansangiorgi2021}}. \citet{dowhansangiorgi2021} prove it for the efficiency of prices, with a different cause: there capital is locked in old positions and moves slowly between markets. \citet{cai2019} finds several steady states in a lasting market where people pay for knowledge, one of them with nobody informed, and passing shocks with long effects. \citet{avdis2011} has examples with two equilibria in the buying of information, where the choice is made once before trading. In \citet{melesangiorgi2015} investors who dislike ambiguity bring about a stable state with nobody informed beside one with many. That knowing can be worth more when more people know, if one must sell before the truth is out, is in \citet{chamley2007}, where a market may then have a state in which nobody pays for knowledge. An earlier form is in \citet{frootscharfsteinstein1992}. That knowledge is not used if the truth is too far off is in \citet{dowgorton1994}.
+
+A fixed cost of taking part gives several states, one of them empty, in \citet{pagano1989}, \citet{orosel1998}, \citet{jeannerose2002} and \citet{allengale1994}. \citet{fajgelbaumschaaltaschereau2017} have the same shape for whole economies: low activity tells little, and little knowledge keeps activity low. A number that divides markets with and without a lasting price is of the kind found by \citet{spiegel1998}. There, as with the noise traders of \citet{delong1990}, it appears because holders live for a short time and must sell to others who fear risk as well. With longer lives such a limit recedes \citep{albagli2015}.
+
+What is known of markets that end because the payers leave is told in Sections~\ref{st:sec:close} to~\ref{st:sec:refund}. That a patient lone trader and competing ones reveal their knowledge at different speeds goes back to \citet{kyle1985} and \citet{chauvayanos2008}.
+
+Our market is close to that of \citet{wang1993}, in which informed and uninformed investors trade for ever. If his uninformed do not fear risk, his hidden value does not return to a mean, and the rate of interest goes to zero with the risk aversion of the informed over wealth held fixed, it becomes the one of this section, with his dividends as the signal from outside. The limit $\mathcal R=2$ and lasting silence need in addition that this signal vanishes. This has been derived twice from his equations and checked with two separate programs, but it is not a full proof of convergence. The number of his informed is given, and he solves the market by computation. He notes that what a price tells can change abruptly when nobody is informed any more, and that he has a variant in which prices then tell nothing \citep[pp.~275--276]{wang1993}. That is close to our silence. The examples of \citet{avdis2011} are in this market, among others: people buy information before trading begins, and more than one number of buyers can be consistent.
+
+What we add is the exact pay of a corrector who fears risk and lives off the attention of the public, the border $3-2\sqrt2$, the two errors below it, the limit $(\sqrt2-1)/2$ for a signal from outside, and the pattern in which the whole is silent and the parts are not \ours{Theorems~\ref{st:thm:silence} and~\ref{st:thm:pattern}, Proposition~\ref{st:prop:lone}}. We are not aware of these in print. We have read \citet{wang1993} in full, \citet{albagli2015} in part in a version of 2012, \citet{dowhansangiorgi2021}, \citet{frootscharfsteinstein1992}, \citet{jeannerose2002} and \citet{spiegel1998} in part, of \citet{cai2019} the abstract and the section on several steady states, of \citet{chamley2007} the abstract and the introduction, \citet{avdis2011} in part in a working paper, \citet{melesangiorgi2015} in part in a discussion paper of 2009, \citet{biaisfoucaultmoinas2015} in part in a working paper, of \citet{kyleouyangwei2011} the introduction, and \citet{pagano1989}, \citet{orosel1998}, \citet{fajgelbaumschaaltaschereau2017} and \citet{allengale1994} in summaries only.
+
+\Meaning
+\emph{It means} that a price can be left wrong although many people know that it is wrong and each of them could trade free of charge. Nobody forbids them to trade and nobody lacks the means. What is missing is the others. For one asset the number that decides is made of three things: how much a person fears risk, what it costs her to be there, and how long a mistaken trade lives. The size of the news and that of the mistakes make the error larger, but they do not move the border. For many assets the border is higher, and there the mistakes do count: how unequal they are decides whether the whole is corrected together with the parts.
+
+It also means that the state of a market need not follow from its conditions. If joining and leaving follow the pay, and the public listens whenever an outcome with correction exists, then the outcome with the small error and silence both last, and the one between them is a tipping point. Under these two assumptions it matters how many correctors were there before. The theorem itself does not say which state holds, because how fast correctors come and go is not in the model. Nor does a corrector in the good state do harm by leaving: there one fewer raises the pay of the rest. Only when they have become few, beyond $v=\sqrt2$, does each one who leaves make it less worth while for the next.
+
+What would help is truth from outside. A signal of the rate $d>g\chi$ ends silence for certain, because then the first person who comes earns her bill. If $g\chi\ge d$ silence can last, and below $d/\nu=0.21$ there are bills at which it lasts beside an outcome with correction.
+
+\emph{What kind of asset is never shown the value?} None is exactly so, and the two sections are two ends. A bond that is redeemed next year belongs to Section~\ref{st:sec:risk}. A thing that pays nothing and is never redeemed belongs here. A share lies between them: it pays dividends, but those of the years for which a corrector can wait may tell little of its value. The less of the value is paid out in that time, the nearer the share is to this section. For the case between the two we have only the computation above for one large corrector, with its small rate $\nu'$.
+
+\emph{It does not mean} that any real market is silent, or near the border. The bill and the life of a mistaken trade have not been measured for this purpose. One observation comes near. When brokers merged and thinly followed shares lost an analyst, forecasts were still more biased three years later \citep{hongkacperczyk2010}, and later work on analysts who leave finds a lasting loss in how accurate prices are where few follow a share. But those analysts were not replaced, so this shows no memory of a state. It shows only that nobody came. Nor does silence mean that the price stands still in reality. The public hears many things that are not orders, and its doubt grows as long as it hears nothing. So silence may become easier to break the longer it lasts. We have not studied this.
+
+\emph{Its conditions} are those of Section~\ref{st:sec:risk}, and that the value is never paid to the holder. For several assets each corrector knows all values and pays one bill. The absence of an outcome above the border is proved for steady linear outcomes with small correctors only. Correctors who act together, or a few large ones, can bear more, and an outcome that is not steady or not linear is not excluded \openw{other outcomes above the border}.

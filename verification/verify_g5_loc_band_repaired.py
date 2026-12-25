@@ -961,6 +961,8 @@ def main():
             })
         all_ok = (n_pass == n_boxes)
         band_status = "CERTIFIED_PASS" if all_ok else "NOT_CERTIFIED_AS_SHIPPED"
+        if not all_ok and not require_all_pass:
+            band_status = "NOT CERTIFIED, and no claim rests on this band"
         print(f"  [{name}] {band_status} | {n_pass}/{n_boxes} contiguous rational boxes PASS | worst dUB/eps.hi = {nstr_ceil(worst_dUB_pe_hi, 12)}")
         return {
             "band_lo_rat": f"{q_lo.numerator}/{q_lo.denominator}",
@@ -1099,8 +1101,12 @@ def main():
         "elapsed_s": elapsed,
     }
     print(
-        f"  Summary: Regime II = {band_r2['status']} ({band_r2['n_boxes_pass']}/{band_r2['n_boxes']} boxes < 0, unconditional) | "
-        f"Regime I = {band_r1['status']} ({band_r1['n_boxes_pass']}/{band_r1['n_boxes']} boxes < 0)"
+        f"  Summary: band [1.5e-13, 2.5e-13], the band of Certificate 8.23: {band_r2['status']} "
+        f"({band_r2['n_boxes_pass']}/{band_r2['n_boxes']} boxes < 0, unconditional).\n"
+        f"  Band [0.8e-11, 1.2e-11] ('Regime I' of earlier editions): "
+        + ("certified" if band_r1['all_boxes_pass'] else "not certified")
+        + f" ({band_r1['n_boxes_pass']}/{band_r1['n_boxes']} boxes < 0). The book claims nothing on this band "
+        f"(notes on Certificate 8.23), so this line is not a failed check."
     )
     if args.json_out and not args.no_write:
         with open(args.json_out, "w", encoding="utf-8") as fh:

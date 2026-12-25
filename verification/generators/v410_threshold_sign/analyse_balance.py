@@ -1,4 +1,5 @@
-"""(1) Exact sign criterion evaluated on the stored paths of the earlier filter runs (path given as argv[1]) and on
+"""(1) Exact sign criterion evaluated on the stored paths of the earlier filter runs (path given as argv[1];
+default ../v400_fc_bifurcation/runs_confirm.json, which gives the saved output) and on
 runs_large_a.json.  (2) shape constant j.  (3) reflection closure against F_c(k/3).  All floating point."""
 import json, sys, math
 import numpy as np
@@ -21,7 +22,9 @@ def balance(rs):
     d = jk[:, 3] - jk[:, 2]; ser = lambda x: math.sqrt((n - 1) / n * ((x - x.mean()) ** 2).sum())
     return full, ser(jk[:, 2]), ser(jk[:, 3]), ser(d)
 print('lambda    a      Le     V     gain 2a(Le^2/3-V) (se)   loss Var c (se)   loss/gain   Pi-F_c sign predicted for Le=Lc')
-runs = json.load(open(sys.argv[1]))
+import os
+runs = json.load(open(sys.argv[1] if len(sys.argv) > 1 else
+                       os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'v400_fc_bifurcation', 'runs_confirm.json')))
 groups = {}
 for r in runs:
     if r['kind'] == 'confirm': groups.setdefault(r['a'], []).append(r)

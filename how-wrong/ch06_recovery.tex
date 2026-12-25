@@ -1,0 +1,135 @@
+\section{Recovery: what a wrong price needs}\label{sec:recovery}
+
+\subsection{Four conditions, or a push that runs dry}\label{sec:conditions}
+
+Turn the blocks around, and one gets a list of what has to be there for a wrong price to be put right.
+\begin{center}\small
+\begin{tabular}{@{}L{9.2cm}L{4.6cm}@{}}\toprule
+What is needed & Which block it lifts \\ \midrule
+(a) somebody who knows & \emph{know} \\
+(b) with the means to act & \emph{can} \\
+(c) and a gain that exceeds the cost and the risk & \emph{gain}, \emph{hold out}, \emph{compare} \\
+(d) and a way to be paid: a day on which the value is paid out, a right to exchange the thing for its value, or other people who come to the same view & \emph{gain}, \emph{hold out}, \emph{compare} \\
+\bottomrule\end{tabular}
+\end{center}
+Or else the push itself runs dry: the mistaken buyers change their minds, run out of money, or stop coming. Then a price can come back without anybody having corrected it.
+
+One should not count on this to be quick. Losers do not simply stop. In Taiwan 74 per cent of all trading within the day came from people with a history of losses \known{\citealp{barber2020}}. Nor do they soon run out of money. In a calibrated model somebody who overrates the reward for risk by half needs almost 400 years to lose half of their share of all wealth, and somebody who takes it for twice what it is about 100 \known{\citealp{yan2008}, working paper version}. That is for steady believers who spread their money, and the life of an error need not be the life of a fortune. The larger the mistake, the sooner it is paid for.
+
+\emph{This list puts cases in order. It is not a theorem.} We have not proved that the four are enough, nor that each is necessary in every market.
+
+\subsection{Palm, week by week}\label{sec:palm}
+
+The case from the first page can be followed almost day by day, and it teaches caution. Figure~\ref{fig:palm} shows what was left of 3Com after its Palm shares had been taken off.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=14.2cm,height=7.6cm,xmin=-3,xmax=152,ymin=-70,ymax=24,
+ xlabel={2000},ylabel={dollars per share of 3Com},axis lines=left,axis line style={black!60},
+ xtick={0,30,60,91,121,152},xticklabels={2 March,1 April,1 May,1 June,1 July,1 Aug.},
+ ytick={-60,-40,-20,0,20},ymajorgrids,grid style={black!10},tick label style={font=\small},label style={font=\small},clip=false]
+\addplot[black!70,thin,forget plot] coordinates {(-3,0)(150,0)};
+\foreach \x in {14,18,67,147}{\edef\t{\noexpand\draw[densely dashed,black!45] (axis cs:\x,-70)--(axis cs:\x,17);}\t}
+\addplot[blue!60!black,thick,mark=o,mark size=2pt,mark options={fill=white}] coordinates {(0,-63)(1,-39)(4,-27)(7,-38)(12,-33)(13,-24)(15,-16)(18,-16)(19,-10)(21,-19)(35,-15)(36,-10)(50,-6)(61,-1)(64,-4)(67,-5)(68,4)(113,10)(134,6)(146,13.4)};
+\addplot[blue!60!black,only marks,mark=*,mark size=2.2pt] coordinates {(0,-63)(146,13.4)};
+\node[font=\footnotesize,anchor=south] at (axis cs:13,17) {1};
+\node[font=\footnotesize,anchor=south] at (axis cs:19,17) {2};
+\node[font=\footnotesize,anchor=south] at (axis cs:67,17) {3};
+\node[font=\footnotesize,anchor=south] at (axis cs:147,17) {4};
+\node[font=\footnotesize,anchor=west,align=left] at (axis cs:71,-33) {Palm shares sold short, as a share\\ of those traded: 19\,\% mid-March,\\ 45\,\% mid-April, about 65\,\% mid-May,\\ 148\,\% mid-July};
+\end{axis}
+\end{tikzpicture}
+\caption{The price of 3Com less the Palm shares in it. Dashed lines: 1, trade in options on Palm begins (16 March); 2, the firm promises the shares by September and not by December (20 March); 3, the day is fixed for 27 July and the tax ruling is announced (8 May); 4, the shares are handed out. Filled marks are printed numbers. Open marks are our readings by eye from Figures 3 and 5 of \citet{lamontthaler2003}, about right to a few dollars; the lines between them only guide the eye. Shares sold short from the same source.}\label{fig:palm}
+\end{figure}
+
+It is tempting to tell this as a story of the promised day. The facts do not support that. The rest of 3Com began at $-63$ dollars, and it had risen by about 58 dollars \emph{before} 8 May, when the day was fixed. That day's news moved it from about $-5$ to about $+4$ dollars.
+
+The 63 dollars are only the distance to \emph{zero}, and zero was not the right price. The rest of 3Com held more than ten dollars a share in cash and securities. So the gap was at least 73 dollars on the first day, some 15 of it were left before 8 May, and at $+4$ dollars the rest still stood at less than half of its cash. By Section~\ref{sec:words} that is still absurd. What we call the last step below is the step to a positive number and not to a right price.
+
+It is equally tempting to tell it as a story of borrowed shares. More and more Palm shares were lent and sold short while the gap closed, and \citet{lamontthaler2003} read it so. But two things that grow together do not prove that one caused the other. And about 24 of the 58 dollars went on the second day alone, two weeks before options could be traded and before the first count of shares sold short. That count, on 15 March, was already 19 per cent of the traded shares, so borrowing began early, but nobody can say how much of it there was on the second day. Another 17 or so went between 14 and 17 March, around the start of trading in options on the 16th. That fits the view that a new way of betting against Palm helped. But about half of it came the day before, and options may start when interest is already high.
+
+So what closed most of the gap is \emph{open} \open. The start of options stands beside the other candidates. Four things can be said:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item The high fee explains why a gap could stay (Section~\ref{sec:can}). That is a different claim from what made it go.
+\item The day was first moved on 20 March, from December to September at the latest. This promise is one of the candidates too: it may have helped from then on. But by our reading of the chart some 47 of the 58 dollars had gone before. The rest of 3Com rose by about 6 dollars on the next day and had lost them again two days later.
+\item Fixing the day did close the last step, or came together with it. The tax ruling and a plan to buy back shares were announced at the same time.
+\item That last step was not the work of cheaper borrowing. After 9 May the fee went \emph{up} in the loans of one large lender, from about 25 to about 50 per cent a year, and the fee inferred from options stayed about the same, 41 and then 44 \known{\citealp{cherkes2024}, working paper}.
+\end{itemize}
+It remains possible that the push simply ran dry, and that the buyers of the first days had had enough. Nobody has shown it.
+
+\subsection{Being paid the value}\label{sec:paid}
+
+What does somebody earn who trades against a wrong price? The gap at which she got in, less the gap at which she gets out, and whatever she gains or loses by holding in the meantime: what the thing pays out, the change in the value itself, and interest. That is only bookkeeping, true on every path \ours{Appendix, Proposition E.1}. The change in the value is luck if nobody can foresee it. Somebody who buys at 90 what is worth 100, and sells at 80 when it is worth 80, has closed the gap and lost 10. If holding at the right price is a fair game, this part is zero on average. Then there are, on average, two ways to be paid for a gap, and only two.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{The value is paid.} There is a day on which it is handed out, or a right to demand it, or the holding pays out piece by piece what the value loses while it is held.
+\item \emph{The price comes round.} Others arrive at the same view, and she can sell at a price that is right by then. Nobody has paid her the value. The next buyer has.
+\end{itemize}
+The first way does not depend on what others think. The second does, and Section~\ref{sec:noday} is about it.
+
+What if neither happens? Then time may work against her. Suppose that the value itself fades (drifts back to its usual level, so that what she knew stops being true), and that nothing is paid while it does. What can be earned in all is then bounded, however long one holds on, and the gain per year falls to zero \ours{Appendix, Corollary E.2 and Proposition E.3}. This statement is about averages and leaves out risk and forced sales. The bound holds for orders that the public cannot forecast, with a steady gain, no interest, and a position that is counted at its true value at the end. And it is about what a corrector \emph{earns}. It does not say that a price without a day of payment never recovers.
+
+What do cases say? The table lists those that we have collected.
+
+\begin{longtable}{@{}L{4.6cm}L{5.7cm}L{4.0cm}@{}}\toprule
+What changed & What happened to the gap & Source \\ \midrule\endhead
+\multicolumn{3}{@{}l}{\emph{The value is paid, or can be demanded}}\\[2pt]
+Receipts for shares of Huatai in London become exchangeable for the shares in Shanghai, October 2019 & At issue in June the receipt was 25 per cent below the Shanghai share. On the first day of exchange the share was 8.1 per cent above the receipt. When exchanged shares could be sold, one trading day later, the gap fell close to zero and stayed there & \citealp{fengwuyuan2026}, working paper \\[2pt]
+A Bitcoin trust becomes a fund that redeems its shares, January 2024 & The discount had been up to 49 per cent (the largest of 2015 to 2023). It was 8 per cent two weeks before the change and 0.02 per cent five weeks after it & \citealp{grayscale2024} \\[2pt]
+The day for Palm is fixed, 8 May 2000, with a favourable tax ruling & The last step, from about $-5$ to about $+4$ dollars. About 58 dollars, of a gap of at least 73, had closed before & \citealp{lamontthaler2003}; \citealp{cherkes2024} \\[2pt]
+Six pairs of twins announce that they will become one share, 1996 to 2000 & The two prices move 4.6 per cent towards each other on the day, on average; two pairs were still 6 per cent apart the day after. At Dexia the gap went from $-9.2$ to $-0.1$ per cent & \citealp{bedi2003}; \citealp{dejong2009} \\[4pt]
+\multicolumn{3}{@{}l}{\emph{New people may trade, but nobody is paid the value}}\\[2pt]
+B shares opened to people in China, 2001 & The discount of B shares went from 72 to 43 per cent; just after the opening A shares were still about 80 per cent dearer & \citealp{chanmenkveldyang2008}; \citealp{mei2009} \\[2pt]
+Shanghai and Hong Kong linked for buyers, 2014. Many Chinese firms have shares in both markets, and those at home were about half as dear again early that year & Disputed even in sign. The average premium fell from about 50 to about 25 per cent between the announcement and the start, and was above 100 a year later (read by eye from a chart). One study finds that the link lowered the premium, by about 37 points in its main estimate. Against firms outside the link it finds 19 to 33 points, and most of these estimates become uncertain once each firm is allowed its own level. Another study finds a rise of 18 points, without any firms outside the link to compare with & \citealp{fengwuyuan2026}; \citealp{tangliu2026}, both working papers \\[2pt]
+Activists attack closed-end funds & Among those that stay closed, a discount of 16 to 19 per cent remains, against 18 to 21 before & \citealp{bradley2010} \\[4pt]
+\multicolumn{3}{@{}l}{\emph{The day of payment is known all along, and the gap stays}}\\[2pt]
+American government bonds and a package that pays exactly the same, 2004 to 2009 & Up to 20 dollars and more on 100, for years (Section~\ref{sec:low}) & \citealp{fleckenstein2014} \\
+\bottomrule\end{longtable}
+
+At Huatai and at the Bitcoin trust the remaining gap closed around a right to be paid the value, and in the twin mergers a good part of it went on the day the right was announced. Where only new people were let in, a part closed at most. But the last row and Palm warn against making a law of it. A day of payment is not enough when nobody can wait for it or nobody can act.
+
+These are also cases whose outcomes we knew when we listed them, and so they are no test. Two more objections are fair. Cases with a day of payment are cases with a visible value, and visible errors may behave in their own way. And unification or conversion may have been chosen at a time when the gap was easy to close.
+
+Still, there is a mechanism. With a day, formula~\eqref{eq:hold} gives a limit that shrinks to zero as the day comes near. The corrector no longer depends on what others think. The risk that the gap will widen ends with the day. The value itself has become the thing to compare with. One right thus works on three blocks at once: \emph{gain}, \emph{hold out} and \emph{compare}. It does nothing for \emph{can}.
+
+\subsection{Why nobody can name the day of the fall}\label{sec:day}
+
+It is natural to ask \emph{when} an absurd price will fall. There is a reason why a public answer would undo itself, as long as holders are free to sell. If all knew that the price would fall on Tuesday, they would sell on Monday, and it would fall on Monday. A day that everybody can foresee is traded on before it comes. At Huatai and the Bitcoin trust most of the closing did come before the day.
+
+The argument needs people who hold the thing, or can borrow it, and who believe the date. Where correctors are shut out it fails. The Chinese warrants had a known last day, on which most were almost sure to be worth nothing. Still they were bought, and some of them changed hands for more than they could ever pay (Section~\ref{sec:uncheck}).
+
+One can also know that a price is too high and still ride it. \citet{abreubrunnermeier2003} describe people who learn one after another that a price is too high. Each knows, but does not know how many others know. No one can bring it down alone. So each waits for the rest, and the price goes on rising for a time even though enough people know. Then a small piece of news, unimportant in itself, can bring them together \known{same}. This would explain two things that otherwise look odd: why nothing seems to happen before the fall, and why the news of that day seems too small to be the reason.
+
+\subsection{Recovery without a day}\label{sec:noday}
+
+Many prices have no day of payment and yet do not wander off without limit. The gap of the Royal Dutch and Shell twins stayed between $-36$ and $+20$ per cent for 22 years. A gap that wandered freely by even 15 per cent a year would typically be 70 per cent away after that time (our arithmetic; the 15 is an assumption). Something pulled. What?
+
+Some pulls that need no day are known.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \emph{Payouts.} Dividends are payments of the value, only slow ones. Closed-end funds that pay out more trade closer to their value \known{\citealp{pontiff1996}, abstract}. For a contract that never ends, a regular payment in proportion to the gap can even hold the price exactly \known{\citealp{ackerer2024}, by its summary}. A flow can do the work of a date.
+\item \emph{Somebody with power over the thing.} Activists force a fund to open or to pay out. The firm itself sells new shares when they are dear and buys them back when they are cheap, though it stops early (Section~\ref{sec:can}).
+\item \emph{News with a date.} The returns that known rules earn in single shares are half as large again on days with firm news, and six times as large on days when earnings are announced \known{\citealp{engelberg2018}, by its summary}. On such days a part of the truth is shown, although nobody is paid it.
+\end{itemize}
+For the twins these seem too weak. Dividends were paid, but over decades. Three more candidates are left, and we cannot tell them apart from published facts \open:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item correctors who hold one thing against another, and are paid when others do the same;
+\item the push running dry, with nobody correcting anything: if the wave of demand ebbs, the gap closes by itself;
+\item habit: a return to the \emph{usual} gap and not to the value, as with the closed-end funds that go back to a discount of 5 per cent.
+\end{itemize}
+In the last two the price answers to the passing of demand or to its own past, and in the first to the value only as far as enough correctors are there. So one should not expect a price without any payment, any like, and any end of the push to be right just because much time has passed.
+
+And some things pay nothing at all and still keep a price. Theory says that this is possible, that such a price can be almost anything, and that it can move without any news \known{\citealp{biais2023}, for its idea}. It does not say which of these things will last \open.
+
+The first of the three is the second way of being paid in Section~\ref{sec:paid}, and in one case we can prove that it works. If the value lasts and does not fade, and the price is always the best estimate that the flow of orders allows (so that the error is a hidden one), a corrector needs no payment on the way. She can close at the market price and over a long time loses little compared with what she has gained, because the market has come round to her view in the meantime \ours{Appendix E, last part; before the effect that her closing sale has on the price}. This is the case of `other people who come to the same view'. It takes a public that learns from the orders, and that is what fails when the price is the teacher (Section~\ref{sec:teacher}).
+
+\subsection{What would help}\label{sec:help}
+
+Some practical readings follow. They are advice, not results.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item A right to exchange or redeem has a good record in the cases above. We would try it before hiring another analyst.
+\item To open a gate halfway may do little, because other blocks remain. Before a reform one should list them all.
+\item More public information is not always better. It helps when it reaches those who set the price, and it can hurt when it takes away the pay of the one who would have found out the rest (Section~\ref{sec:parts}).
+\item To print the value next to the price does little by itself. In America the sellers of certain complicated notes have had to state their own estimate of the value since 2013. The overcharge went from 6.4 to 6.0 per cent, which cannot be told from no change \known{\citealp{vokata2021}}. People who can see a wrong price must also be able to do something with it.
+\item To make correcting cheaper is not always safe. Where those who pay for it may leave, it can empty the market (Section~\ref{sec:stops}).
+\item To pay a trader for accuracy is possible in theory, and a fitting payment then has the wanted error as one outcome. With large payments there are other outcomes with larger errors, in which the price \emph{falls} when she buys \ours{New results, Theorems N5.10 and N6.2}. To refund a part of her cost of trading, in proportion to the square of her order, does not have this flaw, but the sponsor must then see her orders \ours{New results, Theorem N6.5}.
+\item Where correction has stopped because the value is never shown, a single small corrector of this one thing will not start it again. Being there must be cheap enough, several must come together, and the public must begin to listen to the orders. Or enough of the truth must be shown from outside. Where it has stopped because those who pay for it have left, more correctors are no help: correcting must become dearer again or, if capacity is fixed and not too large, enough payers must come back together (Section~\ref{sec:stops}).
+\end{itemize}

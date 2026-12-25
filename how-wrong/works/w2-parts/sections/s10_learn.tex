@@ -1,0 +1,45 @@
+\section{Knowing and being able must meet}\label{pa:sec:learn}
+
+Knowledge can be scattered in another way. So far each trader knew something and had the means to trade on it. Now let one person know a great deal and hardly be able to trade, and let another trade at will and hardly know. Neither knowledge nor capacity is scarce in this market. The price is poor all the same. This section quotes what is proved about such cases in \Found, without proofs, and then says what has been seen in laboratories (Section~\ref{pa:sec:lab}).
+
+\subsection*{The narrowest passage}
+
+News reaches the price over a chain: somebody learns it, perhaps tells somebody else, and somebody trades on it. Each step lets through only so much. Learning is limited by data and time, and trading by capacity, since small orders drown in the noise.
+
+Draw a line anywhere between the news and the public, so that some people stand on the side of the news and the rest on the side of the public. Count the information that crosses the line per unit of time. Then the information that the price needs to stay within an error $V$ is at most what crosses, for every such line. So the narrowest passage sets a floor to the error. This holds for any news, any number of people and any way of learning and trading, also if learning reacts to the price. It needs two conditions: private coins that say nothing about the news, and nobody who foresees it (\Found, New results, Theorem~N25.1). To measure a passage by the strength of the signal against the noise, as in the example below, one needs a third: the noises are independent of each other and, all taken together, of the news, the coins and what the public knows at the start, all taken together.
+
+\emph{An example.} Let the value be a random walk with news $\Sigma$. By Lemma~\ref{pa:lem:rate} an error $V$ needs information at the rate $\Sigma/(2V)$. The expert learns at the rate $8$ and trades at the rate $1$, in some unit. The trader learns at the rate $1$ and trades at the rate $8$. They do not talk to each other. Nine units are learned and nine could be traded. But draw the line so that the expert and the news are on one side, and the trader and the public on the other. At most $1$ crosses it through the expert's orders and at most $1$ from the news to the trader. So the price gets no more than $2$, and its error is at least four and a half times as large as $9$ would allow. If the two could talk, the line that counts would lie elsewhere, and $9$ would be the bound.
+
+\subsection*{Two rates}
+
+If correctors must first learn and then trade, each of the two has a rate, $r_K$ for what they learn about the value and $r_T$ for what their orders can carry. For a value with news $\Sigma$ and the rate of return $a$ put $v(r)=\Sigma/(2(a+r))$, the least error that information at the rate $r$ allows. Then for all ways of learning and trading
+\[
+ V\ \ge\ v\bigl(\min\{r_K,r_T\}\bigr)
+\]
+(\Found, Core, Theorem~CC.49). The slower rate counts, and more of the faster one does not help beyond it. With many independent assets whose values return to a mean one can come as near to this bound as one likes, by learning and trading in blocks. For a single asset, and data that come in a steady stream, the loss is larger: there the shares of the variance that learning and trading can each explain are multiplied (Corollary~CC.50 there). The statement is for normal values and needs private coins and a start of the public that are, together, independent of all that is learned, the value included, and of the noise, taken together.
+
+\subsection*{Many who learn for themselves}
+
+Let several traders each watch the value through noise of their own. This is a third kind of division: nobody holds a separate part, but each holds a different blurred picture of the whole. Here division need not cost accuracy. There is a rule of trading under which the price is as good, for the same total of all orders, as if all had put their data together, although no trader sees the data of another. Each has to correct for the weight of her own data, and must trade more than if they shared (\Found, New results, Theorem~N17.7). The rule is one that they would have to agree on. It is not shown that it is best for each of them.
+
+This does not say what the rule costs. The noise in the pictures cancels in the total order, but not in the order of each trader, who must pay for it. With equal pictures of a given joint quality this part of the bill grows with the number of traders. If very many traders with such records must also cover a rent, agreeing on a linear rule that is constant in time gains almost nothing, and no linear rule makes the error fall any faster with the rent (Section~\ref{pa:sec:announced}). The two findings do not clash: the first is about the total order, the second about the bills.
+
+So it matters how knowledge is divided. Blurred pictures of one thing can be laid on top of each other in the flow. Separate parts can be brought together too, but only at a higher bill: by Theorem~\ref{pa:thm:low} the capacities of people who know different parts do not add up.
+
+\subsection*{What was known}
+
+That a network carries no more than its narrowest passage is a standard principle of the theory of information \citep{coverelgamal1979}, and so is the use of uncoded signals by separate observers of one source \citep{gastpar2008}. What is ours is the form for a market.
+
+How fast traders learn from prices what the others know was asked by \citet{vives1993}. If each has a noisy signal of one fixed value and no market maker stands between them, the mean squared error of the public falls only like one over the third root of time. With competing market makers who set the price as the best forecast it falls like one over time \citep{vives1995b,vives2008}. We have read the model and the results of the first article, and the author's notes to the book.
+
+A different limit comes from the standards of those who trade. If small arbitrageurs may trade on a signal only after it has passed a statistical test, free entry leaves a fixed stock of unused information however cheap entry becomes. This is shown by \citet{bonacorsi2026}, in a recent paper that has not been refereed and that we have read in part.
+
+\subsection{What has been seen in laboratories}\label{pa:sec:lab}
+
+We know of no measurement of divided knowledge in a real market. In the laboratory one can hand out the parts.
+
+\citet{pagesiemroth2021} bring together a large number of market experiments in which the information of each trader is known. They find that public information is almost completely in the prices, and that less than half of the private information is.
+
+\citet{corgnet2020} repeated a famous experiment in which prices had seemed to gather what the traders knew in parts. The result could not be found again in its old form. When the market was arranged like a prediction market, with claims on each outcome traded side by side, the prices did gather it.
+
+\emph{What this does and does not show.} Both findings fit a world in which nobody can be sure that the parts come together, and in which it matters how a market is built. Neither tests our law. In these experiments there is no rent that could be varied, the traders are few, the information is given once, and nobody measured the lead of single traders beside the error of the price. A test would have to compare markets with the same rent and different numbers of parts. The law says that the lead of each trader stays the same and the error grows.

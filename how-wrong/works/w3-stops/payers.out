@@ -1,0 +1,78 @@
+== s2: loss per share, per cent of the price; Sigma=900 per year, a=1/2, orders gathered over a day of 1/250 year
+error (per cent) 30 loss per share 0
+error (per cent) 25.98 loss per share 1.189
+error (per cent) 18 loss per share 1.902
+error (per cent) 6 loss per share 2.33
+error (per cent) 0 loss per share 2.378
+one standard deviation of a day of news 1.897 factor 1.253
+== s2: loss per unit of volume at the error 2k, value of variance 1 (three kinds of news)
+k 0.1 diffusing 1.265 two states 0.8053 smooth b=2 0.833 smooth b=1 0.5891
+k 0.01 diffusing 1.4 two states 0.3614 smooth b=2 0.5162 smooth b=1 0.365
+k 0.001 diffusing 1.413 two states 0.1359 smooth b=2 0.2635 smooth b=1 0.1863
+check smooth 0.108 0.108
+== s3: linear demand, L in units of sqrt(Sigma); capacity in units of D(0) sqrt(Sigma)/V0
+L 0.8 z_c 0.5 formula 0.5 capacity 0.25 volume 0.375 error 0.75 per cent 25.98 V_L 0.36 18
+capacity 0.05 error per cent 29.96 volume 0.9332 loss/sqrtSigma 0.05343
+capacity 0.1 error per cent 29.8 volume 0.8559 loss/sqrtSigma 0.1153
+capacity 0.15 error per cent 29.46 volume 0.7631 loss/sqrtSigma 0.1895
+capacity 0.2 error per cent 28.75 volume 0.6429 loss/sqrtSigma 0.2857
+capacity 0.24 error per cent 27.38 volume 0.4891 loss/sqrtSigma 0.4087
+capacity 0.25 error per cent 25.98 volume 0.375 loss/sqrtSigma 0.5
+no reaction: error at the capacity 0.25 29.15
+independent payers: least w sqrt(N)/(q l) 2.598
+== s4: V0=1
+V_c 0.75 25.98 geometric mean 0.6 23.24
+2k 0.81 per cent 27 loss 0.4359 volume 0.4551
+2k 0.64 per cent 24 loss 0.6 volume 0.25
+2k 0.49 per cent 21 loss 0.7141 volume 0.1073
+2k 0.368 per cent 18.2 loss 0.795 volume 0.006305
+2k 0.36 per cent 18 loss 0.8 volume 0
+== s5: last corrector, Sigma=V0=D(0)=1, L=.8, chi=.02
+P>=chi on k from ['0.0360', '0.3597']
+border k 0.03602 2k 0.07204 error 0.4161 19.35 volume 0.04482 income 0.02 income at D(0) 0.4462
+k 0.03602 V1 0.4161 chance 1 mean error 0.4161 foreseeing: error, income, volume 0.8516 0.1416 0.5185
+k 0.03 V1 0.3915 chance 0.9823 mean error 0.4022 foreseeing: error, income, volume 0.8503 0.1467 0.5164
+k 0.01 V1 0.2714 chance 0.9071 mean error 0.3391 foreseeing: error, income, volume 0.8454 0.1692 0.5085
+k 0.001 V1 0.126 chance 0.8348 mean error 0.2704 foreseeing: error, income, volume 0.8415 0.1902 0.5024
+== s5: capacity at which N correctors close, linear demand
+L 0.95 N 1 capacity 1.312 error 0.1895 volume 0.05233
+L 0.95 N 2 capacity 0.4649 error 0.3936 volume 0.1803
+L 0.95 N 3 capacity 0.418 error 0.428 volume 0.2039
+L 0.95 N 10 capacity 0.3754 error 0.4638 volume 0.2292
+L 0.95 N many capacity 0.362 error 0.4759 volume 0.238
+L 0.8 N 1 capacity 0.3682 error 0.6101 volume 0.2195
+L 0.8 N 2 capacity 0.2839 error 0.7083 volume 0.3248
+L 0.8 N 3 capacity 0.2701 error 0.7254 volume 0.345
+L 0.8 N 10 capacity 0.2553 error 0.7436 volume 0.3671
+L 0.8 N many capacity 0.25 error 0.75 volume 0.375
+L 0.5 N 1 capacity 0.1452 error 0.9168 volume 0.4232
+L 0.5 N 2 capacity 0.1389 error 0.9234 volume 0.4465
+L 0.5 N 3 capacity 0.1372 error 0.9252 volume 0.4529
+L 0.5 N 10 capacity 0.1349 error 0.9273 volume 0.4609
+L 0.5 N many capacity 0.134 error 0.9282 volume 0.4641
+== s5: rented, errors V_N/2k
+k 0.18 ['0.7114', '0.5432', '0.4752', '0.3901'] V1 0.7114 2k 0.36
+k 0.1 ['0.5848', '0.3509', '0.2845', '0.2197'] V1 0.5848 2k 0.2
+k 0.05 ['0.4642', '0.1965', '0.1491', '0.1107'] V1 0.4642 2k 0.1
+k 0.01 ['0.2714', '0.0437', '0.03096', '0.02225'] V1 0.2714 2k 0.02
+k 0.001 ['0.126', '0.004487', '0.003122', '0.002228'] V1 0.126 2k 0.002
+constant elasticity .5: (1-e)^(-2/3) 1.587
+== s6: V0=1, Sigma=1 (a=1/2)
+L 0.9 k 0.05 2k 0.1 9.487 V_P 0.1099 9.945 V_R 0.1101 9.955 V_L 0.19 ratio 1.002 limit 1.012
+L 0.9 k 0.01 2k 0.02 4.243 V_P 0.0241 4.657 V_R 0.02432 4.679 V_L 0.19 ratio 1.009 limit 1.012
+L 0.9 k 0.001 2k 0.002 1.342 V_P 0.002463 1.489 V_R 0.002493 1.498 V_L 0.19 ratio 1.012 limit 1.012
+L 0.9 k 1e-06 2k 2e-06 0.04243 V_P 2.469e-06 0.04714 V_R 2.5e-06 0.04743 V_L 0.19 ratio 1.012 limit 1.012
+L 0.8 k 0.05 2k 0.1 9.487 V_P 0.1351 11.03 V_R 0.1382 11.15 V_L 0.36 ratio 1.023 limit 1.067
+L 0.8 k 0.01 2k 0.02 4.243 V_P 0.0303 5.222 V_R 0.03194 5.362 V_L 0.36 ratio 1.054 limit 1.067
+L 0.8 k 0.001 2k 0.002 1.342 V_P 0.003115 1.674 V_R 0.003319 1.728 V_L 0.36 ratio 1.065 limit 1.067
+L 0.8 k 1e-06 2k 2e-06 0.04243 V_P 3.125e-06 0.05303 V_R 3.333e-06 0.05477 V_L 0.36 ratio 1.067 limit 1.067
+L 0.6 k 0.05 2k 0.1 9.487 V_P 0.2174 13.99 V_R 0.2558 15.17 V_L 0.64 ratio 1.176 limit 1.8
+L 0.6 k 0.01 2k 0.02 4.243 V_P 0.05263 6.882 V_R 0.07972 8.47 V_L 0.64 ratio 1.515 limit 1.8
+L 0.6 k 0.001 2k 0.002 1.342 V_P 0.005525 2.23 V_R 0.009715 2.957 V_L 0.64 ratio 1.758 limit 1.8
+L 0.6 k 1e-06 2k 2e-06 0.04243 V_P 5.556e-06 0.07071 V_R 1e-05 0.09487 V_L 0.64 ratio 1.8 limit 1.8
+L 0.55 k 0.05 2k 0.1 9.487 V_P 0.2484 14.95 V_R 0.3092 16.68 V_L 0.6975 ratio 1.244 limit 3.025
+L 0.55 k 0.01 2k 0.02 4.243 V_P 0.06202 7.471 V_R 0.1172 10.27 V_L 0.6975 ratio 1.889 limit 3.025
+L 0.55 k 0.001 2k 0.002 1.342 V_P 0.006568 2.431 V_R 0.01816 4.043 V_L 0.6975 ratio 2.765 limit 3.025
+L 0.55 k 1e-06 2k 2e-06 0.04243 V_P 6.612e-06 0.07714 V_R 2e-05 0.1342 V_L 0.6975 ratio 3.025 limit 3.025
+at 2k=.02, V=.05: revenue/least cost 1.581 least net loss 0.6164 loss without refund 0.9747 share handed back 0.3675 volume 0.2294
+revenue/least cost at V=3k,20k 1.225 3.162

@@ -1,0 +1,45 @@
+A. one asset, aversion 3, swing 30 per cent, noise .3 of wealth; error in per cent: first order, exact
+  paid out in 1 y: R=0.27  2.9  2.8
+  paid out in 2 y: R=0.54  8.1  7.9
+  paid out in 4 y: R=1.08  22.9  21.1
+B. error over Sigma/nu, exact; over first order; with the risk charged moment by moment
+  R=0.1: 0.0012  0.998  local 0.0013
+  R=0.3: 0.0111  0.984  local 0.0113
+  R=0.5: 0.0299  0.957  local 0.0317
+  R=1: 0.1078  0.862  local 0.1322
+  R=2: 0.3358  0.672  local 0.5815
+  R=3: 0.6020  0.535  local 1.3235
+C. free entry, paid at the value: exact error over g chi Sigma/(2 nu^2)
+  g chi/nu=0.01: v=0.0050 ratio 1.005
+  g chi/nu=0.03: v=0.0152 ratio 1.015
+  g chi/nu=0.06: v=0.0309 ratio 1.031
+  g chi/nu=0.12: v=0.0638 ratio 1.063
+  g chi/nu=0.24: v=0.1359 ratio 1.132
+  g chi/nu=0.5: v=0.3277 ratio 1.311
+  g chi/nu=1: v=0.9180 ratio 1.836
+  g chi/nu=2: v=6.6690 ratio 6.669
+D. ten portfolios, swing 20 per cent each, noise times news 100 and nine times 1, aversion 3, bill .01, nu=1
+  first noise 100: exact 2.36 and 0.24; first order 2.35 and 0.23; sum of relative squares 0.01519 (first order .015); G=0.0337
+  first noise 200: exact 2.41 and 0.17; first order 2.40 and 0.17; sum of relative squares 0.01521 (first order .015); G=0.0244
+  first noise 1: exact 0.78 and 0.78; first order 0.77 and 0.77; sum of relative squares 0.01502 (first order .015); G=0.1098
+  two alike, paid in 1 and 4 years: relative squares V/s 0.00328 0.19676 ratio 59.9; sum nu^2 V/s = 0.01558
+E. value never shown: the two errors at a cost, units Sigma/nu; correctors at the tipping point against the good state
+  g chi/nu=0.0500: 0.118 and 16.88; share 25 per cent
+  g chi/nu=0.1000: 0.298 and 6.70; share 41 per cent
+  g chi/nu=0.1333: 0.500 and 4.00; share 55 per cent
+  g chi/nu=0.1500: 0.667 and 3.00; share 65 per cent
+  g chi/nu=0.1667: 1.000 and 2.00; share 82 per cent
+  border 0.1716; cost .03: life 5.7 y; cost .102: 1.7 y
+  example: life 4.44 y, swing 20 per cent: errors 30 and 84 per cent
+F. value never shown, ten portfolios, noise times news 100 and nine times 1: largest pay times g/nu that a pattern can give
+  common one silent, nine corrected: 1.5442 = 9 x 0.1716; common one corrected with k small ones, k=0..9: 0.1716 0.1757 0.1799 0.1842 0.1886 0.1930 0.1975 0.2021 0.2067 0.2114
+  at g chi/nu=.5 the nine have v=0.135
+G. checks: P<2(1-r)/r, monotone; bound of the single asset; share formula
+  ok
+H. value never shown, whole and equal differences: largest g chi/nu with the whole corrected too (k = root of the ratio of the variances of the mistakes)
+  9 differences, k=10: 0.2114 (largest pay inside the interval: True); differences alone 1.54
+  9 differences, k=3: 0.8000 (largest pay inside the interval: False); differences alone 1.54
+  9 differences, k=2: 1.3500 (largest pay inside the interval: False); differences alone 1.54
+  499 differences, k=188: 0.1775 (largest pay inside the interval: True); differences alone 85.61
+  499 differences, k=30: 0.5532 (largest pay inside the interval: False); differences alone 85.61
+  499 differences, k=10: 4.8910 (largest pay inside the interval: False); differences alone 85.61

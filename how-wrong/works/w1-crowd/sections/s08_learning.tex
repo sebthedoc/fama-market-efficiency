@@ -1,0 +1,93 @@
+\section{Can people learn the mistake away?}\label{cr:sec:learning}
+
+\Idea
+People look at the price. If I know that my own reading is noisy, I should lean towards the price, which averages the readings of others. This removes my private noise. But the average shows the truth \emph{plus} the shared mistake, and by itself it does not tell the two apart.
+
+The proposition below has four parts. (a) One price cannot show two unknowns. (b) If all lean on the mistake alike, there is no hope even for somebody who sees every reading. (c) If they lean on it unequally, but see only their own reading and the plain average of all readings, an error stays too. (d) If all lean on it alike and see the price itself, with noise in it, the mistake goes only if somebody who knows better trades, the noise is small, and no money trades without learning.
+
+\Example
+Before any reading, the best public estimate could lie 30 per cent up or down (one standard deviation). All readings share a mistake of typically 20 per cent. A person who saw every reading of a billion people would still be wrong by typically 16.6 per cent. Without any learning it would be 20.
+
+\Statement
+Here $\pub$ is what a correct reading of the public facts gives, and traders do not know it: they have only their own readings of the facts. Let $\pub\sim N(m_0,\sigma_0^2)$ and $f\sim N(0,\sigma_f^2)$, and let $X_i=\pub+\beta_if+u_i$ with independent $u_i\sim N(0,\sigma_u^2)$; $\pub$, $f$ and the $u_i$ are independent, $\sigma_0^2,\sigma_f^2>0$. The money is $c_i=Aw_i$ and $\bar\beta=\sum_iw_i\beta_i\ne0$. Correctors who know $\pub$ have the willingness $R\ge0$ to bear risk as in Assumption~\ref{cr:ass:risk}.
+
+\begin{proposition}[learning from others and from the price]\label{cr:prop:learn}
+\begin{enumerate}[label=(\alph*),nosep]
+\item A price that depends only on $\pub+bf$ with $b\ne0$ does not identify $\pub$. For every number $z$ there are two states with the same price whose values of $\pub$ differ by $z$, so any estimate is off by at least $|z|/2$ in one of them.
+\item \emph{Equal exposures.} Let $\beta_i=\bar\beta$, and let each investor value at $\E[\pub\mid X_i,\bar X]$, where $\bar X=\sum_iw_iX_i$. Then for every $N$
+\[
+ \E(p-\pub)^2\ \ge\ \Bigl(\frac A{A+R}\Bigr)^2\,\Phi_0,\qquad \Phi_0=\frac{\sigma_0^2\,\bar\beta^2\sigma_f^2}{\sigma_0^2+\bar\beta^2\sigma_f^2}>0,
+\]
+also if everybody sees every reading.
+\item \emph{Unequal exposures.} Let $\sigma_u^2>0$, let the $|\beta_i|$ be bounded by one number for all $N$, and let the $\beta_i$ be known. Put $P_0=\sigma_f^{-2}+\bar\beta^2\sigma_0^{-2}$ and $\Pi=\sum_iw_i\bigl(P_0+(\beta_i-\bar\beta)^2/\sigma_u^2\bigr)^{-1}$. In the setting of (b), as $H(w)\to0$,
+\[
+ \E(p-\pub)^2-\Bigl(\frac A{A+R}\Bigr)^2\bar\beta^2\,\Pi^2P_0\ \to\ 0,\qquad \Pi\ge\frac1{P_0+\max_i(\beta_i-\bar\beta)^2/\sigma_u^2}.
+\]
+\item \emph{Learning from the price itself.} Let $\beta_i=\bar\beta$ and $c_i=A/N$, let traders with the willingness $R_B\ge0$ see only the price, and let there be a noisy supply $z\sim N(0,\sz^2)$ (from people who buy or sell for reasons of their own, such as needing cash), independent of the rest, with $\sz>0$. The price solves
+\begin{equation}\label{cr:eq:ree}
+ \sum_i\frac AN\bigl(\E[\pub\mid X_i,p]-p\bigr)+R_B\bigl(\E[\pub\mid p]-p\bigr)+R(\pub-p)=z .
+\end{equation}
+There is exactly one equilibrium in which the price is linear and all who see $X_i$ use it with the same weight.
+ \begin{enumerate}[label=(\roman*),nosep]
+ \item If $R=0$, then $\E(p-\pub)^2\ge\Phi_0$ for every $N$, $\sz$ and $R_B$, and the same holds for every price that is a function of the $X_i$ and $z$. As $\sz\to0$ and $N\to\infty$ the bound is reached.
+ \item If $R>0$, the error is positive, and it tends to zero as $\sz\to0$.
+ \item If $R>0$ and further money $A_0>0$ demands $A_0(\bar X-p)$ and does not learn, then in every linear equilibrium of this kind, for every $\sz\ge0$ and $N$,
+ \[
+ \E(p-\pub)^2\ \ge\ \Bigl(\frac{A_0R}{A+R}\Bigr)^2\frac{\bar\beta^2\sigma_f^2}{(A+A_0+R_B+R)^2}>0,
+ \]
+ and there is such an equilibrium, though perhaps more than one.
+ \end{enumerate}
+\end{enumerate}
+\end{proposition}
+The slopes $A/N$, $R_B$ and $R$ are given. In models where they follow from preferences they change with what people learn.
+
+\Proof
+\begin{proof}
+Put $m_0=0$.
+
+(a) The states $(\pub,f)$ and $(\pub+z,f-z/b)$ have the same $\pub+bf$. One estimate cannot be nearer than $|z|/2$ to both values.
+
+(b) All readings are functions of $Y=\pub+\bar\beta f$ and of the $u_i$, and these are independent of $(\pub,f)$. So no function of the readings has a smaller mean square distance from $\pub$ than $\Var(\pub\mid Y)=\Phi_0$. This holds for each $\hat X_i=\E[\pub\mid X_i,\bar X]$ and for their mean. Clearing, $\sum_ic_i(\hat X_i-p)+R(\pub-p)=0$, gives $p-\pub=\frac A{A+R}\bigl(\sum_iw_i\hat X_i-\pub\bigr)$.
+
+(c) Write $d_i=\beta_i-\bar\beta$ and $Y=\pub+\bar\beta f$. Then $\bar X=Y+\sum_iw_iu_i$, and the last sum has the variance $\sigma_u^2H(w)$. First let investor $i$ know $Y$ instead of $\bar X$. Given $Y$, $f$ has the precision $P_0$, and the mean $\hat f$, say. The own reading adds $X_i-Y=d_if+u_i$, which has the precision $d_i^2/\sigma_u^2$. With $P_i=P_0+d_i^2/\sigma_u^2$ the new estimate of $f$ is off by $\bigl(P_0(\hat f-f)+d_iu_i/\sigma_u^2\bigr)/P_i$, and that of $\pub=Y-\bar\beta f$ by $-\bar\beta$ times this. The weighted mean of the errors is
+\[
+ -\bar\beta\,\Pi P_0(\hat f-f)\;-\;\bar\beta\sum_iw_i\frac{d_iu_i}{\sigma_u^2P_i}.
+\]
+The first term has the mean square $\bar\beta^2\Pi^2P_0^2/P_0=\bar\beta^2\Pi^2P_0$. The second has at most $\bar\beta^2H(w)/(4P_0)$, since $(P_0+x)^2\ge4P_0x$. It remains to replace $Y$ by $\bar X$. Let $C_i$ be the covariance matrix of $(Y,X_i)$. Its determinant is $\Var(Y)\Var(X_i)-\Cov(Y,X_i)^2=d_i^2\sigma_0^2\sigma_f^2+\sigma_u^2\Var(Y)\ge\sigma_u^2\sigma_0^2$, and its entries are bounded, so its inverse is bounded by a number that does not depend on $i$ or $N$. The covariance matrix of $(\bar X,X_i)$ differs from $C_i$ by at most $\sigma_u^2(H(w)+2w_i)$ in each entry, and the covariances with $\pub$ are the same. Since $w_i\le\sqrt{H(w)}$, for small $H(w)$ the coefficients of the two regressions differ by at most a constant times $H(w)+w_i$. The two estimates therefore differ in mean square by at most a constant times $H(w)+w_i^2+H(w)^2$, and their weighted means by at most a constant times $H(w)$, by Jensen's inequality and $\sum_iw_i\,w_i^2\le H(w)$. With the Cauchy--Schwarz inequality the limit follows. The bound on $\Pi$ is clear.
+
+(d) Let $e=\bar\beta f+\frac1N\sum_iu_i$, with the variance $v_e=\bar\beta^2\sigma_f^2+\sigma_u^2/N$, let $\Delta_u=\sigma_u^2(1-1/N)$ and $v_X=\Var X_i=\sigma_0^2+v_e+\Delta_u$. Try $\E[\pub\mid X_i,p]=h_1X_i+h_2p$ and $\E[\pub\mid p]=h_3p$. Clearing gives
+\[
+ Wp=Z:=(r+R)\,\pub+r\,e-z,\qquad r=Ah_1,\quad W=A(1-h_2)+R_B(1-h_3)+R .
+\]
+$W=0$ would force $Z=0$, which is impossible as $\sz>0$. So $p$ and $Z$ carry the same information. The regression of $\pub$ on $(X_i,Z)$ has the determinant
+\[
+ \mathcal D=\sigma_0^2v_eR^2+\Delta_u\bigl((r+R)^2\sigma_0^2+r^2v_e\bigr)+\sz^2v_X>0
+\]
+and the coefficient $\sigma_0^2(\sz^2-Rrv_e)/\mathcal D$ on $X_i$. Setting this equal to $h_1$ and multiplying by $\mathcal D$ gives
+\begin{gather*}
+ q_3h_1^3+q_2h_1^2+q_1h_1=\sigma_0^2\sz^2,\qquad q_3=A^2\Delta_u(\sigma_0^2+v_e),\quad q_2=2AR\Delta_u\sigma_0^2,\\
+ q_1=R^2\sigma_0^2(v_e+\Delta_u)+RA\sigma_0^2v_e+\sz^2v_X .
+\end{gather*}
+For $h_1>0$ the left side increases strictly from $0$ to infinity, so there is one positive root. For $h_1\le0$ the left side is $h_1$ times $q_3h_1^2+q_2h_1+q_1$. This factor is positive: if $\Delta_u>0$, then $4q_3q_1>4A^2\Delta_u\sigma_0^2\cdot R^2\sigma_0^2\Delta_u=q_2^2$, and if $\Delta_u=0$ it is $q_1$. So the left side is not positive, and there is no root. Given $h_1$, let $b_1\ge0$ be the coefficient on $Z$ in the regression on $(X_i,Z)$, which is $\sigma_0^2\bigl(Rv_e+(r+R)\Delta_u\bigr)/\mathcal D$, and $b_2=(r+R)\sigma_0^2/\Var Z>0$ that in the regression on $Z$ alone. Then $h_2=b_1W$ and $h_3=b_2W$, so $W=(A+R_B+R)/(1+Ab_1+R_Bb_2)$, which is positive and unique. So there is exactly one linear equilibrium of this kind.
+
+(i) If $R=0$, the price is a function of $Y=\pub+\bar\beta f$, the $u_i$ and $z$, and the bound follows as in (b). As $\sz\to0$, the cubic gives $h_1\sim(\sigma_0^2\sz^2/q_3)^{1/3}$ if $\Delta_u>0$, so $\sz/r\to0$ and $Z/r\to\pub+e$ in mean square; if $\Delta_u=0$, $h_1$ is constant and the same holds. Since $X_i-(\pub+e)$ is independent of $(\pub,\pub+e)$, both conditional means tend to $\E[\pub\mid\pub+e]$, and by clearing so does $p$. The error tends to $\sigma_0^2v_e/(\sigma_0^2+v_e)$, and to $\Phi_0$ as $N\to\infty$.
+
+(ii) The noise is independent of the rest, so $\E(p-\pub)^2\ge\sz^2/W^2>0$. From the cubic $0<h_1\le\sigma_0^2\sz^2/q_1\to0$. So $r\to0$, $b_1\to1/R$, $b_2\to1/R$ and $W\to R$. Hence $p=Z/W\to\pub$ in mean square.
+
+(iii) Now $r=A_0+Ah_1$, and $W=A(1-h_2)+A_0+R_B(1-h_3)+R$. The formulas for the regression stay. From $h_1=(r-A_0)/A$ and the coefficient on $X_i$,
+\[
+ r\Bigl(1+\frac{A\sigma_0^2Rv_e}{\mathcal D}\Bigr)=A_0+\frac{A\sigma_0^2\sz^2}{\mathcal D}\ \ge\ A_0 .
+\]
+As $\mathcal D\ge\sigma_0^2v_eR^2$, $r\ge A_0/(1+A/R)=A_0R/(A+R)$. Again $0<W\le A+A_0+R_B+R$. The shared mistake enters $p$ with the coefficient $r\bar\beta/W$ and is independent of $\pub$, the $u_i$ and $z$. This gives the bound. For the existence, the coefficient on $X_i$ less $h_1$ is a continuous function of $h_1$. It is not negative at $h_1=-A_0/A$, where $r=0$, and it tends to $-\infty$ as $h_1\to\infty$.
+\end{proof}
+\lean{(a) in full; of (b) and (d) the algebraic steps; (c), the conditional means and the limits are not checked}
+
+A run of~\eqref{cr:eq:ree} on numbers shows the difference. Let $\sigma_0^2=1$, $v_e=\frac14$, $\Delta_u=\frac12$, $A=1$ and $R_B=0.3$, and let the noise $\sz^2$ fall from $0.1$ to $10^{-3}$ and $10^{-6}$. Without informed correctors the mean square error is $0.51$, $0.25$ and $0.205$, and it never gets below $0.2$. With $R=1$ it is $0.08$, $0.001$ and $10^{-6}$ \numbers.
+
+\Credit
+That a price can reveal what traders know is due to \citet{grossman1976}, \citet{radner1979} and, with noise, \citet{hellwig1980} and \citet{diamondverrecchia1981}. Closest to us is \citet{grundymcnichols1989}, where private signals contain an error common to all, so that a fully revealing price reveals only the payoff plus the common error. We add informed correctors and money that does not learn. We also treat unequal exposures, where the main statement is known in substance (Section~\ref{cr:sec:unequal}). On whether people do learn from prices see \citet{banerjee2011}, and for people who neglect what prices tell \citet{eysterrabinvayanos2019}. In \citet{hassanmertens2017} small shared errors of expectation do great harm by spoiling what prices tell about private knowledge. That channel is closed here, where everything of value is public.
+
+\Meaning
+If all lean on the mistake to the same degree, learning from the price removes it only if two things hold at once: somebody who knows better trades, and neither noise nor money that does not learn hides those trades. Without such a person the floor then holds for any price that anybody could compute from the readings. If people lean on it to different degrees, and each knows to which, the readings of a large crowd together do tell the mistake apart, and in a crowd without end a price from which all learn sheds it as the noise falls. This is stated in Section~\ref{cr:sec:unequal} and proved in Appendix~\ref{cr:app:unequal}. Whether anybody knows these degrees is another question. The error in (d)(i) is a \emph{visible} one all the same: the price is the best that can be made of what people \emph{think} the public facts say, and still not what the facts say. With several assets whose exposures to the mistake differ in a known way the mistake can be told apart, and then, in our computations, the error falls to zero with the noise \numbers.
+
+All this assumes that people treat the price as evidence and do the sum correctly. If they take a rising price as a reason to buy without asking how many others did the same, learning turns into its opposite (Section~\ref{cr:sec:teacher}).

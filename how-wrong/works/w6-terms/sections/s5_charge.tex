@@ -1,0 +1,227 @@
+\section{A charge for each trade}\label{tt:sec:charge}
+
+\Idea
+If the means of correcting are rented for good, competition leaves the error $2k$, whatever the news. Is this a law of competition, or a law of that contract? Take the rent away and let correctors pay for each unit that they trade: a fee, a tax, a spread. Now nothing is paid before the error is seen. So whoever sees a gap that is wider than the charge trades, and whoever sees a narrower one does not. The gap cannot stay wider than the charge, and nobody is paid for making it narrower. The price is held in a band around the value.
+
+How wrong is it inside the band? That depends on how the news crosses the band, which a rent never asks. Take a value that wanders in small steps. If the public cannot forecast which way the correctors will push, the mean square of the gap is one third of the square of the charge, as if the value were found with equal chance everywhere in the band. A value that jumps from one state to another over the whole width of the band cannot be inside it without being known. Then nothing of the error is left in the limit of fast trading. So with a charge the news matters again.
+
+The band and the one third are known for a price that is quoted by a fixed rule, where everybody can see the gap \known{\citealp{milionismoallemiroughgarden2023}}. We ask whether they survive if the price itself learns from the orders and nobody but the correctors sees the gap.
+
+\Example
+A thing is worth about 100, and its value wanders like a random walk. Each trade costs 1 per share. Let two correctors trade faster and faster. In the limit of the equilibrium that we find, the price is at most 1 away from the value, and the typical miss (the root of the mean square) is $1/\sqrt3=0.58$. Neither the speed of the news nor the amount of noise has any part in this.
+
+If there is a limit to the speed at which they can trade, they wait a little longer and leave a little more. Let $\delta$ be the length that measures this: what the payers lose per unit of time at most, divided by the greatest speed at which all correctors together can trade.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+two correctors, charge 1 & they trade & typical & \multicolumn{2}{c}{of what the payers lose}\\
+ & at a gap of & miss & goes to the charge & to the correctors\\\midrule
+$\delta=0.3$ & 1.20 & 0.92 & 67\,\% & 33\,\%\\
+$\delta=0.1$ & 1.08 & 0.69 & 84\,\% & 16\,\%\\
+$\delta=0.01$ & 1.01 & 0.59 & 98\,\% & 2\,\%\\
+no limit to the speed & 1 & 0.58 & all & nothing\\\bottomrule
+\end{tabular}
+\end{center}
+Now let the value be either 90 or 110, and change between them at random dates. The distances from any price between the two to 90 and to 110 add up to 20. If the charge is 3, one of the two is always more than 3, and a corrector who sees that gap trades. So as trading gets fast, the price can only be right.
+
+\Statement
+\emph{What is added to the market of Section~\ref{tt:sec:market}.} The flow is $dQ=X\,dt+\sz\,dZ$, the price is $p_t=\E[\mu_t\mid\text{the record of }Q]$ and $e=\mu-p$. The noise $Z$ is independent of the news and of all private coins, taken together. Orders may use the past of the value, the past flow and private coins, so nobody foresees news or noise. Who orders $x$ earns $xe-\vk|x|$ per unit of time, with a charge $\vk$ per unit traded. Nothing is rented, and trades are counted at the value of their date. The most that all orders together can earn per unit of time in the long run, for a random walk with the variance rate $\Sigma$ and an error that stays bounded, is
+\[
+ c_0=\sz\sqrt\Sigma
+\]
+(Core, Lemma CC.1). This is also the most that the payers can lose.
+
+A small trader who may trade as fast as she likes has no best order unless
+\begin{equation}\label{cc:eq:corridor}
+ |\mu_t-p_t|\le\vk\qquad\text{at almost every date.}
+\end{equation}
+We call this the \emph{band}. The outcome of competition is understood below as a limit in which limits to the speed of trading are removed.
+
+\begin{theorem}[what the band says]\label{cc:thm:corridor}
+Assume \eqref{cc:eq:corridor}.
+\begin{enumerate}[label=(\roman*)]
+\item Given the record, $\mu_t$ lies almost surely in $[p_t-\vk,p_t+\vk]$. So $V\le\vk^2$.
+\item If any two different values of $\mu$ are more than $2\vk$ apart, then $V=0$. In particular $V=0$ for the two values $\pm1$ and $\vk<1$.
+\end{enumerate}
+\end{theorem}
+No market reaches the zero in (ii). A gap that is always zero pays for no orders, and without orders the gap is not zero. The zero is a limit. For $\vk\ge1$ and a price that starts at $0$ nobody ever has a reason to trade on the values $\pm1$, and $V=1$.
+
+\begin{theorem}[every rule of the gap earns the same]\label{cc:thm:gap}
+Let $\mu_t=\mu_0+\sqrt\Sigma\,W_t$. Let $\xi$ be a bounded, odd, nondecreasing function, not zero, and
+\[
+ f(e)=\frac1{Z_f}\exp\Bigl(-\frac1{c_0}\int_0^e\xi(u)\,du\Bigr),
+\]
+with $Z_f$ such that $\int f=1$. Let the total order be $X=\xi(\mu-p)$, let $\mu_0-p_0$ have the density $f$ and be independent of $W$ and $Z$, and let the price move by $dp=\frac{\sqrt\Sigma}{\sz}\,dQ$. Then at every date the gap $\mu_t-p_t$ has the density $f$ given the record. So $p$ is the best estimate. The correctors take in $c_0$ per unit of time for every such $\xi$, and the volume $\E|X|$ is $2c_0f(0)$.
+\end{theorem}
+
+\begin{theorem}[$N$ rivals, a charge and a limit to speed]\label{cc:thm:N}
+Let $\mu$ be as in Theorem~\ref{cc:thm:gap}. Let $N\ge2$ traders each order at most $R/N$ in absolute value and pay $\vk|x|$ with $\vk>0$. Put $\delta=c_0/R$. There is exactly one $e^*>\vk$ with
+\begin{equation}\label{cc:eq:theta}
+ (e^*-\vk)\Bigl(1-\frac1N+\frac\delta{e^*}\Bigr)=\frac\delta N .
+\end{equation}
+If every trader orders at the full speed $\frac RN\sgn(e)$ when $|e|>e^*$ and nothing otherwise, and the start and the price are as in Theorem~\ref{cc:thm:gap}, this is an equilibrium in long-run averages against all strategies. The gap has a density that is flat on $[-e^*,e^*]$ with exponential tails of length $\delta$, and
+\[
+ V=\frac{\frac13e^{*3}+e^{*2}\delta+2e^*\delta^2+2\delta^3}{e^*+\delta},\qquad
+ \text{net pay of each trader}\quad\pi_N=c_0\,\frac{e^*-\vk}{e^*} .
+\]
+As $R\to\infty$, for each fixed $N\ge2$,
+\[
+ 0<e^*-\vk\le\frac\delta{N-1}\to0,\qquad V\to\tfrac13\vk^2,\qquad N\pi_N\le\frac{N}{N-1}\,\frac{c_0\,\delta}\vk\to0 .
+\]
+\end{theorem}
+The theorem does not say that there are no other equilibria. The next one says, without any assumption on rules or on the number of traders, what the error must be if one more condition holds.
+
+\begin{theorem}[the error is determined]\label{cc:thm:unique}
+Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, and $dQ=dA+\sz\,dZ$ with independent Brownian motions $W$, $Z$ and informed orders $A$ that are continuous, adapted and of integrable variation $|A|$ on bounded intervals. Assume
+\begin{enumerate}[label=(\alph*)]
+\item the price is the best estimate from the record of $Q$, and $\mu_0-p_0$ is unknown to the public;
+\item $|e|\le\vk$ at all dates;
+\item informed orders are placed only at the edges, buying at $e=\vk$ and selling at $e=-\vk$, that is, $e\,dA=\vk\,d|A|$;
+\item the public cannot forecast the direction of the informed orders: $Q/\sz$ is a Brownian motion for its own record.
+\end{enumerate}
+Let $V$ be a long-run average of $\E e^2$. If $a=0$, then $V=\frac13\vk^2$. If $a>0$ and $\eta=\frac{2a\vk^2}{3\Sigma}<1$, then
+\[
+ \frac{\vk^2}{3(1+\eta)}\le V\le\frac{\vk^2}{3(1-\eta)} .
+\]
+\end{theorem}
+Condition (d) does the work here. Whether (a) to (c) imply it is \open. So one third is reached in an equilibrium, as a limit, and it is the only value under (d).
+
+\begin{proposition}[two values, many rivals]\label{cc:prop:two}
+Let $\mu=\pm1$ switch at the rate $q$ each way, $0\le\vk<1$. Let $N$ traders each order $\frac RN\sgn(e)$ if $|e|>\vk$ and nothing otherwise, and put $\epsilon=2q\sz^2/R^2$.
+\begin{enumerate}[label=(\roman*)]
+\item The error is at most $16\,\epsilon\int_{-1}^1(1-p^2)^{-1}e^{-\epsilon p^2/(1-p^2)}dp$. This is of the order $R^{-2}\ln R$ and tends to $0$ as $R\to\infty$.
+\item Let $C_q=\sqrt{5/(4q)}$ and $C_qR/N\le\sz/4$. No trader gains more than $\frac{8C_q}{\sz}\,\frac{R^2}{N^2}$ per unit of time by another (Borel) rule that depends on the value and the price and orders at most $R/N$ in absolute value. All these gains together tend to $0$ if $N/R^2\to\infty$.
+\end{enumerate}
+\end{proposition}
+So for two values the zero is approached by profiles in which nobody can gain much by leaving her rule within the same limit to speed. An exact equilibrium with a charge has not been found for them \open.
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{cc:thm:corridor}]
+(i) The public knows $p_t$, so \eqref{cc:eq:corridor} is a statement about the conditional law of $\mu_t$. (ii) An interval of length $2\vk$ contains at most one value. So the conditional law sits in one point.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cc:thm:gap}]
+Let $\Pp_0$ be the law under which $Q/\sz$ is a Brownian motion independent of $\mu$. By Bayes' formula the density of $\mu_t$ given the record is proportional to $\rho_t(m)$, the weak solution of Zakai's equation
+\[
+ d\rho_t=\tfrac12\Sigma\,\rho_t''\,dt+\sz^{-2}\xi(m-p_t)\,\rho_t\,dQ,\qquad\rho_0=f(\cdot-p_0) .
+\]
+Its solution in $L^2$ is unique, since $\xi$ is bounded: for the difference $\rho$ of two solutions the energy identity gives $\E_0\|\rho_t\|^2\le C\int_0^t\E_0\|\rho_u\|^2du$. We check that $\rho_t(m)=f(m-p_t)$ solves it. Under $\Pp_0$, $dp=\frac{\sqrt\Sigma}{\sz}dQ$ has the quadratic variation $\Sigma\,dt$. By It\^o's formula, applied to $\int\varphi(m)f(m-p_t)dm$ with a smooth test function $\varphi$ of compact support,
+\[
+ d\,f(m-p_t)=-f'(m-p_t)\frac{\sqrt\Sigma}{\sz}\,dQ+\tfrac12\Sigma f''(m-p_t)\,dt .
+\]
+As $f'=-\xi f/c_0$ and $\frac{\sqrt\Sigma}{\sz c_0}=\sz^{-2}$, this is Zakai's equation. By symmetry $f$ has the mean $0$, so $p_t$ is the best estimate. The correctors take in $\int e\,\xi f\,de=-c_0\int ef'\,de=c_0$, and $\E|X|=-2c_0\int_0^\infty f'de=2c_0f(0)$.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cc:thm:N}]
+\emph{The root.} The left side of \eqref{cc:eq:theta} is $0$ at $e^*=\vk$. It increases to infinity, because $e^*-\vk$ and $(e^*-\vk)/e^*$ both increase. It is at least $(e^*-\vk)(1-\frac1N)$, which gives $e^*-\vk\le\delta/(N-1)$.
+
+\emph{What one trader faces.} Put $\lambda=\sqrt\Sigma/\sz$, so $\Sigma/\lambda=c_0$. Let the others keep their rules, and let one trader order $x$. Whatever she does, the public moves the price by $dp=\lambda\,dQ$. So
+\[
+ de=\sqrt\Sigma\,dW-\lambda\bigl(x+X_-(e)\bigr)dt-\lambda\sz\,dZ,\qquad X_-(e)=\tfrac{N-1}NR\,\sgn(e)1_{\{|e|>e^*\}},
+\]
+and the two noise terms together have the variance $2\Sigma$ per unit of time. The gap $e$ is all that she needs to know about the state.
+
+\emph{Her value.} Let $u$ be the odd function
+\[
+ u(e)=\frac{\pi_N\,e}\Sigma\quad(0\le e\le e^*),\qquad
+ u(e)=\frac e{N\lambda}+\frac1\lambda\Bigl(\frac{\delta-\vk}N-\frac{\pi_N}R\Bigr)\quad(e>e^*),
+\]
+and $v(e)=\int_0^eu$. At $e^*$ the first formula gives $\lambda u=e^*-\vk$, by the definition of $\pi_N$. So does the second, by \eqref{cc:eq:theta}, since $\pi_N/R=\delta(e^*-\vk)/e^*$. So $u$ is continuous. We claim
+\begin{equation}\label{cc:eq:hjb}
+ \max_{|x|\le R/N}\bigl\{xe-\vk|x|-\lambda x\,u(e)\bigr\}-\lambda X_-(e)\,u(e)+\Sigma u'(e)=\pi_N\qquad(|e|\ne e^*),
+\end{equation}
+with the maximum at the stated rule. Let $e\ge0$. For $e<e^*$ we have $\lambda u=(e^*-\vk)e/e^*$, so $|e-\lambda u|=\vk e/e^*<\vk$. Hence $x=0$ is best, and $\Sigma u'=\pi_N$. For $e>e^*$ the number $e-\vk-\lambda u$ starts at $0$ and has the slope $1-\frac1N>0$. So $x=R/N$ is best, and the left side is $\frac RN(e-\vk)-\lambda Ru+\frac{\Sigma}{N\lambda}$. Insert $u$ and use $R\delta=c_0=\Sigma/\lambda$: this is $\pi_N$.
+
+\emph{Against all strategies.} $v'$ is Lipschitz, so It\^o's formula holds for $v(e_t)$, and with \eqref{cc:eq:hjb}
+\[
+ \E\int_0^H(xe-\vk|x|)\,dt\le\pi_NH+\E v(e_0)-\E v(e_H)
+\]
+for every strategy. The martingale terms have the mean zero, because orders are bounded and so $e$ has all moments on bounded intervals. For large $e$ the function $u$ is positive, so $v$ is bounded below. So no strategy earns more than $\pi_N$ on average. With the stated rule $e$ is stationary by Theorem~\ref{cc:thm:gap} with $\xi=R\,\sgn(e)1_{\{|e|>e^*\}}$, $\E v(e_H)$ is constant, and there is equality. The density $f$ is as stated, with $Z_f=2(e^*+\delta)$, and the formula for $V$ is an integral.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{cc:thm:unique}]
+By (d) the record is that of a Brownian motion. So $dp=-ap\,dt+\frac G{\sz}dQ$ with a predictable $G$ of the public, and
+\[
+ de=-ae\,dt+\sqrt\Sigma\,dW-\frac G{\sz}\,dA-G\,dZ .
+\]
+Orders and noise do not foresee, so $Z$ and $W$ are Brownian motions for the full information. By (d), $\E\int h\,dA=0$ for every bounded predictable $h$ of the public. All steps below use It\^o's formula, stopping times of the public if needed, and that $e$ is bounded.
+
+\emph{Volume.} Let $h$ be bounded, public and predictable, and $M=\int h\,dQ/\sz$. As $\E[e_tM_t]=0$ for all $t$, the formula for $eM$ gives $\E\int h\,\frac{e\,dA}{\sz}=\E\int hG\,dt$. So by (c), for the public $|A|$ grows on average at the rate $\sz G/\vk$, and $G\ge0$.
+
+\emph{The conditional variance has no noise.} Put $V_t=\E[e_t^2\mid\text{the record}]$. By (c),
+\[
+ d(e^2)=(\Sigma+G^2-2ae^2)\,dt-\frac{2\vk G}{\sz}\,d|A|+(\text{martingale}).
+\]
+In the formula for $e^2M$ the term $\int e^2h\,dA/\sz=\frac{\vk^2}{\sz}\int h\,dA$ has the mean zero by (d), and the cross variation $-2eGh\,dt$ has the mean zero by (a). With the rate of $|A|$ this gives $\E[M_t(V_t-\int_0^t(\Sigma-G^2-2aV_s)ds)]=0$ for all such $M$. Hence $dV_t=(\Sigma-G^2-2aV_t)\,dt$. In long-run averages, written with a bar,
+\[
+ \overline{G^2}=\Sigma-2aV,\qquad\overline{V_tG^2}=\Sigma V-2a\overline{V_t^2},
+\]
+the second from $d(V_t^2)$, because $V_t$ is bounded.
+
+\emph{The fourth power.} The drift of $e^4$ is $-4ae^4+6e^2(\Sigma+G^2)$, and the orders add $-\frac{4\vk^3G}{\sz}d|A|$, on average $-4\vk^2G^2dt$. So
+\[
+ 6\bigl(\Sigma V+\overline{V_tG^2}\bigr)=4\vk^2\,\overline{G^2}+4a\,\overline{e^4} .
+\]
+Insert the averages:
+\begin{equation}\label{cc:eq:exact}
+ V\bigl(12\Sigma+8a\vk^2\bigr)=4\vk^2\Sigma+12a\,\overline{V_t^2}+4a\,\overline{e^4} .
+\end{equation}
+For $a=0$ this is the claim. For $a>0$ the last two terms are not negative, and together at most $16a\vk^2V$, as $e^2\le\vk^2$. The two bounds follow.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{cc:prop:two}]
+\emph{The price.} The total order $X(\mu,p)$ is $R\,\sgn(\mu-p)$ where $|\mu-p|>\vk$. The best estimate follows
+\begin{gather*}
+ dp=-2qp\,dt+\frac{G(p)}{\sz}\bigl(dQ-\E[X\mid p]dt\bigr),\\
+ G(p)=\frac{1-p^2}{2\sz}\bigl(X(1,p)-X(-1,p)\bigr)=\frac{(1-p^2)R\,g_1(p)}{\sz},
+\end{gather*}
+with $g_1=1$ for $|p|<1-\vk$, where both types trade, and $g_1=\frac12$ for $|p|>1-\vk$, where only the type with the larger gap does. The bracket divided by $\sz$ is a Brownian motion $I$ of the public.
+
+\emph{One price, and the order of two.} On $[-1+r,1-r]$ the function $G$ is bounded below and of bounded variation. Continue $G$ and the drift outside as constants. Then two solutions of $dp=-2qp\,dt+G\,dI$ with one start are equal, and this holds for any bounded Borel drift \citep{nakao1972}. So they agree until they leave this interval. They never reach $\pm1$: with $h_1(p)=p^2/(1-p^2)$ the scale function has the derivative $\exp\int_0^p4quG^{-2}du\ge e^{\epsilon h_1(p)}$, which is not integrable at $\pm1$. Let $r\to0$. Two prices that are driven by one noise from different starts are therefore equal from their first meeting on, and keep their order until then. After a deviation the drift changes, between two switches of the value, by a bounded multiple of $G$, and by Girsanov's theorem the price does not reach $\pm1$ either. Finally, given the path of $p$, the equation of the filter for these orders is locally Lipschitz in the estimate, and $p$ solves it. So $p$ is the best estimate.
+
+(i) The stationary density of $p$ is proportional to $G^{-2}\exp(-\int_0^p4quG^{-2}du)$, and the exponent lies between $-\epsilon h_1$ and $-4\epsilon h_1$. So $V=\E(1-p^2)$ is at most $4\int(1-p^2)^{-1}e^{-\epsilon h_1}dp$ divided by
+\[
+ \int_{-1}^1(1-p^2)^{-2}e^{-4\epsilon h_1}dp\ \ge\ \int_0^1h_1'e^{-4\epsilon h_1}dp=\frac1{4\epsilon},\qquad h_1'(p)=\frac{2p}{(1-p^2)^2} .
+\]
+The first integral is of the order $\ln(1/\epsilon)$.
+
+(ii) Let $\rho$ be the stationary law of $(\mu,p)$, $\|\cdot\|$ the norm in $L^2(\rho)$, $\mathcal A$ the generator of $(\mu,p)$, and $K=G\,\partial_p$. Let $\beta\ge0$ be a rate of discount.
+
+\emph{A price forgets.} We show: if $(\beta-\mathcal A)g=r$ with $\E_\rho r=\E_\rho g=0$ and $g$, $Kg\in L^2(\rho)$, then $\|Kg\|\le C_q\|r\|$. Write $g(\mu,p)=F(p)+(\mu-p)H(p)$ with $F=\E_\rho[g\mid p]$. Since the public's belief is right, $F$ solves $(\beta-\bar{\mathcal A})F=\E_\rho[r\mid p]$ with the generator of the price for the public, $\bar{\mathcal A}F=-2qpF'+\frac12G^2F''$. Drive two prices with one noise. They keep their order and are bounded, so $\E|p_t-\tilde p_t|=e^{-2qt}|p_0-\tilde p_0|$. For a Lipschitz function $F_0$ with the mean zero $\E[F_0(p_t)\mid p_0]$ is therefore at most a constant times $e^{-2qt}$. A diffusion in one dimension is reversible, so $\bar{\mathcal A}$ is self-adjoint in $L^2$ of its stationary law, and by the spectral theorem the spectrum of $-\bar{\mathcal A}$ on functions of mean zero lies in $[2q,\infty)$, as Lipschitz functions are dense. Hence $\|F\|\le\|r\|/(2q)$. Next, $-2\E_\rho g\mathcal Ag=\|Kg\|^2+q\,\E_\rho(g(1,p)-g(-1,p))^2$ and $g(1,p)-g(-1,p)=2H$. So
+\[
+ \tfrac12\|Kg\|^2+2q\|H\|^2\le\E_\rho rg\le\|r\|\bigl(\|F\|+\|H\|\bigr)\le\frac{\|r\|^2}{2q}+2q\|H\|^2+\frac{\|r\|^2}{8q},
+\]
+where we used $\E_\rho[(\mu-p)^2H^2]=\E_\rho[(1-p^2)H^2]\le\|H\|^2$. This is the claim.
+
+\emph{A deviation.} A trader earns at most $\frac RN\varphi$ with $\varphi=(|\mu-p|-\vk)^+$, and exactly this with the stated rule. Let her change her rule by $d_1(\mu,p)$, $|d_1|\le2R/N$. The generator becomes $\mathcal A+\frac{d_1}{\sz}K$. Let $g=\int_0^\infty e^{-\beta t}\E[\varphi(\mu_t,p_t)\mid\mu_0,p_0]dt$ under the new rule, with $\beta>0$. Then $(\beta-\mathcal A)g=\varphi+\frac{d_1}{\sz}Kg$. For each value this is a linear equation of second order in $p$ with coefficients that are bounded, and $G$ bounded below, on compact parts of $(-1,1)$. So $g$ is continuously differentiable in $p$ with a locally Lipschitz derivative. For such functions It\^o's formula holds, with the second derivative defined almost everywhere, because the price spends no time in null sets. As $g$ is bounded, the formula for $g^2$ under the stationary law shows $Kg\in L^2(\rho)$, and $\E_\rho\mathcal Ag=0$ gives $\beta\,\E_\rho g=\E_\rho\varphi+\frac1{\sz}\E_\rho[d_1Kg]$. Apply the first step to $g-\E_\rho g$. Since $\|\varphi-\E_\rho\varphi\|\le2$ and $C_q\sup|d_1|\le\sz/2$,
+\[
+ \|Kg\|\le C_q\Bigl(2+\frac{\sup|d_1|}{\sz}\|Kg\|\Bigr)\le2C_q+\tfrac12\|Kg\| ,
+\]
+so $\|Kg\|\le4C_q$ for every $\beta$. The discounted mean of $\varphi$ rises by at most $\frac{4C_q}{\sz}\cdot\frac{2R}N$, and she gains at most $\frac RN$ times this. The same holds for every limit as $\beta\to0$. Add over the $N$ traders.
+\end{proof}
+
+\subsection*{What was computed and not proved}
+\emph{Two rivals and two values.} Let the values $\pm1$ switch at the rate $q=\frac12$, let $\sz=1$, and let each of $N$ traders pay $\vk|x|+x^2/(2T)$. The total capacity $\cT=NT$ is made large, so that only the charge is left. The equilibrium in rules that depend on the value and the price was solved on a grid, in floating point and without a bound on the error \numbers.
+\begin{center}\small
+\begin{tabular}{@{}r@{\qquad}cccc@{\qquad}cccc@{}}\toprule
+ & \multicolumn{4}{c}{error $V$} & \multicolumn{4}{c}{net pay of all together}\\
+$\cT$ & $N=1$ & $2$ & $10$ & $2$ & $N=1$ & $2$ & $10$ & $2$\\
+ & \multicolumn{3}{c}{$\vk=0.3$} & $0.7$ & \multicolumn{3}{c}{$\vk=0.3$} & $0.7$\\\midrule
+10 & 0.590 & 0.262 & 0.0968 & 0.459 & 0.575 & 0.522 & 0.290 & 0.327\\
+100 & 0.530 & 0.0215 & 0.0019 & 0.0492 & 0.672 & 0.253 & 0.060 & 0.220\\
+630 & 0.523 & 0.0013 & 0.00006 & 0.0031 & 0.683 & 0.077 & 0.013 & 0.071\\\bottomrule
+\end{tabular}
+\end{center}
+A second reader confirmed the columns for $N=2$ at the capacities 10 and 100 by another method. The method did not converge at 630, so the last row rests on one computation, and so do the columns for $N=1$ and $N=10$. In the example with the values 90 and 110 and a charge of 3, the typical miss for two rivals is 5.1 at the capacity 10 and 1.5 at the capacity 100. A lone trader leaves 7.7 and 7.3. So two rivals already drive the error towards zero in this computation. That the limit for two is zero has not been proved \open.
+
+\emph{News that returns to its mean, and news in steps.} One long path of a value that returns to its mean, with many rivals, a charge of $0.5$, $\Sigma=\sz=1$, $a=\frac12$ and $\delta=0.05$, gave a mean conditional variance of $0.101$. The formula for a random walk with the same limit to speed gives $0.103$. For a value that jumps by $\pm1$, at the rate $1$ each way, Theorem~\ref{cc:thm:corridor} gives a limit of zero if $\vk<\frac12$, and simulation at $\vk=0.4$ gave $0.043$ and then $0.014$ when the speed was doubled. At $\vk=3$ and $5$ the ratio $V/\vk^2$ was $0.304$ and $0.308$. In between it does not move steadily: at one speed it was $0.52$, $0.44$ and $0.31$ for $\vk=0.6$, $0.75$ and $0.9$. We have no formula there. These simulations have not been repeated by anybody \numbers.
+
+\Credit
+That competing traders who pay a proportional fee leave a gap which, for a random walk, has a flat density between the fees, with exponential tails if they come only at separate dates, is due to \citet{milionismoallemiroughgarden2023} (Theorem~1), and so is the mean square, which tends to one third of the squared fee (Corollary~1). There the price is quoted by a fixed rule, and everybody sees the gap. They also show how the loss of the one who quotes is split: what the traders take and what the fee brings in add up to the loss that there would be without a fee (we read the statements and not the proofs). Theorem~\ref{cc:thm:gap} has the same feature: the payers lose $c_0$ whatever the charge is, and the charge decides who gets it. A flat law for a Brownian motion between two reflecting walls is in the textbooks \known{textbook}, and that nobody trades as long as the gain is below the charge needs no source.
+
+What is added is that the price here is the best estimate from the orders, and that the gap is not public. In this setting we show that the same law of the gap appears in an equilibrium with only two rivals who count their own effect on the price, that the error is one third of the squared charge under condition (d) without any assumption on the rules, and what happens for two values. In a short search by topic we found models of one informed trader with costs of trading, and nothing on rivals with a proportional charge whose orders the price learns from. That was not a full search \ours{here; the proofs have been read by a second AI reader}.
+
+\Meaning
+\begin{itemize}[nosep]
+\item \emph{Twice the rent is the law of one contract.} It needs a cost of trading that grows with the square of the order, and capacity that is paid for before the error is seen. Entry then makes the \emph{average} over all gaps equal to the rent. If the cost falls due only when the gap is seen, entry limits the \emph{largest} gap and says nothing about the average. The average then depends on the news.
+\item \emph{A lone trader is no rival.} For $N=1$ equation \eqref{cc:eq:theta} has no solution. If she may trade as fast as she likes, acting at the gap $e^*$ earns her $c_0(1-\vk/e^*)$, which grows with $e^*$. So she lets the price drift ever further before she acts. With a charge, the step from one to two is the whole step to competition, for a random walk.
+\item \emph{The charge does not spare the payers.} In the equilibrium of Theorem~\ref{cc:thm:N} they lose $c_0$ whatever the charge is. In the limit all of it goes to whoever collects the charge.
+\item \emph{The charge cannot be read off the price.} One might expect flat stretches, broken by pushes at the edges. But in the equilibrium of Theorem~\ref{cc:thm:N} the price moves exactly like a Brownian motion with the variance of the news, whatever the charge is. The band shows in the volume, which is $c_0/\vk$ in the limit, and in the gap once the truth is known.
+\item \emph{This is not the least error at which such orders could pay their way.} It is where competition stops. With a charge alone, trading in ever shorter and stronger bursts can tell the public any amount at a vanishing charge (an order of the size $\theta^{-1/2}$ during the time $\theta$ tells the same for every $\theta$, and its charge is $\vk\sqrt\theta$). But each order in a burst that brings the gap below the charge loses a little, and nobody has a reason to place it.
+\item \emph{What it does not say.} Fees in real markets come together with other costs, and a trade is counted here at the value of its date, so nobody bears the risk of holding. For news with jumps about as large as the band we have no result. Equilibria in which rivals threaten each other were left out: Theorem~\ref{cc:thm:N} shows one equilibrium and does not exclude others.
+\end{itemize}

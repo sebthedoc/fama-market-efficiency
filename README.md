@@ -2,7 +2,58 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565264.svg)](https://doi.org/10.5281/zenodo.25565264) [![arXiv](https://img.shields.io/badge/arXiv-2612.40434-b31b1b.svg)](https://arxiv.org/abs/2612.40434)
 
-> Edition `v41.2` (24 December 2026), 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> Edition `v42.0` (25 December 2026): a new text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 90 pages and the 219 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+
+## Start here: How wrong can a price be?
+
+Prices are said to be right because mistakes cancel, and because anyone who spots a wrong price can earn by
+correcting it. Both reasons have a condition. Mistakes cancel only if they are not alike. Those who correct must
+know the value, be able to act, gain by it, hold out until they are paid, and have something to compare the price
+with.
+
+This text follows the two conditions to their end: why a price can become absurd, what keeps it there, and what
+brings it back. For each cause it gives the mechanism, a published case with numbers, what was known before and by
+whom, what is proved in this work, and what is open. Four cases are told in full: technology shares around 2000, American houses to 2012,
+bonds that were too cheap in 2008, and GameStop in 2021. It also shows, in models and for errors that the public cannot see, that correction can stop
+altogether; whether absurd prices, which the public can see, arise so is open. No formula in it foretells how large an error will be. We tried one, and it failed.
+
+- **The text:** [`how-wrong/how-wrong-can-a-price-be-v42.0.pdf`](how-wrong/how-wrong-can-a-price-be-v42.0.pdf), 71 pages. The question needs no background.
+- **Its appendices,** with full statements and proofs of results that are in neither the book, the core text nor
+  the new results: [`how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf`](how-wrong/how-wrong-can-a-price-be-v42.0-appendices.pdf), 43 pages.
+- **Claims:** [`how-wrong/claims.json`](how-wrong/claims.json), 276 entries, each marked known (found in print by
+  others), ours (proved in this work), argued (a reasoning in words, without a model) or open (not shown by anybody,
+  as far as we know). In the text, "documented" means observed in the cases named and "guess" means believed and
+  not shown.
+- **Sources and check scripts:** [`how-wrong/`](how-wrong/).
+
+Companion works. Six works go further into one question each, and a record keeps what the text had no room for.
+
+- [*A billion investors*](how-wrong/a-billion-investors-v42.0.pdf), 88 pages: many investors do not make a price
+  right, because what they get wrong together stays in it.
+- [*Hard to beat and still wrong*](how-wrong/hard-to-beat-and-still-wrong-v42.0.pdf), 57 pages: a model in which each
+  trader knows a part; each is nearly level with the price, and the price is far from what they know together.
+- [*When correction stops*](how-wrong/when-correction-stops-v42.0.pdf), 84 pages: how the pay for putting prices
+  right can fail, for errors that the public cannot see.
+- [*What helps*](how-wrong/what-helps-v42.0.pdf), 37 pages: who pays whom for bringing a wrong price back, and
+  remedies that work against themselves.
+- [*Who wins, and what can be seen from outside*](how-wrong/who-wins-v42.0.pdf), 47 pages: limits on gains, and what
+  prices and orders can and cannot show about the error.
+- [*When the terms change*](how-wrong/when-the-terms-change-v42.0.pdf), 75 pages: what is left of a price's error when those who correct it pay
+  for their means on other terms than a rent committed in advance.
+- [*The record*](how-wrong/the-record-v42.0.pdf), 62 pages: cases with numbers and sources, open questions, and
+  ideas that were found false, empty or already known.
+
+Second AI readers have read the companion works and the record in parts; not every statement in them has had a second
+reading, and they have no claims register. No human referee has examined them. Their sources and check scripts are in
+[`how-wrong/works/`](how-wrong/works/).
+
+The proofs were written and checked by AI systems under the direction of the author, who is responsible for
+the text. In the text of 71 pages and its appendices, each was checked by a reader other than its own author except one short proof, which is marked; a few steps also with the proof checker Lean.
+No human referee has examined them. Where the text says that something was not found in print, it means: not found
+in the works that we could read.
+
+The book, its nine parts, the core text and the new results are where they were and whole (with corrections in the book, in all nine parts, in the core text and in the new results). The new text
+is an entrance to them and does not replace them.
 
 **From Hypothesis to Quantitative Theory**
 
@@ -14,8 +65,8 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
-- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,886,146 bytes)
-- **SHA-256:** `1f100e092f20477cc857a7aec626721575f889b5743ba27432ed6d242acf513c` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,886,755 bytes)
+- **SHA-256:** `bff09357efbf2655b3d307a39d36dd6ff595ea2ea3083a5463b19088f1d2ccc1` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
@@ -30,7 +81,7 @@ That residual error persists for structural reasons, not because markets are slo
 | 9 | Measurement | 56 | [PDF](monograph/parts/the-price-of-being-right-v41.0-part9.pdf) |
 
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
-- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). `v41.1`: [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131). Zenodo assigns the version DOI of `v41.2` after the release.
+- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). `v41.1`: [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131). `v41.2`: [`10.5281/zenodo.25614494`](https://doi.org/10.5281/zenodo.25614494).
 - **arXiv:** [arXiv:2612.40434](https://arxiv.org/abs/2612.40434) (q-fin.MF, 24 December 2026) holds edition `v40.1`, 769 pages. Later editions are here and on Zenodo.
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
 - **References:** 288 entries in the bibliography.
@@ -40,9 +91,9 @@ Edition history: [`CHANGELOG.md`](CHANGELOG.md).
 
 ## What is in edition v41.2
 
-This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (unchanged since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. Start with the core text.
+This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. Within the theory, start with the core text.
 
-- The book: [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) and nine parts, unchanged.
+- The book: [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) and nine parts, with corrections in the book and in all nine parts.
 - The core text with its proof files: [`monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf`](monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf).
 - The new results: [`monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf`](monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf).
 
@@ -160,7 +211,7 @@ About 76,000 lines of Lean 4 in seven libraries, with 4,132 theorem and lemma de
 - Certificate 2.10 (`hf:cert:poisson`, the hidden-entry constants including `L_inf(1) > 0.611`): program and output in `verification/generators/v370_hidden_poisson/`.
 - Enclosures for entry and hidden entry: programs for the ratio bound, the Poisson pool and DR6 are included. No program is included for the sixteen-interval bisection of $\pi_1/\pi_2$, the six constant orderings of Remark 2.113 or the ball-arithmetic count certificates of Appendix 4E.
 - The reproduction programs reuse the numerical routines of the original generators, so they are not independent implementations. They certify numerics. The analytic reductions are proved in the text, except the three-pole lower bound of Certificate 8.22.
-- The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for later sections are in `verification/generators/v370_*`, `v380_*`, `v390_*` and `v400_*`. Apart from Certificate 2.10 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`; some also need a C compiler, and the programs that load `winfilt.c` (in `v400_fc_bifurcation` and `v410_threshold_sign`) need macOS.
+- The numerical programs for Law I primitives, the hidden-entry floor, adaptive Law IV and the solved joint budget are in `verification/generators/v360_*` with their saved outputs; those for later sections are in `verification/generators/v370_*`, `v380_*`, `v390_*` and `v400_*`. Apart from Certificate 2.10 they are numerical checks, not interval certificates. They need `numpy`, `scipy` and `mpmath`; some also need a C compiler, and the programs that load `winfilt.c` (in `v400_fc_bifurcation` and `v410_threshold_sign`) need macOS. The compiled filters are not shipped: run `make filters` once before these programs.
 - Empirical raw data and extraction pipelines are not distributed.
 - Long runs of the compiled programs in `verification/generators/v400_fc_bifurcation/`, repeated on a second machine (macOS): `bracket.py`, `bracket2.py` and `confirm.py` ran to the end and reproduce the saved output, `bracket2.py` up to the order of the lines. The repeat of `optimise.py` and of the programs after it was still running at the time of release.
 

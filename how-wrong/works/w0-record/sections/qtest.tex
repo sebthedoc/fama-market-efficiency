@@ -1,0 +1,39 @@
+\subsection{What has been tested, and how a test should be built}
+
+\paragraph{Has any result of this theory passed a test on market data?}\label{rec:e:passed}
+\qmark{both} What is known: no. None of our results has passed such a test, none explains the size of an observed absurd price or why a given price is wrong, none is a new theory of prices, and the errors in our theorems on correction are hidden ones. Our results are of one kind: how much any strategy can take at most. The text derives no size of error for any real market beyond small floors and no answer for competitive markets beyond the case of many small traders who rent capacity in advance, and beyond that lie the risks that rivals leave the error free, that noise traders never react and that no human referee has checked the proofs.
+\settle{it} one prediction stated beforehand, with a number for one real market, that could fail. \who{data}
+
+\paragraph{Do published changes of costs move errors with the power that the account says?}
+\qmark{both} What is known: The laws say with which power the error should grow as correction becomes dearer, but of three published episodes that we could read the powers run from $-1.7$ to $0.32$ against $\frac13$ to $1$, where at least four episodes and the whole cost would be needed (our computation). This neither confirms nor refutes them.
+
+\settle{it} episodes in which the whole cost of correcting changed by a known amount and the error can be read off. \who{data}
+
+\paragraph{Where the value is seen later, do the limits on error and gain hold?}
+\qmark{both} What is known: for a contract that pays one or nothing the mean squared error is at most the mean squared miss of the price as a forecast, and if the price is the best public forecast and the noise does not know the outcome, the informed gain before fees at most $S\sqrt{M_0-M_1}$, where $S$ is the size of the noise trade and $M_0$, $M_1$ the squared miss at the start and just before the end (proved: new results, Proposition N28.1). On the betting market Polymarket the pooled squared miss is 0.0771, so the typical error is at most 28 points \citep{kampakissunfiroozye2026}; this bound is wide and its sample includes prices from after outcomes were known. Winners' gains are published as a sum, 1.05 billion dollars on 67 billion of volume, luck included \citep{akeyetal2026}. No source that we read has, for one set of contracts, the net order flow of the uninformed and the gain of the informed.
+
+\settle{it} trade and settlement records of one venue, pooled over many contracts, with a stated way of separating the uninformed from the informed and the makers of offers. \who{data}
+
+\paragraph{How should such a test be built so that it can fail?}
+\qmark{both} What is known: one contract cannot test a mean, so contracts must be pooled, and purchases of yes and of no must be netted. The assumption that the price is the best public forecast is tested first: then the mean squared price change to the end equals $M_0-M_1$, and both sides come from prices and outcomes alone. If it fails, the limit on gains is not tested, though the limit on error still holds. On Polymarket the successful traders mostly fill the orders of others, so the orders of takers will not stand for the noise \citep{akeyetal2026}.
+
+\settle{it} the test run in that order on records collected for the purpose. \who{data}
+
+\paragraph{What can the nine questions about a market not do?}
+\qmark{both} What is known: \Door{} gives nine questions that start from the investors. The last five (who knows, may act, gains, can hold out, can compare) can be answered from public sources for many markets, but the first, how alike the mistakes are when weighted by money, mostly cannot. In the worked case of twin shares a gap of 10 per cent is no surprise, yet the method cannot say why ten and not five or twenty, and for internet shares it would have given much the same answers in 1998 as in 2000: it says where a large error can live and does not find it. Both cases were chosen knowing how they ended.
+
+\settle{it} the questions answered in advance for cases chosen without knowledge of the outcome, and a measure of the first. \who{data}
+
+\paragraph{How long a record is needed to show that a lasting gap is there to be earned?}
+\qmark{both} What is known: errors that fade over years are nearly invisible to tests on returns \citep{summers1986}. For twin shares, a printed mean return of 8.6 per cent and swing of 30.7 per cent a year imply about 51 invested years to stand two standard errors from zero (our arithmetic from \citealp{dejong2009}). This is a rough guide only, since the same sum gives 1.8 standard errors for the study's own 40 invested years, while its authors report significance at the 1 per cent level, and we cannot tell why from the printed table.
+
+\settle{it} the daily returns of the rule, from which the swing and the dependence between positions can be computed directly. \who{data}
+
+\paragraph{Can the number of insiders and the costs be read from market data?}
+\qmark{hidden} Without this the theory cannot be fitted to a market. What is known: the book identifies them from population moments only, with no finite-sample method, and with hidden entry it gives inequalities but no inversion. Its proposed test cannot yet be fixed in advance: the tick-size part, one design choice, a margin of equivalence and a new run with earlier-period parameters are missing. The link from tick size and auction interval to the theory rests on assumptions, two of which give opposite signs in some markets, and two cases of the effect of a longer interval are unsigned.
+\settle{it} a model of a discrete price grid, and a classification rule with controlled error. \who{theory, data}
+
+\paragraph{Do the data collected so far test the theory?}
+\qmark{both} A theory that no data have tested remains a piece of mathematics. What is known: the three descriptive data sets in the book do not test it causally, and their own acceptance rule (a required share of funds linked to a benchmark) is not met; much of the raw data behind them is not distributed with the book. A test out of sample would need permanent news, independent events on many dates and, for funds, holdings and costs matched over several quarters. Share registers that show every owner, as in Finland \citep{grinblattkeloharju2000}, could show who pays.
+\settle{it} a rule frozen before the data are opened, with stated power against named alternatives. \who{data}
+

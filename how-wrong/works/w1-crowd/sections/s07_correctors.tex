@@ -1,0 +1,116 @@
+\section{Correctors who bear risk}\label{cr:sec:correctors}
+
+\Idea
+So far the correctors had a given amount of money and bore no risk. Now let them be people. They know what the public could know, they pay nothing for that knowledge, and they dislike risk. The thing they buy can still turn out better or worse for reasons that nobody can foresee. So they take a limited position, and the price moves towards the truth only in proportion to their share of all the willingness to bear risk. They dilute the mistake. They do not cancel it.
+
+\Example
+The mistaken money makes the price 20 per cent too high when it is alone. Bringing the error down to 1 per cent takes correctors who are willing to bear 19 times as much risk as those who are mistaken.
+
+Suppose instead that correctors may come as they like. Each has the usual dislike of risk (relative risk aversion 2), finds it worth one per cent of their wealth not to be bothered, and the thing swings by 30 per cent until its value shows. Then the typical error that remains is 6 per cent. With a swing of 20 per cent it is 4. Neither number depends on how many mistaken people there are.
+
+\Statement
+\begin{assumption}[correctors with risk]\label{cr:ass:risk}
+The security pays $\pub+\eta$, where $\eta$ has mean zero and variance $\omega^2>0$ and is independent of all mistakes: it is the risk that no trade removes. Investor $i$ demands $c_i(X_i-p)$ with $X_i=\pub+\varepsilon_i$ and $c_i=Aw_i>0$. Corrector $j$ values at $\pub$, has the risk aversion $g_j$ (mean less $\frac12g_j$ times variance) and so demands $(\pub-p)/(g_j\omega^2)$. Net supply is zero. Write $R=\sum_j1/(g_j\omega^2)$.
+\end{assumption}
+If the mistaken investors have such preferences too, with risk aversion $g_i$ and the same view of the risk, then $c_i=1/(g_i\omega^2)$. So $A$ and $R$ are amounts of willingness to bear risk, in the same units. If there is a positive supply $Q_0$, read $\pub-Q_0/(A+R)$ for $\pub$ below: the price that would be paid if nobody were mistaken. The reward for risk is then inside the benchmark, and $p$ less the benchmark is error of belief alone. This reading is for given $R$, that is for (a) to (c) below. In (d) the supply is zero: with a positive supply correctors are also paid for bearing it, more of them come, and less error is left.
+
+\begin{theorem}[the floor with correctors who bear risk]\label{cr:thm:risk}
+Let Assumption~\ref{cr:ass:risk} hold, let the mistakes be as in Theorem~\ref{cr:thm:comp}, and put $\bar\beta=B/A=\sum_iw_i\beta_i$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item There is exactly one price that clears the market: $p-\pub=D/(A+R)$ with $D=Bf+\sum_ic_iu_i$. Correctors absorb the share $R/(A+R)$ of every error.
+\item $\displaystyle\frac{|B|\,\E|f|}{A+R}\le\E|p-\pub|\le\frac{|B|\,\E|f|+A\bar\sigma\sqrt{H(w)}}{A+R}$. If also $\E f^2<\infty$ and $\E[fu_i]=0$, then $\E(p-\pub)^2=\E D^2/(A+R)^2$ with $\E D^2=B^2\E f^2+\sum_ic_i^2\E u_i^2$.
+\item An expected error of at most $\delta$ requires $R/A\ge|\bar\beta|\,\E|f|/\delta-1$. The requirement does not depend on $N$.
+\item Let correctors, each with risk aversion $g$, come freely, before they know the size of the error, and let being there cost each of them as much as a sure loss of $\chi>0$. Treat their number as continuous, and let $\E f^2<\infty$ and $\E D^2>0$. Then there is exactly one equilibrium, and
+\[
+ \E(p-\pub)^2=\min\Bigl\{\frac{\E D^2}{A^2},\ 2\chi g\,\omega^2\Bigr\}\ \ge\ \min\bigl\{\bar\beta^2\,\E f^2,\ 2\chi g\,\omega^2\bigr\}
+\]
+for every $N$ and all weights.
+\end{enumerate}
+\end{theorem}
+\Proof
+\begin{proof}
+(a) Clearing is $\sum_ic_i(\pub+\varepsilon_i-p)+R(\pub-p)=0$. The left side is linear in $p$ with the slope $-(A+R)<0$. (b) By (a) the error is that of Assumption~\ref{cr:ass:demand} with $K=0$ and $\lambda=1/(A+R)$. Theorem~\ref{cr:thm:comp} gives the bounds. In the square the cross terms vanish. (c) Solve the lower bound in (b) for $R$. (d) Given $p$, a corrector holds $(\pub-p)/(g\omega^2)$, and this is worth $(p-\pub)^2/(2g\omega^2)$ to them. Averaged over $p$ this is $\Gamma(R)=\E D^2/\bigl(2g\omega^2(A+R)^2\bigr)$, which decreases strictly and continuously to zero. If $\Gamma(0)\le\chi$ nobody comes, and the mean square is $\E D^2/A^2\le2\chi g\omega^2$. Otherwise exactly one $R>0$ has $\Gamma(R)=\chi$, and there $\E D^2/(A+R)^2=2\chi g\omega^2<\E D^2/A^2$. Finally $\E D^2\ge B^2\E f^2$.
+\end{proof}
+\lean{in full from the demands onward; the demand of a corrector is assumed there and not derived}
+
+If preferences are of the constant absolute kind and everything is normal, $2\chi g$ becomes $e^{2\chi g}-1$. For one common mistake this is what the entry condition of \citet[eq.~19 of the working paper]{grossmanmiller1988} gives for market makers. A normal error of variance $v$ is then worth $-\frac1g\ln\E e^{-(p-\pub)^2/(2\omega^2)}=\frac1{2g}\ln(1+v/\omega^2)$. In the example ($\chi g=0.02$, $\omega=0.3$) this changes 6.0 per cent to 6.1.
+
+\subsection{Free information is not enough}\label{cr:sec:imposs}
+
+\citet[p.~404]{grossmanstiglitz1980} showed that if information costs something, prices cannot reflect all of it. Free information, they said, is a \emph{necessary} condition. Fama's list of 1970 also asked that all agree on what the information means. Keep information free and drop only that agreement. Is the price then right?
+
+\begin{theorem}[free information, shared misreading]\label{cr:thm:imposs}
+Let the mistakes be as in Theorem~\ref{cr:thm:comp} with $0<\E|f|$ and not all $\beta_i$ zero. Let one of the following hold:
+\begin{enumerate}[nosep]
+\item[(1)] Assumption~\ref{cr:ass:demand}, and $|Bf|$ exceeds $K$ with positive probability;
+\item[(2)] Assumption~\ref{cr:ass:risk}, with a finite $R$;
+\item[(3)] Assumption~\ref{cr:ass:risk}, with free entry at a cost $\chi>0$, and $\E f^2<\infty$.
+\end{enumerate}
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\bar\beta\ne0$, the error has a positive floor that does not depend on $N$ or on $H(w)$:
+\begin{align*}
+&\text{(1)}\ \Gap\ge\lambda\,\E(A|\bar\beta f|-K)^+,\qquad
+\text{(2)}\ \E|p-\pub|\ge\tfrac{A}{A+R}\,|\bar\beta|\,\E|f|,\\
+&\text{(3)}\ \E(p-\pub)^2\ge\min\{\bar\beta^2\E f^2,\,2\chi g\omega^2\}\quad\text{and}\\
+&\phantom{\text{(3)}\ }\E|p-\pub|\ge|\bar\beta|\,\E|f|\cdot\min\Bigl\{1,\Bigl(\tfrac{2\chi g\omega^2}{\bar\beta^2\E f^2+\bar\sigma^2}\Bigr)^{1/2}\Bigr\}.
+\end{align*}
+Each bound holds with $|\bar\beta|$ replaced by any smaller positive number, and so for all crowds with $|\bar\beta|\ge b_0>0$ at once.
+\item The divisions of the money for which $\bar\beta=0$ form a set of volume zero in the set of all divisions among $N$ people. If all $\beta_i$ have the same sign, there is none.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(a) (1) is Theorem~\ref{cr:thm:comp}. The integrand is positive with positive probability, so the bound is positive. (2) and the first part of (3) are Theorem~\ref{cr:thm:risk}(b) and~(d). For the second part of (3), $\E|D|\ge A|\bar\beta|\E|f|$ by (b) there. Also $\E D^2\le A^2(\bar\beta^2\E f^2+\bar\sigma^2)$, because $\sum_ic_i^2\E u_i^2\le A^2H(w)\bar\sigma^2\le A^2\bar\sigma^2$. In equilibrium $A/(A+R)=\min\{1,(2\chi g\omega^2)^{1/2}A/(\E D^2)^{1/2}\}$, and $\E|p-\pub|=\E|D|/(A+R)$. All bounds are nondecreasing in $|\bar\beta|$. (b) Put $w_N=1-\sum_{i<N}w_i$. The condition $\sum_iw_i\beta_i=0$ reads $\sum_{i<N}(\beta_i-\beta_N)w_i+\beta_N=0$. If some $\beta_i\ne\beta_N$, this is a proper affine subspace of $\mathbb R^{N-1}$, which has volume zero. If all are equal, they are equal to a number that is not zero, and there is no solution. A weighted mean of numbers of one sign is not zero.
+\end{proof}
+\lean{(a) in full from the demands onward; (b) in full}
+
+So free information is necessary for a right price and not sufficient. No ignorance is needed on the side of the correctors, who know $\pub$ exactly. Nor is the cost in (3) a cost of information. It is what it costs somebody who already knows to commit money to a risk, and it does no harm if there is no risk.
+
+\begin{proposition}[none of the conditions can be dropped]\label{cr:prop:needed}
+(i) If no money is exposed to mistakes, the price is right. (ii) Without a shared mistake ($f=0$), and (iii) if the money behind it balances ($\bar\beta=0$), $\Gap\le\lambda A\bar\sigma\sqrt{H(w)}$, which tends to $0$ as the money is spread more thinly. (iv) If the mistakes are bounded and $K$ exceeds $A(|\bar\beta|\max|f|+\max_i\max|u_i|)$, the error is zero. In Theorem~\ref{cr:thm:risk} it tends to zero if $R\to\infty$, and under free entry if $\chi\to0$.
+\end{proposition}
+\begin{proof}
+(i) $D=0$, and if correctors with $R>0$ are present, $R(\pub-p)=0$. (ii), (iii) $\Floor(B)=0$ in~\eqref{cr:eq:bounds}. (iv) $|D|\le K$. The other two are the upper bounds in Theorem~\ref{cr:thm:risk}(b) and~(d).
+\end{proof}
+\lean{(i)--(iv); in (i) for the demand and with correctors present} With free entry and no other correctors, case (i) has no trade at all, and the market does not fix a price.
+
+This is a result about what is needed, and it should not be read as saying that right prices are impossible. With correctors who bear unlimited risk, or come at no cost, prices are right in the limit. But the number of investors replaces neither them nor the balance of the money.
+
+\subsection{Nearly balanced?}\label{cr:sec:balance}
+
+An exact balance has volume zero. A \emph{near} balance is all one needs for a small error, and volume does not speak against it. Three things do. First, the same news, accounting rule or computer model pulls most readers the same way, and if all are pulled the same way there is no balance to be near to. Second, right money dilutes and does not cancel (Theorem~\ref{cr:thm:coverage}(vi)). Third, adding people does not lead towards a balance.
+
+\begin{proposition}[a larger crowd is not nearer to balance]\label{cr:prop:generic}
+Let the division of the money be uniformly distributed over all divisions among $N\ge2$ people. Put $\beta_0=\frac1N\sum_i\beta_i$, $s_\beta^2=\frac1N\sum_i(\beta_i-\beta_0)^2$ and $r=\max_i\beta_i-\min_i\beta_i>0$. For $\eta>0$
+\[
+ \Pp(|\bar\beta|<\eta)\le\frac{2\eta(N-1)}r,\qquad\text{and, if }|\beta_0|>\eta,\quad \Pp(|\bar\beta|<\eta)\le\frac{s_\beta^2}{(N+1)(|\beta_0|-\eta)^2}.
+\]
+\end{proposition}
+\begin{proof}
+Choose $i,j$ with $|\beta_i-\beta_j|=r$, and let $z=w_i+w_j$. For the uniform law on the simplex, $w_i/z$ is uniform on $[0,1]$ and independent of $z$ and of the other weights. So, given these, $\bar\beta$ is uniform on an interval of length $zr$, and lies in $(-\eta,\eta)$ with probability at most $2\eta/(zr)$. For $N>2$, $z$ has the density $(N-1)(N-2)z(1-z)^{N-3}$, so $\E[1/z]=N-1$; for $N=2$, $z=1$. For the second bound, $\E\bar\beta=\beta_0$ and $\Var\bar\beta=s_\beta^2/(N+1)$. Apply Chebyshev's inequality.
+\end{proof}
+So if the average exposure stays away from zero, and exposures do not spread without limit as the crowd grows, the chance of a near balance falls at least as fast as $1/N$. If exposures do spread, it need not fall: with $\beta=(N,0,\dots,0)$ it tends to $1-e^{-\eta}$. The uniform law is an illustration. How money is really divided is a matter of fact.
+
+\Credit
+Errors that survive because correction is risky are the subject of \citet{delong1990}, \citet{shleifersummers1990} and \citet{shleifervishny1997}. There the risk comes from the noise itself over a short horizon, or from clients who withdraw; here it is the plain risk of the thing, in one period. \citet{shiller1984} has the mixture of value and ordinary demand, weighted by the risk aversion and wealth of `smart money'. Free entry follows \citet{grossmanstiglitz1980}. Part (d) is for one mistake with a normal law and mean zero the free entry of market makers in \citet{grossmanmiller1988}: the price concession is shared among those who come, they come until it no longer pays the cost of being there, and what is left does not depend on the size of the imbalance. In \citet{delong1990} the price error already depends on the share of those who err and not on their number. That people who share a prior and the same public news may read them differently, and trade, is due to \citet{harrisraviv1993}; see also \citet{kandelpearson1995}, \citet{hongstein2007} and \citet{banerjeekremer2010}. That right prices can fail with free information is therefore not new. What we add is narrower: a floor for any number of people and any division of the money, with the two-sided bound beside it, the share of risk-bearing that must be right, and the list of what cannot be dropped.
+
+The mean square in Theorem~\ref{cr:thm:risk}(b) is a product of two things that have been measured separately. $\E D^2$ is a quadratic form in the owners' money and the likeness of their demands, which is what \citet{greenwoodthesmar2011} call fragility. The factor $1/(A+R)^2$ is the square of the price multiplier of a market with inelastic demand \citep{gabaixkoijen2021,koijenyogo2019,koijenrichmondyogo2024}. Demand that moves for reasons other than value is documented in fire sales of funds \citep{covalstafford2007}, in trades that follow flows \citep{lou2012} and in common parts of order flow \citep{hasbrouckseppi2001}, and it is worse where ownership is concentrated \citep{chendusun2026}.
+
+\Meaning
+`Sufficient resources' now has a meaning: willingness to bear risk in proportion to that of the people who err, with the factor $|\bar\beta|\E|f|/\delta-1$. This is a ratio of appetites for risk, and wealth is only one source of it. Mistaken people who are also overconfident take more risk per unit of wealth, and then right wealth must be larger still. Limits on borrowing make $R$ smaller, and smallest in bad times \citep{grombvayanos2002,brunnermeierpedersen2009}; money that moves slowly does the same in the short run \citep{duffie2010}. The theorem does not say how large the floor is in any market. That needs $\bar\beta$, $f$ and $R$, which nobody has measured together \open.
+
+\subsection{What sets the error that is left}\label{cr:sec:sets}
+
+Whether the money behind the shared mistake decides depends on who corrects. Table~\ref{cr:tab:sets} collects the answers of this work for a large crowd.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{4.6cm}L{6.4cm}L{3.0cm}@{}}\toprule
+Who corrects & What sets the error & Where \\ \midrule
+a given amount of money & the money behind the mistake times the size of the mistake, less that amount & Theorem~\ref{cr:thm:comp} \\[2pt]
+a given willingness to bear risk & the size of the mistake times the money behind it, as a share of all that bears risk & Theorem~\ref{cr:thm:risk}(a)--(c) \\[2pt]
+anybody who pays the cost of coming & that cost and the risk, if the mistake is large enough to draw them & Prop.~\ref{cr:prop:earn}, Theorem~\ref{cr:thm:risk}(d) \\[2pt]
+nobody, but those who err lose their money and new ones arrive & how fast new mistaken money arrives & Prop.~\ref{cr:prop:intake} \\ \bottomrule
+\end{tabular}
+\caption{What sets the error that is left. In the first two rows the size of the shared mistake counts as much as the money behind it. In the third it need only be large enough to draw correctors, and in the last it does not count. In the first and the last row the error also grows with the effect of demand on the price, $\lambda$. The number of investors stands in no row.}\label{cr:tab:sets}
+\end{table}
+
+The third row is for things that pay out before the correctors leave. If they must first sell to somebody else, it also matters how fast the error fades (Section~\ref{cr:sec:sellagain}).

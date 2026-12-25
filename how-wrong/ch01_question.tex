@@ -1,0 +1,109 @@
+\section{The question}\label{sec:question}
+
+\subsection{A price that fails a school sum}
+
+On 2 March 2000 the firm 3Com sold a small part of its subsidiary Palm to the public and kept 95 per cent. It had announced that within the year its own shareholders would receive the remaining Palm shares, 1.525 for each share of 3Com. So a share of 3Com was worth at least one and a half Palm shares, plus whatever the rest of 3Com was worth, and the rest had more than ten dollars a share in cash and securities alone.
+
+At the end of the first day Palm stood at 95.06 dollars and 3Com at 81.81. The Palm shares inside one share of 3Com were thus worth about 145 dollars, and the market valued the whole at 82. It said that the rest of 3Com, a profitable firm with cash, was worth minus 63 dollars a share, or minus 22 billion in all. The newspapers explained the sum the next morning. It took more than two months before the sum came out positive \known{\citealp{lamontthaler2003}}.
+
+This case is worth keeping in mind because the usual excuse is missing. Nobody needed a theory of what a firm is worth, and the mismatch was public. It even had a promised end: the remaining Palm shares were to be handed out, though the exact date and the tax ruling that it needed were still open. If a price can be wrong here, what about prices for which no such sum exists?
+
+\subsection{What we mean by value, error and absurd}\label{sec:words}
+
+The \emph{value} of a thing, in this text, is the best estimate that can be made today of what it will pay its owner, allowing for time and risk, from all that is known to those who trade it, or could be found out by somebody who took the trouble. It need not turn out right. A lottery ticket has a value before the draw.
+
+The \emph{error}, or \emph{gap}, is the distance of the price from the value. Nobody can measure it unless the value can be worked out.
+
+There are two kinds of error, and much depends on keeping them apart.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item A \emph{visible} error is one against what is public: the price is not the best estimate that the public could make. Sometimes anybody who does a sum can prove it, as with Palm. Where the value is hard to work out it may be impossible to prove, and then people argue about it.
+\item A \emph{hidden} error is known only to some of those who trade, or in pieces, or not yet to anybody who trades. The price is the best estimate that the public can make, and it is still far from what the informed know, or from what somebody would know who took the trouble.
+\end{itemize}
+The cases in this text are about the visible kind, or about prices of which people argue whether they are of that kind. Our strongest theorems (Sections~\ref{sec:account}, \ref{sec:parts} and~\ref{sec:stops}) are about the hidden kind, in markets whose public is sensible. We say each time which one is meant.
+
+We call a price \emph{absurd} if it is at least twice, or at most half, of every estimate that a careful person could defend from what is public. So an absurd price is a visible error, and a large one. A hidden error can be just as large, but then the price can be defended, and nobody outside can call it absurd. Both parts of the definition matter. The first is about size. A price that fails a school sum by 1 per cent is wrong beyond doubt, but nobody would call it absurd. The second is about defence. A price that looks wild, but that a careful person can defend, is \emph{disputed}, and we call it so, however high it is. The factor of two is a convention, nothing more. It is an old one: \citet{black1986} was willing to call a market efficient if its prices are within a factor of two of the value nearly all the time. How often real prices are within a factor of two of a \emph{known} value, we have not found measured. Black offered his figure as a guess \known{same, through \citealp{kyleobizhaeva2016}}. \citet{kyleobizhaeva2019} put numbers to it. If `nearly all the time' means nine times out of ten, a factor of two stands for a typical error of about 42 per cent, for a normal error of the logarithm. A share that swings by 35 per cent a year has such an error, in their model, if meaningless pushes take about a year to halve \known{same; Section~\ref{sec:outside}}. The nearest thing to a measurement concerns whole markets. \citet{bouchaud2017} fit a model of trends and slow return to long records of share indices, bonds, currencies and commodities. They read from it that a price strays from its own long trend by typically 35 to 50 per cent, a factor of about one and a half, and needs 8 to 16 years to come back \known{same}. They call these figures rough. And a price's own trend is not its value: whatever the trend itself gets wrong does not show.
+
+By this measure Palm was a case. The thing that was priced absurdly was the rest of 3Com: minus 63 dollars for something that held more than ten dollars in cash. The twins that we shall meet, some 10 per cent apart, were in error and not absurd. Internet shares in 2000 are disputed to this day.
+
+How absurd can it get? Two examples show the range. Chinese A shares once cost nine times as much as B shares with the same rights, though part of that may have had reasons (Section~\ref{sec:alike}). And some Chinese warrants that were all but certain to expire worthless had a price above the most that they could ever pay (Section~\ref{sec:uncheck}). Against a value near zero a ratio has no meaning. We know of no upper limit \open.
+
+\subsection{Two reasons why prices should be right}
+
+There are two classical reasons to trust a price.
+
+The first is that \emph{mistakes cancel}. Some people value a thing too high and others too low. In a large crowd the errors wash out, as they do when many people guess the weight of an ox.
+
+The second is that \emph{somebody corrects the rest}. If the price is too high, those who know better sell and earn; if it is too low, they buy. In doing so they push the price towards the value.
+
+\citet{fama1965a} set out both and saw the weak spot of each. He found `no strong reason to expect' that the estimates of different people are independent of each other (p.~37). And he asked how many superior analysts it takes to put things right, and answered that their power `probably depends more on the extent of their resources than on their number' (p.~40). In his later review the question became the milder condition that `sufficient numbers' of investors have access to the information \citep[p.~388]{fama1970}. \citet{fama1965faj}, a short version of the first article for a wider public, kept the numbers and left the question out.
+
+The whole of this work grew out of that question. Each of the two reasons has a condition:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item mistakes cancel by themselves only if they are \emph{not alike};
+\item correctors act only if they \emph{know}, \emph{can}, and \emph{gain}, if they can \emph{hold out} until they are paid, and if they have something to \emph{compare} the price with.
+\end{itemize}
+
+\subsection{A billion investors are not enough}\label{sec:billion}
+
+Suppose that $N$ people each hold an equal part of the market. Each values the asset with an error of typical size $\sigma$, and any two errors have the correlation $\rho$. The price is the average of the valuations. Then the mean square of its error is
+\begin{equation}\label{eq:alike}
+\sigma^2\Bigl[\frac{1-\rho}{N}+\rho\Bigr].
+\end{equation}
+The first term is what cancels. The second does not depend on $N$ at all. However many people there are, together they are worth fewer than $1/\rho$ independent ones. If the correlation is one in a hundred, a billion investors judge no better than a hundred would who made up their minds separately (Figure~\ref{fig:crowd}).
+
+The formula is old, and we claim no part of it \known{\citealp{clemenwinkler1985}; in the same form, eqs. 8 and 9, for the volatility that unequal owners cause, \citealp{greenwoodthesmar2011}}.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[width=0.82\textwidth,height=6.4cm,xmin=1,xmax=3e9,ymin=2e-5,ymax=1.6,
+xlabel={number of investors},ylabel={typical error of the price},
+axis lines=left,ymajorgrids,grid style={gray!20},samples=80,domain=1:1e9,clip=false,
+every axis plot/.append style={thick}]
+\addplot[black!45,dashed]{sqrt(1/x)};
+\addplot[blue!80!black]{sqrt((1-0.0001)/x+0.0001)} node[right,font=\footnotesize]{$\rho=0.0001$};
+\addplot[blue!80!black]{sqrt((1-0.01)/x+0.01)} node[right,font=\footnotesize]{$\rho=0.01$};
+\addplot[blue!80!black]{sqrt((1-0.1)/x+0.1)} node[right,font=\footnotesize]{$\rho=0.1$};
+\node[font=\footnotesize,black!60,anchor=west] at (axis cs:3e6,2e-4){no likeness};
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{A crowd stops getting wiser. The error of one person is set to 1, and both scales are logarithmic. If the mistakes have nothing in common (dashed) the error of the average falls for ever. If they are ever so slightly alike it stops falling at $\sqrt\rho$. Formula \eqref{eq:alike}.}\label{fig:crowd}
+\end{figure}
+
+What we add concerns the argument for efficient prices rather than the formula. Let investors differ in wealth, and let their mistakes have a shared part, which some follow more than others.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item If all valuations lie on one side of the value, so does the price, for every number of investors. If the value lies inside the range of opinions, the price can still be far away: in a market of any size where half of the money is exactly right and the other half makes one shared mistake, the price is off by half of that mistake \ours{Appendix, Theorem A.3; the example is plain arithmetic}.
+\item What counts is the money behind the shared mistake, after the money on the other side has been subtracted. For a given amount of money that corrects, that net sum and the size of the mistake set a floor for the expected gap between price and value. More investors, with the same money spread more thinly, shrink only the part above the floor \ours{Appendix, Theorem A.6}.
+\end{itemize}
+These statements hold for valuations that people do not revise when they see the price. Learning from the price can hurt (Section~\ref{sec:teacher}), and it can help. If all lean on a shared mistake to the same degree, and nobody who knows better trades, it does not remove the mistake. We know one exception to the rule that a crowd keeps what it shares. A very large crowd can shed a shared mistake by itself, without anybody who knows better, if people lean on it to \emph{different} degrees. This asks for a good deal: each must know her own degree, how the degrees are spread over the money and how strong the noise is, all must learn rightly from the price, no money may trade without learning, and the noise in supply must be small against the spread \known{in substance, by our deduction from a theorem on how markets gather knowledge: \citealp{lambertostrovskypanov2018}, for traders who move the price, read in part}. For traders who do not move it, the exact error and how fast it vanishes are worked out in \emph{A billion investors}, Section~8, a work beside this one \ours{for a crowd without end; not found in print, in a search that was not exhaustive}. Number alone does not correct such a price. A large crowd whose members differ, know how they differ and listen to the price can, because together they hold what none of them holds alone.
+
+\emph{How alike are real mistakes?} Nobody has measured this for a whole market \open. Two sets of data give a feeling for it.
+
+\citet{kumarlee2006} report how similarly random groups of clients of an American broker traded from 1991 to 1996. Turned into a correlation between single persons, their table gives between 0.0002 and 0.002, depending on how one allows for the fact that few trade in any one month and that trades differ in size. If their \emph{mistakes} were as alike as their \emph{trades}, any number of such clients would be worth only 4,300 independent people, or 1,200, or 440 \ours{Appendix, Lemma D.1; our conversion of their Table II}. The likeness falls as the groups grow, so no single number fits these data, and the three are summaries. And people also trade alike for good reasons. So mistakes may well be less alike than trades, and the crowd worth more than these numbers say.
+
+Is that good or bad news for the price? It is good news. A crowd that is worth 4,300 independent people has a shared error of 1/65 of one person's, and one that is worth 440 has 1/21. If each client were wrong by 50 per cent, all of them together would be wrong by 0.8 to 2.4 per cent (our arithmetic). \emph{Likeness of this size cannot make an absurd price.} It is enough to show that the error never vanishes, and not enough to show that it is large.
+
+The second set is of professional forecasters of the American economy, about 35 in each survey since 1968. For interest rates, and for unemployment outside 2020 and 2021, we estimate that their errors are so alike that the 35 are worth at most about two to seven independent ones, depending on the series, so that the shared error is at least between two fifths and seven tenths of one person's. With those two years kept in, the likeness for unemployment is weak or absent beyond the current quarter. For growth and the broad price index of the national accounts we found no such likeness, and for consumer prices only in forecasts of the current quarter. The pattern would also arise if each forecaster were sensible but did not know what the others see \ours{Appendix, Section D.2; data of \citealp{spfdata}}. Forecasters are not investors, but they are a trained, well-informed and competitive crowd.
+
+What follows for absurd prices is worth stating plainly, because it steers the rest of the text. To be off by half when each person is typically off by as much as the whole value, a crowd needs a correlation of about a quarter, a hundred times and more what the clients of the broker show. So in a quiet market the likeness that we can measure among private investors does \emph{not} do it, and theirs was measured in trades and not in mistakes. The forecasters are another matter. Their errors about interest rates are as alike as that, and more, from about one quarter ahead on. But they are not investors with money behind their views, and how far the price of a thing would be off if it followed them depends on how large the typical miss of one of them is against the value of that thing. The surveys do not say. For the crowd of investors one of three things must be added. The shared part must \emph{grow}, for instance because people learn from the price (Section~\ref{sec:teacher}; whether it does so in real markets is partly seen and not shown). Or the money behind a shared mistake must be \emph{concentrated} in few hands or in one kind of fund, so that the number of heads says little. Or \emph{another cause} must act, one that needs no shared mistake at all (Sections~\ref{sec:resale} and~\ref{sec:few}, and forced trades, Section~\ref{sec:low}).
+
+\subsection{Why the record of prices does not settle it}\label{sec:tests}
+
+One may object that economists have tested prices for sixty years and have found them hard to beat. That is true, and it shows less than it seems to.
+
+\citet{summers1986} imagined a market whose price is typically about 30 per cent away from value, with errors that take some three years to halve. In fifty years of monthly returns a standard test would hardly notice. For an even chance of catching the error one would need just over 5,000 years of data. So a failure to find easy profits is weak evidence that prices are right, and none at all against errors that fade slowly \known{\citealp{summers1986}}.
+
+The same holds for every test that uses returns alone, not just for the usual ones: for any size of the gap and any length of the record there is an error slow enough to escape \ours{Appendix, Theorem A.8; only one step of the arithmetic has been machine-checked}. Two limits should be named. The theorem is proved for one model, in which both the news and the errors are normal and the errors fade at a constant rate. And the nearest known result, that of \citet{blough1992}, says something close for a large family of tests on series of this kind; we have read it in abstract only. Ours adds an explicit bound.
+
+`Hard to beat' and `right' are therefore two different things. This difference comes back in several forms below, and in Section~\ref{sec:parts} it will turn out that a price can be almost impossible to beat for each person and yet far from what they know together.
+
+There is a second reason why such tests settle little. Whoever tests a price tests at the same time an idea of what return people ask for. If the price is low, it may be wrong, or people may want more pay for the risk. If it is high, they may be content with less. \citet{fama1970,fama1991} made this point, and it stands against us as well as for us. \citet{shiller1981} found that American share prices had moved far more than later dividends could justify, if the return that people ask for is constant \known{same}. \citet{campbellshiller1988} gave a way to divide the movements among news of dividends, changes in the return, and a rest that neither explains. \citet{cochrane2011} writes that by now all of the variation of prices against dividends seems to go with changes in the return \known{both by their abstracts}. Whether such a change is pay for risk or an error, the prices alone do not say. So for a whole market no measured gap is beyond dispute. That is why our clearest cases are pairs of things with the same value. Even there the objection is met only if the same people can hold both. Where two crowds are kept apart, as with the Chinese shares of Section~\ref{sec:alike}, each may ask for a return of its own.
+
+\subsection{Three questions}
+
+An absurd price needs a birth and a block. Something must push the price away, and something must stop those who would push it back. It recovers when a block is lifted or when the push runs dry. The rest of this text takes these in turn:
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Why can a price become absurd? (Section~\ref{sec:birth})
+\item What can prevent its recovery? (Section~\ref{sec:block}, and Section~\ref{sec:together} on how the causes act together)
+\item What does recovery need? (Section~\ref{sec:recovery})
+\end{enumerate}
+Before that comes the part of the work that is most our own: the account of what correction costs and who pays for it. Four things in this text are shown and not only argued, each in a model with its conditions, and a reader may want to look out for them. The money behind a shared mistake and the size of the mistake set a floor to the error that no number of investors removes, as long as they do not learn from the price (Section~\ref{sec:alike}). If knowledge is spread in pieces, a price can be nearly impossible to beat for everybody and far from what they know together (Section~\ref{sec:parts}). If those who pay for correction may leave, open competition ends at one certain error or at no market at all (Section~\ref{sec:stops}). And if the value of a thing is never shown, there is a border beyond which no small corrector can live on correcting this one thing (same section). Somebody who has a price in mind and wants to judge it can go to Section~\ref{sec:own}.

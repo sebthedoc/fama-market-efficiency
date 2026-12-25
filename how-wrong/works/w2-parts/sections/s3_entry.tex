@@ -1,0 +1,53 @@
+\section{What free entry fixes, and what it leaves alone}\label{pa:sec:entry}
+
+\Idea
+A trader earns from the distance between the price and what she herself believes. She does not earn from the distance between the price and the value, unless she knows the value. Free entry looks at earnings. So it presses the first distance down to what the rent allows, and it does not even see the second.
+
+\Example
+A firm has ten independent parts of equal size, and the public alone would be wrong about the whole by 30 per cent, as a typical size. One part then has the typical size $30/\sqrt{10}=9.5$ per cent. The first person who comes and knows one part is ahead of the price by $9.5$ per cent. (Numbers in this section are invented, and all sizes are roots of mean squares.)
+
+Let the rent be such that a lead of 10 per cent just pays it. Then she does not come, and nobody does. The price stays wrong by 30 per cent. A person who knew all ten parts would be ahead by 30 per cent, and since pay grows with the square of the lead, she would earn nine times the rent. The knowledge is there, and it would pay well if it were in one head.
+
+Now let the rent be lower, so that a lead of 9 per cent pays it. People come, and they come until each of them is ahead by exactly 9. This is all that free entry says. What each of them does not know about the other nine parts stays in the price in full.
+
+\Statement
+Let $V_i=\E\bigl(\mu-\E[\mu\mid\mathcal G^i]\bigr)^2$ be the error with which kind $i$ knows the value. Here $\mathcal G^i$ is all that she knows: her part, her coins and the record. We call $V-V_i$ the mean square of her \emph{lead}.
+
+\begin{proposition}[what free entry fixes]\label{pa:prop:entry}
+Let the news have any law with $0<V_0<\infty$.
+\begin{enumerate}[label=(\roman*)]
+\item In every competitive equilibrium
+\[
+ V=V_i+2k\qquad\text{for every active kind }i .
+\]
+So all active kinds know the whole value equally well, in the sense of the mean squared error. They need not know the same things, or agree. For a kind $j$ that stays away, $V\le V_j+2k$.
+\item No trade is an equilibrium if and only if $2k\ge V_0-V_i^0$ for every kind $i$, where $V_i^0$ is the error with which she knows the value from her own part and what the public knows at the start. In the market of Section~\ref{pa:sec:law}, with $m$ equal parts, this means $2k\ge V_0/m$.
+\end{enumerate}
+\end{proposition}
+
+\Proof
+\begin{proof}
+(i) Let $q=\E[\mu\mid\mathcal G^i]$ be her estimate. The order $y$ and the price depend on what she knows, so $\E[y(\mu-p)]=\E[y(q-p)]$, and \eqref{pa:eq:unit} is
+\[
+ \tfrac12\E(q-p)^2-\tfrac12\E\bigl(y-(q-p)\bigr)^2-k .
+\]
+So $y=q-p$ is the only best order, and it earns $\frac12\E(q-p)^2-k$. She knows the public record. So $\mu-q$ is uncorrelated with $q-p$, and
+\[
+ V=\E(\mu-q)^2+\E(q-p)^2=V_i+\E(q-p)^2 .
+\]
+In equilibrium a unit of an active kind earns neither less nor more than its rent. So $\E(q-p)^2=2k$. For a kind that stays away an additional unit would not earn more than its rent, so there $\E(q-p)^2\le2k$.
+
+(ii) If nobody trades on knowledge, the flow is pure noise and tells nothing. The price is what the public knew at the start, and the error is $V_0$. A single small trader does not change this. From the flow she learns nothing, so she knows the value with the error $V_i^0$, and by the computation in (i) the best that a unit of hers can earn is $\frac12(V_0-V_i^0)-k$. No trade is an equilibrium if and only if this is not positive for any kind.
+
+For the market of Section~\ref{pa:sec:law} let $c=1+(n-1)\rho_W$. All parts have the same reversion, so from the path of $\mu_i$ alone her estimate of $\mu$ is $c\,\mu_i$. Its mean square is $c^2\,\E\mu_i^2$. As $V_0=\E\mu^2=nc\,\E\mu_i^2$, the difference $V_0-V_i^0$ is the share $c/n=1/m$ of $V_0$.
+\end{proof}
+
+\Credit
+That knowing more must earn its cost is the principle of \citet{grossmanstiglitz1980}, and the split of the error in the proof is the theorem of Pythagoras for estimates. For traders who all have the same knowledge, the case $V_i=0$ belongs to the law \eqref{pa:eq:2k}. We claim no novelty for the proposition. It is here since all later sections stand on it.
+
+\Meaning
+\emph{A test of single traders measures $V-V_i$.} Suppose that somebody follows the forecasts or the gains of the best informed traders, year after year, and finds that before costs they are ahead of the price by a hair. In this market that is what must be found, and the finding is an estimate of the rent. It holds for one part and for a hundred, and for prices that are nearly right and prices that are far off. A test that joins the forecasts of all kinds of traders sees more, though for a small rent still only a small share of the error. Section~\ref{pa:sec:joined} computes how much.
+
+\emph{Knowledge can stay away altogether.} If the value falls into $V_0/(2k)$ equal parts or more, no part is worth its rent as long as nobody trades, although the whole would be. More people who each know one part do not change that. That no trade is then the only stationary linear outcome is part of Theorem~\ref{pa:thm:law}.
+
+\emph{What the proposition does not say} is how large $V_i$ is. It depends on how much a trader can learn about the other parts from the flow, and this depends on how the others trade, who are in the same position. That is the subject of the next section. The proposition also needs its conditions: capacity rented in one amount for all time, a cost that grows with the square of the order, and traders too small to be noticed. For other costs something else stands in the place of $2k$ (\Door, Proposition~B.5), and the split of the error into what she does not know and her lead stays.

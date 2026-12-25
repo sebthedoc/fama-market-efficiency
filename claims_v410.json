@@ -3594,7 +3594,7 @@
     "fb:num:gap",
     "fb:num:astar"
    ],
-   "statement": "At unit volatilities and k = 1/10 the extrapolated gap between the best threshold rule found and F_c(k/3) is negative for a <= 0.15 and positive for a >= 0.17, with a zero at 0.156 (statistical s.e. 0.002) from steps h, 2h, 4h and 0.152 (0.003) from h/2, h, 2h.",
+   "statement": "At unit volatilities and k = 1/10 the extrapolated gap between the best threshold rule found and F_c(k/3) is negative for a <= 0.14, not determined in sign at a = 0.15, and positive for a >= 0.17, with a zero at 0.156 (statistical s.e. 0.002) from steps h, 2h, 4h and 0.152 (0.003) from h/2, h, 2h.",
    "key_hypotheses": [
     "Discrete-time exact Bayes lattice filter with control variate and three-step Richardson extrapolation",
     "Two-parameter family of threshold rules, fresh paths for every reported value"

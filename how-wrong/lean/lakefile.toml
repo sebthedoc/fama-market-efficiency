@@ -1,0 +1,21 @@
+name = "crowd"
+defaultTargets = ["Teesi", "Fama", "Crowd"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+# Copies, unchanged, of the files the appendix statements rest on.
+[[lean_lib]]
+name = "Teesi"
+globs = ["Teesi.+"]
+
+[[lean_lib]]
+name = "Fama"
+globs = ["Fama.+"]
+
+# The appendix statements, worded as in the text, derived from the above.
+[[lean_lib]]
+name = "Crowd"
+globs = ["Crowd.+"]

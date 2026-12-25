@@ -1,0 +1,36 @@
+\section{Do the losers disappear?}\label{cr:sec:selection}
+
+\Idea
+Those who err lose money to those who do not. In time the money should be in the right hands. This is a statement about weights, and so it is aimed at the right quantity. But it cannot create an opinion that nobody holds, it can be very slow, and it fails if new mistaken money keeps coming.
+
+\Example
+Somebody who believes the reward for bearing risk to be half as large again as it is loses against those who know. It takes almost 400 years until half of their \emph{share} of the wealth is gone \citep{yan2008}. To believe it twice as large as it is costs half the share in about 100.
+
+\Statement
+\begin{proposition}[selection works inside the range]\label{cr:prop:select}
+Let the valuations $X_1,\dots,X_N$ be fixed, and let the weights change over time in any way, for instance with gains and losses. Under Assumption~\ref{cr:ass:inside}, $\|p_t-\pub\|\ge\dist(\pub,\conv\{X_i\})$ at every $t$. If the valuations also change, and lie in a set $S_t$ at time $t$, then $\|p_t-\pub\|\ge\dist(\pub,\conv S_t)$.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{cr:thm:coverage}(i) and (ii) at each $t$, since $\conv\{X_i:w_{i,t}>0\}\subseteq\conv\{X_i\}$.
+\end{proof}
+\lean{in full}
+
+\begin{proposition}[losers leave, and new ones come]\label{cr:prop:intake}
+Let there be no correctors, let normal mistakes with the same $\sigma$, $\rho$ and $H$ be drawn anew each period, and let every position be closed at $\pub$ after one period. New mistaken money comes at the rate $I\ge0$ per period. If the loss of each period is replaced by its mean given $A_t$, the mistaken money follows
+\[
+ A_{t+1}=A_t+I-\lambda\sigma^2v\,A_t^2,\qquad v=(1-\rho)H+\rho .
+\]
+If $I>0$ and $\lambda\sigma^2vI<1$, it has the steady amount $\bar A=\sqrt{I/(\lambda\sigma^2v)}$, to which it returns from nearby, and there the gap is $\sqrt{2\lambda I/\pi}$. This does not depend on $\sigma$, $\rho$ or $N$. If $I=0$ and $\lambda\sigma^2vA_0<1$, $A_t$ and the gap fall to zero like $1/t$.
+\end{proposition}
+\begin{proof}
+Investor $i$ buys $c_i\varepsilon_i$ at a price that is off by $\lambda D$ and loses $\lambda c_i\varepsilon_iD$. The sum over $i$ has the mean $\lambda\E D^2=\lambda\sigma^2vA^2$ (Lemma~\ref{cr:lem:floor}). The recursion has the fixed point $\bar A$, where its slope is $1-2(\lambda\sigma^2vI)^{1/2}\in(-1,1)$. The gap is $\lambda A\sigma\sqrt{2v/\pi}$ by Proposition~\ref{cr:prop:closedform} with $K=0$. If $I=0$, $A_t$ decreases to zero, and $1/A_{t+1}=1/A_t+\lambda\sigma^2v+O(A_t)$.
+\end{proof}
+\lean{the fixed point and its stability} The recursion is one for means, in which $v$ is held fixed. In a simulation with random wealth and 2,000 investors the average gap was within half a per cent of the formula, for $\rho$ between 0 and 0.1 \numbers.
+
+So with a steady intake of mistaken money the error settles where losses equal intake. Likeness makes the losers lose faster, and in the end only the intake counts. If the crowd is also limited in how much mistaken money it can hold, and that limit binds first, likeness matters again: with $\rho=0$ and ever more people the gap then vanishes, and with $\rho>0$ it does not.
+
+\Credit
+The argument is that of \citet{alchian1950} and \citet{friedman1953}. In complete markets `the market selects for consumers who use Bayesian learning with the truth in the support of their prior' \citep[p.~929]{blumeeasley2006}, and among people equally patient `the most prosperous are those who make accurate predictions' \citep[p.~1303]{sandroni2000}; see also \citet{blumeeasley1992}. It is slow \citep{yan2008}. With other preferences those who err can survive for good and keep moving prices \citep{borovicka2020}. And to survive and to move prices are two things: people whose wealth has become negligible can still move them \citep{kogan2006,kogan2017}. \citet{figlewski1978} showed that wealth moving to the better informed improves a market without making it right, in the short run or in the long. A market can also know more than its best member, if people learn from prices as well \citep{dindomassari2020}. \citet[Section~2.2]{famafrench2007} say what selection alone cannot do: for prices to become right, `the misinformed must learn the error of their ways'.
+
+\Meaning
+Selection moves money among the opinions that exist. It brings the price to the truth if somebody already holds the truth, if there is time, and if the supply of newcomers with the old mistake dries up. In a rising market the last is the least likely. Selection also moves the money of correctors for reasons that have nothing to do with being right: shares held by indebted speculators fall when lenders withdraw and recover later \citep{jiang2024}, and the growth of index funds changes how many shares can be borrowed for short sales \citep{vonbeschwitz2025}.

@@ -1,0 +1,62 @@
+\section{What a refund could do}\label{st:sec:refund}
+
+\Idea
+If the payers leave because an accurate price costs them too much, one may ask whether it has to cost so much. It does not. What the correctors take in at a nearly right price is, where capacity is cheap, far more than the least cost of making the price right. The difference is spent on trading against each other, or kept. Suppose that they gave it back to the payers, for each unit of volume. Then the payers would lose only what correction really costs. This is little when capacity is cheap, and they could stay at errors far below $V_L$.
+
+How far down can this go, if no money comes from outside? There is an exact limit. It is of the order of the rent, so the refund brings back nearly all of what the payers' leaving had destroyed.
+
+\Example
+The share once more: 30 per cent without correctors, payers who react in a straight line and give up at $0.8$ of the largest loss, so that 18 per cent is the best price they can bear. Let $2k/V_0=0.02$. Without payers who react the error would be $\sqrt{0.02}\cdot30=4.2$ per cent. With them the market is closed, and the error is 30.
+
+Now let one corrector commit herself to leave the squared error $0.05\,V_0$, a typical error of 6.7 per cent. She takes in $\sqrt{1-0.05}=0.97$ of the largest loss per unit of volume. Her costs are the share $\sqrt{0.02/0.05}=0.63$ of this. She hands back the other $0.37$. The payers lose $0.62$ on balance, which is below $0.8$, and about 23 per cent of their volume stays. The market is open. The theorem says that she could go down to any error above $5.2$ per cent, and that no rule of this kind goes further.
+
+A simple tax does nearly as well here. If capacity is taxed and the money goes to the payers, small correctors who think of nobody leave any error above $5.4$ per cent.
+
+\Statement
+Normal case, demand as in Theorem~\ref{st:thm:close} with $0<L<\sqrt\Sigma$, volume chosen in advance, capacity rented at the rate $k$ with $0<2k<V_0$, by each corrector in one amount for all time, not drawn by lot. A \emph{self-financed rule} takes payments from the correctors and hands them to the payers in proportion to their volume, with no money from outside. Let $\ell'$ be the net loss of the payers per unit of volume, so that $\sz=D(\ell')$.
+
+\begin{theorem}[what a refund could do]\label{st:thm:rule}
+\begin{enumerate}[label=(\roman*)]
+\item Let the public see only the flow and what it knew at the start, and let the payments tell nothing. Then under every self-financed rule, for all strategies of any number of correctors who cover their rent and trading costs, an open market with the long-run error $V<V_0$ has
+\[
+ V\ge2k\qquad\text{and}\qquad\ell'\ge s(V)\sqrt{2k/V},\qquad\text{hence}\qquad V>V_P:=\frac{2k\,\Sigma}{L^2+4ak} .
+\]
+One corrector who commits herself reaches every $V<V_0$ above $\max\{2k,V_P\}$. If $V_L>2k$, then $2k<V_P<V_L$.
+\item \emph{A tax on capacity, handed back.} Let small correctors who take the volume as given pay $k'\ge0$ per unit of capacity besides the rent, with $2(k+k')<V_0$, and let the payers get the proceeds. In an open market the error is $V=2(k+k')$ and
+\[
+ \ell'=s(V)\Bigl(\frac12+\frac kV\Bigr) .
+\]
+If $V_L>2k$, the errors that can be reached in this way are those between $V_R$ and $V_0$, where $V_R$ is the root of $s(V)(\frac12+\frac kV)=L$, and $V_P<V_R<V_L$.
+\item As $k\to0$, $V_P\sim2k\Sigma/L^2$. If $L>\frac12\sqrt\Sigma$, then $V_R\sim k\sqrt\Sigma/(L-\frac12\sqrt\Sigma)$, so that
+\[
+ \frac{V_R}{V_P}\to\frac{L^2}{\sqrt\Sigma\,(2L-\sqrt\Sigma)} .
+\]
+If $L<\frac12\sqrt\Sigma$, then $V_R\to(\Sigma-4L^2)/(2a)>0$.
+\end{enumerate}
+\end{theorem}
+The limit of $V_R/V_P$ is $1.01$ at $L=0.9\sqrt\Sigma$, $1.07$ at $0.8$, $1.8$ at $0.6$ and $3.0$ at $0.55$, and it grows without bound as $L$ falls to $\frac12\sqrt\Sigma$. So the tax reaches the same order in $k$ as the best rule, not the same level, and only if the payers bear more than half of the largest loss.
+
+\Proof
+\begin{proof}
+(i) To keep the error at $V$ the flow must tell the public at least $\frac12(\Sigma/V-2a)=s(V)^2/(2V)$ nats about the value per unit of time (\Door, Lemma~C.2(i)). The flow is a white Gaussian channel with feedback, so this needs total orders with a mean square $X\ge\sz^2s(V)^2/V$ \citep{kadotazakaiziv1971}. With the total capacity $\cT$, trading and rent cost at least $X/(2\cT)+k\cT\ge\sqrt{2kX}\ge\sz\,s(V)\sqrt{2k/V}$, because splitting the orders among several correctors does not make them cheaper for the same total capacity. What the payers lose on balance is what the correctors keep, $\sz\ell'$, and it covers these costs. This is the second bound.
+
+For the first bound, the correctors cover their costs from the revenue $\Pi>0$, and $\Pi^2\le XV$ by the Cauchy--Schwarz inequality. So $\Pi\ge\sqrt{2kX}\ge\Pi\sqrt{2k/V}$, that is $V\ge2k$. An open market needs $\ell'<L$. Now $s(V)^2\cdot2k/V<L^2$ means $2k\Sigma<V(L^2+4ak)$, which is $V>V_P$.
+
+To reach $V>\max\{2k,V_P\}$ one corrector orders $\frac{\sz s(V)}V(\mu-p)$ and rents the capacity at which $X/(2T)=kT$. By Lemma~\ref{st:lem:loss} the error is $V$ and her revenue is $\sz s(V)$. All the inequalities on costs are equalities. She hands back the rest, which is not negative, since $V>2k$. So $\ell'=s(V)\sqrt{2k/V}<L$, and the volume $D(\ell')$ is positive.
+
+At $V=2k$ the bound on $\ell'$ is $s(2k)$, which is above $L$ if $V_L>2k$. The bound falls in $V$ and equals $L$ at $V_P$, so $V_P>2k$. At $V_L$ it is $L\sqrt{2k/V_L}<L$, so $V_P<V_L$.
+
+(ii) Entry stops when $\frac12V=k+k'$. By Lemma~\ref{st:lem:loss} the capacity is $\cT=\sz s(V)/V$. So the refund per unit of volume is $k's(V)/V=s(V)(\frac12-\frac kV)$, and the gross loss is $s(V)$. The net loss falls in $V$. It is $s(2k)>L$ at $V=2k$ and below $L$ at $V_L$, because $k/V_L<\frac12$. This gives $V_R<V_L$ and the errors that are reached. For $V\ne2k$ the arithmetic mean of $1$ and $2k/V$ is larger than their geometric mean, so $\frac12+\frac kV>\sqrt{2k/V}$, and $V_R>V_P$.
+
+(iii) If $L>\frac12\sqrt\Sigma$, the root $V_R$ tends to zero with $k$, and $\sqrt\Sigma\,(\frac12+k/V_R)\to L$. Otherwise $V_R$ stays away from zero, so $k/V_R\to0$ and $s(V_R)\to2L$.
+\end{proof}
+
+\Credit
+That a tax on informed trading or on the capacity for it can help is known. In \citet{fishmanparker2015}, read in part, a tax on the capacity to value an asset brings back the efficient outcome, and so does a large investor who commits to a price. In \citet{biaisfoucaultmoinas2015} there is a corrective tax on the investment in speed. \citet{dowrahi2000}, read in the discussion paper, show that a small tax can make everybody better off even if the revenue is wasted, and their hedgers choose how much to trade. The nearest arrangement in practice that we know of is the automated market maker of \citet{adamsetal2024}, read in part: the right to trade first is sold by auction, and the rent goes to those who provide the liquidity. In the works that we could read we did not find a refund to payers who may leave, the least error of all such rules, or the errors $V_P$ and $V_R$ \ours{Theorem~\ref{st:thm:rule}}. Our search was short.
+
+\Meaning
+The income that a right price brings is larger than the least cost of making it right by the factor $\sqrt{V/2k}$. At a squared error of three times the rent this is $1.2$, and at twenty times the rent $3.2$. So the refund is worth much where capacity is cheap and little elsewhere. Two weaker measures follow from the same arithmetic. A tax without a refund, with $2(k+k')>V_L$, reopens a market that free entry would close, at an error above $V_L$. A limit on the number of correctors does the same if $V_L<V_1$. Neither brings the error below $V_L$, because the payers still lose $s(V)$. To hold an error between $2k$ and $V_P$, somebody outside the market has to pay.
+
+What the theorem does not show is that a refund would work in practice. The payments must go to orders that carry no information. If a corrector can collect the refund by adding noise of her own, the rule breaks down. And in (i) somebody has to commit herself. We know of no market that is arranged in this way for the sake of a right price.
+
+Published news escapes the bound in (i): a report lowers the error and nobody has to trade on it. Who pays for the report is another question.

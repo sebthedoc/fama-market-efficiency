@@ -1,0 +1,116 @@
+\section{What prices and orders alone can show}\label{wi:sec:outside}
+
+\Idea
+Now take away the day of truth. An outsider sees prices and orders and nothing else. Two things can still be read. Both come from the same thought: if the price is a fair forecast, nobody who bets against it from public knowledge can win on average. So each such bet gives an equation that a fair price must satisfy. It works in one direction only. A price that breaks an equation is not fair. A price that satisfies the ones we have tried may still be unfair, as the example will show.
+
+The first equation says that a fair price has to move by a definite amount. News comes in and must reach the price, and what has not reached it is the error. So the more the price moves, the less is left. The second says that the pay of the informed shows in public. Their orders push the price in the right direction, and the noise pushes it at random. What price and flow have in common is their pay.
+
+\Example
+We simulated a value that switches between $1$ and $-1$ once in two units of time on average, with $a=\sz=1$ and the rule of trading $X=1.3(\mu-p)$. The price is the best estimate from the flow and starts at $0$. We took 4,000 paths of length 40. The movement of the price was 0.765 a unit of time, where the errors allow 0.761. The pay read from price and flow was 0.803, and the pay computed from the truth 0.804. The small differences come from the steps of the simulation, from chance and from the start. So on average it works.
+
+On one path it works less well. The movement of a single path, forty times as long as the life of a piece of news, missed its mean by 0.06 in the typical case, against a mean of 0.77. The pay read from a single path missed the pay that the traders really took in on that path by 0.11, against 0.80. Forty lives can be a long time. If a piece of news lives for a week, they are most of a year. If it lives for a year, they are forty years.
+
+Now let the price exaggerate every deviation by a fifth. It moves by 1.102, where its error allows 0.730. The difference, 0.372 per unit of time, is what one earns by selling against the price in the right amounts, if each claim is settled at the value. Whoever has to buy back at a later price earns nothing, once the contract allows for the known pull to the mean, because the exaggerated price is then as hard to foretell as the fair one. An outsider who does not know the error sees only the 1.102, and would take it for a fair price with a smaller error. \numbers
+
+\Statement
+Let $p=\pub$, with respect to a public record $\cF$ that contains the flow \eqref{wi:eq:flow} and may contain more. Let the value satisfy (N2) also in the eyes of the public, $\E[\mu_{t+s}-e^{-as}\mu_t\mid\cF_t]=0$, and let it be continuous in mean square with a constant $\E\mu_t^2=V_0$. Let $\varrho=e^{-a\delta}$ and $t_k=k\delta$, and let $V$ be the long-run mean of the squared error.
+
+\begin{theorem}[movement of the price]\label{wi:thm:move}
+The mean of $\sum_k(p_{t_{k+1}}-\varrho p_{t_k})^2$ per unit of time is $\delta^{-1}(1-\varrho^2)(V_0-V)$ in the long run. It tends to $2a(V_0-V)$ as $\delta\to0$. The price may jump.
+\end{theorem}
+\begin{theorem}[the pay is seen]\label{wi:thm:pay}
+Let $\E\int_0^HX^2dt<\infty$, and let the noise be a Brownian motion for all that anybody knows, uncorrelated with the news, as \textup{(N1)} says. Then
+\[
+ \E\int_0^HX(\mu-p)\,dt=\lim_{\delta\to0}\E\sum_{t_k<H}(p_{t_{k+1}}-\varrho p_{t_k})(Q_{t_{k+1}}-Q_{t_k}) .
+\]
+If the price reacts to the surprise in the flow with the loading $\lambda$, that is $dp=-ap\,dt+\lambda\,dI+(\text{parts uncorrelated with }I)$, the right side is $\sz\E\int_0^H\lambda\,dt$.
+\end{theorem}
+\ours{Core, Theorems~CC.53, CC.54, CM.6 and~CM.7}
+
+Together they give the ceiling of Theorem~\ref{wi:thm:ceiling} once more. This second way is short, and it shows that the ceiling and the reading are one thing. The pay is a common movement, so its square is at most the product of the two separate movements, $\sz^2\cdot2a(V_0-V)=c(V)^2$.
+
+\Proof
+\emph{Movement.} The price is the best estimate, so $\E[p_{t_{k+1}}\mid\cF_{t_k}]=\varrho p_{t_k}$ and $\E(p_{t_{k+1}}-\varrho p_{t_k})^2=\E p_{t_{k+1}}^2-\varrho^2\E p_{t_k}^2$. Add up. The first and the last term do not matter in the long run, and $\E p_t^2=V_0-\E(\mu_t-p_t)^2$.
+
+\emph{Pay.} Write $\Delta p$ and $\Delta Q$ for the two factors. The change $\Delta Q$ is known at $t_{k+1}$, and $p$ is the best estimate, so $\E[\Delta Q\,p_{t_{k+1}}]=\E[\Delta Q\,\mu_{t_{k+1}}]$. Hence
+\[
+ \E[\Delta p\,\Delta Q]=\E\bigl[(\mu_{t_{k+1}}-\varrho\mu_{t_k})\Delta Q\bigr]+\varrho\,\E\bigl[(\mu_{t_k}-p_{t_k})\Delta Q\bigr].
+\]
+In the first term the noise contributes nothing. Let $r_\delta$ be the largest root mean square of the news in a step. The orders contribute at most
+\[
+ r_\delta\sqrt\delta\,\Bigl(\E\int_{t_k}^{t_{k+1}}X^2dt\Bigr)^{1/2}.
+\] By the Cauchy--Schwarz inequality the sum over $k$ is at most a constant times
+\[
+ r_\delta\Bigl(H\,\E\int_0^HX^2dt\Bigr)^{1/2}\ \to\ 0 .
+\] The second term is $\varrho\,\E\int X_t(\mu_{t_k}-p_{t_k})\,dt$ over the step. The sum of these terms tends to $\E\int_0^HX(\mu-p)\,dt$, because $\mu$ is continuous in mean square and $\E(p_t-p_{t_k})^2$, added over the steps, is bounded by the first theorem and each term counts for a time $\delta$ only. For the last sentence, $dQ=\hat X\,dt+\sz\,dI$ with $\hat X=\E[X\mid\cF]$, and the common variation of $p$ and $Q$ is $\int\sz\lambda\,dt$.\qed
+
+\subsection*{When the uninformed trade in step with the news}
+Theorem~\ref{wi:thm:pay} needs noise that is unrelated to the news. In real markets this is the condition most likely to fail. People who know nothing special buy when good news is on the screen. Then their orders and the price rise in the same minute, and the reading takes this for pay of the informed. The size of the mistake can be written down.
+
+\begin{proposition}[what the reading adds up]\label{wi:prop:step}
+Let the uninformed order $dB$ in place of $\sz\,dZ$, where $B$ is a martingale with finite mean squares for all that anybody knows, so that nobody foresees it, but may move with the news. Leave everything else as in Theorem~\ref{wi:thm:pay}, with $p=\pub$. If the limits exist,
+\[
+ \lim_{\delta\to0}\E\sum_{t_k<H}(p_{t_{k+1}}-\varrho p_{t_k})(Q_{t_{k+1}}-Q_{t_k})=\E\!\int_0^H\!X(\mu-p)dt+\lim_{\delta\to0}\E\sum_{t_k<H}(\mu_{t_{k+1}}-\varrho\mu_{t_k})(B_{t_{k+1}}-B_{t_k}) .
+\]
+For normal news and noise of the strength $\sz$ whose correlation with the news is $r$, the last term is $r\,\sz\sqrt\Sigma$ per unit of time.
+\end{proposition}
+\begin{proof}
+Follow the proof of the pay above. It used that the noise is unrelated to the news in one place only: the first term on the right of the formula for $\E[\Delta p\,\Delta Q]$. That term now keeps $\E[(\mu_{t_{k+1}}-\varrho\mu_{t_k})\Delta B]$. In the second term $\E[(\mu_{t_k}-p_{t_k})\Delta B]=0$, since nobody foresees $B$. For normal news $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ and $dB=\sz\,(r\,dW+\sqrt{1-r^2}\,dZ)$, and the common variation of the two is $r\sz\sqrt\Sigma\,dt$.
+\end{proof}
+
+The false part can be large. Against noise that is unrelated to the news, informed traders can never take in more than $\sz\sqrt\Sigma$ (Theorem~\ref{wi:thm:ceiling}). With a correlation of one tenth the reading shows a tenth of this, even if there is no informed trader at all. For normal news with $a=\sz=V_0=1$ that is $0.14$ per unit of time. For comparison, the pay in the example above, where the value switches, was $0.80$. If the uninformed sell on good news, $r$ is negative and the reading is too low. The ceiling moves too. By the Cauchy--Schwarz inequality and Theorem~\ref{wi:thm:move} the reading is, for short steps and in the long run, never above $c(V)$, so for normal news the true pay is at most $c(V)-r\,\sz\sqrt\Sigma$. If $r$ changes over time, its mean takes its place. The limit is below $c(V)$ if the uninformed buy on good news, and above it if they sell on it. It makes no difference whether the news is secret or on every screen. Uninformed people who react \emph{later}, to what the price has already taken in, do no harm if the steps are short: their orders are then foreseen, and what is foreseen drops out, because nobody can foresee which way a fair price will leave its known path. With long steps their reaction falls into the same step as the news and is counted.
+
+\subsection*{How somebody with data would do it}
+The theorems say what the reading means. The steps below are our judgement on how to carry it out, and we have not done it ourselves. \citet{kadanmanela2026} have, for American shares, and their choices are a good place to start.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item \emph{Use signed net orders.} For each step one needs the purchases that somebody started less the sales that somebody started. Volume will not do. This takes it for granted that the informed start their trades. Where they post offers and wait, as successful traders on Polymarket tend to do (Section~\ref{wi:sec:settled}), such a count misses their orders or gives them the wrong sign.
+\item \emph{Take the price from the middle between bid and ask.} The price of the last trade jumps to the ask when somebody buys. Price and orders then move together even if nobody knows anything, and the dealer's margin is counted as pay.
+\item \emph{Multiply and add.} For each step multiply the change of the price, less the known pull to the mean, by the net orders. Over short steps the pull hardly matters. Add up over the record and divide by its length.
+\item \emph{Vary the step.} The theorem holds in the limit of short steps. Kadan and Manela use one minute, and their figure rises only slightly, from about 3.5 to 3.6 million dollars, with steps of up to half an hour. A reading that changes much with the step is not yet a reading.
+\item \emph{Look for uninformed trade in step with the news.} Leave out the minutes around public announcements and see how much of the pay goes with them. If one can tell private investors' orders apart, measure how they move with the price at the same moment. Proposition~\ref{wi:prop:step} says what a given correlation does. What is left speaks of the remaining minutes only, since the informed may have earned in the others too. For these it is still an upper limit rather than a measurement if some such trade remains and it buys on good news.
+\item \emph{Say how long the record is, in lives of a piece of news.} In the example forty lives leave a typical miss of an eighth of the pay for a single thing. Many things pooled help only as far as their news is separate.
+\item \emph{Do not turn the pay into an error.} For that one needs to know how variable the value is. If the outcome is seen later, use Section~\ref{wi:sec:settled} instead. It gives an upper limit to the error from prices and outcomes only, and needs no fair price.
+\end{enumerate}
+
+\subsection*{How sure can one be?}
+Every claim of this kind can be written as a bet. Let the value have finitely many states that change at given rates, and let $\pi_t$ be the vector of the public's probabilities. A \emph{dealer} chooses a convex function $\Upsilon$ on the probabilities, and at each moment sells claims on the states in the amounts $\nabla\Upsilon(\pi_t)$ and buys them back a moment later. If the probabilities are fair, the dealer gains nothing on average. If a certain pair of error and pay could not come from fair prices, there would be a way to win against it.
+
+\begin{theorem}[the dealer]\label{wi:thm:dealer}
+Let the value have finitely many states. A pair of a mean error $V$ and a mean pay (or more) can come from some orders, or be approached as closely as one likes, if and only if no dealer has a sure average profit against it.
+\end{theorem}
+\ours{Core, Theorem~CM.12}
+
+One half is easy. Suppose that a dealer gains at least a fixed amount $\epsilon>0$ per unit of time on every record with these averages, less an amount in proportion to any deviation from them. In a market with fair prices the mean gain is zero, so no market can come near these averages. The other half says that what no dealer can exploit does exist. It rests on the compactness of the set of all long-run laws of belief and orders, and its proof is too long to tell again here; it is in the place named above. By a sure average profit we mean such a gain, the same on every record with these averages. For the outsider this means: if somebody claims a pair of error and pay that is impossible, there is a bet that shows it, since on average it would have to win and with fair prices it cannot.
+
+The theorem has a companion for one single history. Let $\pi$ be as above, let $P$ be the matrix of rates of the chain, and let the probabilities move by $d\pi=\pi P\,dt+\sz^{-1}b\,dI$, with $\sum_ib_i=0$ and $\E\int_0^H|b|^2dt<\infty$. For a convex $\Upsilon$ that is twice continuously differentiable let $A_\Upsilon(\pi,b)=\frac1{2\sz^2}\Upsilon''_\pi[b,b]+\nabla\Upsilon(\pi)\cdot\pi P$.
+\begin{theorem}[how long one must wait]\label{wi:thm:wait}
+Let $q(\pi,b)$ be what one wants to measure, such as the pay per unit of time, and let $\Upsilon$ and $\gamma$ be such that $q-A_\Upsilon\le\gamma$ everywhere. Let $\bar\Upsilon=\max\Upsilon-\min\Upsilon+1$, $K=\sup|\nabla\Upsilon|+2$ and $\kappa_P=\max(-2\pi\cdot\pi P)>0$. Then for $0<\eta\le2\kappa_P$ and every $H$
+\[
+ \Pp\Bigl(\frac1H\int_0^Hq\,dt\ \ge\ \gamma+\eta+\frac{\bar\Upsilon}H\Bigr)\ \le\ \exp\Bigl(-\frac{\eta^2H}{2\kappa_PK^2}\Bigr).
+\]
+\end{theorem}
+\ours{Core, Theorem~CM.13}
+\begin{proof}
+Let $0<\epsilon\le1$ and $\Upsilon_\epsilon=\Upsilon+\epsilon|\pi|^2$. Then $\max \Upsilon_\epsilon-\min \Upsilon_\epsilon\le\bar\Upsilon$ and $|\nabla \Upsilon_\epsilon|\le K$. Let $Y=\sz^{-1}\int\nabla \Upsilon_\epsilon\cdot b\,dI$. By It\^o's formula $\int_0^HA_{\Upsilon_\epsilon}dt=\Upsilon_\epsilon(\pi_H)-\Upsilon_\epsilon(\pi_0)-Y_H$. Further $A_\Upsilon\le A_{\Upsilon_\epsilon}-\epsilon|b|^2/\sz^2+\epsilon\kappa_P$, and the bracket of $Y$ is at most $K^2\int|b|^2dt/\sz^2$. So
+\[
+ \int_0^H(q-\gamma)\,dt\ \le\ \bar\Upsilon+\epsilon\kappa_PH-Y_H-\frac\epsilon{K^2}\langle Y\rangle_H .
+\]
+With $\vartheta=2\epsilon/K^2$ the process $\exp(-\vartheta Y-\frac12\vartheta^2\langle Y\rangle)$ is a nonnegative supermartingale that starts at $1$. So the probability that $-Y_H-\frac\epsilon{K^2}\langle Y\rangle_H\ge u$ is at most $e^{-\vartheta u}$. Take $\epsilon=\eta/(2\kappa_P)$ and $u=\frac12\eta H$.
+\end{proof}
+So the chance of being misled falls exponentially with the length of the record, but slowly if the wanted precision $\eta$ is small, since $\eta$ enters by its square.
+
+\emph{Worked out for the example.} The value switches between $1$ and $-1$, and $a=\sz=1$. Let $q$ be the pay as the public sees it. With $\Upsilon=(\pi_1-\pi_2)^2/\sqrt8$ one finds $\gamma=\sqrt2$, which is the ceiling of Theorem~\ref{wi:thm:ceiling} at an error of zero, and $\bar\Upsilon=1.35$, $K=3$, $\kappa_P=1$. Take $\eta=0.5$. By the theorem a record shows a pay above $1.92$ with a probability of at most 5 per cent once it is $18\ln20/0.25=216$ lives of a piece of news long. With news that lives for a month this is 18 years. The theorem gives a guarantee and not the shortest possible wait.
+
+\Credit
+The movement of a price as a test is old. \citet{shiller1981} and \citet{leroyporter1981} derived limits to the movement of share prices from the variance of dividends, and the latter an equality for news that goes on (we know their paper through Shiller's). For beliefs about a fixed fact the equality of movement and learning is due to \citet{augenblickrabin2021}. That a set of beliefs is possible exactly if nobody can profit for sure is shown for one date and several people by \citet{arielietal2021}. Seen in this way Theorem~\ref{wi:thm:dealer} is a duality theorem in other words. That the pay of the informed equals the common movement of price and flow is used as a measure by \citet{kadanmanela2026}; in the model of \citet{kyle1985} it can be read off. What we add is that both readings hold for any news and any orders, and Theorem~\ref{wi:thm:wait}.
+
+\Meaning
+The outsider has a way to measure \emph{pay}, in principle and with a long record. This is remarkable, since the informed need not say who they are. But four things must be granted: that the price is the best public forecast, that it contains no reward for risk, that those who trade without knowledge do not trade in step with the news, and, for the movement, that one knows how variable the value is. The third is easily broken, and Proposition~\ref{wi:prop:step} shows by how much the reading is then wrong. Without the last, the first theorem gives no error, and the next section shows that nothing else does either.
+
+If the noise is stronger on some days than on others, the ceiling needs care. It is then lower by a factor that depends on how unevenly the price reacts to an order, and it is unchanged if the reaction is the same every day, even if the price moves in bursts \ours{New results, Proposition~N32.5}.
+
+\emph{Orders are not turnover.} The number $\sz$ is the strength of noise orders, a standard deviation per root of time. It is not a number of shares. In the model the noise changes its mind at every instant, so that its turnover is without limit, and no figure for daily volume can be put in its place. Something can be said about the volume of the informed. If their order rate is never above $x_{\max}$, then
+\[
+ \E|X|\ \ge\ \frac{2\sz^2R(V)}{x_{\max}} ,
+\]
+if the public sees the flow only. The public learns at most $\E X^2/(2\sz^2)$ per unit of time \citep{duncan1970}, it has to learn at least $R(V)$, and $\E X^2\le x_{\max}\E|X|$. So news that needs little to be told, such as a rare switch, needs little volume.

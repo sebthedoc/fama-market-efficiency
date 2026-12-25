@@ -1,0 +1,8 @@
+divided 24.138 cost 0.34026942548630973 with 400 unknown: total 424.4782694254863 root 20.602870417140576 without divided 20.008504927292453 | known firm: total 24.47826942548631 4.947551861828869
+identity, 200 random markets, largest difference 8.881784197001252e-15
+few rivals 2 limit of V/2k 2.25 shares cost, rent kept, restraint (0.4444444444444444, 0.4444444444444445, 0.11111111111111113)
+few rivals 3 limit of V/2k 1.5624999999999998 shares cost, rent kept, restraint (0.6400000000000001, 0.31999999999999995, 0.03999999999999998)
+few rivals 10 limit of V/2k 1.1141975308641976 shares cost, rent kept, restraint (0.8975069252077561, 0.09972299168975078, 0.0027700831024930804)
+parts 2 (lead, sole corrector, divided knowledge) in per cent [(1, 9.65, np.float64(3.52)), (5, 16.51, np.float64(10.86))]
+parts 10 (lead, sole corrector, divided knowledge) in per cent [(1, 9.65, np.float64(7.09)), (5, 16.51, np.float64(20.47))]
+parts 30 (lead, sole corrector, divided knowledge) in per cent [(1, 9.65, np.float64(10.39)), (5, 16.51, np.float64(28.59))]

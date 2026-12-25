@@ -1,0 +1,155 @@
+\section{The ceiling on a gain from knowing}\label{wi:sec:ceiling}
+
+\Idea
+Why can a perfectly informed trader not take in as much as they like, by trading more? Because their orders are seen. Not one by one, but as a push in the total flow. A large order tells the public what the trader knows, the price moves, and the gain is gone. The trader can hide only behind the orders of others. So the pay is limited by how much noise there is, and by how much news arrives to be paid for.
+
+The proof uses one trick. The gain of a surprise order is the same against \emph{any} number that the public could compute from its record, because an order that the public could not foresee is unrelated to everything the public knows. So we may let the public quote a simple, even stupid, price of our choice. Against a simple price it is easy to say what a trader can earn at most.
+
+\Example
+Take a contract that pays 1 dollar if some event happens and nothing otherwise. At the start it costs 50 cents. Over its life the uninformed buy and sell at random, and the net amount that they end up with has a standard deviation of 1{,}000 contracts. Just before the outcome is known the price is a better forecast than it was: its mean squared miss has fallen from $0.25$ to $0.16$. (A mean squared miss of $0.16$ belongs, for instance, to a price that ends at 20 or 80 cents.) How much have all the informed together earned from this contract, on average, whatever they knew and however they traded?
+
+At most $1{,}000\cdot\sqrt{0.25-0.16}=300$ dollars. If the last price had been perfect, the same sum would allow 500. There is a second limit, which counts only the noise. If the size of the noise was fixed beforehand, nobody can earn more than $1{,}000\cdot0.399=399$ dollars, even by knowing the outcome from the start. Here the first limit is the lower one and decides. The second decides when the last price is nearly perfect.
+
+\Statement
+In this section $p=\pub$: there are hidden errors only.
+
+\begin{theorem}[the ceiling for lasting news]\label{wi:thm:ceiling}
+Assume \textup{(N1)} and \textup{(N2)} and $\E(\mu_0-p_0)^2<\infty$, and let the long-run means $V$ and $\Pi$ exist. For any number of traders and all strategies
+\[
+ \Pi\ \le\ c(V)=\sz\sqrt{(\Sigma-2aV)^+} .
+\]
+\end{theorem}
+
+\begin{theorem}[the ceiling for a contract]\label{wi:thm:contract}
+A contract pays $\xi\in\{0,1\}$ at the date $H$. Let $\sz(t)$ be the size of the noise, which the public sees, $dQ=X\,dt+\sz(t)\,dZ$, where $Z$ is a Brownian motion also for a person who knows $\xi$ and all private records, and let $S^2=\E\int_0^H\sz(t)^2dt<\infty$ and $\E\int_0^H|X|\,dt<\infty$. The price is the best public forecast. Let $M_0$ and $M_1$ be the mean of $(\xi-p)^2$ at the start and just before the payment, and let $G$ be the expected gain of all informed traders together, before fees.
+\begin{enumerate}[label=(\roman*)]
+\item $G\le S\sqrt{M_0-M_1}$. The noise may react to prices, news and past trades.
+\item If $\sz(t)\le\bar\sigma(t)$ for a cap $\bar\sigma$ that is fixed in advance, with $\bar S^2=\int_0^H\bar\sigma(t)^2dt<\infty$, and the first price $p_0$ is a number strictly between $0$ and $1$, then
+\[
+ G\ \le\ \bar S\,\varphi\bigl(\Phi^{-1}(p_0)\bigr),
+\]
+with the normal density $\varphi$ and distribution function $\Phi$. If the size of the noise itself is fixed in advance, this holds with $S$ for $\bar S$. At $p_0=\frac12$ the factor is $0.399$, at $p_0=0.1$ it is $0.175$.
+\end{enumerate}
+\end{theorem}
+\ours{Theorem~\ref{wi:thm:ceiling}: Core, Lemma~CC.1; Theorem~\ref{wi:thm:contract}: New results, Proposition~N28.1}
+
+\Proof
+\emph{Theorem~\ref{wi:thm:ceiling}.} Let $\hat X=\E[X\mid\cF]$ and $y=X-\hat X$. Let the public also keep a second quote $r$, by the rule $dr=-ar\,dt+\lambda(dQ-\hat X\,dt)$ from $r_0=p_0$, with a number $\lambda>0$. Both $p$ and $r$ are public and $y$ has mean zero given the record, so
+\[
+ \E[y(\mu-r)]=\E[y\mu]=\E[y(\mu-p)]=\E[X(\mu-p)] .
+\]
+And $\E(\mu-r)^2\ge\E(\mu-p)^2$, because $p$ is the best estimate. Let $D=\E(\mu-r)^2$. By (N1) the increments of the value and of the noise are uncorrelated, and with (N2), in integrated form,
+\[
+ \frac{dD}{dt}\ \le\ \Sigma-2aD+\lambda^2\sz^2-2\lambda\,\E[X(\mu-p)] .
+\]
+Average over $[0,H]$ and let $H\to\infty$. The average of the left side is at least $-D(0)/H\to0$, and the average of $D$ is at least that of $\E(\mu-p)^2$. So $2\lambda\Pi\le\Sigma-2aV+\lambda^2\sz^2$ for every $\lambda>0$. Take $\lambda=\sqrt{\Sigma-2aV}/\sz$, or let $\lambda\to0$ if $\Sigma\le2aV$.\qed
+
+\emph{Theorem~\ref{wi:thm:contract}.} Let $N_t=\int_0^t(X-\hat X)\,ds+\int_0^t\sz\,dZ$. This is what is surprising in the flow, and it is a martingale of the public record, with the bracket $\int_0^t\sz^2ds$. The noise is new also to those who know the outcome, so $\E[\xi\int_0^H\sz\,dZ]=0$. Since $\hat X$ and $p$ are public, $\E[X(\xi-p)]=\E[(X-\hat X)\xi]$. Let $p_1$ be the last price before the payment. Then
+\begin{equation}\label{wi:eq:GN}
+ G=\E\int_0^HX(\xi-p)\,dt=\E[\xi N_H]=\E[p_1N_H]=\E[(p_1-p_0)N_H]\ \le\ S\sqrt{\E(p_1-p_0)^2} ,
+\end{equation}
+and $\E(p_1-p_0)^2=M_0-M_1$ for a price that is a best forecast. This is (i). The price may jump.
+
+(ii) First let the size of the noise be fixed in advance. Then $N_H$ is a continuous martingale with a bracket that is not random, so it is normal with variance $S^2$, by L\'evy's theorem. In \eqref{wi:eq:GN} $p_1$ lies between $0$ and $1$ and has the mean $p_0$. Among all such variables $\E[p_1N_H]$ is largest for the one that is $1$ when $N_H$ is above a level that it passes with probability $p_0$, and $0$ otherwise. This gives $S\varphi(\Phi^{-1}(p_0))$. With a cap, take a Brownian motion $Z'$ that is independent of everything and add $\int_0^t(\bar\sigma^2-\sz^2)^{1/2}dZ'$ to $N_t$. In the record that is enlarged by the past of $Z'$ the sum $\bar N$ is a continuous martingale with the bracket $\int_0^t\bar\sigma^2ds$. So $\bar N_H$ is normal with variance $\bar S^2$. The added part has mean zero given the public record up to $H$, so $G=\E[p_1\bar N_H]$, and the last step applies to $\bar N_H$.\qed
+
+\emph{How good the limits are.} With normal news the simple rule $X=\beta(\mu-p)$ takes in exactly $c(V)$, for every $V<V_0$. Limit (ii) is reached by somebody who knows $\xi$ from the start and trades freely against noise of constant size. Without the condition on the noise it is false. If the uninformed stop trading once the price is within one cent of $0$ or $1$, a trader who knows the outcome takes in about $0.42\,S$ at even odds (computed), and in general up to $0.5\,S$, which is the most that (i) allows \ours{New results, after Proposition~N28.1}. Limit (ii) also holds, with $S$, for noise of random size, if this size is unrelated to the outcome, to the noise itself and to everything else that anybody sees. Unrelated to the outcome and to what is private is not enough.
+
+\subsection*{A second proof, and other ways to score a forecast}
+The proof of Theorem~\ref{wi:thm:ceiling} used one fact about the public: no quote that it could compute is more accurate than its best estimate. Accuracy was measured by the squared miss. Forecasts can be scored in other ways, and for each score with which honesty pays the same fact holds. If the score also has the property \eqref{wi:eq:track} below, the same argument gives a ceiling. So there is one inequality, and the choice of the score decides which ceiling comes out. We claim no new tool here. The facts about scores are standard, the form of the inequality is known from the study of learning, and every step of Proposition~\ref{wi:prop:effort} is known. We did not find the inequality used for a gain against a public that watches the flow of orders. The use of this part is that it shows what the ceilings have in common.
+
+In words: let the public move its forecast a little in the direction of every surprise in the flow. When informed orders earn money, the surprises point towards the truth, and this simple rule improves the forecast. It cannot improve it by more than honest updating does. And honest updating can gain, in the long run, only what the news takes away.
+
+\emph{Scores.} A score $\mathsf s(q,v)$ says how well a quote $q$ did when the truth is $v$. We ask that for every law $\pi$ of the truth there is a best quote $q_\pi$, and write $F(\pi)=\int\mathsf s(q_\pi,v)\,\pi(dv)$. Such a score is called proper. Three examples, where in the last two the truth $v$ has $n$ possible values and $g(v)$ is the value of the thing:
+\begin{enumerate}[label=(S\arabic*)]
+\item the squared miss, $\mathsf s=-(v-q)^2$. The best quote is the mean, and $F$ is minus the variance;
+\item the logarithm of the probability given to the truth, $\mathsf s=\ln q(v)$. The best quote is $\pi$, and $-F$ is the entropy;
+\item the shifted logarithm, $\mathsf s=\ln(q(v)+\epsilon)+\epsilon\sum_i\ln(q(i)+\epsilon)$ with $\epsilon=\delta/n$, $\delta>0$. A quote here is any $n$ numbers with the sum one, each above $-\epsilon$. The best quote is $\pi$, and $F=\sum_i(\pi_i+\epsilon)\ln(\pi_i+\epsilon)$.
+\end{enumerate}
+
+\begin{proposition}[one inequality, three ceilings]\label{wi:prop:scores}
+Let $p=\pub$ and $\E\int_0^HX^2dt<\infty$, and let $G_H=\E\int_0^HX(\mu-p)\,dt$ and $E_H=\int_0^H\E(\mu-p)^2dt$.
+\begin{enumerate}[label=(\roman*)]
+\item Under \textup{(N1)}, \textup{(N2)} and $\E\mu_0^2<\infty$, \textup{(S1)} gives
+\[
+ G_H\le\sz\sqrt{H\bigl(\Sigma H-2aE_H+\E(\mu_0-p_0)^2-\E(\mu_H-p_H)^2\bigr)} .
+\]
+\item Let $\mu=g(\theta)$, where $\theta$ moves in steps between $n$ states, with a finite expected number $J_H$ of steps up to $H$, and let the values of $g$ lie within a length $D$. The traders know $\theta$ up to the present, it may react to the noise, and $Z$ is a Brownian motion for them. Then \textup{(S3)} gives, for every $\delta>0$,
+\[
+ G_H\le\sz\sqrt{2\bigl(E_H+\delta D^2H\bigr)\Bigl(J_H\ln\bigl(1+\tfrac n\delta\bigr)+(1+\delta)\ln n\Bigr)} .
+\]
+\item In the setting of \textup{(ii)}, \textup{(S2)} gives $G_H\le\sz\sqrt{2E_H\,\mathsf I_H}$. Here $\mathsf I_H$ is the information that the public gains about $\theta$: the lower limit, along the grids in the proof, of the sum over the steps of time of what it learns in a step about the state at the beginning of that step.
+\end{enumerate}
+\end{proposition}
+Divided by $H$, (i) is the ceiling $c(V)$ of Theorem~\ref{wi:thm:ceiling} in the long run. With $J$ steps per unit of time and, for instance, $\delta=V/\ln(1/V)$, (ii) is in the long run $\sz\sqrt{2JV\ln(1/V)}$ to first order as $V\to0$, the ceiling of Theorem~\ref{wi:thm:steps}. Which one holds for whom? (i) is for every kind of news with (N1) and (N2), and so for traders whose value does not react to the noise. (ii) and (iii) are for a value that moves in steps between finitely many states and is known to the traders up to the present; there the steps may react to the noise. All three speak of all the informed together, when the price is the best public estimate. Where the conditions of both are met, (i) and (ii) hold at once. For the share of Section~\ref{wi:sec:secret} that switches between 90 and 110 once a year, (i) allows a gain of 1.67 at a typical error of 5.5 dollars, 1.96 at 2.1 dollars and 2.00 at 60 cents, in the units used there. (ii), with the best $\delta$, allows 1.88, 0.85 and 0.28 (computed). The simple rule of that section earns 1.23, 0.70 and 0.25 at the same errors (the table there gives 0.69 and 0.26, because its errors are rounded: the last one is 64 cents). So for a poor price the first ceiling is the lower one, and for a good price the second is, by far.
+
+\begin{proof}
+\emph{The account.} Cut $[0,H]$ by dates $t_0<\dots<t_m$ into short steps, $\Delta_j=t_{j+1}-t_j$. For each step choose a truth $v_j$ that is to be forecast. Let $\pi_j$ and $\pi_j^+$ be its laws given $\cF_{t_j}$ and $\cF_{t_{j+1}}$, and let $\mathsf B=\sum_j\E[F(\pi_j^+)-F(\pi_j)]$, which is what honest updating gains. For every quote $q_j$ that is computed from $\cF_{t_{j+1}}$
+\begin{equation}\label{wi:eq:account}
+ \sum_j\E\bigl[\mathsf s(q_j,v_j)-\mathsf s(q_{\pi_j},v_j)\bigr]\le\mathsf B,
+\end{equation}
+because given $\cF_{t_{j+1}}$ no quote has a better mean score than $F(\pi_j^+)$.
+
+\emph{A small move.} Let $e$ be the value that goes with the truth less its mean under $\pi$. Each of the three scores has, for small $\varepsilon$, quotes $q^\varepsilon$ near $q_\pi$ with
+\begin{equation}\label{wi:eq:track}
+ \mathsf s(q^\varepsilon,v)-\mathsf s(q_\pi,v)\ \ge\ \varepsilon e-\tfrac12\varepsilon^2\mathsf N_v-K|\varepsilon|^3 .
+\end{equation}
+For (S1) take $q_\pi+\frac12\varepsilon$. Then $\mathsf N_v=\frac12$, $K=0$, and every $\varepsilon$ is allowed. For (S2) take $\pi(1+\varepsilon e)$, which has the mass one, for small $\varepsilon$. As $\ln(1+u)\ge u-\frac12u^2-|u|^3$ for $|u|\le\frac12$, $\mathsf N_v=e^2$, with the mean $\mathsf N=\operatorname{Var}_\pi g$. For (S3) let $\bar e$ be the mean of $e$ under the weights $\pi_i+\epsilon$, whose sum is $1+\delta$, and take $q^\varepsilon_i+\epsilon=(\pi_i+\epsilon)(1+\varepsilon(e_i-\bar e))$. The mass is again one. The term of first order is $e_v-\bar e+\epsilon\sum_i(e_i-\bar e)=e_v$, since $\epsilon\sum_ie_i=(1+\delta)\bar e$. The mean of $\mathsf N_v$ is $\sum_i(\pi_i+\epsilon)(e_i-\bar e)^2\le\sum_i(\pi_i+\epsilon)e_i^2\le\operatorname{Var}_\pi g+\delta D^2$.
+
+\emph{The quote that follows the flow.} Let $y=X-\hat X$ and $dI=dZ+\sz^{-1}y\,dt$, a Brownian motion for the public, and let $\Delta I_j$ be its increment. In step $j$ let the public quote $q^\varepsilon$ with $\varepsilon=\lambda\,\Delta I_j$ and a number $\lambda>0$. For (S2) and (S3) it does so only if $|\Delta I_j|\le\Delta_j^{1/4}$, and otherwise it keeps $q_{\pi_j}$. As truth take $v_j=\mu_{t_{j+1}}$ for (S1) and $v_j=\theta_{t_j}$ for the others. In all cases the increment of $Z$ over the step is independent of $v_j$ and $\cF_{t_j}$ together, in the first case by (N1), which allows for a person who knows the whole path of the value, and in the others because the traders know $\theta_{t_j}$. So with the error $e_j$ of $v_j$
+\[
+ \E[e_j\Delta I_j]=\sz^{-1}\,\E\Bigl[e_j\int_{t_j}^{t_{j+1}}y\,dt\Bigr] .
+\]
+Choose the dates such that $\sum_j\int_{t_j}^{t_{j+1}}\E|e_j-(\mu_t-p_t)|^2dt\to0$ as the steps get shorter, and $\sum_j\Delta_j\E(\mu_{t_j}-p_{t_j})^2\to E_H$. This is possible: with equal steps and a starting point drawn at random the mean of the first sum tends to zero, because shifts in time are continuous in mean square, and in (i) $\mu$ moves little in a step. Then the sum of the displayed terms tends to $\sz^{-1}\E\int_0^Hy(\mu-p)\,dt=\sz^{-1}G_H$. The restriction on $\Delta I_j$ costs at most $D\,\E[|\Delta I_j|;|\Delta I_j|>\Delta_j^{1/4}]\le3D\Delta_j^{5/4}$ in a step, and the sum of these vanishes. So does the sum of the third-order terms, which are at most $K\lambda^3\Delta_j^{5/4}$. In the second order $\Delta I_j$ may be replaced by the increment of $Z$, because the sum of the $\E(\int_{t_j}^{t_{j+1}}y\,dt)^2$ is at most the longest step times $\E\int_0^Hy^2dt$. This leaves $\Delta_j\E\mathsf N(\pi_j)$. So by \eqref{wi:eq:account}, for every $\lambda>0$, and then with the best $\lambda$,
+\begin{equation}\label{wi:eq:NB}
+ \lambda\sz^{-1}G_H-\tfrac12\lambda^2\bar{\mathsf N}\le\bar{\mathsf B},\qquad\text{so}\qquad G_H\le\sz\sqrt{2\,\bar{\mathsf N}\,\bar{\mathsf B}} ,
+\end{equation}
+where $\bar{\mathsf N}$ and $\bar{\mathsf B}$ are the limits of $\sum_j\Delta_j\E\mathsf N(\pi_j)$ and of $\mathsf B$ (the upper and the lower one).
+
+\emph{What the news takes away.} (i) $\bar{\mathsf N}=\frac12H$. By (N2), with $D_j=\E(\mu_{t_j}-p_{t_j})^2$, $-\E F(\pi_j)\le e^{-2a\Delta_j}D_j+\Sigma\Delta_j$ up to terms of smaller order, and $-\E F(\pi_j^+)=D_{j+1}$. Add up. (iii) $\bar{\mathsf N}=E_H$, and $\mathsf B$ is a sum of gains of information. (ii) $\bar{\mathsf N}\le E_H+\delta D^2H$. Rearranged,
+\[
+ \mathsf B=\E F(\pi_{m-1}^+)-\E F(\pi_0)+\sum_{j\le m-2}\E\bigl[F(\pi_j^+)-F(\pi_{j+1})\bigr] .
+\]
+The first difference is at most $(1+\delta)\ln n$, because $F$ is between $(1+\delta)\ln\frac{1+\delta}n$ and $(1+\delta)\ln(1+\delta)$. In the sum both laws are given the same record, one for $\theta_{t_j}$ and one for $\theta_{t_{j+1}}$. Let $r_{il}$ be the probability, given that record, that the first is $i$ and the second $l$, and write $\pi=\pi_j^+$. As $F$ is convex,
+\[
+ F(\pi_j^+)-F(\pi_{j+1})\le\sum_{i\ne l}r_{il}\ln\frac{\pi_i+\epsilon}{\pi_l+\epsilon}\le\ln\Bigl(1+\frac n\delta\Bigr)\sum_{i\ne l}r_{il} ,
+\]
+and the expected sum over $j$ is at most $J_H\ln(1+\frac n\delta)$.
+\end{proof}
+
+\emph{The other side: what accuracy costs.} The same fact, with the logarithm as the score, also limits from below the orders that keep a price accurate. Now somebody's best forecast is compared with a normal one.
+
+\begin{proposition}[accuracy needs orders that surprise]\label{wi:prop:effort}
+At the dates $j=0,1,\dots$ let $v_{j+1}=\alpha v_j+\xi_{j+1}$ with $\alpha\ne0$, let the public see $Y_j=x_j+u_j$, and let $\cF_{j+1}$ be its record after that. The noise $u_j$ is normal with variance $\sigma^2>0$ and independent of $(\cF_j,v_j,x_j)$, the news $\xi_{j+1}$ is normal with variance $s^2>0$ and independent of $(\cF_{j+1},v_j)$, $\E x_j^2<\infty$, $\E v_0^2<\infty$, and $v_0$ has given $\cF_0$ a density with a finite mean entropy. Let $U$ and $C$ be the long-run means of $\E(v_j-\E[v_j\mid\cF_{j+1}])^2$ and of $\E(x_j-\E[x_j\mid\cF_j])^2$, and let them exist. Then $U>0$ and
+\[
+ \frac C{\sigma^2}\ \ge\ \alpha^2-1+\frac{s^2}U .
+\]
+\end{proposition}
+Orders in proportion to the public's error give equality if $v_0$ is normal. For periods of a short length $\tau$ put $\sigma^2=\sz^2\tau$, $C=\tau^2Y^2$, $\alpha=e^{-a\tau}$ and $s^2=\Sigma\tau$. As $\tau\to0$ the inequality becomes $Y^2V\ge\sz^2(\Sigma-2aV)=c(V)^2$: for normal news the mean square of the hidden orders is at least $c(V)^2/V$. For news in steps this is false: the simple rule of Section~\ref{wi:sec:secret} needs far smaller orders.
+
+\begin{proof}
+Let $h_j$ and $h_j^+$ be the mean entropies of $v_j$ given $\cF_j$ and given $\cF_{j+1}$: minus the mean score, in logarithms, of the best forecast.
+
+\emph{A trade teaches at most what its size allows.} By Bayes' rule $h_j-h_j^+=\E\ln f_v(Y_j)-\E\ln f(Y_j)$, with the densities $f_v$ and $f$ of $Y_j$ given $(\cF_j,v_j)$ and given $\cF_j$. Somebody who knows $x_j$ too forecasts $Y_j$ by a normal density with variance $\sigma^2$, and no worse than by $f_v$. So the first term is at most $-\frac12\ln(2\pi e\sigma^2)$. The public forecasts $Y_j$ by $f$ no worse than by a normal density with its own mean and variance for $Y_j$, which is $\sigma^2+C_j$ for a random $C_j$ with the mean $\E C_j=\E(x_j-\E[x_j\mid\cF_j])^2$. The logarithm is concave, so $h_j-h_j^+\le\frac12\ln(1+\E C_j/\sigma^2)$. For the same reason $h_j-h_j^+\ge0$.
+
+\emph{The news undoes learning.} Show somebody $\cF_{j+1}$ and $v_{j+1}$, and let $r$ be the density of $v_j$ for that person. The joint density of $v_j$ and $v_{j+1}$ can be written in two ways, so $h_{j+1}=h_j^++\frac12\ln(2\pi es^2)+\E\ln r(v_j)$. Let $\kappa$ be the variance of $v_j$ given $\cF_{j+1}$. The best straight-line forecast of $v_j$ from $v_{j+1}$ has an error of variance $\kappa s^2/(\alpha^2\kappa+s^2)$, whatever the law of $v_j$ is. The normal density with this mean and variance does no better than $r$, so
+\[
+ h_{j+1}-h_j^+\ \ge\ \E\,\tfrac12\ln\Bigl(\alpha^2+\frac{s^2}\kappa\Bigr)\ \ge\ \tfrac12\ln\Bigl(\alpha^2+\frac{s^2}{\E\kappa}\Bigr),
+\]
+because $\kappa\mapsto\ln(\alpha^2+s^2/\kappa)$ is convex. Also $h_{j+1}\le\frac12\ln(2\pi e(\alpha^2\E\kappa+s^2))$, so all these numbers are finite.
+
+\emph{The balance.} Add both over the dates up to $m$. The entropy at the end grows at most like $\ln m$. Divide by $m$ and let $m\to\infty$. By Jensen's inequality, once more on each side, $\frac12\ln(\alpha^2+s^2/U)\le\frac12\ln(1+C/\sigma^2)$. In particular $U>0$. If $x_j=\beta(v_j-\E[v_j\mid\cF_j])$ and all is normal and stationary, let $w=\alpha^2U+s^2$ be the error before the trade. Then $C=\beta^2w$ and $U=w\sigma^2/(\beta^2w+\sigma^2)$, so $1+C/\sigma^2=w/U=\alpha^2+s^2/U$.
+\end{proof}
+
+That one tool serves for both does not mean that one principle explains both. That no forecast beats the best one is true in every market and says nothing about any of them. The content is in what is assumed about noise and news.
+
+\Credit
+That an informed trader's profit is the noise times a measure of what there is to know is in \citet{kyle1985}, for one normal value. Quotes that move by a rule fixed in advance and lose a bounded amount are used by automatic market makers \known{\citealp{abernethychenvaughan2013}}, and proofs of this kind belong to the duality of information relaxations \known{\citealp{rogers2007pathwise,brown2010relaxations}}. \citet{kadanmanela2026} bound the gain of the informed by the product of price moves and order flow and measure it for American shares. That honesty is the best policy under a proper score is standard \citep{gneitingraftery2007}, and bounds of the form of \eqref{wi:eq:NB}, with a general convex function in place of the entropy, are known for learners who choose actions \citep{lattimore2019partial}. The limit in Proposition~\ref{wi:prop:effort} goes back to \citet{gorbunovpinsker1974}, and that normal noise is the worst is known too \citep{diggavicover2001}. We are not aware of Theorem~\ref{wi:thm:contract} in this form: it uses the price and the outcome at the two ends of a contract, the noise of its whole life, and no model of the value.
+
+\Meaning
+Income from knowing is not a prize for being clever. It is bounded by the noise of others and by the news, two things that the trader does not control. Whoever wants to know how much the informed can earn in a market should first ask how much uninformed trade there is.
+
+In $c(V)$ the error enters with a minus sign. The \emph{ceiling} is highest when the price is nearly right. So there is nothing strange in a market with small errors and well paid correctors: they are paid for keeping it so. The ceiling is not a promise, though. Section~\ref{wi:sec:secret} shows news for which the best gain vanishes when the price becomes accurate, and Section~\ref{wi:sec:rare} news that pays almost nothing at any error.
+
+The limit has conditions, and they can fail. Whoever sees the news a little before it counts, and knows it will come, can earn more. When the value does not revert, even the shortest notice can bring in 1.29 times as much as the ceiling $\sz\sqrt\Sigma$ allows \ours{New results, Proposition~N31.12}. Whoever knows the orders of others in advance breaks (N1). So do uninformed people whose orders move with the news. If they sell on good news, the informed can take in more, and Section~\ref{wi:sec:outside} says how much. To see news or orders early is an advantage of place and speed and not of insight, and a known source of steady gains in practice. A value that changes smoothly, so that its direction can be seen, needs another ceiling \ours{New results, Theorems~N8.8 and~N9.7}.
+
+Theorem~\ref{wi:thm:contract} could be tested, since prices, outcomes and trades of such contracts are public in some places. We have not tested it, and we know of no published table that contains all the numbers it needs \open. Section~\ref{wi:sec:settled} lists them, describes the test, and says which one is missing.

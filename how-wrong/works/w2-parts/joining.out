@@ -1,0 +1,7 @@
+m 2 trial order, share in the limit of small rents: 0.048 (eps 0.103) | best found at (2k/V0, V/2k, share): (1.4e-03 11.57 0.1416) (4.5e-05 34.53 0.1467) (1.4e-06 107.06 0.1475) (1.4e-09 1061.66 0.1476)
+m 3 trial order, share in the limit of small rents: 0.065 (eps 0.178) | best found at (2k/V0, V/2k, share): (1.1e-03 19.35 0.2061) (3.4e-05 59.09 0.2108) (1.1e-06 184.71 0.2116) (1.1e-09 1838.12 0.2117)
+m 5 trial order, share in the limit of small rents: 0.086 (eps 0.322) | best found at (2k/V0, V/2k, share): (7.0e-04 34.56 0.2873) (2.3e-05 107.07 0.2913) (7.2e-07 336.41 0.2921) (7.2e-10 3355.10 0.2922)
+m 20 trial order, share in the limit of small rents: 0.132 (eps 1.144) | best found at (2k/V0, V/2k, share): (1.9e-04 147.59 0.5035) (6.2e-06 463.45 0.5068) (1.9e-07 1463.06 0.5077) (1.9e-10 14621.20 0.5079)
+m 20, large rent: 0.021 28.77 0.8005
+m 20, large rent: 0.001 94.09 0.5046
+expected buyers J: V/2k and share of each [(2, 2.25, 0.16666666666666666), (3, 1.5625, 0.06666666666666667), (4, 1.3611111111111114, 0.03571428571428571)]

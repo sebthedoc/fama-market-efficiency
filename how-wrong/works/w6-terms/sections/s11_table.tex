@@ -1,0 +1,52 @@
+\section{All terms side by side}\label{tt:sec:table}
+
+Table~\ref{tt:tab:all} collects the terms of this work and the error that each leaves. The rent of a unit of capacity is $k$, the charge on a unit traded is $\vk$, and orders cost $x^2/(2T)$ unless the line says otherwise. `Any' means news of any law with a finite variance. `Limit' means that the number is approached and not reached. In every line the market without correctors is more wrong than the number given; otherwise nobody pays for capacity and the error is $V_0$. Which proofs a second reader has seen, and in what form, is said in Section~\ref{tt:sec:limits}.
+
+\begin{small}
+\begin{longtable}{@{}L{4.1cm}L{2.4cm}L{4.4cm}L{3.0cm}@{}}
+\caption{What is left of the error under each contract.}\label{tt:tab:all}\\ \toprule
+Terms & News & Mean squared error $V$ & Where, and how sure\\ \midrule \endfirsthead
+\multicolumn{4}{@{}l}{\emph{Table~\ref{tt:tab:all}, continued}}\\ \toprule
+Terms & News & Mean squared error $V$ & Where, and how sure\\ \midrule \endhead
+\bottomrule \endfoot
+\multicolumn{4}{@{}l}{\emph{Paid before the gap is seen}}\\[2pt]
+Rented in one amount for good, small traders & any & $2k$ & Section~\ref{tt:sec:market}; proved\\
+The same, $N$ equal traders, $N$ given and large & two values & $2k$ and a term of order $1/N$ & Theorem~\ref{ex:thm:exist}; proved with a computer's help\\
+A lease of any length, signed without a look at the gap & any & $2k$ on average over the capacity in use; at most $2k$ over whole lengths & Proposition~\ref{rd:prop:lease}; proved\\
+One lease for the whole horizon & any & $2k$ on average & Theorem~\ref{ch:thm:lease}; proved\\
+ & one fact & less than $2k$ at the end & the same\\
+A timetable of capacity, $N$ traders & normal, wandering ($a=0$) & $2k\bigl(\frac{2N-1}{2N-2}\bigr)^2$, $N\ge2$ & Theorem~\ref{rd:thm:steady}; proved, linear equilibria\\
+ & one normal fact & $2k$ at the end, more before, $N=1,2$ & Theorem~\ref{rd:thm:fact}; proved, one equilibrium\\
+Any bill $K(T)$ per trader & any & $2\min_TK(T)/T$ & Proposition~\ref{cl:prop:costs}; proved, limit of small size\\
+A trader who does not know all & any & $2k$ and her own error & Proposition~\ref{cl:prop:costs}; proved\\
+A rent that rises with use & any & twice the rent that is paid & Proposition~\ref{cl:prop:costs}(iv), small traders; Proposition~\ref{pc:prop:riseN} for a few, bounded news, with a small term; proved\\
+Rent, with fear of risk, stakes as small as one likes & any martingale & $2k$ & Theorem~\ref{re:thm:law}; proved\\
+The same, stakes of a given size & normal & $(e^{2gk}-1)/g$ in one round & Proposition~\ref{re:prop:settled}; proved\\
+The same, positions held in a long market & normal, returning at the rate $a$ & about $2k+\Sigma\sqrt{2gk/a^3}$ for small $gk/a$ and small $k/V_0$ & Section~\ref{tt:sec:stakes}; computed, not proved\\
+Another cost of trading $\psi$ & any & $\E\psi^*(e)=k$; the size of $V$ depends on the news & Theorem~\ref{gl:thm:entry}; proved\\
+\quad for a cap on orders per unit & two values & $k$ & Proposition~\ref{gl:prop:level}; proved\\
+ & random walk & $2k^2$ & Theorem~\ref{gl:thm:gibbs}; proved, one equilibrium\\[4pt]
+\multicolumn{4}{@{}l}{\emph{Hired for each moment, on the public record}}\\[2pt]
+Small traders & normal & $2k$ from the date at which the error has grown to it; from a larger start at once, limit & Theorem~\ref{ch:thm:gauss}; proved\\
+ & one fact, two values & $2k$, limit & Theorems~\ref{ch:thm:fact}, \ref{ch:thm:two}; proved, one equilibrium for one fact; for two values nearly one, or an exact one with public draws\\
+Any amount, unseen by others & any & never more than $\sqrt{2k}$ off; often no equilibrium & Theorem~\ref{rd:thm:band}, Corollary~\ref{rd:cor:none}; proved\\[4pt]
+\multicolumn{4}{@{}l}{\emph{Paid when the gap is seen}}\\[2pt]
+Hired on demand at the price $k$ & any & never more than $\sqrt{2k}$ off & Proposition~\ref{gl:prop:level}; proved\\
+ & random walk & $\frac23k$ & Corollary~\ref{gl:cor:band}; proved, one equilibrium\\
+ & two values, $2k<1$ & $0$, limit & Section~\ref{tt:sec:contracts}; proved that nothing else is possible. The orders of Proposition~\ref{cc:prop:two} approach it, but that nobody gains by leaving them is shown only under a limit to speed\\
+In advance at $k$ or on demand at $k'$ & random walk & $\min\{2k,\frac23k'\}$ & Theorem~\ref{gl:thm:mix}; proved, one equilibrium\\
+A charge $\vk$ on each unit traded, nothing else & any & never more than $\vk$ off & Theorem~\ref{cc:thm:corridor}; proved\\
+ & random walk & $\frac13\vk^2$, limit, $N\ge2$ & Theorem~\ref{cc:thm:N}; proved, one equilibrium\\
+ & two values, $\vk<1$ & $0$, limit & Proposition~\ref{cc:prop:two}; proved, nearly an equilibrium under a limit to speed\\[4pt]
+\multicolumn{4}{@{}l}{\emph{No rent; a limit of another kind}}\\[2pt]
+A last day, one trader, orders cost $x^2/(2T)$ & one fact & positive on the last day & Theorems~\ref{fh:thm:bd}, \ref{fh:thm:fact}; proved\\
+Capacity $T$, no rent, no loss & any with fading memory$^*$ & $V$ can be kept if $T\ge\sz\sqrt{2R(V)/V}$, and not if $T$ is less than half of this & Corollary~\ref{tr:cor:solv}; proved\\
+No order above $\bar x$ & two values & one asset: at least what price takers with the capacity $\bar x$ leave & Theorem~\ref{cp:thm:one}; proved\\
+ & two values, many assets & any $V$ with $R(V)<\bar x^2/(2\sz^2)$, limit, if nothing need be earned & Theorem~\ref{cp:thm:many}; proved\\
+\end{longtable}\addtocounter{table}{1}
+\end{small}
+$^*$ And news that can be taught at the least rate by somebody who need not earn. We know this for normal news of order one and for two values.
+
+\emph{The same in per cent.} Let the rent be such that a corrector who rents for good leaves a typical error of 3 per cent, and let the value wander. A timetable with ten rivals leaves 3.17 and with two 4.50. Hire on demand at the same price leaves 1.73. A charge that is just met at a gap of 3 per cent also leaves 1.73. For a value that has only two levels, further apart than 6 per cent, the last two would leave next to nothing.
+
+Three things can be read off the table. First, the lines above the first gap have $2k$ in them nearly everywhere, whatever the news, and the lines under `paid when the gap is seen' have a ceiling and then the news. So the question that sorts the terms is whether one pays before or after one sees the gap. Second, hire by the public record is a border case. It behaves like the first group as long as everybody can hire only a little, and like the second as soon as somebody can hire a great deal unseen. Third, nowhere does a positive price of capacity go with an equilibrium error of zero.

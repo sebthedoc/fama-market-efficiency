@@ -1,0 +1,44 @@
+\section{What the winners win, the losers lose}\label{wi:sec:ledger}
+
+\Idea
+Compare each trade with what the thing turns out to be worth. A buyer who paid too little gained what the seller lost. Added over all people the gains are zero. Everything that follows is about how this zero is divided.
+
+One person's gain can be split further. Part of it comes from knowing something that the public does not know. The rest comes from trading, in full view, against a price that the public could have seen to be wrong. The first part needs a secret and the second does not. If prices are always the best public estimate, the second part is zero for everybody. Then somebody who looks only at past prices, and whose own orders are counted in the price or are too small to move it, earns nothing before costs and loses after them.
+
+\Example
+A share is worth 110 or 90, with equal chances, and pays out tomorrow. One trader knows which. The trader buys one share or sells one. Somebody else buys or sells one share by the toss of a coin, for reasons of their own. A dealer sees the sum of the two orders and fills them at the best estimate: 110 if both buy, 90 if both sell, and 100 if the orders cancel.
+
+When they cancel, the informed trader makes 10. This is half of the time, so the mean gain is 5. The other person loses 10 in exactly those cases, and so 5 on average. The dealer comes out even. The informed trader lives on the other person's coin.
+
+Now let the dealer be foolish and always quote 4 more than the best estimate. The informed trader still gains 5 on average, because buying at 4 too much and selling at 4 too much cancel. But anybody who has read the public record can now sell one share each time and gain 4 without knowing anything about the share. The dealer pays. These 4 are a gain from a visible error.
+
+\Statement
+Trade takes place at the dates $n=1,\dots,\bar n$, and the thing pays $v$ after the last one. Trader $j$ buys $q^j_n$ at the date $n$ at the price $p_n$, the total is $q_n=\sum_jq^j_n$, and somebody who sets the price takes the other side, $-q_n$. The public record $\cF_n$ contains the prices and totals up to $n$. All these variables have finite mean squares. Let $\pub_n=\E[v\mid\cF_n]$, and let $\hat q^j_n=\E[q^j_n\mid\cF_n]$ be the part of the order that the public could have guessed when it is filled. The gain of $j$ is $G_j=\sum_n\E[q^j_n(v-p_n)]$.
+
+\begin{proposition}[the ledger]\label{wi:prop:ledger}
+\begin{enumerate}[label=(\roman*)]
+\item The gains of all, with that of the price setter, add up to zero.
+\item For every trader
+\[
+ G_j=\underbrace{\sum_n\E\bigl[(q^j_n-\hat q^j_n)(v-\pub_n)\bigr]}_{\text{from what the public does not know}}+\underbrace{\sum_n\E\bigl[\hat q^j_n(\pub_n-p_n)\bigr]}_{\text{from what it could know}} .
+\]
+\item If $p_n=\pub_n$ at every date, whoever decides each order from the public record alone has $G_j=0$. So has the price setter.
+\item Let a trader's second part be $W_0$ per date on average, and let $A$ be the average of $\E(\hat q^j_n)^2$. Then the average $U$ of the squared visible error satisfies $U\ge W_0^2/A$.
+\end{enumerate}
+\end{proposition}
+This is bookkeeping, and we make no claim to it. In (iii) the record includes the person's own orders. Somebody whose orders the price setter does not expect can do better, by moving the price and trading back against it. Orders too small to move the price raise no such question.
+
+\Proof
+(i) The orders of all, with $-q_n$, add up to zero at each date. (ii) Write $v-p_n=(v-\pub_n)+(\pub_n-p_n)$. The first bracket has mean zero given $\cF_n$, so $\E[\hat q^j_n(v-\pub_n)]=0$. The second bracket is $\cF_n$-measurable, so $q^j_n$ may be replaced there by $\hat q^j_n$. (iii) The order is known from $\cF_n$, so $q^j_n=\hat q^j_n$ and both sums vanish. The price setter's order $-q_n$ is of this kind. (iv) By the Cauchy--Schwarz inequality, over chance and dates, $W_0^2\le A\,U$. In the example $W_0=4$, $A=1$ and $U=16$, so this cannot be improved.\qed
+
+\Credit
+That trading against the value is a game with sum zero is old and is the first step in every account of what active investors earn; \citet{french2008} builds a measure of its cost on it. That the uninformed pay the informed, and that this pay keeps prices informative, is the point of \citet{grossmanstiglitz1980}; in the model of \citet{kyle1985} one can read off how much. That nobody gains on average from public information if each price is the best estimate is the fair game of \citet{samuelson1965} and \citet{fama1970}. The split in (ii) and the limit in (iv) are a line of algebra each. That those who follow past prices can still earn is explained in print by dropping the hypothesis of (iii). If news spreads slowly and some people trade on the rise alone, there are first trends and then prices that go too far, both from one mechanism \known{\citealp{hongstein1999}}. If followers are expected, those who know better may push the price further away before they sell \known{\citealp{delong1990feedback}}.
+
+\Meaning
+Three things follow for real markets.
+
+A steady winner needs a steady loser. So the question `why do some win' is the same as the question `why do others go on paying'. Many pay for a reason, as somebody does who must sell to buy a house. Others lose slowly and do not notice (Section~\ref{wi:sec:evidence}).
+
+A gain made from public records alone, such as past prices, is evidence of a visible error, of pay for bearing a risk, or of luck. It is not evidence of a secret. In Sections~\ref{wi:sec:ceiling} to~\ref{wi:sec:last} and~\ref{wi:sec:outside}, where we put $p=\pub$, such gains cannot occur if each trade is counted at the value of its date, and our results have nothing to say about them.
+
+The value $v$ is what the thing pays. If investors want a reward for bearing its risk, a fair price lies below the mean of $v$, and holders earn that reward from nobody's mistake. The ledger still adds up, but a gain is then no longer a sign of an error. This holds for every section of this work.

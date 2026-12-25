@@ -1,0 +1,24 @@
+largest root, p 0.01 [(0.5, 0.9796), (0.9, 0.9487), (0.99, 0.995), (1, 1.0), (1.01, 1.005), (1.1, 1.0488)]
+largest root, p 0.03 [(0.5, 0.9356), (0.9, 0.9487), (0.99, 0.995), (1, 1.0), (1.01, 1.005), (1.1, 1.0488)]
+largest root, p 0.1 [(0.5, 0.7071), (0.9, 0.9487), (0.99, 0.995), (1, 1.0), (1.01, 1.005), (1.1, 1.0488)]
+largest root, p 0.5 [(0.5, 0.7071), (0.9, 0.9487), (0.99, 0.995), (1, 1.0), (1.01, 1.005), (1.1, 1.0488)]
+A b 0 top 10.0 month 1 low 0.0 end 1.7
+A b 0.5 top 17.1 month 4 low 0.0 end 0.5
+A b 0.8 top 30.3 month 6 low -2.7 end 0.1
+A b 0.9 top 40.0 month 7 low -15.2 end -1.9
+A b 1.05 top 180.8 month 47 low -170.2 end -170.2
+B push 5 top 10.6 month 5 x 2.12 low 0.0 b max 0.71 end 0.2
+B push 8 top 21.2 month 7 x 2.65 low 0.0 b max 0.92 end 0.2
+B push 10 top 36.9 month 9 x 3.69 low -0.0 b max 1.2 end -0.0
+B push 12 top 82.0 month 13 x 6.83 low -16.0 b max 1.2 end -1.7
+B push 14 top 140.0 month 14 x 10.0 low -39.4 b max 1.2 end -4.4
+B push 16 top 195.9 month 15 x 12.24 low -57.7 b max 1.2 end -6.6
+B push 18 top 261.6 month 15 x 14.53 low -87.0 b max 1.2 end -10.3
+B push 20 top 322.8 month 15 x 16.14 low -148.6 b max 1.2 end -17.6
+B push 22 top 374.6 month 15 x 17.03 low -163.8 b max 1.2 end -19.5
+B push 25 top 459.0 month 15 x 18.36 low -186.7 b max 1.2 end -22.4
+likeness w 0.1 m 0.15 0.00022 shared error over own 0.015
+likeness w 0.1 m 0.5 0.00244 shared error over own 0.049
+likeness w 0.3 m 1 0.06923 shared error over own 0.263
+likeness w 0.5 m 1 0.16667 shared error over own 0.408
+likeness w 0.5 m 2 0.33333 shared error over own 0.577

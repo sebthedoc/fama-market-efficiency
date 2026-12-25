@@ -1,0 +1,41 @@
+\section{Objections, with answers}\label{cr:sec:objections}
+
+\emph{`With rational expectations there is no shared mistake.'} True, by assumption. To set the shared part to zero is to assume what was to be shown (Proposition~\ref{cr:prop:needed}). Nor does reason alone lead there. Two people who learn by Bayes' rule from the same endless record may never come to agree, if they are only slightly unsure how to read it \citep{acemogluchernozhukovyildiz2016}, and where learning is hard different models can fit the same data for ever \citep{alnajjar2009}.
+
+\emph{`Those who err lose their money.'} Slowly, and inside the range of opinions that exist (Section~\ref{cr:sec:selection}). Where new people keep coming with new money the error settles at a level set by how fast they come. Money can also move prices after it has become a negligible share of all wealth \citep{kogan2006}. \citet{figlewski1978} showed that wealth does flow from the worse to the better informed, and that this makes full efficiency likely in neither the short nor the long run.
+
+\emph{`Nobody says that prices are exact. Nearly right is enough.'} Fair. But `nearly' is a claim about size, and an argument from number gives no size. The efficiency that \citet{fama1991} defends is measured by the costs of information and of trading. The floor of Theorem~\ref{cr:thm:risk} is there when information is free. If correctors may come freely and the mistake is large enough to draw them, it is set by risk and by the cost of being there. Whether it is small in a given market has to be measured in that market.
+
+\emph{`Investors learn from the price.'} Then private errors go. The shared one stays, because the price shows the sum of the value and the shared error and does not separate them (Proposition~\ref{cr:prop:learn}) if all lean on it alike. If people lean on it to different degrees, and each knows to which, a very large crowd can shed it by learning, when the noise is small and no money trades without learning (Theorem~\ref{cr:thm:unlearn}). That asks people to know how far they share a mistake, and still to have a use for their own view. Suppose that each person moves the share $\ell<1$ of the way from their own view to the price, $X_i(p)=\ell p+(1-\ell)(\pub+\varepsilon_i)$. Then all results with correctors hold with $A$ replaced by $(1-\ell)A$: people who listen to the price are slower to move it. Only $\ell=1$ removes the mistake, and with it all demand from opinion.
+
+\emph{`Index funds hold a large part of the market.'} Money that follows the price has no opinion, $X=p$, so its demand from opinion is zero and it drops out of the balance. What we say about shares of money is about money that acts on an opinion.
+
+\emph{`Correctors do not know the best estimate exactly.'} We gave them that knowledge because it is the case most favourable to right prices. Let them believe $\pub+\varepsilon_{\mathrm c}$. Then
+\[
+ p-\pub=\frac{\sum_ic_i\varepsilon_i+R\,\varepsilon_{\mathrm c}}{A+R}.
+\]
+If their error has mean zero whatever the mistakes of the crowd are, the expected gap is not smaller than without it, by Jensen's inequality. If it adds variance, the mean square error is larger. It helps only if it leans against the crowd, and it cancels a crowd's error $e$ exactly if $\varepsilon_{\mathrm c}=-(A/R)e$. \lean{these three statements} That is luck, not correction.
+
+\emph{`Demand need not be a straight line.'} The floor does not rest on that, if all lean on the shared mistake alike.
+
+\begin{proposition}[demand that is not linear]\label{cr:prop:nonlinear}
+Let investor $i$ demand $g_i(X_i-p)$, with $g_i$ continuous, $g_i(0)=0$ and $(g_i(x)-g_i(y))/(x-y)\ge\underline c\,c_i$ for all $x\ne y$, where $\underline c>0$, $c_i\ge0$ and $\sum_ic_i=A$. Let correctors demand $g_{\mathrm c}(\pub-p)$, with $g_{\mathrm c}$ continuous, not falling, $g_{\mathrm c}(0)=0$ and $|g_{\mathrm c}(x)|\le\bar R|x|$. Then there is exactly one number $e^\ast$ with $\sum_ig_i(X_i-\pub-e^\ast)=0$, exactly one clearing price, and
+\[
+ |p-\pub|\ \ge\ \frac{\underline c A}{\underline c A+\bar R}\,|e^\ast| .
+\]
+If $X_i-\pub=\bar\beta f+u_i$ with $f$ symmetric around zero and independent of $(u_1,\dots,u_N)$, then $\E|e^\ast|\ge|\bar\beta|\,\E|f|$.
+\end{proposition}
+\begin{proof}
+The sum $h(e)=\sum_ig_i(X_i-\pub-e)$ is continuous, and $h(e)-h(e')\le-\underline cA(e-e')$ for $e>e'$. So it falls strictly from $+\infty$ to $-\infty$ and has one zero. The same is true of the whole demand as a function of $p$, since the demand of the correctors does not rise with $p$. At the clearing price, $\underline cA\,|e^\ast-(p-\pub)|\le|h(p-\pub)|=|g_{\mathrm c}(\pub-p)|\le\bar R\,|p-\pub|$. With $|e^\ast|\le|e^\ast-(p-\pub)|+|p-\pub|$ this gives the bound. Under the last condition $e^\ast=\bar\beta f+m(u)$, because all demands depend only on differences. As $f$ is symmetric and independent of $u$, for each value $m$ of $m(u)$ we have $\E|\bar\beta f+m|=\frac12\E\bigl(|\bar\beta f+m|+|{-\bar\beta f}+m|\bigr)\ge|\bar\beta|\,\E|f|$.
+\end{proof}
+\lean{the bound; not that $e^\ast$ and the price exist, nor the last claim} If people lean on the shared mistake to different degrees and demand is not linear, what counts is how strongly each demand reacts at that moment and not the $c_i$, and the last claim can fail.
+
+\emph{`Money goes to the managers who are good.'} Investors do move money to managers with a good record, until nothing is left to gain \citep{berkgreen2004}. That helps the price only if a good record shows who judges values well. In the market of Corollary~\ref{cr:cor:twofold} a manager who bets against a slow shared error earns, at the margin, just what it costs. There the claims are settled each period, so the manager's record does show the difference in the end, but slowly: with the numbers of Section~\ref{cr:sec:tests}, where a period is about a year, it takes about a hundred periods until it stands out from chance by two standard errors, and about four times as long if the cost of being there is taken off the record \numbers. Where the manager has to wait for the error to fade, the record of one error may never show it (Theorem~\ref{cr:thm:prove}). The money that is handed over is also money, and Theorem~\ref{cr:thm:comp} applies to it.
+
+\emph{`Dealers set prices, not investors.'} Let dealers compete and set the price to their best estimate given the orders, as in \citet{kyle1985}. Then the price is as good as their reading. If they share the crowd's mistake, the price has it, whatever the orders show. If they do not, and know the crowd's mistake, they are correctors, and their willingness to bear risk is what counts.
+
+\emph{`Correctors can borrow.'} They can when the bet is nearly safe, as between two claims on the same payment. A bet against a mistake about the whole market is not safe. There the loans are called and the clients leave just when the gap widens \citep{shleifervishny1997,brunnermeierpedersen2009}. What happens then is a subject of \WIV.
+
+\emph{`Trading for a long time brings all knowledge into the price.'} So it does in a model where everybody starts from one correct view of the world \citep{ostrovsky2012}. A shared misreading is a wrong view. \citet{hassanmertens2017} come near to our question. In their model small shared errors spoil the gathering of private knowledge. That channel needs private knowledge. Theorem~\ref{cr:thm:imposs} holds when all that matters is public and free.
+
+\emph{`Then nobody can know that a price is wrong, and the claim is empty.'} No. The errors here are visible ones. The public could do the sum. Where two prices belong to one payment, everybody can see the gap. Where the value is hard to work out, the claim may not be settled soon, and Theorem~\ref{cr:thm:prove} shows that the returns of one error may never settle it. That is a reason for care on both sides. It is not evidence that the price is right.

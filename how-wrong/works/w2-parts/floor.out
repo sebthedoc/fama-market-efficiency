@@ -1,0 +1,13 @@
+example of the law, lead 0.583 floor root 1.8139249652908316  without reversion 1.8446393292089478
+lead 1 floor root 3.0137172486245145  without reversion 3.1622776601683795
+lead 1, parts 10, 30, 100: [3.01, 3.89, 2.87]  ten parts, lead .5 and .2: [1.56, 0.63]
+two parts, lead 1 1.4126413477961106
+sizes: one part of 64, 36 of 1: 19.36 four equal 4.0
+two bounds at c=1/2, eps=.1498: 1.0243196935582546 1.0229551545871416
+lower bounds [(2, np.float64(1.023)), (3, np.float64(1.0307)), (5, np.float64(1.0368)), (10, np.float64(1.0414)), (20, np.float64(1.0437)), (100, np.float64(1.0456)), (1000, np.float64(1.046))]
+rent form, factor on 2kn: [(2, np.float64(1.0218815909777919)), (10, np.float64(1.0210164983093708)), (100, np.float64(1.0158393167635966))]
+block rule [(2, np.float64(3.7188758248682006)), (100, np.float64(35.10660981611815)), (1000, np.float64(65.20280466916746))]
+announced rule, floor: parts 2 lead 1 1.9 1.41
+announced rule, floor: parts 10 lead 1 7.24 3.01
+announced rule, floor: parts 10 lead 0.5 3.71 1.56
+announced rule, floor: parts 10 lead 0.2 1.49 0.63

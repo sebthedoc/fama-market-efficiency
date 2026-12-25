@@ -1,0 +1,72 @@
+\section{Sizes: how much money, and when counting is enough}\label{cr:sec:sizes}
+
+\Idea
+If the mistaken demand is normally distributed, the gap can be written down. Then three practical questions have answers: what more correctors achieve, whether some number of investors is enough, and how much correctors' money it takes.
+
+\Example
+Measure the correctors' money $K$ against the typical mistaken demand $s$, that is, one standard deviation of it. Correctors with half of $s$ cut the gap to one half of what it would be without them, those with $s$ to 0.21, and those with $2s$ to 0.02. Now start from $K=2s$. If half of the correctors leave, the gap becomes 10 times as large. If instead the mistaken demand doubles, it becomes 20 times as large. If both happen, 47 times. Two moderate changes at once undo nearly everything that correction had achieved.
+
+\Statement
+\begin{proposition}[the gap in closed form]\label{cr:prop:closedform}
+In the setting of Lemma~\ref{cr:lem:floor} and Assumption~\ref{cr:ass:demand} let $D$ be normal with mean zero and standard deviation $s>0$. Let $\phi$ and $\Phi$ be the density and the distribution function of the standard normal law and $\psi(z)=\phi(z)-z(1-\Phi(z))$. Then
+\[
+ \Gap=2\lambda s\,\psi(K/s),\qquad s^2=A^2\sigma^2\bigl[(1-\rho)H(w)+\rho\bigr].
+\]
+$\Gap$ increases strictly in $s$, decreases strictly in $K$ and is proportional to $\lambda$. If $\rho>0$, then for every $N$ and all weights
+\[
+ \Gap\ \ge\ \Gap_\infty(\rho)=2\lambda s_\infty\psi(K/s_\infty)>0,\qquad s_\infty=A\sigma\sqrt\rho .
+\]
+\end{proposition}
+\Proof
+\begin{proof}
+With a standard normal $Y$, symmetry gives $\E(|D|-K)^+=2s\,\E(Y-K/s)^+=2s\,\psi(K/s)$. Since $\phi'(z)=-z\phi(z)$, $\psi'(z)=-(1-\Phi(z))<0$. So
+\[
+ \frac{\partial}{\partial s}\,s\psi(K/s)=\phi(K/s)>0,\qquad \frac{\partial}{\partial K}\,s\psi(K/s)=\psi'(K/s)<0 .
+\]
+The formula for $s$ and $s\ge s_\infty$ are Lemma~\ref{cr:lem:floor}. As $\psi$ decreases strictly to $0$, it is positive.
+\end{proof}
+\lean{the directions in $s$ and $K$, in the weak sense and for any fixed law of $D/s$ with a finite mean; the normal formula is not checked}
+
+If $f$ is normal with mean zero, $B\ne0$ and there are no private parts, then $D=Bf$, and the same formula with $s^2=B^2\Var f$ is $\Floor(B)$ of Theorem~\ref{cr:thm:comp}. Relative to a market without correctors the gap is $\psi(K/s)/\psi(0)$. This gives the numbers of the example (0.496, 0.209 and 0.021).
+
+\emph{Without the normal law.} The gap still does not rise with $K$, and it does not fall with $s$ as long as the law of $D/s$ stays the same. But a change in the likeness $\rho$ can change that law, and then the gap can \emph{fall} as $\rho$ rises at a fixed $\sigma$. Let $\varepsilon_i=\sqrt\rho\,Y+\sqrt{1-\rho}\,Z_i$ with standard normal $Z_i$ and a rare shared shock, $Y=\pm10^2$ with probability $\frac12\cdot10^{-4}$ each and $Y=0$ otherwise. With $K=0$, $\lambda=A=1$ and two equal investors, $\Gap$ falls from $0.564$ to $0.406$ as $\rho$ goes from $0$ to $\frac12$. The mean square rises all the same, from $0.50$ to $0.75$. So a shared mistake that is rare and huge does little to the \emph{mean size} of the error. That is one more reason to say which measure is meant.
+
+\subsection{When is counting enough?}
+
+Say that a number of investors is enough at the tolerance $\delta$ if there is an $n$ such that \emph{every} population with $H(w)\le1/n$, that is, worth at least $n$ equal investors, prices within $\delta$. Fix $A$, $\sigma$, $K$, $\lambda$ and the likeness $\rho\in[0,1)$, and let demand be normal.
+
+\begin{theorem}[when a number is enough]\label{cr:thm:count}
+Let $s^\ast$ solve $2\lambda s^\ast\psi(K/s^\ast)=\delta$, and let $\tau=s^\ast/(A\sigma)$. A number of investors is enough if and only if $\delta>\Gap_\infty(\rho)$, where $\Gap_\infty(0)=0$. The least one is the least integer $n^\ast\ge(1-\rho)/(\tau^2-\rho)$, and it grows without bound as $\Gap_\infty(\rho)$ rises to $\delta$. If $\delta\le\Gap_\infty(\rho)$, every population has $\Gap>\delta$, whatever its size and weights. If $\rho$ is not fixed and one asks for a number that is enough for all populations with $\lambda A\sigma\le\bar c$, normal or not, there is one if and only if $\delta\ge\bar c$, and then every number is enough.
+\end{theorem}
+\begin{proof}
+Let $\gamma(s)=2\lambda s\psi(K/s)$. By Proposition~\ref{cr:prop:closedform} it is continuous and strictly increasing; it tends to $0$ as $s\to0$ and to infinity as $s\to\infty$. So $s^\ast$ exists and is unique. A population with $H(w)\le1/n$ has $s^2\le A^2\sigma^2[(1-\rho)/n+\rho]$, with equality for $n$ equal investors. So $n$ is enough if and only if $(1-\rho)/n+\rho\le\tau^2$. Such an $n$ exists if and only if $\rho<\tau^2$, which by monotonicity is $\Gap_\infty(\rho)<\delta$, and the least one is $n^\ast$. If $\delta\le\Gap_\infty(\rho)$, then $H(w)>0$ and $\rho<1$ give $s>s_\infty$ and $\Gap>\Gap_\infty(\rho)\ge\delta$. For the last claim, $\Gap\le\lambda\E|D|\le\lambda A\sigma\le\bar c$ always. Conversely let all investors make the same mistake $\pm\sigma$ with even odds, let $K=0$ and $\lambda A\sigma=\bar c$. Then $\Gap=\bar c$ for every $N$, which exceeds $\delta$ if $\delta<\bar c$.
+\end{proof}
+\lean{given that the gap is a continuous strictly increasing function of $s$, which is proved there for $K=0$}
+
+So a sufficient number exists only when a condition on the likeness already holds, and then the number depends on the likeness. In units with $A\sigma=\lambda=1$ let $K=0.01$ and $\delta=0.005$. That is, correctors hold 1 per cent of the demand that one typical mistake, made by everybody, would cause, and the tolerance is half a per cent of the error that this demand would cause alone. The likenesses are those of the clients of one American broker, by three ways of counting (Section~\ref{cr:sec:alike}). If nobody is alike, 4,046 investors are enough. At $\rho=2.33\cdot10^{-4}$, the lowest of the three, it takes about 70,000, since the floor lies at $4.7\cdot10^{-3}$, just under the tolerance. At $\rho=8.0\cdot10^{-4}$ and $2.25\cdot10^{-3}$ the floors are $0.014$ and $0.029$, and no number is enough.
+
+\emph{The likeness that is allowed} follows from the same formula: a population prices within $\delta$ if and only if $\rho\le(\tau^2-H(w))/(1-H(w))$. For a large crowd without correctors this is $\rho\le\frac\pi2(\delta/\lambda A\sigma)^2$. If $\rho=0$, the bound $\Gap\le\lambda A\sigma\sqrt{H(w)}$ holds without the normal law.
+
+\subsection{How much correctors' money?}
+
+\begin{corollary}[the capital that is needed]\label{cr:cor:capital}
+Let $\rho\in(0,1)$ and $\delta\le\lambda s_\infty\sqrt{2/\pi}$. A number of investors is enough if and only if
+\[
+ K>K^\ast(\rho,\delta)=s_\infty\,\psi^{-1}\Bigl(\frac{\delta}{2\lambda s_\infty}\Bigr).
+\]
+$K^\ast$ increases in $\rho$, strictly, and $K^\ast\le A\sigma\sqrt\rho\,\bigl(2\ln\frac{\lambda A\sigma\sqrt{2\rho/\pi}}{\delta}\bigr)^{1/2}$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{cr:thm:count} a number is enough if and only if $\delta>2\lambda s_\infty\psi(K/s_\infty)$. On $[0,\infty)$ the function $\psi$ decreases strictly and continuously from $\psi(0)=(2\pi)^{-1/2}$ to $0$, so the inequality is $K>K^\ast$. The floor increases strictly in $s_\infty$, hence so does $K^\ast$. For $z\ge0$ we have $\psi(z)\le\phi(z)$, so $\delta/(2\lambda s_\infty)\le(2\pi)^{-1/2}\exp(-\frac12(K^\ast/s_\infty)^2)$. Solve for $K^\ast$.
+\end{proof}
+\lean{the threshold and its direction, given a gap that decreases strictly in $K$}
+
+This answers the question of 1965 within the model. The superior analysts bring $K$, and what is asked of them grows like the square root of the likeness, up to a logarithm. Fama's remark that `a single, well-informed and well-endowed specialist in each security is sufficient' \citep[p.~40]{fama1965a} is true exactly when that one has more than $K^\ast$ and the crowd is large enough. In the units above and for $\delta=0.004$, $K^\ast$ is $0.011$, $0.031$ and $0.063$ at these three likenesses, and $0.67$ at $\rho=0.1$.
+
+\begin{proposition}[what correctors' money earns]\label{cr:prop:earn}
+Under Assumption~\ref{cr:ass:demand} let the correctors hold $\min(|D|,K)$ and be paid the error once it closes. Their expected gain is $K\,\Gap(K)$: the gap is the expected return on a unit of their money. Let demand be normal, and let correctors' money come forward at the cost $\chi(K)$ per unit, continuous, nondecreasing, with $\chi(0)>0$. If $\Gap(0)\le\chi(0)$, nobody comes. Otherwise there is exactly one amount with $\Gap(K)=\chi(K)$. The gap that remains is at least $\min\{\lambda A\sigma\sqrt{2\rho/\pi},\chi(0)\}$ for every $N$ and all weights, and it does not fall when $s$ rises.
+\end{proposition}
+\begin{proof}
+If $|D|\le K$ the error is zero and nothing is earned. Otherwise the position is $K$ and the error $\lambda(|D|-K)$. The mean of the product is $K\Gap(K)$. $\Gap-\chi$ decreases strictly in $K$ and is negative for large $K$, so it has one zero if it starts above zero, and none otherwise. If somebody comes, the gap is $\chi(K)\ge\chi(0)$. If nobody does, it is $\Gap(0)\ge2\lambda s_\infty\psi(0)=\lambda A\sigma\sqrt{2\rho/\pi}$. As $s$ rises, $\Gap$ rises at every $K$. So the amount that comes does not fall, and neither does its cost, which is the gap, nor $\Gap(0)$.
+\end{proof}
+With a constant cost the gap that remains \emph{is} the cost, and the likeness of mistakes then shows in the size of the correcting industry and not in the prices. That correction cannot push the error below its own cost is the point of \citet{grossmanstiglitz1980}. What is added here is the crowd: its size plays no part.

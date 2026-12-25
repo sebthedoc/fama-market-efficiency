@@ -1,0 +1,36 @@
+\section{Introduction}\label{tt:sec:intro}
+
+\subsection{The thought}
+Ask somebody who corrects prices for a living what it costs. She may say: an office, a credit line and three people, paid by the year. She may say: a fee on each trade. Or: a share that I borrow in the morning and give back at night. All three pay for the same thing, the means to push a price towards what a thing is worth. One would guess that only the size of the bill matters for the price.
+
+It is not so. \emph{When} the bill falls due matters as much. Who pays by the year pays before she knows whether there will be anything to correct. So the errors that she meets have to pay for the days without one, and competition can only see to it that they do so on average. Who pays for each trade can wait until there is something to correct. Then no error that would pay for its own correction is ever left standing. The first kind of bill fixes the average error. The second fixes the largest one, and below that limit the news does as it likes.
+
+The other works of this series use one set of terms: capacity to correct is rented in one amount, for good, before the need for it is known, and the others do not see how much. Under these terms, and with many small correctors who compete, the mean squared error of a price is twice the rent of capacity, whatever the news and however strong the noise. This is the law from which \Door{} starts. The present work asks what is left of it when the terms are others.
+
+Three more sections leave the rent aside. They ask what a person who knows can earn, and how much she must tell, when trading alone costs something: up to a last day, at a given error, and under a cap. Such limits stand behind every contract with the same costs of trading, since whoever pays a rent has to trade as well.
+
+\subsection{What is found}
+\begin{enumerate}[nosep]
+\item \emph{Paid before, or paid when needed.} For every contract free entry fixes what an error \emph{pays}, and not how large it is. If capacity is hired at the moment of use, the error is never above the root of twice the rent. For a value that wanders, the mean square is then a third of what the same price of capacity leaves if it is rented in advance. For such a value, if both contracts are on offer, there is an equilibrium in which capacity is held in advance if its rent is below a third of the price on demand, and one in which all is hired on demand if it is not (Section~\ref{tt:sec:contracts}).
+\item \emph{Fees, size, ignorance, scarce capacity.} Each of these adds to the error in a way that can be written down. If the rent rises as more capacity is used, the error is still twice the rent that is paid. But now the rent, and so the error, depends on news and noise (Section~\ref{tt:sec:contracts}).
+\item \emph{The length of a lease} decides which average is fixed. For steady normal news it makes no difference. For a single piece of news it decides how wrong the price is at the end, and even more what the noise traders pay. If anybody could hire any amount for an instant on the strength of the public record, unseen by the others, and somebody who knows the value were idle, she could write what she knows into the record, and no error could be larger than under hire on demand; often there would be no equilibrium at all (Section~\ref{tt:sec:leases}). That the length of investors' horizons matters for prices, and in which direction depends on the news, is known from \citet{vives1995rfs}. Here the contract is a lease of capacity, and the rent fixes an average of the error.
+\item \emph{A charge for each trade} and no rent holds the price in a band around the value, in the limit of fast trading. For a value that wanders there is an equilibrium that comes to this limit with only two rivals (Section~\ref{tt:sec:charge}).
+\item \emph{Fear of risk} changes nothing in a market of given length if stakes can be made as small as one likes, and can change a good deal if they cannot. In a market that goes on for long, even a small stake that has to be held leaves an error that depends on the news \numbers{} (Section~\ref{tt:sec:stakes}).
+\item \emph{A last day.} One person who knows a fact, and whose cost of trading grows with the square of her order, stops short of the full truth, though she knows the day on which it comes out (Section~\ref{tt:sec:lastday}).
+\item \emph{How much capacity an error needs}, if trading must pay for itself and no rent is counted. For normal news of the simplest kind and for a value with two levels there is a plain formula that is right up to a factor of two (Section~\ref{tt:sec:twovalues}).
+\item \emph{A cap on orders} sets a smallest error for one asset. Very many assets traded together could go below it. We can show this only for people who take in little or nothing (Section~\ref{tt:sec:capped}).
+\item \emph{Whether such a market exists.} For a value with two levels and any large given number of traders it does, and the error is twice the rent and a term like one over their number (Section~\ref{tt:sec:existence}).
+\end{enumerate}
+Table~\ref{tt:tab:all} in Section~\ref{tt:sec:table} has all terms side by side. A reader who wants only the answer may go there now.
+
+\subsection{Why it matters}
+A theory that says `the error is twice the rent' invites a test: find the cost of correcting, double it, and look. This work is the warning label on that test. The factor two belongs to one contract. With the same price of capacity, another contract leaves a third of that, or next to nothing. So who measures has to ask first how the correctors pay, and only then how much.
+
+It also says which conclusions travel. In all the cases here somebody has to be paid for correcting, a hidden error is left whenever the paying costs something, and more correctors of the same kind do not remove it. The number changes with the terms. In the cases in which it falls to zero, the zero is a limit that no market reaches, because an error of zero pays nobody.
+
+\subsection{How to read it}
+All errors in this work are \emph{hidden}: the price is the best estimate that the public can make, and only the correctors know more. Nothing here is evidence about a price that everybody can see to be wrong. For such prices see \WIV.
+
+Each section tells its result in the same order: the idea, an example with numbers, the exact statement, the proof, what was known and by whom, and what it means. Who does not want the proofs can read the first two and the last. The numbers in the examples are invented where the text does not say otherwise. They show sizes and not data. \known{source} marks what others have found, \ours{place} what we have proved, \numbers{} what a program of ours computed, and \open{} what nobody has shown as far as we know. `Core', `New results' and `Book' are the three volumes of \Found{} in edition v41.2, which is public (Section~\ref{tt:sec:where}).
+
+The proofs were written and checked by AI systems under the direction of the author, who is responsible for the text. No human referee has examined them. Section~\ref{tt:sec:limits} says which statements have not had a second reader.

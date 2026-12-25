@@ -1,0 +1,81 @@
+\section{Twice the rent, or nothing}\label{st:sec:nothing}
+
+\Idea
+In most markets nobody fixes the means of the correctors. They come as long as correcting pays. Without payers who react this has a simple end: a unit of capacity earns half the squared error, so people rent more until the squared error is twice the rent. Cheaper correction, better price.
+
+Now there are two limits. Competition pulls the error down to $2k$. The payers bear no error below $V_L$. A natural guess is that the market stops at whichever number is larger. If correctors are cheap, so the guess goes, they push until the payers' patience is used up, and there the market rests.
+
+It does not rest there. At an error just above $V_L$ a further unit of capacity still earns more than its rent. The person who rents it is small, and she takes the presence of the payers as given. So she comes, and so do others, and the payers leave. No force holds the error at $V_L$, because nobody in the market has a reason to care about it. What remains is an error of exactly $2k$, or no market. This is for normal news and small correctors who do not reckon with the reaction.
+
+\Example
+This is the example of the introduction, step by step: the share is wrong by 30 per cent without correctors, and the payers react in a straight line and give up at $0.8$ of the largest loss. The most accurate price that they can bear is wrong by 18 per cent, because $\sqrt{1-0.8^2}=0.6$ and $0.6\cdot30=18$. Let the rent fall.
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Error at which a unit just earns its rent ($\sqrt{2k}$), per cent & 27 & 24 & 21 & 18.2 & 18 & less\\ \midrule
+Volume of the payers, per cent of the full one & 46 & 25 & 11 & 0.6 & 0 & 0\\
+Typical error of the price, per cent & 27 & 24 & 21 & 18.2 & 30 & 30\\ \bottomrule
+\end{tabular}
+\end{center}
+The price improves step by step down to 18 per cent. Then the rent falls a little more, and the error is 30. If the correctors saw what they do to the volume, they would stop at 26 per cent, and a lower rent would change nothing from there on.
+
+\Statement
+Normal case, demand as in Theorem~\ref{st:thm:close} with $0<L<\sqrt\Sigma$, volume chosen in advance, and $V_L$ from \eqref{st:eq:VL}.
+
+\begin{theorem}[$2k$ or nothing]\label{st:thm:entry}
+Let small correctors rent capacity at the rate $k$, $0<2k<V_0$, as long as a unit of it earns its rent at the present volume.
+\begin{enumerate}[label=(\roman*)]
+\item If $V_L<2k$, there is exactly one open market. Its error is $2k$ and its volume $D(s(2k))$.
+\item If $V_L\ge2k$, there is no open market, and the error is $V_0$.
+\item As the rent falls through $V_L/2$, the volume and the gain $\int_\ell^LD$ that the payers have from trading go to zero without a jump, and the correctors earn nothing after rent on either side. The error jumps from $V_L$ up to $V_0$.
+\end{enumerate}
+\end{theorem}
+So the payers never move the error away from $2k$. They only decide whether there is a market. In Section~\ref{st:sec:close}, with given capacity, both the volume and the error leap. Here only the error does.
+
+Now let the correctors see the reaction. They enter one after the other. The volume follows the capacity that is present, at the largest open level. Each compares the rent with what a unit of capacity earns after her own entry and after the volume has adjusted.
+
+\begin{theorem}[entry that sees the reaction]\label{st:thm:seen}
+Let $\Phi$ of Theorem~\ref{st:thm:close} rise up to one point $z_c$ and fall after it, and let $V_c=V_0(1-z_c^2)$. The error that entry leaves is $\max\{2k,V_c\}$, and $V_c>V_L$. If $D$ is differentiable at the loss $s(V_c)$, its elasticity there is $(2V_0-V_c)/V_c$. For $D(\ell)=D(0)(1-\ell/L)^+$
+\[
+ V_c=\frac{2\sqrt{V_LV_0}}{1+\sqrt{V_L/V_0}}\ \ge\ \sqrt{V_LV_0} .
+\]
+If $2k<V_c$, a lower rent changes neither the error nor the volume. Those who are in keep $\frac12V_c-k$ per unit of capacity.
+\end{theorem}
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{st:thm:entry}]
+In an open market a unit of capacity earns $\frac12V$ after trading costs, so entry stops exactly when $V=2k$. Then the loss is $s(2k)$, by Lemma~\ref{st:lem:loss} with the capacity $\cT=\sz s(2k)/(2k)$, and the volume is $D(s(2k))$. This is positive if and only if $s(2k)<L$, that is $V_L<2k$. That proves (i) and the first half of (ii). A closed market is consistent when $V_L\ge2k$: if a first small payer came, correctors would come too until the error in the flow is $2k$, and she would lose $s(2k)\ge L$. In (iii) $s(2k)$ rises to $L$ as $k$ falls to $V_L/2$, and $D$ is continuous with $D(L)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:seen}]
+On the rising part of $\Phi$ the error falls continuously as $\cT$ grows to $\cT_c$. Beyond $\cT_c$ no market is open, and capacity earns nothing. So entry goes on until $\frac12V=k$ or $\cT=\cT_c$, whichever comes first. The demand is positive at $z_c$, so $V_c>V_L$. The derivative of $\ln\Phi$ in $\ln z$ is $\frac{1+z^2}{1-z^2}$ minus the elasticity of $D$, it vanishes at $z_c$, and $z_c^2=1-V_c/V_0$. For the linear demand $L/\sqrt\Sigma=2z_c/(1+z_c^2)$ by the proof of Theorem~\ref{st:thm:close}(iv). So $\frac{V_L}{V_0}=1-\frac{L^2}\Sigma=\bigl(\frac{1-z_c^2}{1+z_c^2}\bigr)^2=\bigl(\frac w{2-w}\bigr)^2$ with $w=V_c/V_0$. Solve for $w$. The inequality holds because $1+\sqrt{V_L/V_0}\le2$.
+\end{proof}
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.82\textwidth,height=6.4cm,xmin=0,xmax=1.04,ymin=0,ymax=1.12,axis lines=left,x dir=reverse,
+ xlabel={rent of capacity, $2k/V_0$ (cheaper to the right)},ylabel={squared error of the price, $V/V_0$},axis y line*=left,
+ xtick={0,0.36,0.75,1},xticklabels={0,$V_L/V_0$,$V_c/V_0$,1},ytick={0,0.5,1},every axis plot/.append style={thick},clip=false]
+\addplot[black!45,dashed] coordinates {(1,1)(0,0)};
+\addplot[red!70!black] coordinates {(1,1)(0.36,0.36)};
+\addplot[red!70!black,densely dotted] coordinates {(0.36,0.36)(0.36,1)};
+\addplot[red!70!black] coordinates {(0.36,1)(0,1)};
+\addplot[blue!70!black,densely dashdotted] coordinates {(0.75,0.75)(0,0.75)};
+\node[font=\footnotesize,red!70!black,anchor=south] at (axis cs:0.18,1.0){payers leave: no market};
+\node[font=\footnotesize,blue!70!black,anchor=north] at (axis cs:0.17,0.74){correctors who see it coming};
+\node[font=\footnotesize,black!60,anchor=east] at (axis cs:0.13,0.10){payers who stay whatever they lose};
+\end{axis}
+\end{tikzpicture}
+\caption{Correcting becomes cheaper from left to right. Dashed: the payers stay whatever they lose, and $V=2k$. Full line: they give up at $0.8$ of the largest loss. At the border the error leaps to $V_0$. Dash-dotted: correctors who enter one by one and see the reaction stop at $V_c$. Linear demand. Theorems~\ref{st:thm:entry} and~\ref{st:thm:seen}.}\label{st:fig:entry}
+\end{figure}
+
+\Credit
+That free entry drives informed traders to where they just earn their cost is in \citet{grossmanstiglitz1980}, and the constant $2k$ is, in other terms, in \citet[Theorem~10.6]{kyle1989} for a single normal value. That cheap information can drive the uninformed out is known too. In \citet{fishmanparker2015}, read in part, the uninformed leave once valuing an asset has become cheap enough, private choice brings this about although it is inefficient, and a tax on the capacity to value prevents it. In \citet{biaisfoucaultmoinas2015}, read in part in the working paper of 2013, cheap access to fast trading crowds out the slow. That informed traders who foresee the reaction hold back is in \citet{kyleouyangwei2011}, of which we read the introduction, in \citet{mendelsontunca2004}, and in \citet{glodegreenlowery2012}, where firms invest in expertise up to the point at which more of it would end trade.
+
+In these works the collapse is a loss of trade. We ask what it does to the accuracy of the price. In the works that we could read we did not find the rule `$2k$ or nothing', the jump of the error when correction gets cheaper through the border, or the number $V_c$ \ours{Theorems~\ref{st:thm:entry} and~\ref{st:thm:seen}}. Our search was short, and it is no proof that they are new.
+
+\Meaning
+At the border nobody who trades loses anything. The payers were about to give up anyway, and the correctors earned only their rent. The whole loss falls on people who look at the price and do not trade. So nobody in the market has a reason to complain, and nobody outside may notice why the price has become useless.
+
+Free entry with very small costs does not lead to a nearly right price if news is normal and the payers give up below $\sqrt\Sigma$. It leads to no price worth reading, unless the correctors see the reaction. Between the two theorems lies the question of what correctors see. If $V_L<2k<V_c$, those who take the volume as given leave $2k$, and those who see it react leave $V_c$. The first group does better for the reader of the price as long as the rent stays above the border, and far worse below it.
+
+The conditions matter. The news is normal and fades at a constant rate, the payers choose their volume in advance, and the correctors are small. For news with jumps the loss at the error $2k$ can be smaller than $s(2k)$ (Section~\ref{st:sec:pay}), and then a market may be open although $V_L\ge2k$. The rent $k$ does not depend on how much is rented. And `nothing' is a statement about a lasting state. If the rent rises again above $V_L/2$, an open market is possible again (Section~\ref{st:sec:again}).

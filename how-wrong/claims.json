@@ -1,0 +1,2200 @@
+{
+ "edition": "v42.0",
+ "document": "How wrong can a price be?",
+ "scope": "The statements of the text that carry a mark, chapter by chapter. The appendices and the books have their own numbered statements. \"documented\" and \"guess\" in the text are not claims of this register.",
+ "marks": {
+  "known": "found in print by others",
+  "ours": "proved in this work, at the place named; checked by AI readers, not by human referees",
+  "argued": "a reasoned step that is not a proof and not an observation",
+  "open": "not shown by anybody, as far as we know from the works that we could read"
+ },
+ "counts": {
+  "known": 158,
+  "ours": 80,
+  "argued": 2,
+  "open": 36
+ },
+ "records": [
+  {
+   "id": "known-001",
+   "mark": "known",
+   "section": "1.1",
+   "section_title": "A price that fails a school sum",
+   "statement": "The newspapers explained the sum the next morning. It took more than two months before the sum came out positive.",
+   "source": "Lamont and Thaler 2003"
+  },
+  {
+   "id": "known-002",
+   "mark": "known",
+   "section": "1.2",
+   "section_title": "What we mean by value, error and absurd",
+   "statement": "How often real prices are within a factor of two of a known value, we have not found measured. Black offered his figure as a guess.",
+   "source": "Black 1986, through Kyle and Obizhaeva 2016"
+  },
+  {
+   "id": "known-003",
+   "mark": "known",
+   "section": "1.2",
+   "section_title": "What we mean by value, error and absurd",
+   "statement": "A share that swings by 35 per cent a year has such an error, in their model, if meaningless pushes take about a year to halve.",
+   "source": "Kyle and Obizhaeva 2019; Section 9.5"
+  },
+  {
+   "id": "known-004",
+   "mark": "known",
+   "section": "1.2",
+   "section_title": "What we mean by value, error and absurd",
+   "statement": "Bouchaud and others 2017 fit a model of trends and slow return to long records of share indices, bonds, currencies and commodities. They read from it that a price strays from its own long trend by typically 35 to 50 per cent, a factor of about one and a half, and needs 8 to 16 years to come back.",
+   "source": "Bouchaud and others 2017"
+  },
+  {
+   "id": "open-001",
+   "mark": "open",
+   "section": "1.2",
+   "section_title": "What we mean by value, error and absurd",
+   "statement": "Against a value near zero a ratio has no meaning. We know of no upper limit."
+  },
+  {
+   "id": "known-005",
+   "mark": "known",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "The formula is old, and we claim no part of it.",
+   "source": "Clemen and Winkler 1985; in the same form, eqs. 8 and 9, for the volatility that unequal owners cause, Greenwood and Thesmar 2011"
+  },
+  {
+   "id": "ours-001",
+   "mark": "ours",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "If the value lies inside the range of opinions, the price can still be far away: in a market of any size where half of the money is exactly right and the other half makes one shared mistake, the price is off by half of that mistake.",
+   "place": "Appendix, Theorem A.3; the example is plain arithmetic"
+  },
+  {
+   "id": "ours-002",
+   "mark": "ours",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "More investors, with the same money spread more thinly, shrink only the part above the floor.",
+   "place": "Appendix, Theorem A.6"
+  },
+  {
+   "id": "known-006",
+   "mark": "known",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "A very large crowd can shed a shared mistake by itself, without anybody who knows better, if people lean on it to different degrees. This asks for a good deal: each must know her own degree, how the degrees are spread over the money and how strong the noise is, all must learn rightly from the price, no money may trade without learning, and the noise in supply must be small against the spread.",
+   "source": "in substance, by our deduction from a theorem on how markets gather knowledge: Lambert and others 2018, for traders who move the price, read in part"
+  },
+  {
+   "id": "ours-003",
+   "mark": "ours",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "For traders who do not move it, the exact error and how fast it vanishes are worked out in A billion investors, Section 8, a work beside this one.",
+   "place": "for a crowd without end; not found in print, in a search that was not exhaustive"
+  },
+  {
+   "id": "open-002",
+   "mark": "open",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "How alike are real mistakes? Nobody has measured this for a whole market."
+  },
+  {
+   "id": "ours-004",
+   "mark": "ours",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "If their mistakes were as alike as their trades, any number of such clients would be worth only 4,300 independent people, or 1,200, or 440.",
+   "place": "Appendix, Lemma D.1; our conversion of their Table II"
+  },
+  {
+   "id": "ours-005",
+   "mark": "ours",
+   "section": "1.4",
+   "section_title": "A billion investors are not enough",
+   "statement": "The pattern would also arise if each forecaster were sensible but did not know what the others see.",
+   "place": "Appendix, Section D.2; data of Federal Reserve Bank of Philadelphia 2026"
+  },
+  {
+   "id": "known-007",
+   "mark": "known",
+   "section": "1.5",
+   "section_title": "Why the record of prices does not settle it",
+   "statement": "So a failure to find easy profits is weak evidence that prices are right, and none at all against errors that fade slowly.",
+   "source": "Summers 1986"
+  },
+  {
+   "id": "ours-006",
+   "mark": "ours",
+   "section": "1.5",
+   "section_title": "Why the record of prices does not settle it",
+   "statement": "The same holds for every test that uses returns alone, not just for the usual ones: for any size of the gap and any length of the record there is an error slow enough to escape.",
+   "place": "Appendix, Theorem A.8; only one step of the arithmetic has been machine-checked"
+  },
+  {
+   "id": "known-008",
+   "mark": "known",
+   "section": "1.5",
+   "section_title": "Why the record of prices does not settle it",
+   "statement": "Shiller 1981 found that American share prices had moved far more than later dividends could justify, if the return that people ask for is constant.",
+   "source": "Shiller 1981"
+  },
+  {
+   "id": "known-009",
+   "mark": "known",
+   "section": "1.5",
+   "section_title": "Why the record of prices does not settle it",
+   "statement": "Cochrane 2011 writes that by now all of the variation of prices against dividends seems to go with changes in the return.",
+   "source": "Campbell and Shiller 1988; Cochrane 2011 by their abstracts"
+  },
+  {
+   "id": "known-010",
+   "mark": "known",
+   "section": "2.1",
+   "section_title": "An error is what pays for its own correction",
+   "statement": "If finding out the value costs something, a price that was always right would pay nobody to keep it right. This is the paradox of Grossman and Stiglitz 1980, and Kyle 1985 built the market in which it is usually studied: informed traders, other people who trade for their own reasons, and a price that is the best guess of somebody who sees only the total of the orders.",
+   "source": "Grossman and Stiglitz 1980; Kyle 1985"
+  },
+  {
+   "id": "ours-007",
+   "mark": "ours",
+   "section": "2.3",
+   "section_title": "Four laws",
+   "statement": "The four laws of the table in this section (how large the error must be to pay the bills, how much effort accuracy takes, who comes to do the work, how much can be earned) are proved in this work, at the places named in the table.",
+   "place": "places in the table"
+  },
+  {
+   "id": "ours-008",
+   "mark": "ours",
+   "section": "2.3",
+   "section_title": "Four laws",
+   "statement": "With one that lets the amount change, bills can be covered at an error below $2k$.",
+   "place": "Book, Theorem 4.29"
+  },
+  {
+   "id": "ours-009",
+   "mark": "ours",
+   "section": "2.3",
+   "section_title": "Four laws",
+   "statement": "If capacity can be hired at the very moment when a gap is seen, traders who cover their bills can make the error as small as they like, and only a cap on capacity protects a floor.",
+   "place": "Book Part 4, on capacity on demand"
+  },
+  {
+   "id": "ours-010",
+   "mark": "ours",
+   "section": "2.3",
+   "section_title": "Four laws",
+   "statement": "In the order of what they assume (the first, the fourth, the second, the third) we have proved that none follows from those before it, for one asset.",
+   "place": "Core, Theorem CC.5"
+  },
+  {
+   "id": "ours-011",
+   "mark": "ours",
+   "section": "2.3",
+   "section_title": "Four laws",
+   "statement": "In the basic market, whatever is true of the long-run averages of error, revenue and effort follows from three things: the second law, the fourth law and $V\\le V_0$.",
+   "place": "Core, Theorem C6.1"
+  },
+  {
+   "id": "ours-012",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "If $2k<V_0$ there is a peak in between, at $V_1=\\bigl(2kV_0^2\\bigr)^{1/3}$.",
+   "place": "Core, Theorem C2.2"
+  },
+  {
+   "id": "ours-013",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "In every equilibrium of the kind described in the core text, a lone trader whose capacity has been fixed in advance at its best size brings the long-run error to exactly this peak.",
+   "place": "Core, Corollary C7.2"
+  },
+  {
+   "id": "ours-014",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "That is for a cost that grows with the square of the order, and for normal news, also from several sources, or a value with two states.",
+   "place": "New results, Theorems N19.1 and N19.3(ii)"
+  },
+  {
+   "id": "ours-015",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "For a value with more than two states we have only an interval.",
+   "place": "New results, Theorem N19.3(i)"
+  },
+  {
+   "id": "known-011",
+   "mark": "known",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "She does not make the price as right as she can. She leaves the error that pays best. That a single large corrector holds back and leaves a gap is known.",
+   "source": "Basak and Croitoru 2006; Oehmke 2009, by its summary"
+  },
+  {
+   "id": "known-012",
+   "mark": "known",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "In models in which trading speed costs nothing and news keeps coming, even a lone insider closes the gap and still earns.",
+   "source": "Chau and Vayanos 2008; Caldentey and Stacchetti 2010"
+  },
+  {
+   "id": "known-013",
+   "mark": "known",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "For one normal value and a single round of trade this is in substance known.",
+   "source": "Grossman and Stiglitz 1980; Verrecchia 1982, by the author's own later summary; Kyle 1989"
+  },
+  {
+   "id": "ours-016",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "We find it for news of any kind that keeps coming, with one equilibrium and no other.",
+   "place": "Appendix, Theorem B.2"
+  },
+  {
+   "id": "ours-017",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "A finite number of rivals comes close, and there is a bound that says how close.",
+   "place": "Appendix, Theorem B.3"
+  },
+  {
+   "id": "ours-018",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "The line runs between one and two rather than between few and many: by the formula for normal news, linear orders and rented capacity, a second trader already brings the error from $V_1$ , of the order $k^{1/3}$ , to less than $2.25$ times $2k$.",
+   "place": "New results, Theorem N16.4"
+  },
+  {
+   "id": "known-014",
+   "mark": "known",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "That a few rivals with the same knowledge give it away almost at once, where trading is free, is known.",
+   "source": "Holden and Subrahmanyam 1992, abstract"
+  },
+  {
+   "id": "open-003",
+   "mark": "open",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "For news of another kind few rivals may leave much more.",
+   "note": "numbers only, not read a second time"
+  },
+  {
+   "id": "ours-019",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "The level 2k of the error under open competition belongs to a contract: if trading capacity is paid for in another way than by a rent, the constant changes.",
+   "place": "Appendix, Proposition B.5"
+  },
+  {
+   "id": "known-015",
+   "mark": "known",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "Prices can be too accurate for what it costs, or not accurate enough. That people may learn too much when it is cheap is known in another model.",
+   "source": "Pavan and others 2025, in part"
+  },
+  {
+   "id": "ours-020",
+   "mark": "ours",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "If the cost of an order grows with the square of its size, a lone trader who commits herself to keep the price as near to the value as one likes must be paid, on top of what she could have earned, an amount in proportion to the information that the news brings per unit of time (its entropy, which counts how many yes-or-no answers it takes to describe it).",
+   "place": "Core, Theorem C3.1"
+  },
+  {
+   "id": "known-016",
+   "mark": "known",
+   "section": "2.4",
+   "section_title": "What an error is worth",
+   "statement": "That sum is finite for a coin tossed at known dates: that a yes or no can be sent through such noise without error at a finite effort is known.",
+   "source": "Polyanskiy and others 2011, Theorem 7, read in part"
+  },
+  {
+   "id": "ours-021",
+   "mark": "ours",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "If instead a few patient traders know the same news and can answer each other at once, every error from nothing to $V_0$ is possible in approximate equilibrium (nobody gains more than a small amount by leaving), if each order costs a charge, the news comes in symmetric and independent steps, and the market lasts long.",
+   "place": "Book Part 6, Theorems 6.27 and 6.28"
+  },
+  {
+   "id": "ours-022",
+   "mark": "ours",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "With rented capacity the range that we find begins at $2k$ and not at nothing.",
+   "place": "proved in When correction stops, a work beside this one, for three or more traders and news that is new in each period"
+  },
+  {
+   "id": "known-017",
+   "mark": "known",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "Whether programs that learn to trade can find such an understanding by themselves is studied by Dou and others 2025: they can under some conditions and not under others.",
+   "source": "in part"
+  },
+  {
+   "id": "open-004",
+   "mark": "open",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "Where a few patient traders can answer each other, knowing the costs is not enough: the error also depends on what the traders expect of each other. Which of the outcomes real markets choose is open.",
+   "note": "which of these outcomes real markets choose"
+  },
+  {
+   "id": "open-005",
+   "mark": "open",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "How large is the error that cost alone would leave? The rent of trading capacity has not been measured."
+  },
+  {
+   "id": "known-018",
+   "mark": "known",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "All fees and trading costs of active investors in American shares, beyond those of simply holding the market, came to 0.67 per cent of its value a year from 1980 to 2006.",
+   "source": "French 2008"
+  },
+  {
+   "id": "known-019",
+   "mark": "known",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "Hedge funds took about 3.4 per cent of the money in their care a year, in all fees.",
+   "source": "Ben-David and others 2020, working paper; 1.51 and 1.93, together 3.44"
+  },
+  {
+   "id": "known-020",
+   "mark": "known",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "One large and careful manager moved prices against itself by about an eighth of a per cent per trade.",
+   "source": "Frazzini and others 2012, draft"
+  },
+  {
+   "id": "known-021",
+   "mark": "known",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "That costs matter for gaps is not in doubt: discounts of closed-end funds are larger where arbitrage is dearer and where the risk cannot be hedged.",
+   "source": "Pontiff 1996, abstract"
+  },
+  {
+   "id": "ours-023",
+   "mark": "ours",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "But a cost on each trade of a lone trader works weakly on the error, only through its cube root: if the charge is $2k$ per unit, not too large, the mean squared error in the long run lies between $0.058$ and $3.26$ times $(kV_0^2)^{1/3}$ in every equilibrium of the class studied.",
+   "place": "Core, Theorem CC.41, for normal news; the lower number rests on a computation with error bounds, and whether such an equilibrium exists is open; as the charge goes to zero the two numbers can be replaced by $0.41$ and $1.44$ , New results, Theorem N3.2"
+  },
+  {
+   "id": "open-006",
+   "mark": "open",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "Whether the error of a real market is set by the cost of correcting, and not by the size of the news, is the question that this account puts to data. We have seen no public data that could answer it."
+  },
+  {
+   "id": "known-022",
+   "mark": "known",
+   "section": "2.5",
+   "section_title": "What the account does not say",
+   "statement": "A published measurement points the same way: about 31 per cent of the daily movement of American shares is noise by one decomposition, and this alone puts the typical error of prices at a third of a per cent or more.",
+   "source": "Brogaard and others 2022; the conversion is ours"
+  },
+  {
+   "id": "ours-024",
+   "mark": "ours",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "The own parts must average zero whatever $f$ is, and be uncorrelated between persons.",
+   "place": "Appendix, Theorem A.6"
+  },
+  {
+   "id": "known-023",
+   "mark": "known",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "The A shares were 300 per cent dearer in April 1993 and about 800 per cent dearer in March 1999. The average over the years was 422 per cent.",
+   "source": "Mei and others 2009"
+  },
+  {
+   "id": "known-024",
+   "mark": "known",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "If they were content with about 4 percentage points a year less than foreigners, that alone could account for the general level of the gap.",
+   "source": "Fernald and Rogers 1998"
+  },
+  {
+   "id": "known-025",
+   "mark": "known",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "What the sober reading leaves open is why some firms were so much dearer than others, and why the gap moved so much: turnover goes with a fifth of the differences between firms (Section 3.3), and signs of better-informed trading with 44 to 46 per cent.",
+   "source": "Chan and others 2008, working paper version"
+  },
+  {
+   "id": "known-026",
+   "mark": "known",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "The gap in the first pair ran from $-36$ to $+20$ per cent between 1980 and 2002, and its correlation with the gap in the second was 0.86.",
+   "source": "de Jong and others 2009"
+  },
+  {
+   "id": "known-027",
+   "mark": "known",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "Those are not separate errors, which could cancel. They look like one wave. That the relative price of such twins rises with the market on which the one is mostly traded was found earlier.",
+   "source": "Froot and Dabora 1999, abstract of the working paper"
+  },
+  {
+   "id": "ours-025",
+   "mark": "ours",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "If $r_n$ is the correlation between the groups, that between persons is $\\rho=\\frac{r_n}{n(1-r_n)+r_n}$.",
+   "place": "Appendix, Lemma D.1; the step is elementary"
+  },
+  {
+   "id": "open-007",
+   "mark": "open",
+   "section": "3.1",
+   "section_title": "The mistakes are alike",
+   "statement": "How alike valuations are in a whole market, weighted by money, has not been measured."
+  },
+  {
+   "id": "known-028",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "The mean and the spread. As long as doubters can sell as freely as the hopeful can buy, the price error comes from the mean mistake, weighted by money. (Where they cannot, the spread counts as well; see Section 3.4.) In the sums above that is $w\\,m$ . That a price is right when the errors of investors, weighted by wealth, average to zero is a condition of Shefrin and Statman 1994, as they restate it in Shefrin and Statman 2011.",
+   "source": "the later text read in part, the first by its abstract"
+  },
+  {
+   "id": "known-029",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "Nor is there one crowd: by the top of the Chinese boom of 2015 the largest private accounts had added the most money, while the smallest had taken money out.",
+   "source": "An and others 2022, draft"
+  },
+  {
+   "id": "open-008",
+   "mark": "open",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "Whether that comes from growing likeness, or from money that gathers behind one view, is open.",
+   "note": "in the works that we could read nobody has measured the shared part of the mistakes against each person's own part, weighted by money, before, during and after one bubble"
+  },
+  {
+   "id": "known-030",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "What was known. Markets in which followers of the price meet correctors have been modelled many times, and that a steady price can lose its hold when followers become too eager is known.",
+   "source": "Shiller 1984; De Long and others 1990; Hong and Stein 1999; Brock and Hommes 1998; for their ideas only"
+  },
+  {
+   "id": "known-031",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "Barberis and others 2015 let people who expect past gains to go on trade beside sensible investors, and match many features of prices and of what people say in surveys.",
+   "source": "read in part"
+  },
+  {
+   "id": "known-032",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "Estimates of both effects help to explain how far each price was from any reasonable value.",
+   "source": "Pearson and others 2016, working paper"
+  },
+  {
+   "id": "known-033",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "At the peak, new private investors arrived in numbers some seventy times those before the bubble. While it fell, 25 per cent comes from changed tastes or beliefs among the private investors who were already there.",
+   "source": "Chen and others 2022, working paper"
+  },
+  {
+   "id": "known-034",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "In American data, shares that receive much of this money earn less in later years.",
+   "source": "Frazzini and Lamont 2005, working paper version"
+  },
+  {
+   "id": "known-035",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "The authors connect the changes of the price with hopes of a gain on resale.",
+   "source": "abstract"
+  },
+  {
+   "id": "known-036",
+   "mark": "known",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "So this case belongs to the next section as well. Many later studies have used their design.",
+   "source": "Palan 2013, working paper"
+  },
+  {
+   "id": "open-009",
+   "mark": "open",
+   "section": "3.2",
+   "section_title": "The price is the teacher",
+   "statement": "Nobody has a value of $b$ that was measured before a price became absurd and then foretold how far it would go."
+  },
+  {
+   "id": "known-037",
+   "mark": "known",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "This is the idea of Harrison and Kreps 1978, in an example of our own.",
+   "source": "Harrison and Kreps 1978, as reported by Mei and others 2009"
+  },
+  {
+   "id": "known-038",
+   "mark": "known",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "The more the groups will disagree, the larger is the extra. More shares for sale make it smaller.",
+   "source": "Hong and others 2006, read in part"
+  },
+  {
+   "id": "known-039",
+   "mark": "known",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "People there differ because they trust their own knowledge too much, and a bubble comes with much trading and large swings.",
+   "source": "abstract"
+  },
+  {
+   "id": "known-040",
+   "mark": "known",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "If all begin with the same ones, reason without fault and the market gives nobody a way to insure, Tirole 1982 argues, such speculation rests on plans that do not fit together, and price bubbles need traders who do not look far ahead.",
+   "source": "abstract"
+  },
+  {
+   "id": "known-041",
+   "mark": "known",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "People formed their expectations by looking back at earlier prices instead of reasoning back from the end.",
+   "source": "Hirota and Sunder 2005"
+  },
+  {
+   "id": "known-042",
+   "mark": "known",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "In an earlier version of the study, one standard deviation more turnover went with an A share that was 22 percentage points dearer.",
+   "source": "Mei and others 2004, conference version"
+  },
+  {
+   "id": "ours-026",
+   "mark": "ours",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "Our coverage bound for prices (Section 1.4) must be read with it in mind: it says how far the price is from value when it is an average of what people think the thing is worth, and a premium for resale comes on top.",
+   "place": "Appendix, Section A.1"
+  },
+  {
+   "id": "open-010",
+   "mark": "open",
+   "section": "3.3",
+   "section_title": "Buying in order to sell",
+   "statement": "How much of the price of an ordinary share is a resale premium is not known."
+  },
+  {
+   "id": "known-043",
+   "mark": "known",
+   "section": "3.4",
+   "section_title": "Few shares for sale",
+   "statement": "The price is then the opinion of the far end of the crowd and not of its middle.",
+   "source": "the idea is that of Miller 1977, whom we know through others"
+  },
+  {
+   "id": "known-044",
+   "mark": "known",
+   "section": "3.4",
+   "section_title": "Few shares for sale",
+   "statement": "At the highest point 147.6 per cent of the shares sold to the public had been sold short: shares were borrowed, sold, and borrowed again from the buyer.",
+   "source": "Lamont and Thaler 2003"
+  },
+  {
+   "id": "known-045",
+   "mark": "known",
+   "section": "3.4",
+   "section_title": "Few shares for sale",
+   "statement": "Case two: Chinese shares. Only about 30 per cent of the shares of Chinese firms could be traded at all.",
+   "source": "Mei and others 2004, conference version"
+  },
+  {
+   "id": "known-046",
+   "mark": "known",
+   "section": "3.4",
+   "section_title": "Few shares for sale",
+   "statement": "After 2001, when investors at home were let in, the B shares began to behave like A shares.",
+   "source": "Mei and others 2009"
+  },
+  {
+   "id": "open-011",
+   "mark": "open",
+   "section": "3.4",
+   "section_title": "Few shares for sale",
+   "statement": "How many are careful in this way is a question for measurement."
+  },
+  {
+   "id": "known-047",
+   "mark": "known",
+   "section": "3.5",
+   "section_title": "A value nobody can check",
+   "statement": "Summers 1986 added that speculators face the same difficulty (p. 598), and so need not remove such errors.",
+   "source": "Summers 1986"
+  },
+  {
+   "id": "known-048",
+   "mark": "known",
+   "section": "3.5",
+   "section_title": "A value nobody can check",
+   "statement": "The Germany Fund went from a discount of up to 20 per cent to a premium of 100 per cent in the winter of 1989 to 1990, when the Berlin Wall had fallen.",
+   "source": "Hardouvelis and others 1993, working paper"
+  },
+  {
+   "id": "known-049",
+   "mark": "known",
+   "section": "3.5",
+   "section_title": "A value nobody can check",
+   "statement": "The value of the warrants could be worked out. It was near zero, and there was a known last day. Some of them even traded above the most that they could ever pay.",
+   "source": "Xiong and Yu 2011, as reported by Pearson and others 2016"
+  },
+  {
+   "id": "known-050",
+   "mark": "known",
+   "section": "3.5",
+   "section_title": "A value nobody can check",
+   "statement": "Known, ours, open. The weakness of tests on returns is Summers'. That mistakes and honest learning can look the same from outside, and that errors can outlive people who correct them with money in hand, because these cannot be sure either, is also in print.",
+   "source": "Brav and Heaton 2002; for many assets at once, Da and others 2024"
+  },
+  {
+   "id": "ours-027",
+   "mark": "ours",
+   "section": "3.5",
+   "section_title": "A value nobody can check",
+   "statement": "The last of these gives a sharp upper limit to what somebody can earn who must learn from the record which prices are wrong. It limits the gain, and says nothing about how small the error is. That it extends to every test that uses only returns, if the error is slow enough, we have shown for one model with normal news and normal errors (Section 1.5, which also names the nearest earlier result).",
+   "place": "Appendix, Theorem A.8"
+  },
+  {
+   "id": "open-012",
+   "mark": "open",
+   "section": "3.5",
+   "section_title": "A value nobody can check",
+   "statement": "Whether prices are in fact worse where values are harder to check is difficult to test, because the error itself cannot then be seen."
+  },
+  {
+   "id": "open-013",
+   "mark": "open",
+   "section": "3.6",
+   "section_title": "The five together",
+   "statement": "Those who buy on that account mean to sell on, and so they care about the next buyer and not about the value. That chain is a plausible story and not a result. We know of no study that measures the links one by one."
+  },
+  {
+   "id": "known-051",
+   "mark": "known",
+   "section": "3.7",
+   "section_title": "Is an absurd price a special event?",
+   "statement": "What decides is how much of the gap is left from one month to the next, on average and with its swings: the nearer that is to the whole, the more often large gaps occur. That such processes have fat tails is a theorem.",
+   "source": "Kesten 1973, for its idea only"
+  },
+  {
+   "id": "open-014",
+   "mark": "open",
+   "section": "3.7",
+   "section_title": "Is an absurd price a special event?",
+   "statement": "Very large gaps are more common there than they would be if all shocks were of one size. (The two famous pairs of twin shares do not show this clearly: the largest gap of Royal Dutch and Shell needs no special cause.) The tables cannot tell whether that is due to shocks that grow with the gap or to a special cause. This was a first look, which no second reader has checked."
+  },
+  {
+   "id": "known-052",
+   "mark": "known",
+   "section": "4",
+   "section_title": "Block: why it is not corrected",
+   "statement": "Or there is nothing to compare the price with. A list of such obstacles is not new.",
+   "source": "Gromb and Vayanos 2010, a survey, for its outline"
+  },
+  {
+   "id": "ours-028",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "Entry goes on until what she knows better than the price is worth only the rent: the mean square of her edge is $2k$ , for every kind of news and in every equilibrium, linear or not, if traders are many and small and rent for good.",
+   "place": "Appendix, Propositions B.5(iv) and C.4"
+  },
+  {
+   "id": "ours-029",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "For normal news, in the steady state in which orders are linear in what the trader knows, and for two or more parts, $V\\ \\approx\\ 1.19\\,\\bigl((m-1)\\,2k\\bigr)^{2/3}\\,V_0^{1/3}\\qquad\\text{when $k$ is small and $2k<V_0/m$}$.",
+   "place": "Appendix, Theorems C.11 and C.12"
+  },
+  {
+   "id": "ours-030",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "So she trades little on what she has long known. When all do this, old knowledge enters the price slowly.",
+   "place": "Appendix, Proposition C.13"
+  },
+  {
+   "id": "known-053",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "What was known. That a market should gather scattered knowledge is Hayek's idea (1945). That noise keeps a price from gathering all of it, even among sensible people, was worked out in models of a single round of trade by Hellwig 1980.",
+   "source": "first page"
+  },
+  {
+   "id": "known-054",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "and Diamond and Verrecchia 1981.",
+   "source": "abstract"
+  },
+  {
+   "id": "known-055",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "For traders who each have a signal of their own about a fixed value and trade for some time, the standard works are Foster and Viswanathan 1996 and Back and others 2000.",
+   "source": "abstracts only"
+  },
+  {
+   "id": "known-056",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "The power two thirds of a cost, under free entry, is in print for other settings.",
+   "source": "Kyle and Obizhaeva 2019; Khorrami and Thereze 2026, for a single round of trade"
+  },
+  {
+   "id": "known-057",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "Such a power also governs how fast competing traders with a trading cost teach a market about a fixed value, together with the inverse of a third root of time.",
+   "source": "Vives 1993, model and results; Vives 2008, by the author's lecture notes"
+  },
+  {
+   "id": "known-058",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "There each has a noisy signal of the whole value, and the law is about the speed of learning; here each knows a part, and the error stays. That traders cut back on old signals because these offset each other, given the prices, was found numerically before us.",
+   "source": "Bernhardt and others 2010, read in part in a version of 2008"
+  },
+  {
+   "id": "known-059",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "Formulas in closed form for traders who must guess what others know exist as well, for other models.",
+   "source": "Kasa and others 2014, introduction"
+  },
+  {
+   "id": "ours-031",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "What is not known. For all ways of trading, and not just linear ones, we can prove only that $V$ is at least about $2km$ when $k$ is small, for normal news and traders who rent fixed amounts of capacity and cover their bills.",
+   "place": "Appendix, Theorems C.1 and C.3"
+  },
+  {
+   "id": "ours-032",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "With two parts and the same lead the equilibrium leaves 3.5 per cent, while a simple announced rule leaves 1.9 and still covers its costs.",
+   "place": "computed with two separate programs, not proved"
+  },
+  {
+   "id": "ours-033",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "When the rent is small, this is where most of the distance between the price and the floor comes from: each trader does what is best for her alone. That holds in this model, for steady linear trading in which all groups act alike.",
+   "place": "proved in Hard to beat and still wrong, a work beside this one"
+  },
+  {
+   "id": "known-060",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "That a planner who prescribes rules does better than people who each follow their own interest is classical.",
+   "source": "Radner 1962, cited through Vives 1997"
+  },
+  {
+   "id": "known-061",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "and in another model of learning such rules bring the public to the truth no faster in the long run than the market does.",
+   "source": "Vives 1997, by the author's lecture notes"
+  },
+  {
+   "id": "ours-034",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "If very many traders each had noisy knowledge of the same whole, and its news never faded, linear rules agreed beforehand and kept constant would leave almost the same error.",
+   "place": "Hard to beat and still wrong, Section 8 and Appendix A; order proved, size computed to leading order for a small rent"
+  },
+  {
+   "id": "open-015",
+   "mark": "open",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "What is open concerns equilibrium: whether there are others, with orders that are not linear, and whether they leave a smaller error."
+  },
+  {
+   "id": "ours-035",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "What if somebody knows all the parts? If people who know everything may enter as freely as the others, the divided part is gone. They come as long as the error is above $2k$ , and at $2k$ those who know a part earn less than their rent and leave.",
+   "place": "Appendix, Theorem B.2 and Proposition B.5(iv)"
+  },
+  {
+   "id": "ours-036",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "Divided knowledge therefore lasts only if putting the parts together costs more than a certain share of what the others pay in all, however cheap capacity becomes. That there is such a share is proved for steady linear trading with equal parts and a small rent.",
+   "place": "proved in Hard to beat and still wrong"
+  },
+  {
+   "id": "ours-037",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "A market with one such buyer can last too, if joining costs so much that no second buyer follows her.",
+   "place": "computed with separate programs, not proved"
+  },
+  {
+   "id": "ours-038",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "What a price can learn is limited by the narrowest passage on the way from the news to the price, for every way of trading.",
+   "place": "New results, Theorem N25.1; the principle is standard in the theory of information"
+  },
+  {
+   "id": "ours-039",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "In the same way, if correctors must first learn and then trade, the slower of the two sets a floor to the error, and with many assets whose values drift back to their usual level one can come near to it.",
+   "place": "Core, Theorem CC.49; for a normal value, and if the traders act partly by chance, that chance must have nothing to do with the value or the noise"
+  },
+  {
+   "id": "known-062",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "In the laboratory the famous experiment of Plott and Sunder 1988, in which prices gathered divided knowledge.",
+   "source": "abstract"
+  },
+  {
+   "id": "known-063",
+   "mark": "known",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "could not be repeated in its old form. It worked when the market was arranged as prediction markets usually are.",
+   "source": "Corgnet and others 2020"
+  },
+  {
+   "id": "ours-040",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "By how much? By any amount below two thirds of the variance that there was before the report, and by no more.",
+   "place": "Book Part 2, Theorem DR6"
+  },
+  {
+   "id": "ours-041",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "If the cost of entry and the time between trades are both very small, it is the second entrant who stays away, and then it is at most about one third.",
+   "place": "Book Part 2, Theorem DR1"
+  },
+  {
+   "id": "ours-042",
+   "mark": "ours",
+   "section": "4.1",
+   "section_title": "Nobody knows, or each knows a part",
+   "statement": "If potential entrants toss independent coins, the jump disappears, and what is left of the effect vanishes as the cost of entry and the time between trades go to zero together.",
+   "place": "Book Part 2, Theorems DR3 and DR4"
+  },
+  {
+   "id": "known-064",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "Holders of the worthless warrants were in the same position, and there it made a difference: the excess was milder on the one of the two exchanges where more warrants could be issued.",
+   "source": "Xiong and Yu 2011, as reported by Pearson and others 2016"
+  },
+  {
+   "id": "known-065",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "For the rest it was 4 to 5 per cent on average, and for a handful of the most wanted about 19, in one case 55.",
+   "source": "D'Avolio 2002"
+  },
+  {
+   "id": "known-066",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "A later study finds about 25 per cent on actual loans in April and early May, and infers about 41 per cent on average from the prices of options between mid-March and early May.",
+   "source": "Cherkes and others 2024, working paper"
+  },
+  {
+   "id": "known-067",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "The second holds that the fee, together with doubt about whether and when the shares would be handed out, explains the prices from mid-March, when options began. It names one remaining puzzle, why anyone would hold a Palm share without lending it out, and offers differing views about whether the shares would be handed out at all as a possible answer. That the prospect of a lending fee can lift a price even above what the most hopeful buyer expects the thing to pay is known from a model.",
+   "source": "Duffie and others 2002, abstract"
+  },
+  {
+   "id": "known-068",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "Moving one dollar into shares seems to raise the value of the market by about five.",
+   "source": "Gabaix and Koijen 2021, abstract of the working paper; the size is debated"
+  },
+  {
+   "id": "known-069",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "Firms do sell more shares when prices are high, and buy back when they are low.",
+   "source": "Greenwood and Hanson 2012, by its summary"
+  },
+  {
+   "id": "known-070",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "Like any sole seller it stops early, before it has spoiled its own price, so in one model it `never issues enough shares to drive the bubble down to its fundamental value'.",
+   "source": "Gilchrist and others 2004"
+  },
+  {
+   "id": "known-071",
+   "mark": "known",
+   "section": "4.2",
+   "section_title": "Nobody can",
+   "statement": "Issuing also costs money, and it tells the market that the insiders are selling.",
+   "source": "Ma 2019, in part"
+  },
+  {
+   "id": "known-072",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "The closer the day, the smaller the gap. This is arithmetic, and theories built on it are in print.",
+   "source": "Tuckman and Vila 1992, abstract"
+  },
+  {
+   "id": "known-073",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "Exchange rights. Shares of one firm that can be exchanged into each other at will are typically less than 1 per cent apart.",
+   "source": "Gagnon and Karolyi 2004, as reported by de Jong and others 2009"
+  },
+  {
+   "id": "known-074",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "Funds that were later attacked by activists had stood 18 to 21 per cent below the value of what they owned.",
+   "source": "Bradley and others 2010, working paper version"
+  },
+  {
+   "id": "known-075",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "Of the distance, 8.4 per cent goes each month, or half in about eight months.",
+   "source": "Flynn 2005, working paper"
+  },
+  {
+   "id": "known-076",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "If they take a share $c$ of the assets each year, add nothing, and pay out a share $d$ , for ever and with no day on which the fund is wound up, the holders will receive only $d/(c+d)$ of the value, and a fair discount is $\\frac{c}{c+d}$.",
+   "source": "Gemmill and Thomas 2002, Berk and Stanton 2007"
+  },
+  {
+   "id": "known-077",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "For the 20 oldest British funds of the 1990s the formula gives 12.0 per cent, and 9.9 was observed. For the 20 youngest it gives 27.1, and 1.25 was observed.",
+   "source": "Gemmill and Thomas 2002, working paper version"
+  },
+  {
+   "id": "known-078",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "If the fund has a last day, $T$ years away, the same sum gives a fair discount of $\\frac{c}{c+d}\\bigl(1-e^{-(c+d)T}\\bigr)$ , which shrinks to nothing as the day comes near.",
+   "source": "a special case of Berk and Stanton 2007, eq. 14, for a manager who is known to add nothing; the reduction is ours"
+  },
+  {
+   "id": "known-079",
+   "mark": "known",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "An explanation from the skill of managers covers more of this, and by its authors' account not all.",
+   "source": "Berk and Stanton 2007"
+  },
+  {
+   "id": "ours-043",
+   "mark": "ours",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "If research and trading capacity must both be paid for, the least error is larger than the sum of the two that each would need alone.",
+   "place": "Book Part 3, Theorem 3.6"
+  },
+  {
+   "id": "ours-044",
+   "mark": "ours",
+   "section": "4.3",
+   "section_title": "Nobody gains",
+   "statement": "And there is a best amount of noise: with too little nobody can pay a fixed bill, and with too much the orders of those who know are drowned.",
+   "place": "New results, Theorem N32.2, for costs that grow with the square of the order"
+  },
+  {
+   "id": "known-080",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "Correction then needs an unbroken chain of people up to the day, and far from the day the chain does not form.",
+   "source": "De Long and others 1990; Dow and Gorton 1994"
+  },
+  {
+   "id": "known-081",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "Allen and others 2006 show that among short-lived traders who fear risk a price follows what people on average expect others to expect, which need not be what they on average expect of the value.",
+   "source": "abstract"
+  },
+  {
+   "id": "known-082",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "Gromb and Vayanos 2002 study correctors who must leave security for each position and so can hold only as much as their wealth allows, and Brunnermeier and Pedersen 2009 show how calls for more security and thin trading can make each other worse.",
+   "source": "Gromb and Vayanos 2002; Brunnermeier and Pedersen 2009 abstracts"
+  },
+  {
+   "id": "known-083",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "Under another rule, which opens at 5 per cent, closes at 1 and has no time limit, one position would have stayed open for almost nine years.",
+   "source": "de Jong and others 2009"
+  },
+  {
+   "id": "known-084",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "For firms worth less than their stake in a subsidiary, a specialised corrector would have earned half as much again if the path to the end had been smooth, and in 30 per cent of the 82 cases the link between the two firms was cut before the gap had closed.",
+   "source": "Mitchell and others 2002, authors' summary"
+  },
+  {
+   "id": "known-085",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "The gap of Royal Dutch and Shell moved with that of Unilever, with a correlation of 0.86, and with that of Elsevier and Reed, with 0.71.",
+   "source": "de Jong and others 2009"
+  },
+  {
+   "id": "ours-045",
+   "mark": "ours",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "A lone trader who fears it, by the same amount whatever she has earned (constant risk aversion), corrects faster in the only steady linear outcome, since an error that lasts is a gamble.",
+   "place": "New results, Theorem N20.3"
+  },
+  {
+   "id": "ours-046",
+   "mark": "ours",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "What a unit will pay is uncertain, and purchases close in time share the same shock. Then risk works exactly like a lack of capacity, and it leaves an error even if trading is free.",
+   "place": "New results, Proposition N20.1"
+  },
+  {
+   "id": "ours-047",
+   "mark": "ours",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "If anybody may join, at a yearly cost of $f$ per person with risk aversion $g$ , it is about $g\\,f\\,S/(2d^2)$ for small $f$ : the noise drops out, and the news stays in.",
+   "place": "Appendix, Theorem F.9, for a value that does not revert, linear steady outcomes and free trading"
+  },
+  {
+   "id": "ours-048",
+   "mark": "ours",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "One corrector who counts her own effect on the price mostly leaves less, but in our computations she too leaves an error that cheaper trading does not remove, except when $G\\sigma\\sqrt S/d$ is about 1.",
+   "place": "computed for linear steady outcomes, not proved"
+  },
+  {
+   "id": "known-086",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "That holding what others do not want earns a premium is standard.",
+   "source": "Campbell and Kyle 1993, in the version of 1988; Wang 1993"
+  },
+  {
+   "id": "ours-049",
+   "mark": "ours",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "Its size for little risk follows from their markets, if the rate of interest is put in the place of the rate of payment.",
+   "place": "our arithmetic from their equations; Appendix F.3"
+  },
+  {
+   "id": "known-087",
+   "mark": "known",
+   "section": "4.4",
+   "section_title": "Nobody can hold out",
+   "statement": "That with free entry of market makers who fear risk what is left does not depend on the size of the imbalance is in Grossman and Miller 1988, for a market with a few dates.",
+   "source": "read in part, as NBER working paper 2641"
+  },
+  {
+   "id": "ours-050",
+   "mark": "ours",
+   "section": "4.5",
+   "section_title": "Nothing to compare with",
+   "statement": "If all correctors trade only such pairs, with two sides of equal size, and equal orders move all prices equally, their purchases and sales add up to nothing. The average price does not move, whatever $f$ is.",
+   "place": "two lines of arithmetic"
+  },
+  {
+   "id": "known-088",
+   "mark": "known",
+   "section": "4.5",
+   "section_title": "Nothing to compare with",
+   "statement": "Single errors are wiped out by the few who see them, while the level of the whole market can go through long waves above and below its value.",
+   "source": "Samuelson, quoted in Garleanu and Pedersen 2022 and tested in Jung and Shiller 2005"
+  },
+  {
+   "id": "known-089",
+   "mark": "known",
+   "section": "4.5",
+   "section_title": "Nothing to compare with",
+   "statement": "In a model with many assets and paid managers, nearly all of the inefficiency sits in the factors that assets have in common.",
+   "source": "Garleanu and Pedersen 2022, Propositions 4 and 5"
+  },
+  {
+   "id": "open-016",
+   "mark": "open",
+   "section": "4.5",
+   "section_title": "Nothing to compare with",
+   "statement": "We think that this is the most important block for the errors that do most harm, those of whole markets.",
+   "note": "a measured link between how widely an error is shared and how long it lasts"
+  },
+  {
+   "id": "known-090",
+   "mark": "known",
+   "section": "4.6",
+   "section_title": "A special case: news that comes in jumps",
+   "statement": "If news comes steadily in many small steps, at a pace that does not change, the price becomes right in the limit. That much is known.",
+   "source": "Chau and Vayanos 2008"
+  },
+  {
+   "id": "ours-051",
+   "mark": "ours",
+   "section": "4.6",
+   "section_title": "A special case: news that comes in jumps",
+   "statement": "There is a floor, and it holds in every equilibrium, however small the cost, and even if trading is free.",
+   "place": "Book Part 6, Theorem 6.1 and Corollary 6.2"
+  },
+  {
+   "id": "ours-052",
+   "mark": "ours",
+   "section": "4.6",
+   "section_title": "A special case: news that comes in jumps",
+   "statement": "The floors that we can compute range from tiny, when jumps come on top of steady news, to more than a third of $V_0$ for a value that jumps between two states.",
+   "place": "Book Part 6, Theorem 6.11 and Numerical result 6.9"
+  },
+  {
+   "id": "ours-053",
+   "mark": "ours",
+   "section": "4.6",
+   "section_title": "A special case: news that comes in jumps",
+   "statement": "Those that are close enough to an exact one have the floor as well, if the charge on an order is small, the view is long, and the limit on orders is not too low.",
+   "place": "Book Part 6, Theorem 6.56"
+  },
+  {
+   "id": "ours-054",
+   "mark": "ours",
+   "section": "4.6",
+   "section_title": "A special case: news that comes in jumps",
+   "statement": "Two sources of news, or a value that changes smoothly, can leave a lasting error without any jump.",
+   "place": "Core, Theorem CC.40"
+  },
+  {
+   "id": "ours-055",
+   "mark": "ours",
+   "section": "5.1",
+   "section_title": "Shared demand against capital",
+   "statement": "For a normal $f$ with mean zero the expected gap has a closed form.",
+   "place": "Appendix, Proposition A.7"
+  },
+  {
+   "id": "open-017",
+   "mark": "open",
+   "section": "5.1",
+   "section_title": "Shared demand against capital",
+   "statement": "A full theory would derive $K$ from what correctors know, may do, earn and can bear."
+  },
+  {
+   "id": "known-091",
+   "mark": "known",
+   "section": "5.1",
+   "section_title": "Shared demand against capital",
+   "statement": "Correctors' money is not one pool: 29 kinds of small gap that specialists trade against move together only weakly, as if each had its own keepers.",
+   "source": "Siriwardane and others 2022, by its summary"
+  },
+  {
+   "id": "known-092",
+   "mark": "known",
+   "section": "5.1",
+   "section_title": "Shared demand against capital",
+   "statement": "How slowly decides whether an error lasts for weeks or for years.",
+   "source": "Duffie 2010, abstract, for the general idea"
+  },
+  {
+   "id": "open-018",
+   "mark": "open",
+   "section": "5.1",
+   "section_title": "Shared demand against capital",
+   "statement": "How slowly decides whether an error lasts for weeks or for years.",
+   "note": "the speed itself"
+  },
+  {
+   "id": "known-093",
+   "mark": "known",
+   "section": "5.2",
+   "section_title": "Several blocks at once",
+   "statement": "In three weeks these rose by 63 per cent. Yet the A shares remained about 80 per cent dearer.",
+   "source": "Mei and others 2009"
+  },
+  {
+   "id": "known-094",
+   "mark": "known",
+   "section": "5.2",
+   "section_title": "Several blocks at once",
+   "statement": "A second study has the discount of the B shares falling from 72 to 43 per cent.",
+   "source": "Chan and others 2008, working paper version"
+  },
+  {
+   "id": "ours-056",
+   "mark": "ours",
+   "section": "5.2",
+   "section_title": "Several blocks at once",
+   "statement": "Errors add up as well. For a public that is not foolish the squared error splits exactly into four parts: what none of the correctors knows; what they know only in pieces (Section 4.1); what correcting costs ( $2k$ ); and what a lack of rivals adds. Under open entry the last part is gone.",
+   "place": "Appendix, Proposition B.5(iv), and arithmetic"
+  },
+  {
+   "id": "open-019",
+   "mark": "open",
+   "section": "5.2",
+   "section_title": "Several blocks at once",
+   "statement": "Money that comes in when one block is lifted may change the others."
+  },
+  {
+   "id": "open-020",
+   "mark": "open",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "We do not know of a market that has been shown to stand beyond such a border."
+  },
+  {
+   "id": "open-021",
+   "mark": "open",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "No theorem of ours carries `correction stops' over to a visible error, one that the public could see and that lives on followers who are mistaken."
+  },
+  {
+   "id": "open-022",
+   "mark": "open",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "Whether correctors then leave in the same way is the open step."
+  },
+  {
+   "id": "ours-057",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "The most that the others can lose per unit of volume is $\\sqrt{\\Sigma-2aV}$ , and this is largest when the error $V$ is smallest.",
+   "place": "Appendix, Lemma C.2"
+  },
+  {
+   "id": "ours-058",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "A little beyond it the market is empty, and the error is $V_0$.",
+   "place": "Appendix, Theorem F.2"
+  },
+  {
+   "id": "ours-059",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "If $V_L$ is below $2k$ , the error is $2k$ exactly, and the payers have no influence on it. If it is not below $2k$ , there is no open market at all.",
+   "place": "Appendix, Theorem F.3"
+  },
+  {
+   "id": "open-023",
+   "mark": "open",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "So we expect this border, if anywhere, where the payers can choose and count the cost, as people do who trade to insure themselves or to move savings, and not where they trade because they believe that they will win."
+  },
+  {
+   "id": "ours-060",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "In simulations, payers who look only at the loss of the day give a market that keeps opening and closing, or one with very little volume.",
+   "place": "simulated with invented speeds, not proved; computed again by a second reader"
+  },
+  {
+   "id": "ours-061",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "If the correctors see it coming. Let them enter one after the other, each watching how the payers react. Then entry stops in time, at an error $V_c$ which is above $V_L$ , and from there on cheaper means of correcting change neither the error nor the volume. Those who are inside keep a profit.",
+   "place": "Appendix, Theorem F.4"
+  },
+  {
+   "id": "ours-062",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "If the correctors handed the rest back to the payers, the market could stay open at an error of the order of $k$ again.",
+   "place": "Appendix, Theorem F.6"
+  },
+  {
+   "id": "ours-063",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "When it no longer covers the fee, she leaves, if she knows that the volume would shrink again on her return. (Had she also foreseen this when she chose how sharply to correct, she would have corrected less and stayed.) In an example with invented numbers she goes when the error is $0.42\\,V_0$ , and just after that it is $V_0$.",
+   "place": "Appendix, Proposition F.5"
+  },
+  {
+   "id": "ours-064",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "Let $r$ be the share of a piece of news that the price takes up at once. Then the pay of a corrector, after allowing for risk, is $\\frac\\nu g\\cdot\\frac{r\\,(1-r)}{1+r}$.",
+   "place": "Appendix, Theorem F.10"
+  },
+  {
+   "id": "ours-065",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "If the things are not alike in this way, $n$ times the border is only an upper limit.",
+   "place": "proved in When correction stops, a work beside this one"
+  },
+  {
+   "id": "open-024",
+   "mark": "open",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "What is left beyond it grows large. So we would look for a slow and widely shared error."
+  },
+  {
+   "id": "ours-066",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "If people look ahead, what they expect of each other matters too. Shared expectation can then end correction, if people can move fast compared with how much they discount the future. Where the cost is low it can also start it.",
+   "place": "simulated with invented speeds, not proved; the main numbers were computed again by a second reader with a separate program"
+  },
+  {
+   "id": "ours-067",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "Silence is possible as well, whatever $N$ is, if the public takes it as known that nobody corrects.",
+   "place": "Appendix, Theorem F.10(ii)"
+  },
+  {
+   "id": "ours-068",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "Where being there costs something, the state without correctors lasts as well, since the first few are paid too little to stay.",
+   "place": "computed for linear orders and a simple rule of learning, not proved"
+  },
+  {
+   "id": "ours-069",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "What truth from outside does. Suppose that the value does leak out, slowly, to everybody, at a speed that would close the gap at the rate $d$ a year with no trading at all. Then silence can last only if $gf$ is at least $d$ , and there are costs at which silence and correction can both last only if $d/\\nu$ is less than about $0.21$.",
+   "place": "Appendix, Theorem F.10"
+  },
+  {
+   "id": "ours-070",
+   "mark": "ours",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "If a few positions are paid out at the value, or a weak public signal exists, she may correct, and she leaves a large error.",
+   "place": "computed with separate programs, not proved"
+  },
+  {
+   "id": "open-025",
+   "mark": "open",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "And how fast correctors come and go is in none of the theorems, and nobody has measured it."
+  },
+  {
+   "id": "known-095",
+   "mark": "known",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "Known, ours, open. That a market may stay in the worse of two lasting states after a passing shock is due to Dow and others 2021. Their cause is a different one: capital locked in old positions. That knowledge can be worth more when more people have it, if one must sell before the truth is out, and that a market may then have a state in which nobody pays for it, is in Chamley 2007, and an earlier form is in Froot and others 1992.",
+   "source": "the first by its introduction, the second in part"
+  },
+  {
+   "id": "known-096",
+   "mark": "known",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "In a lasting market where people pay for knowledge, Cai 2019 finds several steady states, one of them with nobody informed, and passing shocks with long effects.",
+   "source": "read in part"
+  },
+  {
+   "id": "known-097",
+   "mark": "known",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "That information can be worth more when more people have bought it, so that two such markets are possible, was shown before in examples by Avdis 2011, in the market of Wang among others, where people choose once and for all before trading.",
+   "source": "working paper, read in part"
+  },
+  {
+   "id": "known-098",
+   "mark": "known",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "That a fixed cost of taking part can leave a market in one of several lasting states is older still.",
+   "source": "Pagano 1989, by a summary; Jeanne and Rose 2002, for the makers of noise, in part"
+  },
+  {
+   "id": "open-026",
+   "mark": "open",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "His goes over into ours, with his dividends as the truth from outside, if the uninformed do not fear risk, the hidden part of the dividends does not return to a mean, and the rate of interest goes to zero while the informed's risk aversion over wealth is held fixed.",
+   "note": "our derivation from his equations, derived twice, with computed checks; not a full proof of convergence"
+  },
+  {
+   "id": "known-099",
+   "mark": "known",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "In his market the number of the informed is given, and he notes that what a price tells can change abruptly when nobody is informed. That is close to our silence. That the uninformed may leave, and a market close, is old.",
+   "source": "Glosten and Milgrom 1985, unread"
+  },
+  {
+   "id": "known-100",
+   "mark": "known",
+   "section": "5.3",
+   "section_title": "When correction itself stops",
+   "statement": "That cheap knowledge can drive the uninformed out of a market is in Fishman and Parker 2015, and the circle of better information and thinner trade in Mendelson and Tunca 2004.",
+   "source": "the first by its abstract, the second by a working paper version, in part"
+  },
+  {
+   "id": "known-101",
+   "mark": "known",
+   "section": "6.1",
+   "section_title": "Four conditions, or a push that runs dry",
+   "statement": "In Taiwan 74 per cent of all trading within the day came from people with a history of losses.",
+   "source": "Barber and others 2020"
+  },
+  {
+   "id": "known-102",
+   "mark": "known",
+   "section": "6.1",
+   "section_title": "Four conditions, or a push that runs dry",
+   "statement": "In a calibrated model somebody who overrates the reward for risk by half needs almost 400 years to lose half of their share of all wealth, and somebody who takes it for twice what it is about 100.",
+   "source": "Yan 2008, working paper version"
+  },
+  {
+   "id": "open-027",
+   "mark": "open",
+   "section": "6.2",
+   "section_title": "Palm, week by week",
+   "statement": "So what closed most of the gap is open."
+  },
+  {
+   "id": "known-103",
+   "mark": "known",
+   "section": "6.2",
+   "section_title": "Palm, week by week",
+   "statement": "After 9 May the fee went up in the loans of one large lender, from about 25 to about 50 per cent a year, and the fee inferred from options stayed about the same, 41 and then 44.",
+   "source": "Cherkes and others 2024, working paper"
+  },
+  {
+   "id": "ours-071",
+   "mark": "ours",
+   "section": "6.3",
+   "section_title": "Being paid the value",
+   "statement": "The gap at which she got in, less the gap at which she gets out, and whatever she gains or loses by holding in the meantime: what the thing pays out, the change in the value itself, and interest. That is only bookkeeping, true on every path.",
+   "place": "Appendix, Proposition E.1"
+  },
+  {
+   "id": "ours-072",
+   "mark": "ours",
+   "section": "6.3",
+   "section_title": "Being paid the value",
+   "statement": "What can be earned in all is then bounded, however long one holds on, and the gain per year falls to zero.",
+   "place": "Appendix, Corollary E.2 and Proposition E.3"
+  },
+  {
+   "id": "known-104",
+   "mark": "known",
+   "section": "6.4",
+   "section_title": "Why nobody can name the day of the fall",
+   "statement": "So each waits for the rest, and the price goes on rising for a time even though enough people know. Then a small piece of news, unimportant in itself, can bring them together.",
+   "source": "Abreu and Brunnermeier 2003"
+  },
+  {
+   "id": "known-105",
+   "mark": "known",
+   "section": "6.5",
+   "section_title": "Recovery without a day",
+   "statement": "Closed-end funds that pay out more trade closer to their value.",
+   "source": "Pontiff 1996, abstract"
+  },
+  {
+   "id": "known-106",
+   "mark": "known",
+   "section": "6.5",
+   "section_title": "Recovery without a day",
+   "statement": "For a contract that never ends, a regular payment in proportion to the gap can even hold the price exactly.",
+   "source": "Ackerer and others 2024, by its summary"
+  },
+  {
+   "id": "known-107",
+   "mark": "known",
+   "section": "6.5",
+   "section_title": "Recovery without a day",
+   "statement": "News with a date. The returns that known rules earn in single shares are half as large again on days with firm news, and six times as large on days when earnings are announced.",
+   "source": "Engelberg and others 2018, by its summary"
+  },
+  {
+   "id": "open-028",
+   "mark": "open",
+   "section": "6.5",
+   "section_title": "Recovery without a day",
+   "statement": "Three more candidates are left, and we cannot tell them apart from published facts."
+  },
+  {
+   "id": "known-108",
+   "mark": "known",
+   "section": "6.5",
+   "section_title": "Recovery without a day",
+   "statement": "Theory says that this is possible, that such a price can be almost anything, and that it can move without any news.",
+   "source": "Biais and others 2023, for its idea"
+  },
+  {
+   "id": "open-029",
+   "mark": "open",
+   "section": "6.5",
+   "section_title": "Recovery without a day",
+   "statement": "It does not say which of these things will last."
+  },
+  {
+   "id": "ours-073",
+   "mark": "ours",
+   "section": "6.5",
+   "section_title": "Recovery without a day",
+   "statement": "If the value lasts and does not fade, and the price is always the best estimate that the flow of orders allows (so that the error is a hidden one), a corrector needs no payment on the way. She can close at the market price and over a long time loses little compared with what she has gained, because the market has come round to her view in the meantime.",
+   "place": "Appendix E, last part; before the effect that her closing sale has on the price"
+  },
+  {
+   "id": "known-109",
+   "mark": "known",
+   "section": "6.6",
+   "section_title": "What would help",
+   "statement": "The overcharge went from 6.4 to 6.0 per cent, which cannot be told from no change.",
+   "source": "Vokata 2021"
+  },
+  {
+   "id": "ours-074",
+   "mark": "ours",
+   "section": "6.6",
+   "section_title": "What would help",
+   "statement": "With large payments there are other outcomes with larger errors, in which the price falls when she buys.",
+   "place": "New results, Theorems N5.10 and N6.2"
+  },
+  {
+   "id": "ours-075",
+   "mark": "ours",
+   "section": "6.6",
+   "section_title": "What would help",
+   "statement": "To refund a part of her cost of trading, in proportion to the square of her order, does not have this flaw, but the sponsor must then see her orders.",
+   "place": "New results, Theorem N6.5"
+  },
+  {
+   "id": "known-110",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "What happened. From early 1998 to February 2000 American internet shares returned over 1000 per cent. They then made up 6 per cent of the value of the American market and a fifth of its trading. By the end of 2000 the whole gain was gone.",
+   "source": "Ofek and Richardson 2003"
+  },
+  {
+   "id": "known-111",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "But their average return after the rise was not unusually low.",
+   "source": "Greenwood and others 2019"
+  },
+  {
+   "id": "known-112",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "One side points out that at the peak the sector was priced as if its earnings would on average grow faster than those of some of the fastest growing firms in history, while its owners asked for no return at all for decades.",
+   "source": "Ofek and Richardson 2003, as summed up by Brunnermeier and Nagel 2004"
+  },
+  {
+   "id": "known-113",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "The other side answers that a firm that may turn out to be enormous is worth more the less one knows about it, because the gain is open upwards and the loss is not. They look at the Nasdaq as a whole: with enough uncertainty its prices of March 2000 can be reached without any mistake. The authors call the amount needed high but plausible.",
+   "source": "Pastor and Veronesi 2006, draft of 2004"
+  },
+  {
+   "id": "known-114",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "Alike, and taught by the price. The assets of funds run by younger managers roughly quadrupled from the end of 1997 to March 2000, much of it new money, and these managers held more technology and followed the trend.",
+   "source": "Greenwood and Nagel 2009, working paper version"
+  },
+  {
+   "id": "known-115",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "Who held. In March 2000 institutions held 25.9 per cent of the middle internet share, against 40.2 per cent of other shares. The authors read this as a sign of more private investors.",
+   "source": "Ofek and Richardson 2003"
+  },
+  {
+   "id": "known-116",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "A good number of the shares could not be traded in that time.",
+   "source": "Ofek and Richardson 2003"
+  },
+  {
+   "id": "known-117",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "The shares changed hands two to four times as fast as others, depending on how one counts.",
+   "source": "Ofek and Richardson 2003"
+  },
+  {
+   "id": "known-118",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "Know. The manager of Tiger thought the prices too high and stayed away.",
+   "source": "Abreu and Brunnermeier 2003"
+  },
+  {
+   "id": "known-119",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "More of these shares were sold short than of others, 2.8 per cent against 1.8, which does not by itself show that it was harder.",
+   "source": "Ofek and Richardson 2003"
+  },
+  {
+   "id": "known-120",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "Soros's fund raised its share in technology from under 20 to about 60 per cent in one quarter of 1999, and new money came in.",
+   "source": "Brunnermeier and Nagel 2004"
+  },
+  {
+   "id": "known-121",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "At the peak hedge funds had 31 per cent of their share portfolios in the most highly priced Nasdaq shares, against a weight of 21 per cent in the market as a whole. They cut their holdings share by share, on average shortly before it fell.",
+   "source": "Brunnermeier and Nagel 2004"
+  },
+  {
+   "id": "known-122",
+   "mark": "known",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "One study argues that the bound shares did it. By the summer of 2000 almost 300 billion dollars of shares had been set free, and the new sellers were less hopeful than the buyers.",
+   "source": "Ofek and Richardson 2003"
+  },
+  {
+   "id": "open-030",
+   "mark": "open",
+   "section": "7.1",
+   "section_title": "A whole market: technology shares, 1998 to 2000",
+   "statement": "In our words a scarcity ended and the block can was lifted from the side of the owners. The other side says that uncertainty fell and value fell with it. No study that we have read settles it."
+  },
+  {
+   "id": "known-123",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "What happened. In ten large American cities house prices, after inflation, rose by 125 per cent from their low point in 1996 to their peak in 2006, and then fell by 38 per cent over five years.",
+   "source": "Sinai 2012"
+  },
+  {
+   "id": "known-124",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "The rise was as uneven: a city in the upper quarter gained 111 per cent or more, and one in the lower quarter 32 or less.",
+   "source": "Sinai 2012"
+  },
+  {
+   "id": "known-125",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "But interest rates had fallen, and once these and the usual growth of prices were counted, owning a house had not become dear compared with renting in most cities.",
+   "source": "Himmelberg and others 2005"
+  },
+  {
+   "id": "known-126",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "A later review concluded that the research available in 2006 did not settle the matter.",
+   "source": "Gerardi and others 2010"
+  },
+  {
+   "id": "known-127",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "The price as teacher. In 2004 recent buyers in four counties expected prices to rise by 10 to 17 per cent a year for ten years. In 2012 they expected 3 to 5.",
+   "source": "Case and others 2012"
+  },
+  {
+   "id": "known-128",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "In Arizona, California, Florida and Nevada it was almost 25 and then 45. Some of them said that they would live in the house and did not.",
+   "source": "Haughwout and others 2011"
+  },
+  {
+   "id": "known-129",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "A small hopeful group among the buyers can then set the prices that are recorded, without owning much.",
+   "source": "Piazzesi and Schneider 2009, an argument from a model"
+  },
+  {
+   "id": "known-130",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "There were only roundabout bets, on the shares of builders or on the failure of loans, and whoever made them also had to guess the time.",
+   "source": "Levitin and Wachter 2012"
+  },
+  {
+   "id": "known-131",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "Builders started houses at a yearly rate of 2.27 million in January 2006.",
+   "source": "Case and others 2012"
+  },
+  {
+   "id": "known-132",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "In most of the four counties that were surveyed, house prices rose again in 2012.",
+   "source": "Case and others 2012"
+  },
+  {
+   "id": "known-133",
+   "mark": "known",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "In the four states with the greatest boom much of the gain was gone two years after the peak.",
+   "source": "Haughwout and others 2011"
+  },
+  {
+   "id": "open-031",
+   "mark": "open",
+   "section": "7.2",
+   "section_title": "A market that nobody can sell short: American houses, 1996 to 2012",
+   "statement": "Which part of the fall was the correction of an error, and which part was damage done by the crisis itself, nobody has separated."
+  },
+  {
+   "id": "known-134",
+   "mark": "known",
+   "section": "7.3",
+   "section_title": "Prices that were too low",
+   "statement": "The bonds fell to about 2.7 per cent below the formula, and it took several months until they were back.",
+   "source": "Mitchell and others 2007"
+  },
+  {
+   "id": "known-135",
+   "mark": "known",
+   "section": "7.3",
+   "section_title": "Prices that were too low",
+   "statement": "An index of such funds lost 58 per cent in the year. By dealers' quotes the bonds stood 10.9 per cent too low in November and 13.7 on the worst day in December, and it took well over a year before things began to look normal.",
+   "source": "Mitchell and Pulvino 2012, draft of 2010"
+  },
+  {
+   "id": "known-136",
+   "mark": "known",
+   "section": "7.3",
+   "section_title": "Prices that were too low",
+   "statement": "The later study also finds that selling at once would have cost about 10 per cent.",
+   "source": "Lewis and others 2024"
+  },
+  {
+   "id": "known-137",
+   "mark": "known",
+   "section": "7.3",
+   "section_title": "Prices that were too low",
+   "statement": "When many funds that held a share had lost their clients and had to sell it, it fell by about 10 per cent against its benchmark in the quarter of the selling, and had won back about six of the ten in the year after.",
+   "source": "Coval and Stafford 2007, version of 2005"
+  },
+  {
+   "id": "known-138",
+   "mark": "known",
+   "section": "7.3",
+   "section_title": "Prices that were too low",
+   "statement": "After a mechanical link between the measure and the return has been taken out, a later study finds hardly any fall and no return.",
+   "source": "Wardlaw 2020, abstract"
+  },
+  {
+   "id": "known-139",
+   "mark": "known",
+   "section": "7.3",
+   "section_title": "Prices that were too low",
+   "statement": "Summed over all issues it was more than 56 billion dollars at its peak, in December 2008, and about 11 billion at the end of the sample.",
+   "source": "Fleckenstein and others 2014"
+  },
+  {
+   "id": "known-140",
+   "mark": "known",
+   "section": "7.4",
+   "section_title": "Correctors squeezed: GameStop, January 2021",
+   "statement": "On 27 January 2021 it closed at 347.51, and on the next day it touched 483. By the end of the first week of February it had closed 86 per cent below that peak.",
+   "source": "U.S. Securities and Exchange Commission 2021"
+  },
+  {
+   "id": "known-141",
+   "mark": "known",
+   "section": "7.4",
+   "section_title": "Correctors squeezed: GameStop, January 2021",
+   "statement": "On 13 January the number of accounts that traded the share went from 9,220 to 60,515 in a day. By 27 January it was nearly 900,000.",
+   "source": "U.S. Securities and Exchange Commission 2021"
+  },
+  {
+   "id": "known-142",
+   "mark": "known",
+   "section": "7.4",
+   "section_title": "Correctors squeezed: GameStop, January 2021",
+   "statement": "The staff of the authority found that such buying added to some of the rises, but was a small part of all buying (in some short periods a very large part of the net buying), and that `it was the positive sentiment, not the buying-to-cover, that sustained the weeks-long price appreciation'.",
+   "source": "U.S. Securities and Exchange Commission 2021"
+  },
+  {
+   "id": "ours-076",
+   "mark": "ours",
+   "section": "8.1",
+   "section_title": "Who pays",
+   "statement": "The amount is the highest value of loss times volume along the demand, as with any tax.",
+   "place": "our arithmetic"
+  },
+  {
+   "id": "known-143",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "But only about 1,000, less than 1 per cent, could be expected to gain again.",
+   "source": "Barber and others 2014, working paper version"
+  },
+  {
+   "id": "known-144",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "Of American equity funds, over their lives up to 2006, 75.4 per cent had no skill left after fees, 24.0 per cent were worse than that, and 0.6 per cent better, a share that cannot be told from zero.",
+   "source": "Barras and others 2010; the method has been disputed"
+  },
+  {
+   "id": "known-145",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "No gain after fees need not mean no skill: if savers move their money to good managers until nothing extra is left for them, skill differs and the savers' gains do not.",
+   "source": "Berk and Green 2004"
+  },
+  {
+   "id": "known-146",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "Published rules for beating the market earned 26 per cent less after the period in which they were found, and 58 per cent less after they had been published.",
+   "source": "McLean and Pontiff 2016"
+  },
+  {
+   "id": "known-147",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "They faded. They did not vanish, and they faded less where trading against them is dear.",
+   "source": "McLean and Pontiff 2016"
+  },
+  {
+   "id": "known-148",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "In a study of 39 markets the United States was the only one where such rules reliably faded after publication.",
+   "source": "Jacobs and Muller 2020, abstract"
+  },
+  {
+   "id": "known-149",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "Following trends in 58 futures and currencies earned well for holding times of up to a year, and then partly gave it back.",
+   "source": "Moskowitz and others 2012"
+  },
+  {
+   "id": "known-150",
+   "mark": "known",
+   "section": "8.2",
+   "section_title": "How few",
+   "statement": "In shares the same idea has had sudden crashes: buying winners and selling losers lost 42 and 46 per cent in two successive months of 2009.",
+   "source": "Daniel and Moskowitz 2016, working paper version"
+  },
+  {
+   "id": "ours-077",
+   "mark": "ours",
+   "section": "8.3",
+   "section_title": "How much, at most",
+   "statement": "Revenue is at most $c(V)$ , the dashed curve in Figure 2.4.",
+   "place": "Core, Section C5"
+  },
+  {
+   "id": "ours-078",
+   "mark": "ours",
+   "section": "8.3",
+   "section_title": "How much, at most",
+   "statement": "Let $M_0$ and $M_1$ be the mean squared miss of the price as a forecast of the outcome, at the start and just before the end. Then all the informed together gain at most, before fees, $\\text{gain}\\ \\le\\ S\\sqrt{M_0-M_1}$.",
+   "place": "New results, Proposition N28.1"
+  },
+  {
+   "id": "open-032",
+   "mark": "open",
+   "section": "8.3",
+   "section_title": "How much, at most",
+   "statement": "Nor has 8.3 been tested on a contract: the net flow of the uninformed per contract is not published."
+  },
+  {
+   "id": "known-151",
+   "mark": "known",
+   "section": "8.3",
+   "section_title": "How much, at most",
+   "statement": "The orders of those who accept a posted price are not a stand-in for it: on the betting market Polymarket the successful traders tend to post offers which others accept.",
+   "source": "Akey and others 2026, working paper, abstract"
+  },
+  {
+   "id": "ours-079",
+   "mark": "ours",
+   "section": "8.3",
+   "section_title": "How much, at most",
+   "statement": "If the price is the best public forecast, nobody foresees the news, and those who trade without knowledge do not trade in step with it, it equals the common movement of price and flow, which are both public.",
+   "place": "Core, Theorem CC.54"
+  },
+  {
+   "id": "ours-080",
+   "mark": "ours",
+   "section": "8.3",
+   "section_title": "How much, at most",
+   "statement": "The less the watcher is still mistaken about the value, the less the trader can gain, and if the watcher's error goes to zero so does the gain. This holds for a value with finitely many states.",
+   "place": "Book Part 7, Theorem 7.4"
+  },
+  {
+   "id": "known-152",
+   "mark": "known",
+   "section": "8.4",
+   "section_title": "What we do not explain",
+   "statement": "If news spreads slowly and some people trade on the rise alone, there are trends first and prices that go too far afterwards, both from one mechanism.",
+   "source": "Hong and Stein 1999"
+  },
+  {
+   "id": "known-153",
+   "mark": "known",
+   "section": "8.4",
+   "section_title": "What we do not explain",
+   "statement": "If followers are expected, those who know better may push the price further away before they sell.",
+   "source": "De Long and others 1990"
+  },
+  {
+   "id": "open-033",
+   "mark": "open",
+   "section": "8.4",
+   "section_title": "What we do not explain",
+   "statement": "Followers may also be paid for a risk, or for being faster than large and slow money.",
+   "note": "we have looked at this only in passing"
+  },
+  {
+   "id": "known-154",
+   "mark": "known",
+   "section": "9.2",
+   "section_title": "A worked example: twin shares",
+   "statement": "Birth (1 to 4). The gaps of the large pairs moved together, as we saw in Section 4.4. They also followed the local stock markets on each side. The same had been found before for pairs of this kind.",
+   "source": "Froot and Dabora 1999, abstract of the working paper"
+  },
+  {
+   "id": "known-155",
+   "mark": "known",
+   "section": "9.3",
+   "section_title": "A second example, where the answer is not settled",
+   "statement": "A sign of resale is there: these shares changed hands two to four times as fast as others, depending on how one counts.",
+   "source": "Ofek and Richardson 2003"
+  },
+  {
+   "id": "known-156",
+   "mark": "known",
+   "section": "9.5",
+   "section_title": "What can be measured from outside",
+   "statement": "A share that swings by 35 per cent a year, and in which such pushes last a year and a half, would typically be about 42 per cent off.",
+   "source": "Kyle and Obizhaeva 2016, Kyle and Obizhaeva 2019, in part; the example is printed in the second"
+  },
+  {
+   "id": "open-034",
+   "mark": "open",
+   "section": "9.5",
+   "section_title": "What can be measured from outside",
+   "statement": "The powers in them run from $-1.7$ to $0.32$ , against $\\frac13$ to $1$ in the laws. That is no confirmation. It is no refutation either, because the studies report only one part of the cost. So on this point our laws are untested."
+  },
+  {
+   "id": "open-035",
+   "mark": "open",
+   "section": "9.6",
+   "section_title": "Where our formula failed",
+   "statement": "What seemed to hold up for visible values, with two exceptions (the bonds and the Germany Fund), was the order.",
+   "note": "our own reading, not checked a second time"
+  },
+  {
+   "id": "known-157",
+   "mark": "known",
+   "section": "9.6",
+   "section_title": "Where our formula failed",
+   "statement": "If entry is free, and very many small traders all know the value and rent without being seen, the error is exactly that large, as long as it is below $V_0$ (Appendix, Theorem B.2). This needs no knowledge of the value. It does not get around the old difficulty that one cannot test a price without a model of what is fair.",
+   "source": "Fama 1991"
+  },
+  {
+   "id": "open-036",
+   "mark": "open",
+   "section": "9.6",
+   "section_title": "Where our formula failed",
+   "statement": "For an upper limit one must see the value itself at some later time.",
+   "note": "our short argument has not had a second reader; the thought is close to Summers 1986"
+  },
+  {
+   "id": "known-158",
+   "mark": "known",
+   "section": "10",
+   "section_title": "What we cannot explain",
+   "statement": "How fast correctors come. In every theorem here this is missing, and in the one simulation that has it (Section 5.3) the speeds are invented. It would decide whether an error lasts for weeks or for years, and how a market gets from one lasting state to the other (Section 5.3). Slow money is a known subject.",
+   "source": "Duffie 2010, abstract"
+  },
+  {
+   "id": "argued-001",
+   "mark": "argued",
+   "section": "11.3",
+   "section_title": "What does recovery need?",
+   "statement": "A price can also recover because the push runs dry, with nobody correcting it.",
+   "place": "Section 6.1"
+  },
+  {
+   "id": "argued-002",
+   "mark": "argued",
+   "section": "11.3",
+   "section_title": "What does recovery need?",
+   "statement": "If all believed it and could sell, they would sell the day before.",
+   "place": "for people who hold the thing and believe the date; Section 6.4"
+  }
+ ]
+}

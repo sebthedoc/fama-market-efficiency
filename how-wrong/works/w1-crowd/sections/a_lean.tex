@@ -1,0 +1,41 @@
+\section{What was checked by machine, and how the work was done}\label{cr:app:lean}
+
+\subsection{The machine check}
+
+Lean~4 is a proof assistant. A statement and its proof are written in a formal language, and a small program checks every step. A checked proof certifies the statement \emph{as it was written there}. It does not certify that the model fits a market, or that the formal reading of a text is the right one. The development (Lean 4.36.0 with the library Mathlib) has 301 theorems written by hand. It uses only the three standard axioms of the system, and no proof is left open in it. An index of 158 entries gives each result an English name, so that a reader can find it. Table~\ref{cr:tab:lean} says what was checked. The bounds for the followers, the resale, the few shares, the proof time and the other small results of Section~\ref{cr:sec:births} were not.
+
+\begin{center}\footnotesize
+\begin{longtable}{@{}L{3.5cm}L{5.0cm}L{5.7cm}@{}}
+\caption{Results and their machine checks.}\label{cr:tab:lean}\\ \toprule
+Result & Names in the index & What is checked \\ \midrule\endfirsthead
+\toprule Result & Names in the index & What is checked \\ \midrule\endhead
+Section~\ref{cr:sec:argument}, Prop.~\ref{cr:prop:missing} & Fama\_enthymeme, Enthymeme\_iff, Fama\_c\_iff, Fama\_a\_count\_reading, Fama\_considered, Capital\_entry\_\ldots, Count\_reading\_balanced\_\ldots & the argument over all models of its premises, in our formal reading; the forms with money are identities of a weighted mean \\
+Prop.~\ref{cr:prop:closed}, \ref{cr:prop:share} & Proposition1\_between, Proposition1\_linear; Capital\_requirement, Theorem1\_share & in full, for one security \\
+Theorem~\ref{cr:thm:coverage} & Theorem1\_i to Theorem1\_vi, Theorem1\_number, Theorem1\_ii\_uniform & in full, in any real normed space \\
+Lemma~\ref{cr:lem:floor} & Lemma1, Lemma1\_floor, Lemma1\_prob, Lemma1\_Neff & in full \\
+Theorem~\ref{cr:thm:exch} & Theorem2\_i, Theorem2\_ii\_L2, Theorem2\_iii, Theorem2\_iv & for all equally correlated mistakes; almost sure convergence for independent ones only; de Finetti's theorem is not in the library \\
+Theorem~\ref{cr:thm:comp} & Theorem3, Theorem3\_eff, Theorem3\_mono, Theorem3\_L2 & in full \\
+Prop.~\ref{cr:prop:closedform} & Proposition2\_mono, gap\_K0 & the directions; not the normal formula \\
+Theorem~\ref{cr:thm:count}, Cor.~\ref{cr:cor:capital}, Prop.~\ref{cr:prop:earn} & Theorem4, Theorem4\_nstar, Theorem4\_floor, Theorem4\_universal; Corollary1\_threshold, Corollary1\_mono, PropositionS1\_a & given that the gap is continuous and strictly monotone, which is checked for $K=0$ \\
+Theorem~\ref{cr:thm:risk} & Proposition5\_clearing, Proposition5\_gap, Proposition5\_L2, Proposition5\_share\_iff, Proposition5\_entry & from the demands onward; the demand of a corrector is assumed \\
+Theorem~\ref{cr:thm:imposs}, Prop.~\ref{cr:prop:needed} & Theorem6\_A3, Theorem6\_R, Theorem6\_entry, Theorem6\_c\_iff; Proposition6\_noH1 to noH4\_kappa & (a), given what free entry yields, and (b) in full; Prop.~\ref{cr:prop:generic} is not checked \\
+Prop.~\ref{cr:prop:learn} & Proposition7\_confounding, Proposition7\_bayesian\_floor, Proposition7\_ree\_unique & (a) in full; the algebra of (b) and (d); not the normal projections \\
+Theorem~\ref{cr:thm:unlearn}, Prop.~\ref{cr:prop:nextprice}, \ref{cr:prop:nextmany}, \ref{cr:prop:seefirst}, Lemma~\ref{cr:lem:seeexists} & none & nothing \\
+Prop.~\ref{cr:prop:select}, \ref{cr:prop:intake} & Proposition3; PropositionS1\_c\_fixed, PropositionS1\_c\_stable & in full; the fixed point and its stability nearby \\
+Prop.~\ref{cr:prop:terminal} & Proposition4 & in full, in discrete time \\
+Theorem~\ref{cr:thm:tests} & Theorem5\_choice & only the last step \\
+Prop.~\ref{cr:prop:panel} & Corollary2\_kl\_deriv\_neg, Corollary2\_kl\_bound\_mono & the step with Jensen's inequality \\
+Prop.~\ref{cr:prop:many}, Cor.~\ref{cr:cor:twofold} & Proposition8\_orthogonal\_vanishes, Proposition8\_factor\_floor; Corollary3\_E1\_E2\_gap & algebraic steps, given the condition of entry; the corollary for one security \\
+Lemma~\ref{cr:lem:groups}, \ref{cr:lem:herding}, Prop.~\ref{cr:prop:rule} & Lemma2, Lemma2\_inverse; LemmaS2\_mean, LemmaS2\_corr; PropositionS2 & equal weights; mean and correlation; in full \\
+Section~\ref{cr:sec:objections}, Prop.~\ref{cr:prop:nonlinear} & Theorem1\_nonlinear\_clearing, Proposition5\_nonlinear\_bound, Proposition5\_nonlinear\_secant, Proposition5\_model\_uncertainty\_\ldots, Proposition5\_opposite\_cancel & the bound, not that the price exists \\ \bottomrule
+\end{longtable}\end{center}
+
+Several entries are identities, and some take an analytic fact as given. They were checked so that the algebra is right, not because they say much about markets. The model of Theorem~\ref{cr:thm:coverage}, in which the price lies among the opinions, and that of Theorem~\ref{cr:thm:comp}, in which demand moves it, are joined for one security by the entries named Bridge.
+
+\subsection{How the research was done}\label{cr:app:how}
+
+The author asked the question and gave the thesis: the argument treats the crowd of investors as if it were general, while every real crowd is one narrow part of what could be. The author chose the claims, directed the work, accepted the change from numbers of people to money, accepted or rejected each result, decided that the central results be checked by machine, and obtained the published tables of \citet{kumarlee2006}. The author is responsible for the whole content.
+
+The work was carried out with AI systems. For the first version, in October and December 2026, eighteen specialist agents worked in parallel under one that coordinated them, all on the model Claude Opus~5.5 of Anthropic. The author and the coordinating agent also used Claude Fable of Anthropic, Gemini~4 Neon and Gemini~4 Carbon of Google, and GPT Astra of OpenAI. The present text was written from that version and from the later volumes by an agent on Claude Opus~5.6. The agents searched the literature, collected the texts of Fama from page images and publishers' copies, wrote and audited the proofs, wrote the formal proofs, ran the calculations, wrote reports in the manner of referees, and drafted the text. Pictures were drawn by scripts and not generated. The author has no financial or other tie to these firms. Some models that were \emph{studied} in Section~\ref{cr:sec:machines} come from the same firms as the models that did the work.
+
+The method left two traces that a reader should know. An audit found that an earlier example of a wrong price with fair returns was a bubble that a last day would exclude; Theorem~\ref{cr:thm:tests} replaced it. And the machine check found that an earlier draft claimed more checking than had been done, which is why Table~\ref{cr:tab:lean} and the text before it now say how much was checked. No human referee has examined the proofs.

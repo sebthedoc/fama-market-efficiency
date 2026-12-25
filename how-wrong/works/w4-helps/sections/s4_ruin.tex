@@ -1,0 +1,32 @@
+\section{Being ruined before one is paid}\label{wh:sec:ruin}
+This section, too, is about visible errors.
+\Idea
+A gap of 10 per cent can become 30 before it closes. Whoever trades with borrowed money must then sell at the worst moment. So it matters not only \emph{that} the value will be paid but also \emph{when}. The nearer the day, the less time there is for the gap to run against her.
+\Example
+The numbers are invented. A corrector holds positions worth four times her own money. If the gap widens by 25 per cent of the position, her money is gone. The gap wanders without direction, by 15 per cent in a typical year. She is ruined within three years with a probability of 34 per cent, within one year with 10, and within three months with less than 0.1. If she holds only twice her own money, the three years cost her 5 per cent, but she also corrects half as much.
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{axis}[width=12.5cm,height=5.2cm,xmin=0,xmax=10,ymin=0,ymax=65,xlabel={years until she is paid},ylabel={ruined, per cent},axis lines=left,legend style={draw=none,font=\small,at={(0.02,0.98)},anchor=north west},tick label style={font=\small},label style={font=\small}]
+\addplot[blue!60!black,thick] coordinates{(0,0.00)(0.1,0.00)(0.25,0.09)(0.5,1.84)(0.75,5.43)(1,9.56)(1.5,17.36)(2,23.86)(2.5,29.18)(3,33.59)(4,40.47)(5,45.61)(6,49.62)(7,52.87)(8,55.57)(9,57.85)(10,59.82)};\addlegendentry{four times her own money}
+\addplot[black!65,thick,dashed] coordinates{(0,0.00)(0.1,0.00)(0.25,0.00)(0.5,0.00)(0.75,0.01)(1,0.09)(1.5,0.65)(2,1.84)(2.5,3.50)(3,5.43)(4,9.56)(5,13.60)(6,17.36)(7,20.77)(8,23.86)(9,26.65)(10,29.18)};\addlegendentry{twice her own money}
+\end{axis}\end{tikzpicture}
+\caption{The probability of being ruined before the day (Proposition~\ref{wh:prop:ruin}). The gap wanders by 15 per cent in a typical year.}\label{wh:fig:ruin}
+\end{figure}
+
+\Statement
+\begin{proposition}[ruin and time]\label{wh:prop:ruin}
+Let the position be $z_0$ times her own money, held all the time, and let the change of the gap, as a share of the position, be a Brownian motion with the standard deviation $s_0$ after one year. The probability that a loss equals her own money at some date before $t$ is
+\[
+ 2\,\Phi\Bigl(-\frac1{z_0s_0\sqrt t}\Bigr),
+\]
+where $\Phi$ is the standard normal distribution function.
+\end{proposition}
+\Proof
+\begin{proof}
+The money is gone when the Brownian motion first reaches $1/z_0$. By the reflection principle the probability of this before $t$ is twice that of being above $1/z_0$ at $t$.
+\end{proof}
+\Credit
+The formula is classical. That ruin, short horizons and clients who withdraw protect errors is due to \citet{delong1990}, \citet{dowgorton1994} and \citet{shleifervishny1997} \known{all three}. In a study of 82 firms that were worth less than their stake in another firm, a specialised corrector would have earned half as much again on a smooth path, and in 30 per cent of the cases the link was cut before the gap had closed \known{\citealp{mitchellpulvinostafford2002}, authors' summary}.
+\Meaning
+The probability depends on $z_0^2s_0^2t$ only. Halving the time does as much as cutting the position by 29 per cent, and it does not cut the correction. This is the second service of a near day. The sum is simple on purpose. If she may leave once a gap of 10 per cent has closed, the 34 per cent becomes 25. A gap that is pulled back makes the number smaller, and lenders who ask for their money earlier make it larger. A day that is \emph{promised} and then called off gives neither service.
+
+Two cases show it at work. In 2005 and in 2008 bonds that can be changed into shares became cheap against a model of their value, because their usual correctors, funds that traded with borrowed money, lost their own money or their lenders. In 2008 dealers' quotes stood 10.9 per cent too low in the monthly median, and actual trades 5.1 per cent \known{\citealp{mitchellpulvino2012}, draft; \citealp{lewis2024}}. The natural buyers were the sellers. And government bonds stood for years above a package that paid exactly the same on the same days, at times by more than 20 dollars on 100 \known{\citealp{fleckenstein2014}}. There the day was printed on the paper, and it was years away.

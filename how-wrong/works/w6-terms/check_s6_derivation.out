@@ -1,0 +1,4 @@
+g=1 cap=30 Sigma=1: k=0.01345 V=0.16522 | al*h-th*z=-0.0190 (of 20.60) | h=0.8174 G/a=0.8183 | G(1+th/a)/al=0.16537 | G/(2cap)=0.01364 | theta=4.093 formula 6.097 | V formula 0.19091
+g=0.1 cap=25 Sigma=1: k=0.01803 V=0.09261 | al*h-th*z=-0.0163 (of 21.02) | h=0.8945 G/a=0.9027 | G(1+th/a)/al=0.09315 | G/(2cap)=0.01805 | theta=1.425 formula 1.665 | V formula 0.09611
+g=0.01 cap=17.7 Sigma=0.5: k=0.01806 V=0.04566 | al*h-th*z=0.0025 (of 10.99) | h=0.6335 G/a=0.6393 | G(1+th/a)/al=0.04577 | G/(2cap)=0.01806 | theta=0.242 formula 0.263 | V formula 0.04562
+g=0.01 cap=35 Sigma=2: k=0.01941 V=0.07723 | al*h-th*z=0.0118 (of 46.14) | h=1.3451 G/a=1.3585 | G(1+th/a)/al=0.07771 | G/(2cap)=0.01941 | theta=0.962 formula 1.015 | V formula 0.07823

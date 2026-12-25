@@ -1,0 +1,34 @@
+\section{Where the value is seen later, the error can be read}\label{wi:sec:settled}
+
+\Idea
+We now change sides and stand outside. For most things nobody ever tells us what the price should have been. A contract that pays one dollar if something happens, and nothing if it does not, is different. The day comes and the answer is there. If the price was 0.70 and the event happened, the price missed by 0.30. Part of such a miss could not have been avoided, since nobody knew. The rest is error. So the size of the misses is an upper limit to the error, and we get a lower limit if somebody shows a better forecast.
+
+\Example
+In a published pool of prices from Polymarket the mean squared miss was 0.0771 \known{\citealp{kampakissunfiroozye2026}}. The square root is 0.278. So the typical error of these prices, against what the best informed traders knew, was at most 28 points out of 100. That is a wide limit, because it also counts what nobody could have known. The authors fitted a model to do better than the price, and it did not: its mean squared miss was 0.0778. So the lower limit from that model is zero.
+
+Two cautions. The 28 is not a safe upper limit for the prices that matter. The pool mixes prices at several dates before the end, some of them from after the outcome was known, and these lower the figure. So for prices before the outcome alone the limit would be higher than 28, and we cannot say by how much. For scale: a price that always stands at 50 would give 50. And the pool as a whole is well calibrated, while in thin markets some price bands were off by up to 12.3 points.
+
+\Statement
+A contract pays $\xi\in\{0,1\}$. Let $\cG_t\supseteq\cF_t$ be all that the correctors know at the date $t$, let $\mu_t=\E[\xi\mid\cG_t]$ and $\pub_t=\E[\xi\mid\cF_t]$, and let the price $p_t$ be public. It need not be fair. $V$ and $U$ are the hidden and the visible error at $t$. Let $M=\E(\xi-p_t)^2$ be the mean squared miss.
+
+\begin{proposition}[reading the error]\label{wi:prop:read}
+\begin{enumerate}[label=(\roman*)]
+\item $M=\E(\xi-\mu_t)^2+V+U$. So $V+U\le M$.
+\item If a forecast that uses nothing beyond $\cG_t$ has the mean squared miss $M'$, then $V+U\ge M-M'$.
+\item $U\ge\E\bigl(\E[\xi\mid p_t]-p_t\bigr)^2$. If $M''$ is the mean squared miss of a forecast that uses the public record only, then $U\ge M-M''$.
+\end{enumerate}
+\end{proposition}
+\ours{(i) and (ii): New results, Proposition~N28.1; (iii): proof below}
+
+\Proof
+(i) The error $\xi-\mu_t$ has mean zero given $\cG_t$, and $\mu_t-p_t$ is known from $\cG_t$. So the two are uncorrelated and their squares add up. By \eqref{wi:eq:two} $\E(\mu_t-p_t)^2=V+U$. (ii) Among all forecasts from $\cG_t$ the one with the least squared miss is $\mu_t$, so $\E(\xi-\mu_t)^2\le M'$. (iii) The price is public, so $\E[\xi\mid p_t]=\E[\pub_t\mid p_t]$, and $\E(\E[\pub_t-p_t\mid p_t])^2\le\E(\pub_t-p_t)^2=U$ by Jensen's inequality. In the same way as in (i), $M=\E(\xi-\pub_t)^2+U$, and $\E(\xi-\pub_t)^2\le M''$.\qed
+
+\Credit
+The squared miss as a score for forecasts is due to \citet{brier1950}, and its split into a part for calibration and a part for sharpness to \citet{murphy1973}. The proposition is arithmetic of this kind, and we claim no more than the reading.
+
+\Meaning
+This is the only place in this work where the error of a price gets an upper limit from data without assuming a fair price. It needs no model of the value, no reward for risk has to be guessed as long as the bet is small in people's lives, and nobody has to believe that the price is the best forecast. If one does believe it, one need not even wait for the outcome: the mean squared error is then at most the mean of $p(1-p)$ (Proposition~\ref{wi:prop:range}).
+
+Part (iii) keeps the two errors apart. A gap between price and frequency that anybody could compute is a \emph{visible} error. Such gaps are known: on betting exchanges cheap contracts win less often than their price says and dear ones more often \known{\citealp{buergidengwhelan2026}, for Kalshi}. A bettor needs no secret to use them, and costs set the limit.
+
+A test of the ceiling of Section~\ref{wi:sec:ceiling} could go like this. Pool many contracts of a kind. A first check that prices are the best public forecast is that the mean of $(p_1-p_0)^2$ equals, where $p_0$ is the first price and $p_1$ the last one before the outcome, the fall of the mean squared miss. Then compare what the informed gained with the noise times the root of that fall. Four numbers are needed: the mean squared miss of the first price, that of the last price, the gain of the informed, and the size $S$ of the net orders of the uninformed for each contract. The last one is missing. The orders of those who accept a posted price are not a stand-in, since on Polymarket the successful traders tend to post offers which others accept \known{\citealp{akeyetal2026}, abstract}. As far as we know nobody has printed that number \open.

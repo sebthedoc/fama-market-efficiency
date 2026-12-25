@@ -1,0 +1,10 @@
+least error that the payers bear, per cent 18.0
+root(2k) 29 | loss per unit of volume / largest 0.256 | volume 0.68 | error 29
+root(2k) 28 | loss per unit of volume / largest 0.359 | volume 0.551 | error 28
+root(2k) 25 | loss per unit of volume / largest 0.553 | volume 0.309 | error 25
+root(2k) 20 | loss per unit of volume / largest 0.745 | volume 0.068 | error 20
+root(2k) 18.5 | loss per unit of volume / largest 0.787 | volume 0.016 | error 18.5
+root(2k) 18.1 | loss per unit of volume / largest 0.797 | volume 0.003 | error 18.1
+root(2k) 18 | loss per unit of volume / largest 0.8 | volume 0 | error 30
+root(2k) 15 | loss per unit of volume / largest 0.866 | volume 0 | error 30
+border 3-2 sqrt 2 = 0.1716 | risk aversion 3, cost 1 per cent of wealth a year: life of a mistaken trade in years 5.7

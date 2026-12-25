@@ -1,0 +1,46 @@
+\section{Before the value is seen, no public record limits the error from above}\label{wi:sec:never}
+
+\Idea
+Suppose that part of what a share is worth is known to nobody and never comes to light. Nobody trades on it, no price moves for it, and nobody gains or loses in a way that could be noticed. If it were there, every chart and every order book would look the same, and so would what each trader gains on average. So no chart, order book or average gain can tell us that it is not there. This changes only if we know from elsewhere how much the thing can be worth at most and at least.
+
+The other direction is open. Those who correct prices have to live. If they rent an office and earn their bills, the errors must have been large enough to feed them.
+
+\Example
+Take a price that swings by 20.7 per cent a year, as American shares did on average between 1926 and 1985 \known{\citealp{poterbasummers1988}}, and suppose for the sake of the example that deviations of the value from its trend die out at 2 per cent a month. If the value itself swings by 23.2 per cent, the typical error of a fair price is 15 per cent. If it swings by 29.4 per cent, the error is 30. The prices look exactly alike in the two cases. Only somebody who knows how much the value swings can tell them apart, and the value is what nobody sees.
+
+Many readers have learned the opposite, that prices swing \emph{more} than values \citep{shiller1981}. In this model a fair price never moves more than the value (Theorem~\ref{wi:thm:move}). A price that does is not fair, or contains a reward for risk that changes. It then carries a visible error, or that reward, and this example leaves both out.
+
+A contract that pays one dollar or nothing is different, since its value cannot swing without limit. If it always costs 70 cents and the price is fair, the typical error is at most $\sqrt{0.7\cdot0.3}=0.46$ dollars. For a contract this is also the error against the outcome itself, and there equality holds.
+
+\Statement
+\begin{theorem}[no upper limit]\label{wi:thm:never}
+Take any market of the kind described in Section~\ref{wi:sec:intro}, in equilibrium or not, with $a>0$. For every $s>0$ there is another market with the same law of prices, orders, noise and costs, with the same expected gain for every trader from every strategy, and with the squared hidden error $V+s^2$ in place of $V$. The visible error is the same.
+\end{theorem}
+Here no trader knows the whole value. The theorem also fails if the value is known to lie in a range.
+\begin{proposition}[a value in a range]\label{wi:prop:range}
+Let $0\le\mu\le1$ and let the price be fair, $p=\pub$. Then the mean squared error is at most the mean of $p(1-p)$. The same holds for the estimate $\mu$ of a contract that pays $0$ or $1$.
+\end{proposition}
+\begin{proposition}[a lower limit from earnings]\label{wi:prop:low}
+Let a corrector hold a capacity $T$ that is the same at all times and rented at the rate $k$ per unit, so that an order $x$ costs $x^2/(2T)$ per unit of time. If the corrector earns $n$ per unit of capacity after all these costs, in the long-run mean, then
+\[
+ V+U\ \ge\ 2(k+n) .
+\]
+\end{proposition}
+All three are elementary, and we make no claim to them.
+
+\Proof
+\emph{Theorem~\ref{wi:thm:never}.} Let $u$ be a stationary Gaussian process with $du=-au\,dt+s\sqrt{2a}\,dW'$, independent of the value, the noise, and all that anybody ever sees. Let the new value be $\mu+u$. It has the same pull to the mean, and conditions (N1) and (N2) stay true with a larger $\Sigma$, also for somebody who sees $u$. All orders, prices and records are left as they are. The best public estimate does not change, since $\E[u\mid\cF]=0$. For every strategy $X$, which can use nothing about $u$, $\E[Xu]=0$, so each expected gain is what it was, and in an equilibrium nobody has a reason to change anything. The hidden error is now $\mu+u-\pub$, with the mean square $V+s^2$. The visible error $p-\pub$ is as before.
+
+\emph{Proposition~\ref{wi:prop:range}.} The price is the best estimate, so $\E(\mu-p)^2=\E\mu^2-\E p^2\le\E\mu-\E p^2=\E[p(1-p)]$. The estimate of a payment of $0$ or $1$ lies between these two numbers.
+
+\emph{Proposition~\ref{wi:prop:low}.} With $e=\mu-p$ the net gain per unit of time is $\E[xe-x^2/(2T)]-kT\le\frac12T\,\E e^2-kT$, since $xe-x^2/(2T)$ is largest at $x=Te$. By assumption it equals $nT$, and $\E e^2=V+U$.\qed
+
+\Credit
+The thought is close to \citet{summers1986}, who showed that tests on returns have almost no power against large errors that fade slowly. \citet{fama1970} had already pointed out that one cannot test whether prices are fair without saying what fair returns are. The theorem says that a second hole remains when this first one is filled. Even if we grant that prices are fair and contain no reward for risk, the \emph{size} of the error cannot be known without a model of the value. The proof is two lines. For Proposition~\ref{wi:prop:low} see \WII, Theorem~\wref{W2}{pa:thm:sum}, where the same count is part of a longer sum: $2k$ is the term for costs there, and $2n$ the term for net pay.
+
+\Meaning
+A small gain of the professionals does not show that prices are good. It shows that what they know is mostly in the price. A quiet market, low costs, thousands of analysts and a chart like a random walk do not show it either. The common sentence `if the price were so wrong, somebody would be rich' can only be true of an error that somebody knows. Even then it needs enough noise to trade against (Section~\ref{wi:sec:ceiling}) and a trader who can hold out (Section~\ref{wi:sec:look}). Of an error that nobody knows it is false.
+
+The theorem does not say that such unseen errors are large, or that they exist. It says that the opposite cannot be read from the market. It needs that the part $u$ is \emph{never} seen. It speaks of mean gains: gains that are settled at the value would show $u$. Once the thing pays out, as in Section~\ref{wi:sec:settled}, the error can be measured.
+
+The lower limit is honest but weak. The trading costs of one large manager give a floor of 0.08 to 0.19 per cent. The conversion is this. The floor for a corrector who only breaks even is $\sqrt{2k}$. In its place we put the average amount by which the trades of one large manager moved the price against it, 0.08 per cent for the middle trade, 0.12 on average and 0.19 if trades count by their size in dollars \known{\citealp{frazziniisraelmoskowitz2012}, draft}. Whoever pays this much for a trade gains nothing from a smaller error. This is rough. In the model the trades of such a corrector cost on average only $0.63\sqrt{2k}$ per unit if errors are normal, which would raise the floor by a factor of 1.6. And these are the costs of one skilled manager. The same study says that earlier estimates were about ten times as high, which would make it 0.8 to 1.9 per cent. The errors about which people argue, 20 or 30 per cent, are at least ten times as large even then, and more than a hundred times as large as the first figures. A similar limit follows from what correctors earn on what they order: if a group takes in $\Pi$ with orders of the mean square $\E X^2$, then $V+U\ge\Pi^2/\E X^2$, by the Cauchy--Schwarz inequality. It needs their accounts.

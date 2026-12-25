@@ -1,0 +1,209 @@
+\section{How accurate should a price be?}\label{wh:sec:right}
+This section is about hidden errors, $p=\pub$. It asks what a rule-maker should want, before it asks how to get it. \emph{Error} means the mean square of the miss. Half of it is a typical miss about 29 per cent smaller.
+
+\Idea
+An accurate price is useful to people who do not trade: to those who invest, lend or plan by it. Those who trade for other reasons pay for it, because they lose to the ones who know. We call them the \emph{payers}. Neither they nor the correctors count the benefit of the others.
+
+Competition does two things right. It reaches its accuracy at the least possible cost, and it makes the payers pay exactly that cost, so the volume is right too. What it gets wrong is how much accuracy to buy. Rivals enter until the error is twice the rent of trading capacity, whatever accuracy is worth to anybody. So there is one threshold. If accuracy is worth less than that to its users, competition buys too much of it, and if it is worth more, too little.
+
+\Example
+Let the value return at the rate $a=\frac12$ and let $\Sigma=1$, so that the error without any correction is $V_0=1$. The payers bring the volume $1-\ell/2$ if they lose $\ell$ per unit of it, and their whole gain from trading is $1$ if they lose nothing. The rent is $k=0.001$. With no information at all the error costs its users as much as all the trading is worth, $w=1$.
+\begin{center}\small
+\begin{tabular}{lccc}\toprule
+ & error & the payers' gain & total\\\midrule
+nobody corrects & 1 & 1 & 0\\
+free entry & 0.002 & 0.251 & 0.249\\
+best levy on capacity, refunded to volume & 0.030 & 0.544 & 0.514\\
+best share of gross gains, losses credited ($\alpha=0.84$) & 0.077 & 0.851 & 0.774\\\bottomrule
+\end{tabular}
+\end{center}
+Free entry makes the price almost exactly right, and three quarters of what trading was worth to the payers is lost. Accuracy would have to be worth 125 times as much before competition bought too little of it. If the payers bear at most a loss of $0.8$ in place of $2$ (volume $1-\ell/0.8$), free entry closes the market and the total is $-1$. The best share then gives $0.184$.
+
+\begin{figure}[ht]\centering
+\begin{tikzpicture}\begin{semilogxaxis}[width=12.5cm,height=5.8cm,xmin=0.001,xmax=1,ymin=-0.1,ymax=1,xlabel={hidden error $V$ (without correction: 1)},ylabel={total $J(V)$},axis lines=left,tick label style={font=\small},label style={font=\small}]
+\addplot[blue!60!black,thick,domain=0.001:0.9999,samples=160]{(1-0.5*sqrt(0.002*(1/x-1)))^2-x};
+\addplot[only marks,mark=*,mark size=2pt] coordinates{(0.002,0.2485)(0.07727,0.7742)(1,0)};
+\node[font=\small,anchor=west] at (axis cs:0.0023,0.23){free entry};
+\node[font=\small,anchor=south] at (axis cs:0.07727,0.79){best};
+\node[font=\small,anchor=south east] at (axis cs:0.98,0.02){nobody};
+\end{semilogxaxis}\end{tikzpicture}
+\caption{The total in the example with a greatest bearable loss of $2$. Competition stops at twice the rent.}\label{wh:fig:total}
+\end{figure}
+
+\subsection*{The market}
+The value follows $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a>0$, and $V_0=\Sigma/(2a)$. At each date the later noise is independent of the whole path of the value and of all that the traders and the public know by then, taken together, and nobody foresees the news. The public learns from the flow and from what it knew at the start, and from nothing else. Whoever trades at the rate $x$ with the capacity $T$ pays $x^2/(2T)$ per unit of time, and each corrector rents one amount of capacity for all time at the rate $k$, not drawn by lot, with $0<2k<V_0$. (If the amount may change over time, even by a timetable that is public and fixed in advance, the floor $2k$ is gone, and the least costs below need not hold: Book, Theorem~4.29.) The \emph{volume} is the strength $\sz$ of the noise. It is chosen in advance by those behind it: if they lose $\ell$ per unit of volume, they bring $\sz=D(\ell)$. The demand $D$ is continuous and nonincreasing, positive on $[0,L)$ and zero from $L$ on, $0<L\le\infty$, and $S(0)<\infty$, where $S(\ell)=\int_\ell^LD$ is what they gain by trading when they lose $\ell$. Everybody takes the volume as given. A market is \emph{open} if its volume is positive and the payers' loss covers the resources that are used. $V$ is the long-run error.
+
+Rent and trading costs use up resources. What the payers lose to correctors, taxes and refunds are transfers, and the market makers earn zero. Let one unit of error cost the users of the price $w>0$ per unit of time. The \emph{total} is the payers' gain from trading, minus rent and trading costs, minus $wV$.
+
+Put $s(V)=\sqrt{\Sigma-2aV}$ and define the \emph{toll}
+\[
+ \tau(V)=s(V)\sqrt{\frac{2k}V}=\sqrt{2k\Bigl(\frac\Sigma V-2a\Bigr)} .
+\]
+It falls strictly from $\infty$ at $V=0$ to $0$ at $V_0$, and
+\begin{equation}\label{wh:eq:inv}
+ V=\frac{2k\Sigma}{\tau^2+4ak},\qquad V_0-V=V_0\,\frac{\tau^2}{\tau^2+4ak},\qquad \tau'(V)=-\frac{k\Sigma}{V^2\,\tau(V)} .
+\end{equation}
+Let $V_P=2k\Sigma/(L^2+4ak)$, so that $\tau(V_P)=L$, and $V_P=0$ if $L=\infty$.
+
+\begin{lemma}[the toll is the least cost]\label{wh:lem:toll}
+In a market with volume $\sz$ and long-run error $V$, rent and trading use at least $\sz\,\tau(V)$ per unit of time, for any number of correctors and any strategies. Before their costs all correctors together take in at most $\sz s(V)$. Linear orders $x=\beta(\mu-p)$ with $\beta=\sz s(V)/V$ take in $\sz s(V)$, and with the best capacity they use $\sz\tau(V)$.
+\end{lemma}
+\begin{proof}
+Let $X$ be the total order. By Law II, which says how much must be traded to keep an error small (Core, Theorem CC.2), the long-run mean of $X^2$ is at least $\sz^2s(V)^2/V$. If the capacities add up to $\cT$, the trading costs are at least $X^2/(2\cT)$, so rent and trading together cost at least $\E X^2/(2\cT)+k\cT\ge\sqrt{2k\,\E X^2}\ge\sz\tau(V)$. The ceiling on what all of them take in is Law IV (Core, Lemma CC.1). The linear orders keep the error at $V$, their revenue is $\beta V$, their mean square is $\beta^2V$, and the best capacity is $\sqrt{\E X^2/(2k)}$.
+\end{proof}
+
+\subsection*{The statement: what the best choice is}
+\begin{theorem}[the best error]\label{wh:thm:plan}
+\begin{enumerate}[label=(\roman*)]
+\item In an open market with the error $V$ we have $V>V_P$, and the total is at most
+\[
+ J(V)=S(\tau(V))-wV .
+\]
+This is reached if the payers lose $\tau(V)$ per unit of volume and the correctors use the least resources, and Proposition~\ref{wh:prop:share} has a rule that does it. So the best error maximises $J$ on $(V_P,V_0]$.
+\item A best error $V^*<V_0$ solves
+\begin{equation}\label{wh:eq:foc}
+ w=D(\tau(V^*))\,\frac{k\Sigma}{V^{*2}\,\tau(V^*)} .
+\end{equation}
+Best errors do not increase in $w$.
+\item \emph{None or at least half.} Every best error is $V_0$ or at most $V_0/2$. If $L\le2\sqrt{ak}$, only $V_0$ can be best.
+\item It is best that nobody corrects if and only if
+\[
+ w\le w_*=\inf_{0<q<L}\ \frac{q^2+4ak}{V_0\,q^2}\int_0^qD .
+\]
+\item \emph{Money from outside does not help.} Let the payers bear any net loss $\ell\ge0$, and let others pay the rest of the resources, for example the users of the price. With positive volume and the error $V$ the total is at most $J(V)$ if $\tau(V)<L$, and at most $-wV$ otherwise. So if $J>0$ somewhere, a best error exists, and no money from outside improves on it.
+\end{enumerate}
+\end{theorem}
+
+\Proof
+\begin{proof}
+(i) By Lemma~\ref{wh:lem:toll} the resources are at least $\sz\tau(V)$. The payers cover them, so $\ell\ge\tau(V)$, and $\sz=D(\ell)>0$ gives $\tau(V)<L$. Their gain from trading the volume $D(\ell)$, before their loss, is $S(\ell)+\ell D(\ell)$. So with $\tau=\tau(V)$ the total is at most
+\[
+ S(\ell)+(\ell-\tau)D(\ell)-wV=S(\tau)-wV-\int_\tau^\ell\bigl(D(u)-D(\ell)\bigr)du\ \le\ S(\tau)-wV .
+\]
+With $\ell=\tau$ and least resources this is an equality. At $V_0$ nobody corrects and $\ell=0$.
+
+(ii) $J$ is differentiable on $(V_P,V_0)$ with $J'(V)=-D(\tau)\tau'(V)-w$. Use \eqref{wh:eq:inv}. If $V$ is best for $w$ and $V'$ for $w'>w$, add the two inequalities that say so. This gives $(w'-w)(V-V')\ge0$.
+
+(iii) Write $C(q)=\int_0^qD$, a concave function with $C(0)=0$, and $\varphi(q)=V_0-V=V_0q^2/(q^2+4ak)$, where $q=\tau(V)$. Up to a constant $J$ is $w\varphi-C$. The ratio $\varphi(q)/q=V_0/(q+4ak/q)$ rises strictly up to $q_0=2\sqrt{ak}$, where $\varphi=V_0/2$. Suppose that some $q_1$ with $0<q_1<\min\{q_0,L\}$ is a maximiser. Then $w\varphi(q_1)\ge C(q_1)$. Take $q_2\in(q_1,L)$ with $q_2\le q_0$. As $C(q_2)\le\frac{q_2}{q_1}C(q_1)$ and $\varphi(q_2)>\frac{q_2}{q_1}\varphi(q_1)$,
+\[
+ w\varphi(q_2)-C(q_2)>\tfrac{q_2}{q_1}\bigl(w\varphi(q_1)-C(q_1)\bigr)\ge w\varphi(q_1)-C(q_1),
+\]
+a contradiction. So a maximiser is zero or at least $q_0$, that is $V=V_0$ or $V\le V_0/2$. If $L\le q_0$, only zero is left.
+
+(iv) $V_0$ is best if and only if $w\varphi\le C$ on $(0,L)$.
+
+(v) The case $\ell\ge\tau$ is (i). For $\ell<\tau<L$ the total is at most
+\[
+ S(\ell)+(\ell-\tau)D(\ell)-wV=J(V)-\int_\ell^\tau\bigl(D(\ell)-D(u)\bigr)du\ \le\ J(V) .
+\]
+If $L<\infty$ and $\ell<L\le\tau$, it is at most $S(\ell)-(L-\ell)D(\ell)-wV=\int_\ell^L\bigl(D(u)-D(\ell)\bigr)du-wV\le-wV$. As $V\downarrow V_P$, $J$ tends to $-wV_P\le0$. So a positive supremum of $J$ is attained.
+\end{proof}
+The reason for (iii) is that the first bit of accuracy is dear. Near $V_0$ the toll grows like the square root of the accuracy that is gained, and the benefit only in proportion to it. If the volume is a fixed number, the first best error below $V_0$ is exactly $V_0/2$, and $w_*=4\sz\sqrt{ak}/V_0$.
+
+\emph{Two limits of the theorem.} First, if $w$ is large, the maximum of $J$ may not exist: the best errors then approach $V_P$, and the volume goes to zero. By (v) this needs $J\le0$ throughout. Second, with money from outside one could drive the payers away and correct a vanishing flow at a vanishing cost. The total then tends to zero. This beats every open market if $J<0$ throughout, and none that has $J>0$.
+
+\subsection*{The statement: what competition chooses}
+Small correctors who all know the value rent capacity as long as a unit earns its rent. A unit earns $\frac12V$ before rent, so in an open market the error is $V=2k$ (\Door, Theorem B.2). The payers then lose $s(2k)$, so the market is open if and only if $s(2k)<L$. If not, it is closed. If correctors take more than the payers can bear, the payers stay away, and with them the income of the correctors. The volume is then zero and the error $V_0$ (\Door, Theorem F.3, and \WIII, Theorems~\wref{W3}{st:thm:close} and~\wref{W3}{st:thm:entry}).
+\begin{theorem}[right cost, right volume, wrong error]\label{wh:thm:comp}
+\begin{enumerate}[label=(\roman*)]
+\item If the market is open under free entry, the total is $J(2k)$. So competition is best for the error that it reaches, and only the error can be wrong. There is a number $w_0$ with $0<w_0<\infty$ such that every best error is above $2k$ if $w<w_0$, and every nearly best error is below $2k$ if $w>w_0$. If the error $2k$ is best for some $w$, that $w$ is
+\begin{equation}\label{wh:eq:w0}
+ w_0=\frac{\Sigma\,D(s(2k))}{4k\,s(2k)} .
+\end{equation}
+If $8ak>\Sigma$, the error $2k$ is best for no $w$.
+\item If the market closes, the total is $-wV_0$, less than with nobody correcting, by $S(0)$. The error is too large if $w>w_*$, and right if $w<w_*$. Every open market with $V<V_0$ and a net loss below $L$ is better for the payers and for the users of the price, and not worse for the correctors.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) $\tau(2k)=s(2k)$, which is what the payers lose. By Theorem~\ref{wh:thm:plan}(i) it remains to see that the resources are least. Small correctors with total capacity $\cT=\sz s(V)/V$ spend $\frac12\cT V$ on trading and $k\cT$ on rent. At $V=2k$ the sum is $2k\cT=\sz s(2k)$. For the threshold, $J$ is maximal at $V_0$ if $w<w_*$, and $w_*>0$, since $\frac{q^2+4ak}{q^2}\int_0^qD$ is bounded below by a positive number. For large $w$ and $V\ge2k$ we have $J(V)\le S(0)-2kw$, which is less than $-wV$ for any fixed $V\in(V_P,2k)$, and $V_P<2k$, since $\tau(2k)=s(2k)<L$. The order in Theorem~\ref{wh:thm:plan}(ii) gives $w_0$. A best error $2k$ solves \eqref{wh:eq:foc}, and this fixes $w$. So at every other $w$ the inequalities are strict. The last claim is Theorem~\ref{wh:thm:plan}(iii), as $2k>V_0/2$ means $8ak>\Sigma$.
+
+(ii) The volume is zero, so $S=0$, and the error is $V_0$. Correctors who enter freely earn zero in both markets, and at least zero under any rule.
+\end{proof}
+
+\begin{theorem}[cheap correction]\label{wh:thm:cheap}
+Fix $w$, $D$, $\Sigma$ and $a$, and let $k\to0$. Then
+\[
+ V^*\sim\Bigl(\frac{D(0)^2\,\Sigma}{2w^2}\,k\Bigr)^{1/3},\qquad J(V^*)=S(0)-3wV^*(1+o(1)) .
+\]
+Under competition the payers' gain tends to $S(\sqrt\Sigma)$. So the total falls short of the best one by at least $\int_0^{\sqrt\Sigma}D$ in the limit, and with an open market by exactly this.
+\end{theorem}
+\begin{proof}
+Put $V=k^{1/3}v$. For $v$ in a compact subset of $(0,\infty)$, $\tau(V)=k^{1/3}\sqrt{2\Sigma/v}\,(1+o(1))$ uniformly, so
+\[
+ S(0)-J(V)=k^{1/3}\Bigl(D(0)\sqrt{2\Sigma}\,v^{-1/2}+wv\Bigr)+o(k^{1/3}) .
+\]
+Outside large compact sets $S(0)-J$ is larger than any given multiple of $k^{1/3}$. For large $v$ this is the term $wV$. For small $v$ and $V\le V_0/2$ we have $\tau^2\ge k\Sigma/V$, so $\tau\ge k^{1/3}\sqrt{\Sigma/v}$, and $S(0)-S(\tau)\ge D(q_1)\min\{\tau,q_1\}$ for a fixed $q_1\in(0,L)$. The bracket has its only minimum at $v^3=D(0)^2\Sigma/(2w^2)$, where its first term is $2wv$. Under competition with an open market the payers lose $s(2k)\to\sqrt\Sigma$ and the error tends to zero. If $L<\sqrt\Sigma$, the market closes for small $k$, the gain is $0=S(\sqrt\Sigma)$, and the error is $V_0$.
+\end{proof}
+A better technology of correction could give nearly everything: a right price, and payers who lose nothing. Competition gives the right price at the full loss $\sqrt\Sigma$, or no information. At the best error about one third of what is missing to the ideal is error and two thirds are resources.
+
+\subsection*{The statement: who should pay whom}
+\begin{proposition}[a share of all gains]\label{wh:prop:share}
+Let every trader pay the share $\alpha<1$ of her gross trading gains, before rent and trading costs, and be credited the same share of her losses. If all take the volume as given and the market is open,
+\[
+ V=\frac{2k}{(1-\alpha)^2},\qquad \ell=(1-\alpha)\,s(V)=\tau(V),
+\]
+and the resources used are the least for $V$. So every $V\in(V_P,V_0)$ is reached with the total $J(V)$, and a best error $V^*<V_0$ is reached by $\alpha^*=1-\sqrt{2k/V^*}$. Errors below $2k$ need $\alpha<0$: gains are then subsidised and losses surcharged.
+\end{proposition}
+\begin{proof}
+A small corrector with the capacity $T$ who trades at the rate $x$ keeps $(1-\alpha)x(\mu-p)-x^2/(2T)$. The best rate is $x=(1-\alpha)T(\mu-p)$, and a unit of capacity earns $\frac12(1-\alpha)^2V$ on average before rent. Entry stops when this is $k$. Gross gains are $\sz s(V)$, and the payers lose as much, so what the correctors pay is what the payers receive. Hence $(1-\alpha)\cT V=\sz s(V)$, and the net loss is $(1-\alpha)s(V)=\tau(V)$. Rent and trading use $\cT\bigl(k+\frac12(1-\alpha)^2V\bigr)=2k\cT=\sz\,\frac{2k\,s(V)}{(1-\alpha)V}=\sz\tau(V)$.
+\end{proof}
+The rule does not ask who is a corrector. It multiplies everybody's gross result by $1-\alpha>0$. Gains and losses at the true value, those of the market makers included, add up to zero, and so do the payments.
+
+\emph{What it means for one trade.} A trade made at the price $p$ is settled, when the value $\mu$ of its date is known, at $p+(1-\alpha)(\mu-p)$ and not at $\mu$. With $\alpha=0.84$ a gain of $10$ becomes $1.6$, and so does a loss. Why does nobody simply trade six times as much? Because the cost of an order grows with its square, and capacity must be rented. Six times the order costs thirty-six times as much, and the gain is only back where it was. So she trades less against a given error, and the proof says how much less.
+
+\emph{Can it be milked?} No, neither by trades with a friend nor by noise of one's own: she earns back less than half of what the noise costs her. Trades with a friend cancel, before and after the payments. For the noise, let the price move by $\lambda$ per unit of flow, by a given linear rule, and let a trader add noise of the size $\delta$. It costs her $\lambda\delta^2$ per unit of time before the payments. It also moves the price away from the value, and she can trade on that. Let $A_0e^2$ be what an error $e$ is worth to her from then on. Her best order maximises $(1-\alpha)xe-x^2/(2T)-2\lambda A_0xe$. So it is the share $b=1-2\lambda A_0/(1-\alpha)$ of what a trader without influence on the price would order, and $A_0=(1-\alpha)\frac{1-b}{2\lambda}$, with $0<b<1$. So she earns back $A_0\lambda^2\delta^2=(1-\alpha)\frac{1-b}2\lambda\delta^2$, less than half of the cost, which is $(1-\alpha)\lambda\delta^2$ after the payments. A refund in proportion to volume does not have this property, because whoever adds noise collects it.
+
+\begin{corollary}[a few rivals]\label{wh:cor:few}
+Let $N$ rivals, each of whom counts her own effect on the price, play the stationary linear equilibrium with rented capacity, and let $2k<(1-\alpha)^2V_0$. The share $\alpha$ then acts exactly like a rent of $k/(1-\alpha)^2$. With the error $V_N$ that belongs to this rent, the resources $\sz\tau(V_N)$ are still the least. But the payers lose
+\[
+ (1-\alpha)s(V_N)=\tau(V_N)\,\frac{(1-\alpha)\sqrt{V_N}}{\sqrt{2k}}>\tau(V_N),
+\]
+and the rivals keep the difference. So for a finite $N$ a share can bring the best error, but not the best total: the volume is too small.
+\end{corollary}
+\begin{proof}
+With $T'=(1-\alpha)T$,
+\[
+ (1-\alpha)x(\mu-p)-\frac{x^2}{2T}-kT=(1-\alpha)\Bigl(x(\mu-p)-\frac{x^2}{2T'}-\frac{k}{(1-\alpha)^2}\,T'\Bigr) .
+\]
+So the game is that with the rent $k'=k/(1-\alpha)^2$, whose equilibrium is in New results, Theorem N16.4. There rent and trading use the share $\sqrt{2k'/V_N}$ of the gross gains, all scaled by $1-\alpha$. So in the game with the share they use $(1-\alpha)\sqrt{2k'/V_N}\,\sz s(V_N)=\sz\tau(V_N)$. That theorem also has $V_N>2k'$, which is the inequality.
+\end{proof}
+For $k=0.001$ and $V_0=1$, without a share, the loss is 1.5 times the toll for two rivals, 1.12 times for five and 1.01 times for fifty.
+
+\begin{corollary}[the wrong base]\label{wh:cor:levy}
+Let small correctors pay instead a levy of $\kappa_0\ge0$ per unit of \emph{capacity} besides the rent, and let the payers get the proceeds in proportion to volume. The error is $V=2(k+\kappa_0)$, and the net loss is
+\[
+ s(V)\Bigl(\frac12+\frac kV\Bigr)=\tau(V)+\frac{s(V)}2\Bigl(1-\sqrt{\frac{2k}V}\Bigr)^2 .
+\]
+So for $2k<V<V_0$ it uses more resources than needed.
+\end{corollary}
+\begin{proof}
+Entry stops at $\frac12V=k+\kappa_0$. The capacity is $\cT=\sz s(V)/V$, so the refund per unit of volume is $\kappa_0s(V)/V=s(V)(\frac12-\frac kV)$. The rest is algebra.
+\end{proof}
+The levy limits how much capacity there is, but what is there still trades as hard as before. A share of gross gains also slows it down. As $k\to0$ the levy leaves the payers at least about half of $s(V)$ to pay, while $\tau(V^*)\to0$.
+
+\begin{corollary}[who gains and who loses]\label{wh:cor:who}
+Let the share $\alpha^*$ replace free entry, let $V^*<V_0$, and let $2k$ not be best.
+\begin{enumerate}[label=(\roman*),nosep]
+\item From an open market with $V^*>2k$: the payers gain $S(\tau(V^*))-S(s(2k))$, the users of the price lose $w(V^*-2k)$, and the sum is positive.
+\item From an open market with $V^*<2k$: the users gain, the payers lose, and the sum is positive.
+\item From a closed market: both gain.
+\end{enumerate}
+Small correctors who enter freely earn zero before and after.
+\end{corollary}
+\begin{proof}
+$S$ falls strictly on $[0,L)$, $\tau$ falls in $V$, and $J(V^*)>J(2k)$.
+\end{proof}
+
+\Credit
+That private and social returns to information differ is old \known{\citealp{hirshleifer1971}}, and so is the use of taxes on informed trade. \citet{pavansundaresanvives2025} study what traders learn and how they use it. In their model traders learn too much when information gets cheap, and a tax that depends on aggregate volume, or on what is spent on information, can correct both learning and trading (we read the introduction and two propositions of the version of March 2025). Their planner weighs the gains of those who trade, while here the benefit falls on others and the payers choose their volume. In \citet{foucaultkoufopouloskozhan2026} (introduction read) investment in information can be too high or too low. \citet{dowrahi2000} have taxes that make everybody better off, \citet{biaisfoucaultmoinas2015} too much investment in fast trading and a corrective tax, and \citet{fishmanparker2015} a tax on the capacity to value assets that restores the best outcome. In our model such a tax can restore the best error, but not the best total. In the works that we could read we did not find the best error as a function of $k$ and $w$, the rule `none or at least half', the threshold $w_0$ or the share $1-\sqrt{2k/V^*}$. The search was short \ours{here; the results were read by a second AI reader}.
+
+\Meaning
+\begin{itemize}[nosep]
+\item `More accurate' is not the same as `better'. Each step of accuracy has a payer, and the payer is somebody else than the user.
+\item A little correction is never best. If a market is worth correcting at all, it is worth cutting the mean square of the error at least in half.
+\item Where correction is cheap, the market overshoots, and by much. This is the opposite of the usual worry, and it holds in this model only: one normal value, known in full to all who correct. Where knowledge is in parts the price is far worse than $2k$ (\WII). We cannot say which market comes nearest to the overshoot. Nobody has measured $k$ and $w$ together, as far as we know.
+\item The rule needs the gross gains, which are known only when the truth is. For a thing whose value never comes out it cannot be used.
+\item Somebody who trades to insure herself gets only the share $1-\alpha$ of what the insurance would have paid. The model leaves this loss out: its payers count what they lose on average and nothing else. This may be the largest objection to the rule in practice.
+\item To use the threshold one must know $w$, what a unit of error costs those who use the price. We know of no measurement of it and of no good way to make one. Without it the theorem says in which direction to look and not how far to go.
+\item The benefit is linear in the error, and the payers do not mind the risk in their own trades. If they did, accuracy would be worth something to them too.
+\end{itemize}

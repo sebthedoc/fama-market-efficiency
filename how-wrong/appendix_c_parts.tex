@@ -1,0 +1,293 @@
+\section{Knowledge in parts}\label{app:parts}
+
+These proofs stand behind Section~4.1 of the text. Now nobody knows the whole value. It is a sum of parts, and each trader knows one of them. A natural guess is a price for each piece of knowledge: $2k$ for every part. As a floor this is right (exactly for news that does not revert, and for small $k$ otherwise): no traders who cover their bills leave less. As a prediction it is wrong. Traders learn the other parts from the flow, and this spoils what they are paid for.
+
+The order is this. Section~\ref{app:c:low} has the floor for all rules. Section~\ref{app:c:entry} says what free entry fixes, and derives the equation of the equilibrium. Section~\ref{app:c:exact} solves the equation, which gives the law of the text with its constant.
+
+\subsection{A floor for all rules}\label{app:c:low}
+
+\emph{Setting.} The value is $\mu=\sum_{i\le n}\mu_i$. Trader $i$ knows the process $\mu_i$ up to the present, private coins and the public record (the past flow and what the public knew at the start). The coins are independent of all parts, and the value has a finite variance at the start. The pairs of part and coins, $\mathsf W_i$, are independent of each other and of the noise. The flow is $dQ=\sum_ix_i\,dt+\sz\,dZ$, and the price $p$ is the public forecast of $\mu$. An order of trader $i$ costs $x_i^2/(2T)$, where $T$ is her own capacity. Orders have a finite mean square on bounded intervals and may depend in any way on what the trader knows, also on her whole past. Rules are fixed in advance and public. The \emph{bill} at the error $V$ is the long-run average of $\sum_i\E x_i^2/(2T)$. Information is counted in nats, and $I(\cdot\,;\cdot)$ is mutual information.
+
+If the parts are independent, the traders together are no better at correcting the price than one of them would be who knew everything.
+
+\begin{theorem}[a bound for all rules and all news]\label{dp:thm:low}
+Let the public see only the flow after the start. What it knows at the start is, together with the parts and the coins, independent of the noise. It holds finite information about the parts and coins, and it tells no more about the later parts than their past does, also to somebody who knows the coins. Let $R(V)$ be the least rate of information about $(\mu_1,\dots,\mu_n)$, in nats per unit of time, of a record that holds the error of $\mu $ at $V$ and that is, given the parts up to any date, independent of the parts after it. For every rule with the long-run error $V$
+\begin{equation}\label{dp:eq:low}
+ \text{bill}\ \ge\ \frac{\sz^2}{T}\,R(V).
+\end{equation}
+This is the bound for one trader with the capacity $T$ who knows all parts. With unequal capacities it holds with the largest of them in the place of $T$. If $d\mu =-a\mu\,dt+\sqrt\Sigma\,dW$ with a Brownian motion $W$ for the filtration of all parts together, for instance if all parts are Ornstein--Uhlenbeck processes with the same $a$, then $R(V)=(\Sigma-2aV)/(2V)$.
+\end{theorem}
+\begin{proof}
+Let $\mathcal F$ be the record up to $H$ and $\mathsf W_{-i}$ the pairs other than $\mathsf W_i$. By the chain rule and independence
+\[
+ I(\mathsf W_1,\dots,\mathsf W_n;\mathcal F)=\sum_iI(\mathsf W_i;\mathcal F\mid\mathsf W_1,\dots,\mathsf W_{i-1})\le\sum_iI(\mathsf W_i;\mathcal F\mid\mathsf W_{-i}).
+\]
+Given $\mathsf W_{-i}$ and the public record the orders of the others are known. The noise is still a Brownian motion, because it is independent of the parts, the coins and the start together. What is left is a white Gaussian channel with feedback and the input $x_i$, so by \citet{kadotazakaiziv1971} the $i$th term is at most $\frac1{2\sz^2}\E\int_0^Hx_i^2dt$, up to the information at the start. The left side is at least $I(\mu_1,\dots,\mu_n;\mathcal F)$. The record up to any date is made of the parts so far, the coins, the noise and what is known at the start. Here we use the condition on the start: given the parts so far, the record is independent of the later parts. So it is one of the records over which $R$ is the least rate, and $I(\mu_1,\dots,\mu_n;\mathcal F)$ grows in the long run at least at the rate $R(V)$. Divide by $H$. The formula for $R(V)$ is Lemma~\ref{app:c:rate}(i): a record tells at least as much about all parts as about $\mu$, and a noisy record of $\mu$ alone tells about the parts only what it tells about $\mu$.
+\end{proof}
+
+The step with the chain rule is a form of the dependence balance of \citet{hekstrawillems1989}, which we know from its abstract. In words: two equal orders that agree teach four times as much as one, for twice the bill. Traders with independent knowledge cannot agree often enough, because all likeness between their orders has to come from the record.
+
+The next lemma counts what an error costs in information, and what it can pay. The second and the fourth law of Section~2.3 of the text rest on facts of this kind.
+
+\begin{lemma}[what an error costs in information, and what it can pay]\label{app:c:rate}
+Let $W$ be a Brownian motion for a filtration to which $\mu$ and the record $\mathcal F_t$ are adapted, $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$ and $\E\mu_0^2<\infty$. So the record and the value up to $t$ are together independent of the moves of $W$ after $t$. Let $V$ be the long-run mean of the error $V_t$ of the best estimate of $\mu_t$ from $\mathcal F_t$.
+\begin{enumerate}[label=(\roman*)]
+\item The information of the record about $\mu$ grows in the long run at least at the rate $\frac12(\Sigma/V-2a)^+$. The same holds given further variables $U$, if error and information are taken given $U$ and $W$ is still such a Brownian motion when $U$ is known from the start. The record $dY=\frac{\sqrt{\Sigma-2aV}}V\,\mu\,dt+dB$, with a Brownian motion $B$ independent of $\mu$ and a normal $\mu_0$, attains the rate for $0<V\le\Sigma/(2a)$ (any $V>0$ if $a=0$).
+\item Let the record be a flow $dQ=x\,dt+\sz\,dZ$, with what is known at the start, where $x$ is adapted to the same filtration, $\E\int x^2dt$ is finite up to every date, and $Z$ is a Brownian motion for this filtration, independent of $W$. Then the long-run mean of $\E[x(\mu-p)]$ is at most $\sz\sqrt{\Sigma-2aV}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) All entropies are taken given $U$, if there is such a variable. Let the information be finite up to each date; otherwise nothing is to be shown. Let $\mathsf h$ be differential entropy, and $u_t=\frac1{2\pi e}e^{2\mathsf h(\mu_t\mid\mathcal F_t)}$, so $u_t\le V_t$. Fix $\delta>0$ and put $s=\Sigma\int_0^\delta e^{-2a\tau}d\tau$. From $t$ to $t+\delta$ the information grows at least by
+$\mathsf h(\mu_{t+\delta}\mid\mathcal F_t)-\mathsf h(\mu_{t+\delta}\mid\mathcal F_{t+\delta})$. Given $\mathcal F_t$, $\mu_{t+\delta}$ is $e^{-a\delta}\mu_t$ plus an independent normal variable of variance $s$. By the entropy power inequality \citep{stam1959} the growth is at least
+\[
+ \tfrac12\ln\frac{e^{-2a\delta}u_t+s}{u_{t+\delta}}=\varphi(u_t)+\tfrac12\ln\frac{u_t}{u_{t+\delta}},\qquad \varphi(u)=\tfrac12\ln\bigl(e^{-2a\delta}+s/u\bigr).
+\]
+Add this over the dates $t_0+j\delta\le H$ and take the mean over $t_0\in[\delta,2\delta)$. The logarithms telescope. The first one is bounded from below, since the information up to $2\delta$ is finite. By Jensen's inequality the mean of the last one is at most $\frac12\ln$ of the mean of $V_t$ over a last stretch of length $\delta$, which grows more slowly than $H$. The function $\varphi$ is convex and decreasing, so after division by $H$ the rate is at least $\varphi(V)/\delta$. Let $\delta\to0$: $\varphi(V)/\delta\to\frac12(\Sigma/V-2a)$. Information never falls, so the rate is not negative. For the record in the statement the error solves $\dot V_t=\Sigma-2aV_t-(\Sigma-2aV)V_t^2/V^2$, so it tends to $V$, and by Duncan's theorem the rate is $\frac12(\Sigma-2aV)/V$.
+
+(ii) The price $p=\E[\mu\mid\mathcal F]$ follows $dp=-ap\,dt+\Lambda\,dI$, where $I$ is the Brownian motion of the innovations and $\sz\Lambda=\E[x(\mu-p)\mid\mathcal F]$. By It\^o's formula for $\mu^2$ and $p^2$, $\frac d{dt}V_t=\Sigma-2aV_t-\E\Lambda^2$. So the long-run mean of $\E\Lambda^2$ is at most $\Sigma-2aV$, because $V_t\ge0$ and the error at the start is finite. The mean of $\E[x(\mu-p)]=\sz\E\Lambda$ is then at most $\sz\sqrt{\Sigma-2aV}$ by the Cauchy--Schwarz inequality.
+\end{proof}
+
+From the theorem and the lemma follows a floor for the error. Each piece of knowledge has its own price, and the pieces add up.
+
+\begin{theorem}[a price for each piece]\label{dc:thm:floor}
+Let $\mu =\sum_{i\le n}\mu_i$ with independent parts $d\mu_i=-a\mu_i\,dt+\sqrt{\Sigma_i}\,dW_i$, $a\ge0$, $\Sigma=\sum\Sigma_i$. Let the traders be divided into $n$ groups, where group $i$ knows $\mu_i$ up to the present, private coins that are independent across groups and of all parts, and the public record (the past flow and what the public knew at the start). The public sees only the flow, and what it knows at the start is as in Theorem~\ref{dp:thm:low}. Orders cost $x^2/(2T)$ and each group rents one amount of capacity for all time at the rate $k$, not drawn by lot. If the groups together cover their bills in the long run, with any rules, then the long-run error $V$ satisfies
+\begin{equation}\label{dc:eq:floor}
+ \sum_i\sqrt{2k\,(\Sigma_i/V-2a)^+}\ \le\ \sqrt{\Sigma-2aV} .
+\end{equation}
+For $a=0$ this is $V\ge2k\bigl(\sum_i\sqrt{\Sigma_i/\Sigma}\bigr)^2$, and for equal parts $V\ge2kn$.
+\end{theorem}
+\begin{proof}
+Let $x_i$ be the total order of group $i$ and $T_i$ its capacity. By Cauchy's inequality its trading costs are at least $x_i^2/(2T_i)$. By the proof of Theorem~\ref{dp:thm:low} the mean of $x_i^2$ is at least $2\sz^2$ times the rate at which the record tells about $\mu_i$ to somebody who knows the other parts and coins. Her error about $\mu_i$ is at most $V$, since the public forecast of $\mu $ less the other parts is one estimate. By the condition on the start $W_i$ is still a Brownian motion for somebody who knows the record and $\mathsf W_{-i}$. So the rate is at least $\frac12(\Sigma_i/V-2a)^+$ (Lemma~\ref{app:c:rate}(i) with $U=\mathsf W_{-i}$). The bill of group $i$ is at least $\frac{\sz^2}{2T_i}(\Sigma_i/V-2a)^++kT_i\ge\sz\sqrt{2k(\Sigma_i/V-2a)^+}$. All revenue together is at most $\sz\sqrt{\Sigma-2aV}$ (Lemma~\ref{app:c:rate}(ii); it is the fourth law of Section~2.3 of the text). The lemma applies, because the noise is independent of the parts, the coins and the start together.
+\end{proof}
+
+The number $(\sum_i\sqrt{\Sigma_i/\Sigma})^2$ lies between $1$ and $n$. It counts the parts, and small parts count less.
+
+\emph{The example of the text.} Let $\sqrt{V_0}=30$ per cent, $\sqrt{2k}=1$ per cent and ten equal parts. For $a>0$ and equal parts \eqref{dc:eq:floor} reads $V\ge2kn\,(1-nV/V_0)^+/(1-V/V_0)$, which gives $\sqrt V\ge3.0$ per cent. For $a=0$ it would be $\sqrt{10}=3.2$.
+
+\subsection{What free entry fixes}\label{app:c:entry}
+
+Now let there be a continuum of small traders. We allow signals that overlap. Let $\mu_1,\dots,\mu_n$ be Ornstein--Uhlenbeck processes with the same reversion $a>0$ whose news are Brownian motions with equal variance rates and equal pairwise correlations $\rho\in(-\frac1{n-1},1)$. Let $\mu =\sum_i\mu_i$ have the news $\Sigma$, and $V_0=\Sigma/(2a)$. Traders of kind $i$ know $\mu_i$ and the past flow, and each kind has the capacity $T$. A trader earns $y(\mu -p)-\frac12y^2-k$ per unit of capacity. What matters is one number: let
+\begin{equation}\label{dc:eq:m}
+ \frac1m=\frac{1+(n-1)\rho}n,\qquad \nu=1-\frac1m ,
+\end{equation}
+be the share of the news of $\mu $ that one kind can foretell from her own signal, and the share that she cannot. For independent parts $m=n$, and if all know the same, $m=1$. We call $m$ the \emph{number of pieces}.
+
+The next statement says that entry stops when a trader is ahead of the price by the mean square $2k$, and by no more. It says nothing yet about how far the price is from the whole.
+
+\begin{proposition}[what free entry fixes]\label{dc:prop:entry}
+Let $V_i$ be the error with which kind $i$ knows $\mu $ from her signal and the flow. In every competitive equilibrium in which kind $i$ rents, and more could rent, $V=V_i+2k$. No trade is an equilibrium if and only if $2k\ge V_0/m$. A stationary linear equilibrium (defined below) exists only if $2k<V_0/m$.
+\end{proposition}
+\begin{proof}
+The best order is $y=q_i-p$ with her forecast $q_i$, and it earns $\frac12\E(q_i-p)^2-k=\frac12(V-V_i)-k$, because $p$ is the forecast of $q_i$ from less. Without trade $V-V_i=(1-\nu)V_0$. For $m=1$ the last statement is Theorem~\ref{cl:thm:law}. For $m>1$ use the formulas of Proposition~\ref{dc:prop:solve}, whose proof does not use this one: $V-V_i<(1-\nu)V_0$ says that $\mathsf P[\ln(1+\nu/\psi)]<\ln(1/\nu)+\mathsf P[\ln(1+1/\psi)]$, and $\nu(\nu+\psi)<1+\psi$ since $\nu<1$.
+\end{proof}
+
+The first statement of the proposition holds for every kind of news and every rule. It is Proposition~\ref{cl:prop:costs}(iv).
+
+So if the value is divided into more than $V_0/(2k)$ independent parts, nobody need begin, although a trader who knew the whole value would. If there is trade, $2k$ is the gap between the price and a trader. The error is this gap plus what the trader herself does not know. How large is that?
+
+\begin{definition}
+A \emph{stationary linear equilibrium} is a competitive equilibrium with rent in which the total order of each kind $i$ is $G\mu_i$ plus a linear functional of the public record, where $G$ is a stable causal filter, the same for all kinds, and all processes are stationary.
+\end{definition}
+
+The theorem gives a lower bound for that. Its proof also contains the equation that Section~\ref{app:c:exact} solves.
+
+\begin{theorem}[competition over parts]\label{dc:thm:main}
+In every stationary linear equilibrium with $m>1$, let $v=V_i/(\nu V_0)$ be the share of what a trader cannot foretell from her own signal that she still does not know after seeing the flow. Then
+\begin{equation}\label{dc:eq:main}
+ V\ \ge\ 2k+\bigl((1-v)(m-1)\,2k\bigr)^{2/3}\,V_0^{1/3}.
+\end{equation}
+So along equilibria with $k\to0$ the error is at least of the order $k^{2/3}$, and $V/(2k)\to\infty$.
+\end{theorem}
+\begin{proof}
+\emph{The equation of the equilibrium.} The public functionals in the orders are known to everybody. Without them the flow is $dY=\sum_jG\mu_j\,dt+\sz dZ$, and it tells the same, since the public can subtract them. A trader of kind $i$ knows $\mu_i$. Write $\sum_{j\ne i}\mu_j=(n-1)\rho\,\mu_i+M$. As all parts have the same reversion, $M$ is independent of the process $\mu_i$, and its news has the rate
+$\Sigma'=\nu\Sigma$. Let $H$ be the causal filter that estimates $M$ from $GM\,dt+\sz dZ$. Then
+\[
+ q_i=\bigl(1+(n-1)\rho\bigr)(1-HG)\mu_i+(\text{a functional of }Y) .
+\]
+Each trader has one best order, $q_i-p$. So with $\tilde T=(1+(n-1)\rho)T=nT/m$
+\begin{equation}\label{dc:eq:fix}
+ G=\tilde T(1-HG).
+\end{equation}
+Let $\psi(\omega)=\Sigma'|G(i\omega)|^2/(\sz^2(a^2+\omega^2))$, and let $D$ be the outer function on the right half plane with $|D|^2=1+\psi$ on the axis. By Wiener's formula
+\[
+ H(s)=\frac{c}{\sz^2(s+a)D(s)},\qquad c=\frac{\Sigma'\,G(a)}{2aD(a)},\qquad V_i=\frac{\Sigma'}{2a}-\frac{c^2}{2a\sz^2}.
+\]
+Put $E(s)=(s+a)D(s)$, $g=\tilde Tc/\sz^2$ and $\kappa=\sqrt{\Sigma'}\,\tilde T/\sz$. Then $1-v=g^2/\kappa^2$, and \eqref{dc:eq:fix} reads $G=\tilde TE/(E+g)$. At $s=a$ this gives $g(E(a)+g)=\kappa^2$, so
+\begin{equation}\label{dc:eq:v}
+ v=\frac{E(a)}{E(a)+g},\qquad 0<g\le\kappa .
+\end{equation}
+The other root for $g$ would give $v<0$.
+
+\emph{Teaching has a price in accuracy.} Let $\mathsf P[f]=\frac1\pi\int\frac{a}{a^2+\omega^2}f(\omega)\,d\omega$ be the mean of $f$ with Poisson weights. Then $D(a)^2=\exp\mathsf P[\ln(1+\psi)]$. The function $\sqrt{\Sigma'}\,G(s)/(\sz(s+a))$ has at $s=a$ a square of at most $\exp\mathsf P[\ln\psi]$. As $1-v=c^2/(\Sigma'\sz^2)$ is this square divided by $D(a)^2$,
+\[
+ 1-v\le e^{-\lambda},\qquad\lambda=\mathsf P\bigl[\ln(1+1/\psi)\bigr].
+\]
+The function $f(x)=-\ln(1-e^{-x})$ is convex and decreasing, and $\ln(1+\psi)=f(\ln(1+1/\psi))$. By Jensen's inequality
+\[
+ \ln D(a)^2\ge f(\lambda)\ge f(-\ln(1-v))=-\ln v .
+\]
+So $E(a)=2aD(a)\ge2a/\sqrt v$. The right side of \eqref{dc:eq:v} increases in $E(a)$ and decreases in $g$. Hence $v\ge\frac{2a/\sqrt v}{2a/\sqrt v+\kappa}$, that is
+\begin{equation}\label{dc:eq:kappa}
+ v^{3/2}\ge(1-v)\,\frac{2a}\kappa .
+\end{equation}
+
+\emph{The payers bound the capacity.} A unit of capacity has the revenue $\E y(\mu -p)=V-V_i=2k$. All revenue is at most $\sz\sqrt\Sigma$ (Lemma~\ref{app:c:rate}(ii)). So $2k\,nT\le\sz\sqrt\Sigma$ and $\kappa=\sqrt{\nu\Sigma}\,\frac{nT}{m\sz}\le\frac{\sqrt\nu\,\Sigma}{2km}$. With \eqref{dc:eq:kappa} and $\Sigma=2aV_0$ this is $v\ge\bigl((1-v)\,2km/(\sqrt\nu\,V_0)\bigr)^{2/3}$. Now $V=2k+\nu V_0v$ and $\nu m=m-1$ give \eqref{dc:eq:main}. If $V$ stayed below a multiple of $k$ as $k\to0$, then $v\to0$, and \eqref{dc:eq:main} would be violated.
+\end{proof}
+
+\emph{In plain words.} A trader is paid for the gap between her forecast and the price. The errors of the public about the parts nearly cancel in the sum; if they did not, the traders would long have been paid to remove the rest. A trader who knows one part sees an error there. But she has also watched the flow, and she must conclude that the errors of the other parts lie on the other side. So she trades little on old knowledge of her part. If everybody does so, the flow says little about the parts and even less about old news, and the error about the sum builds up slowly. Cheaper capacity helps, but each new unit makes the others learn more from the flow and trade less.
+
+Two formulas follow that give both errors from the solution of the equation.
+
+\begin{proposition}[formulas for the solution]\label{dc:prop:solve}
+Let the stable filter $G$ satisfy \eqref{dc:eq:fix}. Then
+\[
+ V_i=\nu V_0\bigl(1-e^{-\mathsf P[\ln(1+1/\psi)]}\bigr),\qquad V=V_0\bigl(1-e^{-\mathsf P[\ln(1+\nu/\psi)]}\bigr),
+\]
+and $\psi$ depends on $\kappa/a$ only. Conversely, a solution of \eqref{dc:eq:fix} with a stable $G$ gives a stationary linear equilibrium for $2k=V-V_i$.
+\end{proposition}
+\begin{proof}
+$G(E+g)=\tilde TE$ is outer, so $G$ is outer. Then the bound on the square in the last proof is an equality. The same formula with the news $\Sigma$ in the place of $\Sigma'$, so with $\psi/\nu$ in the place of $\psi$, is the error of the public. Equation \eqref{dc:eq:fix} contains the data only through $\kappa$ and $a$. For the converse the orders $q_i-p$ are best replies by construction, and one trader does not change the flow.
+\end{proof}
+
+\subsection{The exact law}\label{app:c:exact}
+
+The setting is that of Theorem~\ref{dc:thm:main}, with $a>0$ and $m>1$. For $m=1$ everybody knows the value, and the law is $V=2k$ (Theorem~\ref{cl:thm:law}). From the proof of Theorem~\ref{dc:thm:main} we take the following. Put $\kappa=\sqrt{\nu\Sigma}\,nT/(m\sz)$, which measures capacity, and $A=a^2+\omega^2$. An equilibrium is given by an outer function $E$ on the right half plane, real on $(0,\infty)$, with
+\begin{equation}\label{dx:eq:E}
+ |E(i\omega)|^2=A+\kappa^2\Bigl|\frac{E}{E+g}(i\omega)\Bigr|^2,\qquad g>0,\quad g\,(\eta +g)=\kappa^2,\quad \eta =E(a),
+\end{equation}
+where $E/(E+g)$ is stable. The order of kind $i$ is $G\mu_i$ up to a functional of the flow, with $G=\tilde TE/(E+g)$ and $\tilde T=nT/m$, and
+\begin{equation}\label{dx:eq:v}
+ V=2k+\nu V_0v,\qquad v=\frac \eta {\eta +g}.
+\end{equation}
+Conversely every solution of \eqref{dx:eq:E} is an equilibrium for the rent $2k=V-V_i$ (Proposition~\ref{dc:prop:solve}).
+
+\begin{lemma}[rent and capacity]\label{dx:lem:rent}
+In every stationary linear equilibrium
+\[ 2k=\frac{\sqrt\nu\,\Sigma}{m\kappa}\sqrt{1-V/V_0}\ . \]
+\end{lemma}
+\begin{proof}
+The total order $x=T\sum_i(q_i-p)$ has mean zero given the flow. So $dY=x\,dt+\sz dZ$ is the news of the public, and $dp=-ap\,dt+L\,dY$ with $L=\E x(\mu -p)/\sz^2$. The error is stationary: $0=\Sigma-2aV-\sz^2L^2$. So the revenue is $\E x(\mu -p)=\sz\sqrt{\Sigma-2aV}$. It is also $2k\,nT$, since each unit of capacity earns $V-V_i=2k$. Insert $nT=m\kappa\sz/\sqrt{\nu\Sigma}$.
+\end{proof}
+
+The rent is thus tied to the capacity and to the error by one equation. It remains to find $E$.
+
+\emph{That a solution exists} is shown with a class of functions that the equation maps into itself. A \emph{complete Bernstein function} is a function $f$ that is analytic off $(-\infty,0]$, nonnegative on $(0,\infty)$, with $\operatorname{Im}f\ge0$ in the upper half plane. Equivalently
+\[
+ f(s)=c+bs+\int_{(0,\infty)}\frac s{s+x}\,\tau(dx),\qquad b,c\ge0 .
+\]
+These functions form a convex cone, closed under pointwise limits on $(0,\infty)$, which are then locally uniform off $(-\infty,0]$. If $f\neq0$ is in the cone, so are $f/(f+g)$ for $g>0$ and $f(s^\theta)$ for $0<\theta<1$, and $|\arg f(s)|\le|\arg s|$ \citep{schillingsongvondracek2012}. In particular $\operatorname{Re}f\ge0$ on the right half plane.
+
+\begin{lemma}\label{dx:lem:cbf}
+Let $F$ be a complete Bernstein function with $|F|\le1$ on the right half plane. Then the outer function $E$ with $|E(i\omega)|^2=A+\kappa^2|F(i\omega)|^2$ is a complete Bernstein function.
+\end{lemma}
+\begin{proof}
+Replace $F$ by $F(s^\theta)$ with $\theta<1$. This function is bounded, and continuous up to both sides of $(-\infty,0)$. Let $\Phi(s)=a^2-s^2+\kappa^2F(s)F(-s)$. On the axis $E(s)E(-s)=\Phi(s)$, and $E$ is continuous there except perhaps at $0$, since $\Phi$ is smooth and positive there. So $E(s)=\Phi(s)/E(-s)$ continues $E$ across the axis to the plane off $(-\infty,0]$. As $E$ is outer with $|E|\ge\sqrt A$, we have $|E(-s)|\ge|a-s|$ on the left half plane. So the continuation is bounded near $0$ and grows at most linearly. At $s=-x+i0$, $x>0$,
+\[
+ \operatorname{Im}E=\frac{\kappa^2F(x)\operatorname{Im}F(-x+i0)}{E(x)}\ \ge\ 0,
+\]
+and $E$ is real on $(0,\infty)$. A harmonic function in the upper half plane of at most linear growth with nonnegative boundary values is a Poisson integral plus a multiple of $\operatorname{Im}s$. The multiple is $\lim E(s)/s=1$, because $|E|^2/A\to1$ at infinity. So $\operatorname{Im}E\ge0$. Let $\theta\to1$. The moduli on the axis converge for each $\omega\ne0$ and lie between $\sqrt A$ and $\sqrt{A+\kappa^2}$, so $E$ converges, and the cone is closed.
+\end{proof}
+
+\begin{proposition}[an equilibrium for each capacity]\label{dx:prop:exist}
+For every $\kappa>0$ equation \eqref{dx:eq:E} has a solution that is a complete Bernstein function.
+\end{proposition}
+\begin{proof}
+Let $\mathcal K$ be the set of complete Bernstein functions with $s+a\le E(s)\le s+\sqrt{a^2+\kappa^2}$ for $s>0$. It is convex and compact for locally uniform convergence off $(-\infty,0]$. For $E\in\mathcal K$ let $g$ be the positive root of $g(E(a)+g)=\kappa^2$, and let $\Theta(E)$ be the outer function with $|\Theta(E)|^2=A+\kappa^2|E/(E+g)|^2$. As $\operatorname{Re}E\ge0$, $|E/(E+g)|\le1$. By Lemma~\ref{dx:lem:cbf} and the two bounds on the modulus, $\Theta(E)\in\mathcal K$. $\Theta$ is continuous by dominated convergence in the Poisson integral of $\ln|\Theta(E)|$. By the theorem of Schauder and Tychonoff it has a fixed point.
+\end{proof}
+
+\emph{There is only one solution, and it can be written down.} This is the step that gives the constant.
+
+\begin{theorem}[closed form]\label{dx:thm:closed}
+Let $\kappa>0$. There is exactly one $y>1$ with
+\begin{equation}\label{dx:eq:y}
+ \frac{\kappa^2}{a^2}=\frac{(y-1)(y+1)^2}4 ,
+\end{equation}
+and equation \eqref{dx:eq:E} has exactly one solution $E$ with a stable $E/(E+g)$. It has $E(0)=a\sqrt y$,
+\begin{equation}\label{dx:eq:Ng}
+ \eta =\frac{a(3y+1)}{2\sqrt y},\qquad g=\frac{a\sqrt y\,(y-1)}2,\qquad v=\frac{3y+1}{(y+1)^2},
+\end{equation}
+and on the right half plane
+\begin{equation}\label{dx:eq:cubic}
+ s^2=a^2+\frac{E^2(E-\eta )}{E+g} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Existence is Proposition~\ref{dx:prop:exist}. Let $E$ be any solution, $W=E+g$, and
+\[
+ J(s)=E+\frac{a^2-s^2}{E}+\frac{\kappa^2}{W}-g .
+\]
+On the axis \eqref{dx:eq:E} says $|E|^2(1-\kappa^2/|W|^2)=A$. So $A/E=\bar E(1-\kappa^2/|W|^2)$, and
+\[
+ J=E+\bar E+\frac{\kappa^2(\bar W-\bar E)}{|W|^2}-g=2\operatorname{Re}E+\frac{\kappa^2g}{|W|^2}-g
+\]
+is real. Also $|W|>\kappa\ge g$, so $|E/W|\le1+g/|W|<2$, $|E|^2\le A+4\kappa^2$ and $|E|\ge\sqrt A$. Hence $|J|\le C(1+|\omega|)$ on the axis. On the right half plane $E/(s+1)$ and $(s+a)/E$ are bounded, because $E$ is outer. So is $1/W=(E/W)/E$: here $E/W$ is stable, $1/E$ is outer, and $|1/W|<1/\kappa$ on the axis. So $J/(s+1)$ is a bounded analytic function there. By reflection $J$ is entire. It grows at most linearly, so it is $\alpha+\beta s$. It is real on $(0,\infty)$, so $\beta$ is real, and it is real on the axis, so $\beta=0$. It is constant, and its value is $J(a)=\eta +\kappa^2/(\eta +g)-g=\eta $. With $\kappa^2=g(\eta +g)$ the equation $J=\eta $ is \eqref{dx:eq:cubic}.
+
+It remains to find $\eta $. As $E$ is outer, $E(s)\ge s+a$ for $s>0$. Equation \eqref{dx:eq:cubic} is a cubic equation for $E$ whose coefficients are polynomials in $s^2$. $E$ is bounded and continuous near $0$, on the axis too, and its limit points at $0$ are roots of the cubic there. So it has a limit $e_0\ge a$ at $s=0$. Suppose that $e_0$ is a simple root there. Then near $0$ $E$ is an analytic function of $s^2$, and it is real on the axis. Then $J=\eta $ and the reality of $E$ give $2E+\kappa^2g/W^2-g=\eta $, so $E$ would be constant, against \eqref{dx:eq:cubic}. So $e_0$ is a multiple root of $E^3-\eta E^2+a^2E+a^2g$. The derivative vanishes, $\eta =(3e_0^2+a^2)/(2e_0)$, and then $g=e_0(e_0^2-a^2)/(2a^2)$. With $y=e_0^2/a^2$ this is \eqref{dx:eq:Ng}, $y>1$ since $g>0$, $\eta +g=a(y+1)^2/(2\sqrt y)$, and $\kappa^2=g(\eta +g)$ is \eqref{dx:eq:y}. The right side of \eqref{dx:eq:y} increases from $0$ to $\infty$, so $\kappa$ fixes $y$, $\eta $ and $g$. Finally \eqref{dx:eq:cubic} reads
+\[
+ s^2=\frac{(E-e_0)^2(E+\varsigma)}{E+g},\qquad\varsigma=\frac{a(y-1)}{2\sqrt y}<g .
+\]
+For $s>a$ it has only one root $E>0$, because for $0<E<\eta $ the right side is less than $a^2$ by \eqref{dx:eq:cubic}, and it increases for $E>e_0$, where $e_0<\eta $. So $E$ is fixed.
+\end{proof}
+
+Put together, this is the law of Section~4.1.
+
+\begin{theorem}[the law for knowledge in parts]\label{dx:cor:exact}
+Let $m>1$. For every rent with $0<2k<V_0/m$ there is exactly one stationary linear equilibrium in which all kinds have the same capacity. With $y$ from \eqref{dx:eq:y}, $v=(3y+1)/(y+1)^2$ and $\gamma=\sqrt\nu\,a/(m\kappa)$,
+\[
+ V=V_0\Bigl[1-\Bigl(\sqrt{\gamma^2+1-\nu v}-\gamma\Bigr)^2\Bigr],\qquad 2k=V-\nu V_0v .
+\]
+As $k/V_0\to0$ with $m$ fixed,
+\[
+ V\sim C_*\bigl((m-1)2k\bigr)^{2/3}V_0^{1/3},\qquad C_*=\frac3{2^{4/3}}=1.19055\ldots,\qquad\text{that is}\quad V^3\sim\tfrac{27}4\,(m-1)^2k^2\,V_0 .
+\]
+\end{theorem}
+\begin{proof}
+Let $z=2k/V_0$. By \eqref{dx:eq:v} $1-V/V_0=1-\nu v-z$, and Lemma~\ref{dx:lem:rent} is $z=2\gamma\sqrt{1-V/V_0}$. This is a quadratic equation for $\sqrt{1-V/V_0}$, with the positive root stated. For uniqueness square the lemma and use $1-v=g^2/\kappa^2=\kappa^2/(\eta +g)^2$ and $1-\nu=\frac1m$:
+\[
+ \frac{m^2z^2}{4\nu a^2}-\frac1{\kappa^2}\Bigl(\frac1m-z\Bigr)=\frac\nu{(\eta +g)^2} .
+\]
+Here $z<\frac1m$ (Proposition~\ref{dc:prop:entry}). The left side increases strictly in $z$ and in $\kappa$. The right side decreases in $\kappa$, since $(y+1)^2/\sqrt y$ increases for $y>1$. So $z$ falls strictly as $\kappa$ rises, and each rent belongs to at most one $\kappa$. All rents occur: $z$ is continuous in $\kappa$ by the formulas, it tends to $1-\nu=\frac1m$ as $\kappa\to0$, where $v\to1$ and $\gamma\to\infty$, and to $0$ as $\kappa\to\infty$, where $v\to0$ and $\gamma\to0$. For the limit, $\kappa^2/a^2\sim y^3/4$ and $v\sim3/y\sim3\,(2\kappa/a)^{-2/3}$. Insert $\kappa/a\sim2\sqrt\nu/(mz)$: $\nu v\sim3\,\nu\,(mz/(4\sqrt\nu))^{2/3}=3\cdot2^{-4/3}((m-1)z)^{2/3}$, and $z$ is smaller.
+\end{proof}
+
+So $C_*=1.19$ is a proved constant and not a computed one. In the example of the text ($\sqrt{V_0}=30$ and $\sqrt{2k}=1$ per cent) the exact error is $3.5$ per cent for two parts and $7.1$ for ten, and the leading term gives $3.4$ and $7.1$.
+
+\emph{How traders behave.} The solution also shows the restraint described above.
+
+\begin{proposition}[old news is played down]\label{dx:cor:shape}
+Up to a functional of the flow the order of kind $i$ is
+\[
+ \tilde T\Bigl(\mu_i(t)-\int_0^\infty h(u)\,\mu_i(t-u)\,du\Bigr),\qquad h\ge0\ \text{completely monotone},\quad \int_0^\infty h=\frac g{E(0)+g}<1 .
+\]
+\end{proposition}
+\begin{proof}
+$E/(E+g)$ is a complete Bernstein function with limit $1$ at infinity. So it is $1-\int\frac x{s+x}\tau(dx)$, and $h(u)=\int xe^{-xu}\tau(dx)$. Its value at $s=0$ is $1-\int h$.
+\end{proof}
+
+A trader reacts at once to news of her part and then withdraws, slowly and without turning back. That traders cut back on old signals, because given the prices these offset each other, was found numerically by \citet{bernhardtseilertaub2010}, of which we have read a version of 2008. What is added here is the exact form.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccc@{}}\toprule
+$2k/V_0$ & $0.1$ & $0.02$ & $0.002$ & $2\cdot10^{-4}$ & $2\cdot10^{-5}$ \\ \midrule
+$m=1$ (all know the value) & 1 & 1 & 1 & 1 & 1 \\
+$m=2$ & 3.26 & 5.2 & 10.4 & 21.3 & 44.8 \\
+$m=3$ & 4.59 & 7.67 & 15.9 & 33.2 & 70.6 \\
+$m=5$ & 6.61 & 11.6 & 24.6 & 52.2 & 111 \\
+$m=10$ & no trade & 18.9 & 41.4 & 88.8 & 191 \\
+$m=100$ & no trade & no trade & 193 & 432 & 938 \\ \bottomrule
+\end{tabular}
+\caption{The error in units of $2k$ under open competition, from Theorem~\ref{dx:cor:exact}. The guess `$2k$ for each part' would be the number $m$ in every column.}\label{dc:tab}
+\end{table}
+
+\subsection{What is known, and what is open}
+
+That traders with different signals must forecast the forecasts of others goes back to \citet{townsend1983}, and for strategic traders with one fixed value it is studied by \citet{fosterviswanathan1996} and \citet{backcaowillard2000}. That traders who each know part of a value can be in a stationary linear equilibrium is known in discrete time without costs \citep{bernhardtseilertaub2010}. These works study finitely many traders who move the price. In \citet{goldsteinyang2015}, a model of one period, different traders know different fundamentals of one asset, and there diversity makes prices more informative, because trade on one part lowers the risk of trading on the other. Our traders do not mind risk, so this channel is absent. In \citet{grossmanstiglitz1980} the informed all know the same. The power two thirds can be derived from a theorem of \citet{khorramithereze2026} for a single round of trade, as the text says. The formulas of Proposition~\ref{dc:prop:solve} are of the type of \citet{yovitsjackson1955}. Of \citet{townsend1983}, \citet{goldsteinyang2015}, \citet{fosterviswanathan1996} and \citet{backcaowillard2000} we have not read the texts.
+
+\emph{The closed form.} For traders who each lack a part that others know, \citet{makarovrytchkov2012} prove in a related model that no finite number of state variables is enough, and they solve it numerically. That agrees with ours. $E$ is an algebraic function of $s$ of degree three, and not a rational one. To see this, put $w=s/(E-e_0)$. The last form of the cubic in the proof of Theorem~\ref{dx:thm:closed} says $w^2=(E+\varsigma)/(E+g)$, so
+\[
+ E=\frac{gw^2-\varsigma}{1-w^2},\qquad s=w\,\frac{(g+e_0)w^2-(\varsigma+e_0)}{1-w^2} .
+\]
+As $\varsigma<g$, the numerator of $s$ does not vanish at $w=\pm1$, so $s$ is a rational function of $w$ of degree three. The field $\mathbb C(s,E)$ is $\mathbb C(w)$, and it has degree three over $\mathbb C(s)$. So $E$ is not rational, and neither is the filter $G=\tilde TE/(E+g)$ that turns what a trader knows into her order. A linear system with constant coefficients and finitely many state variables has a rational filter. So no such system produces these orders. (This short proof was added last. So far one reader has tested its two formulas numerically, and nobody has checked it beyond that.)
+
+A two-thirds power of the cost of information under free entry is known in other settings \citep{kyleobizhaeva2019,khorramithereze2026}. A two-thirds power of a trading cost also governs how fast the private signals of competing traders about a \emph{fixed} value reach a market through its past prices. The public variance there falls like the inverse of the third root of time \citep[Proposition~5.1]{vives1993}. We have read the model and the results of this article; the book \citep{vives2008} we know from the author's lecture notes of 2009. That case differs from ours in four ways. Each trader has one noisy signal of the whole value and not one part of it. The cost is a charge on trades and not a rent. The law is about the speed of learning and not about an error that stays. And that slow rate disappears when competitive market makers set the price, while ours holds with such a price, because of the parts. The reason behind both is alike: the better the public knows, the less a trader acts on what she knows. Closed forms in frequency-domain models with higher-order beliefs are known \citep{kasawalkerwhiteman2014}. We are not aware of an explicit solution of a stationary model in which competing traders each know a part of the value and pay for capacity, or of the constant $3/2^{4/3}$ in such a law. Our search was short and by topic. In the theory of channels with feedback, several senders are designed to serve one receiver, and the capacity of the best linear codes is known \citep{ardestanizadehwiggerkimjavidi2012}. We searched that literature briefly and found no law of this kind for senders who each act for themselves.
+
+\emph{Open.} Equilibria that are not linear, or in which the kinds have different capacities. Parts of different size or with different rates of reversion, and other news. Finitely many strategic traders. A choice of which part to learn. Whether traders would gain by selling their knowledge to each other: the distance between $2k$ and the law says that the gain in accuracy from pooling is large when capacity is cheap.

@@ -1,0 +1,59 @@
+
+\subsection{When people lean on the mistake to different degrees}\label{cr:sec:unequal}
+
+\emph{The idea.} Part (d) took everybody to lean on the shared mistake alike. Then every reading holds the truth and the mistake in one fixed mixture, and nothing that is computed from the readings can take the two apart. Let people now lean on it to different degrees, and let each know their own. The mixture then differs from person to person, and a price can settle at a point where the mistake has dropped out. If all lean the same way and the noise is small, those who lean on the mistake most trade \emph{against} their own reading. Suppose the mistake is hope. If my reading says `high', I lean strongly on hope, and the price is not high, then my reading tells me mostly that hope is about. No single person needs to know better, though all their readings together hold the truth.
+
+\emph{This does not contradict Proposition~\ref{cr:prop:learn}(c).} There everybody sees their own reading and an average in which every reading counts by the money of its owner, whatever the owner makes of it, and in that average the mistake keeps its full weight. Here they see their own reading and a price. In a price a reading counts by as much as its owner uses it. If all lean the same way, people who lean on the mistake most give their own reading a small or even a negative weight, and in the average that results the mistake drops out as the noise becomes small.
+
+\emph{An example.} Half of the money leans on the mistake with the exposure 0.5 and half with 1.5. Let $\sigma_0^2=1$, $\sigma_f^2=0.5$, $\sigma_u^2=0.7$ and $A=1$, with a crowd without end. When the standard deviation $\sz$ of the noisy supply falls from $10^{-2}$ to $10^{-4}$ and $10^{-6}$, the typical error of the price falls from 0.34 to 0.08 and 0.02 of the typical size of the unknown, $\sigma_0$. (The mean squares are $0.114$, $0.0059$ and $0.00028$.) If all had the exposure 1, it would stay at 0.58 or more. With the exposures $0.95$ and $1.05$ it is 0.59, 0.33 and 0.08 (mean squares $0.35$, $0.108$ and $0.0061$): the same in the end, but much later \numbers. These are very quiet markets. The noise is a hundredth, a ten thousandth and a millionth of what the money would trade on an error of the size $\sigma_0$, and at a hundredth the error is still more than half of the 0.58 that equal exposures would leave.
+
+\emph{What is assumed.} These assumptions are strong, and the result needs them.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Each person knows how much they themselves lean on the mistake, and how these degrees are spread over the money. They need not know who leans how much. This is what we call \emph{known differences}. They also know how large the shared mistakes, the private parts and the noise typically are, and how much money bears risk.
+\item All who trade on a reading learn from the price, and draw the right conclusion from it. No money trades without learning.
+\item The crowd is without end, so that private parts average out among people of every kind.
+\item The noise in supply is small. The error vanishes only in the limit of no noise.
+\item Readings cost nothing. As the noise falls, a person's own reading adds less and less to what the price tells, and nobody would pay a fixed cost for it.
+\end{itemize}
+
+In symbols, the setting is that of Proposition~\ref{cr:prop:learn}(d) without informed correctors, $R=0$, and with one or more shared mistakes. The best public estimate is $\pub\sim N(m_0,\sigma_0^2)$ and the shared mistakes are $f\sim N(0,\Sigma_f)$ in $\mathbb R^J$, with $\Sigma_f$ positive definite. A person with the exposures $\beta\in\mathbb R^J$ reads $X=\pub+\beta'f+u$ with $u\sim N(0,\sigma_u^2)$. All these are independent, and $\sigma_0^2,\sigma_u^2>0$. Exposures are distributed over the money by a law with bounded support, and $\Eb$ is the mean under this law. People with the willingness $A>0$ demand $\E[\pub\mid X,p]-p$ per unit of it, and people with $R_B\ge0$ see the price alone and demand $\E[\pub\mid p]-p$. The supply is $z\sim N(0,\sz^2)$, independent of the rest, $\sz>0$. An equilibrium is a clearing price that is a linear function of $(\pub,f,z)$, with a constant. Without loss of generality no direction of $f$ is unused: there is no $a\ne0$ with $a'\beta=0$ for almost all the money.
+
+The condition on the spread is
+\begin{equation}\label{cr:eq:C}
+ \text{there is no }a\in\mathbb R^J\text{ with }a'\beta=1\text{ for almost all the money.}
+\end{equation}
+For one shared mistake it says that the exposures are not all equal. It holds whenever some money, however little, is free of the shared mistakes ($\beta=0$) and its owners know that they are. Put
+\[
+ \kappa_\beta=\min_{a\in\mathbb R^J}\Eb\Bigl[\frac{(1-a'\beta)^2}{1+\beta'\Sigma_f\beta/\sigma_u^2}\Bigr],
+\]
+which is positive if and only if~\eqref{cr:eq:C} holds.
+
+\begin{theorem}[a crowd that unlearns its mistake]\label{cr:thm:unlearn}
+\begin{enumerate}[label=(\alph*),nosep]
+\item If~\eqref{cr:eq:C} holds, there is an equilibrium for every $\sz>0$, and exactly one for all small enough $\sz$. As $\sz\to0$, in every equilibrium
+\[
+ \E(p-\pub)^2\ \sim\ \Bigl(\frac{\sigma_u^2\,\sz}{A\,\kappa_\beta}\Bigr)^{2/3}\ \to\ 0 .
+\]
+\item If~\eqref{cr:eq:C} fails, with $a'\beta=1$ for almost all the money, then for every price that is a function of the readings and of variables independent of $\pub$, $f$ and the private parts,
+\[
+ \E(p-\pub)^2\ \ge\ \frac1{\sigma_0^{-2}+a'\Sigma_f^{-1}a}\ >0 .
+\]
+\end{enumerate}
+\end{theorem}
+So the error vanishes with the noise if and only if~\eqref{cr:eq:C} holds. It vanishes slowly, like the third root of the variance of the noise. For one shared mistake and equal exposures $\bar\beta$ the floor in (b) is $\Phi_0$ of Proposition~\ref{cr:prop:learn}.
+\begin{proof}
+(a) is proved in Appendix~\ref{cr:app:unequal}, with an exact formula for the error at a given noise. (b) Moving $(\pub,f)$ to $(\pub+y,\,f-ya)$ changes no $\pub+\beta'f$. So the readings are functions of $f+a\pub$ and of the private parts. Given $f+a\pub$, $\pub$ has the precision $\sigma_0^{-2}+a'\Sigma_f^{-1}a$, and no function of $f+a\pub$ and of variables independent of $(\pub,f)$ comes nearer to $\pub$ in mean square than its conditional variance.
+\end{proof}
+The proof was derived again by a second reader. No part of it has been checked by machine.
+
+\emph{What each assumption does} (proofs in Appendix~\ref{cr:app:unequal}).
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Nearly equal exposures.} Any spread will do in the limit, but $\kappa_\beta$ is about proportional to the variance of the exposures. Until the noise is small against that spread, the price behaves as if all leaned alike.
+\item \emph{People who do not know their own exposure.} If all weigh their reading alike, for instance because each believes to be like the average, the floor is back, with the mean exposure. Rough knowledge can be enough: if each has a guess that is right on average among all who guess the same, if the guesses differ, and if all use the rule of the theorem for the spread of the guesses, the mistake is shed as before. If all misjudge their exposure by the same $c$, the error $c'\Sigma_fc$ stays. And if people are wrong about how the exposures are spread over the money, an error stays too, and it can be larger than with no learning at all \numbers. What the best forecasts can do without such knowledge we do not know \open.
+\item \emph{Money that does not learn.} If the mean exposure is not zero, any amount of it keeps the error from vanishing. In the example a tenth as much money leaves a typical error of 0.19 (mean square $0.035$), however small the noise is \numbers.
+\item \emph{A finite crowd.} For a small fixed noise a large enough crowd comes near the limit. How large it must be we have not bounded \open. With $\sz=10^{-4}$ the error in the example is $0.0093$ for 1,000 people and $0.0063$ for 10,000, against $0.0059$ in the limit \numbers.
+\end{itemize}
+
+\emph{What was known.} The setting is that of the works named above; \citet{grundymcnichols1989} have the shared error in the readings. The main statement of the theorem, that the error vanishes if exposures differ and stays if they do not, is known in substance. That a large market's price can combine signals with arbitrary correlation across groups, so that a shared error cancels whenever some combination of the groups' information removes it, follows from the aggregation theorem of \citet[Theorem~2]{lambertostrovskypanov2018} for strategic traders. In their market the noise stays and the number of traders grows. For competitive traders in finitely many information groups, \citet[Proposition~6]{lou2019} show that as noise trade vanishes the price tends to the best forecast from all the group signals. They assume that these signals together cannot reveal the value, so their theorem covers the case in which~\eqref{cr:eq:C} fails, where it shows that the floor of (b) is reached, and not the case in which it holds. That the theorem of Lambert, Ostrovsky and Panov gives condition~\eqref{cr:eq:C} for a shared mistake is our reading of it. In a search that was not exhaustive we did not find in print the rate and its constant, the exact error at a given noise (Proposition~\ref{cr:prop:unlearnexact}), that there is only one equilibrium when the noise is small, the case of a continuum of exposures, and the two cases in which the crowd fails: owners who do not know their exposure, and money that does not learn. Nor did we find, for competitive traders, that the error vanishes under~\eqref{cr:eq:C}.
+
+\emph{What it means.} A crowd \emph{can} rid its price of a shared mistake without anybody who knows better. So `a crowd cannot correct itself' is true of number alone and false as a general statement. \emph{Number does not correct. Known differences can.} The crowd in the theorem does not succeed because it is large, although it must be large. It succeeds because its members differ, know how they differ, and listen, and because together they hold what none of them holds alone. Money whose owners do not listen brings an error back that no quiet in the market removes, unless their leanings cancel. Whether people know how much they lean on a mistake that they share is a question for measurement \open. A person who knew it exactly would have come a long way towards not making it.

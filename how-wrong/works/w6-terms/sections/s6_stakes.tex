@@ -1,0 +1,129 @@
+\section{Stakes as small as one likes}\label{tt:sec:stakes}
+The theorem and the proposition of this section have been read by a second AI reader. The computation at its end has been repeated with a second program.
+
+\Idea
+Correctors do not like risk. Whoever has bought a thing for less than its value can still lose if later news is bad. So one would think that a gap must pay for the risk as well as for the rent, and that a price about which much is still to be learned is left more wrong. That is so if few people carry the risk. But let anybody come who wants to, and let each bet as little as she likes. A very small bet is judged by what it brings on average, because its risk falls with the square of the stake and its gain only with the stake. So as long as the average pays, somebody comes. The error stops where it would stop if nobody minded risk.
+
+This is the old argument for sharing risk. What is to be seen is that it holds here for all news and any rules, and where it ends.
+
+\Example
+Everything happens in one round, and the numbers are invented. The rent of a unit of capacity is $k=0.02$, so without fear of risk the error is $2k=0.04$. Let $g$ be a person's risk aversion times her stake.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+$g$ & very small & 1 & 10 & 50\\\midrule
+error at which nobody more comes & 0.0400 & 0.0408 & 0.0492 & 0.1278\\\bottomrule
+\end{tabular}
+\end{center}
+Someone who must bet fifty times as much as a person with $g=1$ asks for more than three times the error. If she may cut her bet into fifty parts and fifty people take one each, they are content with $0.0408$. The amount of news is in none of these numbers.
+
+\Statement
+\emph{What is added to the market of Section~\ref{tt:sec:market}.} Time runs from $0$ to $H$. The error is $V=\frac1H\int_0^H\E e^2dt$ with $e=\mu-p$, and $V_0=\frac1H\int_0^H\operatorname{Var}\mu_t\,dt$ is its size if nobody corrects. The value is a martingale for what the traders know and independent of the noise $Z$, and $\E\exp(c\sup|\mu|)<\infty$ for some $c>0$. Person $i$ rents the capacity $T_i$, her \emph{stake}, in one amount for the whole time at the rent $kT_i$ per unit of time. Others do not see it. With the order $T_iy$ she gains $T_i\mathcal G$, where
+\[
+ \mathcal G=\int_0^H\Bigl(ye-\frac{y^2}2-k\Bigr)dt+\int_0^Hn\,d\mu,\qquad n_t=\int_0^ty\,ds,\qquad\E\int_0^Hy^2dt<\infty .
+\]
+The last integral is the risk: she holds what she has bought, and it counts at its value $\mu_H$ at the end. (If each purchase is settled at the value of its date, the last integral is absent, and $\mu$ need not be a martingale.) She has the constant risk aversion $g_i>0$ and values an uncertain gain at the sure sum
+\[
+ -\frac1{g_i}\ln\E e^{-g_iT_i\mathcal G} .
+\]
+She rents only if this is at least zero, which is what she has if she stays away. Her other wealth is independent of this market.
+
+\begin{theorem}[small stakes]\label{re:thm:law}
+Take any equilibrium, with any number of correctors, any risk aversions and stakes, any strategies and any price rule. The strategies of the others are functions of what they know and of the path of the flow.
+\begin{enumerate}[label=(\roman*)]
+\item If somebody rents, then $V\ge2k$. If somebody with a positive stake has a gain that is not a constant, then $V>2k$.
+\item If one person who knows $\mu$ is idle and could rent any positive amount, however small, then $V\le2k$. Her risk aversion does not matter.
+\item Let $2k<V_0$, and let there always be such a person. Then $V=2k$, and nobody with a positive stake has an uncertain gain. The equilibrium of a continuum of traders without fear of risk (\Door, Theorem~B.2(ii)) is also one for every distribution of risk aversion.
+\end{enumerate}
+\end{theorem}
+The sure sum above is that of an exponential utility. This utility is smooth, and (ii) needs that: for a small stake the fear of risk then counts with the square of the stake, and the gain with the stake itself. For people who mind even the smallest risk in proportion to its size the proof of (ii) fails, since they may refuse a small favourable bet.
+
+What is held fixed as people come is the rent of a unit, the risk aversion of each person and the length $H$ of the market. The stake shrinks while the length stays as it is. The theorem does not say how small a stake must be, and in a longer market it may have to be much smaller. Their number has no bound, and so the group as a whole can bear any risk. If stakes cannot be made small, the answer changes. Now let all persons have the same $g$, risk aversion times stake, let $\mu$ be normal with $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, $a>0$, and let nobody move the price.
+
+\begin{proposition}[stakes of a given size, nothing held]\label{re:prop:settled}
+\begin{enumerate}[label=(\roman*)]
+\item \emph{One round.} All see the gap after they have rented, and $\mu$ is normal. Free entry gives
+\[
+ V=\frac{e^{2gk}-1}g ,
+\]
+if this is below $V_0$. The amount of news does not enter, for any stake.
+\item \emph{Each purchase is settled at the value of its date.} In the stationary market with a linear price rule, free entry gives
+\[
+ V=2k+\frac{2gk^2}\beta,\qquad\beta=\frac\Sigma V-a ,
+\]
+where $\beta$ is the rate at which a gap closes. If $2k+2gk^2/a<V_0=\Sigma/(2a)$, there is exactly one such $V$ in $(2k,V_0)$. As $k\to0$ with the rest fixed,
+\[
+ V=2k+\frac{4gk^3}\Sigma\,(1+o(1)) .
+\]
+So the news enters only at the third order in the rent.
+\end{enumerate}
+\end{proposition}
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{re:thm:law}]
+(i) By Jensen's inequality the sure sum is at most $T_i\E\mathcal G$, and less if $\mathcal G$ is not a constant and $T_i>0$. As $\mu$ is a martingale for the traders, $\E\int n\,d\mu=\int\E[y_t(\mu_H-\mu_t)]\,dt=0$. And $ye-\frac12y^2\le\frac12e^2$. So $\E\mathcal G\le H(\frac12V-k)$, where $V$ is the error that she herself meets. A person with a positive stake does not accept less than $0$, so $\E\mathcal G\ge0$. Somebody whose stake is negligible, as in a continuum, values a unit of it at the mean $\E\mathcal G$, and the same follows.
+
+(ii) Suppose $V>2k$. Let her rent $T$ and order $Ty$ with $y=e1_{\{|e|\le M\}}$. Without the effect of her order on the flow,
+\[
+ \E\mathcal G=\int_0^H\tfrac12\E\bigl[e^21_{\{|e|\le M\}}\bigr]dt-kH ,
+\]
+which is positive for large $M$, and we fix such an $M$. Prices and the orders of the others are given functions of the news, of private draws and of the path of the flow. Her order adds the drift $Ty/\sz$ to $Q/\sz$, at most $TM/\sz$. By Girsanov's theorem and Pinsker's inequality it changes the law of news, draws and flow by at most $TM\sqrt H/\sz$ in $L^1$, and the density of the new law is bounded in every $L^r$, uniformly for $T\le1$. Since $\int_0^Hn\,d\mu=n_H\mu_H-\int_0^H\mu y\,dt$, we have $|\mathcal G|\le C(1+\sup|\mu|)$ with a constant $C$ that depends on $M$, $H$ and $k$ only. So for small $T$ the variables $\mathcal G^2e^{gT|\mathcal G|}$ have bounded means under her laws, and with $\E_T$ for the mean under her law,
+\[
+ -\frac1{gT}\ln\E_Te^{-gT\mathcal G}=\E_T\mathcal G+O(T)\ \longrightarrow\ \E\mathcal G>0\qquad(T\to0) .
+\]
+So she gains by renting a small amount, and this is no equilibrium.
+
+(iii) If nobody rents, the flow says nothing about the value, so $V\ge V_0>2k$ under any price rule, against (ii). So somebody rents, and $V=2k$ by (i) and (ii). By the second claim of (i) nobody with a positive stake has an uncertain gain. (We do not show that nobody has a positive stake. Such a person would have to end with exactly nothing, whatever the news.) In the continuum each person's stake is negligible, so she values it at its mean, which is $\frac12V-k-\frac1{2H}\int_0^H\E(y-e)^2dt$ per unit of capacity and time, whatever her risk aversion. So the best orders and the condition of entry are those of a trader who does not mind risk.
+\end{proof}
+\begin{proof}[Proof of Proposition~\ref{re:prop:settled}]
+Nobody moves the gap, and at each date the gain $ye-\frac12y^2$ is known to her when she orders. So each orders $y=e$ and gains $\frac12e^2-k$ per unit of capacity. (i) Here $e$ is normal with the variance $V$, and the sure sum per unit of capacity is $\frac1{2g}\ln(1+gV)-k$. Set it equal to zero.
+
+(ii) Let $G_p$ be the volatility of the price. The filter gives $G_p^2=\Sigma-2aV$, and $e$ is an Ornstein--Uhlenbeck process whose news and price terms have the variance $\Sigma+G_p^2$ per unit of time. A stationary process with the variance $V$ has the rate $\beta=(\Sigma+G_p^2)/(2V)=\frac\Sigma V-a$. By the formula of Cameron and Martin the sure sum of $\int\frac12e^2dt$ is
+\[
+ \frac1{2g}\Bigl(\sqrt{\beta^2+2\beta Vg}-\beta\Bigr)
+\]
+per unit of time in the long run. Set this equal to $k$ and take the square: $2\beta Vg=4gk\beta+4g^2k^2$. The function $2k+\frac{2gk^2V}{\Sigma-aV}-V$ is convex on $(0,V_0]$ and positive at $2k$. At $V_0$, where $\beta=a$, it is $2k+2gk^2/a-V_0<0$. So it has exactly one zero in between. For small $k$ this zero is near $2k$, so $\beta\sim\Sigma/(2k)$.
+\end{proof}
+
+\subsection*{What was computed and not proved: stakes of a given size, and purchases that are held}
+Now let the correctors hold what they buy, in a long market with a value that returns to its mean, and let the holder be paid $a\mu$ per unit of time. The equilibrium in linear orders of traders who do not move the price was found by iteration, with an exact filter and the exact equation for the risk. That there is no other was not checked. A second reader found the same steady state with a separate program \numbers. With the rent $k=0.02$, $a=1$ and $\sz=1$, the table shows how many times larger than $2k$ the error is in a market so long that it has become stationary.
+\begin{center}\small
+\begin{tabular}{@{}lcccc@{}}\toprule
+risk aversion times stake & $V_0=0.25$ & $0.5$ & $1$ & $2$\\\midrule
+$g=1$ & 3.13 & 5.11 & 9.09 & 17.05\\
+$g=0.1$ & 1.77 & 2.50 & 3.96 & 6.89\\
+$g=0.01$ & 1.25 & 1.50 & 1.99 & 2.96\\
+$g=0.001$ & 1.08 & 1.16 & 1.32 & 1.63\\\bottomrule
+\end{tabular}
+\end{center}
+In every row the part beyond $2k$ grows along a straight line in $V_0$. A derivation at leading order, not a proof, gives for small $gk/a$ and small $k/V_0$
+\[
+ V\approx2k+\Sigma\sqrt{\frac{2gk}{a^3}},\qquad\text{that is}\qquad\frac V{2k}\approx1+V_0\sqrt{\frac{2g}{ka}} .
+\]
+It agrees with the table to within $1.3$ per cent for $g\le0.01$ and is up to $23$ per cent too large at $g=1$. So a small stake does not make the news drop out by itself. The news adds less than a tenth to $2k$ only if $g$ is below about $ka/(200V_0^2)$, which is $0.0001$ for the numbers of the table and $V_0=1$. And for a given stake $V/(2k)$ grows without bound as the rent falls, if the formula goes on to hold: at $g=1$ and $\Sigma=1$ it was $6.1$ at $k=0.0135$, $10.5$ at $k=0.0045$ and $35$ at $k=0.0004$.
+
+The length of the market matters as much as the stake. What the correctors hold settles at the rate $\sqrt{2gka}$ and the error at about twice this rate, so slowly for small stakes that the last row needs a length of about $1000$. In a market of length $20$ the errors for $g=0.01$ and $g=0.001$ are still within about $2$ per cent of $2k$. This does not contradict Theorem~\ref{re:thm:law}, in which the length is fixed and stakes may be as small as one likes.
+
+The reason why the news comes back is what the correctors hold. Together they have the other side of the noise. The part of it that the public has not recognised they cannot sell without telling what they know. So they carry it, and they want to be paid for it. One round cannot show this, nor can a market in which every trade is settled at its date. That is why the proposition is so mild.
+
+\emph{How the formula is derived.} The first step is exact for steady linear outcomes of the kind that was computed, and the other two hold at leading order when $gk/a$ and $k/V_0$ are small. Let $\cT$ be the capacity of all together, and let $D$ be the part of their joint position that the public does not see. In the steady state all of the position is hidden, and the joint order is $\alpha e-\theta D$ with $\alpha,\theta>0$: they buy when the price is low, and sell a little because of what they hold.
+\begin{enumerate}[label=\arabic*.,nosep]
+\item \emph{The filter.} Let $G_p$ be the volatility of the price, so $G_p^2=\Sigma-2aV$, and $\sz G_p=\E[e(\alpha e-\theta D)]$. That $\E D^2$ is constant leaves two possible values for the number of units by which one unit of flow changes the public's estimate of the position: $0$ and $2$. The value $2$ would need $\alpha\E eD-\theta\E D^2=2\sz^2$ and $a\,\E eD=-\sz G_p$. If $G_p\ge0$, the left side of the first is not positive. If $G_p<0$, then $\alpha V<\theta\E eD$ and $\theta\E D^2<\alpha\E eD$, so $V\,\E D^2<(\E eD)^2$, which is impossible. So the value is $0$, which means that $\E[D(\alpha e-\theta D)]=0$, and then $\E eD$ is constant only if $a\,\E eD=\sz G_p$. Together,
+\[
+ V=\frac{\sz G_p}\alpha\Bigl(1+\frac\theta a\Bigr) .
+\]
+\item \emph{The rent.} Count risk by the variance, which is enough for small $gk/a$. A trader who scales all her orders by one factor changes the mean of order times gap in proportion, and her costs of trading and of risk with the square. At the best factor these costs take half. So the rent is half the mean of order times gap per unit of capacity, $k\approx\sz G_p/(2\cT)$. For small $gk/a$ we have $\alpha\approx\cT$. In the formula of step 1 $G_p$ then drops out, and $V\approx2k(1+\theta/a)$.
+\item \emph{The risk.} The gap follows the hidden position: apart from quick movements $e\approx\theta D/\alpha$. Then the joint order is only $-\frac{a\sz}{G_p}e$, and $D$ and this lasting part of the gap die at the slow rate $r=\frac{a\sz\theta}{\alpha G_p}\approx\frac{2ka\theta}\Sigma$. Each holds $D/\cT$ per unit of capacity. To hold a little more for a short time must bring as much as its risk costs, so the lasting gap has to shrink at the rate $r\,\frac{\theta D}\alpha=g\Sigma\frac D\cT$. (The holder bears the risk of the price, $G_p^2$, and here as in $r$ we have put $G_p^2\approx\Sigma$, which needs an error small against $V_0$.) With $\alpha\approx\cT$ this is $r\theta=g\Sigma$. Hence $\theta^2\approx\frac{g\Sigma^2}{2ka}$ and $r\approx\sqrt{2gka}$, and the formula follows from step 2.
+\end{enumerate}
+We have no bound for what is left out, and so this is no proof. In four computed cases the relations of step 1 and the rent in step 2, with $G_p$ kept, held to within 1.5 per cent. Step 3 is the roughest: its $\theta$ was too large by 6 to 9 per cent at $g=0.01$, by 17 at $g=0.1$ and by 49 at $g=1$. In $V$ a part of this cancels. A second reader solved the steady state directly and found that the errors vanish when $gk/a$ and $k/V_0$ both become small \numbers.
+
+\Credit
+That a risk which is shared by very many weighs nothing for each of them is old, and we claim nothing for it. Nor is the case of one round far from what is in print: in the models of \citet{grossmanstiglitz1980} and \citet{verrecchia1982jar} too the uncertainty that is left when information is bought does not depend on how much there was to learn (\Door, Appendix~B, says how these are related to $2k$). Nor is the mechanism new. Under expected utility with a smooth utility the premium for a small risk is of second order in its size \citep{segalspivak1990}, while the expected gain of a favourable one is of first order, so a risk-averse person takes some of it if the stake is small enough, and with free entry of risk-averse speculators, each trading very little, the price loses its risk premium \citep[Section~8]{kyle1989}. What the theorem adds is that here the argument holds for all news, all strategies and all price rules, and ends at the error $2k$. A short search did not find it in this form.
+
+\Meaning
+\begin{itemize}[nosep]
+\item \emph{Fear of risk is no reason by itself for a large error.} It becomes one together with something that keeps stakes from becoming as small as one likes, or people few.
+\item \emph{A cost per person is enough for that.} If everybody must pay a fixed sum for being there, very small stakes do not pay, and the theorem does not apply. Fixed costs of taking part are the usual explanation of why people hold none of a favourable risk \citep{haliassosbertaut1995}. If positions are also held until they are paid out, \Door, Section~4.4 and Theorem~F.9, has an error that depends on the news and does not go away as trading gets cheap.
+\item \emph{So is wealth that moves with the news.} If those who could correct already lose when the value falls, even the smallest bet on it carries a price. The theorem assumes that this is not so. For the whole market, where everybody owns a part, that is a strong assumption.
+\item \emph{A group of fixed size} is not covered either. The number of persons must be free to grow.
+\item \emph{What to remember for a test.} In a room with a fixed number of people, the size of the news can enter the error through fear of risk, even if the rest is as in the law $V=2k$. Gains that are settled in each round avoid most of this. So do small stakes if the market is short. In a long one they do not, unless they are tiny.
+\end{itemize}

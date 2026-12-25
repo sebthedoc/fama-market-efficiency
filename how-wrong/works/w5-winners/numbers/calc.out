@@ -1,0 +1,48 @@
+## ledger example: value 110/90, one informed unit, one noise unit, price = best estimate; then price 4 too high
+0 informed 5.0 noise -5.0 setter 0.0 extra seller of one unit gains 0
+4 informed 5.0 noise -5.0 setter 0.0 extra seller of one unit gains 4
+## contract, S=1000, M0=.25
+0.0 root bound 500.0 fixed-noise 398.9422804014327
+0.09 root bound 400.0 fixed-noise 398.9422804014327
+0.0908 root bound 398.9987468652001 fixed-noise 398.9422804014327
+0.16 root bound 300.0 fixed-noise 398.9422804014327
+0.21 root bound 200.0 fixed-noise 398.9422804014327
+p0 0.5 phi 0.3989 sqrt 0.5
+p0 0.2 phi 0.28 sqrt 0.4
+p0 0.1 phi 0.1755 sqrt 0.3
+p0 0.05 phi 0.1031 sqrt 0.2179
+## two values +-1, one switch a year on average (rate 1 each way), noise 1; rule x=beta g; exact integrals
+ beta^2   error V   root V   gain beta*V   asymptotic sqrt(2 V ln 1/V)   drifting value same V0 and same reversion: sqrt(Sigma-2aV), a=2, Sigma=4
+1 0.82317 0.9073 0.8232 0.566 0.841
+4 0.58296 0.7635 1.1659 0.7932 1.2916
+16 0.30792 0.5549 1.2317 0.8517 1.6638
+64 0.1253 0.354 1.0024 0.7215 1.8705
+256 0.04327 0.208 0.6924 0.5213 1.9562
+1024 0.01367 0.1169 0.4375 0.3426 1.9863
+4096 0.00411 0.0641 0.263 0.2125 1.9959
+16384 0.0012 0.0346 0.1533 0.127 1.9988
+65536 0.00034 0.0185 0.0875 0.0739 1.9997
+simulated V at r=16: 0.3106381499013704
+## rare news: ceiling from the variance alone, and the bound; units sigma=1,a=1,V0=1 (in units of sqrt(2 a V0))
+1 1.1774
+0.1 0.6925
+0.01 0.3038
+0.001 0.1175
+0.0001 0.0429
+## charge |x|: cost of a seen order; X=+3 or -1 against centred
+## one fact, exponential end: shares
+## push: 35 per cent, 1.5 years: 0.4286607049870561 ; half-life one year -> mean life 1.4426950408889634 0.4203928430752574
+## floor from net earnings: root 2(k+n)
+0.0001 0.01414213562373095
+0.0005 0.03162277660168379
+0.002 0.06324555320336758
+## cost table: gap needed c*t; twin ratio years 51.0204081632653 0.28013029315960913 1.7708754896942926
+## Brier 0.2776688675382964
+## movement example two states, V: 2a(V0-V) with a=1,V=.625 -> 0.75
+## fund discount f/(f+g): 0.25
+## section 12: floor from the published shares left; simple rule; section 11: swings of the value
+2.199 2.891659990386145
+mean life 1.4426950408889634 error 0.4203928430752574
+one day 0.022047927592204922
+value swing 0.232 error 0.15121039426353383
+value swing 0.294 error 0.30134075396467697

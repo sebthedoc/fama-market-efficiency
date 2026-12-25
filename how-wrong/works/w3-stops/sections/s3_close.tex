@@ -1,0 +1,108 @@
+\section{Better means close the market}\label{st:sec:close}
+
+\Idea
+Now let the payers react, and give the correctors better means. The price becomes more accurate. The payers lose more on each trade, and some of them leave. With less noise in the flow, the same means bring the price closer to the value still. So the payers lose even more, and more of them leave. Accuracy raises the loss, the loss lowers the volume, and a lower volume raises accuracy: that is a circle.
+
+A circle of this kind can settle down. It does so as long as there is room. But suppose that the payers have a loss at which they give up altogether, and that it is below the loss at a perfectly right price. Then there is a last capacity at which the circle still settles. At that point the market still has a good deal of trade. A little more capacity, and there is no volume at all that fits the loss it causes. The market is empty, nothing is told, and the price is as wrong as if nobody knew anything. Better correction ends in the worst price.
+
+\Example
+Take the share of Section~\ref{st:sec:pay}, whose price is wrong by 30 per cent if nobody corrects. Let the payers cut their volume in a straight line as the loss grows, and let them give up at $0.8$ of the loss at a perfectly right price. Capacity is measured so that the numbers come out round (the unit is $D(0)\sqrt\Sigma/V_0$).
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Capacity of the correctors & 0.05 & 0.10 & 0.15 & 0.20 & 0.25 & more\\ \midrule
+Volume of the payers, per cent of the full one & 93 & 86 & 76 & 64 & 37.5 & 0\\
+Typical error of the price, per cent & 30.0 & 29.8 & 29.5 & 28.7 & 26.0 & 30\\ \bottomrule
+\end{tabular}
+\end{center}
+At the capacity $0.25$ the last open market has more than a third of its full volume, and the error is 26 per cent. At any larger capacity the volume is zero and the error is 30. Had the payers stayed whatever they lost, the capacity $0.25$ would have left an error of $29.2$. So a good part of the accuracy just before the end comes from the payers' leaving, and not from the correctors' means.
+
+The check by hand is short. Write $z$ for the loss as a share of the largest loss $\sqrt\Sigma$. Then the volume is $1-z/0.8$, the squared error is $1-z^2$ in units of $V_0$, and the capacity that goes with $z$ is $z(1-z/0.8)/(1-z^2)$. At $z=0.5$ this is $0.5\cdot0.375/0.75=0.25$, and no other $z$ gives more.
+
+\Statement
+Normal case, many small correctors with the total capacity $\cT$. The payers choose their volume in advance and for all time, by the loss that they expect, and the correctors take it as given. The demand $D$ is continuous and not increasing, positive for $\ell<L$ and zero from $L$ on, with $0<L<\sqrt\Sigma$ unless something else is said. A market with $\sz>0$ and $\sz=D(\ell)$ is \emph{open}. In a \emph{closed} market $\sz=0$, nothing is told, and the error is $V_0$.
+
+\begin{theorem}[better means close the market]\label{st:thm:close}
+For $0<z<1$ write $V=V_0(1-z^2)$, so that $s(V)=\sqrt\Sigma\,z$, and
+\[
+ \Phi(z)=\frac{\sqrt\Sigma\,z\,D(\sqrt\Sigma\,z)}{V_0(1-z^2)} .
+\]
+\begin{enumerate}[label=(\roman*)]
+\item The open markets are the solutions of $\Phi(z)=\cT$ with $D(\sqrt\Sigma\,z)>0$. They exist if and only if $\cT\le\cT_c=\max\Phi<\infty$.
+\item The largest open volume does not rise with $\cT$, and it is positive at $\cT_c$. In this market the price becomes more accurate as capacity grows, up to a last point with $V>V_L$. Beyond it there is only the closed market: the volume jumps to zero, and the error jumps to $V_0$.
+\item A closed market is consistent at every capacity $\cT>0$.
+\item For $D(\ell)=D(0)(1-\ell/L)^+$ there are two open markets at each $\cT<\cT_c$ and one at $\cT_c$. The last one has
+\[
+ z_c=\frac{1-\sqrt{1-L^2/\Sigma}}{L/\sqrt\Sigma},\qquad \frac\sz{D(0)}=\frac{1-z_c^2}2 .
+\]
+\item The jump needs payers who give up below the largest loss. For the demand in (iv) with $L=\sqrt\Sigma$ the volume falls to zero without a jump as $\cT$ rises to $\frac12D(0)\sqrt\Sigma/V_0$. If $D(\sqrt\Sigma)>0$, there is an open market at every $\cT$.
+\end{enumerate}
+\end{theorem}
+
+Where two markets are open at one capacity, we follow the larger. The other is a tipping point if the capacity stays, if payers come and go by the loss that they would bear at the present volume, and if they do so slowly enough for the error to settle. Just above it the loss is smaller than what fits this volume, so more payers come, and the volume grows until it reaches the larger market. Just below it the loss is too large, payers leave, and the market closes.
+
+\emph{Commitment and self-interest.} The circle turns because no corrector thinks of the payers. The next proposition compares small correctors with a single one who announces her rule and counts on the reaction. In (ii) the payers look at the move of the price per unit of order, which many people call the depth of the market, and we ask how steeply they may react.
+
+\begin{proposition}[who falls into the circle]\label{st:prop:commit}
+\begin{enumerate}[label=(\roman*)]
+\item One corrector who announces her orders, has the capacity $T\ge\frac12\cT_c$ and has no other bills can keep open a market with any error $V\in(V_L,V_0)$, and her income covers her trading costs.
+\item Let the volume be $\sz=(\sigma_0-\phi\lambda)^+$ with the steepness $\phi>0$, where $\lambda=\ell/\sz$ is the move of the price per unit of order and $\sigma_0>0$. With many small correctors of the total capacity $\cT$ there is a finite steepness $\phi_c$ above which no market is open. At $\phi_c$ the largest open volume is positive and the error is below $V_0$, so both jump. Let the public now see only the flow and what it knew at the start. With one corrector who announces her rule, has the capacity $T$ and has no other bills, the errors $V<V_0$ at which she can cover her costs in an open market are exactly those with
+\[
+ V>\frac{\phi\,\Sigma}{2(T\sigma_0+a\phi)} .
+\]
+The right side rises to $V_0$ without a jump as $\phi\to\infty$.
+\end{enumerate}
+\end{proposition}
+
+\emph{Payers with separate reasons.} So far each payer is judged by the loss per unit of all volume. This fits people who trade in the same direction for a common reason. If their reasons are independent, their orders partly cancel, and each one hides the others.
+
+\begin{proposition}[payers who shelter each other]\label{rn:prop:indep}
+Let $n$ of $N$ possible payers take part, with $n$ large and treated as a real number. Their orders are independent, each with the volume $q$, so that $\sz=q\sqrt n$ and each loses $\Pi/n$. A payer takes part if this is below her limit, and the share of people with a limit above $w$ is $F(w)$, continuous.
+\begin{enumerate}[label=(\roman*)]
+\item For all news and strategies $\Pi\le N\sup_ww\,F(w)$.
+\item At a given loss $\ell$ per unit of volume the number who take part solves $n=N\,F(q\ell/\sqrt n)$.
+\item If the limits are spread evenly over $[0,\bar w]$, there is a solution $n>0$ if and only if $\bar w\sqrt N\ge\frac{3\sqrt3}2\,q\ell$. At equality $n=N/3$.
+\end{enumerate}
+\end{proposition}
+
+\Proof
+\begin{proof}[Proof of Theorem~\ref{st:thm:close}]
+(i) Insert $\sz=D(\ell)$ and $\ell=s(V)=\sqrt\Sigma\,z$ in Lemma~\ref{st:lem:loss}. The function $\Phi$ is continuous on $[0,L/\sqrt\Sigma]$, zero at both ends and positive between them. So it has a maximum inside, where $D>0$, and takes every value in $(0,\cT_c]$.
+
+(ii) The largest open volume belongs to the least root $z$ of $\Phi(z)=\cT$. As $\Phi(0)=0$ and $\Phi$ is continuous, this root rises with $\cT$. At $\cT_c$ it is a point where $\Phi$ is largest, and there $D>0$. An open market has $s(V)<L$, that is $V>V_L$.
+
+(iii) By Lemma~\ref{st:lem:loss} the loss per unit tends to $\sqrt\Sigma$ as the volume tends to zero at a given capacity. So the first small payer would lose nearly $\sqrt\Sigma>L$ per unit, and stays away.
+
+(iv) With $\bar z=L/\sqrt\Sigma$ the derivative of $\ln\Phi$ vanishes where $\frac z{\bar z-z}=\frac{1+z^2}{1-z^2}$, that is where $\bar z=2z/(1+z^2)$. The right side rises from $0$ to $1$ on $(0,1)$, so there is one such point, and it is the given $z_c$. So $\Phi$ rises up to $z_c$ and falls after it. Finally $1-z_c/\bar z=(1-z_c^2)/2$.
+
+(v) For $L=\sqrt\Sigma$ one has $\Phi(z)=\frac{D(0)\sqrt\Sigma}{V_0}\cdot\frac z{1+z}$. This rises all the way to $z=1$, where the volume is zero. If $D(\sqrt\Sigma)>0$, then $\Phi(z)\to\infty$ as $z\to1$, and every $\cT$ is taken.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{st:prop:commit}]
+(i) Let $V_L<V<V_0$ and $\sz=D(s(V))$, which is positive. She orders $x=\frac{\sz s(V)}V(\mu-p)$. By Lemma~\ref{st:lem:loss} with $\cT$ replaced by $\sz s(V)/V$ the error is $V$ and the loss is $s(V)$, so the volume fits. Her income is $\sz s(V)$, and her trading costs are $\sz^2s(V)^2/(2TV)$. They are covered if $\sz s(V)/V\le2T$. The left side is $\Phi(z)$ at the $z$ that belongs to $V$, and it is at most $\cT_c\le2T$.
+
+(ii) \emph{Many small correctors.} In an open market $\ell=s(V)=\sqrt\Sigma\,z$ and $\sz=\cT V_0(1-z^2)/(\sqrt\Sigma\,z)$ by Lemma~\ref{st:lem:loss}. This gives $z$ as a continuous and decreasing function of $\sz$ with $z\to1$ as $\sz\to0$. The volume fits if
+\[
+ \phi=\frac{\sz\,(\sigma_0-\sz)}{\sqrt\Sigma\,z(\sz)} .
+\]
+The right side is continuous and positive for $0<\sz<\sigma_0$ and zero at both ends. So it has a largest value $\phi_c$, taken at a positive volume, and there $V=V_0(1-z^2)<V_0$.
+
+\emph{One who announces.} The payers choose $\sz$ by the loss that they expect, so $\Pi=\sz^2(\sigma_0-\sz)/\phi$. For all her strategies $\Pi\le\sz s(V)$ by Theorem~\ref{rn:thm:tax}, and the mean square $X$ of her orders is at least $\sz^2s(V)^2/V$, by the first lines of the proof of Theorem~\ref{st:thm:rule}. (This uses that there are no public reports.) So $\Pi\ge X/(2T)$ is possible only if
+\[
+ \frac{\sz(\sigma_0-\sz)}\phi\le s(V)\qquad\text{and}\qquad\frac V{s(V)^2}\ge\frac\phi{2T(\sigma_0-\sz)}
+\]
+for some $\sz\in(0,\sigma_0)$. The infimum of the last right side is $\phi/(2T\sigma_0)$, as $\sz\to0$, and it is not attained. So $V/s(V)^2>\phi/(2T\sigma_0)$, which is the stated bound. Conversely let it hold. Take $\sz$ so small that both conditions hold. The orders $\pm\frac{\sz s(V)}V(\mu-p)$, with a sign that changes by a published timetable, tell as much as those with a fixed sign, so the error is $V$ and $X=\sz^2s(V)^2/V$. The timetable can be chosen so that they earn any amount between $0$ and $\sz s(V)$, and so also the $\Pi$ that fits the volume.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{rn:prop:indep}]
+(i) With $w=\Pi/n$ and $n=NF(w)$, $\Pi=nw=NwF(w)$. (ii) $\ell=\Pi/\sz$, so $\Pi/n=q\ell/\sqrt n$. (iii) The equation in (ii) is $\sqrt{n/N}\,(1-n/N)=q\ell/(\bar w\sqrt N)$. The left side has its maximum $2/(3\sqrt3)$ at $n/N=\frac13$.
+\end{proof}
+
+\Credit
+That a market can break down when the uninformed have a choice is old: \citet{glostenmilgrom1985}, which we have not read for this work, \citet{bhattacharyaspiegel1991} and \citet{spiegelsubrahmanyam1992}, of which we know the abstracts. The nearest work is \citet{mendelsontunca2004}, read in the working paper of December 2000, whose numbers we give. There one fact is traded on until a fixed date by one informed trader. Liquidity traders trade less when the price moves more per order or when more uncertainty remains. The market breaks down if the informed trader knows too much compared with the liquidity trade (Proposition~3.1), and for the reason given here: they trade less, the market gets thinner, and the difference in knowledge weighs more. An informed trader may decline information that is free, so as not to drive the others away (Proposition~4.2), and may prefer to learn everything and publish a part (Proposition~4.4). So the circle, the restraint and the use of publication are theirs in kind \known{\citealp{mendelsontunca2004}}. That independent traders shelter each other is an idea of \citet{admatipfleiderer1988}, known to us from the abstract. What we add is news that goes on arriving, the error of the price as the thing to be found, the jump and the condition for it, and the comparison of self-interest with commitment \ours{Theorem~\ref{st:thm:close}, Propositions~\ref{st:prop:commit} and~\ref{rn:prop:indep}}.
+
+\Meaning
+Better means of correcting can make a price worse, and for people who only read the price this is a plain loss. The end is a leap and not a slow decline, so the price itself gives no warning: up to the last point it has been getting better. The volume does: it has been falling all the way.
+
+The leap is a fact about self-interest. It is not forced by what the payers can bear. One corrector who announces her rule and thinks ahead can keep the market open at every capacity, by correcting less than she could.
+
+The theorem does not say that a market must be open below $\cT_c$. The closed market is consistent there as well, and we come back to this in Section~\ref{st:sec:again}. It also says nothing about how fast people leave. The payers here choose once and for all, and the comparison is between lasting states. And the capacity is given: it stays where it is even if the correctors earn nothing. In the next section it can come and go.

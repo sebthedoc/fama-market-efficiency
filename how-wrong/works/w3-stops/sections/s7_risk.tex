@@ -1,0 +1,210 @@
+\section{Fear of risk leaves an error that cheap correction does not remove}\label{st:sec:risk}
+
+\Idea
+Somebody has bought a share by mistake, or for reasons of her own, and the price is a little too high. A person who knows the value sells. She is right, and one day she will be paid. But the value moves in the meantime, and until she is paid a piece of bad luck can cost her more than the mistake is worth. If she fears this, she sells a little and stops.
+
+Could she not sell the position on? Only to somebody who also knows. To the public the price is already fair, so nobody else has a reason to take the other side of the mistake. It has to be held by those who know, and they want to be paid for the risk. Their pay is the error. So a part of the error stays, however cheap trading becomes. It is a price for carrying risk and not for trading.
+
+Two things decide how large it is. If the correctors are a fixed group, it grows with the size of the mistakes that they must carry. If anybody may join who pays a bill for being there, the size of the mistakes drops out: more mistakes bring more correctors. Then the error follows the bill, the fear of risk, the size of the news, and the square of the time that it takes until a position is paid. With many assets the bill fixes one total for all of them, a budget. The error goes mostly to the asset, or the bundle of assets, in which mistakes run in the same direction.
+
+\Example
+\emph{One asset.} A group of correctors has the risk aversion $3$, measured against their wealth. The value of the asset swings by 30 per cent a year. Mistaken positions come in with a typical size of $0.3$ of the correctors' wealth over a year, and a position is paid out at the value after one year on average. (All numbers are invented.) What counts is one pure number,
+\[
+ \mathcal R=3\cdot0.3\cdot0.3\cdot1=0.27 .
+\]
+The error, as a share of one year's news, is about $\mathcal R^2/8=0.0091$. The news of a year has the variance $0.3^2=0.09$. So $V\approx0.0091\cdot0.09=0.00082$, and the typical error is its root, $2.9$ per cent. The exact theorem gives $2.8$.
+
+Now let the payment take four years. Then $\mathcal R=1.08$, the share is $1.08^2/8=0.146$, and it is a share of four years' news, $0.36$. So $V\approx0.0525$, and the typical error is $22.9$ per cent. The exact number is $21.1$. Four times the waiting made the error more than seven times as large. Trading was free in both cases.
+
+\emph{Ten portfolios.} Ten bundles of assets have independent news, and each swings by 20 per cent a year. The first is the market as a whole. Investors make mistakes about it together, so the variance of the mistaken positions is $100$ there and $1$ in each of the other nine. Correctors have the risk aversion $3$ and pay one per cent of their wealth a year for being there, and positions are paid after a year. (With the wealth $w$ the risk aversion is $g=3/w$ and the bill is $\chi=0.01\,w$, so $g\chi=0.03$ whatever the wealth.) The budget for the ten squared errors, each divided by the news of its bundle, is
+\[
+ \tfrac12\cdot3\cdot0.01\cdot1^2=0.015 .
+\]
+The market gets $100/109$ of it and every other bundle $1/109$. With news of the variance $0.04$ this is an error of $\sqrt{0.015\cdot0.917\cdot0.04}=2.3$ per cent for the market and of $0.23$ per cent for each of the others. (The exact numbers are $2.36$ and $0.24$.) Now let the variance of the mistakes about the market double. Its error hardly moves, because it had most of the budget already: it becomes $2.41$ per cent. The errors of the other nine \emph{fall}, from $0.24$ to $0.17$ per cent. New correctors came because of the market, and they correct everything.
+
+\Statement
+\emph{The market changes here.} Three things are new. The value no longer returns to a mean, so without correction the error grows for ever. The payers do not react. And what they bring is a position that lasts a while. Besides, correctors now fear risk, and trading is free.
+
+\emph{The market.} The value follows $d\mu=\sqrt\Sigma\,dW$. It does not return to a mean, so an error could pile up without end. Noise is a \emph{position} $M$ that people hold by mistake or for reasons of their own. New ones come, and old ones are undone at the rate $\nu>0$:
+\[
+ dM=-\nu M\,dt+\sz\,dZ,\qquad W,\ Z\text{ independent Brownian motions}.
+\]
+So $1/\nu$ is the average life of a mistaken trade. The public sees the total $M+Y$, where $Y$ is what the correctors hold together. It may also see an outside signal $d\xi=(\mu-p)\,dt+\tau\,dZ'$ about the value, with $Z'$ independent of the rest. The price is the best public estimate, $p=\pub$, so all errors here are hidden ones. Correctors know $\mu$, trade without cost, and are so small that none of them feels her own effect on the price. Write $e=\mu-p$ and $V=\E e^2$. A \emph{steady linear outcome} has $Y=\beta e$ with a constant $\beta\ge0$, and a constant $V$.
+
+\emph{Who pays?} The people with the mistaken positions. The public knows the total $M+Y$ and its price is its best estimate, so $\E[(M+Y)\,e]=0$. The price moves towards the value at a mean rate $\eta e$ (Lemma~\ref{st:lem:filter}), and here the share $\nu$ of every position is paid at the value per unit of time. So in a steady linear outcome the correctors gain $(\eta+\nu)\,\E[Ye]=(\eta+\nu)\,\beta V$ on average, and the mistaken holders $(\eta+\nu)\,\E[Me]$, which is the same with a minus sign. In Section~\ref{st:sec:border}, where nothing is paid at the value, $\eta\beta V$ is left of it.
+
+\begin{lemma}[what the public learns]\label{st:lem:filter}
+Let $d=\sqrt\Sigma/\tau$ be the rate at which the outside signal alone would correct the price ($d=0$ without one), and let $\beta>0$ or $d>0$. Put $r=(\Sigma+\nu V)/(\Sigma+\sz^2/\beta^2)$, with $r=0$ for $\beta=0$. In a steady linear outcome $0\le r<1$, the variance rate of the price is $\Sigma$, the price moves towards the value at the mean rate $\eta\,e$, and
+\[
+ \eta=\frac{\Sigma(1-r)}V,\qquad \eta=\nu r+\frac{d^2V}\Sigma,\qquad \frac{d\langle p,e\rangle}{dt}=-\Sigma(1-r),\qquad \frac{d\langle e\rangle}{dt}=2\Sigma(1-r).
+\]
+Here $r$ is the share of a piece of news that the price takes up at once. If there is no outside signal, then $V=\dfrac\Sigma\nu\cdot\dfrac{1-r}r$ and $\beta\sqrt\Sigma/\sz=r/\sqrt{1-r^2}$. If $\beta=0$ and $d>0$, then $V=\Sigma/d$.
+\end{lemma}
+
+A corrector has the constant risk aversion $g$. She may hold any position $n_t$ that depends on the past and is at most a constant times one plus the largest past gap. We consider two ways of being paid. In the first, positions \emph{mature}: a share $\nu$ of what anybody holds is paid out per unit of time at the value $\mu$, and only the holder sees it. She gains $\int n\,(dp+\nu e\,dt)$. In the second, the value is \emph{never shown} to anybody, and she gains only $\int n\,dp$ from the market. This section is about the first and Section~\ref{st:sec:border} about the second.
+
+There are also two ways of judging a gain. She may \emph{look ahead} and weigh the whole of her future gain, as in all theorems of this section and the next. Or she may be \emph{judged at every moment}, by the mean and the variance of her gain just then. We say each time when we mean the second. For a corrector who looks ahead the \emph{pay} is the largest long-run rate of $-\frac1g\ln\E e^{-g\cdot\text{gain}}$, that is, the safe income that is worth as much to her.
+
+\begin{lemma}[the pay of one small corrector]\label{st:lem:pay}
+In a steady linear outcome let $j=\eta+\nu$ if positions mature and $j=\eta$ if the value is never shown. Let $q>0$ be the positive root of
+\begin{equation}\label{st:eq:q}
+ \bigl(j+g\Sigma(1-r)\,q\bigr)^2=2g\Sigma\,\eta\,q+2g^2\Sigma^2(1-r)\,q^2 .
+\end{equation}
+Her pay is $\Sigma(1-r)\,q$, and in the limit of a long horizon she holds $n=\dfrac{j+g\Sigma(1-r)q}{g\Sigma}\,e$. Near the end of the horizon she holds less.
+\end{lemma}
+
+\begin{theorem}[the error that risk leaves]\label{st:thm:risk}
+Let positions mature, and let there be no outside signal. For $0<r<1$ let
+\[
+ F(r)=\frac1r\sqrt{\frac{1-r}{1+r}}\,\bigl(2+r+\sqrt{2-r^2}\bigr),\qquad \Psi(r)=\frac{1-r-r^2+\sqrt{2-r^2}}{1+r}.
+\]
+\begin{enumerate}[label=(\roman*)]
+\item If the correctors are a fixed group with the joint risk aversion $G$, there is exactly one steady linear outcome. In it
+\[
+ F(r)=\mathcal R:=\frac{G\sz\sqrt\Sigma}\nu,\qquad V=\frac\Sigma\nu\cdot\frac{1-r}r,\qquad V<\frac\Sigma\nu\cdot\frac{\mathcal R^2}8=\frac{G^2\Sigma^2\sz^2}{8\,\nu^3},
+\]
+and the ratio of $V$ to this bound tends to $1$ as $\mathcal R\to0$.
+\item If anybody may join, and each has the risk aversion $g$ and pays $\chi$ per unit of time for being there, then for $g\chi<(1+\sqrt2)\,\nu$ there is exactly one steady linear outcome with correctors. In it $\Psi(r)=g\chi/\nu$ and
+\[
+ V>\frac{g\chi\,\Sigma}{2\nu^2},
+\]
+and the ratio of the two sides tends to $1$ as $g\chi/\nu\to0$. For $g\chi\ge(1+\sqrt2)\,\nu$ there is no steady linear outcome with correctors.
+\end{enumerate}
+\end{theorem}
+
+What happens beyond the last border in (ii) we do not know. Without correctors the price would stand still. Then somebody whose position is paid at the value would bear no risk from the price, so that state is no equilibrium either \openw{what holds if $g\chi\ge(1+\sqrt2)\nu$}.
+
+The bill per person brings the error in at the first power, and the waiting time $1/\nu$ at the second. The bound in (i) is good while $\mathcal R$ is below about $1$, and the one in (ii) while the bill is small:
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$\mathcal R$, fixed group & 0.1 & 0.3 & 0.5 & 1 & 2 & 3\\
+$V$ in units of $\Sigma/\nu$ & 0.0012 & 0.0111 & 0.0299 & 0.108 & 0.336 & 0.602\\
+$V$ over the bound in (i) & 0.998 & 0.984 & 0.957 & 0.862 & 0.672 & 0.535\\ \midrule
+$g\chi/\nu$, anybody may join & 0.01 & 0.06 & 0.24 & 0.5 & 1 & 2\\
+$V$ over the bound in (ii) & 1.005 & 1.031 & 1.132 & 1.31 & 1.84 & 6.7\\ \bottomrule
+\end{tabular}\end{center}
+
+\emph{Many assets.} Now $\mu$, $M$ and the positions are vectors. The news has the covariance matrix $\mathbf\Sigma$ per unit of time, and the mistaken orders have the covariance matrix $\mathbf\Omega$. Both are symmetric, and $\mathbf\Sigma$ is invertible. Write
+\[
+ \mathbf\Sigma^{1/2}\mathbf\Omega\,\mathbf\Sigma^{1/2}=O\,\mathrm{diag}(\lambda_1,\dots,\lambda_I)\,O^\top
+\]
+with an orthogonal $O$. The rows of $O^\top\mathbf\Sigma^{-1/2}$ are $I$ portfolios, as many as there are assets. In them all news is independent and has the variance rate $1$, all mistaken orders are independent, and $\lambda_i$ is the variance rate of the mistaken orders in portfolio $i$: news times noise. Let $V_i$ be the squared error of the price of portfolio $i$. Then $\sum_iV_i$ is the trace of $\mathbf\Sigma^{-1}\E ee^\top$, the total of the squared errors measured against the news. All positions mature at the rate $\nu$. More generally we let portfolio $i$ mature at its own rate $\nu_i$. This is an assumption about the portfolios and not about single assets, unless the assets themselves are independent. We look for steady outcomes in which the correctors together hold $\beta_ie_i$ in portfolio $i$, and each corrector may choose her position in any portfolio by all that she has seen in all of them.
+
+\begin{theorem}[a budget for the errors]\label{st:thm:budget}
+Let positions mature, let there be no outside signal, and let all $\lambda_i>0$.
+\begin{enumerate}[label=(\roman*)]
+\item For a group with the joint risk aversion $G$ there is exactly one such outcome. Each portfolio is a market of its own: $V_i=\dfrac1{\nu_i}\cdot\dfrac{1-r_i}{r_i}$ with $F(r_i)=\mathcal R_i=G\sqrt{\lambda_i}/\nu_i$.
+\item Let anybody join who has the risk aversion $g$ and pays the bill $\chi$, one bill for all assets. If $g\chi<(1+\sqrt2)\sum_i\nu_i$, there is exactly one such outcome with correctors. In it
+\begin{equation}\label{st:eq:budget}
+ \sum_i\nu_i\,\Psi(r_i)=g\chi,\qquad\text{and therefore}\qquad \sum_i\nu_i^2\,V_i>\frac{g\chi}2 .
+\end{equation}
+As $g\chi\to0$ the ratio of the last two sides tends to $1$, and portfolio $i$ gets the share $\dfrac{\lambda_i/\nu_i}{\sum_l\lambda_l/\nu_l}$ of the total.
+\item In (ii) let the mistakes in one portfolio grow, and let nothing else change. Then the error of this portfolio rises, and that of every other portfolio falls.
+\end{enumerate}
+\end{theorem}
+
+If all rates are equal, the budget reads $\sum_iV_i\approx g\chi/(2\nu^2)$, and it is split in proportion to $\lambda_i$. Neither the wealth of the correctors nor the total amount of mistakes is in it. If the rates differ, the portfolios that pay late take far more: of two portfolios that are alike, except that one pays after a year and the other after four, the second has a squared error that is $4^3=64$ times as large to first order, that is, for a small bill (the exact ratio is $60$ at $g\chi=0.03$).
+
+\Proof
+There are four steps. The public's learning is a filter with two records. The pay of one person comes from a function of the gap that no strategy can beat. Equating what the correctors hold with what the public takes them to hold gives the outcome. Then many assets are taken apart into portfolios.
+
+\begin{proof}[Proof of Lemma~\ref{st:lem:filter}]
+Let $\beta>0$ and $J=M+\beta e$, which the public sees. Then $(dJ+\nu J\,dt)/\beta+dp=\nu e\,dt+\sqrt\Sigma\,dW+(\sz/\beta)\,dZ$ is known to it as well, and conversely this record and $p$ give $J$. So the public learns from two records with independent noise. In the steady state
+\[
+ dp=r\,\Bigl(\nu e\,dt+\sqrt\Sigma\,dW+\frac\sz\beta\,dZ\Bigr)+\frac V{\tau^2}\,(e\,dt+\tau\,dZ'),
+\]
+where the first weight is the covariance rate of the news of the record with $\mu$, which is $\nu V+\Sigma$, over its variance rate. As $p$ is a best estimate and $V$ is constant, the variance rate of $p$ equals that of $\mu$, which is $\Sigma$. So $r(\nu V+\Sigma)+V^2/\tau^2=\Sigma$, and $r<1$. Without the first record this is $V=\sqrt\Sigma\,\tau=\Sigma/d$, and in general $V/\tau^2=d^2V/\Sigma$. The drift of $p$ is $(\nu r+d^2V/\Sigma)\,e$, and $V$ times this rate is $\Sigma-r\Sigma$. The covariance rate of $p$ and $\mu$ is $r\Sigma$, which gives the last two formulas. For $d=0$ insert $\eta=\nu r$ to get $V$, and solve the definition of $r$ for $\beta$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{st:lem:pay}]
+Let $H$ be the horizon. Let $q(t)$ and $\gamma(t)$ solve, in the remaining time $t$,
+\[
+ \dot q=\frac{(j+g\Sigma(1-r)q)^2}{g\Sigma}-2\eta q-2g\Sigma(1-r)q^2,\qquad \dot\gamma=\Sigma(1-r)q,\qquad q(0)=\gamma(0)=0 .
+\]
+The coefficient of $q^2$ on the right is $-g\Sigma(1-r)(1+r)<0$ and the constant term is positive. So $q(t)$ rises to the positive root of \eqref{st:eq:q}, and $\gamma(t)/t\to\Sigma(1-r)q$. Let $w$ be her gain so far, and let
+\[
+ \Theta=\exp\bigl(-g\,(w+\tfrac12q(H-t)\,e^2+\gamma(H-t))\bigr).
+\]
+By It\^o's formula and Lemma~\ref{st:lem:filter} the drift of $\Theta$, divided by $-g\Theta$, is
+\[
+ n\,j\,e-q\,\eta\,e^2+q\Sigma(1-r)-\tfrac12\dot q\,e^2-\dot\gamma-\tfrac g2\bigl(n^2\Sigma-2nqe\Sigma(1-r)+2q^2e^2\Sigma(1-r)\bigr).
+\]
+This is at most zero, with equality for the $n$ of the lemma with $q=q(H-t)$. So $\Theta$ is $\Theta_0$ times the exponential of a nonnegative integral times a stochastic exponential whose integrand grows at most linearly in the past of the gap. The latter is a martingale by the criterion of Bene\v s \citep[Corollary~3.5.16]{karatzasshreve1991}. Hence $\E e^{-gw_H}=\E\Theta_H\ge\E\Theta_0$, with equality for the stated position. This is the claim, since $q(H)$ stays bounded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:risk}]
+Here $\eta=\nu r$ and $j=\nu(1+r)$. With $u=g\Sigma q/\nu$ \eqref{st:eq:q} is $(1+r+u(1-r))^2=2ur+2u^2(1-r)$, with the positive root $u=\bigl(1-r-r^2+\sqrt{2-r^2}\bigr)/(1-r^2)$. It does not depend on $g$.
+
+(i) Together they hold $\beta e$ with
+\[
+ \beta=\frac\nu{G\Sigma}\,(1+r+u(1-r))=\frac\nu{G\Sigma}\cdot\frac{2+r+\sqrt{2-r^2}}{1+r}.
+\]
+Set this equal to $\frac\sz{\sqrt\Sigma}\,r/\sqrt{1-r^2}$ from Lemma~\ref{st:lem:filter}. This gives $F(r)=\mathcal R$. The quotient $\frac{2+r+\sqrt{2-r^2}}r$ falls in $r$, and so does $\sqrt{(1-r)/(1+r)}$. So $F$ falls strictly, from $\infty$ to $0$, and there is one $r$. The ratio of $V$ to the bound is
+\[
+ \frac{8(1-r)}{r\,F(r)^2}=\frac{8r(1+r)}{(2+r+\sqrt{2-r^2})^2} .
+\]
+As $\sqrt{2-r^2}>r$, this is below $\frac{8r(1+r)}{4(1+r)^2}<1$, and it tends to $1$ as $r\to1$.
+
+(ii) The pay is $\Sigma(1-r)q=\frac\nu g\,u(1-r)=\frac\nu g\,\Psi(r)$. Here $\Psi$ falls strictly from $1+\sqrt2$ at $r=0$ to $0$ at $r=1$, since its numerator falls and its denominator rises. People join or leave until the pay equals $\chi$. For the bound we show
+\begin{equation}\label{st:eq:Psi}
+ \Psi(r)<\frac{2(1-r)}r .
+\end{equation}
+Multiplied by $r(1+r)$ this is $r\sqrt{2-r^2}<2-r-r^2+r^3$. The left side is at most $1$, since $2r\sqrt{2-r^2}\le r^2+2-r^2$. The right side is $1+(1-r)^2(1+r)>1$. Now $V=\frac\Sigma\nu\cdot\frac{1-r}r>\frac\Sigma\nu\cdot\frac{g\chi}{2\nu}$. As $r\to1$, both sides of \eqref{st:eq:Psi} are $2(1-r)$ to first order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:thm:budget}]
+\emph{Portfolios.} Put $\mu'=O^\top\mathbf\Sigma^{-1/2}\mu$. Its news has the unit matrix as covariance. A vector $n$ of positions in assets is the vector $n'=O^\top\mathbf\Sigma^{1/2}n$ of positions in portfolios, because then $n^\top d\mu=n'^\top d\mu'$. So the mistaken orders in portfolios have the covariance matrix $O^\top\mathbf\Sigma^{1/2}\mathbf\Omega\mathbf\Sigma^{1/2}O=\mathrm{diag}(\lambda_i)$. The public sees the total position in every portfolio. The $2I$ Brownian motions of news and noise are independent and the correctors hold $\beta_ie_i$ in portfolio $i$. So the public's problem splits into $I$ separate ones, and Lemma~\ref{st:lem:filter} holds for each portfolio with $\Sigma=1$, $\sz^2=\lambda_i$ and $\nu=\nu_i$. The trace is $\sum_iV_i$, since $e'=O^\top\mathbf\Sigma^{-1/2}e$.
+
+\emph{The pay adds up.} One person gains $\sum_i\int n_i(dp_i+\nu_ie_i\,dt)$. In the proof of Lemma~\ref{st:lem:pay} replace $\frac12qe^2+\gamma$ by the sum $\sum_i(\frac12q_ie_i^2+\gamma_i)$ over portfolios. Prices and gaps of different portfolios have no covariance rate. So the drift of $\Theta$, divided by $-g\Theta$, is the sum of the terms for the single portfolios. Each is at most zero, whatever $n_i$ depends on, and it is zero for the position of the lemma. The rest of the proof stands. So nobody gains by letting her position in one portfolio depend on another, and her pay is $\frac1g\sum_i\nu_i\Psi(r_i)$.
+
+(i) This is Theorem~\ref{st:thm:risk}(i) for each portfolio. (ii) Let $G$ be the joint risk aversion of those who are there. As $G$ rises from $0$ to $\infty$, each $r_i$ falls strictly and continuously from $1$ to $0$, by $F(r_i)=G\sqrt{\lambda_i}/\nu_i$. So $\sum_i\nu_i\Psi(r_i)$ rises strictly from $0$ to $(1+\sqrt2)\sum_i\nu_i$ and takes the value $g\chi$ exactly once. By \eqref{st:eq:Psi} $\nu_i\Psi(r_i)<2\nu_i(1-r_i)/r_i=2\nu_i^2V_i$, which gives the inequality. As $g\chi\to0$ all $r_i\to1$, the two sides have the ratio $1$ in the limit, and by Theorem~\ref{st:thm:risk}(i) $\nu_i^2V_i\sim\nu_i\mathcal R_i^2/8=G^2\lambda_i/(8\nu_i)$. (iii) Let $\lambda_1$ rise. At the old $G$ the pay in portfolio $1$ would rise and the total would be above $g\chi$. So $G$ falls. Then $r_i$ rises for $i\ne1$, and $V_i$ falls. The other terms of the sum have become smaller, so $\Psi(r_1)$ has risen, and with it $V_1$.
+\end{proof}
+
+\emph{How far these proofs have been read.} Lemmas~\ref{st:lem:filter} and~\ref{st:lem:pay} and Theorem~\ref{st:thm:risk} have been derived again by a second reader, except for the inequality in (ii), which was computed there and is proved here. Theorem~\ref{st:thm:budget} has been derived again by a second reader, with a separate program for its numbers.
+
+\subsection*{One large corrector, and other contracts}
+
+\emph{One person who counts her own effect.} The theorems are about many small correctors. One could hope that a single large one, who knows what her orders do to the price, does away with the error when trading becomes cheap. She does not, except perhaps near $\mathcal R=1$, where our computation cannot tell her error from zero. The following numbers are limits for cheap trading if positions are paid at the value and the value does not return to a mean. She adapts to the public's rule and announces nothing \numbers:
+\begin{center}\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$\mathcal R$ & 0.1 & 0.3 & 0.5 & 1 & 2 & 3\\ \midrule
+one large corrector, $V$ in units of $\Sigma/\nu$ & 0.024 & 0.014 & 0.007 & below 0.001 & 0.035 & 0.15\\
+many small ones, the same $\mathcal R$ & 0.001 & 0.011 & 0.030 & 0.108 & 0.336 & 0.602\\ \bottomrule
+\end{tabular}\end{center}
+Her error comes near zero only where $\mathcal R$ is about $1$. There it was $0.010$, $0.003$ and $0.001$ as her capacity grew tenfold and tenfold again, and it was still falling. At the other values it levelled off. For small $\mathcal R$ she leaves more than many small ones do, and for large $\mathcal R$ less. We have no proof and no formula for this row. With two, three or five rivals who count their effect, the squared error is close to the sum of two: that of risk, from Theorem~\ref{st:thm:risk}(i), and the one that the same rivals would leave at the same rent if they did not mind risk. In two separate computations the sum was within about 6 per cent for $\mathcal R$ up to $0.1$. For larger $\mathcal R$ the rule fails: at $\mathcal R=1$ two rivals with cheap capacity leave less than the error of risk alone.
+
+\emph{Correctors who are judged at every moment.} If each weighs the mean of her gain just then against $\frac g2n^2\Sigma$, instead of looking ahead, the error has a closed form. With $v=V\nu/\Sigma$,
+\begin{equation}\label{st:eq:local}
+ \mathcal R^2=\frac{v\,(2+v)^3}{(1+v)^2} .
+\end{equation}
+Indeed she then holds $n=\nu(1+r)\,e/(g\Sigma)$, so $\beta=\nu(1+r)/(G\Sigma)$. Lemma~\ref{st:lem:filter} gives $\mathcal R=(1+r)\sqrt{1-r^2}/r$, and $r=1/(1+v)$. For small $\mathcal R$ this is again $v=\mathcal R^2/8$. For large $\mathcal R$ it is more than in Theorem~\ref{st:thm:risk}: $1.32$ instead of $0.60$ at $\mathcal R=3$. Looking ahead lets a person hold more, because the gap that hurts her when it widens also pays her more afterwards. With free entry it is the other way for a large bill: at $g\chi/\nu=2$ the squared error $v$ is $6.7$ with people who look ahead and $2.4$ with people who are judged at every moment, by \eqref{st:eq:Psi2} below.
+
+\emph{The contract matters.} Four notes. All have been derived again by a second reader, the first two for small $\mathcal R$. The third is computed, by two separate programs, and not proved.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{One date.} If the whole position is paid on one random date, instead of a share at every moment, the first-order squared error (the one for small $\mathcal R$ or a small bill) is eight times as large for a fixed group, and four times with free entry.
+\item \emph{A value that returns.} If the value returns to its mean at the rate $a$, the first-order squared error is multiplied by $\nu^2/(a+\nu)^2$.
+\item \emph{A fixed stake.} Let each person bring a fixed stake, let the value return to its mean at the rate $a$ and pay its holder $a\mu$, and let mistaken trades never be undone. Then the squared error of a long market exceeds $2k$ by an amount in proportion to $\Sigma$. If $g$ is the risk aversion of a person times her stake, the excess is about $\Sigma\sqrt{2gk/a^3}$ when $gk/a$ is small and $k$ is small against the variance of the value \numbers.
+\item \emph{Outcomes that are not linear.} Take correctors who do not count their own effect on the price and are judged at every moment, with the risk $\frac g2n^2\Sigma$ as above, in any steady outcome, linear or not, in which $e$, $M$ and what they hold have finite mean squares. Let $\zeta$ be the mean square of the part of their joint position that the public cannot see. If the price has no jumps, $V\ge G^2\Sigma^2\zeta^3/(4\sz^4)$. So such correctors get below any given error only if the public comes to know nearly all of what they hold. \emph{Proof.} Let $N$ be their joint position and $b$ the drift of $p$ for those who know the value. Each holds what is best just then, so $G\Sigma N=\nu e+b$. The public expects zero on the right, so all of $N$ is hidden, and $\E N^2=\zeta$. Put $h=\E eN$. As $V$ is constant, the variance rate of $p$ has the mean $\Sigma$, and its covariance rate with $\mu$ has the mean $\Sigma-\E be=\Sigma+\nu V-G\Sigma h$. The public sees $M+N$, so $\E pM=h$ and $\E bM=-\E bN$. As $\E pM$ is constant, the covariance rate of $p$ and $M$ has the mean $\nu h+\E bN=G\Sigma\zeta$. News and mistakes are independent, so $(\Sigma+\nu V-G\Sigma h)^2/\Sigma+(G\Sigma\zeta)^2/\sz^2\le\Sigma$. Hence $G\Sigma h\ge\Sigma-\Sigma\sqrt{1-G^2\Sigma\zeta^2/\sz^2}\ge G^2\Sigma^2\zeta^2/(2\sz^2)$, and $h^2\le V\zeta$ gives the bound. \qed
+\end{itemize}
+
+\Credit
+That somebody who holds what others do not want asks a premium for it is standard \known{the premium for risk}. It is in the noise traders of \citet{delong1990}, in \citet{campbellkyle1993} and in \citet{wang1993}. So the two powers of the payment speed in the bound and the linear rise of the typical error with the noise are not findings of ours. For little risk the bound itself follows from the last two, if the rate of interest is put in the place of the rate of payment. In models with random supply in which the holders live for a short time and must then sell at the market price, the same ingredients give two equilibria below a border and none above it \citep{spiegel1998,banerjee2011,greenwoodvayanos2014}. The second equilibrium comes from people who fear the movement of the price that their own fear causes. If holders live longer this limit recedes, and the second equilibrium vanishes in the end (\citealp{albagli2015}, who proves the last for a simple case). Here it does not arise: the price is a best estimate, and its variance rate is that of the news, whatever the error is. With risk aversion and fees \citet{garleanupedersen2018} find that the inefficiency that remains is twice the risk aversion times the fee, in one linear equilibrium.
+
+The budget is also known to first order \known{\citealp{garleanupedersen2022}}. In \citet{garleanupedersen2022} the cost of being active fixes a total of squared rewards per unit of risk, and it is split over independent portfolios so that the common factors carry it. \citet{kozaknagelsantosh2018} show that the error is risk aversion times common risk times mistaken demand, so that large errors can only sit along common factors. In our units their total is the statement that nobody earns more than the bill. That prices can be bounded by ruling out too good a reward for risk is due to \citet{cochranesaarequejo2000}. With limited capital the excess return per unit of volatility is at most what capital is worth at the margin \citep{grombvayanos2018}. Arbitrage capital can itself drive the prices of identical assets apart \citep{kondor2009}, and in the management of assets competition leaves the public a fair return and no more \citep{berkgreen2004}. That the visibility of the value and the time until it is paid sort markets is known in words \citep{shleifervishny1997,gromb2010}.
+
+What we add is the exact outcome with news that never stops, with the hidden part of the noise computed and not assumed, the statement that the first-order budget is a lower bound, and part (iii) \ours{Theorems~\ref{st:thm:risk} and~\ref{st:thm:budget}}. We are not aware of these in print. We read \citet{garleanupedersen2018,garleanupedersen2022} and \citet{gromb2010} in part, \citet{campbellkyle1993} and \citet{spiegel1998} in earlier versions and in part, \citet{greenwoodvayanos2014} and \citet{grombvayanos2018} in the statements that matter here, \citet{wang1993} in full, \citet{albagli2015} in part in a version of 2012, \citet{delong1990} through notes, and of \citet{cochranesaarequejo2000} and \citet{kondor2009} the abstracts.
+
+\Meaning
+\emph{It means} that cheaper trading helps up to a point. What is left after it is a price for bearing risk until somebody pays, and it falls if payment comes sooner or if the bill for being a corrector falls. While the bill is small, the time until payment comes in at least with its square, and the bill only at the first power. If mistakes become less alike, the error of the market falls and those of single shares rise, but with free entry the total hardly changes.
+
+It means also that a whole market can be much further off than its shares are against each other, with no gate that is closed and nobody who errs about a single share. Mistakes about single shares differ and are spread over many portfolios. Mistakes about the market are alike and sit in one. The correctors look at news times noise, and the budget goes there.
+
+\emph{It does not mean} that correction always goes on when the value is paid to the holder. It does if the correctors are a given group. If they look ahead and come and go by their pay, it is proved only for bills below $(1+\sqrt2)\,\nu/g$. At this bill and above it there is no steady linear outcome with such correctors, and what happens then is open.
+
+Nor does it mean that the sizes in the example are those of real markets. We tried the same formula with rough numbers for 500 shares, in which the market swings by 15 per cent a year and each share by 25 per cent on its own. It made the typical error of the market 113 times that of a large share's own part, where published estimates find the two about equal. So as it stands the split by $\lambda_i$ fails a first look at real sizes, or the numbers for the mistakes were wrong. We cannot tell which. The first-order budget is also not a ceiling. For people who are judged at every moment our second reading puts the total between $g\chi/(2\nu^2)$ and $2g\chi/\nu^2$. That no outcome at all can exceed the upper number if entry is open is derived for such people and a price without jumps. A second reader has derived it too. In that case free entry gives
+\begin{equation}\label{st:eq:Psi2}
+ \frac{g\chi}\nu=\frac{v\,(2+v)^2}{2(1+v)^2}
+\end{equation}
+in a steady linear outcome, so $v$ lies between $\frac{g\chi}{2\nu}$ and $\frac{2g\chi}\nu$.
+
+\emph{Its conditions} are normal news without a return to a mean, trading that is free, small correctors who know the value and have a constant risk aversion, mistaken trades that die out at the same rate at which positions are paid, and outcomes that are steady and linear. The value is hidden, and the price is the best public estimate. For an error that everybody can see, and that moves independently of the news, the pay of a corrector who looks ahead has no top as the error grows. For one who is judged at every moment it has one. The first statement was computed by two readers, the second was derived by two. For a hidden one, and a corrector who looks ahead, it stays below $(1+\sqrt2)\,\nu/g$ in every steady linear outcome without an outside signal, by the proof of Theorem~\ref{st:thm:risk}(ii). For one who is judged at every moment it has no top: the right side of \eqref{st:eq:Psi2} rises from zero without bound. So with such people there is a steady linear outcome with correctors at every bill. If the value is never shown, the pay even falls again when the error is large. The next section shows what follows from that.

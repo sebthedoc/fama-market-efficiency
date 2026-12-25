@@ -1,0 +1,196 @@
+\section{When correction itself stops}\label{app:stops}
+
+These proofs stand behind Section~5.3 of the text and behind what Section~4.4 says about risk. Up to here the income of the correctors was taken for granted, and they did not mind risk. Now two things can go wrong. The people who pay for correction may leave when they lose too much. And the correctors may fear risk while each of them has a fixed cost of being there. In both cases correction can stop altogether, and cheaper or better means of correcting do not always help.
+
+\subsection{Payers who may leave}\label{app:f:payers}
+
+\emph{Setting.} The value is as in Lemma~\ref{app:c:rate}, with $a>0$ and normal, so that $V_0=\Sigma/(2a)$. All traders know it. They know the public record too, and may toss coins as in Appendix~\ref{app:parts}. The public sees only the flow, and at the start it knows only the law of the value. The bounds for all strategies (the bound on the loss just before Lemma~\ref{st:lem:loss}, the bound in Proposition~\ref{st:prop:last}, and Theorem~\ref{st:thm:rule}) hold for every start that Theorem~\ref{dp:thm:low} allows, with the value as the only part. The strength $\sigma$ of the noise is now chosen by the people behind it, in advance and for all time, by the loss that they expect. If all correctors together earn $m$ per unit of time before their costs, the others lose $m$, and their \emph{loss per unit of volume} is $\ell=m/\sigma$. They choose $\sigma=D(\ell)$, where $D$ is continuous, not increasing, positive for $\ell<L$ and zero from $L$ on, with $0<L<\sqrt\Sigma$. So $L$ is the loss at which they give up. Whoever rents capacity rents a fixed amount for all time, not drawn by lot, and pays for it also when it is not used. (If it could be rented by the hour, the rent would be a charge on each order, and the bounds below would be lower.) Everybody takes $\sigma$ as given, unless something else is said. A market with $\sigma>0$ is \emph{open}. In a closed market nothing is told and the error is $V_0$.
+
+\emph{Volume} here means the standard deviation of the noise orders per square root of time. It is not a number of shares: Brownian noise has an infinite turnover. If orders are collected over intervals of length $\Delta$, the expected noise turnover per unit of time is $\sigma\sqrt{2/(\pi\Delta)}$, and the loss per share is $\ell\sqrt{\pi\Delta/2}$.
+
+Put $s(V)=\sqrt{\Sigma-2aV}$ and
+\begin{equation}\label{st:eq:VL}
+ V_L=\frac{\Sigma-L^2}{2a},\qquad\text{so that}\qquad s(V)<L\iff V>V_L .
+\end{equation}
+By Lemma~\ref{app:c:rate}(ii) the loss per unit of volume is at most $s(V)$, for all strategies. So an accurate price allows a high tax on trading. We first ask what many small correctors do.
+
+\begin{lemma}[the loss under competition]\label{st:lem:loss}
+At the volume $\sigma>0$ and the total capacity $\cT>0$, the long-run error in the competitive equilibrium of Theorem~\ref{cl:thm:law}(i) is the solution $V\in(0,V_0)$ of $\sigma s(V)=\cT V$, and the loss per unit of volume is $s(V)$.
+\end{lemma}
+\begin{proof}
+The price is the filter of $dY=(\cT/\sigma)\mu\,dt+dZ$, whose error solves $\dot V_t=\Sigma-2aV_t-(\cT/\sigma)^2V_t^2$ and tends to the root of $\sigma^2s(V)^2=\cT^2V^2$. The left side falls and the right side rises in $V$, so there is one root. Revenue is $\cT V$, and $\ell=\cT V/\sigma=s(V)$.
+\end{proof}
+
+\begin{theorem}[better means close the market]\label{st:thm:close}
+Let the total capacity $\cT$ of many small correctors be given. For $0<r<1$ write $V=V_0(1-r^2)$, so that $s(V)=\sqrt\Sigma\,r$, and
+\[
+ \Phi(r)=\frac{\sqrt\Sigma\,r\,D(\sqrt\Sigma\,r)}{V_0(1-r^2)} .
+\]
+\begin{enumerate}[label=(\roman*)]
+\item The open markets are the solutions of $\Phi(r)=\cT$ with $D(\sqrt\Sigma\,r)>0$. They exist if and only if $\cT\le\cT_c=\max\Phi<\infty$.
+\item The largest open volume does not rise with $\cT$, and it is positive at $\cT_c$. So as capacity grows the price becomes more accurate up to a last point with $V>V_L$. Beyond it the market is closed: the volume jumps to zero, and the error jumps to $V_0$. A closed market is consistent at every capacity $\cT>0$, since the first small payer would lose nearly $\sqrt\Sigma>L$ per unit of volume. The theorem speaks of the open ones.
+\item For $D(\ell)=\sigma_0(1-\ell/L)^+$ the last open market has
+\[
+ r_c=\frac{1-\sqrt{1-L^2/\Sigma}}{L/\sqrt\Sigma},\qquad \frac\sigma{\sigma_0}=\frac{1-r_c^2}2 .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Insert $\sigma=D(\ell)$ and $\ell=s(V)$ in Lemma~\ref{st:lem:loss}. $\Phi$ is continuous on $[0,L/\sqrt\Sigma]$, zero at both ends and positive between them. So it takes every value in $(0,\cT_c]$, and its maximum is at a point with $D>0$. (ii) The largest volume belongs to the least root of $\Phi(r)=\cT$, and this root rises with $\cT$. At $\cT_c$ it is a maximiser, where $D>0$. An open market has $s(V)<L$. (iii) With $\bar r=L/\sqrt\Sigma$ the derivative of $\ln\Phi$ vanishes where $\frac r{\bar r-r}=\frac{1+r^2}{1-r^2}$, that is $\bar r=2r/(1+r^2)$, which has one root in $(0,1)$. Then $1-r/\bar r=(1-r^2)/2$.
+\end{proof}
+
+\emph{In plain words.} Give the correctors better means. The price gets better, the others lose more on each trade, and some of them leave. With fewer of them the same means bring the price even closer to the value, and more leave. If they have a loss at which they give up, below the size of the news, the circle ends in a jump. With linear demand and $L=0.8\sqrt\Sigma$ the last open market still has $0.375$ of the volume at no loss and an error of $0.75\,V_0$. It is needed that $L<\sqrt\Sigma$ strictly. For linear demand with $L=\sqrt\Sigma$ one finds $\Phi=\frac{\sigma_0\sqrt\Sigma}{V_0}\,\frac r{1+r}$, which rises all the way, so the volume fades to zero and does not jump. And if $D(\sqrt\Sigma)>0$, then $\Phi$ is unbounded, and there is an open market at every $\cT$. One corrector who announces her rule and counts on the reaction does not fall into the circle. She can keep any error above $V_L$, and with it an open market.
+
+\begin{theorem}[$2k$ or nothing]\label{st:thm:entry}
+Let small correctors rent capacity at the rate $k$, $0<2k<V_0$, as long as a unit of it earns its rent at the present volume.
+\begin{enumerate}[label=(\roman*)]
+\item If $V_L<2k$, there is exactly one open market. Its error is $2k$ and its volume $D(s(2k))$.
+\item If $V_L\ge2k$, there is none, and the error is $V_0$.
+\end{enumerate}
+So the payers never move the error away from $2k$. They decide whether there is a market. As the rent falls through $V_L/2$, the volume goes to zero without a jump, and the error jumps from $V_L$ up to $V_0$.
+\end{theorem}
+\begin{proof}
+In an open market entry stops exactly when a unit earns its rent, $\frac12V=k$ (Theorem~\ref{cl:thm:law}). Then the loss is $s(2k)$, by Lemma~\ref{st:lem:loss} with the capacity $\cT=\sigma s(2k)/(2k)$. The volume is $D(s(2k))$, which is positive if and only if $s(2k)<L$, that is $V_L<2k$. As $k$ falls to $V_L/2$, $s(2k)$ rises to $L$ and $D$ falls to zero.
+\end{proof}
+
+A natural guess is that free entry leaves the larger of the two numbers $2k$ and $V_L$. It is wrong. A corrector takes the presence of the payers as given, so while the error is above $2k$ it pays to rent more, also when the error comes near $V_L$. The closed market in (ii) is consistent because the others foresee that correctors would come as soon as there is volume.
+
+What if the correctors see the reaction? Suppose that they enter one after the other, that the volume follows the capacity present at the largest open level, and that each compares the rent with what a unit earns after her own entry.
+
+\begin{theorem}[entry that sees the reaction]\label{st:thm:seen}
+Let $\Phi$ rise up to one point $r_c$ and fall after it, and let $V_c=V_0(1-r_c^2)$. The error that entry leaves is $\max\{2k,V_c\}$, and $V_c>V_L$. For $D(\ell)=\sigma_0(1-\ell/L)^+$
+\[
+ V_c=\frac{2\sqrt{V_LV_0}}{1+\sqrt{V_L/V_0}}\ \ge\ \sqrt{V_LV_0} .
+\]
+If $2k<V_c$, a lower rent changes neither the error nor the volume. Those who are in keep $\frac12V_c-k$ per unit of capacity.
+\end{theorem}
+\begin{proof}
+On the rising part the error falls continuously as $\cT$ grows to $\cT_c$. Beyond $\cT_c$ no market is open and capacity earns nothing. So entry goes on until $\frac12V=k$ or $\cT=\cT_c$, whichever comes first. $D>0$ at $r_c$ gives $V_c>V_L$. For linear demand $L/\sqrt\Sigma=2r_c/(1+r_c^2)$ by Theorem~\ref{st:thm:close}(iii). So $\frac{V_L}{V_0}=\bigl(\frac{1-r_c^2}{1+r_c^2}\bigr)^2=\bigl(\frac w{2-w}\bigr)^2$ with $w=V_c/V_0$. Solve for $w$. The inequality holds because $1+\sqrt{V_L/V_0}\le2$.
+\end{proof}
+
+Large correctors who pay a fee for being there can also stop at a stroke. We take the last one.
+
+\begin{proposition}[the last corrector]\label{st:prop:last}
+Let one corrector take the volume as given, announce her rule, rent capacity at the rate $k$ with $0<2k<V_0$, and pay a fee $\varphi>0$ per unit of time for being there. If she stays, the error is $V_1=(2kV_0^2)^{1/3}$, the volume $D(s(V_1))$, and before the fee she earns
+\[
+ P(k)=s(V_1)\,D(s(V_1))\Bigl(1-\sqrt{2k/V_1}\Bigr).
+\]
+If $V_1>V_L$ and $P(k)\ge\varphi$ there is a market with her. If $P(k)<\varphi$ there is no outcome in which she is there for certain. If she then stays away for good, because she knows that the volume would follow her, the error is $V_0$ and the others trade the full volume $D(0)$ at no loss.
+\end{proposition}
+\begin{proof}
+At the volume $\sigma$ and the error $V$ her revenue is $m\le\sigma s(V)$ by Lemma~\ref{app:c:rate}(ii). With the mean square $X$ of her orders and the capacity $T$, trading and rent cost $X/(2T)+kT\ge\sqrt{2kX}$, and $X\ge m^2/V$ by the Cauchy--Schwarz inequality. So she keeps at most $m(1-\sqrt{2k/V})\le\sigma s(V)(1-\sqrt{2k/V})$. The orders $\frac{\sigma s(V)}V(\mu-p)$ with the best $T$ attain this. The logarithmic derivative of the right side vanishes only where $V^{3/2}=\sqrt{2k}\,V_0$, which is $V_1$ and does not depend on $\sigma$. Insert $\sigma=D(s(V_1))$. If nobody corrects, nobody is taxed.
+\end{proof}
+\emph{An example.} Let $\Sigma=V_0=\sigma_0=1$, linear demand with $L=0.8$, and $\varphi=0.02$. As the rent falls she leaves at $k=0.036$. Just before that the error is $0.42$. Just after it is $1$.
+
+This is a statement about a corrector who foresees the volume when she decides whether to stay, but not when she sets her rule. If she took the volume $D(0)$ as given she would come back, and there would be only an outcome in which she is there by chance, with a probability that falls from one without a jump. If she foresaw the volume in both decisions, cheaper means would never drive her away.
+
+Is the loss of the market necessary? Not if the correctors hand a part of their income back.
+
+\begin{theorem}[what a refund could do]\label{st:thm:rule}
+Let the public see only the flow and what it knew at the start. Let the correctors, who may use any strategies, pay a part of their income to the others in proportion to volume, without money from outside, and let these payments tell nothing. Let $\ell'<L$ be the net loss per unit of volume in an open market in which they cover their costs with capacity that each of them rents in one amount for all time, not drawn by lot. Then
+\[
+ V\ge2k\qquad\text{and}\qquad \ell'\ge s(V)\sqrt{2k/V},\qquad\text{hence}\qquad V>V_P=\frac{2k\,\Sigma}{L^2+4ak} .
+\]
+One corrector who commits herself attains every $V>\max\{2k,V_P\}$. If $V_L>2k$, then $2k<V_P<V_L$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{app:c:rate}(i) the flow must tell at least $\frac12(\Sigma/V-2a)=s(V)^2/(2V)$ nats per unit of time, and by \citet{kadotazakaiziv1971} this needs total orders with a mean square $X\ge\sigma^2s(V)^2/V$. As in the last proof, costs are at least $\sqrt{2kX}\ge\sigma s(V)\sqrt{2k/V}$, and what the correctors keep, $\sigma\ell'$, covers them. Also $m\ge\sqrt{2kX}\ge m\sqrt{2k/V}$ with $m>0$ gives $V\ge2k$. The bound on $\ell'$ falls in $V$ and equals $L$ at $V_P$. Orders in proportion to $\mu-p$ with the best capacity give equalities, and the rest of the revenue is handed back. At $V=2k$ the bound is $s(2k)$, which is above $L$ if and only if $V_L>2k$, so then $V_P>2k$. At $V_L$ it is $L\sqrt{2k/V_L}<L$, so $V_P<V_L$.
+\end{proof}
+Published news escapes this bound, since a report lowers the error without orders. Who pays for the report is another question.
+
+\subsection{Correctors who fear risk}\label{app:f:risk}
+
+\emph{Setting.} Now $a=0$: the value follows $d\mu=\sqrt S\,dW$, and an error can pile up without end. Noise is a \emph{position} $M$ that people hold by mistake or for reasons of their own. New ones come, and old ones are undone at the rate $\nu>0$:
+\[
+ dM=-\nu M\,dt+\sigma\,dB,\qquad W,\ B\text{ independent Brownian motions}.
+\]
+So $1/\nu$ is the average life of a mistaken trade. The public sees the total $M+Y$, where $Y$ is what the correctors hold together, and it may also see an outside signal $dY'=(\mu-p)\,dt+\tau\,dB'$ about the value, with a Brownian motion $B'$ that is independent of $W$ and $B$ together. The price is its best estimate, $p=\E[\mu\mid\mathcal F]$. Correctors know $\mu$, trade without cost and do not feel their own effect on the price. We write $e=\mu-p$ and $V=\E e^2$, and we look for \emph{steady linear outcomes}: $Y=\beta e$ with a constant $\beta\ge0$, and a constant $V$.
+
+\begin{lemma}[what the public learns]\label{st:lem:filter}
+Let $\beta>0$ or $d>0$. Put $r=(S+\nu V)/(S+\sigma^2/\beta^2)$, with $r=0$ for $\beta=0$, and $d=\sqrt S/\tau$, the rate at which the outside signal alone would correct the price ($d=0$ without one). In a steady linear outcome $0\le r<1$, the variance rate of the price is $S$, the price moves towards the value at the mean rate $h\,e$, and
+\[
+ h=\frac{S(1-r)}V,\qquad h=\nu r+\frac{d^2V}S,\qquad \frac{d\langle p,e\rangle}{dt}=-S(1-r),\qquad \frac{d\langle e\rangle}{dt}=2S(1-r).
+\]
+Here $r$ is the share of a piece of news that the price takes up at once. If there is no outside signal, $d=0$, then $V=\frac S\nu\cdot\frac{1-r}r$, and $\beta\sqrt S/\sigma=r/\sqrt{1-r^2}$. If $\beta=0$ and $d>0$, then $V=S/d$.
+\end{lemma}
+\begin{proof}
+Let $N=M+\beta e$, which the public sees. Then $(dN+\nu N\,dt)/\beta+dp=\nu e\,dt+\sqrt S\,dW+(\sigma/\beta)dB$ is known to it as well, and conversely this record and $p$ give $N$. So the public learns from two records with independent noise. In the steady state $dp=r\,(\nu e\,dt+\sqrt S\,dW+\frac\sigma\beta dB)+\frac V{\tau^2}(e\,dt+\tau\,dB')$, where the first weight is the covariance rate of the news of the record with $\mu$, which is $\nu V+S$, over its variance rate. As $p$ is a best estimate and $V$ is constant, the variance rate of $p$ equals that of $\mu$, which is $S$: $\ r(\nu V+S)+V^2/\tau^2=S$. Without the first record this is $V=\sqrt S\,\tau=S/d$, and in general $V/\tau^2=d^2V/S$. The drift of $p$ is $(\nu r+d^2V/S)\,e$, and $V$ times this rate is $S-rS$. The covariance rate of $p$ and $\mu$ is $rS$, which gives the last two formulas. For $d=0$ insert $h=\nu r$ and solve the definition of $r$ for $\beta$.
+\end{proof}
+
+A corrector has the constant risk aversion $g$. She may hold any position $n_t$ that depends on the past and is at most a constant times one plus the largest past gap. We consider two ways of being paid. In the first, the value is \emph{never shown} to anybody, and she gains only $\int n\,dp$ from the market. In the second, positions \emph{mature}: a share $\nu$ of what anybody holds is paid out per unit of time at the value $\mu$, seen by the holder only. Then she gains $\int n\,(dp+\nu e\,dt)$. Her \emph{pay} is the largest long-run rate of $-\frac1g\ln\E e^{-g\cdot\text{gain}}$.
+
+\begin{lemma}[the pay of one small corrector]\label{st:lem:pay}
+In a steady linear outcome let $j=h$ if the value is never shown and $j=h+\nu$ if positions mature. Let $q>0$ be the positive root of
+\begin{equation}\label{st:eq:q}
+ \bigl(j+gS(1-r)\,q\bigr)^2=2gS\,h\,q+2g^2S^2(1-r)\,q^2 .
+\end{equation}
+Her pay is $S(1-r)\,q$, and in the limit of a long horizon she holds $n=\dfrac{j+gS(1-r)q}{gS}\,e$. Near the end of the horizon she holds less.
+\end{lemma}
+\begin{proof}
+Let $H$ be the horizon. Let $q(t)$, $c(t)$ solve, in the remaining time $t$,
+\[
+ \dot q=\frac{(j+gS(1-r)q)^2}{gS}-2hq-2gS(1-r)q^2,\qquad \dot c=S(1-r)q,\qquad q(0)=c(0)=0 .
+\]
+The leading coefficient on the right is $-gS(1-r)(1+r)<0$ and the constant term is positive, so $q(t)$ rises to the positive root of \eqref{st:eq:q}, and $c(t)/t\to S(1-r)q$. Let $w$ be her gain so far. By It\^o's formula and Lemma~\ref{st:lem:filter}, the drift of $U=\exp\bigl(-g(w+\frac12q(H-t)e^2+c(H-t))\bigr)$, divided by $-gU$, is
+\[
+ n\,j\,e-q\,h\,e^2+qS(1-r)-\tfrac12\dot q\,e^2-\dot c-\tfrac g2\bigl(n^2S-2nqeS(1-r)+2q^2e^2S(1-r)\bigr),
+\]
+which is at most zero, with equality for the $n$ of the lemma with $q=q(H-t)$. So $U$ is $U_0$ times an exponential of a nonnegative integral times a stochastic exponential whose integrand grows at most linearly in the past of the gap. The latter is a martingale by the criterion of Bene\v s \citep[Corollary~3.5.16]{karatzasshreve1991}. Hence $\E e^{-gw_H}=\E U_H\ge U_0$, with equality for the stated position. This is the claim, since $q(H)$ stays bounded.
+\end{proof}
+
+\emph{First case: positions mature.} The value reaches the holder, though late. The risk is that the gap may first widen. A person who holds more for herself alone needs others to pay a premium for it, and this premium is an error that stays.
+
+\begin{theorem}[a second error that cheap correction does not remove]\label{st:thm:risk}
+Let positions mature, and let there be no outside signal. Let $R(r)=\frac1r\sqrt{\frac{1-r}{1+r}}\,\bigl(2+r+\sqrt{2-r^2}\bigr)$.
+\begin{enumerate}[label=(\roman*)]
+\item If the correctors are a fixed group with the joint risk aversion $G$ (the inverse of the sum of $1/g$ over its members), there is exactly one steady linear outcome. In it $R(r)=G\sigma\sqrt S/\nu$ and $V=\frac S\nu\cdot\frac{1-r}r$. The error is less than
+\[
+ \frac{G^2S^2\sigma^2}{8\,\nu^3},
+\]
+and its ratio to this number tends to $1$ as $G\sigma\sqrt S/\nu\to0$.
+\item If anybody may join, and each has the risk aversion $g$ and pays $f$ per unit of time for being there, then for $gf<(1+\sqrt2)\,\nu$ there is exactly one steady linear outcome with correctors, and $V/\bigl(g f S/(2\nu^2)\bigr)\to1$ as $gf/\nu\to0$. For $gf\ge(1+\sqrt2)\,\nu$ there is no steady linear outcome with correctors. We do not say what happens then: without correctors the price would stand still, and somebody whose position is paid at the value would bear no risk from it, so that state is no equilibrium either.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Here $h=\nu r$ and $j=\nu(1+r)$. With $u=gSq/\nu$ \eqref{st:eq:q} is $(1+r+u(1-r))^2=2ur+2u^2(1-r)$, with the positive root $u=\bigl(1-r-r^2+\sqrt{2-r^2}\bigr)/(1-r^2)$. (i) Together they hold $\beta e$ with $\beta=\frac\nu{GS}(1+r+u(1-r))=\frac\nu{GS}\cdot\frac{2+r+\sqrt{2-r^2}}{1+r}$. Set this equal to $\frac\sigma{\sqrt S}\,r/\sqrt{1-r^2}$ from Lemma~\ref{st:lem:filter}. This gives $R(r)=G\sigma\sqrt S/\nu$. The product $\frac{2+r+\sqrt{2-r^2}}r$ falls in $r$, and so does the root, so $R$ falls strictly, from $\infty$ to $0$. The ratio of $V$ to the number in the theorem is $\frac{8(1-r)}{r\,R(r)^2}=\frac{8r(1+r)}{(2+r+\sqrt{2-r^2})^2}$. As $\sqrt{2-r^2}>r$, this is below $\frac{8r(1+r)}{4(1+r)^2}<1$, and it tends to $1$ as $r\to1$. (ii) The pay is $\frac\nu g\,u(1-r)=\frac\nu g\cdot\frac{1-r-r^2+\sqrt{2-r^2}}{1+r}$. It falls strictly from $\frac\nu g(1+\sqrt2)$ at $r=0$ to $0$ at $r=1$, since the numerator falls and the denominator rises. Entry stops where it equals $f$. Near $r=1$ the pay is $\frac\nu g\,2(1-r)$ to first order, and $V\approx\frac S\nu(1-r)$.
+\end{proof}
+
+\emph{In plain words.} The correctors hold the other side of the noise. The part of it that the public has not guessed they cannot sell without telling what they know, so they carry it, and they want to be paid for the risk. No fall in the cost of trading removes this. With a fixed group the error depends on the noise. With free entry at a cost per person the noise drops out, and the variance of the news stays in.
+
+\emph{Second case: the value is never shown.} Now correctors are paid by the market alone. The market comes round to their view only as fast as other people's mistakes are undone, or as the outside signal tells.
+
+\begin{theorem}[a border, and two outcomes besides silence below it]\label{st:thm:silence}
+Let the value be never shown to the holder, let each corrector have the risk aversion $g$, and let the public know how strongly the correctors trade together, that is, know $\beta$.
+\begin{enumerate}[label=(\roman*)]
+\item The pay in a steady linear outcome is $\dfrac hg\cdot\dfrac{1-r}{1+r}$. Without an outside signal it is $\dfrac\nu g\cdot\dfrac{r(1-r)}{1+r}$.
+\item \emph{No outside signal, a fixed number $N$ of small correctors.} Put $Q=g\sigma\sqrt S/(N\nu)$. Silence, in which nobody corrects and the public ignores the flow, is always consistent. An outcome with correction exists if and only if $Q<2$. It is unique among steady linear outcomes with correctors, and $V=\dfrac S\nu\cdot\dfrac{2Q^2}{4-Q^2}$.
+\item \emph{No outside signal, anybody may join at a cost $f>0$ per unit of time.} If
+\[
+ \frac{gf}\nu>3-2\sqrt2=0.1715\ldots,
+\]
+there is no steady linear outcome with small correctors. At equality there is one. If it is smaller there are two, with $r_1<\sqrt2-1<r_2$. At $r_2$ the error is small, about $2gfS/\nu^2$ for small $f$, and one corrector more lowers the pay of all. At $r_1$ the error is large, and one more raises it. At the border $V=\sqrt2\,S/\nu$. Silence is consistent for every $f$.
+\item \emph{With an outside signal of the rate $d>0$,} silence means that the price follows this signal alone, with $V=S/d$. It lasts if and only if $gf\ge d$. There are costs $f$ with $gf>d$ at which an outcome with correction exists as well if and only if
+\[
+ \frac d\nu<\frac{\sqrt2-1}2=0.2071\ldots .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) With $j=h$ and $u=gSq/h$ \eqref{st:eq:q} is $(1-r^2)u^2+2ru-1=0$, so $u=1/(1+r)$, and the pay is $\frac hg\,u(1-r)$. (ii) If nobody trades on information, the flow tells nothing, the price does not answer to it, and a position earns nothing. Otherwise each holds $\frac\nu{gS}\cdot\frac{2r}{1+r}e$ by Lemma~\ref{st:lem:pay}, and $N$ times this is $\beta$. With $\beta$ from Lemma~\ref{st:lem:filter} this reads $Q=2\sqrt{(1-r)/(1+r)}$, which falls from $2$ to $0$ in $r$. Solve for $r=\frac{4-Q^2}{4+Q^2}$. (iii) The function $\frac{r(1-r)}{1+r}$ has its only maximum at $r=\sqrt2-1$, with the value $3-2\sqrt2$. More correctors mean a smaller $Q$ and a larger $r$ by (ii). $V=\frac S\nu\frac{1-r}r$, and for small $f$, $\frac12(1-r_2)\approx gf/\nu$.
+
+(iv) In silence $r=0$, $h=d$ and $V=S/d$ by Lemma~\ref{st:lem:filter}, so the first small corrector would earn $d/g$. The two equations for $h$ in Lemma~\ref{st:lem:filter} give $h(h-\nu r)=(1-r)d^2$. So for fixed $r$ and $\nu$ the ratio $h/d$ falls as $d$ rises. The pay at $r$ equals $d/g$ where $h=d\,\frac{1+r}{1-r}$. Inserted, this is $\frac d\nu=\frac{1-r^2}{5-2r+r^2}$, and the pay exceeds $d/g$ if $d/\nu$ is smaller than that. An outcome with correction at a cost with $gf>d$ needs such an $r$, and it is enough. The fraction has its maximum at $r=3-2\sqrt2$, where it is $(\sqrt2-1)/2$.
+\end{proof}
+
+\emph{What the public must know.} The theorem takes it that the public knows $\beta$, and in silence that $\beta=0$. What if it has to learn this from the flow? Then a given group of correctors has one lasting outcome and not two. If $Q<2$ it is the one with correction, and if $Q\ge2$ it is silence. A public that gives the flow no weight at all would still leave the price where it is, but the smallest attention ends this state if $Q<2$. How the public learns decides only how long it takes. If being there has a cost, the state without correctors does last. The first few are paid too little to stay, even when the public knows them exactly, though they can earn much for a while before it has noticed them (computed, not proved). We have this from computations with linear orders and a simple rule of learning, for correctors who are judged at the market price at every moment; for them the limit is $1$ and not $2$. For correctors who look ahead we have computed only the case in which the public has already learned.
+
+\emph{What the two states mean.} At a cost below the border the same market can have correctors or none. The theorem does not say which of them holds. If joining and leaving follow the pay, and the public listens whenever an outcome with correction exists, the state with the small error and silence both last, and the state between them is a tipping point. That a market can stay in the less efficient of two lasting states after a passing shock is due to \citet{dowhansangiorgi2021}, with a different cause: there capital is locked in old positions. That knowledge can be worth more when more people have it, if one must sell before the truth is out, and that a market may then have a state in which nobody pays for it, is in \citet{chamley2007}, with other news and without fear of risk; an earlier form is in \citet{frootscharfsteinstein1992}. We have read the introduction of the first, and the second in part. In a lasting market where people pay for knowledge, \citet{cai2019} finds several steady states, one of them with nobody informed, and passing shocks with long effects; this work too we have read in part. That information can be worth more when more people have bought it, so that two such markets are possible, was shown before in examples by \citet{avdis2011}, in the market of Wang among others, where people choose once and for all before trading; we have read the working paper in part. The market itself is close to that of \citet{wang1993}, where informed and uninformed investors trade for ever and the number of the informed is given. Let the fear of risk of his uninformed go to zero, and with it the rate of interest and the speed at which the hidden part of his dividends returns to its mean, while the risk aversion of the informed over wealth stays fixed. Then one arrives at the market of this theorem, with his dividends as the outside signal of part (iv). The limit $Q=2$ and lasting silence appear only if this signal vanishes as well, after the other limits. (This is our derivation from his equations. It has been derived a second time and checked by two separate programs, but it is not a full proof of convergence.) He solves his by computation, has no cost of being informed, and does not discuss whether there are several outcomes. He does note that what the price tells can change abruptly when nobody is informed, and that he has a variant in which it then tells nothing. That is close to our silence. A number that divides markets with and without a lasting price was found by \citet{spiegel1998} for holders with short lives; with longer lives such a limit recedes \citep{albagli2015}. We did not find the exact pay in (i), the limit $Q=2$ or the border in (iii) in the works that we could read.
+
+\emph{How far this goes.} The theorem is about small correctors, one asset, steady linear outcomes, and trading that is free. Its number is not a border for a whole market: somebody who corrects many assets for one cost $f$ adds up the pay from all of them, and can stay at a far higher $f$ (the text of Section~5.3 has the exact statement and its conditions). In computations a rent for trading capacity lowers the border (from $0.17$ to $0.14$ at a rent of $0.01$ in units of $S/\nu$, and to $0.095$ at $0.1$), and two to six persons who count their own effect raise it, up to $0.232$ for two, if each pays for her capacity what it is worth to her at the margin. One corrector alone, known to the public, never corrects if there is no outside signal: her income depends on the public record only, the record depends on the value only through her, and so a unique best plan of hers cannot depend on the value. If positions are paid out at the value at a small rate $d$, she may correct, and in computations her error is then near $S/\sqrt{\nu d}$. With a weak public signal it is large as well. How fast correctors come and go is not in the model.
+
+\subsection{What is known, and how far these proofs have been read}
+
+That a market can break down when the uninformed may leave is old \citep{glostenmilgrom1985,spiegelsubrahmanyam1992}. That cheap knowledge can drive them away is in \citet{fishmanparker2015}. The circle of Theorem~\ref{st:thm:close}, for one informed trader and one fact, is in \citet{mendelsontunca2004}, together with the restraint of a trader who sees it. In \citet{glodegreenlowery2012} firms buy expertise up to the point at which more would break trade. In the works that we could read we did not find the jump of the error at the border of Theorem~\ref{st:thm:entry}, nor the numbers $V_c$ and $V_P$. Our search was short.
+
+A premium for holding what others do not want is standard \citep{delong1990,campbellkyle1993,wang1993}. In the market of Campbell and Kyle, which we have read in the version of 1988, and in that of Wang if all are informed, long-lived holders leave for little risk the error $G^2S^2\sigma^2/(2\nu(\nu+i)^2)$, with $i$ the rate of interest, $G$ the joint risk aversion over wealth, and $S$ the variance rate of all news about the discounted dividends. The error is the variance around a constant discount, for noise independent of the news and no growth in the number of holders. This is our arithmetic from their equations. At $i=\nu$ it is the number in Theorem~\ref{st:thm:risk}(i). With free entry of market makers who fear risk and pay a fixed cost, \citet{grossmanmiller1988} find in a market with three dates that the mean squared price concession does not depend on the size of the imbalance; we have read the model in NBER working paper 2641, and this form of the statement is our arithmetic from their equation~(19). The theorem adds the exact error if positions pay without telling the public anything, and free entry in this lasting market.
+
+The results of Section~\ref{app:f:payers}, the first-order formulas of Theorem~\ref{st:thm:risk}, and parts (ii) and (iii) of Theorem~\ref{st:thm:silence} were derived twice, by two AI readers. The proofs in Section~\ref{app:f:risk} are written for this appendix. They give the exact forms, also where the earlier work had only computed numbers, and they agree with those numbers. A second reader has since derived them again and has tested the lemmas on what the public learns and on the pay by a separate computation that starts from the market in short steps.

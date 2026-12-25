@@ -1,0 +1,42 @@
+\section{A formula that failed}\label{wi:sec:failed}
+The questions of the last section say where an error can live and not how large it is. We did try to do better. We wrote down a formula for the size of an error from costs, risk, and the speed at which truth is paid. We fixed it and its inputs before comparing it with ten published cases, though the outcomes of most of them were known to its author. A failed attempt can save others the trouble, so here it is.
+
+If the value can be seen, let $h$ be the yearly cost of holding, $d$ the share of the gap that is paid out each year, and $\nu$ the rate at which mistaken trades fade away by themselves. We set $\nu$ at a quarter a year, so that a mistaken trade lives for four years. Then the formula says
+\[
+\text{gap}=\frac{h}{d+\nu},
+\]
+or $h\,t$ if the day is known and $t$ years away, or no limit if the trade is forbidden. It takes the \emph{limit} at which correction stops for the size itself, as if every push went as far as it can. That was the bold step. If the value is hidden, let $\bar s$ be the yearly swing of the thing, $\chi$ the yearly cost of a person who studies it, as a share of that person's wealth, $g$ a measure of how much risk is disliked, and $w$ the part of all risk that comes from this thing. Then
+\[
+\text{gap}=\frac{\bar s}{d}\sqrt{\frac{g\,\chi\,w}{2}} .
+\]
+We compared it with two naive rules. The cost rule is $h/d$ (or $ht$), and nothing else. The swing rule is the yearly swing times the square root of the wait.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}L{5.6cm}rrrr@{}}\toprule
+Case, and source of the published gap & Gap, \% & Formula & Cost rule & Swing rule \\ \midrule
+Twin shares, mean of 12 pairs (a) & 8.4 & 12 & 83 & 156 \\
+Exchangeable listings (b) & 0.05 & 0.13 & 0.13 & 2.0 \\
+Palm and 3Com (c) & 44, at least & 27 & 27 & 28 \\
+Two like government bonds, a year (d) & 0.55 & 0.08 & 0.08 & none \\
+British closed-end funds (e) & 7.3 & 8.7 & 62 & 74 \\
+The Germany Fund at its peak (f) & 100 & 20 & 138 & 73 \\
+The same bet on two betting markets (g) & 5 or more & 3.4 & 3.4 & 50 \\
+A bet long before its day (h) & 5 & 2.8 & 0.4 & 46 \\
+The whole share market (i) & 15 to 25 & 8.9 & 6.7 & 30 \\
+One large share, its own part (j) & about 18 & 0.08 & 6.7 & 50 \\ \midrule
+Within a factor of three & & 7 & 6 & 4 \\
+Typical miss, large ones weighted up & & 7.1 & 4.7 & 8.1 \\
+Typical miss, all weighted alike & & 3.6 & 3.7 & 5.7 \\
+\bottomrule\end{tabular}
+\caption{The formula and two naive rules on ten cases. Inputs were fixed first. Two published gaps are weaker than they look: the 44 per cent for Palm counts from zero and not from the cash that the rest of 3Com held, and the 18 for a large share is our conversion. Two of the inputs, $\nu$ and $d$ for hidden values, have never been measured and were set at a quarter a year. The swing rule could be scored in nine cases only. Two further cases, where trade was forbidden, set no limit and were not scored. Misses are ratios between rule and published gap. The first line of misses is the root mean square of their logarithms, turned back into a factor, and the second is the plain mean, treated in the same way. Sources: (a) \citealp{dejong2009}; (b) \citealp{gagnonkarolyi2010}, abstract; (c) \citealp{lamontthaler2003}; (d) \citealp{fleckenstein2014}; (e) \citealp{gemmillthomas2002}; (f) \citealp{hardouvelis1993}; (g) \citealp{rothschildpennock2014}; (h) \citealp{le2026}, our conversion; (i) \citealp{poterbasummers1988}, abstract; (j) \citealp{chopolk2023}, introduction, our conversion.}\label{wi:tab:failed}
+\end{table}
+
+The formula had one more hit than the cost rule. Its typical miss is \emph{larger} if large misses count for more, 7.1 against 4.7, and about the same if all count alike, 3.6 against 3.7. The first difference comes from a single case, the last in the table. So the fair verdict is that the formula does not beat the naive rule.
+
+It fails in a way from which one can learn. For one large share it says 0.08 per cent and for the whole market 8.9. It had to say so, because it lets every corrector watch every share, and then the risk of a single one is almost nothing. Published estimates put both near 20 per cent. Either correctors do not watch everything, or the estimates measure something else. Its better hits, twins and funds, depend on $\nu$, which nobody has measured. With one year in place of four for the life of a mistaken trade the formula gives 3 per cent for the twins, with ten years 25.
+
+What held up better was the \emph{order}. Of the pairs that one can form among seven cases with a visible value, the formula puts one the wrong way round and the cost rule three. The Germany Fund is an eighth such case. The first count left it out, and it goes against the formula. With it the count is two against three. A right to exchange, a day of payment and a ban on short sales set that order.
+
+A second formula fared no better. If a discount on a closed fund stands for fees that will never be earned back, it should be the yearly fee divided by the fee and the payout together. That gives 12.0 per cent for old British funds, where 9.9 was observed, and 27.1 for young ones, where 1.25 was observed \known{data of \citealp{gemmillthomas2002}; our computation}.
+
+We also asked whether errors grow with the cost of correction with the powers that our laws give. For a hidden error that no trader knows whole the typical error grows with the cost to the power one third, when the cost is small (\WII, Theorem~\wref{W2}{pa:thm:law}). For a visible gap the formula above says power one. Three published episodes can be read in this way, where at least four are needed. Their powers run from $-1.7$ to $0.32$. The studies report only one part of the cost. So the laws are neither confirmed nor refuted, but \emph{untested} on this point \open. What a test would need we have counted for a simpler question only: does the squared error of settled contracts change at all when a charge of 1.25 to 3 cents comes in? If prices are fair and spread evenly between 0 and 1, and the charge leaves the error of a competitive market whose value is a random walk, this takes between one and 32 million independent contracts in each of two groups \numbers. That is more than we found in any public archive. A power needs more than that: at least three levels of the cost, each of them known. For a visible gap far fewer cases would do. There the obstacle is that the whole cost is not known.

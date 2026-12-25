@@ -1,0 +1,40 @@
+\section{One fact, and its last day}\label{wi:sec:last}
+
+\Idea
+Most people who think of an insider think of one fact: a merger that will be announced. How much of the fact is in the price when the announcement comes? It depends on whether the insider knows the day. If the day is known, everything can be used up by then, and it is. If the announcement can come at any moment, each day of waiting risks the rest of the secret, and each large order gives it away. The balance leaves a definite share. For a normally distributed fact it is one third of the squared error, which is 58 per cent of the error itself.
+
+\Example
+A fact is worth 30 per cent of the share price, as a typical size, and it will be announced within a year or so, with the same chance every day. When the announcement comes, the price is still wrong by $30\cdot\sqrt{1/3}=17$ per cent, as a typical size. It makes no difference how much noise there is, or whether the mean wait is a month or a year. If the insider had known the date, the last price would have been right. For a fact with only two outcomes that are equally likely, such as a merger that comes or does not, more is left: $0.47$ of the squared error, or 21 per cent in place of 17.
+
+\Statement
+Trading is free. The value is normal with variance $V_0$ and is known to one trader from the start. It is announced at a random date that comes at the rate $d$ and is independent of everything before it. The price is $p=\pub$, the public sees the flow only, and rules and equilibria are as in Section~\ref{wi:sec:hiding}, on every finite horizon.
+
+\begin{theorem}[one fact]\label{wi:thm:fact}
+There is an equilibrium, and in \emph{every} equilibrium
+\begin{enumerate}[label=(\roman*)]
+\item the insider earns $G=\sz\sqrt{V_0/(2d)}$;
+\item the squared error after the time $t$ is $V_0e^{-2dt}$;
+\item the mean squared error at the announcement is $V_0/3$.
+\end{enumerate}
+\end{theorem}
+\ours{New results, Theorem~N4.1, there for a fact with any law}
+
+\Proof
+\emph{No hidden strategy earns more than $G$.} The announcement comes after $t$ with probability $e^{-dt}$. So a hidden strategy $y$ with the flow $Q'$ earns $\E\int_0^\infty e^{-dt}y_t\mu\,dt$, and as $y\,dt=dQ'-\sz\,dZ$ and the noise knows nothing of $\mu$, this is $\E[\mu\,Y]$ with $Y=\int_0^\infty e^{-dt}dQ'_t$. The flow of a hidden strategy is $\sz$ times a Brownian motion, so $Y$ is normal with variance $\sz^2/(2d)$. By the Cauchy--Schwarz inequality $\E[\mu Y]\le\sqrt{V_0}\,\sz/\sqrt{2d}=G$, with equality only if $Y=\mu\,\sz/\sqrt{2dV_0}$.
+
+\emph{One hidden strategy earns $G$.} Let $X=\beta_t(\mu-p)$ with $\beta_t=\sz\sqrt{2d/V_t}$ and $V_t=V_0e^{-2dt}$. The linear filter gives $V'=-\beta^2V^2/\sz^2=-2dV$, as it should be, and $\E X^2=\beta^2V=2d\sz^2$ is finite. The strategy earns $\int_0^\infty e^{-dt}\beta_tV_t\,dt=\sz\sqrt{2dV_0}\int_0^\infty e^{-2dt}dt=G$. Its price rule is $dp=\lambda_t\,dQ$ with $\lambda_t=\beta_tV_t/\sz^2=\lambda_0e^{-dt}$ and $\lambda_0=\sqrt{2dV_0}/\sz$.
+
+\emph{Together they are an equilibrium.} Let any strategy $X$ be played against this rule, and let $e=\mu-p$. Then $\E e^2$ changes at the rate $-2\lambda_t\E[Xe]+\lambda_t^2\sz^2$. Since $e^{-dt}/\lambda_t=1/\lambda_0$ is constant,
+\[
+ \E\int_0^he^{-dt}Xe\,dt=\frac1{2\lambda_0}\Bigl(V_0-\E e_h^2+\sz^2\int_0^h\lambda_t^2dt\Bigr)\ \le\ \frac1{2\lambda_0}\Bigl(V_0+\frac{\sz^2\lambda_0^2}{2d}\Bigr)=\frac{V_0}{\lambda_0}=G .
+\]
+
+\emph{Every equilibrium.} By Theorem~\ref{wi:thm:hide}(i), date by date and with the weight $e^{-dt}$, no strategy earns more than $G$ at the price that belongs to it. The hidden strategy above earns $G$ against every rule that we admit, so every equilibrium earns at least $G$. This is (i). So there is equality in the first step for the hidden part of the equilibrium orders. Hence $\mu$ is $\sqrt{2dV_0}/\sz$ times $\int_0^\infty e^{-dt}\sz\,dI$, where $\sz I$ is the surprising part of the equilibrium flow. The increments of $I$ after $t$ are independent of the record up to $t$, so the squared error at $t$ is $2dV_0\int_t^\infty e^{-2dr}dr=V_0e^{-2dt}$. This is (ii), and (iii) is $\int_0^\infty de^{-dt}\,V_0e^{-2dt}dt=V_0/3$.\qed
+
+\Credit
+The model is that of \citet{kyle1985}, in continuous time with a fixed day by \citet{back1992}. A random day is due to \citet{backbaruch2004} for two values, to \citet{caldenteystacchetti2010} for a normal value and to \citet{cetin2018} for any law, and the share one third can be read off their equilibrium. For a fixed day uniqueness is known within classes of rules and for short horizons \known{\citealp{back1992,cho2003,qiaozhang2025}}. What we add is that \emph{every} equilibrium with a rule of the wide class above has the same profit and the same error at every date.
+
+\Meaning
+The number one third is due to the random day and to the normal law. It is not a constant of nature. For a fact with two equally likely values the share is $0.47$, for every law other than the normal one it is above one third, and for a fixed day it is zero \ours{New results, Theorem~N4.1 and Remark~N4.3}. The lesson is that the \emph{day} matters: an insider who knows when the truth comes out finishes the job, and one who does not leaves a good part of it undone. That a day has a pull of its own is the subject of \WIV.
+
+With several insiders, or with costs, the shares are different, and nothing here covers them.

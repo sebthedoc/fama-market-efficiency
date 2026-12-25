@@ -1,0 +1,180 @@
+\section{Open competition: the error is twice the rent}\label{app:comp:sec}
+
+These proofs stand behind the formula $V=2k$ of Section~2.4 of the text. If anybody may correct a price, and the means of correcting are rented, whoever rents a unit of capacity earns half of the squared error. New traders come as long as that is more than the rent. So they stop at an error of twice the rent. The reasoning is that of free entry and is old. What has to be shown is that nothing else enters: not the kind of news, not the noise, and not what the traders might do to each other.
+
+\subsection{Setting}
+
+The value $\mu$ is a function of the \emph{news}, a process with any law, independent of the Brownian motion $Z$. The flow is $dQ=X\,dt+\sz\,dZ$ with the total order $X$, and $\sz>0$. The \emph{public record} is the past of the flow, and possibly of public draws that are independent of the news, $Z$ and the traders' private draws taken together. The private draws of all traders are, taken together, independent of the news and $Z$ taken together. The price is a causal function of this record, and $p_t$ equals the mean of $\mu_t$ given it. (If the price could show more than the record, $p=\mu$ without any trade would pass as an equilibrium.) Dates are weighted by $w\ge0$, not increasing, with $\int_0^\infty w\,dt=1$. This covers discounting, a fixed end, and an independent random end, where $w(t)$ is proportional to the chance that the market is still open. Put
+\[
+ V=\int_0^\infty w\,\E(\mu-p)^2dt,\qquad V_0=\int_0^\infty w\operatorname{Var}\mu_t\,dt ,
+\]
+\[
+ \|f\|^2=\int_0^\infty w\,\E f^2dt,\quad \ell =\sup_{s}\frac1{w(s)}\int_s^\infty w\,dt .
+\]
+So $\ell $ is the longest expected remaining life of the market. It is $1/r$ for the discount rate $r$ and $h$ for a fixed end at $h$. We assume $V_0<\infty$ and that $\E\mu_t$ is locally integrable. A trader with the capacity $T$ pays $x^2/(2T)$ for the order $x$ and the rent $kT$, both per unit of time. She rents once, at the start, and the others do not see how much. This matters: if rivals could see her capacity, they could answer it at once.
+
+For $s\ge0$ let $\hat V(s)$ be the weighted error with which $\mu_t$ is known from the past of $dY=s\mu\,dt+dZ$. It depends on the news and on $w$ only.
+
+Clearer signals leave a smaller error, and a signal that is clear enough leaves none. That is all the next lemma says.
+
+\begin{lemma}\label{cl:lem:mmse}
+$\hat V$ is continuous and strictly decreasing from $\hat V(0)=V_0$, if $V_0>0$, and $\hat V(s)\to0$ as $s\to\infty$.
+\end{lemma}
+\begin{proof}
+For a fixed horizon $h$, $\int_0^h$ of the causal error at the signal strength $\gamma=s^2$ is $\frac1\gamma\int_0^\gamma M_h(g)\,dg$, where $M_h(g)$ is the integral over $[0,h]$ of the error with which $\mu_t$ is known from all of $Y$ on $[0,h]$ \citep{guoshamaiverdu2005}. $M_h$ does not increase. If $M_h(0)>0$, then $M_h(g)<M_h(0)$ for $g>0$, since a linear estimate of one component of $\mu$ already improves on the mean. And $M_h(g)\to M_h(0)$ as $g\to0$, because the law of the news and $Y$ tends in total variation to that of independent news and $Z$. So the average is continuous and strictly decreasing. As $w$ does not increase, it is a mixture of the weights $1_{[0,h]}$. For the limit estimate $\mu_t$ by $\frac1{s\delta}(Y_t-Y_{t-\delta})$: the error is at most twice that of the mean of $\mu$ over $[t-\delta,t]$ plus $2/(s^2\delta)$. The first term tends to $0$ with $\delta$: as $w$ does not increase, backward shifts do not increase $\|\cdot\|$, so they are strongly continuous on the processes with finite norm. Let $s\to\infty$, then $\delta\to0$. (We may take the mean of $\mu$ to be zero.)
+\end{proof}
+
+\subsection{A continuum of traders}
+
+A \emph{competitive market} has a mass $\cT\ge0$ of capacity, divided among traders none of whom has a positive share. Trader $j$ orders $y_j$ per unit of capacity, and $X$ is the integral of the orders, taken as a weak integral in the space with the norm $\|\cdot\|$; we consider only profiles for which it exists. The $y_j$ may depend on the news, on the whole public record and on private draws, in any way with $\|y_j\|<\infty$. Per unit of capacity she earns
+\begin{equation}\label{cl:eq:pay}
+ \int_0^\infty w\,\E\Bigl(y_j(\mu-p)-\frac{y_j^2}2\Bigr)dt-k .
+\end{equation}
+By the definition of the market one trader does not change the flow. In an \emph{equilibrium} almost every trader's order is best for her, the price is the conditional mean, nobody who rents would rather not, and nobody could gain by renting.
+
+The theorem says that the error stops at twice the rent, whatever the news is, and that no market that pays its own bills can do better.
+
+\begin{theorem}[the competitive law]\label{cl:thm:law}
+Let the news have any law with $0<V_0<\infty$.
+\begin{enumerate}[label=(\roman*)]
+\item If $\cT$ is given, there is exactly one equilibrium. Almost every trader orders $y=\mu-p$. The price is the filter of $dY=\frac{\cT}\sz\mu\,dt+dZ$, the error is $V=\hat V(\cT/\sz)$, and revenue is $\cT V$, of which half is spent on trading.
+\item If capacity is rented and $2k<V_0$, there is exactly one equilibrium, and
+\[
+ V=2k .
+\]
+Nobody earns anything net. The rented capacity is $\cT=\sz s^*$, where $s^*$ is the root of $\hat V(s^*)=2k$. If $2k\ge V_0$ nobody rents.
+\item If some traders rent, in any number and with any strategies and price rule, and each covers her rent and trading costs, the error is at least $2k$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(i) Given the price, \eqref{cl:eq:pay} is $\frac12V-\frac12\|y_j-(\mu-p)\|^2-k$. So $y_j=\mu-p$ is the only best order and $X=\cT(\mu-p)$. Put $dY=\sz^{-1}(dQ+\cT p\,dt)=\frac\cT\sz\mu\,dt+dZ$. Given the news, the logarithm of the likelihood of the record of $Q$ is
+\[
+ \int\frac{\cT(\mu-p)}{\sz^2}dQ-\int\frac{\cT^2(\mu-p)^2}{2\sz^2}dt
+ =\int\frac\cT\sz\mu\,dY-\int\frac{\cT^2\mu^2}{2\sz^2}dt+(\text{terms without }\mu),
+\]
+because the terms with $\mu p$ cancel. So by Bayes' formula the belief given the record is a function of the path of $Y$, the filter $\hat\mu$ of $Y$. Hence $p=\hat\mu$ and $V=\hat V(\cT/\sz)$. Conversely let $p$ be the filter of $Y$ and $dQ=\sz dY-\cT p\,dt$. Then $Q/\sz$ is the innovation process of $Y$. Take the known mean out of $\mu$; this does not change the innovation process. The signal $\frac\cT\sz(\mu-\E\mu)$ is independent of $Z$, and its energy on $[0,t]$ is finite if $w(t)>0$, since $w(t)\int_0^t\operatorname{Var}\mu_s\,ds\le V_0$. So $Y$ is a causal function of its innovations \citep[Theorem~1]{allingermitter1981}. So $p$ is a causal function of $Q$, and it is the conditional mean given $Q$.
+
+(ii) The best that a unit of capacity earns is $\frac12V-k$. If $\cT>0$, this is zero: if it were negative, nobody would rent, and if it were positive, more would. If $\cT=0$, then $V=V_0>2k$ and a unit would earn something. So $\cT>0$ and $\hat V(\cT/\sz)=2k$, which has one root by Lemma~\ref{cl:lem:mmse}. If $2k\ge V_0$, then $\hat V(s)<2k$ for $s>0$.
+
+(iii) A trader with the capacity $T$ earns at most $\frac T2V$, as $x(\mu-p)-\frac{x^2}{2T}\le\frac T2(\mu-p)^2$. This is the first law of Section~2.3 of the text.
+\end{proof}
+For long-run averages the same proofs hold if the averages converge; then uniqueness is up to dates of density zero.
+
+\emph{In plain words.} With many small traders it does not matter what the news is, how loud the noise is, or what the traders remember. Correction is bought until it no longer pays, and this happens at the least error at which correction can pay at all. So open competition leaves the most accurate price that can live from its own errors. A sole trader stops much earlier, and keeps the difference.
+
+No restriction on memory was needed. A continuum cannot punish: nobody can see that one of them has deviated, so the threats that sustain every error among finitely many traders in approximate equilibrium, when each order costs a charge (Book Part~6, Theorem 6.28), have no object. Is this only a trick of the continuum? The next theorem says when it is not.
+
+\subsection{How many rivals are enough}
+
+Now let $N$ traders choose capacities $T_i\ge0$ and orders $x_i$, which may depend on the news, the whole past record, and private draws, with $\|x_i\|<\infty$. The capacities are chosen without chance; the orders may use private draws. After a deviation the price and the rivals follow their rules on the record that arises. Consider any equilibrium. It may use memory, threats and private randomness. Let $|\mu|\le\bar\mu$. For the capacity $T$ put
+\begin{equation}\label{cl:eq:theta}
+ \theta(T)=\frac{2\sqrt2\,\bar\mu\,\sqrt \ell \,T}\sz .
+\end{equation}
+Up to a factor this is how clearly one trader can be noticed in the noise: the order $T\bar\mu$, kept up for the remaining life $\ell $, against the noise $\sz\sqrt \ell $.
+
+The theorem says that with $N$ rivals the error is $2k$ up to a share that falls as their number grows, even if they may threaten each other.
+
+\begin{theorem}[finitely many rivals]\label{cl:thm:finite}
+\begin{enumerate}[label=(\roman*)]
+\item If the capacities are given, $\|x_i-T_i(\mu-p)\|\le\theta(T_i)\,T_i\sqrt V$ for every $i$ in every equilibrium. So the total pay lies between $\frac12V\sum T_i\bigl(1-\theta(T_i)^2\bigr)$ and $\frac12V\sum T_i$.
+\item If capacity is rented and $2k<V_0$, then in every equilibrium, with the least capacity $T_{\min}$ that any of the $N$ traders rents and $\theta=\theta(T_{\min})$,
+\begin{equation}\label{cl:eq:rate}
+ 0\ \le\ 1-\frac{2k}V\ \le\ \theta\bigl(1+\sqrt\theta\bigr)^2 .
+\end{equation}
+\item Let $d\mu=\alpha\,dt+dL$, where $L$ is a martingale for the filtration of all that the traders know and of the noise, so that nobody foresees its moves, and let $\Gamma^2=\bar\mu^2w(0)+2\bar\mu\int w\,\E|\alpha|dt$. Then
+\begin{equation}\label{cl:eq:N}
+ \theta(T_{\min})\le\frac{2\sqrt2\,\bar\mu\,\Gamma\sqrt \ell }{k\,N}.
+\end{equation}
+The total net pay is at most $\cT(\frac V2-k)$, of order $1/N$, and for fixed $k$ and news $\cT\to\sz s^*$ as $N\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\emph{In plain words.} Rivals can hold each other back only if they can notice each other. One small trader is hidden by the noise, and if the market does not last long enough for her orders to stand out, no threat reaches her. Then the competitive law holds, up to an error of order $\sqrt \ell /N$. More noise does not help the punishers or hurt them: it hides each trader better, but it also feeds more capacity, and the two effects cancel in \eqref{cl:eq:N}. Parts (i) and (ii) hold also if traders foresee the news. The proof of (ii) does not cover a capacity that is drawn secretly by chance.
+
+\begin{proof}
+\emph{A deviation is hard to notice.} Let trader $i$, with any capacity $\eta>0$, replace $x_i$ by $\eta(\mu-p)$, and let $\delta=\eta(\mu-p)-x_i$, with the price as a function of the record. Let $\tau_n$ be the first time at which $\int_0^{\tau}\delta^2dt\ge n$; from then on she orders nothing. By Girsanov's theorem the law $\Pp'$ of news and record up to $t\wedge\tau_n$ after the deviation has, relative to the law $\Pp$ before it, the entropy $\frac1{2\sz^2}\E\int_0^{t\wedge\tau_n}\delta^2ds$ of $\Pp$ with respect to $\Pp'$. Let $\varphi=(\mu_t-p_t)^21_{t<\tau_n}\le4\bar\mu^2$. The two laws are equivalent, so the price keeps its bounds. With densities $f,f'$ and $\int(\sqrt f-\sqrt{f'})^2\le$ entropy, the Cauchy--Schwarz inequality gives
+\[
+ \E\varphi-\E'\varphi\le\Bigl(\tfrac1{2\sz^2}\E\!\int_0^t\!\delta^2ds\Bigr)^{1/2}\bigl(2\E\varphi^2+2\E'\varphi^2\bigr)^{1/2}.
+\]
+If the left side is positive, the last factor is at most $4\bar\mu(\E\varphi)^{1/2}$. Multiply by $w$, integrate, use the Cauchy--Schwarz inequality again and
+$\int_0^\infty w(t)\int_0^t\E\delta_s^2ds\,dt\le \ell \|\delta\|^2$, and let $n\to\infty$. The deviation earns before rent at least
+\begin{equation}\label{cl:eq:dev}
+ \frac\eta2\Bigl(V-\frac{2\sqrt2\,\bar\mu\sqrt \ell }\sz\sqrt V\,\|\delta\|\Bigr).
+\end{equation}
+
+(i) In equilibrium trader $i$ earns $\frac{T_i}2V-\frac1{2T_i}\|\delta_i\|^2$ with $\delta_i=T_i(\mu-p)-x_i$. Compare with \eqref{cl:eq:dev} for $\eta=T_i$.
+
+(ii) Put $b=\frac V2-k$ and let $T$ be the least capacity. If someone rents, she earns at most $T_ib$, so $b\ge0$. If nobody rents, $V=V_0>2k$. Let $T>0$. The trader who rents $T$ earns at most $Tb$ net. Let $\epsilon>0$, and let her rent $\eta=(1+\epsilon)T$ and order $\eta(\mu-p)$. By (i), $\|\delta\|\le\epsilon T\sqrt V+\|\delta_i\|\le T\sqrt V(\epsilon+\theta)$. By \eqref{cl:eq:dev} she would earn at least $\eta b-\frac\eta2\theta V(\epsilon+\theta)$ net. This is at most $Tb$, so $b\le\frac V2\theta(1+\epsilon)(1+\theta/\epsilon)$. Take $\epsilon=\sqrt\theta$. If $T=0$, any small $\eta$ in \eqref{cl:eq:dev} gives $b\le0$.
+
+(iii) The price is $dp=\hat\alpha\,dt+G\,dI$ with a Brownian motion $I$, and revenue is at most $\sz\int w\,\E|G|dt$. From It\^o's formula for $wp^2$, $\int w\,\E G^2dt\le w(0)\bar\mu^2+2\bar\mu\int w\,\E|\alpha|dt=\Gamma^2$. So $k\cT\le\sz\Gamma$ and $T_{\min}\le\sz\Gamma/(kN)$. The net pay of $i$ is $T_ib-\frac1{2T_i}\|\delta_i\|^2\ge0$, so $\|\delta_i\|\le T_i\sqrt{2b}$ whatever her size, and $\|X-\cT(\mu-p)\|\le\cT\sqrt{2b}\to0$. Compare the record with that of $dY=\frac\cT\sz\mu\,dt+dZ$ as above, with total variation in place of the last step: $|V-\hat V(\cT/\sz)|\le\frac{2\bar\mu^2\sqrt \ell }\sz\,\cT\sqrt{2b}\to0$, once because the price is the best estimate from the true record and once because the filter is best from the other. Since $V\to2k$ and $\hat V$ is continuous and strictly decreasing, $\cT/\sz\to s^*$.
+\end{proof}
+
+So $V$ exceeds $2k$ by at most a given small share as soon as $N$ is at least a constant times $\bar\mu\,\Gamma\sqrt \ell /k$. The number of rivals that is enough grows with the square root of the patience and with the inverse of the rent. It does not depend on the noise. The order $\sqrt \ell $ is what this proof needs to exclude threats. In equilibria without punishments far fewer rivals may be enough.
+
+\emph{Patience.} The bound says nothing if $\ell \to\infty$ with $N$ fixed. There we expect it to fail in approximate equilibrium. With long-run averages and punishments every error up to $V_0$ is possible if each order costs a charge (Book Part~6, Theorem 6.28), and with rented capacity every error between $2k$ and $V_0$, for three or more traders and news that is new in each period (\emph{When correction stops}, a work beside this one).
+
+The theorem speaks of every equilibrium. That there is something near one is the next statement.
+
+\begin{proposition}[such profiles exist]\label{cl:prop:exist}
+Let $|\mu|\le\bar\mu$, and let $N$ traders with the capacities $T_i$ order $x_i=T_i(\mu-p)$, with $p$ the filter of Theorem~\ref{cl:thm:law}(i). No trader can gain more than $\frac12\,\frac{\bar\mu^4\ell }{\sz^2}\,T_i^3$ by any strategy with the same capacity.
+\end{proposition}
+\begin{proof}
+Let a deviation have $\|x-T_i(\mu-p')\|=d$ under its own law. As above with total variation, the error it meets is at most $V+\frac{2\bar\mu^2\sqrt \ell }\sz d$. So it earns at most $\frac{T_i}2\bigl(V+\frac{2\bar\mu^2\sqrt \ell }\sz d\bigr)-\frac{d^2}{2T_i}$. Take the largest value over $d$.
+\end{proof}
+All these gains together are of order $N^{-2}$ if the capacities are equal and $\cT$ is fixed.
+
+\subsection{Other costs}
+
+The constant $2k$ belongs to one contract. The proposition says what stands in its place under five others.
+
+\begin{proposition}[what replaces $2k$]\label{cl:prop:costs}
+Consider competitive markets, any news with $V_0<\infty$, and equilibria in which some but not all potential traders are active.
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Any trading cost.} A unit of capacity costs $\psi(y)$ for the order $y$, with $\psi\ge0$, $\psi(0)=0$, and $\psi^*(z)=\sup_y(yz-\psi(y))$, where the supremum is reached. Then
+\[
+ \int w\,\E\,\psi^*(\mu-p)\,dt=k .
+\]
+No traders with any strategies who cover their bills leave less than this. For $\psi(y)=y^2/2$ it is $V=2k$.
+\item \emph{Any bill.} A trader with the capacity $T$ pays $K(T)$ per unit of time in all, for rent, a fee or learning. Then $V=2\min_TK(T)/T$; if there is no minimum there is no such market. For $K(T)=\chi+kT+\frac\varrho2T^2$ it is $2k+2\sqrt{2\varrho\chi}$. Here $T$, $\chi$ and $1/\varrho$ are measured per trader and are small beside the market: the statement is the limit in which the best size $T$ is a vanishing share of $\cT$.
+\item \emph{A charge on the pace of orders}, $\frac\varrho2x^2$ besides $\frac{x^2}{2T}$, and a fee $\chi$. Then $V=2(\sqrt k+\sqrt{\varrho\chi})^2$, with the same remark on size.
+\item \emph{Traders who do not know the value.} If trader $j$ knows only part of the news and the public record, and $V_j$ is the weighted error with which she knows $\mu$, then $V=V_j+2k$ for every active trader. If all have the same information, an equilibrium exists and is unique: it is that of Theorem~\ref{cl:thm:law} with their estimate as the value, if their data do not react to the record. So then $V=V_j+\hat V(\cT/\sz)$ with $\hat V$ for that estimate.
+\item \emph{Capacity that becomes dearer.} If the rent is $k(\cT)$, increasing and continuous in the total capacity, and $2k(0)<V_0$, the capacity is the only solution $\cT$ of $\hat V(\cT/\sz)=2k(\cT)$, and the error is $2k(\cT)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) At a given price the most a unit earns is $\int w\,\E\psi^*(\mu-p)dt$, reached by a pointwise best order. (ii), (iii) The most a trader earns is $\frac T2V-K(T)$, and in (iii) $\frac V{2(1/T+\varrho)}-kT-\chi$. The largest value over $T$ must be zero. In (iii) it is $\frac1\varrho(\sqrt{V/2}-\sqrt k)^2-\chi$ for $V\ge2k$. (iv) Her best order is $\mu_j-p$ with her estimate $\mu_j$. The price is known to her, so $\|\mu_j-p\|^2=V-V_j$. If all have the estimate $\hat\mu$ from data that do not react to the record, then $p$ is the forecast of $\hat\mu$. (v) The left side decreases strictly and the right side increases.
+\end{proof}
+
+In (i) the shape of the error is no longer free of the news: the law fixes the mean of $\psi^*(\mu-p)$ and not the mean square. If the cost is a charge $\kappa|y|$ up to a limit $|y|\le1$, then $\E(|\mu-p|-\kappa)^+=k$. If there is no limit and no rent, the law reads $|\mu-p|\le\kappa$ at almost every date: the price stays in a corridor, and only $V\le\kappa^2$ follows. The same happens if capacity is rented by the moment and secretly, after the news is seen: then the order $x$ costs $\min_T(\frac{x^2}{2T}+kT)=\sqrt{2k}\,|x|$, and the error is at most $2k$ at every moment. So $2k$ is an equality if capacity is rented in one amount for all time, and an upper bound if it is hired on the spot. For the proportional charge without a limit to speed we have not shown that a competitive equilibrium exists. For a random walk and a limit to the speed of all together there is an equilibrium of any number $N\ge2$ of rivals who count their own effect on the price, in long-run averages, and as the limit to speed is removed its error tends to $\frac13\kappa^2$ (\emph{When the terms change}, a work beside this one, Theorem~5.3).
+
+(iii) is not a full treatment of risk: it charges the pace of orders and not the position. (iv) says that ignorance adds to the rent: the error is what the traders themselves do not know plus twice the rent. If learning has a price, (ii) and (iv) can be combined.
+
+(v) is the main limit of the law. It is $k$ that must not depend on the news. If more capacity can be had only at a higher rent, the error depends on the news and the noise again, through $\cT=\sz s$.
+
+\subsection{Who pays for it}
+
+The news is absent from the error. It returns in the amounts: how much capacity is rented, how much is told, and what the people behind the noise lose.
+
+\begin{proposition}[what is rented, told and paid]\label{cl:prop:bill}
+Let $2k<V_0$. In the equilibrium with rent:
+\begin{enumerate}[label=(\roman*)]
+\item The capacity is $\sz s^*(k)$. The noise traders lose $\sz L(k)$ per unit of time with $L(k)=2k\,s^*(k)$, half of it to rent and half to trading costs. The price tells $k\,s^*(k)^2$ nats about the news per unit of time. $s^*(k)$ and $L(k)$ do not depend on the noise.
+\item If every record with the weighted error $V$ tells at least $R(V)$ nats, then $s^*(k)\ge\sqrt{R(2k)/k}$, and nobody can keep the error at $2k$ for a bill below $2\sz\sqrt{k\,R(2k)}$. The competitive bill is larger than this by the factor $(k\,s^{*2}/R(2k))^{1/2}$.
+\item For bounded news as in Theorem~\ref{cl:thm:finite}(iii), $L(k)\le\Gamma$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(i) Revenue is $\cT V=2k\sz s^*$, rent $k\cT$. By Duncan's theorem the information is $\frac12s^{*2}\hat V(s^*)$. (ii) The first claim is (i). For the bill, the flow is a white Gaussian channel with feedback, so the mean of the squared total order is at least $2\sz^2$ times the rate of information \citep{kadotazakaiziv1971}, and by Cauchy's inequality trading costs are at least that square divided by $2\cT$. With the capacity $\cT$ the bill is at least $\frac{\sz^2R}{\cT}+k\cT$. (iii) Revenue is at most $\sz\Gamma$.
+\end{proof}
+
+The factor in (ii) is what is lost because rivals simply trade on the gap and nobody coordinates the message. It is $1$ for Gaussian news of order one.
+
+\subsection{What is known and what is added}
+
+That entry stops when a trader just covers her cost is the usual condition of free entry, and more than that is known. \citet{grossmanstiglitz1980} show in one period with price takers that the uncertainty left by the price is, in an interior equilibrium, that left to the informed times a factor fixed by risk aversion and the cost of information. \citet{kyle1989} (Theorem~10.6) shows in a large market with one normal value, as noise trading grows without bound, that the error of the price tends to twice the risk aversion times the marginal cost of precision, if this is below the prior variance, for price takers and for strategic traders alike; with capacity and rent in place of precision and its cost this is $V=2k$. He calls the result analogous to one of \citet{verrecchia1982}. We have not seen that article, but its author restates the model in \citet{verrecchia1982jar}: at risk tolerance one, a trader who buys information is left with an error of twice its marginal cost, whatever the prior, the public data and the noise. That is the trader's own error, with information bought. Ours is the error of the price, with capacity rented. So the constant, and the fact that the size of the news drops out, are not new. For one Gaussian value it is also elementary: if each nat has a price, the best remaining variance does not depend on the variance at the start. That is lost as soon as the value moves. For Gaussian news of order one, a single observer who pays $\varkappa$ per nat and minimises the error plus this cost leaves the error $\sqrt{\varkappa\Sigma/2}$, which grows with the news. Rivals who rent capacity leave $2k$.
+
+What is added here is not the principle but how far it goes. The law holds for news of any law and in any order of time, with jumps, smooth, or a single fact, and not for one family of distributions only. It is an equality with the constant two, in units of rent. It holds for all strategies, with memory and threats, and not within linear rules. For finitely many strategic traders it comes with a bound that says how many are enough. And it is the least error that any set of traders can live from, so competition attains the bound of the first law. The price is that the cost must be quadratic and the capacity committed; Proposition~\ref{cl:prop:costs} says what is left otherwise.
+
+That many players who are seen only through a noisy total cannot sustain threats is known for repeated games since \citet{green1980} and \citet{sabourian1990}. \citet{sugayawolitzky2023} give a condition of the same kind as \eqref{cl:eq:N}, with the discount rate, the number of players and the information in the signal. (Of these we have seen summaries only.) The proof of Theorem~\ref{cl:thm:finite} is a short version of this idea for a market in continuous time.
+
+\emph{Not shown.} Exact equilibria with rent for finite $N$ and any news. Capacities drawn secretly by chance. Risk on positions. Capacity that rivals can see. Existence for costs that are not quadratic.

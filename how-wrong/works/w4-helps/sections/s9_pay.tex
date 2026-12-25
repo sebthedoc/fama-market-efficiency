@@ -1,0 +1,39 @@
+\section{Paying for accuracy, and paying for orders}\label{wh:sec:pay}
+This section is about hidden errors, and about one large trader who counts her own effect on the price.
+\Idea
+If the market does not pay enough for being right, somebody else might: an exchange, a ministry, the users of the price. The obvious contract is to pay the trader for every bit of error that is missing when the truth comes out. It works, in the sense that the wanted error is then one possible outcome. But it need not be the only one. Suppose the public has come to believe that this trader sells when a price is too low. It will then raise the price when she sells. Given this, she must sell in order to move the price up, and she does want it up, because she is paid for accuracy. So the belief confirms itself. She loses on every trade and bears it for the reward, and the price is much worse than planned.
+
+A second contract pays for the \emph{orders} and not for the result. It takes a part of the trading cost off her. Without a reward for accuracy nobody would bear losses on trades, so the odd belief cannot support itself, and only the planned outcome is left.
+\Example
+Let $a=\Sigma=\sz=T=1$, so that the error without correction is $V_0=\frac12$. Left alone she keeps it at $0.86\,V_0$. A sponsor who pays 7 per unit of squared error removed can have $0.488\,V_0$. He can also have $0.609\,V_0$ or $0.957\,V_0$. In the last case he pays a high rate for a price that is hardly better than none. With a rebate of $0.417\,x^2$ on orders at the rate $x$, whose own cost is $0.5\,x^2$, and a fixed fee, the error is $0.488\,V_0$ in every equilibrium, and the sponsor's net bill is the same as in the good outcome of the first contract, $0.545$.
+\Statement
+One trader with the fixed capacity $T$ sees the value of the market of Section~\ref{wh:sec:right}. Write
+\[
+ c(V)=\sz\sqrt{\Sigma-2aV},\qquad W_T(V)=c(V)-\frac{c(V)^2}{2TV},\qquad \eta_T(V)=W_T'(V)=\frac{\sz^2\Sigma}{2TV^2}-\frac{a\sz^2}{c(V)} .
+\]
+$W_T(V)$ is the most that she can earn at the error $V$. It is strictly concave with a peak at $\hat V$, and $\eta_T(V)$, the slope, is the price of accuracy: what one unit less of error costs her. The sponsor pays $\eta\,(\bar v-(\mu-p)^2)$ per unit of time with a constant $\bar v$, settled at the posted price when the value has become known.
+\begin{theorem}[paying for accuracy; New results, Theorems N5.10, N6.1 and N6.2]\label{wh:thm:pay}
+\begin{enumerate}[label=(\roman*)]
+\item Let $0<V<V_0$, let the public start from a normal belief with the variance $V$, and let $\eta=\eta_T(V)$. Then $x=\frac{c(V)}V(\mu-p)$ with the public's best estimate as the price is an equilibrium with the error $V$, and nobody earns more under this contract. If $\bar v$ leaves her as well off as without the sponsor, he pays $W_T(\hat V)-W_T(V)$.
+\item If $V\ge\hat V$, so that she is taxed for accuracy or left alone, every equilibrium whose price rule is square integrable on Brownian paths has the error $V$ in the long run.
+\item If $\eta$ exceeds both $T/2$ and a certain number $\eta_*>0$, there are exactly three stationary linear equilibria. One has the error $V$. In the two others the price \emph{falls} when she buys, and the errors are larger than $V$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}[a rebate on orders; New results, Theorem N6.5]\label{wh:thm:rebate}
+Let $0<V<V_0$ and let the sponsor see her orders. He pays $r_0x^2$ less a fixed fee per unit of time, with
+\[
+ r_0=\frac1{2T}-\frac1{2T'},\qquad T'=\frac{V_0\,c(V)}{V^2} .
+\]
+Then every long-run equilibrium whose price rule is square integrable on Brownian paths has the error $V$, and one exists. If the fee leaves her as well off as without him, his net bill is $W_T(\hat V)-W_T(V)$, as before.
+\end{theorem}
+\Proof
+The proofs are public at the places named, and we give their reasons. In Theorem~\ref{wh:thm:pay}(i) one checks that against the linear price rule her payoff is a constant minus a square that vanishes for the stated order. In (iii) the same computation with the opposite sign of the price's reaction gives an equation for the error, $\frac{\sz^2\Sigma}{2TV^2}+\frac{a\sz^2}{c(V)}=\eta$, whose left side is convex with the least value $\eta_*$, so that it has two solutions for larger $\eta$. For Theorem~\ref{wh:thm:rebate} note that her cost net of the rebate is $x^2/(2T')$. So the game is that of a trader with the capacity $T'$ and no sponsor. By (ii) all its equilibria have the error at the peak of $W_{T'}$, that is, the error at which she earns most, and $T'$ is chosen such that this is $V$.
+\Credit
+That paying for squared error removed buys information honestly is the theory of scoring rules \known{\citealp{gneitingraftery2007,hanson2007}}, and that somebody may wish to pay for an informative price is an old theme \known{\citealp{holmstromtirole1993}}. Linear equilibria with a payoff tied to the price are known for trading targets \known{\citealp{choilarsenseppi2019}}. We are not aware of the price of accuracy as a slope, or of the two other equilibria \ours{New results, Chapters N5 and N6}.
+\Meaning
+\begin{itemize}[nosep]
+\item Pay for her trading, not for the result alone. A reward for the result also rewards living with a wrong belief.
+\item The theorem does not say how likely the bad outcomes are. It says that the contract does not exclude them.
+\item The rebate needs a sponsor who sees her own net orders, and a \emph{fixed} capacity. If she can rent more than $1/(2r_0)$, orders cost her less than nothing, and the rebate can be milked without limit.
+\item A sponsor who is content with a price that is worse than she would choose, and taxes accuracy, has no such trouble.
+\end{itemize}
