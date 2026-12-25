@@ -938,5 +938,33 @@
  "V-02420": {
   "outcome": "changed and read again",
   "where": "read in V-03310: reader of the repaired part; working file, the later record stands under another item name"
+ },
+ "V-02136": {
+  "outcome": "changed and read again",
+  "where": "read again on 24 December: wave210-v410/r1-read-a2a/SECOND_READ_XC.md, section \"Recheck of the changed text\""
+ },
+ "V-06574": {
+  "outcome": "changed and read again",
+  "where": "read in V-06592: V-06732 says the changed words are those read and derived there"
+ },
+ "V-01895": {
+  "outcome": "changed and read again",
+  "where": "read in V-01902: V-06877 says version 3, read there, has the time-reversal proof of (i)"
+ },
+ "V-01999": {
+  "outcome": "changed and read again",
+  "where": "read in V-02008: V-06879 says the proof by time reversal that stands in the text was read there"
+ },
+ "V-05535": {
+  "outcome": "changed and read again",
+  "where": "read in V-06884: the reading it names, wave212-parts/leadC/read-d2/REPORT.md section 2 of 24 December, has all steps right"
+ },
+ "V-05533": {
+  "outcome": "changed and read again",
+  "where": "read in V-06891: the reading it names, wave212-parts/leadC/read-d2/REPORT.md section 2 of 24 December, has all steps right"
+ },
+ "V-01805": {
+  "outcome": "changed and read again",
+  "where": "read in V-01842: parts (i) to (iv) were read there, and the repaired part (v) in V-06885"
  }
 }
