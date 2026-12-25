@@ -2,6 +2,94 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims_v411.json); those of v41.2 in [`claims_v412.json`](claims_v412.json).
 
+## v42.1, 25 December 2026
+
+Edition v42.1 holds corrections to v42.0, one new proposition with its proof, and two short proofs on capacity drawn by lot. No result is withdrawn.
+
+What was missing. Many statements speak of an amount of trading capacity that is fixed in advance, for good. They did
+not say that the amount must not be drawn by lot at the start. A lot is also "fixed for good", and with it these
+statements fail. An example: news is Gaussian, noise and news have the strength 1, the value reverts at the rate 1/2, and
+twice the rent is 0.8. The error 0.8 was said to cost at least 0.447. Rent with chance 0.4, then hold the error at 0.5,
+and otherwise rent nothing: the mean error is again 0.8, and the mean bill is 0.358.
+
+These 15 statements were false in v42.0 as worded. Each now says "not drawn by lot":
+
+- *How wrong can a price be?*, appendix B: Theorem B.2(iii), the last sentence of Proposition B.5(i), Proposition B.6(ii).
+- Core text: the sentence on renting in advance after the definition of the worth of an error, and step 0 of the ladder of the four laws.
+- New results: Proposition N7.8(iii), Theorem N16.2(iii), Proposition N16.3, Proposition N16.6(i), Remark N29.2, Theorem N30.4(ii).
+- The book and its Part 1: the sentence on the least cost of an order process where the contract decides which norm of the order is charged.
+- *Hard to beat and still wrong*: the setting of Theorem 9.2. *Who wins, and what can be seen from outside*: Proposition 11.3. *When the terms change*: Theorem 4.2(i).
+
+A second gap, in *When correction stops*. Its section on what the payers can be made to pay lets the public see reports besides the order flow. Lemma
+2.4 and Theorems 3.1, 4.1 and 4.2 need a public that sees only the flow, and so do most of Proposition 3.2 and the part of
+Theorem 5.2 that says that the bound can be earned. They did not say so, and as printed they were false. An example: with one unit of capacity,
+volume and news, the rate 1/2, and a public report of rate 1, the error is 0.5 and the loss 0.5; the lemma gives 0.618 for the error. One sentence now
+says what the public sees. Appendix F of *How wrong can a price be?* states these results with the right condition.
+
+More statements that were false as printed, most of them for one missing condition:
+
+- *How wrong can a price be?*, appendix A: if only the hopeful can hold, the price need not lie within the range of the holders' opinions. The old sentence said that it does.
+- *A billion investors*, the remark before Theorem 7.2: it said that with a positive supply more correctors come. That at least as many come is shown if the shared mistake is zero on average; if it is not, fewer may come. The theorem stands.
+- *When the terms change*, Proposition 3.4 (rent in advance) needs a stationary error, or a lease for good that starts at the first date. The last sentence of Proposition 3.3 needs such a lease.
+  The remark after Proposition 4.1 needs a public that starts with a normal belief.
+- *Hard to beat and still wrong*, introduction: the floor for divided knowledge is proved for parts of normal news with one rate of return, and it grows in proportion to the number of parts only if the parts are equal
+  (Section 7 said so without this condition too). Its setting did not say that the noise is independent of the private coins and of what the public knows at the start.
+- *When the terms change*, introduction: the error under hire on demand is the one given there only if trading costs grow with the square of the order.
+- *A billion investors*, Section 12: in the case given there, the share of money behind models at which the floor doubles exists only if the mistakes of two users of models are at least four times as correlated as those of two people.
+- *Hard to beat and still wrong*, on few rivals: the formula for a sole corrector is exact and not "rougher" at a high rent, and many parts do not by themselves favour the single person.
+- *Who wins, and what can be seen from outside*: the sentence after Proposition 3.4 on the least size of hidden orders, and the one that says that
+  the simple rule takes in exactly the ceiling, need a public that learns from the flow alone.
+- *Who wins, and what can be seen from outside*: the abstract and Section 11 said that one must know a range for the value to limit the error of a price from outside. Knowing how much the value can vary is enough, if the price is fair. The table of what follows took it as a sign of informed traders that price and orders move together; that needs a fair price.
+- *What helps*, Proposition 8.5: a trader who must pay a share of her gains corrects only if the share stays below a limit (0.955 in an example with a rent of
+  0.001); above it nobody corrects. The same limit was missing for a levy on capacity. Corollary 8.6: with few traders a share brings the best error only if the payers can bear the loss.
+- *How wrong can a price be?*, Proposition E.3 (appendix E) needs a revenue that is not negative. Chapter 5 said that the public stops answering orders once nobody corrects; at the first
+  border it does not, and those who trade have left. It also said that learning the number of correctors was computed for correctors who look ahead; it was not.
+- The record: the answer on when nobody corrects at all, and two sentences on a market that must pay for truth, hold only if nothing outside shows the value;
+  the error of one third needs a fact that comes out on a random day; and the record said of the present book what is true only of the arXiv version.
+
+Not proved as worded, and now said with the missing assumption or left open: *A billion investors*, Proposition 11.4(c), Corollary 11.5 and Proposition 11.6
+(correctors do not use what earlier prices and settlements show about the present error); *When the terms change*, the sentence on leases of a length
+in between; the record, the sentence on a value that never returns to a mean.
+
+In ten more places the statement is not shown without the condition for news that is not Gaussian, and we know no
+counterexample. They have the same words now: five in the new results (Proposition N7.8(iv), Theorem
+N11.3(iii), the answers at the start of the section on the total cost, and two readings of Law I), two in the book, two in
+its Part 1 (the assumptions on capacity), and the terms of reference of *When the terms change*.
+
+What stands. For Gaussian news with one rate of return and a price that is the best estimate, the floor of twice the rent
+on the mean error holds with a lot too. The proof is in the new results, after Proposition N16.6.
+A lot drawn in private is in the long run never better than the same lot drawn in public (also there).
+
+Also corrected:
+
+- New results, Proposition N16.6(i): "Nothing else is wasted" is now a statement about capacity that is one number.
+- New results, on knowing the value ahead: the sentence "We do not know the greatest revenue with foresight" was out of date.
+  For news that comes evenly in time there is no greatest revenue, and the effort grows without limit too. This is the added
+  Proposition N31.13, with its proof.
+  The sentence beside it on news in independent steps is right for normal steps and false for some others; it now says normal steps.
+- New results, Theorem N29.1(iii): it no longer asks that the ceiling be finite, and the proof has the missing case.
+- *How wrong can a price be?*, chapter 4, and the record: one corrector who counts her own effect on the price does not
+  "mostly" leave a smaller error than many small ones. She does if the fear of risk is strong; if it is weak she leaves a larger one (computed, not proved).
+- The record: an old sentence on markets with a buyer of all parts was still there after its correction elsewhere; the
+  sentence that explains who could take a question up had lost its middle; and it no longer calls a question on capped orders wholly open.
+- Appendix B: exact equilibria with rent and a finite number of traders were listed as not shown. For the quadratic cost, rent in advance and
+  free entry at every scale there is none in which finitely many traders, at least one, rent and do not lose together (*When the terms change*, Proposition 3.3).
+- *When correction stops*, Proposition 2.3: a condition was missing. The orders of each payer, and not only their
+  sum, must tell nothing to somebody who knows the value.
+- *When correction stops*, small numbers: three upper bounds were rounded down (0.52, 0.27 and 0.08 are now 0.53, 0.28 and 0.083), a limit
+  is 0.2115 and not 0.2114, and a sentence on when small correctors get below a small error now says that they must hold almost nothing together.
+- Said too widely or too narrowly, and now with the case for which it is shown: paying a trader for accuracy (chapter 6), two sentences in appendix B on which errors are possible,
+  one in chapter 2 on the same, one in chapter 4 on the best linear rule, one in appendix F on a single corrector, the abstracts of *What helps* and *Hard to beat and still wrong*, a sentence on the last day in *When the terms change*, the table at the end of *When correction stops*, and, in the record, twice the rent under free entry with fear of risk.
+- The book, its nine parts: the sheet of assumptions says that noise is independent of what the traders learn other than from the flow.
+- Smaller: a condition for a simulation (*A billion investors*), five numbers in the check program of appendix D, one number in its table (0.50 and not 0.51, also in *A billion investors*), a word in a proof and a definition
+  (*Hard to beat and still wrong*, appendix C), 1.162 is 1.163 in the table of the two-state game (book), the words on one credit and on Law I in the introductions of Parts 4 and 1,
+  the start in the proof of Proposition N31.13, and, in Section 10 of *A billion investors*, the effect of money that comes into the market: the range of 3 to 8 per cent was credited to the wrong source and is gone, and the text says that the size is debated.
+- *Hard to beat and still wrong*, on the sum of errors: it pointed to a proof that is not printed anywhere. It now says so.
+
+The 25 places and the words for them come from one AI reader. The added proposition and the proof for lots were each read by an AI reader that had not
+written them. Most of the other corrections come from AI readers who went through the repaired statements and the running text. Which of the changed places have had a reading by a reader that did not write them is said in the
+[verification ledger](https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger). No human referee has examined them.
+
 ## v42.0, 25 December 2026
 
 Added, in `how-wrong/`:

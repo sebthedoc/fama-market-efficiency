@@ -121,7 +121,7 @@ GDP deflator & 0/1/2/3 & 38 & 0.01/0.00/0.04/0.08 & 29/--/16/10 & all below 0 \\
 consumer prices & 0 & 38 & 0.38 & 2.5 & 0.14 \\
 consumer prices & 1/2/3 & 38 & 0.04/$-0.03$/$-0.03$ & 15/--/-- & all below 0 \\
 unemployment & 0/1/2/3 & 38 & 0.19/0.24/0.31/0.32 & 4.7/3.9/3.0/3.0 & 0.14/0.10/0.12/0.08 \\
-three-month rate & 0/1/2/3 & 34 & 0.11/0.20/0.35/0.51 & 7.2/4.4/2.7/1.9 & 0.06/0.05/0.14/0.32 \\
+three-month rate & 0/1/2/3 & 34 & 0.11/0.20/0.35/0.50 & 7.2/4.4/2.7/1.9 & 0.06/0.05/0.14/0.32 \\
 ten-year rate & 0/1/2/3 & 36 & 0.15/0.25/0.33/0.40 & 5.7/3.8/2.9/2.4 & 0.06/0.05/0.07/0.11 \\ \bottomrule
 \end{tabular}
 \caption{How alike the mistakes of professional forecasters are at least. `Quarters' is how far ahead the forecast looks. `Worth at most' is the number of independent forecasters with the same accuracy, $1/[(1-\rho)/n+\rho]$ at the bound. A dash means that the estimated bound is not positive. The one-sided 95 per cent bound comes from 1,999 draws of whole target years. The target quarters of 2020 and 2021 are left out.}\label{cr:tab:spf}
@@ -134,7 +134,7 @@ ten-year rate & 0/1/2/3 & 36 & 0.15/0.25/0.33/0.40 & 5.7/3.8/2.9/2.4 & 0.06/0.05
 
 At the estimated bounds some 35 professionals are worth no more than two to seven independent ones when they forecast interest rates, and three to five for unemployment (Table~\ref{cr:tab:spf}, Figure~\ref{cr:fig:forecasters}). At the 95 per cent bounds the numbers are larger, up to about thirteen. For growth and the GDP deflator no likeness is found, and for consumer prices only in the current quarter. The European survey \citep{ecbspfdata} looks similar for inflation, but it holds few independent years.
 
-Leaving out 2020 and 2021 matters, and we say so. These quarters dominate the mean squares. If they are kept, the bounds for interest rates hardly change, but those for unemployment become 0.22, 0.15, 0.05 and $-0.03$, and that for growth one quarter ahead becomes 0.22.
+Leaving out 2020 and 2021 matters, and we say so. These quarters dominate the mean squares. If they are kept, the bounds for interest rates hardly change, but those for unemployment become 0.22, 0.15, 0.05 and $-0.03$, that for growth one quarter ahead becomes 0.22, and that for consumer prices one quarter ahead 0.13.
 
 Two more limits. The same pattern arises if every forecaster is reasonable, sees a private signal with noise and does not learn from the others; this is how \citet{coibiongorodnichenko2015} read it. One by one, forecasters often \emph{overreact} to their own news, where the average underreacts \citep{bgms2020}. So the test is about the average of people who do not learn from each other, as in Assumption~\ref{cr:ass:inside}, and not about a market price. And forecasters are not investors: no money stands behind their numbers.
 
@@ -148,7 +148,7 @@ Let the share $\varsigma$ of the money follow models and the rest follow people.
 \[
  V(\varsigma)=(1-\varsigma)^2\rho_H+\varsigma^2c^2\rho_M+2\varsigma(1-\varsigma)c\,\rho_X ,
 \]
-and the floor of Lemma~\ref{cr:lem:floor} grows by the factor $\sqrt{V(\varsigma)/V(0)}$. For $c=1$ and $\rho_X=\rho_H$ it doubles at $\varsigma=\sqrt{3\rho_H/(\rho_M-\rho_H)}$ and reaches $\sqrt{\rho_M/\rho_H}$ times its old size when everybody follows. If $\rho_X\le\rho_H$ and $c\le\min\{1,\sqrt{\rho_H/\rho_M}\}$ the floor does not rise at any $\varsigma$, because then $V(\varsigma)\le\rho_H[(1-\varsigma)^2+\varsigma^2+2\varsigma(1-\varsigma)]=V(0)$.
+and the floor of Lemma~\ref{cr:lem:floor} grows by the factor $\sqrt{V(\varsigma)/V(0)}$. For $c=1$, $\rho_X=\rho_H$ and $\rho_M\ge4\rho_H$ it doubles at $\varsigma=\sqrt{3\rho_H/(\rho_M-\rho_H)}$ and reaches $\sqrt{\rho_M/\rho_H}$ times its old size when everybody follows. If $\rho_X\le\rho_H$ and $c\le\min\{1,\sqrt{\rho_H/\rho_M}\}$ the floor does not rise at any $\varsigma$, because then $V(\varsigma)\le\rho_H[(1-\varsigma)^2+\varsigma^2+2\varsigma(1-\varsigma)]=V(0)$.
 
 \emph{A pilot.} We asked nine current models, in three roles and twice each, to forecast the three-month return of a large American share from 24 months of its returns and the market's, without its name: 54 forecasters and 14,040 forecasts. The main set has 100 tasks whose outcomes came after the models were trained. As for the professionals, raw errors say nothing here: the common surprise alone would give them a correlation of 0.95. We use the correlation of the forecasts themselves. It is a lower bound on the likeness of mistakes if the average forecast does not go with the outcome, and in this sample the correlation of the two was $-0.19$.
 

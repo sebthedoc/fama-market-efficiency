@@ -330,7 +330,7 @@
    "mark": "ours",
    "section": "2.5",
    "section_title": "What the account does not say",
-   "statement": "If instead a few patient traders know the same news and can answer each other at once, every error from nothing to $V_0$ is possible in approximate equilibrium (nobody gains more than a small amount by leaving), if each order costs a charge, the news comes in symmetric and independent steps, and the market lasts long.",
+   "statement": "If instead a few patient traders know the same news and can answer each other at once, every error from nothing to $V_0$ is possible in approximate equilibrium (nobody gains more than a small amount by leaving), if each order costs a charge, the value returns to its mean, the news comes in symmetric and independent steps, and the market lasts long.",
    "place": "Book Part 6, Theorems 6.27 and 6.28"
   },
   {
@@ -339,7 +339,7 @@
    "section": "2.5",
    "section_title": "What the account does not say",
    "statement": "With rented capacity the range that we find begins at $2k$ and not at nothing.",
-   "place": "proved in When correction stops, a work beside this one, for three or more traders and news that is new in each period"
+   "place": "proved in When correction stops, a work beside this one, for three or more traders, a long enough life, and a value of $\\pm1$ that is new in each period"
   },
   {
    "id": "known-017",
@@ -873,8 +873,8 @@
    "mark": "ours",
    "section": "4.1",
    "section_title": "Nobody knows, or each knows a part",
-   "statement": "If very many traders each had noisy knowledge of the same whole, and its news never faded, linear rules agreed beforehand and kept constant would leave almost the same error.",
-   "place": "Hard to beat and still wrong, Section 8 and Appendix A; order proved, size computed to leading order for a small rent"
+   "statement": "If very many traders each had noisy knowledge of the same whole, and its news never faded, the best linear rule agreed beforehand, kept constant and the same for all, would leave almost the same error.",
+   "place": "Hard to beat and still wrong, Section 8 and Appendix A; for announced linear rules the order is proved; the comparison with the market is computed, to leading order for a small rent"
   },
   {
    "id": "open-015",
@@ -1184,7 +1184,7 @@
    "mark": "ours",
    "section": "4.4",
    "section_title": "Nobody can hold out",
-   "statement": "One corrector who counts her own effect on the price mostly leaves less, but in our computations she too leaves an error that cheaper trading does not remove, except when $G\\sigma\\sqrt S/d$ is about 1.",
+   "statement": "One corrector who counts her own effect on the price leaves less if the fear of risk is strong and more if it is weak ( $G\\sigma\\sqrt S/d$ below about 0.3 to 0.5); in our computations she too leaves an error that cheaper trading does not remove, except when $G\\sigma\\sqrt S/d$ is about 1.",
    "place": "computed for linear steady outcomes, not proved"
   },
   {
@@ -1482,7 +1482,7 @@
    "section": "5.3",
    "section_title": "When correction itself stops",
    "statement": "Where being there costs something, the state without correctors lasts as well, since the first few are paid too little to stay.",
-   "place": "computed for linear orders and a simple rule of learning, not proved"
+   "place": "not proved; learning by a simple rule, with linear orders, was computed for correctors who are judged at every moment, for whom the limit is $1$ ; for correctors who look ahead only the case in which the public has already learned was computed, and learning was not"
   },
   {
    "id": "ours-069",

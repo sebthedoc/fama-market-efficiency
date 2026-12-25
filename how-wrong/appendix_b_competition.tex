@@ -43,7 +43,7 @@ Let the news have any law with $0<V_0<\infty$.
  V=2k .
 \]
 Nobody earns anything net. The rented capacity is $\cT=\sz s^*$, where $s^*$ is the root of $\hat V(s^*)=2k$. If $2k\ge V_0$ nobody rents.
-\item If some traders rent, in any number and with any strategies and price rule, and each covers her rent and trading costs, the error is at least $2k$.
+\item If some traders rent, in any number and with any strategies and price rule, each one amount of capacity that is not drawn by lot, and each covers her rent and trading costs, the error is at least $2k$.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -111,7 +111,7 @@ $\int_0^\infty w(t)\int_0^t\E\delta_s^2ds\,dt\le \ell \|\delta\|^2$, and let $n\
 
 So $V$ exceeds $2k$ by at most a given small share as soon as $N$ is at least a constant times $\bar\mu\,\Gamma\sqrt \ell /k$. The number of rivals that is enough grows with the square root of the patience and with the inverse of the rent. It does not depend on the noise. The order $\sqrt \ell $ is what this proof needs to exclude threats. In equilibria without punishments far fewer rivals may be enough.
 
-\emph{Patience.} The bound says nothing if $\ell \to\infty$ with $N$ fixed. There we expect it to fail in approximate equilibrium. With long-run averages and punishments every error up to $V_0$ is possible if each order costs a charge (Book Part~6, Theorem 6.28), and with rented capacity every error between $2k$ and $V_0$, for three or more traders and news that is new in each period (\emph{When correction stops}, a work beside this one).
+\emph{Patience.} The bound says nothing if $\ell \to\infty$ with $N$ fixed. There we expect it to fail in approximate equilibrium. With long-run averages and punishments every error up to $V_0$ is possible if each order costs a charge, for two or more traders who know the same value, which returns to its mean and has news with independent steps and a symmetric law (Book Part~6, Theorem 6.28), and with rented capacity every error between $2k$ and $V_0$, for three or more traders in a long enough life who learn a value of $\pm1$ that is new in each period and shown at its end (\emph{When correction stops}, a work beside this one).
 
 The theorem speaks of every equilibrium. That there is something near one is the next statement.
 
@@ -134,7 +134,7 @@ Consider competitive markets, any news with $V_0<\infty$, and equilibria in whic
 \[
  \int w\,\E\,\psi^*(\mu-p)\,dt=k .
 \]
-No traders with any strategies who cover their bills leave less than this. For $\psi(y)=y^2/2$ it is $V=2k$.
+No traders with any strategies who cover their bills leave less than this, if each rents one amount of capacity that is not drawn by lot. For $\psi(y)=y^2/2$ it is $V=2k$.
 \item \emph{Any bill.} A trader with the capacity $T$ pays $K(T)$ per unit of time in all, for rent, a fee or learning. Then $V=2\min_TK(T)/T$; if there is no minimum there is no such market. For $K(T)=\chi+kT+\frac\varrho2T^2$ it is $2k+2\sqrt{2\varrho\chi}$. Here $T$, $\chi$ and $1/\varrho$ are measured per trader and are small beside the market: the statement is the limit in which the best size $T$ is a vanishing share of $\cT$.
 \item \emph{A charge on the pace of orders}, $\frac\varrho2x^2$ besides $\frac{x^2}{2T}$, and a fee $\chi$. Then $V=2(\sqrt k+\sqrt{\varrho\chi})^2$, with the same remark on size.
 \item \emph{Traders who do not know the value.} If trader $j$ knows only part of the news and the public record, and $V_j$ is the weighted error with which she knows $\mu$, then $V=V_j+2k$ for every active trader. If all have the same information, an equilibrium exists and is unique: it is that of Theorem~\ref{cl:thm:law} with their estimate as the value, if their data do not react to the record. So then $V=V_j+\hat V(\cT/\sz)$ with $\hat V$ for that estimate.
@@ -159,7 +159,7 @@ The news is absent from the error. It returns in the amounts: how much capacity 
 Let $2k<V_0$. In the equilibrium with rent:
 \begin{enumerate}[label=(\roman*)]
 \item The capacity is $\sz s^*(k)$. The noise traders lose $\sz L(k)$ per unit of time with $L(k)=2k\,s^*(k)$, half of it to rent and half to trading costs. The price tells $k\,s^*(k)^2$ nats about the news per unit of time. $s^*(k)$ and $L(k)$ do not depend on the noise.
-\item If every record with the weighted error $V$ tells at least $R(V)$ nats, then $s^*(k)\ge\sqrt{R(2k)/k}$, and nobody can keep the error at $2k$ for a bill below $2\sz\sqrt{k\,R(2k)}$. The competitive bill is larger than this by the factor $(k\,s^{*2}/R(2k))^{1/2}$.
+\item If every record with the weighted error $V$ tells at least $R(V)$ nats, then $s^*(k)\ge\sqrt{R(2k)/k}$, and nobody whose total capacity is one number, fixed for good and not drawn by lot, can keep the error at $2k$ for a bill below $2\sz\sqrt{k\,R(2k)}$. The competitive bill is larger than this by the factor $(k\,s^{*2}/R(2k))^{1/2}$.
 \item For bounded news as in Theorem~\ref{cl:thm:finite}(iii), $L(k)\le\Gamma$.
 \end{enumerate}
 \end{proposition}
@@ -177,4 +177,4 @@ What is added here is not the principle but how far it goes. The law holds for n
 
 That many players who are seen only through a noisy total cannot sustain threats is known for repeated games since \citet{green1980} and \citet{sabourian1990}. \citet{sugayawolitzky2023} give a condition of the same kind as \eqref{cl:eq:N}, with the discount rate, the number of players and the information in the signal. (Of these we have seen summaries only.) The proof of Theorem~\ref{cl:thm:finite} is a short version of this idea for a market in continuous time.
 
-\emph{Not shown.} Exact equilibria with rent for finite $N$ and any news. Capacities drawn secretly by chance. Risk on positions. Capacity that rivals can see. Existence for costs that are not quadratic.
+\emph{Not shown.} Exact equilibria with rent for finite $N$ and any news. (For the quadratic cost, rent in advance and free entry at every scale there is none in which finitely many traders, at least one, rent and do not lose together: \emph{When the terms change}, Proposition~3.3.) Capacities drawn secretly by chance. Risk on positions. Capacity that rivals can see. Existence for costs that are not quadratic.

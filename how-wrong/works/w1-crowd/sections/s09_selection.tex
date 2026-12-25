@@ -25,7 +25,7 @@ If $I>0$ and $\lambda\sigma^2vI<1$, it has the steady amount $\bar A=\sqrt{I/(\l
 \begin{proof}
 Investor $i$ buys $c_i\varepsilon_i$ at a price that is off by $\lambda D$ and loses $\lambda c_i\varepsilon_iD$. The sum over $i$ has the mean $\lambda\E D^2=\lambda\sigma^2vA^2$ (Lemma~\ref{cr:lem:floor}). The recursion has the fixed point $\bar A$, where its slope is $1-2(\lambda\sigma^2vI)^{1/2}\in(-1,1)$. The gap is $\lambda A\sigma\sqrt{2v/\pi}$ by Proposition~\ref{cr:prop:closedform} with $K=0$. If $I=0$, $A_t$ decreases to zero, and $1/A_{t+1}=1/A_t+\lambda\sigma^2v+O(A_t)$.
 \end{proof}
-\lean{the fixed point and its stability} The recursion is one for means, in which $v$ is held fixed. In a simulation with random wealth and 2,000 investors the average gap was within half a per cent of the formula, for $\rho$ between 0 and 0.1 \numbers.
+\lean{the fixed point and its stability} The recursion is one for means, in which $v$ is held fixed. In a simulation with random wealth and 2,000 investors the average gap was within half a per cent of the formula, for $\rho$ between 0 and 0.1 \numbers. This needs $\lambda\sigma^2vI$ to be small. If all share one mistake and it is $0.04$, the average gap is about 5 per cent below the formula \numbers.
 
 So with a steady intake of mistaken money the error settles where losses equal intake. Likeness makes the losers lose faster, and in the end only the intake counts. If the crowd is also limited in how much mistaken money it can hold, and that limit binds first, likeness matters again: with $\rho=0$ and ever more people the gap then vanishes, and with $\rho>0$ it does not.
 

@@ -23,7 +23,7 @@ Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-r
 
 The work is written and checked by AI. No human referee has examined it so far, so please read it critically.
 
-> Edition `v42.0` (25 December 2026): a new text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 90 pages and the 219 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
+> Edition `v42.1` (25 December 2026), with [corrections](RELEASE_NOTES_v42.1.md) to `v42.0`: a text of 71 pages with 43 pages of appendices, the place to start, with six companion works and a record. The book of 1317 pages (also in nine parts), the core text of 91 pages and the 222 pages of new results have corrections. The monograph is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), in the earlier edition `v40.1` (769 pages).
 
 ## Start here: How wrong can a price be?
 
@@ -87,8 +87,8 @@ That residual error persists for structural reasons, not because markets are slo
 
 - **Author:** Sebastian Sonntag, Tampere University (`sebastian.sonntag@tuni.fi`)
 - **Book:** edition `v41.0`, 1317 pp., 24 December 2026.
-- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,886,755 bytes)
-- **SHA-256:** `bff09357efbf2655b3d307a39d36dd6ff595ea2ea3083a5463b19088f1d2ccc1` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
+- **Download:** [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) (7,886,883 bytes)
+- **SHA-256:** `51ec464baa3e48c833c88be2458c3fd0fd3cd79556ff657725f48393afb52aef` (digests of the book, its parts and sources, the new results, the Lean tree and the verification files: [`SHA256SUMS`](SHA256SUMS); this page, the change log, the site pages and the licences are not listed)
 
 | Part | Title | Pages | PDF |
 |---:|---|---:|---|
@@ -103,7 +103,7 @@ That residual error persists for structural reasons, not because markets are slo
 | 9 | Measurement | 56 | [PDF](monograph/parts/the-price-of-being-right-v41.0-part9.pdf) |
 
 - **Repository:** [github.com/sebthedoc/the-price-of-being-right](https://github.com/sebthedoc/the-price-of-being-right)
-- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). `v41.1`: [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131). `v41.2`: [`10.5281/zenodo.25614494`](https://doi.org/10.5281/zenodo.25614494).
+- **Zenodo DOI:** concept [`10.5281/zenodo.25565264`](https://doi.org/10.5281/zenodo.25565264) (latest archived edition); `v41.0`: [`10.5281/zenodo.25613552`](https://doi.org/10.5281/zenodo.25613552). `v41.1`: [`10.5281/zenodo.25614131`](https://doi.org/10.5281/zenodo.25614131). `v41.2`: [`10.5281/zenodo.25614494`](https://doi.org/10.5281/zenodo.25614494). `v42.0`: [`10.5281/zenodo.25623323`](https://doi.org/10.5281/zenodo.25623323).
 - **arXiv:** [arXiv:2612.40434](https://arxiv.org/abs/2612.40434) (q-fin.MF, 24 December 2026) holds edition `v40.1`, 769 pages. Later editions are here and on Zenodo.
 - **Companion site:** [sebthedoc.github.io/the-price-of-being-right](https://sebthedoc.github.io/the-price-of-being-right/) (tracker-free; source in [`docs/`](docs/))
 - **References:** 288 entries in the bibliography.
@@ -111,23 +111,23 @@ That residual error persists for structural reasons, not because markets are slo
 
 Edition history: [`CHANGELOG.md`](CHANGELOG.md).
 
-## What is in edition v41.2
+## The longer texts
 
-This edition has 1317 + 90 + 219 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 90 pages with its proof files, and 219 pages of new results. Within the theory, start with the core text.
+Behind the text to start with stand three longer ones, 1317 + 91 + 222 pages: the complete book of 1317 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. Within the theory, start with the core text.
 
 - The book: [`monograph/the-price-of-being-right-v41.0.pdf`](monograph/the-price-of-being-right-v41.0.pdf) and nine parts, with corrections in the book and in all nine parts.
 - The core text with its proof files: [`monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf`](monograph/core-text/the-price-of-being-right-v41.2-core-text.pdf).
 - The new results: [`monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf`](monograph/new-results/the-price-of-being-right-v41.2-new-results.pdf).
 
-New in this edition:
+Added to them with `v41.2`:
 
-- A core text of 90 pages, the place to start: the main line of the theory, with the files that hold its proofs.
+- A core text of 91 pages: the main line of the theory, with the files that hold its proofs.
 - How much rivalry destroys of the price's accuracy, and other noise, several channels and several assets.
 - Discovery paid by the nat of information, and learners, also one who knows what the price will do.
 - Markets where the value is seen later, and a sharp score under a proportional charge.
 - One inequality behind several of the laws, its region and when it is exact, noise with caps, and what a delay is worth.
 
-The proofs are in the texts and each was checked by an AI reader that had not written it. This is not human peer review, and none of these results is checked in Lean. Some proofs are computer-assisted: that of Theorem N11.6, and those of the cube-root constants in the core text (Corollary CH.9 and Theorems CH.11 to CH.13, cited as CC.17 and CC.41). Two tables are evaluated in exact rational arithmetic. Propositions N5.7, N5.8(iii) and N11.7 use a constant from Theorem N11.6. Register: [`claims_v412.json`](claims_v412.json) (136 statements of the core text, 229 of the new results). Check programs: [`v411`](verification/generators/v411_README.md), [`v412`](verification/generators/v412_README.md).
+The proofs are in the texts and each was checked by an AI reader that had not written it. This is not human peer review, and none of these results is checked in Lean. Some proofs are computer-assisted: that of Theorem N11.6, and those of the cube-root constants in the core text (Corollary CH.9 and Theorems CH.11 to CH.13, cited as CC.17 and CC.41). Two tables are evaluated in exact rational arithmetic. Propositions N5.7, N5.8(iii) and N11.7 use a constant from Theorem N11.6. Register: [`claims_v412.json`](claims_v412.json) (136 statements of the core text, 230 of the new results). Check programs: [`v411`](verification/generators/v411_README.md), [`v412`](verification/generators/v412_README.md).
 
 ## How to Review This Work
 
@@ -262,7 +262,7 @@ cd lean && lake exe cache get && lake build
 | [`monograph/`](monograph/) | The `v41.0` PDF and its LaTeX source (`src/`). |
 | [`lean/`](lean/) | The Lean 4 tree, about 76,000 lines. |
 | [`verification/`](verification/) | Certificate generators (`generators/`), records and checkers. |
-| [`docs/`](docs/) | Static, tracker-free companion site for `v41.2`, with a copy of the complete book. |
+| [`docs/`](docs/) | Static, tracker-free companion site for `v42.1`, with a copy of the complete book. |
 
 ## How this was done
 

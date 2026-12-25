@@ -8,7 +8,7 @@
 \providecommand{\doi}[1]{doi:#1}
 \title{How far from the truth must an efficient price be?}
 \author{Sebastian Sonntag, Tampere University}
-\date{December 2026\\[2pt]\normalsize Edition v41.2 of \emph{The Price of Being Right}: the core text}
+\date{December 2026\\[2pt]\normalsize Edition v41.2 of \emph{The Price of Being Right}, corrected in v42.0 and v42.1: the core text}
 \newtheorem{numresult}[theorem]{Numerical result}
 \numberwithin{equation}{section}
 \newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}\newcommand{\F}{\mathcal F}\newcommand{\artanh}{\operatorname{artanh}}
@@ -24,7 +24,7 @@
 \begin{document}\maketitle
 
 
-\noindent\emph{Where to start.} Edition v41.2 of the monograph \emph{The Price of Being Right} has 1317 + 90 + 219 pages in three things, and
+\noindent\emph{Where to start.} Edition v41.2 of the monograph \emph{The Price of Being Right} has 1317 + 91 + 222 pages in three things, and
 this text is the place to start.
 \begin{enumerate}
 \item \emph{The complete book} of v41.0, unchanged: 1317 pages, also in nine parts that can each be read alone
@@ -84,7 +84,7 @@ The \emph{worth} of the error $V>0$ is
 \]
 \end{definition}
 
-We write $W_0$ for free trading and $W_T$ for $\psi(x)=x^2/(2T)$, which is trading with a capacity $T$ fixed in advance. Renting in advance always means one $T$ for all time. At the rate $k$ the worth is $W_k(V)=\sup_{T>0}(W_T(V)-kT)$. If it is rented only while it is used, an order $x$ costs $x^2/(2T)+kT$ at the best $T$, which is $\varkappa|x|$ with $\varkappa=\sqrt{2k}$. This is a proportional charge, and its worth is $W_\varkappa$.
+We write $W_0$ for free trading and $W_T$ for $\psi(x)=x^2/(2T)$, which is trading with a capacity $T$ fixed in advance. Renting in advance always means one number $T$ for all time, not drawn by lot. At the rate $k$ the worth is $W_k(V)=\sup_{T>0}(W_T(V)-kT)$. If it is rented only while it is used, an order $x$ costs $x^2/(2T)+kT$ at the best $T$, which is $\varkappa|x|$ with $\varkappa=\sqrt{2k}$. This is a proportional charge, and its worth is $W_\varkappa$.
 
 \emph{In plain words.} The worth is what the best way to trade earns, net of the cost of trading, among all that leave exactly this error. The way of trading is fixed at the start and the public knows it. So $W$ is a quantity \emph{with commitment}, and an equilibrium may earn less. Fixed bills $F$, such as the cost of research, can be covered at the error $V$ only if $F\le W_\psi(V)$.
 
@@ -171,7 +171,7 @@ Step & Hypothesis added & Triples $(V,m,X)$ with $V,m>0$ that occur\\\midrule
 \caption{The ladder. Rows 0 to 2 are Theorem~\ref{ma:thm:ladder}. Each of the rows 0 to 3 builds on the one before. Step~4 stands on step~1 and is an alternative to steps~2 and~3.}\label{sw:tab:ladder}
 \end{table}
 
-\emph{Steps 0 to 2.} Law~I is the Cauchy--Schwarz inequality $m^2\le VX$ and a completed square. If one amount of capacity is rented for all time, the rent is among the bills, and so $V\ge2k$. (This fails if the amount may change over time, even by a timetable that is fixed in advance: Book, Theorem 4.29.) A form of Law~I for users of any forecast, without a market, is in the book. At step~1 the axiom gives, for all news with \textup{(N1)} and \textup{(N2)}, $W_0(V)\le c(V)$ and, for $V>2k$, $W_k(V)\le c(V)(1-\sqrt{2k/V})$, whose right side has its maximum $F_c$ at $V_1$. At step~2 the public learns from the orders alone, so an error $V$ needs the effort $c(V)^2/V$. For news that comes in rare large jumps with the same variance rate this fails (Theorem~\ref{ma:thm:sep}). If the news has a Brownian part that is independent of its volatility and of the rest, Law~II holds with that part alone (Theorem~\ref{el:thm:diff}).
+\emph{Steps 0 to 2.} Law~I is the Cauchy--Schwarz inequality $m^2\le VX$ and a completed square. If one amount of capacity, not drawn by lot, is rented for all time, the rent is among the bills, and so $V\ge2k$. (This fails if the amount may change over time, even by a timetable that is fixed in advance: Book, Theorem 4.29.) A form of Law~I for users of any forecast, without a market, is in the book. At step~1 the axiom gives, for all news with \textup{(N1)} and \textup{(N2)}, $W_0(V)\le c(V)$ and, for $V>2k$, $W_k(V)\le c(V)(1-\sqrt{2k/V})$, whose right side has its maximum $F_c$ at $V_1$. At step~2 the public learns from the orders alone, so an error $V$ needs the effort $c(V)^2/V$. For news that comes in rare large jumps with the same variance rate this fails (Theorem~\ref{ma:thm:sep}). If the news has a Brownian part that is independent of its volatility and of the rest, Law~II holds with that part alone (Theorem~\ref{el:thm:diff}).
 
 \emph{Step 3.} Up to here nothing picks an error: for Gaussian news and bills $F<F_c$ every error in the interval where $W_k\ge F$ can be paid for. Own interest picks one (Section~\ref{sw:sec:fixes}).
 

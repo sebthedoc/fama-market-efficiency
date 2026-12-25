@@ -45,7 +45,7 @@ In particular, for a stationary error and capacity rented in advance $\E\psi^*(e
 \item If moreover the traders in the market do not lose together, over a finite horizon or with a finite weight on time, then each of them earns zero after all costs, \eqref{gl:eq:up} is an equality for every contract that is in use, and they trade as price takers: $x=T\xi(e)$, where the maximiser is unique.
 \end{enumerate}
 \end{theorem}
-If dates are weighted, the mean over the contract is taken with the weight $w$, and a contract for good has $\ell=\infty$. The proof is the same: the outsider stops trading at a late date, after which the rent has little weight. So for one lease for good $\int w\,\E\psi^*(e_t)\,dt\le k$, with equality if such leases are in use and nobody loses.
+If dates are weighted, the mean over the contract is taken with the weight $w$, and a contract \emph{for good} starts at the first date, $s=0$, and has $\ell=\infty$. The proof is the same: the outsider stops trading at a late date, after which the rent has little weight. So for one lease for good $\int w\,\E\psi^*(e_t)\,dt\le k$, with equality if such leases are in use and nobody loses.
 
 So with capacity rented in advance, and an error that is stationary or a lease for good (with the mean over dates weighted by $w$), the competitive market in which capacity is in use has
 \begin{equation}\label{gl:eq:law}
@@ -64,12 +64,12 @@ If anyone inside rents in advance without a loss, $V\ge2k$.
 So no number of rivals has to be large. What has to be small is the entrant, compared with the noise during her contract. The corollary does not treat contracts without an end. There a push may have effects for ever.
 
 \begin{proposition}[no exact equilibrium with a trader of positive size]\label{gl:prop:noexact}
-Let the cost be quadratic, let capacity be rented in advance, let dates be weighted as in Section~\ref{tt:sec:market}, and let the news have any law with $0<V_0<\infty$. Suppose that finitely many traders with capacities $T_i>0$, $\cT=\sum T_i$, all order $x_i=T_i(\mu-p)$. Then none of them answers optimally. So under free entry at every scale there is no equilibrium in which finitely many traders, at least one, rent and do not lose together. If capacity is rented for good and $2k\ge V_0$, the market in which nobody rents is an equilibrium.
+Let the cost be quadratic, let capacity be rented in advance, let dates be weighted as in Section~\ref{tt:sec:market}, and let the news have any law with $0<V_0<\infty$. Suppose that finitely many traders with capacities $T_i>0$, $\cT=\sum T_i$, all order $x_i=T_i(\mu-p)$. Then none of them answers optimally. So under free entry at every scale there is no equilibrium in which finitely many traders, at least one, rent and do not lose together. If capacity is rented for good from the first date on and $2k\ge V_0$, the market in which nobody rents is an equilibrium.
 \end{proposition}
 
 A trader of positive size holds back a little, since she sees what her orders do to the price. So $V=2k$ is the exact law of a crowd in which nobody counts, and for a few traders it is a limit: they leave $2k$ and a term that depends on the smallest size at which one can enter. We have this proof for the quadratic cost only.
 
-\begin{proposition}[what follows for the error]\label{gl:prop:level}
+\begin{proposition}[what follows for the error]\label{gl:prop:level} In the parts on rent in advance let the error be stationary, or let capacity be rented for good from the first date on, as for \eqref{gl:eq:law}.
 \begin{enumerate}[label=(\roman*)]
 \item \emph{Quadratic cost, rent in advance.} $V=2k$, for all news with $V_0>2k$ and all noise.
 \item \emph{Other costs, rent in advance.} Traders who cover their bills leave $\E\psi^*(e)\ge k$, whatever their strategies, and \eqref{gl:eq:law} is the case of equality. It implies $V\ge\inf\{v:\bar H(v)\ge k\}$, where $\bar H$ is the least concave function above $v\mapsto\psi^*(\sqrt v)$. But $V$ depends on the news. For a cap $|x|\le1$ the law is $\E|e|=k$. For a value $\pm1$ with even chances and $k<1$ this gives $V=k$. For a random walk (Theorem~\ref{gl:thm:gibbs}) it gives $V=2k^2$.

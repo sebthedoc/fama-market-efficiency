@@ -26,7 +26,7 @@ The first special case, for Laws~I, II and~IV, is the long-run market of Section
 mean of the value given this record.
 \item\label{ol:P2} \emph{News.} The value moves by $d\mu=-a\mu\,dt+dM$, where $M$ is a martingale with variance rate $\Sigma$, so that nobody knows news in advance. The news and the initial value are Gaussian. In a lot $\Sigma=a=0$ and only the initial value counts.
 \item\label{ol:P3} \emph{Solvency.} Expected trading revenue covers all bills. Nobody else contributes.
-\item\label{ol:P4} \emph{Capacity contract.} An order rate $x$ on the capacity $T$ costs $x^2/(2T)$. Capacity is constant in time, is rented at the rate $k$ and is committed before the value is seen. If $k=0$, capacity is unlimited and trading is free.
+\item\label{ol:P4} \emph{Capacity contract.} An order rate $x$ on the capacity $T$ costs $x^2/(2T)$. Capacity is constant in time and not drawn by lot, is rented at the rate $k$ and is committed before the value is seen. If $k=0$, capacity is unlimited and trading is free.
 \item\label{ol:P5} \emph{Own interest.} Each trader chooses the orders and the capacity that maximise what that trader receives net of what that trader pays, given the price rule and the strategies of the others, and enters if and only if the result covers the entry cost that the trader pays.
 \end{enumerate}
 None of them mentions a bound on the pricing error, a number of traders or a share. (P3) says that there is no sponsor, and (P5) does not imply it, because it speaks of what the trader pays. One could word (P5) so that each trader pays all bills that the trader causes, and drop (P3). We keep them apart, because Law~I, the bounds of Law~IV and the solvency form of Law~II hold for every solvent profile, whether or not anyone optimises.
@@ -92,7 +92,7 @@ This is a map of dependence. It does not explain why the four laws hold together
 
 \subsection{The contract decides which norm of the order is charged}
 
-Let capacity be rented at the rate $k$ and let $\vk=\sqrt{2k}$. If $T$ is chosen once, before the value is seen, the least cost of an order process is
+Let capacity be rented at the rate $k$ and let $\vk=\sqrt{2k}$. If $T$ is one number, chosen once, before the value is seen and not by lot, the least cost of an order process is
 \[
  \inf_T\Bigl\{\frac{\av{x^2}}{2T}+kT\Bigr\}=\vk\,\av{x^2}^{1/2}.
 \]

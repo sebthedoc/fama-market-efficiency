@@ -43,7 +43,7 @@ and the noise traders pay $2k\,\E\int_0^H\cT\,dt$. And for $n=1,2,\dots$ with $t
  \frac1{n\ell}\int_t^{t+n\ell}S_s\,ds\le2k .
 \]
 \end{proposition}
-So leases never leave more than $2k$ over any whole number of their lengths. They leave less, on average over time, exactly when capacity is in use mostly while the error is above its average. For steady normal news with $4ak<\Sigma$ there is for each $\ell$ an equilibrium with the error at $2k$ throughout, if it starts there and $H$ is a multiple of $\ell$ or infinite: all sign at the date $0$ and renew together. Whether waves of leases die out after another start is not settled \open.
+So leases never leave more than $2k$ over any whole number of their lengths. They leave less, on average over time, exactly when capacity is in use mostly while the error is above its average. For steady normal news with $4ak<\Sigma$ there is for each $\ell$ an equilibrium with the error at $2k$ throughout, if the public starts with a normal belief of the variance $2k$ and $H$ is a multiple of $\ell$ or infinite: all sign at the date $0$ and renew together. Whether waves of leases die out after another start is not settled \open.
 
 \emph{A lease for the whole horizon.} For $s\ge0$ let $I_H(s)$ be the information between $\mu$ and $Y$ on $[0,H]$, with $dY=s\mu\,dt+dZ$.
 \begin{theorem}[a lease for the horizon]\label{ch:thm:lease}
@@ -53,7 +53,7 @@ Let the news have any law with $\E\int_0^H\mu^2dt<\infty$, and let $\frac1H\int_
 \begin{equation}\label{ch:eq:told}
  I_H(s)=k\,s^2H .
 \end{equation}
-The noise traders pay $2k\cT H=2\sz\sqrt{kH\,I_H(s)}$ in total. This is the least bill, for rent and trading, with which $I_H(s)$ nats can be told by a constant capacity at the rent $k$.
+The noise traders pay $2k\cT H=2\sz\sqrt{kH\,I_H(s)}$ in total. This is the least bill, for rent and trading, with which $I_H(s)$ nats can be told by a constant capacity, not drawn by lot, at the rent $k$.
 \item \emph{One fact.} Let $\mu$ not change, let $I(\Gamma)$ be the information between $\mu$ and $\sqrt\Gamma\mu+N(0,1)$, and $M(\Gamma)$ the mean variance that remains. Then $\Gamma=s^2H$ is the positive root of $I(\Gamma)=k\Gamma$. It depends on the law of $\mu$ and on $k$ only. The end error $M(\Gamma)$ is less than $2k$ and does not depend on $H$ or $\sz$. The payment is $2\sz\sqrt{kH\,I(\Gamma)}$.
 \item For every fact the payment is at most $q\,\sz\sqrt{S_0H}$ with $q=\max_{z>0}\frac{\ln(1+z)}{\sqrt z}=0.8047\ldots$, and it tends to $0$ as $k\to0$.
 \item \emph{A normal fact.} With $z=S_0\Gamma$: $\ \dfrac{\ln(1+z)}z=\dfrac{2k}{S_0}$, $\ S_t=\dfrac{S_0}{1+zt/H}$, and the payment is $\sz\sqrt{S_0H}\,\dfrac{\ln(1+z)}{\sqrt z}$. As $k\to0$ the end error is $(1+o(1))\,2k/\ln\frac{S_0}{2k}$.
@@ -135,7 +135,7 @@ Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $\Sigma>0$, $a\ge0$, $V_0=\Sigma/(2a)\
 \end{equation}
 the same as for capacity rented for good (New results, Theorem~N16.4). For $a=0$ it is $2k\bigl(\frac{2N-1}{2N-2}\bigr)^2$.
 \end{theorem}
-In a steady market nobody gains by renting more at some dates and less at others. So with a timetable the length of the contract does not matter, neither for what the cost leaves nor for what a lack of rivals adds. For $a=0$ and $2$, $3$, $5$ and $10$ traders the error is $2.25$, $1.56$, $1.27$ and $1.11$ times $2k$.
+In a steady market nobody gains by renting more at some dates and less at others. So a timetable leaves the same error as rent for good, both in what the cost leaves and in what a lack of rivals adds. Leases of a length in between we have not treated. For $a=0$ and $2$, $3$, $5$ and $10$ traders the error is $2.25$, $1.56$, $1.27$ and $1.11$ times $2k$.
 
 \begin{theorem}[one normal fact on {$[0,H]$}, few traders]\label{rd:thm:fact}
 Let $\mu$ be a normal fact, $S_0>2k$, and timetables.

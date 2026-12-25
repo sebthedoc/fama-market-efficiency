@@ -43,9 +43,4 @@ Part 2. Professional forecasters; target quarters of 2020 and 2021 left out unle
   ten-year rate         1     129   36.5         0.245      0.049            3.8         0.250
   ten-year rate         2     128   36.5         0.331      0.059            2.9         0.345
   ten-year rate         3     127   36.3         0.403      0.106            2.4         0.425
-second decimal: unemployment, 2 ahead: computed 0.314, printed 0.32
-second decimal: unemployment, 3 ahead: computed 0.316, printed 0.31
-second decimal: three-month rate, 2 ahead: computed 0.352, printed 0.34
-second decimal: three-month rate, 3 ahead: computed 0.505, printed 0.49
-second decimal: ten-year rate, 1 ahead: computed 0.245, printed 0.24
 all numbers within tolerance of the appendix

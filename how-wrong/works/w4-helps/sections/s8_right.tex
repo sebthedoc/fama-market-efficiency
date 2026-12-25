@@ -138,11 +138,11 @@ A better technology of correction could give nearly everything: a right price, a
 
 \subsection*{The statement: who should pay whom}
 \begin{proposition}[a share of all gains]\label{wh:prop:share}
-Let every trader pay the share $\alpha<1$ of her gross trading gains, before rent and trading costs, and be credited the same share of her losses. If all take the volume as given and the market is open,
+Let every trader pay the share $\alpha<1-\sqrt{2k/V_0}$ of her gross trading gains, before rent and trading costs, and be credited the same share of her losses. If all take the volume as given and the market is open,
 \[
  V=\frac{2k}{(1-\alpha)^2},\qquad \ell=(1-\alpha)\,s(V)=\tau(V),
 \]
-and the resources used are the least for $V$. So every $V\in(V_P,V_0)$ is reached with the total $J(V)$, and a best error $V^*<V_0$ is reached by $\alpha^*=1-\sqrt{2k/V^*}$. Errors below $2k$ need $\alpha<0$: gains are then subsidised and losses surcharged.
+and the resources used are the least for $V$. So every $V\in(V_P,V_0)$ is reached with the total $J(V)$, and a best error $V^*<V_0$ is reached by $\alpha^*=1-\sqrt{2k/V^*}$. With a larger share nobody corrects, and the error is $V_0$. Errors below $2k$ need $\alpha<0$: gains are then subsidised and losses surcharged.
 \end{proposition}
 \begin{proof}
 A small corrector with the capacity $T$ who trades at the rate $x$ keeps $(1-\alpha)x(\mu-p)-x^2/(2T)$. The best rate is $x=(1-\alpha)T(\mu-p)$, and a unit of capacity earns $\frac12(1-\alpha)^2V$ on average before rent. Entry stops when this is $k$. Gross gains are $\sz s(V)$, and the payers lose as much, so what the correctors pay is what the payers receive. Hence $(1-\alpha)\cT V=\sz s(V)$, and the net loss is $(1-\alpha)s(V)=\tau(V)$. Rent and trading use $\cT\bigl(k+\frac12(1-\alpha)^2V\bigr)=2k\cT=\sz\,\frac{2k\,s(V)}{(1-\alpha)V}=\sz\tau(V)$.
@@ -158,7 +158,7 @@ Let $N$ rivals, each of whom counts her own effect on the price, play the statio
 \[
  (1-\alpha)s(V_N)=\tau(V_N)\,\frac{(1-\alpha)\sqrt{V_N}}{\sqrt{2k}}>\tau(V_N),
 \]
-and the rivals keep the difference. So for a finite $N$ a share can bring the best error, but not the best total: the volume is too small.
+and the rivals keep the difference. So for a finite $N$ a share brings the best error only if the payers can bear this loss. Even then it does not bring the best total where $D$ is lower at this loss than at the toll: the volume is too small. If they cannot bear it, the market closes.
 \end{corollary}
 \begin{proof}
 With $T'=(1-\alpha)T$,
@@ -170,7 +170,7 @@ So the game is that with the rent $k'=k/(1-\alpha)^2$, whose equilibrium is in N
 For $k=0.001$ and $V_0=1$, without a share, the loss is 1.5 times the toll for two rivals, 1.12 times for five and 1.01 times for fifty.
 
 \begin{corollary}[the wrong base]\label{wh:cor:levy}
-Let small correctors pay instead a levy of $\kappa_0\ge0$ per unit of \emph{capacity} besides the rent, and let the payers get the proceeds in proportion to volume. The error is $V=2(k+\kappa_0)$, and the net loss is
+Let small correctors pay instead a levy of $\kappa_0\ge0$ per unit of \emph{capacity} besides the rent, with $2(k+\kappa_0)<V_0$, and let the payers get the proceeds in proportion to volume. The error is $V=2(k+\kappa_0)$, and the net loss is
 \[
  s(V)\Bigl(\frac12+\frac kV\Bigr)=\tau(V)+\frac{s(V)}2\Bigl(1-\sqrt{\frac{2k}V}\Bigr)^2 .
 \]

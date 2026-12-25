@@ -26,7 +26,7 @@
 \input{booklabels.tex}
 \providecommand{\doi}[1]{doi: \url{#1}}\providecommand{\urlprefix}{URL }
 \renewcommand{\thesection}{N\arabic{section}}
-\title{The Price of Being Right: new results after v41.0\\[4pt]\large Edition v41.2}
+\title{The Price of Being Right: new results after v41.0\\[4pt]\large Edition v41.2, corrected in v42.0 and v42.1}
 \author{Sebastian Sonntag, Tampere University}
 \date{December 2026}
 \begin{document}
@@ -1181,7 +1181,7 @@ $b$ is the price of a short strong burst. $\h$ is the entropy of the value per u
 \begin{enumerate}[label=(\arabic*)]
 \item If $b<\infty$, the total cost is finite if and only if $b\,\h<\infty$, where $0\cdot\infty=0$ (Theorem~\ref{tc:thm:main}). So bursts are cheap, or the value holds a finite amount of news per unit of time. For $b=\infty$ this criterion fails: the cost is still infinite if $\h=\infty$, but if $\h<\infty$ it matters when the trader learns the news (Proposition~\ref{tc:prop:above}).
 \item For a quadratic bill $x^2/(2T)$ the information rate is the whole answer. The total cost is $W^*+\s^2\h/T$, which is Theorem~\ref{tc:thm:central}. If it is infinite, the payment grows like $(\s^2/T)R(v)$ up to a factor whenever $R(v/2)$ is at most a constant times $R(v)$, as for all news in Section~\ref{tc:sec:four} whose growth is given there (Theorem~\ref{tc:thm:quad}).
-\item The growth of $R$ sorts the total cost, the price of accuracy and the floor from solvency for a given capacity. It does not sort the floor for capacity rented in advance, which is $2k$ for all news, nor bills above the square (Section~\ref{tc:sec:exp}).
+\item The growth of $R$ sorts the total cost, the price of accuracy and the floor from solvency for a given capacity. It does not sort the floor for capacity rented in advance and not drawn by lot, which is $2k$ for all news, nor bills above the square (Section~\ref{tc:sec:exp}).
 \end{enumerate}
 
 \subsection{Setting}
@@ -1328,11 +1328,11 @@ news & finite entropy, $\h>0$ & jumps & smooth, order $j$ & diffusion\\\hline
 floor & $T^{-2}$ & $T^{-2}\ln T$ & $T^{-2+1/j}$ & $T^{-1}$
 \end{tabular}
 \end{center}
-\item \emph{Capacity rented in advance at the rate $k$: total cost.} For $v<2k$
+\item \emph{Capacity rented in advance at the rate $k$, one amount that is not drawn by lot: total cost.} For $v<2k$
 \[
  2\s\sqrt{kR(v)}\Bigl(1-\sqrt{\tfrac v{2k}}\Bigr)\le-U_k(v)\le2\s\sqrt{k\,i(\beta)},\qquad V(\beta)=v .
 \]
-\item \emph{One capacity rented in advance for all time: floor.} No rule with $V<2k$ is solvent, unless it sends no orders in the limit, and every error in $(2k,\sup_\beta V(\beta))$ is reached with a positive surplus. So the floor is $2k$ for all news with $\sup_\beta V(\beta)>2k$.
+\item \emph{One capacity, not drawn by lot, rented in advance for all time: floor.} No rule with $V<2k$ is solvent, unless it sends no orders in the limit, and every error in $(2k,\sup_\beta V(\beta))$ is reached with a positive surplus. So the floor is $2k$ for all news with $\sup_\beta V(\beta)>2k$.
 \end{enumerate}
 \end{proposition}
 \begin{proof}
@@ -2183,7 +2183,7 @@ Hence, for every law of news with \textup{(N1)} and \textup{(N2)}:
 \begin{enumerate}[label=(\roman*)]
 \item with $\theta=0$, bills $D$ need $TV\ge2D$ (Law~I in this market);
 \item with $\theta=1-c(V)/(TV)$, if $c(V)\le TV$, the surplus is at most $c(V)-c(V)^2/(2TV)$;
-\item if one capacity $T$ is rented for all time at the rate $k>0$, no surplus is positive unless $V>2k$, and with $\theta=1-\sqrt{2k/V}$
+\item if one capacity $T$, not drawn by lot, is rented for all time at the rate $k>0$, no surplus is positive unless $V>2k$, and with $\theta=1-\sqrt{2k/V}$
 \[
  m-\frac X{2T}-kT\ \le\ c(V)\Bigl(1-\sqrt{\frac{2k}V}\Bigr)\qquad\text{for every }T>0 .
 \]
@@ -3440,7 +3440,7 @@ Somebody enters if and only if $\varphi\le\pi_1=\max W_T$. Then the number of en
  1<\frac{V_N}{2\varphi/T}<\frac{(N+1)(2N-1)}{2N(N-1)}\cdot\frac{(2N+1)^2}{4N(N+1)} .
 \]
 \item As $\varphi\to0$ with $T$ fixed, $N\varphi\to\frac12c_0$ and $V_N/(2\varphi/T)\to1$.
-\item No set of traders with the capacity $T$ each, whatever their strategies and whatever the price rule, covers its bill at a long-run error below $2\varphi/T$. If $2\varphi/T<V_0$ and $n=c(V)/(TV)$ is a whole number at $V=2\varphi/T$, then $n$ traders who commit to the orders $T(\mu-p)$ just cover their bill at this error.
+\item No set of traders with the capacity $T$ each, if their number is not drawn by lot, covers its bill, whatever their strategies and whatever the price rule, at a long-run error below $2\varphi/T$. If $2\varphi/T<V_0$ and $n=c(V)/(TV)$ is a whole number at $V=2\varphi/T$, then $n$ traders who commit to the orders $T(\mu-p)$ just cover their bill at this error.
 \end{enumerate}
 \end{theorem}
 \begin{proof}
@@ -3456,7 +3456,7 @@ $N$ entrants are an equilibrium if and only if $\pi_N\ge\varphi>\pi_{N+1}$. Sinc
 Part (iii) holds for real $n$ as a benchmark: with whole numbers a planner cannot always reach $2\varphi/T$.
 
 \begin{proposition}[what the bill could have bought]\label{en:prop:bill}
-Let $g=2\varphi/(TV_N)<1$. The entrants' bill is $\frac12c(V_N)\bigl(\frac g{b_N}+b_N\bigr)$. The least bill for the same error is $c(V_N)\sqrt g$, if the number of traders may be any positive real number. If entry leaves no profit, then $g=b_N(2-b_N)$: the error is $1/(1-(1-b_N)^2)$ times the least error that the market can pay for, and the bill is the square root of this factor times the least bill. For $N\ge2$ the factor is at most $\frac{(2N-1)^2}{4N(N-1)}$, which is $1+\frac1{4N(N-1)}$.
+Let $g=2\varphi/(TV_N)<1$. The entrants' bill is $\frac12c(V_N)\bigl(\frac g{b_N}+b_N\bigr)$. The least bill for the same error is $c(V_N)\sqrt g$, if the number of traders may be any positive real number, fixed for good and not drawn by lot. If entry leaves no profit, then $g=b_N(2-b_N)$: the error is $1/(1-(1-b_N)^2)$ times the least error that the market can pay for, and the bill is the square root of this factor times the least bill. For $N\ge2$ the factor is at most $\frac{(2N-1)^2}{4N(N-1)}$, which is $1+\frac1{4N(N-1)}$.
 \end{proposition}
 \begin{proof}
 The trading cost is $\frac12c(V)b$, and $N\varphi=\varphi\,c(V)/(Tb_NV)=c(V)g/(2b_N)$. For the least bill, an error $V$ needs the total effort $X\ge c(V)^2/V$ (Theorem~\ref{core:thm:II}). With $n$ traders the bill is at least $n\varphi+X/(2nT)\ge\sqrt{2\varphi X/T}$, with equality at the best $n$ and equal linear orders. No profit means $\pi_N=\varphi$. The bound is $1-b_N\le1/(2N-1)$.
@@ -3521,7 +3521,7 @@ By \eqref{en:eq:rent} the pay is $\frac{c(V)}N\cdot\frac{1-v}{N(2-v)-(1-v)}$. In
 \begin{proposition}[the planner]\label{en:prop:planner}
 Let capacity be rented and let $N$ traders enter as in Theorem~\ref{en:thm:rent}.
 \begin{enumerate}[label=(\roman*)]
-\item The least bill with which any profile whose capacity is fixed for good holds the long-run error at $V_N$ is $\varphi+c(V_N)\sqrt{2k/V_N}$. The entrants spend exactly $(N-1)\varphi$ more. Nothing else is wasted: at the error they leave, rivals rent and trade at the least cost.
+\item The least bill with which any profile whose total capacity is one number, fixed for good and not drawn by lot, holds the long-run error at $V_N$ is $\varphi+c(V_N)\sqrt{2k/V_N}$. The entrants spend exactly $(N-1)\varphi$ more. At the error they leave, rivals rent and trade at the least cost that one such number allows.
 \item With capacity fixed for good, the least error that the market can pay for is the root $V_{\min}<V_1$ of $W_k(V)=\varphi$, if $\varphi<W_k(V_1)$. It needs one trader, who commits. Entry leaves a larger error. As $\varphi\to0$ with $k$ fixed, $V_{\min}/2k-1\sim2\varphi/c(2k)$, while for entry the excess is of the order $\sqrt\varphi$.
 \end{enumerate}
 \end{proposition}
@@ -3530,6 +3530,10 @@ Let capacity be rented and let $N$ traders enter as in Theorem~\ref{en:thm:rent}
 
 (ii) A profile that covers its bill has $W_k(V)\ge\varphi$, and $W_k$ increases up to $V_1$. One trader attains equality. The entrants have $W_k(V_N)\ge N\varphi$, with $V_N\le V_1$, so $V_N\ge V_{\min}$. Equality would need $N=1$ and $V_1=V_{\min}$, which is excluded. The rate follows from $1-\sqrt{2k/V}=\varphi/c(V)$, and that for entry from Corollary~\ref{en:cor:small}.
 \end{proof}
+
+\emph{A lot.} For Gaussian news with one rate of return the floor $2k$ also holds if the capacities are drawn by a public lot at the start, and it is enough that the bills are covered in the mean over the lot. Let $0<2k<V_0$. In each outcome, with the error $V$, the order needs the mean square $c(V)^2/V$ at least, so after rent and trading at most $W_k(V)=c(V)(1-\sqrt{2k/V})$ is left, also for $V<2k$. We have $1-q^{-1/2}\le\frac12(q-1)$ for $q>0$, and $c$ does not increase. With $q=V/(2k)$ this gives $W_k(V)\le c(2k)\,(V-2k)/(4k)$ for $V\ge2k$ and for $V<2k$. Take the mean over the lot. (For a lot with infinitely many outcomes use the bounds up to a date $H$; their error terms vanish as $H\to\infty$, uniformly over the outcomes.) If $2k\ge V_0$, then $W_k<0$ below $V_0$, and nobody can trade and cover the bills. For other news we have no proof.
+
+\emph{A private draw.} Let the amount be drawn privately at the start, independent of the news and the noise, with finite entropy, and let the price be the best estimate. In the long run this is never better than the same draw made public. Let $p^i$ and $\hat x^i$ be the estimates of the value and of the order for somebody who also knows the outcome $i$. The flow tells at most the entropy $h$ of the draw, so $\int_0^\infty\E(\hat x^i-\hat x)^2dt\le2\sigma^2h$. The revenue differs from that with a public draw by the long-run mean of $\E\,\hat x^i(p^i-p)$. There $\hat x^i$ may be replaced by $\hat x$ in the limit, because $\E(p^i-p)^2$ is at most the error, and $\E\,\hat x(p^i-p)=0$. So the revenue is the same, the bill is the same, and the error is larger by the mean of $(p^i-p)^2$. Hence every bound for long-run means that holds with a public lot holds with a private one, the floor $2k$ for Gaussian news with one rate of return among them. For equilibria this says nothing.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{cc@{\qquad}cccc@{\qquad}c}
@@ -4451,7 +4455,7 @@ capacity $\cT$ given & that of the plain filter, $\hat V(\cT)$ & half of the rev
 capacity rented at $k$ & $2k$, if the price forgets at one rate for all $N$ (proved for two states) & zero\\\bottomrule
 \end{tabular}
 \end{center}
-Law~I says that correctors who rent a fixed capacity and must live from trading leave an error of at least $2k$. A lone trader leaves more. Rivals who do not punish bring the error down to this bound. With punishments every error is possible again (Theorem~\ref{jc:thm:any}). So without punishments, and with many traders, the error under competition is a law and not a boundary: it is set by the rent alone, in the cases proved here.
+Law~I says that correctors who rent a fixed capacity, not drawn by lot, and must live from trading leave an error of at least $2k$. A lone trader leaves more. Rivals who do not punish bring the error down to this bound. With punishments every error is possible again (Theorem~\ref{jc:thm:any}). So without punishments, and with many traders, the error under competition is a law and not a boundary: it is set by the rent alone, in the cases proved here.
 
 \emph{Relation to earlier work.} That identically informed traders bring their news into the price at once, and that no linear equilibrium exists in continuous time, is known for one fixed value \citep{holdensubrahmanyam1992,backcaowillard2000}; the journal texts were not obtained. That competitive entry drives the profit of informed price takers to their cost is in \citet{grossmanstiglitz1980}, and in the large market of \citet{kyle1989} price takers and strategic traders reach the same limit. That players seen only through a noisy total cannot sustain threats is known for repeated games \citep{green1980,sabourian1990,sugayawolitzky2023}, of which we have seen summaries only. The error of many price takers in smooth news is the filtering formula of \citet{yovitsjackson1955}. This section asks what rivalry destroys for news that keeps arriving, including jumps.
 
@@ -5413,7 +5417,7 @@ Then $G(0)=0$ and $G$ is nondecreasing.
 \begin{equation}\label{oi:eq:main}
  F+D+K(R(V))+G\bigl(2\sigma^2R(V)\bigr)\ \le\ c(V).
 \end{equation}
-\item If $c(V)<\infty$ and $V>0$, then more precisely
+\item If $V>0$, then more precisely
 \begin{equation}\label{oi:eq:fine}
  F+D+K(R(V))\ \le\ \sup_{X\ge2\sigma^2R(V)}\Bigl[\min\bigl\{c(V),\sqrt{VX}\bigr\}-G(X)\Bigr].
 \end{equation}
@@ -5435,11 +5439,11 @@ where $\eta$ is the starting signal. So $X_H\ge2\sigma^2\iota_H$. For a Markov v
 
 (ii) $\G$ is one of the filtrations in the definition of $R$, so $\liminf\iota_H\ge R(V)$. As $G$ and $K$ are nondecreasing and lower semicontinuous, $\liminf G(2\sigma^2\iota_H)\ge G(2\sigma^2R(V))$, and the same for $K$. Take the lower limit of \eqref{oi:eq:H} and use $\limsup m_H\le c(V)$.
 
-(iii) Along horizons on which $X_H\to X\in[2\sigma^2R(V),\infty]$ we have $F+D+K(R(V))\le\min\{c(V),\sqrt{VX}\}-\liminf G(X_H)$. If $X<\infty$ use that $G$ is lower semicontinuous. If $X=\infty$ and $V>0$, the right side is $c(V)-\lim_{z\to\infty}G(z)$, which is the limit of the bracket.
+(iii) Take horizons on which $X_H\to X\in[2\sigma^2R(V),\infty]$. If $X<\infty$ or $c(V)<\infty$, we have $F+D+K(R(V))\le\min\{c(V),\sqrt{VX}\}-\liminf G(X_H)$. If $X<\infty$ use that $G$ is lower semicontinuous. If $X=\infty$ and $c(V)<\infty$, the right side is $c(V)-\lim_{z\to\infty}G(z)$, which is the limit of the bracket. Let $X=\infty$ and $c(V)=\infty$. If $G=0$, the right side of \eqref{oi:eq:fine} is infinite. Otherwise $G$ is convex and grows at least linearly, so $m_H-G(X_H)\le\sqrt{V_HX_H}-G(X_H)$ tends to $-\infty$. Then $F=-\infty$, and there is nothing to show.
 \end{proof}
 
 \begin{remark}[what fits]\label{oi:rem:fit}
-\emph{Several traders:} only the total order counts, through the least cost at which it can be made; for quadratic costs $\Psi=x^2/(2\sum T_i)$. \emph{Capacity:} a limit $|x|\le L$ is $\Psi=\infty$ beyond $L$, and then $2\sigma^2R(V)\le L^2$. \emph{Capacity rented in advance:} one capacity $T$ is chosen once and for all and costs $kT$ per unit of time. Then \eqref{oi:eq:main} holds for each $T$ with $G(z)=z/(2T)$ and the bill $kT$, and the best $T$ gives $2\sigma\sqrt{kR(V)}$ in place of $kT+G$. If capacity could change over time this step would fail, because $\sqrt z$ is concave: it would pay to trade in turns. \emph{Learning that reacts to the flow:} \eqref{oi:eq:main} holds if the learning cost is at least $K$ of the rate of $I(g;\cL_H\mid B)$, the sum of what is learned at each step given all that is known then; (c) holds for it, because $\G_H$ is a function of $\cL_H$ and $B$, and $B$ is independent of $g$. In (b) one then needs the book's weaker hypothesis on the noise. \emph{Proportional charge:} $\Psi(x)=\varkappa|x|$ gives $G=0$, as does every cost with $\liminf\Psi(x)/x^2=0$. The inequality then says only $F+D+K\le c(V)$. Such costs need another score (Section~\ref{fs:sec}).
+\emph{Several traders:} only the total order counts, through the least cost at which it can be made; for quadratic costs $\Psi=x^2/(2\sum T_i)$. \emph{Capacity:} a limit $|x|\le L$ is $\Psi=\infty$ beyond $L$, and then $2\sigma^2R(V)\le L^2$. \emph{Capacity rented in advance:} one capacity $T$ is chosen once and for all, not by lot, and costs $kT$ per unit of time. Then \eqref{oi:eq:main} holds for each $T$ with $G(z)=z/(2T)$ and the bill $kT$, and the best $T$ gives $2\sigma\sqrt{kR(V)}$ in place of $kT+G$. If capacity could change over time this step would fail, because $\sqrt z$ is concave: it would pay to trade in turns. \emph{Learning that reacts to the flow:} \eqref{oi:eq:main} holds if the learning cost is at least $K$ of the rate of $I(g;\cL_H\mid B)$, the sum of what is learned at each step given all that is known then; (c) holds for it, because $\G_H$ is a function of $\cL_H$ and $B$, and $B$ is independent of $g$. In (b) one then needs the book's weaker hypothesis on the noise. \emph{Proportional charge:} $\Psi(x)=\varkappa|x|$ gives $G=0$, as does every cost with $\liminf\Psi(x)/x^2=0$. The inequality then says only $F+D+K\le c(V)$. Such costs need another score (Section~\ref{fs:sec}).
 \end{remark}
 
 \subsection{The laws as cases}\label{oi:sec:cases}
@@ -5452,7 +5456,7 @@ Statement & From which part & How much of it\\
 \midrule
 Law IV, $m\le c(V)$ & no cost & in full, best constant for all news of variance rate $\Sigma$ together, without foresight\\
 Law II, $X\ge2\sigma^2R(V)$ & step (b); as a limit $|x|\le L$ or a response bound $X\le\bar QV$ & in full for Gaussian news of order one; for two states and a response bound on average (Corollary~\ref{ej:cor:lawtwo}); a bound for all other news\\
-Law I, $V\ge2k$ & one capacity rented for good: $c_0-2\sigma\sqrt{kR}=c_0(1-\sqrt{2k/V})$ & Gaussian news of order one: in full from \eqref{oi:eq:main}. Other news: \eqref{oi:eq:main} gives less, \eqref{oi:eq:fine} gives $2k$ for all news\\
+Law I, $V\ge2k$ & one capacity rented for good, not drawn by lot: $c_0-2\sigma\sqrt{kR}=c_0(1-\sqrt{2k/V})$ & Gaussian news of order one: in full from \eqref{oi:eq:main}. Other news: \eqref{oi:eq:main} gives less, \eqref{oi:eq:fine} gives $2k$ for all news\\
 The bill that can be paid, $F_c$, and its place $V_1=(2kV_0^2)^{1/3}$ & the maximum over $V$ of the same expression & in full; that a market sits there is a selection rule and does not follow\\
 Range of errors under given bills (Theorem~\ref{ol:thm:frontier}, $s=0$) & \eqref{oi:eq:fine} and $X\ge2\sigma^2R(V)$ & for the maximal surplus in full; the lower end of the range of revenues needs $X\ge m^2/V$ as well\\
 Floor from solvency at capacity $T$ & $\sigma^2R(V)\le Tc(V)$ & Gaussian of order one: $c_0(V)\le2TV$, in full. Jumps: right leading term (Section~\ref{oi:sec:sharp})\\
@@ -5694,7 +5698,7 @@ Assume \textup{(M)}, and let $\mathsf X=2\sigma^2\Lambda(V,m)$.
  U_T(V)=\max_m\Bigl\{m-\frac{\sigma^2}T\Lambda(V,m)\Bigr\}.
 \]
 Conversely $\Lambda(V,m)=\sup_{T>0}\frac T{\sigma^2}\{m-U_T(V)\}$ for $m\ge0$. So the worths at all capacities determine the region.
-\item Let the cost be $C(X)$, a nondecreasing continuous function of the long-run mean $X$ of the squared order, as for one capacity rented for good. The greatest surplus is $\sup_m\{m-C(\mathsf X)\}$.
+\item Let the cost be $C(X)$, a nondecreasing continuous function of the long-run mean $X$ of the squared order, as for one capacity rented for good and not drawn by lot. The greatest surplus is $\sup_m\{m-C(\mathsf X)\}$.
 \item Let the cost be $\Psi(x)$ at each moment, with $G$ as in \eqref{oi:eq:G}. The surplus per asset is at most $\sup_m\{m-G(\mathsf X)\}$. For one asset this need not be reached, and it is not reached at any $0<V<V_0$ with $0<G(c_0(V)^2/V)<\infty$ for Gaussian news of order one, if $\Psi$ is not quadratic. Here $c_0(V)=\sigma\sqrt{\Sigma-2aV}$.
 \end{enumerate}
 \end{theorem}
@@ -6097,7 +6101,63 @@ that is $\sigma\omega\sqrt{v(1-v)\Sigma}\,(1+o(1))$. The public has learned noth
 
 Inside a block the error is $V+O(\omega)$. All laws stay normal, so the next block can begin. Add, divide by $\omega$ and let $\omega\to0$. For $a=0$ the maximum over $v$ of $\sqrt{v(1-v)}+\sqrt v$ is at $v=\frac34$.
 \end{proof}
-The gain comes from a part of the error that the trader knows will be cancelled by coming news. It can be sold to the public without telling it anything that lasts. So the hypothesis that the news is not foreseen is needed for $c_0$, however short the foresight is, if trading is free. We do not know the greatest revenue with foresight. For news that comes in equal independent steps at known dates, each known one period ahead, it is at least $1.5\,c_0$ for $a=0$ at every error $V\ge1.875\,\Sigma\tau$, where $\tau$ is the time between the steps. The inequality itself survives with $c$ and $R$ taken over the larger class, as in Theorem~\ref{oi:thm:main}.
+The gain comes from a part of the error that the trader knows will be cancelled by coming news. It can be sold to the public without telling it anything that lasts. So the hypothesis that the news is not foreseen is needed for $c_0$, however short the foresight is, if trading is free. There is no greatest revenue with foresight if the news comes evenly in time: for every $d>0$ and $0<V\le V_0$ it can be made as large as one likes (Proposition~\ref{ce:prop:noceiling}). The effort then grows without limit too, since the revenue is at most $\sqrt{VX}$. Steps at known dates are different. Let $a=0$ and let the news come in independent normal steps of variance $\Sigma\tau$ at dates $\tau$ apart, each known one period ahead. For every $0\le r<1$ orders with bounded effort then earn as nearly as one likes $(1+r)\,c_0$, at an error as close as one likes to $\bigl(\frac{1+r}{1-r}-\frac{(1+r)^2}2\bigr)\Sigma\tau$. This is $1.5\,c_0$ at the error $1.875\,\Sigma\tau$. In the long mean no rule earns more than $2c_0$, and a small error allows less: the revenue is at most $q^{1/4}(2+\sqrt q)\,c_0$ for $q=V/(\Sigma\tau)\le1$. In Theorem~\ref{oi:thm:main} part (i) holds with foresight as it stands. Part (ii) says nothing if $c(V)=\infty$. Part (iii) still holds, with $\sqrt{VX}$ in place of the minimum: for the cost $x^2/(2T)$ the surplus is at most $TV/2$.
+
+\begin{proposition}[foresight has no ceiling]\label{ce:prop:noceiling}
+Let $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$ with $a\ge0$, with $\mu_0$ normal or fixed, and independent of $W$, and let the trader see $\mu$ a time $d>0$ ahead. Let $0<V\le V_0$ ($V<\infty$ if $a=0$).
+\begin{enumerate}[label=(\roman*)]
+\item For every $N\ge1$ orders with bounded $\E x^2$ earn as nearly as one likes
+\[
+ \sigma\bigl(s_N\sqrt\Sigma+\sqrt{\Sigma-2aV}\bigr),\qquad s_1=\tfrac12,\qquad s_N\ge\frac{\ln N-1}\pi,
+\]
+at an error as close to $V$ as one likes. For $a=0$ and $N=1$ this is $1.5\,c_0$.
+\item In the class of Theorem~\ref{oi:thm:main} with this foresight, $c(V)=\infty$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{The matrix.} Let $T$ be the $N\times N$ matrix with $1$ above the diagonal, $\frac12$ on it and $0$ below, and let $Ns_N$ be the sum of its singular values. If $T=USU'^{\top}$ is its singular value decomposition, the orthogonal matrix $b=-UU'^{\top}$ has $-\sum_{ij}T_{ij}b_{ij}=Ns_N$. For $N=1$ this is $b=-1$, $s_1=\frac12$. For a matrix $M$ of norm at most one $\sum T_{ij}M_{ij}\le Ns_N$. Take $M_{ij}=1/(\pi(j-i))$ for $i\ne j$ and $M_{ii}=0$. It is a section of the Toeplitz matrix with the symbol $\sum_{n\ne0}e^{in\theta}/(\pi n)=i(\pi-\theta)/\pi$ on $(0,2\pi)$, so its norm is at most one. Hence
+\[
+ Ns_N\ge\frac1\pi\sum_{n=1}^{N-1}\frac{N-n}n\ge\frac N\pi(\ln N-1).
+\]
+
+\emph{One block.} Fix $N$ and $0<\rho<1$. Take a block $[0,\omega]$ with $\omega\le d$, and $\delta=\omega/N$. Suppose that at its start the public belief about $\mu_0$ is normal with variance $V$, and that the public knows nothing about the news to come. Let $e_0$ be the error at the start and $\xi_j$ the increment of $W$ over the $j$-th part of the block, divided by $\sqrt\delta$. The trader knows $e_0,\xi_1,\dots,\xi_N$ from the start. For $\tau\ge0$ let
+\[
+ Z_i=k_ie_0+\sum_jb_{ij}\xi_j,\qquad k_i\text{ chosen such that }\operatorname{Cov}(Z_i,\mu_\omega)=\tau .
+\]
+This can be done, since $\operatorname{Cov}(e_0,\mu_\omega)=Ve^{-a\omega}\ne0$. With $\tau=O(\sqrt\omega)$ also $k=O(\sqrt\omega)$. The covariance matrix of $Z$ is $C=I+Vkk^\top=I+O(\omega)$. Put $\tilde Z=C^{-1/2}Z$: independent standard normal variables. Then $w_i=\operatorname{Cov}(\tilde Z_i,\mu_\omega)=\tau(1+O(\omega))$.
+
+In the $i$-th part she trades
+\[
+ x=\sigma\,\sqrt{\frac{1-\rho}\delta}\;\frac{\tilde Z_i-\E[\tilde Z_i\mid\G_t]}{v_t},\qquad v_t=\operatorname{Var}(\tilde Z_i\mid\G_t).
+\]
+By the filter $\dot v=-(1-\rho)/\delta$, so $v$ falls from $1$ to $\rho$, and $\E x^2=\sigma^2(1-\rho)/(\delta v)\le\sigma^2/(\delta\rho)$. The flow of this part tells of $\tilde Z_i$ only, and the other $\tilde Z_j$ are independent of it. So $\operatorname{Cov}(\tilde Z_i,\mu_t\mid\G_t)=v_t\operatorname{Cov}(\tilde Z_i,\mu_t)$, and the revenue rate is exactly $\sigma\sqrt{(1-\rho)/\delta}\,\operatorname{Cov}(\tilde Z_i,\mu_t)$.
+
+\emph{The error returns to $V$.} At the end of the block the variance of $\mu_\omega$ is
+\[
+ V+(\Sigma-2aV)\frac{1-e^{-2a\omega}}{2a}-(1-\rho)\sum_iw_i^2
+\]
+(the fraction is $\omega$ if $a=0$). The sum is continuous in $\tau$, is $0$ at $\tau=0$, and is $N\tau^2(1+O(\omega))$. So for small $\omega$ there is a $\tau$ for which the variance is exactly $V$, and it has $(1-\rho)N\tau^2=(\Sigma-2aV)\omega\,(1+O(\omega))$. For $V=V_0$ it is $\tau=0$. The belief about $\mu_\omega$ is again normal, and the orders of the block did not use later news. So the next block can begin in the same state, and the part of the signals that was left untold does not pile up: all that it leaves is in the error at the end, which is $V$.
+
+Inside the block $\sqrt{\operatorname{Var}(\mu_t\mid\G_t)}\le\sqrt V+O(\sqrt\omega)$. The variance is also at least $V-O(\sqrt\omega)$, because the unit signals have covariances $O(\sqrt\omega)$ with $\mu_t$.
+
+\emph{Revenue.} For $t$ in the $i$-th part, with the share $s$ of the part gone,
+\[
+ \operatorname{Cov}(\tilde Z_i,\mu_t)=w_i-\sqrt{\Sigma\delta}\,\Bigl(\sum_{j>i}b_{ij}+(1-s)b_{ii}\Bigr)+O(\omega).
+\]
+Integrate over $s$, sum over $i$ and divide by $\omega$. The revenue per unit of time is
+\[
+ \sigma\sqrt{1-\rho}\,\Bigl(\frac1{N\sqrt\delta}\sum_iw_i+\sqrt\Sigma\,s_N\Bigr)+O(\sqrt\omega),
+\]
+and with the size of $\tau$ found above this is
+\[
+ \sigma\sqrt{\Sigma-2aV}+\sigma\sqrt{1-\rho}\,\sqrt\Sigma\,s_N+O(\sqrt\omega).
+\]
+Fix $N$ and $\rho$, let $\omega\to0$, and then $\rho\to0$.
+
+\emph{Start.} If the variance at the start is below the wanted one, she waits. If it is above, she first trades on $e$ until it is reached. For $V=V_0$ and a variance at the start that is below $V_0$, for instance a value that is known, take $V_k\uparrow V_0$ in what follows. This proves (i).
+
+(ii) Use rules from (i) one after another, with $N_k\to\infty$, $\omega_k\to0$, $\rho_k\to0$ and errors within $\varepsilon_k\to0$ of $V$, each for a time so long that what came before, the change to the next rule and one unfinished block of the next rule do not count in the mean. Then $V_H\to V$ and $m_H\to\infty$. On every finite horizon $\E\int x^2<\infty$. The order is a causal function of the flow and of the trader's record, the record is independent of the noise, and the flow is the solution of a linear equation driven by the two. So the orders are allowed.
+\end{proof}
 
 On the side of information, an observer who may wait for ever needs, for a Brownian value, the rate $\frac{2\Sigma}{\pi^2V}$ \citep{berger1970}, against $\frac\Sigma{2V}$ for one who follows it. The factor is $4/\pi^2\approx0.405$. By reverse water-filling at the level $\theta$ with $\omega_0=\sqrt{\Sigma/\theta}$ the error is $\frac2\pi\sqrt{\Sigma\theta}$ and the rate $\omega_0/\pi$, which gives this formula.
 
