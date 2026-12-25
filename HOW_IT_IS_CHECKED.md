@@ -55,7 +55,7 @@ Not every published statement has been through every step. The ledger shows whic
 
 The work is done by many sessions of AI models that run side by side. A session is one conversation of a model with a task, with access to files and programs. Some look for proofs, some try to break them, some read, some write the chapters, and some assemble the editions. Others lead: they divide the work, compare the reports and decide what has to be done again. All these roles are AI. [How the swarm works](HOW_THE_SWARM_WORKS.md) describes the technical side.
 
-The sessions have run on models of three families: Gemini, Claude and GPT. The ledger does not always name the model that made a check. A reader should assume that writer and checker often came from the same family.
+The work has used these models: Gemini 4 Helium and Gemini 4 Carbon; GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna and GPT-5.6 Terra; Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. The ledger does not always name the model that made a check. A reader should assume that writer and checker often came from the same family.
 
 ### What independent means here
 

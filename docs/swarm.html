@@ -168,17 +168,16 @@ Report:      ten lines: verdict, what is weak,
 <p>Rules for heavy work: one thread for each process when several run side by side, only a part of the cores for one session, and intermediate results on disk, so that a run can be taken up again.</p>
 <p><em>Lent computers.</em> Anybody can offer computing time, and each computer is approved before it is used. What runs there is only shell commands in a container that the lender starts and can stop. The lent computer gets none of our keys, only one for its own connection, and no access to our files, and it cannot reach the sessions. Each job begins in an empty folder, which is deleted when its result has been fetched, and only text comes back. The lender can read every command, so nothing private is ever put in one. We treat what comes back as the word of a stranger, and a sample is to be computed again on a machine of our own. So far this has been tried with one computer and one test job, and no result of the project rests on it. If you want to lend time, see <a href="take-part.html#offer-computing-time">how to take part</a>.</p>
 <h2 id="which-models">Which models</h2>
-<p>The sessions have run on models of three families: Gemini, Claude and GPT. Each family has models of several sizes. For the Claude models they are used like this:</p>
+<p>The work has used these models: Gemini 4 Helium and Gemini 4 Carbon; GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna and GPT-5.6 Terra; Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. They are of several sizes, and a task gets a size that suits it:</p>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Size</th><th>Used for</th></tr></thead>
 <tbody>
-<tr><td>Large (Opus)</td><td>leading, hard proofs, readings of hard proofs, decisions on texts, editions</td></tr>
-<tr><td>Middle (Sonnet)</td><td>writing from given material, looking up sources and figures, computations, routine checks</td></tr>
-<tr><td>Largest (Fable)</td><td>rarely: advice on the direction of the whole, and an assessment</td></tr>
-<tr><td>Small (Haiku)</td><td>the watcher</td></tr>
+<tr><td>Large</td><td>leading, hard proofs, readings of hard proofs, decisions on texts, editions, advice on the direction of the whole</td></tr>
+<tr><td>Middle</td><td>writing from given material, looking up sources and figures, computations, routine checks</td></tr>
+<tr><td>Small</td><td>the watcher</td></tr>
 </tbody>
 </table></div>
-<p>There are two reasons for more than one size. The first is cost and speed: most tasks do not need the strongest model, and limits of use are reached sooner with it. The second is that a reader of another size may see what the writer did not. This reason is weak here, since all four are of one family and <a href="checked.html#what-independent-means-here">can share blind spots</a>.</p>
+<p>There are two reasons for more than one size. The first is cost and speed: most tasks do not need the strongest model, and limits of use are reached sooner with it. The second is that a reader of another size may see what the writer did not. This reason is weak when both are of one family, as they often are, since they <a href="checked.html#what-independent-means-here">can share blind spots</a>.</p>
 <h2 id="how-sessions-keep-out-of-each-others-files">How sessions keep out of each other's files</h2>
 <p>Many sessions share one folder on one computer. No program locks the files. What keeps order is a set of habits:</p>
 <ul>

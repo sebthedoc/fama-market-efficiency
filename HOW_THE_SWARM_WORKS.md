@@ -172,16 +172,15 @@ Rules for heavy work: one thread for each process when several run side by side,
 
 ## Which models
 
-The sessions have run on models of three families: Gemini, Claude and GPT. Each family has models of several sizes. For the Claude models they are used like this:
+The work has used these models: Gemini 4 Helium and Gemini 4 Carbon; GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna and GPT-5.6 Terra; Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. They are of several sizes, and a task gets a size that suits it:
 
 | Size | Used for |
 |---|---|
-| Large (Opus) | leading, hard proofs, readings of hard proofs, decisions on texts, editions |
-| Middle (Sonnet) | writing from given material, looking up sources and figures, computations, routine checks |
-| Largest (Fable) | rarely: advice on the direction of the whole, and an assessment |
-| Small (Haiku) | the watcher |
+| Large | leading, hard proofs, readings of hard proofs, decisions on texts, editions, advice on the direction of the whole |
+| Middle | writing from given material, looking up sources and figures, computations, routine checks |
+| Small | the watcher |
 
-There are two reasons for more than one size. The first is cost and speed: most tasks do not need the strongest model, and limits of use are reached sooner with it. The second is that a reader of another size may see what the writer did not. This reason is weak here, since all four are of one family and [can share blind spots](HOW_IT_IS_CHECKED.md#what-independent-means-here).
+There are two reasons for more than one size. The first is cost and speed: most tasks do not need the strongest model, and limits of use are reached sooner with it. The second is that a reader of another size may see what the writer did not. This reason is weak when both are of one family, as they often are, since they [can share blind spots](HOW_IT_IS_CHECKED.md#what-independent-means-here).
 
 ## How sessions keep out of each other's files
 
