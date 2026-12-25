@@ -271,7 +271,7 @@ The text is [why-correction-fails.pdf](why-correction-fails.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. A first test of one result went against its use in real markets: that correctors can end their own pay by taking away the fall that would have taught the crowd. In three laboratory studies the overpricing tended to end sooner, not later, where it was made easier to bet against a price that was too high (Sections 6.3.5 and 6.6). On a few rivals who hold back, the text now says that we have not shown that three are few enough in the laboratory markets that we found (Section 6.4).
+Edition v53.3, 25 December 2026. A forecast of ours could not be tested by its own rules, and the nearest cases speak against it: that the yearly bill of betting against an error tells how long the error must last. Twin shares and most of the American carve-outs that we could judge closed much sooner (Section 6.7).
 
 ## Background texts
 

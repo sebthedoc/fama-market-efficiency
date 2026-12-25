@@ -1,19 +1,19 @@
 {
  "fast-moves": {
-  "edition": "v53.2",
-  "sections": "cb583da15a7ce27bd893e2c3a50a0ff3232e54a824ae459c09ca72b081dfa3d4"
+  "edition": "v53.3",
+  "sections": "3e4f349b9a39e48be87d0efeb9badc1699def2ed571f5ca71eaaa48cd868c3b1"
  },
  "going-wrong": {
-  "edition": "v53.2",
-  "sections": "b97163d22a265128d6e6939a81db3544ec88aa197e0aaa16220bc0ae2cf34a19"
+  "edition": "v53.3",
+  "sections": "98fb895a6c86ca807be5a58ea26244974fb74f49163fefd50e97c554d357644f"
  },
  "how-large": {
   "edition": "v53.2",
   "sections": "ba365ddb78854bdc4551c126962e65673d01c0ac7270facc67aa193dff135c64"
  },
  "how-long": {
-  "edition": "v53.2",
-  "sections": "636975801dae06d9b5a444a87035835c6495bdaba396f647e756d1c7747ae178"
+  "edition": "v53.3",
+  "sections": "2d04c25e476de5b1e70a8777601aa73e81fa0da6bf98d765af40155583cce4c0"
  },
  "introduction": {
   "edition": "v53.2",
@@ -28,8 +28,8 @@
   "sections": "3281c041a1a1ffddd608b620a103963c57e8283d89583967a52844ebb75df9a0"
  },
  "not-corrected": {
-  "edition": "v53.2",
-  "sections": "8ae6d73dcc183e898af293899c4c0b9a93fdd1c5651b1e4f5f6e5391fa23ae75"
+  "edition": "v53.3",
+  "sections": "c98f35837fc9967e53b01327cb1ed12a008dc0363f1c32e00bf889e00576224c"
  },
  "open": {
   "edition": "v53.2",
@@ -44,8 +44,8 @@
   "sections": "b15f36d6547de9fc0e39f6614e14a6f41e05681581a53b6563418881fed3c126"
  },
  "what-helps": {
-  "edition": "v53.2",
-  "sections": "85e3a442336e2452e2d0243605ace3971667dc03577f845c58dc259f2ff71e11"
+  "edition": "v53.3",
+  "sections": "e2d0eed46281cc497eb473de64b3d53f79ae9e42f05030de0b78f7f370312b85"
  },
  "what-keeps-right": {
   "edition": "v53.2",

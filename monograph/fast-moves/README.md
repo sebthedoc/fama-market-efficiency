@@ -89,7 +89,7 @@ The text is [fast-moves-without-news.pdf](fast-moves-without-news.pdf). Its sour
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. A limit of our borders is now told (Sections 9.2 and 9.4): they test how much of a move comes back on average, and not how many of the moves were errors.
+Edition v53.3, 25 December 2026. A forecast of ours on which sudden moves come back is not confirmed. In the one comparison that we could make, less had come back in a whole market than in single shares, and on trades forced by a published rule the only study that counts by our rules speaks against us, which is too few for a verdict (Section 9.4).
 
 ## Background texts
 

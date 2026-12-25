@@ -164,6 +164,17 @@ By our notes nobody had searched for the mergers of these years when the files w
 
 The third, the fourth, the seventh, the eighth, the twelfth, the thirteenth and the fourteenth file say in their first line that they were written before any search, the sixth that it was written before any search result was seen, and the fifth says in its first paragraph that it was written before any search for it. For these nine that is true only of the searches ordered to test them. The first two and the eleventh say that their writer made no search, and our log agrees. The tenth says in its first line that it was written before any search, and that is right. But its third line says that there would be none before the fingerprint was public, and there were the four told above. The twenty-second says in its title that it was written before any search. That is not right, and the twenty-third says so. The twenty-sixth says that it was written without a search. That is not right either, and the twenty-seventh says so. We leave the files as they are, since they are frozen. Nor do they name every study that the writers had met. The dissertation reports Brauer (1984 and 1988), Brickley and Schallheim (1985), Barclay, Holderness and Pontiff (1993), Del Guercio, Dann and Partch (2003) and Cherkes, Sagi and Wang (2009), and none of the four files of that writer names them. Every study that we know a writer had met before the test may count against these predictions and never for them.
 
+### What became of four forecasts, since edition `v53.3`
+
+None came out for us.
+
+- `PREDICTION_LIFE.md` and its addition: untested by the letter of our rules, and the nearest cases, twin shares and American carve-outs, speak against the claim. What keeps them out are rules of ours (Section 6.7). One sentence of the file was wrong when it was written: a yearly cost for twin shares was printed in a study that we held.
+- `PREDICTION_WAY_BACK.md`: both parts undecided, each with one sample against and none for. Nothing holds (Section 9.4).
+- `PREDICTION_DEAL.md`: not tested. Gaps between share classes often ended without any payment, which speaks against a large part for missing payments (Section 8.4).
+- `FORECAST_FUNDS_LATER.md`: not tested. What is known of British funds in 2016 leans against it (Section 8.4).
+
+The files themselves are now in the folders of their chapters, unchanged.
+
 ## Fingerprints
 
 They are SHA-256, and `shasum -a 256 FILE` gives them. Those of *closing-speed/PREDICTION.md* and *large-moves/CANDIDATE.md* also stand in the ledger, in records V-00044 and V-00017.

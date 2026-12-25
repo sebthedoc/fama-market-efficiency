@@ -141,7 +141,7 @@ $$
 In the example that is 0.84, and the total is 0.774, against 0.249 under free entry. A charge on each unit of capacity, handed back to the payers, also limits correction, but it wastes resources on the way: its best total is 0.514.
 
 - *Conditions.* Those above. All take the volume as given, the market is open, and some correction is best. The share is below $1-\sqrt{\frac{2k}{V_0}}$: from there on nobody corrects.
-- *Where it fails.* With a few rivals the resources used are still the least, but the rivals keep a part, the payers lose more, and the market may close. If the value never comes out, the rule cannot be used. And somebody who trades to insure themselves loses the same share of the insurance. The model leaves that loss out, and it may be the largest objection.
+- *Where it fails.* With a few rivals the resources used are still the least, but the rivals keep a part, the payers lose more, and the market may close. If the value never comes out, the rule cannot be used. If one of two partners is outside the rule, the two can collect that share of the difference between price and value by trading with each other, as often as they like. So every trader must be under it. And somebody who trades to insure themselves loses the same share of the insurance. The model leaves that loss out, and it may be the largest objection.
 - *Where.* Section 12.11. The proofs are those of Proposition 8.5 and Corollaries 8.6 and 8.7 in [*What helps*](background/what-helps.pdf).
 
 ### A refund that keeps a market open
@@ -236,7 +236,7 @@ The text is [remedies.pdf](remedies.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. A rule of ours on safe reports holds only if the price is the best public estimate, and in one laboratory market it was not, so the rule gave no protection there (Sections 12.12 and 12.13). The largest premium of the Bitcoin trust now stands beside its largest discount.
+Edition v53.3, 25 December 2026. A weak point of the rule on a share of all gains is now named: if one of two partners is outside the rule, the two can collect that share of the difference between price and value by trading with each other, as often as they like. So every trader must be under it (Section 12.11).
 
 ## Background texts
 

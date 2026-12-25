@@ -222,7 +222,7 @@ The text is [how-long-errors-last.pdf](how-long-errors-last.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. A forecast of ours failed, on weak evidence: that lasting gaps are ended at a yearly chance that can be counted beforehand (Section 8.4). Three laboratory studies speak against using one result of Chapter 6 for real markets, and Section 8.5 now says so. A fourth way is named by which a corrector can be paid: payments that come piece by piece (Section 8.1).
+Edition v53.3, 25 December 2026. Two forecasts of ours on what ends lasting gaps could not be tested. Gaps between share classes often ended without any payment to the owner in control, and what is known of British funds in 2016 leans against the idea that funds end more often after years with a large gap (Section 8.4).
 
 ## Background texts
 
