@@ -2,6 +2,27 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.36, 26 December 2026
+
+Edition v53.36 settles six more questions that other researchers left open in print, and a part of two others. They are about fast news, goods of unknown quality, the sale of advice, market makers, beliefs, and people who learn from each other. Lean has checked the statement of each answer.
+
+- *Trading on fast news* (Foucault, Hombert and Roşu, Internet Appendix of the Journal of Finance, 2016, page 9 of the version of 25 March 2015). Each step of their equations, taken backwards from the last round, has at most one solution, for all parameter values that the model allows. We do not show that each step has one, nor that the whole equilibrium is unique for a given start.
+- *Goods of unknown quality* (Moreno and Wooders, Theoretical Economics, 2016, page 617, footnote 8). The conjecture is true under the two conditions of the section in which it stands: in every equilibrium of the market that is open for ever, buyers and sellers of good quality gain nothing, and sellers of low quality gain what they would in a competitive market of one day. The second condition cannot be dropped.
+- *Selling a fund and advice* (Admati and Pfleiderer, Econometrica, 1990, page 916, footnote 18). The result that a seller of information need not offer both does not extend to a seller whose own information is imperfect. In an exact example some traders buy a signal, others buy shares of a fund, and the seller earns more than from the best of either alone. It does hold when all who buy the signal also hold shares of the fund.
+- *A market maker without a limit on the inventory* (Guéant, Lehalle and Fernandez-Tapia, 2013, pages 3 and 23 of arXiv 1105.3115v5). The exact quotes are not admissible in the class of the paper, since that class asks for quotes that are bounded from below. Whether they are the best quotes in a wider class stays open.
+- *Asking people for a belief* (Pęski and Stewart, 2026, page 31 of arXiv 2506.12167v2, footnote 19). It can matter that the payment sees only the value of what was asked: there is a decision problem with three states and four actions, and a question, that can be asked with honest incentives only if the payment may depend on the state.
+- *Informed trading when the value has a lognormal law* (Back, Cocquemas, Ekren and Lioui, 2021, page 39 of arXiv 2006.09518v3). Without the cut that the authors use, the model does not satisfy the assumptions of their Theorem 4.1, for any parameters with a risk-averse market maker. We do not say that there is no equilibrium of another form.
+- *Undecided for ever, a part* (Mossel, Sly and Tamuz, Econometrica, 2015, page 12 of arXiv 1209.5527v2). In a finite connected network in which somebody observes everybody, the chance that a person is left indifferent for ever is zero, in every equilibrium in pure strategies. For other networks the question stays open.
+- *Seeing all earlier decisions or only the last, a part* (Çelen and Kariv, Games and Economic Behavior, 2004, page 12 of the authors' version). In every line of three or more people the third one is right more often when all earlier decisions can be seen. The rest stays open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.35, 26 December 2026
 
 Edition v53.35 gives fuller answers to two conjectures that are already in the collection, one of Medrano and Vives on trading before the opening and one of Vives on traders who hold for one period only. It also settles one more question that other researchers left open in print, on what traders pay in an auction, and a part of another, on arbitrageurs who need collateral. Lean has checked the statements named below; where a proof is on paper only, this note says so.

@@ -2194,5 +2194,145 @@
   "edition": "v53.35",
   "part": false,
   "main": "Whole.lean"
+ },
+ {
+  "name": "foucault-hombert-rosu-2016-one-step-uniqueness",
+  "title": "Trading on fast news: each step back has only one solution",
+  "question": "Does each step of trading on fast news have only one solution?",
+  "source": "Foucault, Hombert and Roşu",
+  "place": "Internet Appendix of Journal of Finance 71, 2016, page 9 (version of 25 March 2015)",
+  "answer": "Yes, for all parameter values, when the variance of what the dealers do not yet know is nonnegative, as the model requires. So each value of this variance after the last round leads back along at most one path.",
+  "theorems": [
+   "FHR.one_step_unique",
+   "FHR.system_unique",
+   "FHR.Lam_forms",
+   "FHR.step_example",
+   "FHR.step_example_zero",
+   "FHR.second_root_negative"
+  ],
+  "edition": "v53.36",
+  "part": false
+ },
+ {
+  "name": "moreno-wooders-lemons-infinite-horizon",
+  "title": "A market for lemons that never closes gives nobody more than one day of trade",
+  "question": "Does a market for goods of unknown quality that never closes do better than one day of trade?",
+  "source": "Moreno and Wooders",
+  "place": "Theoretical Economics 11, 2016, page 617, footnote 8",
+  "answer": "Yes, under the two conditions of the section in which the conjecture stands. In every equilibrium of the market that is open for ever, buyers and sellers of good quality gain nothing and sellers of low quality gain what they would in a competitive market of one day. The second of the two conditions cannot be dropped.",
+  "theorems": [
+   "Lemons.payoffs_competitive",
+   "Lemons.F2_needed",
+   "Lemons.F1_F2_together"
+  ],
+  "edition": "v53.36",
+  "part": false
+ },
+ {
+  "name": "admati-pfleiderer-1990-imperfect-direct-indirect",
+  "title": "A seller of imperfect information can gain by offering both a fund and direct advice",
+  "question": "Should an imperfectly informed seller offer both a fund and direct advice?",
+  "source": "Admati and Pfleiderer",
+  "place": "Econometrica 58, 1990, page 916, footnote 18 to Proposition 6.3",
+  "answer": "No, the result does not extend to a seller whose own information is imperfect. In an exact example some traders buy a signal, the others buy shares of a fund, and the seller earns more than from the best fund alone or the best sale of signals alone. The result does hold when all who buy the signal also hold shares of the fund.",
+  "theorems": [
+   "AP1990.split_counterexample_t1_z_half",
+   "AP1990.admati_pfleiderer_1990_interior_share",
+   "AP1990.admati_pfleiderer_1990_interior_share_of_max",
+   "AP1990.admati_pfleiderer_1990_footnote18",
+   "AP1990.concrete_instance_footnote18",
+   "AP1990.piDir_le_amgm"
+  ],
+  "edition": "v53.36",
+  "part": false
+ },
+ {
+  "name": "mossel-sly-tamuz-2015-limit-indifference-zero",
+  "title": "People who learn from each other do not stay undecided if somebody sees everybody",
+  "question": "Can people who learn from each other stay undecided for ever?",
+  "source": "Mossel, Sly and Tamuz",
+  "place": "Econometrica 83, 2015, Section 5 (page 12 of arXiv:1209.5527v2)",
+  "answer": "A part: yes for every finite connected network in which somebody observes everybody, in every equilibrium in pure strategies. There the chance that a person is left indifferent for ever is zero. For other networks the question stays open.",
+  "theorems": [
+   "MSTHubTheorem.hub_no_limit_indifference",
+   "MSTHubTheorem.concrete_P3_hub_theorem"
+  ],
+  "edition": "v53.36",
+  "part": true,
+  "main": "HubTheorem.lean"
+ },
+ {
+  "name": "celen-kariv-2004-welfare-monotonicity",
+  "title": "Seeing all earlier decisions helps the third in line, however long the line",
+  "question": "Do people decide better when they see all earlier decisions and not only the last?",
+  "source": "Çelen and Kariv",
+  "place": "Games and Economic Behavior 47, 2004 (page 12 of the authors' version of 2003)",
+  "answer": "A part: yes for the third person. In every line of three or more people the third one is right more often when all earlier decisions can be seen than when only the last one can. On paper we also have both claims for up to four people, and with full view later people are right more often than earlier ones. The rest stays open.",
+  "theorems": [
+   "CelenKariv2004.diff3_symm",
+   "CelenKariv2004.diff3_zero",
+   "CelenKariv2004.diff3_zero_of_abs_ge",
+   "CelenKariv2004.diff3_pos_of_abs_lt",
+   "CelenKariv2004.diff3_nonneg",
+   "CelenKariv2004.hasDerivAt_posPart_pow",
+   "CelenKariv2004.boxProb1_eq_integral",
+   "CelenKariv2004.boxProb2_eq_integral",
+   "CelenKariv2004.boxProb3_eq_integral",
+   "CelenKariv2004.probCorrect3Cond_sub_eq_diff3",
+   "CelenKariv2004.agent3_EU_gt_EUp",
+   "CelenKariv2004.exact_N2",
+   "CelenKariv2004.exact_N3",
+   "CelenKariv2004.exact_N4"
+  ],
+  "edition": "v53.36",
+  "part": true
+ },
+ {
+  "name": "glft-avellaneda-stoikov-admissibility",
+  "title": "A market maker without inventory limits: the quotes have no lower bound",
+  "question": "Are the prices of the well-known market maker model allowed when the inventory has no limit?",
+  "source": "Guéant, Lehalle and Fernandez-Tapia",
+  "place": "arXiv 1105.3115v5, pages 3 and 23; the article is in Mathematics and Financial Economics 7, 2013",
+  "answer": "No, not in the class of the paper. Without a limit on the inventory the exact quotes are not bounded from below, and this class asks for quotes that are bounded from below.",
+  "theorems": [
+   "GLFTAdmissibility.hamiltonian_eq_optimal",
+   "GLFTAdmissibility.hamiltonian_le_optimal",
+   "GLFTAdmissibility.exists_open_interval_below",
+   "GLFTAdmissibility.avellaneda_stoikov_unbounded_nonadmissibility",
+   "GLFTAdmissibility.pathMeasure_simplexBox_pos",
+   "GLFTAdmissibility.exists_positive_measure_quote_process_below"
+  ],
+  "edition": "v53.36",
+  "part": false
+ },
+ {
+  "name": "peski-stewart-value-only-payment",
+  "title": "A payment that sees only what was asked can fail with three states",
+  "question": "When you ask people for a belief without disturbing their choice, may the payment look only at what was asked?",
+  "source": "Pęski and Stewart",
+  "place": "arXiv:2506.12167v2, 2026, footnote 19, page 31",
+  "answer": "Yes, it can. There is a decision problem with three states and four actions, and a question about beliefs, that can be asked with honest incentives if the payment may depend on the state, and cannot if the payment sees only the value of what was asked.",
+  "theorems": [
+   "ValueOnlyPayment.restriction_has_bite",
+   "ValueOnlyPayment.restriction_has_bite_common"
+  ],
+  "edition": "v53.36",
+  "part": false
+ },
+ {
+  "name": "back-cocquemas-ekren-lioui-lognormal",
+  "title": "A risk-averse market maker and a value without an upper limit",
+  "question": "Does a model of informed trading still work when the value has a lognormal law that is not cut off?",
+  "source": "Back, Cocquemas, Ekren and Lioui",
+  "place": "arXiv 2006.09518v3, page 39, end of online appendix A.3 (2021)",
+  "answer": "No, for no values of the parameters with a risk-averse market maker. A quantity whose square must have a finite mean has an infinite mean itself.",
+  "theorems": [
+   "BCEL.chi_mean_top",
+   "BCEL.assumption41_fails",
+   "BCEL.chi_not_integrable",
+   "BCEL.value_lognormal"
+  ],
+  "edition": "v53.36",
+  "part": false
  }
 ]

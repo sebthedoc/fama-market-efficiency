@@ -1,1 +1,1 @@
-Edition v53.35: One more open problem solved and one in part, and fuller answers to two, checked by Lean: trading before the opening, traders who hold for one period only, what uninformed traders pay in an auction, and arbitrageurs who need collateral
+Edition v53.36: Six more open problems solved and two in part, checked by Lean: fast news, markets for goods of unknown quality, selling advice and a fund, a market maker without a limit, asking for beliefs, informed trading with a lognormal value, and people who learn from each other
