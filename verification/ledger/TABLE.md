@@ -6,14 +6,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | State | Items |
 |---|---:|
-| verified | 2808 |
+| verified | 2807 |
 | passed, not tied to the public text | 1816 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 149 |
+| changed | 150 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -148,6 +148,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.1/pages/chapters-8-and-11` | The pages of Chapters 8 and 11: new words | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 4 |
 | `v53.1/predictions-page/first-fifteen` | The page of predictions: the first fifteen files | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `v53.2/chapter-1/changed-places` | Chapter 1: gap, rational bubble, and correctors who end their own pay | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
+| `v53.2/chapter-10/changed-places` | Chapter 10: entries D6, B5, C15, C16 and 1 of v532/apply.py | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-11/changed-places` | Chapter 11: what teaches a crowd (11.9.5), and pointers | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-12/changed-places` | Opponent reading of coherence_fixes.json | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-13/changed-places` | Chapter 13: eight replacements | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
@@ -5558,7 +5559,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.1/background/ten-corrections` | Ten corrections in six background texts | source-check | 2026-12-25 21:38 | claude-opus-5-6 | pass | 2 |
 | `v53.1/chapter-14/changed-places` | Chapter 14: a known rule that stops paying (14.8), and a failed idea (14.10) | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-8/changed-places` | Chapter 8: reading of the four changes for v53.1 (8.3.5 twice, 8.3.8, Table 8.1) | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
-| `v53.2/chapter-10/changed-places` | Chapter 10: entries D6, B5, C15, C16 and 1 of v532/apply.py | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-2/changed-places` | Chapter 2: rational bubble, and the error beside 63 per cent | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.3/chapter-8/changed-places` | Chapter 8: two forecasts on ends, neither of them tested (Section 8.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/section-13.10` | Section 13.10: the examples, where the limit ends, the credits and the pointers | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 3 |

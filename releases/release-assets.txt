@@ -23,6 +23,8 @@ monograph/who-pays/background/harmless-apart.pdf
 monograph/how-large/background/when-the-terms-change.pdf
 monograph/how-large/background/two-accounts.pdf
 monograph/how-large/background/best-pay.pdf
+monograph/how-large/background/never-seen.pdf
+monograph/how-large/background/how-high-can-a-wrong-price-go.pdf
 monograph/how-long/background/how-long-can-a-mistake-last.pdf
 monograph/how-long/background/what-ends-a-mistake-that-feeds-itself.pdf
 findings/from-the-works/results-kept-from-the-workshop.pdf
@@ -39,6 +41,7 @@ monograph/fast-moves/background/prices-that-move-without-a-reason.pdf
 monograph/fast-moves/background/when-nobody-knows.pdf
 monograph/what-keeps-right/background/whose-money-corrects-a-price.pdf
 monograph/markets/background/markets-side-by-side.pdf
+monograph/markets/background/what-do-loans-add.pdf
 monograph/fast-moves/fast-moves-without-news.pdf
 monograph/who-pays/winners-and-losers.pdf
 monograph/learning/learning.pdf
@@ -56,6 +59,7 @@ monograph/what-helps/remedies.pdf
 monograph/open/open-questions.pdf
 monograph/learning/background/do-markets-learn.pdf
 monograph/learning/background/what-teaches-a-crowd.pdf
+monograph/learning/background/why-do-holders-not-see-what-a-wrong-price-costs-them.pdf
 monograph/markets/crypto-assets/background/what-is-a-coin-worth.pdf
 monograph/markets/commodities/background/what-is-a-barrel-worth.pdf
 monograph/markets/options/background/can-an-option-be-too-dear.pdf

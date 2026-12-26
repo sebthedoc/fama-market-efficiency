@@ -1,0 +1,13 @@
+closed form y->0: 0.2300
+   y=0.02000 border 0.1278
+   y=0.00500 border 0.1942
+   y=0.00125 border 0.2184
+   y=0.00030 border 0.2266
+hazard: at error e the hazard that keeps it is y(e0-e)/(e-G(B)), B=1-1/b(e), over e with F(e)>=a, z=0
+  b0=0.5 beta=4 k/y=0.3 y=0.02: e1=0.180, largest hazard 0.0180 (=0.9 y) at e=0.180; mean life at least 56; at hazard y the error is 0.180, today's fall to 0.047
+  b0=0.5 beta=4 k/y=0.3 y=0.05: e1=0.180, largest hazard 0.0727 (=1.5 y) at e=0.180; mean life at least 14; at hazard y the error is 0.204, today's fall to 0.108
+  b0=0.5 beta=8 k/y=0.2 y=0.02: e1=0.072, largest hazard 0.0598 (=3.0 y) at e=0.072; mean life at least 17; at hazard y the error is 0.122, today's fall to 0.044
+  b0=0.7 beta=5 k/y=0.15 y=0.02: e1=0.077, largest hazard 0.0344 (=1.7 y) at e=0.077; mean life at least 29; at hazard y the error is 0.096, today's fall to 0.041
+  b0=0.5 beta=4 k/y=0.45 y=0.02: e1=0.180, largest hazard 0.0479 (=2.4 y) at e=0.180; mean life at least 21; at hazard y the error is 0.265, today's fall to 0.080
+s=0.04: ln(k/y-e) falls by 10.5 per unit of z; sqrt(2y)/s=11.2
+s=0.02: ln(k/y-e) falls by 21.8 per unit of z; sqrt(2y)/s=22.4

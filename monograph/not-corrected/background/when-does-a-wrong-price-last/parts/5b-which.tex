@@ -1,0 +1,131 @@
+\section{Which expectation wins}\label{wl:sec:which}
+Theorem~\ref{wl:thm:expected} leaves two answers for the same figures. The error can stay for ever, or it can end because all expect the end. This section asks what decides between them. We keep three kinds of statement apart: \emph{proved}, \emph{derived} (a formal argument that is not a proof) and \emph{computed}.
+
+In words, the answer is this. The two answers live on figures that stand perfectly still. Let the figures move by chance, however little. Then only one path is left (proved, for fixed units). Which one it is depends most on two things: whether enough people would still come if the price were right to replace those who leave, and what it costs to hold a bet against the price until the end. If the bet is cheap to hold and belief shrinks at the right price, the end wins, however strongly a large error pulls people in (proved, also for units that answer). If belief grows both at the right price and at the error $h/y$, the mistake lasts (proved, for fixed units, small chance and a pull $b$ that is concave). If the bet is dear to hold, a mistake can last although belief lives only on the error. Where the border then lies is derived and computed, not proved.
+
+The reason is that the end spreads. In very bad figures belief dies whatever people think, and all know it. In figures a little better, correctors know that these may soon slip into the bad ones. So they press the price down today, belief falls, and the end is certain there too. The same step repeats from the new place, as long as it costs little to wait.
+
+With fixed units, two more things can keep an error from ending by expectation. There may be too little money that could still be staked (proved). And there may be no ending path at all, because belief spreads at the right price ($b(0)>a$) or because the bet pays too fast ($y>y_2$).
+
+\subsection{Chance leaves one path}
+Let units be fixed, and let correctors foresee as well as chance allows. The growth of $\ln B$ is now
+\[ b(e)\pos{1-B}-a+\zeta ,\]
+where $\zeta$ moves by chance with step $\varsigma>0$ and no trend, and $\ln B$ itself also moves by chance with a small step $\varsigma_1>0$. (Two independent Brownian motions.) No more than all can believe, so $B$ is pushed back at 1: any push beyond is lost. Everybody sees $B$ and $\zeta$. People may also watch any signal that has nothing to do with the figures and foretells nothing about their later chance. Money is ample, or at most $\bar x$ units can be staked. Correctors do not mind risk. The rate $b$ is Lipschitz (its slope is bounded).
+
+\begin{theorem}[one path under chance]\label{wl:thm:one}
+For all $\varsigma,\varsigma_1>0$, however small, there is exactly one equilibrium. The error is a continuous function $\varphi(B,\zeta)$ that falls neither in $B$ nor in $\zeta$. Such signals play no part.
+\end{theorem}
+\begin{proof}
+The push at 1 keeps the order of two paths under the same chance, since it acts on the lower one only when both stand at 1. It never drives two copies apart. And $b$ is Lipschitz.
+
+\emph{1. Order.} With chance,~(\ref{wl:eq:path}) becomes: $e_0-e(t)$ is the largest value, over stopping times $\tau\ge t$, of the mean of $e^{-y(\tau-t)}\pos{e_0-vB(\tau)}$. (A stake that is in for ever would need $e_0-e$ to grow at the rate $y$ for ever. The price cannot fall below zero, so $e\ge-1$, and this is shut out.) With a limit $\bar x$ it is the value of the stopping game in which $e$ is also kept at or above $vB-\bar x$. (This answer is unique and ordered. If $B_1\ge B_2$ but $e_2>e_1$, then $x_1>x_2$, so $x_1>0$ and $x_2<\bar x$, and $e_2-e_1$ would have to grow on average at least at the rate $y$ for ever, though it is bounded.) A higher path of $e$ gives a higher $B$ at every later moment, and so a higher answer. (Where $e$ is a function of $B$ and $\zeta$ that is only bounded, the chance in both still makes the path of $B$ unique, by a theorem of Veretennikov, and paths keep their order.) Let $\varphi_0$ be the highest conceivable error, and let $\varphi_{k+1}(B,\zeta)$ be the answer when $B$ moves under $e=\varphi_k(B,\zeta)$. Each $\varphi_k$ does not fall in $B$, and the $\varphi_k$ fall with $k$. If an equilibrium, with or without outside signals, has $e(t)\le\varphi_k(B(t),\zeta(t))$ at all times, its $B$ stays below the $B$ that moves under $\varphi_k$, so $e(t)\le\varphi_{k+1}(B(t),\zeta(t))$ too. The limit $\varphi^+$ is an equilibrium, by dominated convergence and step 2. From below we get $\varphi^-$ in the same way. Every equilibrium lies between the two.
+
+\emph{2. Continuity.} Start two copies at a small distance $\Delta$, with mirrored chance in the direction of their difference. The drift of the difference is bounded, because $\zeta$ enters both. Payoffs are bounded and Lipschitz in $\ln B$. So the copies meet before they are $\sqrt\Delta$ apart, except with a probability of at most a constant times $\sqrt\Delta$. Hence all $\varphi_k$, $\varphi^+$ and $\varphi^-$ share one modulus of continuity $\Omega$.
+
+\emph{3. Shift.} Let $\mathcal A$ be the set of $\xi\ge0$ with $\varphi^-(B,\zeta+\xi)\ge\varphi^+(B,\zeta)$ for all $B$ and $\zeta$. Every $\xi\ge\sup b$ belongs to it, for then growth on the lower side is at least that on the upper side whatever people expect. Let $\xi^*$ be the smallest element, and suppose $\xi^*>0$. Take $\xi=\xi^*-\theta$. By step 2, $\varphi^-(B,\zeta+\xi)\ge\varphi^+(B,\zeta)-\Omega(\theta)$. Run the lower equilibrium from $(B,\zeta+\xi)$ and the upper one from $(B,\zeta)$ with the same chance. The same chance cancels in the difference of the two $\ln B$, so only growth and the push at 1 change it. When it is zero, growth raises it at least at the rate $\xi$ less a constant times $\Omega(\theta)$, which is above zero for small $\theta$. Suppose the lower equilibrium had the smaller $B$ just after such a moment. Then its $B$ is below 1 and is not pushed, and a push on the other one only raises the difference. So the difference would rise from zero and could not be negative. So the lower equilibrium never has the smaller $B$, and by step 1 its error is never the smaller one. Thus $\xi$ is in $\mathcal A$, a contradiction. So $\xi^*=0$ and $\varphi^-=\varphi^+$. The same comparison shows that $\varphi$ does not fall in $\zeta$.
+\end{proof}
+The proof uses that a higher error today raises belief later, and so the error later. With units that answer this order is lost, since a high error today brings units that press on the price later. There the question is open. It also uses that $\zeta$ can wander anywhere and is not pulled back to a middle, and that no more than all can believe.
+
+\subsection{Where bets are cheap to hold, belief must grow at the right price}
+Now units may answer: $dV/dt=\omega(\rho e-V)$ with $\rho\ge0$; fixed units are $\rho=0$, $V=0$. Money is ample, $b\le\bar b$ is continuous, and the price stays positive. In equilibrium $e\le\min(vB-V,e_0)$, and $e_0-e(t)$ is the largest mean of $e^{-y(\tau-t)}\pos{e_0-vB(\tau)+V(\tau)}$ over stopping times $\tau\ge t$. Let $C$ be a bound for $|e|$ and $|V|$: for $\rho<1$ it depends only on $v$ and $\rho$ if $V$ starts within it, and for $\rho\ge1$ we suppose that $h/y$ stays below a fixed number.
+
+\begin{theorem}[a cheap bet leaves only a belief that grows at the right price]\label{wl:thm:cheap}
+Let $\zeta_1<a-b(0)$, and let $e_*>0$ be so small that $b(e_*)<a-\zeta_1$. Then there is $\kappa>0$ such that for all $h\le\kappa$ and $y\le\kappa$, every $\varsigma>0$ and every $\varsigma_1$ in $[0,1]$: in every equilibrium $e(t)\le e_*$ whenever $\zeta(t)\le\zeta_1$.
+\end{theorem}
+\begin{proof}
+From the formula for $e$, $e^{-yt}(e_0-e(t))$ never rises on average. So for every bounded stopping time $\tau\ge t$
+\begin{equation}\label{wl:eq:wait} e(t)\le \mathrm E\,e(\tau)+(h+Cy)\,\mathrm E(\tau-t) . \end{equation}
+In words: the error is expected to fall by no more than the cost of waiting. Let $\mathsf S(\xi)$ be the largest error over all equilibria and all starts with $\zeta\le\xi$. What follows after any moment of an equilibrium is an equilibrium again, so $e\le\mathsf S(\xi)$ whenever $\zeta\le\xi$. Write $\theta=a-\zeta_1-b(e_*)>0$.
+
+\emph{1. Deep inside, the error is at most $e_*/2$.} Suppose $\xi\le\zeta_1$ and $\mathsf S(\xi)\le e_*$. We show $\mathsf S(\xi-K\varsigma)\le e_*/2$, where $K$ and a time $T$ do not depend on $\xi$, $\varsigma$, $\varsigma_1$, $h$ or $y$. Start at $\zeta\le\xi-K\varsigma$. If $K$ is large against $\sqrt T$, $\zeta$ stays below $\xi$ until $T$ but for a small probability. Then $\ln B$ grows at most at the rate $-\theta$, apart from its own chance with a step of at most 1, so the mean of $B(T)$ is as small as we like for large $T$ and then large $K$. By~(\ref{wl:eq:wait}), with $c_1=(h+Cy)T$, we have $e(0)\le\mathrm E\,e(t)+c_1$ for all $t\le T$, and $e(0)\le v\,\mathrm E B(T)-\mathrm E V(T)+c_1$. By the first of these, $\mathrm E V(T)\ge-Ce^{-\omega T}(1+\rho)+\rho(1-e^{-\omega T})(e(0)-c_1)$. Together
+\[ e(0)\bigl[1+\rho(1-e^{-\omega T})\bigr]\le v\,\mathrm E B(T)+(1+\rho)Ce^{-\omega T}+(1+\rho)c_1 . \]
+Choose $T$, then $K$, then $\kappa$, so that the right side is at most $e_*/2$.
+
+\emph{2. It spreads.} Suppose $\mathsf S(\xi-K\varsigma)\le e_*/2$. Start at $\zeta$ between $\xi-K\varsigma$ and $\xi+\varsigma$, and stop when $\zeta$ first reaches $\xi-K\varsigma$, or at a fixed time $T'$ if that comes first. The probability that $T'$ comes first is at most $(K+1)/\sqrt{T'}$, whatever $\varsigma$ is. By~(\ref{wl:eq:wait})
+\[ e(0)\le \frac{e_*}2+\frac{C(K+1)}{\sqrt{T'}}+(h+Cy)T' . \]
+For large $T'$ and then small $\kappa$ this is at most $e_*$. So $\mathsf S(\xi+\varsigma)\le e_*$: the bound has moved up by one step, and nothing in the choice depended on $\xi$ or $\varsigma$.
+
+\emph{3. The start.} If $\xi\le a-\bar b-\theta$, belief shrinks at least at the rate $\theta$ whatever people expect. So step~1 holds there without its assumption, and step~2 follows. Repeat the two steps until $\zeta_1$ is reached, the last one shorter.
+\end{proof}
+Neither the strength of the pull at larger errors nor the size of the error enters, only $b(0)$. They matter for how small $h$ and $y$ must be. While the figures stay below $\zeta_1$, belief dies out and the error with it. The theorem says what every equilibrium looks like. That one exists when units answer is not shown.
+
+\begin{theorem}[the other side]\label{wl:thm:otherside}
+Let units be fixed, $b$ concave, and $b(0)>a-\zeta$ and $G(e_0)>a-\zeta$ at the figures $\zeta$. Then for every $y>0$ the only foreseen path without chance is the lasting one, $e=\min(vB,e_0)$, and with chance the error tends to it as $\varsigma,\varsigma_1\to0$.
+\end{theorem}
+\begin{proof} $G$ is concave, so $G>a-\zeta$ on $[0,e_0]$. Suppose correctors hold stakes while $e<e_0$. Then $e_0-e$ grows like $e^{yt}$, so the stakes must end, at a moment with $e=vB<e_0$. There $vB$ rises at the rate $vB(G(e)-a+\zeta)>0$ while $e$ falls. But $vB-e$ was positive just before and is now zero, a contradiction. \emph{With chance:} by the order in the proof of Theorem~\ref{wl:thm:one}, every equilibrium lies between the $k$-th answers to the highest and to the lowest start. Each such answer is a continuous function of the path of the figures, so it tends to its value without chance. Let then $k\to\infty$: the bounds tend to the largest and the smallest foreseen path, which are the same. \end{proof}
+So for a bet that pays slowly, with $h/y$ held fixed, units fixed, $b$ concave and $G(h/y)\ge b(0)$, the border tends to the figures at which belief just keeps its size at the right price: $b(0)=a-\zeta$. What must be measured first is therefore whether, when the price is right, enough people still come to replace those who leave. That shows only in quiet times at the right price, and not in a boom.
+
+\emph{What the theorem asks for.} Three assumptions carry it. Correctors must look as far ahead as it takes: the figures must be able to become so bad that belief dies whatever people think, and everybody must know it, however far off that is. Correctors must have ample money and not mind risk. And the figures must have no upward trend that is large against their chance. So a large error seen where belief shrinks at the right price means that one of these fails, or that the bet is dear to hold.
+
+\subsection{The border when the bet is not that cheap}
+Write $\Gamma(B)$ for today's error on the ending path from the share $B$, and $e_+(B)=\min(vB,e_0)$ for today's error if the mistake lasts. Units are fixed, money is ample and chance is small. All of this subsection is derived or computed, not proved.
+
+\emph{A rule that is necessary and not sufficient.} We first took the following rule for the border. It was derived and not proved, and the later proof of Theorem~\ref{wl:thm:cheap} corrected it. Suppose first that only the share moves by chance and the figures stand still. Then the two outcomes are weighed at one state of the figures, and the border is where
+\begin{equation}\label{wl:eq:average} \int_{\Gamma(B)}^{e_+(B)}\bigl[b(e)(1-B)-a+\zeta\bigr]\,de=0 . \end{equation}
+If belief shrinks on this average at every share, in these figures and in all worse ones, the mistake ends, also when the figures move. But if it grows at some share, the mistake lasts for certain only as long as the figures stand still. When they move, the end can still spread from worse figures to these.
+
+\emph{The border itself.} Put $\zeta=\zeta_1+\varsigma x$ and let $\varsigma$ go to zero. Then the error as a function of $B$, $x$ and time follows
+\begin{equation}\label{wl:eq:front} e_t=\bigl[b(e)(1-B)-a+\zeta_1\bigr]B\,e_B+\tfrac12e_{xx}+y(e_0-e),\qquad e\le e_+(B), \end{equation}
+with the ending path far to the left and the lasting one far to the right. The border is the $\zeta_1$ at which this front stands still.
+
+\emph{Computed.} Here $a=v=1$, $b=b_0+\beta e$ and $\zeta=0$, all invented, with $e_0=h/y$ held fixed. The table gives the largest $y$ for which an ending path starts from the rest at all, for which the end wins by~(\ref{wl:eq:front}), and for which it wins by the rule~(\ref{wl:eq:average}) alone.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\hline
+$(b_0,\beta,e_0)$ & an ending path exists & the end wins & by (\ref{wl:eq:average}) alone \\
+\hline
+(0.5, 4, 0.30) & 0.077 & 0.074 to 0.077 & 0.070 \\
+(0.7, 5, 0.15) & 0.036 & 0.030 to 0.033 & 0.020 \\
+(0.5, 8, 0.20) & 0.033 & 0.020 to 0.022 & at no $y$ tried \\
+(0.5, 6, 0.40) & 0.023 & 0.015 to 0.016 & at no $y$ tried \\
+\hline
+\end{tabular}
+\end{center}
+So in these markets the end wins over about three fifths or more of the range in which it can come by expectation at all. In the rest of the range the mistake lasts although an ending path exists. As $y$ falls, the border goes on to the one of Theorem~\ref{wl:thm:cheap}, but slowly: in the third market, where that border is $\zeta=0.5$, it is about 0.02, 0.19, 0.31 and 0.39 for $y=0.02$, 0.005, 0.00125 and 0.0003. The six markets of the table in Section~\ref{wl:sec:expected} all end by the rule~(\ref{wl:eq:average}) at the $y$ used there, and so they end here too.
+
+\subsection{Small private errors do not choose}
+In some models of attacks it is enough that each person sees the figures with a small error of their own: then only one outcome is left \citep{morrisshin1998}. Here this does not work (derived). Let each corrector see an unknown part of the growth of belief with a small error, and let a rest exist for every value of it that anyone thinks possible. The price is seen by all, and stakes answer it at once. At the rest every stake breaks even as long as the others stay, whatever the figures are. On the ending path today's price rises with the unknown figure, and so tells it to everybody. So both paths remain. That a visible price can undo the choice by private errors is known \citep{angeletoswerning2006,hellwigetal2006}. We have not solved the case in which the price itself is seen with an error.
+
+\subsection{A sudden end that people reckon with}
+Now let the figures stand still again, and let everybody know that with the chance $\chi$ a year all turn to the ending path.
+\begin{proposition}[a rest under fear]\label{wl:prop:fear}
+Let units be fixed, money ample, and let an ending path exist from the shares in question. A resting error held by a stake above zero is
+\[ e_\chi=\frac{h+\chi\Gamma}{y+\chi}<\frac hy ,\qquad \Gamma=\Gamma(B)\text{ at }B=1-\frac a{b(e_\chi)} , \]
+and it can rest there only if $G(e_\chi)\ge a$. So no resting error can carry a chance larger than $\chi^*$, the maximum of $y(e_0-e)/(e-\Gamma)$ over the $e$ in $[e_1,e_0]$ with $G(e)\ge a$. On average the error rests for at least $1/\chi^*$ years.
+\end{proposition}
+\begin{proof} A stake that is neither added to nor cut must break even: $ye-h+\chi(e-\Gamma)=0$. The share must rest with $x\ge0$, which is $G(e)\ge a$. Solve for $\chi$. If $x=0$, the left side need only be at most 0, which gives a smaller $\chi$.\end{proof}
+So fear makes the error smaller while it lasts, and never keeps it alive in this model. Correctors accept a running loss for the chance of the fall. For small $y$, $\chi^*$ is close to $y(e_0-e_1)/e_1$, since $\Gamma$ goes to zero and $(e_0-e)/e$ falls with $e$ (derived). In five invented markets, at $y=0.02$ and $0.05$, it was 0.9 to 3.0 times $y$, so the error rests for at least 14 to 56 years on average (computed, with $a=1$ a year).
+
+\emph{When does the end come?} If the figures move by chance and stand a distance $\Delta$ above the border, the median time until they first reach it is about $2.2\,\Delta^2/\varsigma^2$ (derived; a known law of chance). The mean time is infinite if the figures have no trend. So one can name a usual date and no expected one. And reaching the border is not yet the end: if the figures recover before belief has sunk, so does the error.
+
+What would be seen before the end? Three signs (derived, for chance in the figures and ample money). The error slips below $h/y$: correctors hold on although the payout no longer covers the bill, and the shortfall $y(e_0-e)$ is what they pay for the expected fall. While some stakes can still be added or cut, the swings of the error grow with the slip, as $\sqrt{2y}\,(e_0-e)$ per square root of a year, however large the chance in the figures is. And near the border there are short falls that recover. Far above the border the first two are too small to see. So, where belief lives on its own error and the bet pays slowly, a quiet market is not for that reason a safe one.
+
+Slowness alone sets no date (derived). If each corrector can change a stake only now and then, a foreseen end still cannot follow a rest in which money was free to move: the first who could gain by moving would have moved before. Slowness makes the fall gradual once it begins.
+
+\subsection{An attack needs enough stake}
+Let the figures stand still, and let at most $\bar x$ units be staked in all. As in Theorem~\ref{wl:thm:slow}, $X(e)=v(1-a/b(e))-e$ is the stake that holds the error at $e$.
+\begin{theorem}[the least stake for an end]\label{wl:thm:least}
+Let units be fixed, $b(0)<a$, $0<e_0<v$ and $G(e_0)>a$. Start from the rest at $e_0$, so that $\bar x\ge X(e_0)$. Put
+\[ X_{\max}=\max_{0<e\le e_0}X(e) . \]
+(i) If $\bar x<X_{\max}$, no foreseen path ends the error, whatever $y$ is and whatever people expect. (ii) If $\bar x>X_{\max}$, an ending path exists for all small enough $y$, with $h/y$ held fixed.
+\end{theorem}
+\begin{proof} (i) Choose $c_0<e_0$ with $X(c_0)>\bar x$. While $vB\ge\bar x+c_0$, the error is at least $vB-\bar x\ge c_0$. At $vB=\bar x+c_0$ belief grows, since $b(c_0)(1-B)>a$ there. The start satisfies $vB=X(e_0)+e_0\ge X(c_0)+c_0>\bar x+c_0$, because $b$ does not fall. So the error is at least $c_0$ for ever, for every such $c_0$.
+
+(ii) Take $X_{\max}<x'<\bar x$ and $c_0>0$ with $b(c_0)<a$. Let $\bar B$ be the path driven by the error $\max(v\bar B-x',c_0)$. By the choice of $x'$ and $c_0$ it falls all the time and tends to 0. Let $T$ be a time after which $v\bar B<c_0/2$. Now let correctors answer $\bar B$. If the limit $\bar x$ binds first at some time $t'$ within $T$ of $t$, then $e(t)\le v\bar B(t')-\bar x+yTe_0\le v\bar B(t)-x'$ for small $y$. If it does not bind, $e(t)\le yTe_0+c_0/2\le c_0$. So the answer lies below the error that drives $\bar B$. As answers are ordered, the smallest foreseen path lies below it too. Its $B$ tends to 0, and with it the error.\end{proof}
+If $b$ is concave, $X$ first rises and then falls. If $e_0$ lies where $X$ rises, whoever has enough stake to hold the error also has enough to end it. If it lies where $X$ falls, there is a band of stakes that are enough to hold the error and not enough to end it, whatever is expected. There, to hold a large error takes little stake. To end it one must pass through the errors that take the most. (Computed, for $b=0.5+8e$, $e_0=0.4$ and $a=v=1$: a stake of 0.330 holds the error, and more than 0.355 is needed to end it.) The limit here is counted in units. A limit in money changes with the price: a fall makes the same money go further, so the least sum of money is smaller than today's price suggests.
+
+\subsection{Units that answer}
+Let the figures stand still, and let units answer as in Theorem~\ref{wl:thm:cheap}, so $N(e)=\rho e$. Formula~(\ref{wl:eq:path}) holds with $f=vB-V$.
+\begin{theorem}[an expected end with units]\label{wl:thm:unitsend}
+Let money be ample, $b(0)<a$, $\rho<1$, $\rho e_0<1$, and start from the rest at $e_0$ with $G(e_0)>a$. Then for every speed $\omega>0$ there is a bound such that for all $y$ below it, with $h/y$ held fixed, an ending path exists beside the rest.
+\end{theorem}
+\begin{proof} Put $V_0=\rho e_0$. Take $c_0>0$ with $b(c_0)<a$, $c_0<e_0$ and $V_0+\rho c_0<1$. Let $\mathcal K$ be the paths with $-(V_0e^{-\omega t}+\rho c_0)\le e(t)\le c_0$. On $\mathcal K$ the share falls at least like $e^{-(a-b(c_0))t}$. Also $V(t)\le V_0e^{-\omega t}+\rho c_0$ and $V(t)\ge V_0e^{-\omega t}-\rho V_0\omega t\,e^{-\omega t}-\rho^2c_0$. So after some time $T$, the same for all of $\mathcal K$, $f=vB-V\le(1+\rho^2)c_0/2<c_0$. By~(\ref{wl:eq:path}) the answer $e$ to such a path is at most $yTe_0+(1+\rho^2)c_0/2\le c_0$ for small $y$, and at least $-\sup_{\tau\ge t}V(\tau)\ge-(V_0e^{-\omega t}+\rho c_0)$. So the answer lies in $\mathcal K$ again. Answers share a Lipschitz bound, and the answer depends continuously on the path. Schauder's theorem gives a fixed point. There $B$ goes to 0. If $\bar u$ is the upper limit of $|e|$, then $|V|$ is at most $\rho\bar u$ in the limit, and~(\ref{wl:eq:path}) gives $\bar u\le\rho\bar u$, so $\bar u=0$.\end{proof}
+On the way the price can fall below the value, since the units built for the error are still there. For $\rho\ge1$ no such path is shown. With chance, $b(0)<a$ and a bet that is cheap to hold, every equilibrium ends (Theorem~\ref{wl:thm:cheap}). Which path chance leaves when units answer and the bet is not that cheap is open.
+
+\subsection{What was already in print}
+That a little common chance restores one equilibrium is a known type of result. The credit goes first to Frankel and Pauzner (2000, not opened by us) and to \citet{burdzyfrankelpauzner2001}, then to \citet{guimaraes2006} and \citet{hexiong2012}, where the state moves with what people do, and to work on games with very many players and common noise \citep{cecchindelarue2020,delaruefoguen2020}. The last of these also shows that small chance need not pick the cheapest equilibrium, so which one it picks has to be worked out in each model. We did not find Theorem~\ref{wl:thm:one} in this form.
+
+That an outcome spreads step by step from states in which it is certain is the known way in which such models choose: it is the thought of \citet{morrisshin1998} and of Frankel and Pauzner. Our Theorem~\ref{wl:thm:cheap} uses it for a belief that lives on a price. We did not search for that theorem in this form.
+
+The rule~(\ref{wl:eq:average}) is an instance of a known one. A front between two stable states stands still where the integral of the growth term between them is zero; \citet[pp.~2 and~4]{khainetal2010} state this, with a model of the spruce budworm as their example. Game theory has rules like it, in which all states between two outcomes decide together \citep{morrisshin2003,hofbauersorger1999}. That a sudden end can be reckoned with, and that an attack needs a least weight, are standard thoughts too: the first is in Blanchard (1979, not opened by us) and in Cole and Kehoe (known from search summaries only), the second for instance in \citet{abreubrunnermeier2003}. A date for the end comes in their model from something that ours lacks: correctors learn of the error one after another. The largest chance $\chi^*$ and the least stake $X_{\max}$, reckoned from the path of belief, were not found where we looked. Most of these works were read in passages, some only in their abstracts.

@@ -236,7 +236,7 @@ The text is [remedies.pdf](remedies.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.11, 26 December 2026. Two parts are new, both theory with invented figures. Section 12.2.1 asks what ends an error, since a remedy that makes an error smaller can also make it last longer. Section 12.11.1 asks what a given accuracy costs at the least and how those who correct prices should be paid. Each has a background text.
+Edition v53.12, 26 December 2026. Section 12.11.1 now also asks whether one can pay for right prices when nobody ever sees the value, with a background text. One paragraph is new in Section 12.2, on whether it helps to show holders what a wrong price costs them each year. In a model with invented figures half measures can do harm. In published trials, showing fees moved some people and left most where they were.
 
 ## Background texts
 
@@ -246,10 +246,11 @@ The proofs and further detail stand in these texts.
 |---|---|
 | When a smaller error lasts longer, and which remedies belong together | [*When does a smaller mistake last longer?*](background/when-does-a-smaller-mistake-last-longer.pdf) (new in v53.11) |
 | Paying those who correct prices | [*The best way to pay those who correct prices*](../how-large/background/best-pay.pdf) (new in v53.11) |
+| Paying them when nobody ever sees the value | [*Can one pay for right prices when nobody ever sees the value?*](../how-large/background/never-seen.pdf) (new in v53.12) |
 | How right should a price be, and who pays | [*What helps*](background/what-helps.pdf), Section 8 |
 | What helps to end an error that can be seen | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 6.6; [*What helps*](background/what-helps.pdf), Sections 6.1, 11 |
 | Paying for accuracy | [*What helps*](background/what-helps.pdf), Section 9; [*When correction stops*](../not-corrected/background/when-correction-stops.pdf), Section 6; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 9.3 |
-| Telling more, and checking | [*What helps*](background/what-helps.pdf), Sections 10.1, 10.3 to 10.5 |
+| Telling more, and checking | [*What helps*](background/what-helps.pdf), Sections 10.1, 10.3 to 10.5; [*Why do holders not see what a wrong price costs them?*](../learning/background/why-do-holders-not-see-what-a-wrong-price-costs-them.pdf), Sections 4 to 7 |
 | What states have tried | [*Markets side by side*](../markets/background/markets-side-by-side.pdf), Section 6; [*Whose money corrects a price?*](../what-keeps-right/background/whose-money-corrects-a-price.pdf), in Section 6 the part "Bans" |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

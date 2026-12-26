@@ -1,0 +1,7 @@
+mid {('break without loss', 'dies'): 188, ('break with loss', 'lasts'): 10, ('break with loss', 'dies'): 141, ('break without loss', 'at rest?'): 9, ('break without loss', 'lasts'): 1, ('break with loss', 'at rest?'): 1}
+  break with loss F/a 0.92 jumps 129 mean e 0.39 loss/yr 0.030 lasts with absence [0, 0.5, 1, 2, 4, 8] {'a': 0.152, 'v': 0.176, 'b0': 0.105, 'beta': 0.669, 'sat': 0, 'l': 0.895, 'd': 0.049, 'c': 0.018, 'z': 0.017, 'C': 1.089} eb 0.13 eC 0.71
+  break with loss F/a 0.89 jumps 85 mean e 0.67 loss/yr 0.034 lasts with absence [0, 0.5, 1, 2] {'a': 0.168, 'v': 0.498, 'b0': 0.032, 'beta': 0.468, 'sat': 0, 'l': 0.901, 'd': 0.028, 'c': 0.014, 'z': 0.014, 'C': 1.349} eb 0.12 eC 0.82
+  break with loss F/a 0.99 jumps 103 mean e 0.43 loss/yr 0.021 lasts with absence [0, 0.5, 1, 2] {'a': 0.105, 'v': 0.237, 'b0': 0.054, 'beta': 0.576, 'sat': 1.5, 'l': 0.868, 'd': 0.024, 'c': 0.008, 'z': 0.007, 'C': 1.375} eb 0.18 eC 0.85
+   books (12/a years): B at end 0.61, passes e_C upward 18 times; reduced rule 19
+  break without loss F/a 0.95 jumps 8 mean e 0.05 loss/yr 0.000 lasts with absence [0, 0.5, 1, 2, 4, 8] {'a': 0.272, 'v': 0.266, 'b0': 0.249, 'beta': 0.46, 'sat': 1.5, 'l': 0.844, 'd': 0.059, 'c': 0.019, 'z': 0.018, 'C': 0.262} eb 0.23 eC 0.25
+   books (12/a years): B at end 0.12, passes e_C upward 0 times; reduced rule 3

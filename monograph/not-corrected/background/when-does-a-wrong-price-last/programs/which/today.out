@@ -1,0 +1,4 @@
+b0=0.5 beta=4 k/y=0.3: the end wins up to y = 0.0735 to 0.0813 | by rule (2): 0.0666 to 0.0735
+b0=0.5 beta=8 k/y=0.2: the end wins up to y = 0.0201 to 0.0222 | by rule (2): none found down to .001
+b0=0.7 beta=5 k/y=0.15: the end wins up to y = 0.0299 to 0.0331 | by rule (2): 0.0181 to 0.0201
+b0=0.5 beta=6 k/y=0.4: the end wins up to y = 0.0149 to 0.0164 | by rule (2): none found down to .001

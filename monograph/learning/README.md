@@ -155,7 +155,7 @@ The text is [learning.pdf](learning.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.5, 25 December 2026. Corrected is one sentence in Section 11.1: where newcomers bring an old mistake from outside, a part of it stays for good, and not all of it. The section had said more than the model shows.
+Edition v53.12, 26 December 2026. Section 11.5 now says that a loss must show before anybody can learn from it, and that a holder of a dear thing may need centuries to see it in returns alone. The new background text *Why do holders not see what a wrong price costs them?* has the sums.
 
 ## Background texts
 
@@ -167,6 +167,7 @@ The proofs and further detail stand in these older texts.
 | Do known patterns fade: more evidence | [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Section 6; [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), in Section 8 the part "What happens to a rule that pays"; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 16.6; [*What trading does to a price*](../going-wrong/background/what-trading-does-to-a-price.pdf), Section 5.2 |
 | Do the mistaken disappear: what we add | [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), Section 6.3; [*A billion investors*](../going-wrong/background/a-billion-investors.pdf), Section 9 |
 | What teaches a crowd | [*What teaches a crowd?*](background/what-teaches-a-crowd.pdf) |
+| Can holders see what a wrong price costs them (new in v53.12) | [*Why do holders not see what a wrong price costs them?*](background/why-do-holders-not-see-what-a-wrong-price-costs-them.pdf) |
 | Where it stands | [*Absurd prices*](../going-wrong/background/absurd-prices.pdf), in Section 6 the part "How firm" |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

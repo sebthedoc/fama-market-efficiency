@@ -1,0 +1,24 @@
+\section{The height above which no price stays}\label{ld:sec:runs}
+Let $q>\frac12$, and let the lenders' total be larger than in Theorem~\ref{ld:thm:alone}. Then $\Pi$ rises up to
+\begin{equation}\label{ld:eq:Pq} e_q=\frac{1-q}{2q-1},\qquad\text{that is the price}\quad P_q=\frac q{2q-1}, \end{equation}
+falls until lenders reach their total at $e_C$ (where $qPe=C$), and rises again. Between $e_q$ and $e_C$ no price stays. A level at rest there can be written down, and the condition (\ref{ld:eq:T}) counts it, but the least push drives the price away. A cheap calculation shows why. If the price goes up by one step, the lenders give $q$ more on each of the $e$ units held and $qP$ on the unit bought. Together this is more than the price $P$ of that unit as soon as $qe+qP>P$, and that is $P>P_q$.
+
+\begin{center}\small\begin{tabular}{@{}lcccccc@{}}\hline
+Share lent & 0.55 & 0.60 & 0.67 & 0.75 & 0.80 & 0.90\\
+Price at which the run begins, value 1 & 5.5 & 3.0 & 2.0 & 1.5 & 1.33 & 1.13\\ \hline
+\end{tabular}\end{center}
+
+\begin{theorem}\label{ld:thm:runs} Let units be fixed, let there be no correctors, and let lenders follow the price with a short delay.
+
+(i) If the price comes to $P_q$ because money flows in, it leaves it upward, and it lands where
+\begin{equation}\label{ld:eq:land} e+\frac{e^2}2=C+\Pi(e_q). \end{equation}
+(ii) If it comes down to $e_C$, it falls to the error below $e_q$ with $\Pi(e)=\Pi(e_C)$. If $\Pi(e_C)<0$ it falls to the value, and if the units are sold down along the demand, lenders lose $-\Pi(e_C)$.\end{theorem}
+\begin{proof} A run takes no time in the limit of a short delay, so no newcomers, payouts or interest come in. The units bought cost just the new debt: the change of $e+e^2/2$ is the change of $D$, and $\Pi$ stays the same. That gives both landings.
+
+For the direction let $\tau$ be the delay, $P_v$ the price that lenders count, $dP_v/dt=(P-P_v)/\tau$, and $z=P-P_v$. The market clears when $PU-qP_vU$ is the own money. Differentiating with $U=e$,
+\[ \frac{dz}{dt}=\frac{f+\bigl[(2q-1)(e-e_q)-qz\bigr]z/\tau}{P-qP_v}. \]
+Above $e_q$ a small gap $z$ grows in its own direction. A price that comes from below by an inflow has $z>0$ when it arrives.\end{proof}
+
+So the price does not have to break at the height where it can no longer stay. It breaks there only if a chance fall comes that is larger than about $|f|\,\tau/[(2q-1)(e-e_q)]$, and close to $P_q$ only a large one is enough. If nothing happens, it runs up. After the run it can rest at the higher level, if (\ref{ld:eq:T}) holds there with $D=C$: with $q=0.8$ and $C=0.5$ in one example it passes $e_q=0.33$, runs to 0.44 and comes to rest at 0.58. If the money drains away instead, it sinks to $e_C$ and breaks. Without a total there is no upper level, and only the end of belief, of units for sale or of the money for interest stops the run.
+
+\emph{Tried on accounts of cash, debt and units that use none of these formulas} (computed, delay 0.004 years): four markets land at 0.441, 1.067, 0.280 and 0.696, and by (\ref{ld:eq:land}) they should land at 0.438, 1.055, 0.278 and 0.693. Three different ways for the market to clear gave the same landing to within 0.007.

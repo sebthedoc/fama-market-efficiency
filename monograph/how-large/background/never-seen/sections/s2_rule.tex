@@ -1,0 +1,95 @@
+\section*{Part 2. The rule}\addcontentsline{toc}{section}{Part 2. The rule}\label{nv:part:rule}
+
+The rule. Fix a target $V<2k<V_0$. Choose the speed $\lambda>a$ and the rate $\rho>0$ and pay for the order $x$ at $t$
+\[
+\rho x\,(Y_t-p_t),\qquad Y_t=\int_0^{\infty}\lambda\exp(-(\lambda-a)h)\,p_{t+h}\,dh.
+\]
+
+The weights carry $\exp(ah)$ because the value fades at the rate $a$, so the mean of $Y_t$ given the record at $t$ is $p_t$.
+
+\begin{theorem}\label{nv:thm:rule}
+PROVED. Let $\lambda=2a+R$ and $\rho=\eta(2a+3R)/(2R)$.
+
+(i) $V$ is an equilibrium error under free entry of small price takers, at the least loss $L^{*}(V)$.
+
+(ii) No group that comes on top of the correctors gains, whatever its capacity, whether or not it knows the news, if all its accounts are under the rule. Without knowledge this holds even if its orders are free.
+
+(iii) No group without knowledge that is made of the correctors themselves gains by pushing, as long as at least half of $T$ stays outside it and goes on as before.
+
+(iv) Splitting an order over accounts, crossing own orders and claiming capacity change nothing.
+
+(v) Let positions be held for the time $\tau$ and then handed on at the price outside the flow, to the payers, and let no corrector be able to close at the market instead, so that honest correctors receive only the share $A=1-\exp(-(r+D)\tau)$ of $m$. Then $V$ is an equilibrium error at the loss $L^{*}(V)$ with $\rho=(\sqrt{2k/V}-A)(2a+3R)/(2R)$. For $V\le V_0/3.6$, pushers without knowledge who close their positions at the market still gain nothing (exact for $r=0$), under the conditions of (ii) and (iii), for every $\tau$.
+\end{theorem}
+
+\begin{proof}
+(i) Given what a corrector knows, the mean of $p_{t+h}$ is $\exp(-ah)\,\mu_t-\exp(-Dh)\,e_t$ (\BP{} Theorem 10). Average with the weights: the mean of $Y_t-p_t$ is $Ge_t$ with $G=1-\lambda/(\lambda+2R)=2R/(\lambda+2R)$. So the rule acts as a top-up at the rate $\rho G$. With $\lambda+2R=2a+3R$ this is $\eta$, and \BP{} Theorem 3 gives $V=2k/(1+\eta)^2$ at the loss $L^{*}(V)$.
+
+(ii) Let $u$ be the group's total order and $q$ the move of the price. The weights turn a wave $q$ of frequency $w$ into $\lambda/(\lambda-a-iw)$ times $q$. By Plancherel's theorem, path by path, the part of the gain that is due to the push is $(1/(2\pi))\int|U|^2J\,dw$ with
+\[
+J(w)=g\,[\rho\lambda(Dn+w^2)/(n^2+w^2)-(1+\rho)D\,]/(D^2+w^2),\qquad n=\lambda-a.
+\]
+
+The fraction is monotone in $w^2$ and runs from $D/n$ to $1$. So $J\le 0$ at every $w$ exactly if
+\begin{equation*}
+\rho\lambda\max(D/n,1)\le(1+\rho)D.\qquad(1.1)
+\end{equation*}
+
+Here $n=a+R\le D$, so (1.1) reads $\rho\lambda\le(1+\rho)n$, that is $\rho a\le n=a+R$. With $x=R/a$ this is $\eta(1+1.5x)\le x(1+x)$. As $2k<V_0$, $\eta<\sqrt{V_0/V}-1=\sqrt{1+x}-1=x/(1+\sqrt{1+x})$. So it is enough that $1+1.5x\le(1+x)(1+\sqrt{1+x})$, and the right side is at least $2+2x$. So pushing never gains. What is left is the gain from knowledge. Its mean per unit of time is at most that of $(1+\eta)ue_0-u^2/(2T')-kT'$, where $e_0$ is the gap without the group, and this is at most $T'((1+\eta)^2V/2-k)=0$. For a group without knowledge the mean of $ue_0$ is zero.
+
+(iii) If only the share $\theta$ of $T$ stays outside, the price returns at the rate $D_o=a+2R\theta$ in place of $D$, while $g$ is that of the filter and stays. The condition is (1.1) with $D_o$ for $D$. For $\theta\ge 1/2$ we have $D_o\ge a+R=n$, so it reads $\rho a\le n$ again, which was just shown.
+
+(iv) The payment is linear in the order and contains no capacity.
+
+(v) A unit of order earns $(A+\rho G)e$, so free entry gives $(A+\rho G)^2V=2k$, and the payers' loss is the bill $2kT=L^{*}(V)$ with $T=c/\sqrt{2kV}$. A pusher who ends flat earns the integral of $u(\mu-p)$, as in (ii). So the condition is again $\rho a\le a+R$, now with $\sqrt{2k/V}-A<\sqrt{1+x}$ in place of $\eta$. It is enough that $\sqrt{1+x}\,(1+1.5x)\le x(1+x)$, that is $1+1.5x\le x\sqrt{1+x}$. This holds at $x=2.6$ and, as the right side grows faster than $1.5x$ from there on, for all larger $x$.
+\end{proof}
+
+\phantomsection\label{nv:prop:speed}In general (PROVED, the same steps): with $\lambda=2a+2R\theta$ and $\rho=\eta(a+R+R\theta)/R$ no group can push with gain while the share $\theta$ stays outside, exactly if $\eta(a+R+R\theta)/R\le 1+2R\theta/a$. The fast choice $\theta=1$, $\lambda=2(a+R)$, is safe only for groups on top of the market: a group whose orders cost it nothing breaks it with more than 54, 32, 18 or 12 per cent of the correctors at $V=0.10$, $0.05$, $0.02$, $0.01$. If the group pays its trading cost, the shares are about 93, 82 and 77 per cent at $V=0.05$, $0.02$ and $0.01$, and at $V=0.10$ no share gains (COMPUTED).
+
+The words ``by pushing'' in (iii) matter. If ALL correctors stop, the price is pure noise and those who know this gain by trading against it ($0.146$ per unit of time at $V=0.1$, COMPUTED). With a tenth or more of $T$ outside, no such gain was found at $V=0.1$ and $0.05$ (COMPUTED on a grid, not proved).
+
+\refstepcounter{table}\label{nv:tab:half}\textit{Table 1.} COMPUTED (\texttt{half\_rule.py}). Example $\Sigma=1$, $a=0.5$, $s=1$, $k=0.1$. The ``hidden'' column is for S1: least capacity, in units of the market's, at which a group with some accounts outside the rule gains.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}rrrrL{2.4cm}L{1.9cm}L{2.6cm}@{}}\toprule
+$V$ & loss $L^{*}$ & $\lambda$ & $\rho$ & group of correctors withstood & hidden accounts, S1 & other equilibria\\ \midrule
+0.18 & 0.955 & 3.28 & 0.093 & 100 \% & 1127 & none\\
+0.10 & 1.342 & 5.5 & 0.667 & 81 \% & 35 & none\\
+0.05 & 1.949 & 10.5 & 1.553 & 69 \% & 12 & none\\
+0.02 & 3.131 & 25.5 & 3.288 & 61 \% & 6.2 & none\\
+0.01 & 4.450 & 50.5 & 5.243 & 58 \% & 4.7 & none\\
+0.002 & & 250.5 & 13.52 & 53 \% & 3.4 & $V=0.024$ and $0.074$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In 1,990,034 random cases with $2k<V_0$ the ratio of the two sides of (1.1) stayed below $1$ for $\theta$ from $1/2$ up.
+
+Which speed? Slower averages are better against inside groups, hidden accounts and other equilibria. Faster ones are better if $a$ is badly known. COMPUTED: at $V=0.1$ a true $a$ of $0.5$ with the payer using $1.0$ gives $0.086$ at the fast speed, at a waste of $0.6$ per cent. With a payer's $a$ a hundred times too high no equilibrium is left. The speed $2a+R$ is a compromise. If one is sure of $a$ and $V$ is $0.053$ or more, $\lambda=2a$ withstands even all correctors together (as pushers); at $V=0.05$ it does not.
+
+\phantomsection\label{nv:prop:sunspot}A crowd with a sunspot. PROVED. Let the small correctors follow a common signal that has nothing to do with the value. Under $\rho a\le\lambda-a$ it cannot move the price for its own sake in any linear equilibrium that does not explode. (Proof: the part $q$ of the price moved by the signal satisfies $q'=-(a+b(1+\rho))q+b\rho\,\E\int\lambda\exp(-(\lambda-a)h)\,q_{t+h}\,dh$ with $b=gT$. By Minkowski's inequality its largest size $M$ obeys $M\le b\rho\lambda/(\lambda-a)\,M/(a+b(1+\rho))$, and the factor is below $1$.) This assumes that the correctors know the value and that gains at the price are received. Theorem~\ref{nv:thm:double} is about what happens if they do not.
+
+\begin{theorem}[no charge needed]\label{nv:thm:nocharge}
+PROVED. Let every order be under the rule, those of the noise traders too, each settled against the price just after it. Then all payments together have the mean zero. The noise traders pay $\rho Gc$ per unit of time, lose $c$ at the price, and so lose $L^{*}(V)$ in all.
+\end{theorem}
+
+\begin{proof}
+The payment on the flow in a short step is $\rho\,dQ_t\,(Y_t-p_t)$ with $p_t$ the price after $dQ_t$. Given the record up to and with $dQ_t$ the bracket has the mean zero. The correctors receive $\rho G\langle X,e\rangle=\rho Gc$, so the noise traders pay it.
+\end{proof}
+
+``Just after'' is needed. Against the price before the order the payments add up to $\rho c>0$, and a lump bought and sold at once gains $\rho gv^2$ if it is filled at the mean price (for every $\rho$), or $(\rho-1)gv^2$ if filled at the price after (for $\rho>1$).
+
+\begin{theorem}[accounts outside the rule]\label{nv:thm:hidden}
+PROVED.
+
+(i) Take any linear rule whose $Y$ moves linearly with the price, or not at all (the value itself), and does not move one for one with $p_t$. A person who sends orders $u_1$ under the rule and $u_2$ outside it gains without knowledge once the capacity is large enough.
+
+(ii) Let crossing one's own orders be free, enrolment optional, the number of accounts unlimited, and let the pay of an account depend on its own orders, the record, later prices, the value itself if it is shown, and draws, but not on capacity. If no informed person can gain by crossed pairs, then $V\ge 2k$. This holds for news of any law and for rules of any shape.
+\end{theorem}
+
+\begin{proof}
+(i) Let $H=g/(D+iw)$, and let $K$ be the factor by which an order moves $Y-p$. At one frequency the gain is a Hermitian form with the entries $-\operatorname{Re}H+\rho\operatorname{Re}K$, $-\operatorname{Re}H$ and off the diagonal $-\operatorname{Re}H+\rho K/2$. Its determinant is $-\rho^2|K|^2/4<0$, so one eigenvalue is positive. Trading costs add terms that vanish as the capacities grow, and the gain grows with the square of the orders and passes the rent.
+
+(ii) An informed person opens one more account that copies the plan $x_i$ of any corrector and sends $-x_i$ from a hidden account. The net order is zero: no cost, no effect on the record, no trading gain. The new account's mean pay is that of corrector $i$. So safety means that this mean is at most zero, for every $i$. Then the correctors live on their trading gains, $\|X\|\sqrt{V}\ge m\ge\|X\|^2/(2T)+kT$, and the right side is at least $\sqrt{2k}\,\|X\|$.
+\end{proof}
+
+So under free crossing there are only four ways out: every order under the rule, crossing that costs something, a closed list of accounts with a cap, or pay on capacity that can be seen.

@@ -1,0 +1,46 @@
+\section{Boom and break without a level at rest}\label{ld:sec:boom}
+\subsection{An example}
+Let $a=0.152$, $b(e)=0.105+0.669\,e$, $v=0.176$, $q=0.895$, $C=1.089$, $d=4.9$, $c=1.8$ and $g=6.6$ per cent, with fixed units and no correctors. The condition (\ref{ld:eq:T}) fails at every error: the largest value of $G_D$ is $0.919\,a$. Also $b(0)<a$. Yet from a range of starts the error does not die. From small beginnings it does.
+
+One round takes 4.1 years. The price climbs from the value to an error of $e_q=0.13$ and runs to 0.79. There belief wins many, but the price can be held only by those who bring money, and too few do. It sinks to 0.71, breaks down to the value, and the lenders come up short. Enough believers are left to begin again. The mean error is 0.39 (computed: 600 years by one program, 1,000 years by another with accounts of its own and three different delays of the lenders). So without loans every error dies where the condition fails, and with large loans this is false.
+
+\subsection{Which loans allow it}
+At half the price or less there is no such life, by Theorem~\ref{ld:thm:alone}. Just above there always is one in some market.
+
+\begin{theorem}\label{ld:thm:half} Let units be fixed, let there be no correctors, and let lenders follow at once (the limit of a short delay). For every $q$ close enough above $\frac12$ there is a market in which $G_D(e)<a$ for every $e$, $b(0)<a$, and an attracting round of boom and break exists.\end{theorem}
+\begin{proof} Take $d=c=g=0$, $a=1$. Measure the error in $e_q$, $\xi=e/e_q$. Let $v=100\,e_q^2$, $e_C=m\,e_q$ with $m=0.99\sqrt{200}$, and $b=0.05+0.174\,\xi$, bent to a constant above the heights that occur. As $q$ goes to $\frac12$, $e_q$ grows without bound. Then $M/v$ goes to $\xi^2/200$ below the run and to $(\xi^2-m^2/2)/100$ at the top. The largest value of $G_D$ goes to $0.98\,a$.
+
+During a round $\Pi$ changes by amounts of the order $e_q$, while its speed is of the order $e_q^2$. So a round takes a time of the order $1/e_q$, in which $B$ hardly moves. At a fixed $B$ the time spent, in one common unit, is $(1-\xi)\,d\xi/[B(1-B)b-\xi^2/200]$ on the way from 0 to 1, and $(m^2/2-m+\frac12)/[m^2/200-B(1-B)b(m)]$ at the top. (In the lower part the price climbs, since the first bracket is above zero. At the top $\xi$ stays close to $m$ and the money drains, since the second is.) Over a round $B$ moves in the direction of $\bar b\,(1-B)-1$, where $\bar b$ is the mean of $b$ over that time. This is zero at $B=0.5607$ and falls there, with the slope $-2.4$ (both numbers computed). So for $q$ close enough to $\frac12$ the map from one break to the next has an attracting fixed point near this $B$.\end{proof}
+
+But look at the prices. The run begins at $P_q$ times the value, which is 5.5 times at $q=0.55$ and more the closer $q$ is to one half. \emph{The border is a height more than a loan share:} a market whose price never comes to $P_q$ has no such life. For $q=0.505$, 0.52, 0.55, 0.6 and 0.65 we followed such markets over about 80 rounds each, and all went on (computed). Of 350 markets drawn at random, with $q$ above one half and the condition failing by 1 to 40 per cent, 10 lived so.
+
+\subsection{What fills the gap}
+At its mean the error cannot carry itself. Something must make up for it. Let the error live by rounds of the length $T$ in the rule in which lenders follow at once.
+
+\begin{proposition}\label{ld:prop:balance} For every such round
+\begin{equation}\label{ld:eq:balance} a=\overline{G_D}+\frac1{aT}\left[\frac Sv+\int_0^T\frac{(dB/dt)^2}{B(1-B)}\,dt\right], \end{equation}
+where $\overline{G_D}$ is the mean over time, and $S$ is the sum of $b\,d\Pi$ taken over the way down at high prices, less the same sum over the way up at low ones. Both terms in the bracket are above zero.\end{proposition}
+\begin{proof} By (\ref{ld:eq:f}), $vB=M(e)+(d\Pi/dt-v\,dB/dt)/a$ between the jumps. Put this into the mean of $b(e)(1-B)$, which is $a$ because $\ln B$ comes back. The sum of $b\,dB$ over a round is the integral in the bracket, because $b=(dB/dt/B+a)/(1-B)$ and the integral of $dB/dt/(1-B)$ and of $a\,dB/dt/(B(1-B))$ over a round is zero. Where lenders lose, $\Pi$ is lifted from $\Pi(e_C)<0$ to 0 at $e=0$, where no time passes. $S$ is above zero because $b$ rises and the way down lies at the higher prices.\end{proof}
+
+In the example the mean of $G_D$ is $-0.656$, the loop gives 0.723 and the swings 0.085, together $0.152=a$. In words: money goes out while the price is high, when belief spreads fast, and comes in while it is low. That is what keeps the error alive.
+
+\emph{Who pays?} In the example lenders lose at every break: the debt is then larger than all that was ever paid for the units. If the units are sold down along the demand, the loss is 0.125 a round, 3 per cent of the value of all units a year. If all go at the value at once it is 0.378 a round. In all rounds that we found with $b$ a straight line or bending down, lenders lose. We have no proof that they must, and for other $b$ they need not. With $q=0.9$, $C=0.280969$, $a=0.5$, $d=g=0.475$, $c=0$, $v=0.06249844$ and $b=0.499+2.0077/(1+\exp(-(e-0.24779)/0.0002))$ the condition fails everywhere, and yet a round without any loss went on for 5,000 years (computed). That example is set very finely, and a delay of 0.0005 years destroys it.
+
+\subsection{What ends it: memory}
+In the market of the example we changed one thing at a time (computed).
+
+\begin{center}\small\begin{tabular}{@{}p{0.62\textwidth}l@{}}\hline
+After each break & The error dies if this is \\ \hline
+a share of the believers gives up for good & above 23 per cent \\
+lenders stay away & for 13 years or longer \\
+people are harder to win, forgotten over 20 years on average & by 12.5 per cent \\
+\quad the same, over 5 years & by 19 per cent \\
+\quad the same, over 2 years & by 49 per cent \\
+\quad the same, over 1 year & (never, even at 100 per cent) \\
+lenders set their share lower, forgotten over 20 years on average & by 0.016 \\
+\quad the same, over 5 years & by 0.04 \\
+\quad the same, over 3 years & by about 0.16 \\
+\quad the same, over 2 years or 1 year & (never) \\ \hline
+\end{tabular}\end{center}
+
+A round takes four years. A lesson that has faded well within that time does nothing, however hard it was. One that is kept over several rounds ends the error, even if it is mild. The sizes are small because this market is close to its border (0.919 of what a level at rest would need). What we take from the table is the order of its rows, and it is one market.

@@ -1,0 +1,56 @@
+A. least wait of a capped bonus ((z_a+z_b) s/delta)^2, d=.04 s=.10
+0.05 0.5 [(1.2, 608.7), (2, 67.6), (2.718281828459045, 42.3), (1000000000.0, 16.9)]
+0.05 0.8 [(1.2, 1391.1), (2, 154.6), (2.718281828459045, 96.7), (1000000000.0, 38.6)]
+0.2 0.5 [(1.2, 159.4), (2, 17.7), (2.718281828459045, 11.1), (1000000000.0, 4.4)]
+0.01 0.5 [(1.2, 1217.7), (2, 135.3), (2.718281828459045, 84.7), (1000000000.0, 33.8)]
+B. mean of the unbiased settlement y_T, in units of the value (should be 1)
+1 0 body 0.999993 tail 7e-06 sum 1.0
+1 0.02 body 0.997471 tail 0.002529 sum 1.0
+1 0.035 body 0.776591 tail 0.223409 sum 1.0
+5 0 body 1.0 tail 0.0 sum 1.0
+5 0.02 body 0.999998 tail 2e-06 sum 1.0
+5 0.035 body 0.96484 tail 0.03516 sum 1.0
+17 0 body 1.0 tail 0.0 sum 1.0
+17 0.02 body 1.0 tail 0.0 sum 1.0
+17 0.035 body 0.997895 tail 0.002105 sum 1.0
+C. capped-second-moment: E y^2/value^2 with the integral over payout dates cut at H (T=17, delta=0)
+25 0.4271
+50 0.9132
+100 1.662
+200 558.4
+300 3.292e+11
+D. payouts-only settlement: wait T/(s/yield)^2 for bias share eps and noise eta (noise over value)
+0.02 0.25 lower(factor 2) 1.512 lower(best pair, c<=2.7) 5.992 truncated rule 14.413 proved upper 252.437
+0.02 0.5 lower(factor 2) 0.633 lower(best pair, c<=2.7) 1.645 truncated rule 4.706 proved upper 68.583
+0.02 1.0 lower(factor 2) 0.2 lower(best pair, c<=2.7) 0.425 truncated rule 2.313 proved upper 22.079
+0.05 0.25 lower(factor 2) 1.358 lower(best pair, c<=2.7) 3.173 truncated rule 11.289 proved upper 148.032
+0.05 0.5 lower(factor 2) 0.544 lower(best pair, c<=2.7) 0.928 truncated rule 3.617 proved upper 40.218
+0.05 1.0 lower(factor 2) 0.166 lower(best pair, c<=2.7) 0.246 truncated rule 1.685 proved upper 12.947
+0.1 0.25 lower(factor 2) 1.085 lower(best pair, c<=2.7) 1.515 truncated rule 7.908 proved upper 87.455
+0.1 0.5 lower(factor 2) 0.399 lower(best pair, c<=2.7) 0.467 truncated rule 2.522 proved upper 23.76
+0.1 1.0 lower(factor 2) 0.116 lower(best pair, c<=2.7) 0.127 truncated rule 1.149 proved upper 7.649
+0.2 0.25 lower(factor 2) 0.495 lower(best pair, c<=2.7) 0.502 truncated rule 4.075 proved upper 42.727
+0.2 0.5 lower(factor 2) 0.148 lower(best pair, c<=2.7) 0.16 truncated rule 1.324 proved upper 11.608
+0.2 1.0 lower(factor 2) 0.039 lower(best pair, c<=2.7) 0.044 truncated rule 0.611 proved upper 3.737
+E. payouts plus later price, mistake that stays: noise over reward
+1.2 [(1, 14.988, 'floor', 14.983), (5, 6.687, 'floor', 6.671), (17, 3.63, 'floor', 3.57), (43, 2.389, 'floor', 2.179)]
+2 [(1, 4.963, 'floor', 4.95), (5, 2.155, 'floor', 2.125), (17, 1.076, 'floor', 1.013), (43, 0.596, 'floor', 0.467)]
+2.72 [(1, 3.915, 'floor', 3.892), (5, 1.681, 'floor', 1.629), (17, 0.81, 'floor', 0.713), (43, 0.411, 'floor', 0.261)]
+1000000.0 [(1, 2.456, 'floor', 2.401), (5, 1.023, 'floor', 0.903), (17, 0.442, 'floor', 0.266), (43, 0.16, 'floor', 0.032)]
+MC T=17 eG=2: mean 1.5094 formula 1.5066 var 0.2858 formula 0.2819 se of mean 0.0038
+F. linear market with payouts
+sD 0.5 V 0.15 [(0.05, 12.575, 10.895, 29.23, 0.267), (0.2, 67.789, 60.354, 70.2, 0.711), (1, 135.038, 120.252, 95.76, 0.998), (3, 159.071, 141.65, 103.127, 1.0)]
+sD 0.5 V 0.1 [(0.05, 5.813, 4.983, 28.69, 0.379), (0.2, 19.896, 18.058, 70.0, 0.852), (1, 27.048, 25.252, 64.26, 1.0), (3, 31.701, 29.638, 71.687, 1.0)]
+sD 0.5 V 0.05 [(0.05, 6.429, 4.066, 152.88, 0.624), (0.2, 8.172, 7.886, 69.3, 0.98), (1, 8.928, 8.666, 76.72, 1.0), (3, 10.47, 10.17, 86.32, 1.0)]
+sD 0.5 V 0.02 [(0.05, 3.917, 3.83, 150.4, 0.916), (0.2, 4.399, 4.346, 131.7, 1.0), (1, 4.685, 4.634, 139.46, 1.0), (3, 5.496, 5.438, 155.407, 1.0)]
+sD 2.0 V 0.15 [(0.05, 12.21, 10.895, 29.23, 0.267), (0.2, 65.823, 60.354, 70.2, 0.711), (1, 131.121, 120.252, 95.76, 0.998), (3, 154.458, 141.65, 103.127, 1.0)]
+sD 2.0 V 0.1 [(0.05, 5.742, 4.983, 28.69, 0.379), (0.2, 19.655, 18.058, 70.0, 0.852), (1, 26.719, 25.252, 64.26, 1.0), (3, 31.315, 29.638, 71.687, 1.0)]
+sD 2.0 V 0.05 [(0.05, 6.411, 4.066, 152.88, 0.624), (0.2, 8.149, 7.886, 69.3, 0.98), (1, 8.902, 8.666, 76.72, 1.0), (3, 10.44, 10.17, 86.32, 1.0)]
+sD 2.0 V 0.02 [(0.05, 3.915, 3.83, 150.4, 0.916), (0.2, 4.397, 4.346, 131.7, 1.0), (1, 4.683, 4.634, 139.46, 1.0), (3, 5.494, 5.438, 155.407, 1.0)]
+sim V 0.1005 target 0.1 slope of (y-p) on gap 0.6234 se 0.0066 formula G 0.6148
+wave V=.05 h=.2: gain 0.00627 J 0.00629
+G. wait h (years, r=.04) after which no group below n times the market can gain by pushing, from the proved bound with G=1-w
+0.414 [(1, 2.5), (3, 5.4), (10, 10.5)]
+1.0 [(1, 4.2), (3, 8.6), (10, 16.0)]
+2.162 [(1, 5.6), (3, 11.2), (10, 20.0)]
+3.472 [(1, 6.3), (3, 12.4), (10, 21.8)]

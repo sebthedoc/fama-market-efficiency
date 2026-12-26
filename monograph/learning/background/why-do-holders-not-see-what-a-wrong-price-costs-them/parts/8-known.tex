@@ -1,0 +1,24 @@
+\section{What was known, what is open, and how far this was checked}\label{h:sec:known}
+\subsection{What was already in print}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Hidden fees and strategic complexity.} \citet[Propositions~1 and~2, read in the MIT working paper]{gabaixlaibson2006} show that shrouded add-on fees survive competition below an informed share $1 - e_{\text{avoid}}/\bar p$, and that no firm gains by educating buyers (the ``curse of debiasing''). Our new-buyer threshold floor and intermediary silence result are dynamic counterparts of those two facts. \citet[abstract]{carlin2009} models firms adding price complexity to keep buyers uninformed. \citet[draft read]{hortacsusyverson2004} explain S\&P~500 index-fund fee dispersion through search frictions.
+\item \emph{Slow learning from noisy payouts and returns.} That slow learning from noisy payouts takes time of order $(\text{noise}/\text{gap})^2$ is standard statistics; see \citet[pp.~1119--1122]{lewellenshanken2002} on slow learning and, for how hard expected returns are to estimate, \citet[abstract]{merton1980}. \citet[p.~1289, Table~1]{berkgreen2004} give a rational learning model in which noisier returns move fund flows less. \citet{barberodeanzheng2005} state in words that yearly expenses are masked by return volatility.
+\item \emph{Salience, horizon framing, and trust.} \citet{chettylooneykroft2009}, \citet{stangozinman2014}, and \citet{bordalogennaiolishleifer2012} study limited attention and salience tilting. \citet[abstract]{benartzithaler1995} model myopic loss aversion under yearly evaluation. \citet{gennaiolishleifervishny2015} show how trust lets high-fee managers keep clients.
+\item \emph{Staying value for lending and liquidity.} \citet{duffiegarleanupedersen2002} and \citet{krishnamurthy2002} show how lending fees and non-lending holders lift bond or share prices above holders' own cash-flow value.
+\end{itemize}
+\emph{Not found in our searches:} a single model tying return noise, a yearly shortfall below the payout yield, a short-seller cap below wake-up, and the backfires of partial shorting cuts and fixed-budget shorter reports together. That is a statement about the searches carried out, not a claim that nobody has published it.
+
+\subsection{Place beside the book}
+This text stands beside \emph{Chapter~11} (learning), because whether a holder can see the bill comes before learning from results. The remedies that backfire bear on Chapter~12 (\emph{Height or life}) and the question of who pays on Chapter~10. The separate case in which correctors stop new units that would have ended a boom stands in \emph{Can more correction keep a price wrong?}.
+
+\subsection{What is not shown, and what is only computed}
+\begin{itemize}[leftmargin=1.4em]
+\item All model parameters (recruitment rates, exit rates, leverage, drain, salience fade, shrouding fractions, and compliance costs) are invented. Shorting cuts and payout hikes were not charged real distortion costs in the model comparisons.
+\item Real-world prevalence is unknown: we give no share of cases, because any such share depends on the range of parameters chosen.
+\item The model gives no directional prediction: prices can be too dear or too cheap, though the two sides are not equal in strength.
+\item Dynamic coupling of Bayesian posterior updating with stochastic price paths, fluctuating borrow fees, and fluctuating client redemptions are left open.
+\item Work on slow learning in Chapter~11 is not relied on here.
+\end{itemize}
+
+\subsection{How far this has been checked}
+The results behind this text were read strictly once by an AI that had not written them, and the corrections were entered. Many of the computed figures were computed again by a separate program, \texttt{programs/rerun\_hb.py}, with the time step halved, and the closed formulas by \texttt{programs/check.py}; not every figure in the text was. No human referee has read any of this.

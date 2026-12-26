@@ -1,0 +1,44 @@
+\section{Bets that are lost}\label{hh:sec:bets}
+From here on old holders stand on a fixed schedule: when they have sold $s$ units net, the price is $g(s)$, with $g(0)=1$ and $g$ continuous and strictly rising. They sell when the price rises and buy back when it falls. There are no loans, no makers, no payouts and no fees. Believers hold $n$ units more than at the start. Bettors have sold $x\ge0$ units that they do not own. So $s=n-x$, and
+\[ p=g(n-x). \]
+All trades are small steps at the price of the moment. Now $\Phi(p)=\int_0^{s}g(r)\,dr$ with $p=g(s)$.
+
+\begin{theorem}[who has paid]\label{hh:thm:paid}
+Let believers have spent $S$ net, and let $\ell$ be what the bettors have lost so far, open bets counted at the price $p$. Then at every moment, whatever the order of the trades,
+\[ \Phi(p)=S+\ell-p\,x. \]
+\end{theorem}
+\begin{proof}
+Old holders have received $\Phi(p)$ net: the sum of $g(s)\,ds$ along any path from $0$ to $s$ is $\Phi$. It came from believers, $S$, and from bettors, $c$. The bettors' money has changed by $-c$, and they owe $x$ units worth $px$. So $\ell=c+px$.
+\end{proof}
+So open bets hold the price down exactly as long as they are worth more than what the bettors have lost. Once the bets are closed, $x=0$, the losses stand beside the believers' money. The price is then higher than without the bets exactly if bettors have lost more than their bets have kept believers from spending. The bettors' money goes to old holders. What believers get from it is cheaper units.
+
+What do believers do when the price is lower? Let them buy at the pace $h(p)$, in units a year, for a given time.
+
+\begin{theorem}[three kinds of believers]\label{hh:thm:three}
+Let $h$ be positive and $h\circ g$ Lipschitz. Compare the price at the date $T$ without bets and with bets that are all closed by $T$ and were open for some time.
+(a) If $h$ falls strictly as the price rises, the price at $T$ is higher with the bets. (b) If $h$ is constant, it is the same. (c) If $h$ rises strictly with the price, it is lower with the bets.
+\end{theorem}
+\begin{proof}
+Let $\nu$ be the believers' units without bets: $\nu'=h(g(\nu))$. With bets $n'=h(g(n-x))$, and $g(n-x)<g(n)$ while $x>0$. In case (a) $n'\ge h(g(n))$, with strict inequality while $x>0$. By comparison of the two equations $n\ge\nu$, and $n>\nu$ from the first time on that bets are open. At $T$ $x=0$, so the prices are $g(n(T))>g(\nu(T))$. Case (c) is the same with the signs turned, and (b) is plain.
+\end{proof}
+Believers who spend the same money every year have $h(p)=\text{const}/p$, case (a). For a given sum of money the pace does not matter at all. If believers only buy, and buy some units while bets are open, they pay $\int g(n-x)\,dn<\int g(n)\,dn$. So the same sum buys them more units, and the price is higher once the bets are closed. By Theorem~\ref{hh:thm:paid} the bettors have then lost money. The theorem does not ask how much they lose, nor why they give up.
+
+\emph{Example} (computed, a book of single trades; $g(s)=1+s$). Bettors come in at $1.14$ with the money $0.8$, sell one unit for each unit of money that they still have, and close at the end.
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
+Believers & without bets & with bets & bettors lose\\ \midrule
+the same money whatever the price & 3.00 & 3.22 & 0.70\\
+the same number of units & 3.00 & 3.00 & 0.67\\
+units in proportion to the price & 3.00 & 2.38 & 0.53\\ \bottomrule
+\end{tabular}\end{center}
+
+\emph{What else can break the first case.} (i) If bettors still stand when belief ends, they gain, and nothing has been lifted. (ii) If the bets themselves persuade old holders to ask less for good, the lift shrinks: in the example from $3.22$ to $3.09$ if they ask $0.3$ less. (iii) If holding the price down wins the story fewer believers, less is spent. Then the condition after Theorem~\ref{hh:thm:paid} decides. (iv) It does not matter whether believers put gains back, since they receive no money from the bettors. (v) Old holders who leave do not break it. If half of the units that bettors buy back find no old seller, the price ends higher still, at $3.47$.
+
+\emph{Bettors whose money shrinks.} Let bettors begin at $p_0$ with the money $w_0$ and hold $L$ units for each unit of money they have. Let the price only rise from there.
+
+\begin{proposition}\label{hh:prop:shrink}
+Their money at the price $p$ is $w_0e^{-L(p-p_0)}$. They hold the price below what the same spending would give without them as long as $e^{L(p-p_0)}<1+Lp$, and above it afterwards. This height does not depend on $w_0$. For $g(s)=1+s$ the rise has no jumps if $L^2w_0<1$.
+\end{proposition}
+\begin{proof}
+$dw=-x\,dp$ with $x=Lw$ gives the first statement. So $\ell-px=w_0-w-pLw=w_0\bigl(1-(1+Lp)e^{-L(p-p_0)}\bigr)$, and by Theorem~\ref{hh:thm:paid} its sign decides. It is negative at $p_0$. The sign changes once, since $L(p-p_0)-\ln(1+Lp)$ has the derivative $L-L/(1+Lp)>0$. For the last statement take the derivative of $S=\Phi(p)-\ell+px$ with $g(s)=1+s$: it is $p(1-L^2w)$, and $w\le w_0$.
+\end{proof}
+With $p_0=1.14$ the height is $2.96$, $2.35$, $1.93$ and $1.58$ for $L=0.5$, $1$, $2$ and $5$. With $w_0=0.3$, $L=1$ and spending of $0.5$ the price is $1.15$ in place of $1.41$. With $w_0=0.8$ and spending of $4$ it is $3.11$ in place of $3.00$. If the buying back drives the price in a jump and bettors react late, they can lose more than they have. Whoever lent them the units bears the rest: with $w_0=0.4$, $L=3$ and spending of $2$ the price is $2.54$ in place of $2.24$.

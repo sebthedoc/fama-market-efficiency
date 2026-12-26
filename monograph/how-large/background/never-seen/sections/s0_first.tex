@@ -1,0 +1,53 @@
+Written, attacked and checked by runs of one AI model (Claude Opus 5.6) and read once by a run of another model of the same maker (Claude Sonnet 5.6); no AI of another maker and no human has checked it. Base: the background texts \BP{} and \TA{}, used by title and theorem number as they stand. No market data, no forecast.
+
+Status. The main text (first page and Parts 1 to 6) was read once by an AI that had not written it, on 26 December 2026, and corrected in 23 places. That reading found Theorems 1 to 6 to hold (of Theorem~\ref{nv:thm:late}(iii) it checked only that the two figures solve the equations), and derived the speed $2a+R$ and Theorem~\ref{nv:thm:rule}(v) a second time. It did not check: Theorem 7, Lemma 7 and Theorem 8 as proofs, the figures for a house, the case of a badly known $a$, and what is in print. The shares of groups that pay their trading cost are computed by that reader alone. `The notes' below are our working notes. They are not part of this text and have not been read by a second reader. What is said to stand in them is therefore not to be taken as checked, also where one step of it was derived a second time (Part 5). The wordings that came in after the reading were read once more; the sources named under ``In print'' in Part 6 were not opened again for that.
+
+\section*{First page}\addcontentsline{toc}{section}{First page}
+
+The question. Some traders know what a thing is worth and push its price towards the value. Paying them on top of their trading gains makes the price more accurate, but the known rules need the true value later, or can be cheated. For shares and houses the value is never revealed. What is the least error $V$ a payer can then buy with a rule that is safe against every kind of cheating? The market is a linear one: other people trade for their own reasons, and the price is the best estimate from the flow of orders. $V$ is the mean square gap between price and value, and $k$ is what one unit of capacity to trade costs per unit of time. When those who know live on what they earn from the price, $V$ stays at $2k$ or above. Example: $V$ without correctors is $1$, and $2k=0.2$.
+
+The answer.
+
+\begin{enumerate}
+\item The value need not be seen. Pay each order on how a long average of LATER prices differs from the price it got. With normal news that fades at a known speed, a linear market and every order under the rule, every error below $2k$ (and below the error with no correctors) is then an equilibrium, though for very small errors not the only one, at the least loss for the payers: $1.34$ per unit of time for $V=0.1$ and $1.95$ for $V=0.05$ (Theorem~\ref{nv:thm:rule}).
+\item Nobody without knowledge gains by pushing the price under this rule, at any size, as long as all its accounts are under the rule and the price setter does not react to a push. A group taken from the correctors themselves is covered only if at least half of their capacity stays outside and trades as before, and only for what it gains by moving the price.
+\item One later price instead of an average is not safe: at $V=0.05$, with the price one unit of time later, a group with 3 times the market's capacity can milk it.
+\item The rule must cover every order. Somebody with a hidden account can push with one and collect with the other. If crossing one's own orders is free, this works at any size against every linear rule whose pay moves when an order moves the price, even when the true value settles the pay. Such rules then leave $V\ge 2k$. Rules of any shape leave $V\ge 2k$ if those who know must also not gain by crossed orders (Theorem~\ref{nv:thm:hidden}).
+\item If every order is covered, those of the other traders too, and each is settled against the price just after it, the rule pays for itself and needs no extra charge (Theorem~\ref{nv:thm:nocharge}).
+\item The deepest limit: if all who should know agree on an invented story, no rule that sees neither the value nor the payouts can tell them from honest correctors. What can make inventing a losing game is the costs they bear and the payouts they miss while holding. The share $\omega$ of a unit's value that comes in as payouts while it is held decides how much they miss (Theorem~\ref{nv:thm:double}).
+\item If fakers bear all their costs and the honest market earns no profit, playing the planned orders on an invented story loses money for any $\omega$ above $0$, so this cheat alone then sets no floor under $V$. If their orders are free, $V\ge 2k/\omega^2$: with a yield of 4 per cent that is $9.2$, $3.3$ and $1.6$ times $2k$ for holding times of 10, 20 and 40 years. If gains come from resale only, $\omega$ is $0$, fakers lose nothing, and any cost they save breaks every rule.
+\item Pay that sees neither the value nor the payouts can buy trading, but to keep inventing from paying, the cost of learning must be covered by the part $\omega$ of the trading gains (Theorem~\ref{nv:thm:learn}).
+\item A late or noisy sight of the value costs nothing extra if people do not mind risk (Theorem~\ref{nv:thm:late}).
+\item Pay on payouts alone is mostly luck. For a share (yield 4 per cent, payout news 10 per cent a year) somebody who is right about an error of 14 per cent that stays is fined with probability $0.41$ even after 17 years. With scarce capital and fear of risk it cuts $V$ by under $1.5$ per cent (under 1 per cent for working lives of 20 to 40 years). Spread over 50 shares with independent luck the cut is 49 per cent.
+\item So, in this model, for shares and houses the least safe error is not a number of its own. It depends on hidden orders, on who bears which cost, and on how long things are held.
+\end{enumerate}
+
+Main statements
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}L{0.5cm}L{4.2cm}L{3.0cm}L{6.0cm}@{}}\toprule
+No. & Statement & Label & Conditions\\ \midrule
+1 & average of later prices: every $V<2k$ at the least loss, safe from pushing & PROVED & normal news with known $a$; linear market; trading gains received; all accounts of the group under the rule; half the capacity outside; no reaction of the price setter to a push\\
+2 & every order under the rule: no charge needed & PROVED & the same, and settlement at the price just after the order\\
+3 & an account outside the rule breaks it; with free crossing $V\ge 2k$ & PROVED & first part: linear rule, large enough capacity if orders bear their cost; second part: enrolment optional, any number of accounts, pay not depending on capacity or other accounts, and no gain by crossed orders even for those who know\\
+4 & invented news: $V\ge 2k(1-T/T')/\omega^2$ with idle capacity $T'$; this cheat sets no floor if all costs are borne & PROVED & rule never sees the value or the payouts; public orders earn nothing at the price\\
+5 & learning must live on the part $\omega$ of the trading gains & PROVED & as 4\\
+6 & noisy or late value: no floor without fear of risk, exact floor with it & PROVED; part (iii) rests on the notes & pay linear in the reading\\
+7 & pay on payouts alone: numbers for a share and a house & computed; the proofs behind the formulas have not been read by a second reader & assumed capital and risk aversion\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+What failed on the way
+
+\begin{itemize}
+\item ``Every safe rule leaves $V\ge 2k$.'' False (Theorem~\ref{nv:thm:rule}).
+\item ``No group of any size can gain.'' True for groups that come on top of the market. For the fast average first proposed, a group of 32 per cent of the correctors breaks it at $V=0.05$ if its orders cost it nothing. The speed was changed.
+\item ``Fakers lose their whole trading gain.'' Only the part $\omega$.
+\item ``A hidden account needs 22 times the market.'' Only if crossing costs something.
+\item ``Taking out one's own effect on the price is a guard.'' It makes cheating easier.
+\item ``Almost nothing can be bought from payouts.'' Only for one good, with scarce capital and fear of risk.
+\item The threshold for reports scored on a later price was too high (Part 5, no. 6).
+\end{itemize}
+
+What is weak. AI models of one maker wrote, attacked, checked and read all of this. Blind second derivations guard against slips, less so against a shared blind spot. The market is linear and the price setter never suspects a push. The search in print was made after the statements were written (Part 6).

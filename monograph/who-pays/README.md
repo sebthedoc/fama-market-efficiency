@@ -235,7 +235,7 @@ The text is [winners-and-losers.pdf](winners-and-losers.pdf). Its source is `cha
 
 ## What changed last
 
-Edition v53.11, 26 December 2026. New is Section 10.8.1, on two causes of a wrong price that are harmless apart and not together, with the background text *Harmless apart, not together*. It is a model for small errors, and the old condition of the hog cycle is credited in it.
+Edition v53.12, 26 December 2026. One sentence is new in Section 10.11: some losers may not see that they pay, since what they lose in a year is small beside the swings of the price.
 
 ## Background texts
 

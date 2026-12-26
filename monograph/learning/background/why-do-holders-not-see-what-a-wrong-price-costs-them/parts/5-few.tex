@@ -1,0 +1,53 @@
+\section{How few who see are enough, and why they stay silent}\label{h:sec:few}
+\Idea
+Suppose a fraction $\alpha$ of holders can see the bill (via a twin, news, warning, or written statement) and therefore quit at a higher constant rate $a_{\text{alert}} > a_{\text{blind}}$. How large must $\alpha$ be to end a steady error held at or below $e_c$? The answer differs sharply depending on whether $\alpha$ is a share of \emph{current} holders, a share of \emph{new} buyers, or a share that never enters at all.
+
+\begin{theorem}[Three alert thresholds]\label{h:thm:alpha}
+Fix constant exit rates $a_{\text{blind}} < a_{\text{alert}}$ and let $G^* := \max_{0 < e \le e_c} G(e)$ for the fixed-unit recruitment function $G(e) = [b(e) + c(e)/e](1 - e/v)$. A steady error on $(0, e_c]$ is eliminated if and only if $\alpha$ exceeds:
+\begin{enumerate}[leftmargin=1.4em]
+\item \emph{Current-holder share:}
+  \[
+    \alpha_{\text{stock}}^* = \frac{G^* - a_{\text{blind}}}{a_{\text{alert}} - a_{\text{blind}}}.
+  \]
+\item \emph{New-buyer share (two separate groups):}
+  \[
+    \alpha_{\text{inflow}}^* = \frac{a_{\text{alert}}(G^* - a_{\text{blind}})}{G^*(a_{\text{alert}} - a_{\text{blind}})} \;\xrightarrow{\;a_{\text{alert}} \to \infty\;}\; 1 - \frac{a_{\text{blind}}}{G^*}.
+  \]
+\item \emph{Non-buyers (shrinking the recruitable pool $v \to (1-\alpha)v$):}
+  \[
+    \alpha_{\text{excl}}^* = \sup \left[1 - \frac{e}{v\bigl(1 - a_{\text{blind}}/[b(e) + c(e)/e]\bigr)}\right] \; \text{over } 0 < e \le e_c \text{ with } b(e) + c(e)/e > a_{\text{blind}}.
+  \]
+\end{enumerate}
+If $G^* \ge a_{\text{alert}}$ (for instance under tax lock-in, mandates, or strong talk), then $\alpha_{\text{stock}}^* \ge 1$ and $\alpha_{\text{inflow}}^* \ge 1$: even every holder seeing the bill does not end the error.
+\end{theorem}
+
+\Proof
+(1) Averaging exit over current holders gives $\bar a = (1-\alpha)a_{\text{blind}} + \alpha a_{\text{alert}}$; solving $\bar a > G^*$ yields $\alpha_{\text{stock}}^*$. (2) Let $B_b$ and $B_a$ be blind and alert believers, and let $I = [b(e)B + c(e)/v](1 - B)$ be total inflow ($B = B_b + B_a$). Then $\dot B_b = (1-\alpha)I - a_{\text{blind}}B_b$ and $\dot B_a = \alpha I - a_{\text{alert}}B_a$. At any steady state, $B = B_b + B_a = I[(1-\alpha)/a_{\text{blind}} + \alpha/a_{\text{alert}}]$, so the effective exit rate is the harmonic mean $a_{\text{eff}} = [(1-\alpha)/a_{\text{blind}} + \alpha/a_{\text{alert}}]^{-1}$. Solving $a_{\text{eff}} > G^*$ gives $\alpha_{\text{inflow}}^*$, which increases monotonically to $1 - a_{\text{blind}}/G^*$ as $a_{\text{alert}} \to \infty$. The difference from (1) is pure selection: fast-exiting alert holders leave the pool early, keeping their stock share below their inflow share. (3) Replacing $v$ by $(1-\alpha)v$ in $G(e) < a_{\text{blind}}$ and rearranging gives the condition for every $e \in (0, e_c]$. \qed
+
+Notice that the instant-exit limit $1 - a_{\text{blind}}/G^*$ has the exact same form as Proposition~1 of \citet{gabaixlaibson2006}, where firms keep fees hidden below an informed share $1 - e_{\text{avoid}}/\bar p$.
+
+\emph{Invented case (computed).} Take $b_0 = 0.03$, $\beta = 0.35$, $c = 0$, $v = 1$, $a_{\text{blind}} = 0.05$ and $e_c = 0.20$, so $G^* = 0.080$. For extra alert exit $\lambda_{\text{alert}} = 0.20$ and $0.50$, the current-holder threshold is $15.0$ and $6.0$ per cent, whereas the new-buyer threshold jumps to $46.9$ and $41.3$ per cent (with floor $37.5$ per cent even for instant exit). The non-buyer threshold is $61.9$ per cent (attained at $e = 0.1475$). Near the survival edge ($G^* \approx a_{\text{blind}}$), even under $2$ per cent suffices; under strong talk ($b_0 \ge a_{\text{alert}}$), even an alert share of $100$ per cent among holders or new buyers fails.
+
+\emph{Why tiny arbitrageurs differ from exiters.} Exiters leave and are replaced by blind entrants unless $\alpha$ clears Theorem~\ref{h:thm:alpha}. Correctors stay short and compound equity whenever $e > e_c$, so even a very small positive stake can eventually enforce $e \le e_0$ when money does not drain. Yet it cannot push $e$ below $e_0$, so inside the hidden range both groups coexist.
+
+\subsection{Why those who see still do not end it}
+Even when some actors know the error is real, three barriers can keep them from ending it.
+
+\begin{proposition}[Strategic silence at a resting cap]\label{h:prop:silence}
+Suppose a corrector holds short stake $x_0 = LW$ at a steady cap $e_c = (k + \omega/L)/y$ below wake-up, lives on the drain $\omega W$ as their own income (not money clients withdraw), discounts future flows at rate $r > 0$, and expects to earn nothing after the error ends. Even if a public warning is free, instant, and captures the full windfall $x_0 e_c$ at once, staying silent strictly beats warning if and only if
+\begin{equation}\label{h:eq:silence}
+  \frac{y}{r} \;>\; 1 + \frac{Lk}{\omega}
+\end{equation}
+(which requires $y > r$). An intermediary who earns steady fees from blind holders, holds no short bet, and gains nothing else from a warning always gains by staying silent.
+\end{proposition}
+
+\Proof
+Staying silent yields steady income $\omega W = x_0(\omega/L)$ forever, with present value $x_0 \omega / (Lr)$. Revealing the error crashes $e_c$ to $0$ immediately and yields $x_0 e_c = x_0(k + \omega/L)/y$. Comparing the two, $\omega/(Lr) > (k + \omega/L)/y$ rearranges to $y/r > 1 + Lk/\omega$. For an intermediary with $x_0 = 0$ and fee flow $\phi > 0$, silence yields $\phi/r > 0$ while revealing destroys it. \qed
+
+If clients withdraw part of $\omega$, only the portion the corrector keeps counts, raising the right-hand side of~\eqref{h:eq:silence}. If a warning also takes research or reputation cost $C_{\text{tot}}$ or captures only part of the crash, silence can win even when $y < r$ for small stakes.
+
+\emph{Two further barriers (argued and computed, not proved as theorems).}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Free-riding and distrust of short sellers.} A self-funded warning pays only if a warner's own stake exceeds a minimum $x_{\min}(C_{\text{tot}})$, while vested-interest skepticism lowers credibility weight $c_{\text{warn}}(x_i)$ once the stake grows large (whenever the claim cannot be verified directly). When $x_{\min}$ exceeds the credibility ceiling $x_{\max}$, nobody warns profitably. Among $N \ge 2$ identical informed agents, each of whom gains $V_i > C_{\text{tot}}$ if anyone speaks and pays $C_{\text{tot}}$ if they are the one who speaks, the symmetric mixed equilibrium leaves probability $(C_{\text{tot}}/V_i)^{N/(N-1)}$ that nobody speaks, approaching $C_{\text{tot}}/V_i$ as $N$ grows.
+\item \emph{Keeping the price just low enough that holders never wake.} In invented cases (computed, not proved), where without any intervention the price would rise past a latched wake-up level $e_{\text{see}}$, partial correcting money or a weak warning that acts from the start keeps it below $e_{\text{see}}$, where belief renews and holders never wake; in those cases both smaller and larger interventions end the error.
+\end{itemize}

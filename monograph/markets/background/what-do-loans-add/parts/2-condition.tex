@@ -1,0 +1,56 @@
+\section{The model, and the condition with loans}\label{ld:sec:condition}
+The model is that of \emph{When does a wrong price last?}, and the letters are the same. The right value is 1 and the price is $P=1+e$. A share $B$ of all people believe:
+\begin{equation}\label{ld:eq:B} \frac{dB}{dt}=B\bigl[b(e)(1-B)-a\bigr],\qquad a>0,\quad b\ge0\text{ bounded, Lipschitz and not falling.} \end{equation}
+Extra units take $V\ge0$ off the price, with $dV/dt=\omega(N(e)-V)$. Correctors hold a stake of $x\ge0$ units against the price. A bet of one unit earns $ye$ a year and costs the bill $h>0$. A corrector with money $w$ stakes all, $x=Lw$, while $e>e_0=h/y$, nothing while $e<e_0$, and anything between at $e=e_0$; money is drained at the rate $\delta\ge0$, and $e_c=(h+\delta/L)/y$ is the error at which it keeps its size. Without correctors $e_0=e_c=\infty$.
+
+New here is where the believers' money comes from. They hold
+\[ U=e+V+x \]
+units, since each unit in their hands lifts the price by one step of the scale. A newcomer brings the own money $v$ (so $vB$ is what the present believers brought in, taken together). Who gives up sells, pays back the loan and takes the rest along. A unit pays $d$ a year. Believers draw $cP$ a year for each unit they hold, for living or for costs. Their debt $D$ costs $g$ a year, the loan rate less the growth of the value, because everything is measured against the value. We take $g\ge d\ge0$. Without loans the model differs from the older one in two points: units get dearer as the price rises, and payouts less drawings are put back into the thing.
+
+\emph{Lenders} follow one of three rules. They give a share $q<1$ of the price, $D=qPU$. Or they do so but never more than a total $C$, so $D=\min(qPU,C)$. Or they give a fixed sum $K<1$ on each unit, $D=KU$, for instance a multiple of what a unit pays.
+
+Put
+\begin{equation}\label{ld:eq:theta} \theta=1-\frac ga,\qquad k(e)=P+\frac{cP-d}a,\qquad M(e)=k(e)\bigl(e+N(e)\bigr)-\theta D(e), \end{equation}
+where $D(e)$ is the debt on $U=e+N(e)$ units. $M(e)$ is the own money that believers must have brought to carry the error $e$ for good, together with the units that it calls out. So
+\begin{equation}\label{ld:eq:G} G_D(e)=b(e)\Bigl[1-\frac{M(e)}v\Bigr] \end{equation}
+is how many people one believer wins in a year when believers with their loans carry that error alone.
+
+\begin{theorem}[the condition with loans]\label{ld:thm:cond} Let $a+c\ge d$. An error $e>0$ at which everything stands still, with believers present, exists if and only if
+\begin{equation}\label{ld:eq:T} G_D(e)\ge a\quad\text{for some }e\text{ with }0<e\le e_c . \end{equation}\end{theorem}
+\begin{proof} Let $E=PU-D$ be the believers' own money. In a short time it changes by $U\,dP$ through the price, by $v(dB+aB\,dt)$ through newcomers, by $-aE\,dt$ through those who leave, and by $U(d-cP)\,dt-gD\,dt$. So $Y=E-vB$ obeys
+\begin{equation}\label{ld:eq:Y} \frac{dY}{dt}=-aY+U\Bigl(\frac{dP}{dt}+d-cP\Bigr)-gD . \end{equation}
+Newcomers have dropped out. At rest this says
+\begin{equation}\label{ld:eq:rest} k(e)\,U-\theta D=vB , \end{equation}
+for every rule of the lenders. The left side rises with $U$ at a fixed $e>0$. Its slope is $k$ while $D=C$, and $k=[(a+c)P-d]/a>0$ as $P>1$. While $D=qPU$ the slope is $k-\theta qP$. This is at least $k$ if $\theta\le0$. If $\theta>0$, then $a>g\ge d$ and
+\[ k-\theta qP=(1-q)P+\frac{(c+qg)P-d}a\ \ge\ \frac{(1-q)(a-d)+c+q(g-d)}a+(1-q)(P-1)>0 . \]
+With $D=KU$ it is $k-\theta K>0$ in the same way. So $M(e)>0$ for every $e>0$.
+
+At rest $B=1-a/b(e)$ and $V=N(e)$, and (\ref{ld:eq:rest}) fixes $U$. What is above $e+N(e)$ is the correctors' stake, which must be $x\ge0$. That is $vB\ge M(e)$, the same as $G_D(e)\ge a$. A stake can stand still with $x>0$ only at $e_c$ if money is drained, and at $e_0=e_c$ if it is not. If (\ref{ld:eq:T}) holds, take $e=e_c$ if $G_D(e_c)\ge a$. If not, or if there are no correctors, $G_D$ falls through $a$ somewhere below, because $M$ grows without bound, and there $x=0$. The other way round, an error that stands still has $G_D(e)\ge a$ and $e\le e_c$, since above $e_c$ the money of the correctors grows.\end{proof}
+
+\emph{Debt is no fourth force.} Whatever the rule, it adds $\theta D$ to the money that believers have brought, with $\theta=1-g/a$. If people give up faster than debt outgrows the value ($a>g$), loans help the error to stand. If they hold on for long and the loans are dear ($a<g$), loans hurt it, because the interest eats more than the loan brings. The correctors' debt needs no new term. It is in $L$, their stake for each unit of money.
+
+\emph{The assumption} $a+c\ge d$ says that at the right price those who leave and draw take out at least what is paid in. Without it the theorem is false in both directions. The money in the accounts then grows by itself, and an error can rest on it when the last believer has gone. An example is $q=0.45$, $C=0.002$, $a=0.01$, $c=0.17$, $d=g=0.20$, $b=0.005$, $v=1$, with fixed units and no correctors. The left side of (\ref{ld:eq:T}) is never above $0.51\,a$, and yet $e=0.087$ with $B=0$ stands still and draws in what is near. The other way: no loans, $a=0.01$, $c=0$, $d=0.05$, $b=0.02$, $v=1$, $e_c=0.05$. The left side is above $a$ up to $e_c$, but $k<0$ there, and (\ref{ld:eq:rest}) has no solution with $B>0$.
+
+\emph{How often loans decide} (computed on markets drawn at random, with fixed units, no correctors, $b(0)<a$, two starts each). Where believers stay for 1 to 10 years, 118 markets with $q$ between 0.2 and 0.49 had no lasting error without loans; with loans 34 of them had one. With $q$ between 0.8 and 0.92 it was 104 of 135, and 42 of the 104 lived by boom and break. No lasting error was lost through loans in these draws. Where believers stay for 17 to 50 years, 34 of 225 lasting errors died because of the loans, and 3 of 105 were kept alive by them. These shares say something about our draws and nothing about markets.
+\begin{center}\small
+\begin{tabular}{@{}lp{0.74\textwidth}@{}}
+\hline
+Letter & Meaning \\
+\hline
+$a$, $b(e)$, $B$ & Rate of giving up; rate at which a believer wins newcomers; share of believers \\
+$c$, $d$, $g$ & Drawings of believers as a share of the price; payout of a unit; loan rate less growth of the value \\
+$C$, $K$, $q$ & Lenders' total; sum lent on each unit; share of the price that is lent \\
+$D$, $E$, $U$, $Y$ & Believers' debt; own money $PU-D$; units; $E-vB$ \\
+$e$, $P$ & Error; price $1+e$ \\
+$e_0$, $e_c$, $h$, $y$ & Break-even error $h/y$; cap; bill of a bet; what it earns per unit of error \\
+$e_q$, $P_q$, $e_C$ & $(1-q)/(2q-1)$; $q/(2q-1)$; error at which lenders reach their total \\
+$f$ & Flow of money into units, formula (\ref{ld:eq:f}) \\
+$G_D(e)$, $k(e)$, $M(e)$, $\theta$ & Formulas (\ref{ld:eq:theta}) and (\ref{ld:eq:G}) \\
+$H$ & Money needed for one step of the price, formula (\ref{ld:eq:H}) \\
+$L$, $w$, $x$, $u$, $\delta$ & Stake per unit of money; correctors' money; stake; $\ln w+L\max(e,e_0)$; drain \\
+$N(e)$, $V$, $\omega$ & Units that an error calls out in the long run; units added so far; rate at which they vanish \\
+$\varkappa$ & Units called out for each unit of error, $N(e)=\varkappa e$ \\
+$\Pi$ & Money paid for the units less the debt on them, formula (\ref{ld:eq:Pi}) \\
+$v$ & Own money that all people together would bring \\
+\hline
+\end{tabular}\end{center}

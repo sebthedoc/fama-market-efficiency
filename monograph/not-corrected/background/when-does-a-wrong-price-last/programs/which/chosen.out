@@ -1,0 +1,13 @@
+started, idle was 69 per cent
+(0.5, 4, 0.19, 0.1115) ending path at z=0: True | rule: border 0.094 -> the end
+(0.5, 4, 0.3, 0.0385) ending path at z=0: True | rule: border 0.070 -> the end
+(0.5, 6, 0.15, 0.045) ending path at z=0: True | rule: border 0.047 -> the end
+(0.7, 5, 0.1, 0.036) ending path at z=0: True | rule: border 0.038 -> the end
+(0.9, 3, 0.1, 0.007) ending path at z=0: True | rule: border 0.013 -> the end
+(0.5, 4, 0.5, 0.019) ending path at z=0: True | rule: border 0.077 -> the end
+(0.5, 4, 0.3, 0.02) ending path at z=0: True | rule: border 0.128 -> the end
+(0.5, 4, 0.3, 0.1) ending path at z=0: False | rule: border -0.050 -> the rest
+(0.5, 8, 0.2, 0.05) ending path at z=0: False | rule: border -0.225 -> the rest
+(0.7, 5, 0.15, 0.05) ending path at z=0: False | rule: border -0.067 -> the rest
+(0.5, 6, 0.4, 0.1) ending path at z=0: False | rule: border -0.390 -> the rest
+(0.5, 8, 0.2, 0.2) ending path at z=0: False | rule: border -0.460 -> the rest

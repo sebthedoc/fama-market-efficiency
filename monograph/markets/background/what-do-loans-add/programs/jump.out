@@ -1,0 +1,12 @@
+l 0.8 C 0.5: e_b 0.333; books tau 0.02: passes at year 0.61, 0.24 years later 0.455 ; by Pi 0.438; end 0.582
+l 0.8 C 0.5: e_b 0.333; books tau 0.004: passes at year 0.54, 0.05 years later 0.441 ; by Pi 0.438; end 0.582
+    way down from e_C 0.435: books 0.05 years later 0.197, by Pi 0.231
+l 0.7 C 1.5: e_b 0.750; books tau 0.02: passes at year 0.93, 0.24 years later 1.116 ; by Pi 1.055; end 1.087
+l 0.7 C 1.5: e_b 0.750; books tau 0.004: passes at year 0.84, 0.05 years later 1.067 ; by Pi 1.055; end 1.087
+    way down from e_C 1.047: books 0.05 years later 0.370, by Pi 0.453
+l 0.85 C 0.3: e_b 0.214; books tau 0.02: passes at year 0.40, 0.24 years later 0.287 ; by Pi 0.278; end 0.419
+l 0.85 C 0.3: e_b 0.214; books tau 0.004: passes at year 0.34, 0.05 years later 0.280 ; by Pi 0.278; end 0.419
+    way down from e_C 0.276: books 0.05 years later 0.129, by Pi 0.152
+l 0.8 C 0.9: e_b 0.333; books tau 0.02: passes at year 0.56, 0.24 years later 0.708 ; by Pi 0.693; end 0.764
+l 0.8 C 0.9: e_b 0.333; books tau 0.004: passes at year 0.49, 0.05 years later 0.696 ; by Pi 0.693; end 0.764
+    way down from e_C 0.673: books 0.05 years later 0.000, by Pi 0.000

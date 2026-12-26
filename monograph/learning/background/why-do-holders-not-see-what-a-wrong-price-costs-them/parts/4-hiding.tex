@@ -1,0 +1,46 @@
+\section{When correction itself hides the error}\label{h:sec:hiding}
+\Idea
+Combine believers whose push $F$ drives the price error with correctors who know the value $V$ and sell up to their money limit $LW$ whenever the error pays above its bill. We take the unit stock as fixed, except in two brief remarks. We say that belief renews itself at an error of a given size when new believers there at least replace those who quit. Let
+\begin{align}
+  \dot F &= \bigl[F\,b(e) + c(e)\bigr](1 - F/v) - a(e)\,F, \label{h:eq:F}\\
+  \dot W &= LW\bigl(-\dot e + ye - k\bigr) - \omega W, \label{h:eq:W}\\
+  e &= F - x, \qquad x \in [0, LW], \nonumber
+\end{align}
+where $b(e)$ is recruitment by talk, $c(e)$ is recruitment directly by the high price (both nonnegative and nondecreasing), $v > 0$ is the push when all believe, $y > 0$ is the corrector's payoff per unit of error (for a short sale paid by the dividend yield less borrow fee, $y = d - A$ and $k = A$), $\omega \ge 0$ is the rate at which corrector money drains away, and $x = 0$ when $e < e_0 := k/y$ while $x = LW$ when $e > e_0$. Write $e_c := (k + \omega/L)/y$ for the cap where corrector money stands still, and
+\[
+  G(e) := \bigl[b(e) + c(e)/e\bigr](1 - e/v)
+\]
+for the recruitment rate per unit of belief when $x = 0$. The exit rate $a(e) = h + \lambda_{\text{see}}(e)$ rises when holders notice the bill: either as a sharp jump at a wake-up level $e_{\text{see}}$ (possibly latched, that is, holders who have once woken stay awake), or smoothly with $\ell(e)$.
+
+\begin{theorem}[Persistence and pinning below wake-up]\label{h:thm:pin}
+Assume fixed units, $a(e)$ nondecreasing, and no jump at the cap ($Lx < 1$).
+\begin{enumerate}[leftmargin=1.4em]
+\item \emph{Border.} When $b$, $c$ and $a$ are continuous, a steady positive error $e^* \in (0, e_c]$ exists if and only if $G(e) \ge a(e)$ for some $e \in (0, e_c]$. Let $e_1 := \inf\{e > 0 : G(e) \ge a(e)\}$ (with $e_1 = 0$ if $G(0) > a(0)$).
+\item \emph{Pinning below wake-up (lasting money, $\omega = 0$).} Suppose $G(e_0) > a(e_0)$ and, for sharp or latched exit, also $e_0 < e_{\text{see}}$ with no holder yet woken. If $F(0) \ge e_0$ and initial corrector money satisfies $LW(0) \ge \max(F(0), F^*) - e_0$, where $F^* \in (e_0, v)$ solves $[b(e_0) + c(e_0)/F^*](1 - F^*/v) = a(e_0)$, then $e(t) = e_0$ for all $t \ge 0$ and the error lasts forever without waking holders.
+\item \emph{Stabilizing effect of rising exit (draining money, $\omega > 0$).} At a resting point $e = e_c$ with $x = F^* - e_c > 0$, let $q = F^*/v$, $h_F = c(e_c)(1-q)/F^* + b(e_c)q + c(e_c)/v$, and $K = (F^*b'(e_c) + c'(e_c))(1 - q)$. The resting point is locally stable if
+\[
+  K - F^* a'(e_c) \;<\; (1 - Lx)h_F + Lxy.
+\]
+Hence a rising exit rate ($a'(e_c) > 0$) helps to make the resting point stable.
+\end{enumerate}
+\end{theorem}
+
+\Proof
+(1) At rest, $x = 0$ gives $F = e$ and $G(e) = a(e)$; $x > 0$ gives $e = e_c$ and $g_{e_c}(F^*) = a(e_c)$ where $g_e(F) = [b(e) + c(e)/F](1-F/v)$ decreases strictly in $F$ on $(0, v)$ with $g_e(v) = 0$. Thus $F^* \ge e_c$ exists if and only if $G(e_c) = g_{e_c}(e_c) \ge a(e_c)$, and continuity gives an interior root $e \le e_c$ whenever $G(e) \ge a(e)$ somewhere in $(0, e_c]$. (2) Along $e = e_0$ with $\omega = 0$, $\dot W = 0$ so $LW(t) = LW(0)$. The function $g_{e_0}(F) - a(e_0)$ is positive below $F^*$ and negative above it, so $F(t)$ moves monotonically toward $F^*$ and never leaves $[e_0, \max(F(0), F^*)]$. Hence $0 \le F(t) - e_0 \le LW(0)$ for all $t \ge 0$, so correctors pin $e(t) = e_0$ permanently and never cross $e_{\text{see}}$. (3) Linearizing~\eqref{h:eq:F}--\eqref{h:eq:W} with $x = LW$ and $e = F - x$ around the rest point ($ye_c - k = \omega/L$), we get $\dot x = Lx(-\delta\dot F + \dot x + y\,\delta e)$, so $(1 - Lx)\dot x = Lx(y\,\delta e - \delta\dot F)$. Setting $s := Lx/(1 - Lx)$ gives the Jacobian
+\[
+  J = \begin{pmatrix} K_{\text{eff}} - h_F & -K_{\text{eff}} \\ s(y - K_{\text{eff}} + h_F) & s(-y + K_{\text{eff}}) \end{pmatrix},
+\]
+where $K_{\text{eff}} = K - F^*a'(e_c)$. Its determinant is $\det J = syh_F > 0$, and its trace is $\operatorname{tr} J = (1+s)K_{\text{eff}} - h_F - sy$. Thus $\operatorname{tr} J < 0$ is exactly $K_{\text{eff}} < (h_F + sy)/(1+s) = (1-Lx)h_F + Lxy$. \qed
+
+\subsection{Draining money, early wake-up, and the link to slow supply}
+When corrector money drains ($\omega > 0$) while $e(t) = e_0 < e_{\text{see}}$, equity falls as $W(t) = W_0 e^{-\omega t}$, so correctors stop pinning once $LW_0 e^{-\omega t}$ drops to the required stake $F(t) - e_0$ (approaching $\frac{1}{\omega}\ln(LW_0/x^*)$ for large starting reserves, where $x^* = F^* - e_0$). If holders who once woke stay awake (a latch) and belief cannot renew at any size once they are awake, then an error that leaves $e_0$ and crosses $e_{\text{see}}$ ends for good; if it comes to rest below $e_{\text{see}}$, nobody wakes and it lasts. Huge starting reserves only buy a logarithmic delay; moreover, if holders accumulate evidence without forgetting ($\int_0^t [\ell(e(s))/\sigma]^2\,ds \ge M$), even an unlimited reserve ends at the wait $T_{\text{see}}(e_0)$.
+
+When new units respond more slowly than believers quit ($w < a$), the second mechanism of \emph{Can more correction keep a price wrong?} enters: correctors holding $e_0$ also prevent the unchecked boom in new units that would otherwise drown belief. If, in addition, holders wake when the error crosses a level $e_{\text{see}}$, and three conditions hold (the boom with slow supply peaks above $e_{\text{see}}$ while the boom with fast supply peaks below it, holders who woke stay awake, and belief renews itself at $e_0$), then correctors turn a dying error into a lasting one (proved under those three conditions). That there are cases in which neither hiding below $e_{\text{see}}$ alone nor slow supply alone would do this is computed, not proved. Whether the two together also cover every case of either one alone is not shown.
+
+\subsection{Where the assumptions fail}
+Three assumptions in Theorem~\ref{h:thm:pin} fail easily outside the simplest setting:
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{Non-concavity.} Global extinction arguments that use a tangent bound to $G(e) - a(e)$ require $-a(e)$ to be concave. Because $\ell(e) = de/(1+e)$ flattens toward $d$, for a smooth exit rate proportional to $[e/(1+e)]^2$ the function $-a(e)$ is not concave for any $e > 0.5$ (for a logistic exit rate, not above $e_{\text{see}}$; for a power law with exponent below $1$, nowhere). Theorem~\ref{h:thm:pin}(2) does not need concavity and survives; global extinction arguments with draining money need a concave hull.
+\item \emph{Delayed holder memory turns resting prices into swings.} Replace instant exit $a(e)$ by a lagged memory $\dot m = (\lambda_{\text{see}}(e) - m)/\tau_m$ with $a = h + m$ and smooth logistic $\lambda_{\text{see}}(e) = \lambda_{\text{hi}}/(1 + e^{-(e-e_{\text{see}})/\kappa})$. In an invented two-variable case with no correctors and no new units ($b_0 = 0.05$, $\beta = 1.8$, $v = 1$, $h = 0.05$, $e_{\text{see}} = 0.30$, $\lambda_{\text{hi}} = 0.60$, $\kappa = 0.03$, resting error $e^* = 0.315$), the resting point loses stability at $\tau_m^* = 5.15$ years (trace $(K - h_F) - 1/\tau_m$ changes sign), giving lasting swings $[0.165, 0.661]$ at $\tau_m = 8$ years and $[0.042, 0.834]$ at $12$ years. With responsive units $z$ included via $e = vF - (z - 1)$ and $\dot z = w + k_s e - wz$ ($w = 0.3$, $k_s = 0.12$, $\lambda_{\text{hi}} = 0.50$, resting error $e^* = 0.311$), the $\tau_m = 0$ system is strictly stable, yet Routh--Hurwitz gives an exact Hopf crossing at $\tau_m^* = 16.01$ years, yielding lasting swings above it. (Both confirmed by step-size halving.)
+\item \emph{Wealth drawdowns and idle-capital drag.} From the coordinate $u = \ln W + L\max(e, e_0)$, any temporary spike $\Delta e$ multiplies corrector equity by $e^{-L\Delta e}$ right when capital is most needed. And any idle-capital drag on un-recalled reserves acts exactly like $\omega$, ending the hold in $\ln(LW_0/x^*)/\text{drag}$ years.
+\end{itemize}

@@ -1,0 +1,31 @@
+\section*{Part 1. The game}\addcontentsline{toc}{section}{Part 1. The game}\label{nv:part:game}
+
+Setting (\BP{} Section 1). The value is $\mu_t$, the flow $dQ=X\,dt+s\,dZ$, the price $p$ the best public estimate, $e=\mu-p$, $V$ the mean of $e^2$, $V_0$ the error with nobody correcting. A corrector with capacity $T_i$ pays $kT_i$ and $x^2/(2T_i)$. $T$ is the total, $C$ the total trading cost, $m=\langle X,e\rangle$ the revenue at the price. Normal news: $d\mu=-a\mu\,dt+\sqrt{\Sigma}\,dW$, $a>0$. Then
+\begin{gather*}
+R=a(V_0/V-1),\qquad D=a+2R,\qquad c=s\sqrt{\Sigma-2aV},\\ g=c/s^2,\qquad \beta=c/V,\qquad g\beta=2R,\\
+\eta=\sqrt{2k/V}-1,\qquad L^{*}=(1+\eta)\,c\\
+\text{(the least loss, \BP{} Theorem 1).}
+\end{gather*}
+
+A small extra order $u$ moves the price by $q$, with $dq=-Dq\,dt+gu\,dt$ (\BP, proof of Theorem 11).
+
+What the payer may see. The record of flow and prices; later prices; orders by account; a reading of the value with noise or delay; payouts; reports. ``Never revealed'' means that no function of the value is seen except through orders and prices.
+
+What a cheat may do. Trade with several accounts; cross own orders at cost (S1) or free (S2); place free net orders (S3), or own idle capacity $T'$ whose rent is paid already; push the price; hide accounts from the rule; invent news together with others; report falsely; enter knowing nothing.
+
+Safe means: no such plan of people without knowledge has a positive mean gain after the costs that they really bear. This is not the same as equilibrium (each small person who knows wants to trade as planned), nor as solvency (the bills are covered). A definition by variants, and a table of which cell is settled by which theorem, is in the notes.
+
+\begin{center}\small
+\begin{tabular}{@{}L{6.5cm}L{8.0cm}@{}}\toprule
+Cheat & What settles it\\ \midrule
+sham trades, splitting into accounts, false claims of capacity & pay linear in the order, settled with $\E[Y$ given the record$]=p$: nothing to gain (Theorem~\ref{nv:thm:rule})\\
+entrants who know nothing & the same\\
+pushing the later price, group on top of the market & Theorem~\ref{nv:thm:rule}(ii), any size\\
+pushing, group made of the correctors & Theorem~\ref{nv:thm:rule}(iii), up to half of them\\
+accounts outside the rule & breaks every linear rule (Theorem~\ref{nv:thm:hidden})\\
+all correctors invent the news & Theorem~\ref{nv:thm:double}\\
+reports checked only against reports & can be faked at no cost if the group supplies all reports that its pay is checked against (shown in the notes only, Theorem 18; for like models see Part 6, In print)\\
+correctors who hold back to widen the gap & not prevented. It is market power and exists without any pay\\
+\bottomrule
+\end{tabular}
+\end{center}

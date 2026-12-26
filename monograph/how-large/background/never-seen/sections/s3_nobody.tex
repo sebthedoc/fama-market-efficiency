@@ -1,0 +1,64 @@
+\section*{Part 3. What no rule can do}\addcontentsline{toc}{section}{Part 3. What no rule can do}\label{nv:part:nobody}
+
+The double. All who should know the news draw an invented news $N'$ with the law of the true one, independent of it, and play the planned orders on it.
+
+What a gain is when the value is never revealed. A holder receives payouts while holding, and the price at resale. Let the good pay $(r+a)\mu_t$ per unit of time, let money earn $r$, and let each position be held for the time $\tau$ and then handed on at the price at no cost. Put
+\[
+\omega=1-\exp(-(r+a)\tau),
+\]
+the share of a unit's value that truly comes in as payouts while it is held. In a model in which the payout yield is $d$ and the value does not fade, this is $1-\exp(-d\tau)$. Holding for ever is $\omega=1$, pure resale $\omega=0$.
+
+\begin{theorem}\label{nv:thm:double}
+PROVED. News of any law with mean zero. The transfers are any functions of orders, reports, claims, draws and the record with later prices. They do not use the payouts, and the public does not either. Let $\langle X,p\rangle=0$ (orders that the public cannot foresee). For the split into payouts and resale in (i), positions are held as described.
+
+(i) The fakers get the same mean transfers and the same mean result from resale as honest correctors. They lose only what honest ones get from payouts, $\omega m$. If the planned market has zero profit and fakers bear all costs, they lose exactly $\omega m$. So this plan does not pay, at any $V$, if $\omega>0$. If $\omega=0$ they lose nothing, and if they then save any cost at all, no rule whose correctors cover their bills is safe.
+
+(ii) If the fakers have idle capacity $T'\ge T$, a safe rule has
+\[
+V\ge 2k\,(1-T/T')/\omega^2,\qquad\text{and}\qquad V\ge 2k/\omega^2\quad\text{for free orders.}
+\]
+
+If this is above $V_0$, nothing can be bought safely.
+\end{theorem}
+
+\begin{proof}
+The orders are the same functions of $(N'$, draws, past flow$)$ as of $(N$, draws, past flow$)$, and the noise is independent of both. So orders, reports, prices and record have the same joint law, and with them all transfers and all resale results. The payouts come from the true value, which is independent of the fakers' orders and has the mean zero, so they bring zero. The honest get from them the mean of $\omega\langle X,\mu\rangle=\omega\langle X,e\rangle=\omega m$. That is (i). For (ii) let $W$ be transfers plus resale. The honest cover their bills: $W+\omega m\ge C+kT$. Fakers spread their orders over $T'$ and pay $CT/T'$. Safety: $W\le CT/T'$. So $\omega m\ge C(1-T/T')+kT$. With $q=1-T/T'$, $C\ge\|X\|^2/(2T)$ and $m\le\|X\|\sqrt{V}$:
+\[
+kT\le\omega\|X\|\sqrt{V}-q\|X\|^2/(2T)\le\omega^2TV/(2q).
+\]
+
+For free orders safety is $W\le 0$, so $q=1$.
+\end{proof}
+
+Read it so. While the fakers play, the record looks perfect and the payers pay in full, but the true error is $2V_0-V$, worse than with no correctors at all. Nothing in orders, prices or pay shows it.
+
+Conditions that matter. $\langle X,p\rangle\le 0$ cannot be dropped when gains count in full ($\omega=1$): the pay $\nu xp$ with $\nu^2<2k/V_0$ gives $V=(2k-\nu^2V_0)/(1-\nu^2)<2k$ and fakers with free orders still lose ($V=0.121$ at $\nu=0.3$). That rule is not safe in the sense of Part 1: with free orders a person without knowledge who orders $cp$, $c$ small, earns about $0.26c$. So the condition is needed for the argument on invented news; whether a rule that is safe against everybody can do without it is not shown here, and linear rules that are safe against free orders satisfy it by themselves. One honest witness outside the group also breaks the theorem. With the rule of Theorem~\ref{nv:thm:rule}, holding for ever and free orders, over 97 per cent of the correctors must fake together before it pays (at $V=0.15$ to $0.02$). With holding times near zero any share will do (COMPUTED).
+
+\phantomsection\label{nv:prop:mistake}A shared mistake. PROVED. Let the crowd believe a wrong story $m'$ with the law of $\mu$ and correlation below $1$ with it. One small trader who knows both gains by correcting it exactly if $\omega>\sqrt{2kV}/V_0$: $0.141$ at $V=0.10$ and $0.100$ at $V=0.05$. Below that a wrong story is stable. A better paid market thus needs less payout share to be corrected, but at $\omega=0$ every story is an equilibrium.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+holding time, yield 4 \% & $\omega$ & floor for free orders, in units of $2k$\\ \midrule
+5 years & 0.18 & 30\\
+10 & 0.33 & 9.2\\
+20 & 0.55 & 3.3\\
+40 & 0.80 & 1.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[learning]\label{nv:thm:learn}
+PROVED. In Theorem~\ref{nv:thm:double} let the part $\kappa$ of the rent $k$ be a cost of learning that fakers save, all else being borne.
+
+(i) If the payer sees capacity, safety needs $\kappa T\le\omega m$. For normal news the loss $L^{*}(V)$ is possible exactly if $\kappa\le\omega\sqrt{2kV}$. Otherwise the bill is at least $c\,(k\omega/\kappa+\kappa/(2V\omega))$.
+
+(ii) If capacity is not seen, $V\ge 2k\,(1-\sqrt{1-\kappa/k})^2/\omega^2$.
+
+(iii) A fixed cost of learning above $\omega s\sqrt{\Sigma}$ per unit of time cannot be paid for by any such rule, at any error.
+\end{theorem}
+
+\begin{proof}
+(i) Safety: $W\le C+(k-\kappa)T$. Cover: $W+\omega m\ge C+kT$. Subtract. Then $m\le c$, and the bill $c^2/(2VT)+kT$ is least at $T_V=c/\sqrt{2kV}$, or at the edge $T=\omega c/\kappa$. (ii) Unseen, fakers hire what suits them and pay $\sqrt{2(k-\kappa)}\,\|X\|$, while the honest pay at least $\sqrt{2k}\,\|X\|$. So $\sqrt{2k}\,\|X\|\,(1-\sqrt{1-\kappa/k})\le\omega m\le\omega\|X\|\sqrt{V}$. (iii) $\omega m\le\omega c<\omega s\sqrt{\Sigma}$.
+\end{proof}
+
+In words: pay that never sees the value can buy trading, but knowledge must live on what the thing itself pays out.

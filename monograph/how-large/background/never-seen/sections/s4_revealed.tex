@@ -1,0 +1,48 @@
+\section*{Part 4. When something is revealed}\addcontentsline{toc}{section}{Part 4. When something is revealed}\label{nv:part:revealed}
+
+\begin{theorem}\label{nv:thm:late}
+PROVED. Let the payer see at some date a reading $Y$ with $\E[Y$ given what the corrector knows at $t]=\mu_t$. Pay $\rho x(Y-p)$.
+
+(i) If correctors do not mind risk, $V=2k/(1+\rho)^2$ at the least loss, however noisy or late the reading is. If the pay waits for the time $\mathrm{Delay}$ without interest, the nominal rate is $\rho\exp(r\,\mathrm{Delay})$. Fakers' bonus is zero, and pushing with accounts under the rule never pays. Theorem~\ref{nv:thm:hidden} still applies.
+
+(ii) Let the noise of the pay cost $(\gamma/2)\,\mathit{sig2}\,\rho^2x^2$ per unit of time, and let each corrector need at least the capacity $T_{\min}$. With $C=\gamma\,\mathit{sig2}\,T_{\min}$
+\[
+V=2k\,(1+C\rho^2)/(1+\rho)^2,\qquad\text{loss ratio }\sqrt{1+C\rho^2},\qquad\text{least error }2kC/(1+C)\text{ at }\rho=1/C.
+\]
+
+If correctors can be as small as they like, $C$ goes to $0$ and there is no floor.
+
+(iii) (Shown in the notes only, not read by a second reader.) For a stream of readings with precision $\tau$ per unit of time and total risk tolerance $\Gamma$, the least $V$ solves $2c(\sqrt{2k/V}-1)=\tau\Gamma V$ by commitment, and the same with $4$ for $2$ if a fixed set of correctors choose for themselves ($0.0914$ and $0.1165$ at $\tau\Gamma=10$).
+\end{theorem}
+
+\begin{proof}
+(i) The mean pay is $\rho xe$; use \BP{} Theorem 3(iii). A push $u$ leaves $Y$ unmoved, so its gain has the kernel $-(1+\rho)gD/(D^2+w^2)<0$. Under invented news the mean of $X'(Y-p')$ is $-\langle X,p\rangle=0$. (ii) A corrector with $T_i$ gets at best $T_i[(1+\rho)^2V/(2(1+\gamma\rho^2\,\mathit{sig2}\,T_i))-k]$. The bracket falls in $T_i$, so entry brings it to zero at $T_{\min}$. The payers lose $(1+\rho)c$. Minimise over $\rho$. (iii) Not proved here; the derivations are in the notes.
+\end{proof}
+
+\phantomsection\label{nv:thm:payouts}Payouts only. Settle on payouts over $H$ years. The bonus on an error $e$ (a share of the price) has a mean of $z$ standard deviations, $z=de\sqrt{H}/s_{\mathrm{pay}}$. At the least wait of the background text \emph{Why an absurd price cannot be refuted in time} (Chapter 3), $H=(1.645\,s_{\mathrm{pay}}/(de))^2$, we have $z=1.645$, so somebody who is right is fined with probability $1/20$ (PROVED, for payout luck that is normal). So the least wait does not forbid pay. It returns as luck.
+
+With fear of risk let $g=($relative risk aversion$)/($capital in units of one year's trades$)$. The least error solves $\sqrt{V}+V/(4gN)=\sqrt{2k}$, with $N$ the noise of a stream of bonuses, $N=(s_{\mathrm{pay}}/d)^2/K$, $K=(1+E)/2+(D^2+a^2)(1-E)/(4aD)$, $E=\exp(-2aH)$ (computed; the proofs behind the formulas have not been read by a second reader; Lemma 7 and Theorem 8 in the notes).
+
+A share. Assumed: $d=4$ \%, $s_{\mathrm{pay}}=10$ \%, $2k=0.02$ (an error of $14.1$ \%), $V_0=0.09$, $a=0.05$, capital of one year of trades. COMPUTED:
+
+\begin{center}\small
+\begin{tabular}{@{}L{8.5cm}L{5.0cm}@{}}\toprule
+fined though right about 14.1 \%, after 5, 17, 43, 68 years & 0.45, 0.41, 0.36, 0.32\\
+fined though right about a price of twice the value & 0.33, 0.21, 0.10, 0.05\\
+cut of $V$, risk aversion 2, wait 5, 17, 68 years & 0.90 \%, 1.27 \%, 1.42 \%\\
+cut of $V$ with lives of 20 to 40 years and risk aversion 2 to 5 & 0.27 to 0.83 \%\\
+face value of the pay after 17, 43, 68 years at 5 \% interest & 2.3, 8.6, 30 times\\
+the yield wrong by half a point looks like an error of & 12.5 \% of the price, for any wait\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Three limits on the small cut, to be read with it. (a) It is for one good. For $n$ goods whose payout luck has the correlation $r_c$, $g$ is replaced by $g(1/n+(1-1/n)r_c)$ (the proof behind this has not been read by a second reader). COMPUTED, 17 years: 12 \% for $n=10$ and 49 \% for $n=50$ if luck is independent; about 6 \% at most if $r_c=0.2$. So it stands for a mistake in the whole market, not for single shares. (b) With capital about 200 times larger there is no floor. (c) Where the payer has the yield wrong, it holds only with the size of the bonus capped so that nobody can live on the payer's mistake. Without the cap the same search finds cuts of 91 to 99.7 per cent in 28 of 32 cases, which are gains from that mistake and not from being right.
+
+A house. Rent 4 \%, a sale every ten years, risk aversion 2. COMPUTED: rent alone cuts $V$ by $5.0$ or $1.3$ \% (rent noise 5 or 10 \%). A sale at the true value with noise 20 \% brings the cut to 17 or 14 \%. If the sale price keeps nine tenths of the mistake, it is $5.1$ or $1.4$ \%. A trading cost of 6 \% eats a bonus of $\rho=0.42$ before anything is gained. Houses can hardly be sold short.
+
+\phantomsection\label{nv:prop:exit}The floor itself for honest correctors who live on payouts and resale. PROVED. If the share $\phi$ of the gap is left at the exit, the floor is $2k/(1-\phi\exp(-d\tau))^2$: for $\phi=1$ the same $9.2$, $3.3$ and $1.6$ times $2k$. If correctors close the gap themselves, $V$ solves $V(1-\exp(-(\Sigma/V-a+d)\tau))^2=2k$, and there is no equilibrium for short holding times (below $0.586$ years in the example with $\Sigma=1$, $a=0.5$, $k=0.1$, $d=0.04$).
+
+What pay then rests on. For shares and houses the average of later prices is the only rule here that is both precise and cheap, and it rests on two things outside itself: that no order escapes it, and that those who are paid really look for the value. The second is checked only by payouts, slowly. If a whole market believes the same wrong thing, the rule pays people for agreeing with it.
+
+What this says about why such prices stay wrong. It gives one reason: for decades being right looks like luck, and paying for agreement is easier than paying for truth. It does not say that these prices are wrong, nor that this is the main reason. Where a date of truth is near (a bond at its end, a contract that expires), $\omega$ is near $1$ and the reading is exact, so the model expects smaller errors there. Not tested.

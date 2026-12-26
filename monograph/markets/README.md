@@ -16,7 +16,7 @@ A price is wrong, relative to some information, by its distance from what that i
 
 We cannot say yes. For some of the ten markets we can say which case of our theory they come near, and for none have we shown that it holds. The field studies these markets mostly apart, each as an *asset class* with a literature of its own. They share the *law of one price*, that the same payments should cost the same, and the idea of a *required return* that moves over time. An error can be shown without a model of the value in few places. One is where the same people can freely hold two claims on the same payments and the prices differ, as far as neither claim gives a service that the other lacks. That an error can be shown in few markets does not say that the others are right, or that they are more wrong.
 
-What we bring is mostly a sorting. One result of our own stands at the end, a range that a price cannot leave under conditions that no real market has been shown to meet (Section 13.10). The nine parts of the chapter have 66 rows of figures of the kind that is quoted when a price is called wrong, nearly all of them published. By our count 48 of them show no error by themselves. Eight set two prices for the same payments side by side, so that at least one price is wrong as far as the two claims give their holders the same. We chose the figures, and a reader may sort some of them otherwise. In the works that we have read we found no ranking of these markets by how far their prices are from value, and we do not see how one could be defended today.
+What we bring is mostly a sorting. Two results of our own stand at the end: a range that a price cannot leave under conditions that no real market has been shown to meet (Section 13.10), and what loans add to a wrong price in a model (Section 13.11). The nine parts of the chapter have 66 rows of figures of the kind that is quoted when a price is called wrong, nearly all of them published. By our count 48 of them show no error by themselves. Eight set two prices for the same payments side by side, so that at least one price is wrong as far as the two claims give their holders the same. We chose the figures, and a reader may sort some of them otherwise. In the works that we have read we found no ranking of these markets by how far their prices are from value, and we do not see how one could be defended today.
 
 ## What research has found
 
@@ -29,7 +29,7 @@ What we bring is mostly a sorting. One result of our own stands at the end, a ra
 
 ## What we bring
 
-All of this except Section 13.10 is our reading of sources and no theorem, and no human referee has examined any of it. None of our results was made for one of these markets, and none has been confirmed on one.
+All of this except Sections 13.10 and 13.11 is our reading of sources and no theorem, and no human referee has examined any of it. None of our results was made for one of these markets, and none has been confirmed on one.
 
 - *A sorting of 66 figures.* Beside the eight pairs of prices and the 48 that show no error by themselves, one is a price that jumped and fell back within two days while nothing was learned. Two show a bias on average over many bets. Seven are errors only by an estimate or a model. The 48 are gaps, movements, returns, estimates and forecasts.
 - *Where an error can be shown without a model.* There are three places: a price outside of what the claim can ever pay, two claims on the same payments that the same people can freely hold, and bets that end, over many bets and once the cut is taken out. Two claims do not show which price is wrong, and a service that only one of them gives has to be measured first. Bets show an error on average, as far as no taste for the bet explains it, and not the error of one price. The tests behind this are told in Chapter 3.
@@ -78,12 +78,13 @@ Studies so far: speaks against 2, mixed 19, cannot tell 25, in line with it 4. O
 | 13.8 What the evidence says about these accounts | Published studies held against the accounts why markets go wrong alike or apart: none of those of the field comes through whole, and the studies speak against the one that we added. |
 | 13.9 What is open | Five things that the chapter leaves open. |
 | 13.10 How far the price of a lasting thing can stay away | A range that a visible error cannot leave if people who know the value may come and go at any moment and their money never runs out, and under further conditions, for the upper end a large enough payout and a price that stays below some multiple of the value, with its proof, an example that shows where it ends, and what was known before. |
+| 13.11 What loans add to a wrong price | Told without formulas, from a model with invented numbers: how loans carry an error, why a price can run by itself, why an error can live by boom and break, what ends it, and why "half the price" is no rule for lending. |
 
 The text of the comparison is [different-markets.pdf](different-markets.pdf). Each market has a part of its own, which can be read alone. The sources are `chapter.tex` with the text in `sections/`, and the literature is in `sources.bib`.
 
 ## What changed last
 
-Edition v53.5, 25 December 2026. In Section 13.8 the verdict on six studies has changed. Two of them no longer count against the account that the return people ask for moves in all markets together (Greenwood and Hanson 2013, now mixed; Baron and Xiong 2017, now cannot tell). On that account the evidence is now called divided, where we wrote before that there was more against it than for it. Two others no longer count for the account that rests on middlemen short of capital (Manconi, Massa and Yasuda 2012, and Lewis, Longstaff and Petrasek 2021, both now mixed). The last two no longer count as showing that errors shrink when more people know the facts (Ivković, Kim and Muravyev 2025, and Chen, Kelly and Wu 2020, both now mixed), so no study that we found shows this cleanly. We also wrote that betting against certain shares was as hard as before. That had no source and is taken out. The rule behind some of these changes was made after we knew the outcomes, and the section says so. Section 13.10 now says that its limit also needs that the money of those who know the value never runs out.
+Edition v53.12, 26 December 2026. New is Section 13.11, with a background text. It asks a model what loans add to a wrong price. Loans can keep an error alive that would have died without them, and with loans above half the price they can do so even where the error could stand still at no height: the price climbs, runs up, breaks and begins again. This goes on only while the market forgets. No market has been measured, and a forecast of ours that rested on a like thought has failed; the section says so. Nothing else in the chapter has changed.
 
 ## Background texts
 
@@ -92,6 +93,7 @@ These older texts are on the same subjects, with further detail.
 | Subject | Text |
 |---|---|
 | What the markets have in common, and where they differ | [*Markets side by side*](background/markets-side-by-side.pdf), Sections 1 and 2, 8.3 |
+| What loans add: when an error stands, when it lives by boom and break, and who can end it | [*What do loans add to a wrong price?*](background/what-do-loans-add.pdf) (new in v53.12; goes on from *When does a wrong price last?* beside Chapter 6) |
 | [Famous cases](cases/) | [*The record*](../open/background/the-record.pdf), Sections 1.1 to 1.13; the part "The cases on one page" |
 | [Four long cases](cases/) | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 7 |
 | [Shares](shares/) | [*Markets side by side*](background/markets-side-by-side.pdf), Section 3.1 |

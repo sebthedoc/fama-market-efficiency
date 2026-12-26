@@ -1,0 +1,11 @@
+a1 rare good, holders sell slowly                               2.25  own money  
+a2 rare good, holders sell readily                              1.44  own money  
+a3 same, believers can buy it all                               5.00  belief     
+loans l=.8 C=.5 own money 0.02                                  1.31  own money  lenders' total at 1.29
+loans l=.8 C=.5 own money 0.1                                   1.37  own money  lenders' total at 1.29
+loans l=.8 C=.5 own money 0.5                                   1.64  own money  lenders' total at 1.29
+loans l=.8 C=.5 own money 1.5                                   2.16  own money  lenders' total at 1.29
+bettors who know the value, stake=0.1, bet from 1.14            1.33  own money  bettors outbid at 1.14
+bettors who know the value, stake=0.29, bet from 1.14           1.16  own money  bettors outbid at 1.14
+bettors who know the value, stake=0.31, bet from 1.14           1.14  bettors    
+bettors who know the value, stake=1, bet from 1.14              1.14  bettors    

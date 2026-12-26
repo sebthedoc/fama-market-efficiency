@@ -1,0 +1,16 @@
+test factors: fixed 6.18, open barrier 5.99, sequential 3.81
+open barrier: share before half the mean 0.288, median/mean 0.756
+wait, d=4% e=.5 noise 15%: 782 years; d=6% e=.2 noise 2.5%: 38.6
+itemized line, noise .1%: 0.035 years
+twin at .99: 15.6; at .50: 782
+twin, e=1/3 f=.5%: free of fee 12.4, same fee 27.8
+G* = 0.0800
+extra exit 0.20: holders 15.0%, new buyers 46.9%
+extra exit 0.50: holders 6.0%, new buyers 41.2%
+new buyers, instant exit 37.5%
+non-buyers 61.9% at e = 0.1475
+payout 6%: error 50.0%, bill per dollar 0.020, per unit 0.0300
+payout 25%: error 8.7%, bill per dollar 0.020, per unit 0.0217
+renewal floor e1 = 0.0675; at A = 2% it needs d of 31.6%; at d = 6% it needs A of 0.379%
+nobody speaks, C/V = .2, N = 10: 0.167
+closing a gap: .20/4 = 0.0500; with a sure payment in one year 0.00196

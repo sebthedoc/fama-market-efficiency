@@ -1,0 +1,83 @@
+\section*{Part 5. Attack and check}\addcontentsline{toc}{section}{Part 5. Attack and check}\label{nv:part:attack}
+
+One member only attacked. Another derived 36 statements without seeing a proof. The answers to the hardest three (B10, D1, D2 of the lists) were written and stamped before the attack's results were shown to it.
+
+Decisive steps and who derived them a second time
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}L{4.8cm}L{2.2cm}L{5.0cm}L{2.2cm}@{}}\toprule
+Step & First & Second & Blind?\\ \midrule
+kernel $J$ and condition (1.1); largest safe top-up & first writer & second writer; lead; blind checker (S1) & yes, all three\\
+every $V<2k$ at the least loss & first writer & second writer; lead; blind checker & yes\\
+groups made of correctors; general speed $\theta$ & attacker & blind checker (E1, E2) & yes\\
+$\lambda=2a+R$ safe for every $V$ ($\theta=1/2$) & lead & the later reading; follows from E2 in three lines; 2 million random cases & no\\
+Theorem~\ref{nv:thm:rule}(v), short holding times & lead & the later reading, which added two conditions; the entry condition is the attacker's; 2 million random cases & no\\
+no charge if all orders are covered & first writer & second writer; blind checker (S3) & yes\\
+hidden accounts, determinant & first writer & second writer; blind checker (S2) & yes\\
+free crossing: $V\ge 2k$ & attacker & blind checker (E3) & yes\\
+invented news, idle capacity & second writer & blind checker (B1 to B3) & yes\\
+the share $\omega$, floor $2k/\omega^2$ & attacker & blind checker (B10, before seeing E4) & yes\\
+learning, capacity seen & second writer & blind checker (B6) & yes\\
+learning, capacity not seen, $\omega=1$ & blind checker & nobody; checked by the lead with the proof in view & no\\
+wrong story of a crowd & attacker & blind checker (E5) & yes\\
+no sunspot & lead & blind checker (S10) & yes\\
+noisy reading, both floors & first writer, second writer & blind checker (S5, B9) & yes\\
+payouts: Lemma 7 and Theorem 8 of the notes (derived a second time, but the written proofs were not read) & third writer & blind checker (D3, D4); the lead recomputed the table & yes; table no\\
+floor with holding time & third writer & blind checker (D1) & yes\\
+many goods & attacker & nobody & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+What the attack and the check found, and what was done
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}L{0.6cm}L{8.2cm}L{5.6cm}@{}}\toprule
+No. & Finding & Done\\ \midrule
+1 & ``Any size'' fails for groups of the market's own correctors & speed changed from $2(a+R)$ to $2a+R$; Theorem~\ref{nv:thm:rule}(iii)\\
+2 & thresholds for hidden accounts hold only if crossing costs & Theorem~\ref{nv:thm:hidden}(ii) added\\
+3 & fakers lose only $\omega m$, not $m$ & Theorems~\ref{nv:thm:double} and \ref{nv:thm:learn} rewritten with $\omega$\\
+4 & ``$V\ge 2k$ for free orders, whatever the rule'' lacks $\langle X,p\rangle\le 0$ & condition stated, counterexample given\\
+5 & with nobody outside, a group gains against a price that is noise & ``by pushing'' in Theorem~\ref{nv:thm:rule}(iii), and the remark\\
+6 & Theorem 20 in the notes: $2Cc$ is the threshold only if the group must stop at $t+h$. If it may sell afterwards the threshold is $\exp(-2ah)\,\nu(1+\coth(\nu h))/(g^2T')$, which goes to $0$ as the group grows & REFUTED as written, marked there. It makes the verdict on reports harsher\\
+7 & Theorem 18 in the notes: true if the group supplies all reports that its pay is checked against & marked there\\
+8 & Theorem~\ref{nv:thm:late}(iii): $2$ is for commitment, $4$ for own choice & both given\\
+9 & Theorem 8 in the notes: ``almost nothing'' is for one good & first page and Part 4\\
+10 & Theorem 12(ii) in the notes: exact for $a=0$; otherwise $b^2$ gets the factor $(D-2a)/D$ & marked there\\
+11 & Theorem 5 in the notes: ``infinite variance for every unbiased settlement'' is for a fixed horizon; a random date can give a finite one & marked there\\
+12 & Theorem 14(ii) in the notes: needs all accounts under the rule & marked there\\
+13 & Theorem 9 in the notes: the copier must be one for whom the price is right & marked there\\
+14 & the lead found two wrong entries in a table in the notes; the cause was a search that began too high & author reran all tables; changes listed in Section 12 in the notes\\
+15 & near a closing date of the market the average has no later prices and can be pushed & no bonus in the last few times $1/\lambda$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+One counterexample for each condition
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}L{5.0cm}L{9.5cm}@{}}\toprule
+Condition & Without it\\ \midrule
+average, not one date & one date $h=1$, $V=0.05$: a group above $3.0\,T$ gains\\
+speed not too slow & $V=0.1$, $\lambda=0.6$: a group above $0.62\,T$ gains\\
+speed not too fast & $V=0.1$, $\lambda$ above $17.3$: pushing pays for large groups\\
+$2k<V_0$ & $k=0.6$, $V=0.9$: $\eta=0.155$ is above $R/a=0.111$\\
+half the correctors outside & $V=0.01$: a group with more than 58 \% of $T$, if its orders cost it nothing\\
+all accounts under the rule & Theorem~\ref{nv:thm:hidden}\\
+price after the order & a lump bought and sold at once\\
+the market goes on & $V=0.05$, fast speed, the last price takes the remaining weight: a group above $7.4\,T$ gains\\
+noise not foreseen & somebody who knows a coming lump buys ahead of it\\
+$a$ roughly known & true $a=0.005$, payer uses $0.5$: no equilibrium\\
+the price is the best estimate & dealers quote half the estimate: somebody who knows nothing earns $0.1125$ per unit of capacity, above $k$\\
+small correctors & one corrector holds back (\BP{} Section 7, example 11)\\
+$\omega>0$ & resale only: an invention costs nothing\\
+costs borne & idle capacity: Theorem~\ref{nv:thm:double}(ii)\\
+$\langle X,p\rangle\le 0$ & the pay $0.3\,xp$: $V=0.121$ with free orders\\
+rule does not use payouts & then Theorem~\ref{nv:thm:late}(i): no floor without fear of risk\\
+normal news, for the least loss & two levels: up to $1.12$ times the least (\BP{} Proposition 15)\\
+fixed noise, closed purse & \BP{} Section 7, examples 1 and 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+What it opens. The question moves from ``when is the value revealed'' to three things that can be looked at in a real market: which orders can escape a rule, who bears the cost of trading and learning, and what share of a thing's value is paid out while somebody holds it. What would break it: a price setter who recognises pushes (it would probably make pushing pay less, GUESS), correctors with market power, a value of $a$ that changes, and news far from normal.

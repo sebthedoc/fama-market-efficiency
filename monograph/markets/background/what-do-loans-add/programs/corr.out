@@ -1,0 +1,5 @@
+correctors money 1e-09, cap e0 0.10: passes upward 18; last 10 years mean e 0.34, max 0.78; B 0.51; money at the end 2.99e-07
+correctors money 0.05, cap e0 0.10: passes upward 0; last 10 years mean e 0.09, max 0.10; B 0.18; money at the end 0.0769
+correctors money 0.5, cap e0 0.10: passes upward 0; last 10 years mean e 0.07, max 0.08; B 0.14; money at the end 1.07
+correctors money 0.05, cap e0 0.02: passes upward 2; last 10 years mean e 0.01, max 0.02; B 0.07; money at the end 0.259
+correctors money 0.5, cap e0 0.02: passes upward 0; last 10 years mean e 0.02, max 0.02; B 0.07; money at the end 0.5

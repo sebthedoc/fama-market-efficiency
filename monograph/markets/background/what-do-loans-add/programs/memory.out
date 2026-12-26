@@ -1,0 +1,12 @@
+people mean time of forgetting 20 dies above 0.1250
+people mean time of forgetting 5 dies above 0.1875
+people mean time of forgetting 2 dies above 0.4922
+people mean time of forgetting 1 lives even at 1.00
+lenders mean time of forgetting 20 dies above 0.0156
+lenders mean time of forgetting 5 dies above 0.0414
+lenders mean time of forgetting 2 lives even at 0.80
+lenders mean time of forgetting 1 lives even at 0.80
+started, idle was 39 per cent
+lenders, forgetting 3.0 [(0.02, True), (0.05, True), (0.1, True), (0.12, True), (0.15, False), (0.2, False), (0.3, False), (0.5, False), (0.8, False)]
+lenders, forgetting 1.0 [(0.02, True), (0.05, True), (0.1, True), (0.12, True), (0.15, True), (0.2, True), (0.3, True), (0.5, True), (0.8, True)]
+lenders, forgetting 2.0 [(0.02, True), (0.05, True), (0.1, True), (0.12, True), (0.15, True), (0.2, True), (0.3, True), (0.5, True), (0.8, True)]

@@ -2,6 +2,34 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.12, 26 December 2026
+
+Edition v53.12 brings four new background texts (two with Chapter 7, one each with Chapters 11 and 13), a new Section 13.11, and a new section in *When does a wrong price last?*, the background text of Chapter 6.
+
+What speaks against them, and what is not shown:
+
+- All are models with invented figures. No market has been measured. A forecast of ours that rested on a thought like the one on loans has failed.
+- The published studies are mixed on whether holders stay because they do not see the cost. When fees are shown, some investors move and most do not take the cheapest choice. So not seeing the cost is at most a part of the answer.
+- Which expectation wins is proved for bets that are cheap to hold, and under conditions: correctors with ample money who look far ahead, figures that can become very bad and that all see, and no strong upward trend. If the bet is dear to hold, the border is derived and computed, and not proved. Three short changes in that section have been read by nobody but their writer.
+- The rule that pays by an average of later prices fails if somebody can trade outside it, or if all who should know the value agree on an invented story. No rule that sees neither the value nor the payouts can tell such a story from the truth. The part on payouts is computed, and its proofs have been read by nobody else.
+- That bettors must stay long and act quickly to hold down booms that return comes from computed examples, and is not proved.
+- Much was known before. That loans alone can make booms and crashes was known. That an end spreads step by step from figures in which it is certain is the thought of Morris and Shin and of Frankel and Pauzner. Hidden fees that survive competition are known from Gabaix and Laibson (2006), and that returns teach slowly is standard statistics. Most studies were read as working copies or abstracts, as the texts say.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these words yet.
+
+*Why do holders not see what a wrong price costs them?* (19 pages, Chapter 11): those who hold a thing that is too dear get the payout of a cheaper one, and nothing shows them the difference. In an invented example it is 1.33 per cent a year, which returns alone would need about 780 years to show. People who bet against the price push it down only as far as the bet pays. If what is left is too small to be noticed, the holders stay, and the error lasts because it was made smaller. Cheaper betting against prices can then lengthen an error, and showing the cost helps only if enough new buyers read it.
+
+*What do loans add to a wrong price?* (12 pages, Chapter 13; told without formulas in Section 13.11): loans can keep an error alive that would have died without them. With loans above half the price they can do so even where the error could stand still at no height: the price climbs, runs up, breaks and begins again, for as long as the market forgets. Half the price is no rule for lending: it holds for a fixed number of units and nobody who bets against the price, and in one further case. For the others nothing is proved. Correctors whose money lasts and who can trade at every moment end such an error, if the number of units is fixed and their bet begins to pay below the height at which the price runs.
+
+*When does a wrong price last?* (now 34 pages, Chapter 6): the text had left one question open. If a mistake could stay for ever, or could end only because all expect its end, which of the two comes? Let the figures move a little by chance. In the model, if it is cheap to hold a bet against the price, a price that is wrong only because it is wrong does not survive. The mistake then lasts only if, even at the right price, enough people would join to replace those who leave. If the bet is dear to hold, a mistake that lives on its own error can last.
+
+*Can one pay for right prices when nobody ever sees the value?* (15 pages, Chapter 7; in words in Section 12.11.1): shares and houses have no day on which their value is known. In a model one can still pay for right prices, by how a long average of later prices differs from the price that an order got. If every order is under the rule and the correctors all learn the news at the same time, any error below the usual floor can then be an equilibrium, at the least loss for the others. How far such pay can go in practice depends on hidden accounts, on who bears which cost, and on how long things are held.
+
+*How high can a wrong price go, and who stops it?* (8 pages, Chapter 7): in a market where believers buy every unit that is offered, a rise without loans ends only when nobody believes in a higher price or when the believers' own money is used up. People who bet against the price do not always lower it. If their bets are closed before the end and believers spend a given amount of money, the price ends higher than without the bets. If believers want a given number of units it ends the same, and if they chase the price it ends lower.
+
+The page of our results has eleven new entries, 13 to 23, and nothing was taken out.
+
+Chapters 10, 11 and 12 have a few new sentences that lead to the text on holders.
+
 ## v53.11, 26 December 2026, 00:08:35 UTC
 
 Edition v53.11 brings four new background texts and four new sections: 3.5.5 in Chapter 3, 10.8.1 in Chapter 10, and 12.2.1 and 12.11.1 in Chapter 12.

@@ -1,0 +1,70 @@
+\section{What a wrong price costs its holders}\label{h:sec:cost}
+\Idea
+Consider a thing of true value $V$ that pays cash $dV$ each year and grows in value at rate $g = r - d$, where $r$ is the fair return and $d \ge 0$ is the payout yield. Let its market price be $P = (1 + e)V$, with $e > 0$ when it is too dear, and let holders pay an ongoing yearly fee $f$ per dollar of price. There are $U$ units held, and new units may be made at net rate $nU$ a year at true cost $V$ and sold at market price $P$.
+
+\begin{proposition}[Yearly shortfall of holders]\label{h:prop:shortfall}
+Along any differentiable path $(V, P, U)$ with $dV/V = (r - d)\,dt$, the yearly return that all holders together miss below the fair return $rPU$ is
+\begin{equation}\label{h:eq:miss}
+  rPU - \bigl(dVU + U\,\dot P\bigr) \;=\; deVU - UV\,\dot e.
+\end{equation}
+Per dollar of market price, a steady error ($e$ constant) costs each holder
+\begin{equation}\label{h:eq:ell}
+  \ell(e) \;=\; \frac{de}{1 + e} + f,
+\end{equation}
+and per dollar of true value it costs $de + f(1+e)$. Buyers of new units also pay $neVU$ a year above true value to the makers, and the two must not be added: for a steady error with $d > 0$, the extra price $eV$ paid for a new unit equals the present value at rate $r$ of the shortfall $deV$ that unit brings later.
+\end{proposition}
+
+\Proof
+Since $P = (1+e)V$, we have $\dot P = \dot e V + (1+e)(r-d)V$. Substituting into the left-hand side of~\eqref{h:eq:miss} gives
+\[
+  r(1+e)VU - dVU - \dot e VU - (1+e)(r-d)VU = deVU - UV\dot e.
+\]
+Dividing by $PU = (1+e)VU$ at $\dot e = 0$ and adding the fee $f$ yields~\eqref{h:eq:ell}. For the present value check, a new unit bought at $P$ carries future yearly shortfall $deV(t) = deV_0 e^{(r-d)t}$, whose present value at rate $r$ is $\int_0^\infty deV_0 e^{-dt}\,dt = eV_0$. Adding $neVU$ to $deVU$ would count that loss twice. \qed
+
+\emph{Invented case (computed).} At $e = 0.5$, $d = 4$ per cent, $n = 2$ per cent and $r = 8$ per cent, the units existing at the start lose $0.500$ in present value and later units lose $0.500$, matching what was paid above value for them. Adding the two flows would wrongly give $1.5$ instead of $1.0$.
+
+\emph{Three consequences follow at once from the accounting.}
+\begin{itemize}[leftmargin=1.4em]
+\item \emph{No yearly gift of cash is needed while holders keep their units.} At a steady error with $n = 0$, holders receive $dV$ in cash each year; they miss only the difference to $rP$. New units and turnover are different: buyers of new units must bring $n(1+e)VU$ a year in cash, which exceeds all payouts once $n(1+e) > d$, and buyers taking over from leavers must bring cash too.
+\item \emph{A partition by holder is a definition, not a finding.} Every unit has one holder at each date, so every dollar of $deVU$ lands on standing holders, turnover pairs, outside rule-bound inflows, credit guarantors, late entrants, or strategic counterparties, while makers and fee-takers receive payments rather than paying the shortfall. (A pointer for who pays stands beside Chapter~10.)
+\item \emph{The case $d = 0$ only puts the loss off.} If $d = 0$ and $g = r$, then $\ell = 0$ (before fees) while $e$ stays constant, so a steady price $P = 2V$ earns the full return $r$. Yet a thing that never pays anything out has no value set by payouts; its value must rest on a late payout or a last day, and whoever holds it on that day loses the whole $eV$.
+\end{itemize}
+
+\subsection{Why swings cancel for a holder who keeps the units}
+Suppose $dV/V = (r-d)\,dt + \sigma_V\,dW_V$ and $de = \mu_e\,dt + \sigma_e\,dW_e$ with correlation $\rho$. On a day-to-day arithmetic scale, the mean shortfall per dollar of price is $(de - \mu_e - \rho\sigma_V\sigma_e)/(1+e) + f$, so positive correlation lowers the daily arithmetic shortfall (and, when $f = 0$, drives it below zero when $\rho\sigma_V\sigma_e > de - \mu_e$). That arithmetic mean misleads about a lasting error.
+
+\begin{proposition}[Cancellation in compounded wealth]\label{h:prop:ito}
+For an unlevered owner who never sells and puts every payout back into the thing, the yearly shortfall in log-wealth growth is
+\[
+  \frac{de - \mu_e}{1+e} + \frac{\sigma_e^2}{2(1+e)^2} + f.
+\]
+If the error lasts in the sense that $\ln(1+e)$ remains bounded over long horizons, then the time-average of $\mu_e/(1+e) - \sigma_e^2/[2(1+e)^2]$ vanishes, so neither correlation nor expected drift of the error reduces the long-run compounded shortfall. Only the time-average of $de/(1+e)$, plus $f$ and any financing cost minus lending rebate $\theta A$, remains.
+\end{proposition}
+
+\Proof
+By It\^o's lemma, $d\ln P = d\ln V + d\ln(1+e)$, where
+\[
+  d\ln(1+e) = \frac{\mu_e}{1+e}\,dt - \frac{\sigma_e^2}{2(1+e)^2}\,dt + \frac{\sigma_e}{1+e}\,dW_e.
+\]
+The cross-term $\rho\sigma_V\sigma_e/(1+e)$ is absent because $\ln V$ and $\ln(1+e)$ add. Comparing $d\ln P + (dV/P)\,dt$ with the fair log return $d\ln V + d\,dt$ cancels $\sigma_V\,dW_V$ and $-\frac12\sigma_V^2\,dt$, leaving $[de/(1+e) + f]\,dt - d\ln(1+e)$. Integrating from $0$ to $T$ and dividing by $T$, the term $[\ln(1+e(T)) - \ln(1+e(0))]/T$ goes to zero whenever $\ln(1+e)$ stays bounded, leaving the time-average of $de/(1+e) + f$. \qed
+
+In a simulation over $2{,}000$ years with $d = 6$ per cent, $f = 0$, $\rho = 0.5$, $\sigma_V = 25$ per cent and $\ln(1+e)$ pulled back toward $\ln 1.25$ with noise $20$ per cent a year (invented figures), the compounded shortfall was $1.126$ per cent a year and the mean of $de/(1+e)$ was $1.131$ per cent, differing only by the end-point term.
+
+\subsection{How large a staying value is needed, and the too-cheap mirror}
+To hold the dear price voluntarily, the last holder must value staying (or a mandate, service, or mistaken belief) at least at $v_P^* = de/(1+e) + f + \frac{(l-1)^+}{l}z - \theta A$ per dollar of price (with portfolio weight $l$, borrowing spread $z$, and retained share $\theta$ of lending fee $A$ per dollar of price). Per dollar of true value that is $v_V^* = (1+e)v_P^*$. With no fee, no lending and no leverage, $v_P^* = 1.33$ per cent a year at $d = 4$ per cent and $e = 0.5$, and $2.00$ per cent at $e = 1.0$. Alone, this is an identity until $v_P^*$ is measured outside prices.
+
+When a price is too cheap, write $P = (1-u)V$ with $u = -e \in (0,1)$. The mirror identity is $d u V U - U V \dot u$, so holders earn an excess yield $du/(1-u)$ per dollar of price, which grows without bound as $u$ nears $1$ (at $u = 0.8$, it is $(1+u)/(1-u) = 9$ times the magnitude of the dear-side rate at $e = 0.8$). If a fund charges a steady fee $f$ against net asset value with net payout yield $d_{\text{net}}$, the fair discount is $u^* = f/(d_{\text{net}}+f)$ and carries zero excess return. If instead forced selling rises with the discount at rate $h_0 + \kappa u$ while reinvesting payouts buys units at rate $d/(1-u)$, the net growth rate of cheap holders' share $d/(1-u) - h_0 - \kappa u$ is least at
+\[
+  u_{\text{SN}} = 1 - \sqrt{d/\kappa}
+\]
+(when $\kappa > d$); at larger discounts the net growth rate rises with the discount, though it can still be negative.
+
+\subsection{One remark on closing a gap between equal classes}
+Where two equal classes carry a price gap $g$ around $V = 1$, a flow of staying value set equal to the marginal price gap ($dg/4$) grows with $V$ at rate $r - d$ and therefore has present value $g/4$ for every $d > 0$ at an infinite horizon. That figure follows from how the flow was chosen and is not a new discovery; only a fixed-dollar flow shrinks with $d/r$, and only a short sure payment day $T$ cuts the remaining present value to the share $1 - e^{-dT}$. For example (invented figures), take $d = 4$ per cent and $g = 20$ per cent, and let closing the gap bring $0.50$ per cent of value and cost $0.2$ per cent. If the staying value is real, closing destroys $5.00$ per cent when the gap would otherwise last for ever, so it does not pay; it destroys only $0.196$ per cent when a sure payment comes in one year, so it does.
+
+\subsection{The same limit of evidence for three kinds of watcher}
+Writing $P/V = 1 + e = \exp(G)$ and $x_0 = 1 - V/P = e/(1+e)$, the shortfall per dollar of price in~\eqref{h:eq:ell} without fees satisfies
+\[
+  \frac{de}{1+e} \;=\; d(1 - \exp(-G)) \;=\; d x_0 \;<\; d.
+\]
+This is the same quantity found independently for outsiders without priors in Chapter~3 (\emph{What a growing mistake teaches those who watch it}) and for doubting correctors in Chapter~7 (\emph{How far do people trust a price, and what does it do to a wrong one?}). Because it stays below $d$ for every price error $e > 0$ (when $f = 0$), even an absurdly high price gives limited yearly evidence against the claim that payouts will grow faster. The three cases differ only in who watches (holders, outsiders, or trusting correctors), which noise enters (returns $\sigma$, or log payout growth $s$ or $v$), and the test factor ($6.18$ for one false alarm in twenty and four chances in five, $1.645^2 = 2.71$ for an even chance, or the trust weight $T_0$).

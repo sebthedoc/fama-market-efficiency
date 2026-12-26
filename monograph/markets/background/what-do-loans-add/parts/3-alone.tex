@@ -1,0 +1,19 @@
+\section{When the condition decides alone}\label{ld:sec:alone}
+In this section and the next two the number of units is fixed ($V=0$) and nobody bets against the price ($x=0$), so $U=e$. The price clears at every moment. New money moves it along
+\begin{equation}\label{ld:eq:Pi} \Pi(e)=e+\frac{e^2}2-D(e), \end{equation}
+what was paid for the units on the way up less the debt that stands on them. From (\ref{ld:eq:Y}), $d\Pi/dt=f$ with
+\begin{equation}\label{ld:eq:f} f=v\frac{dB}{dt}+a\bigl[vB-M(e)\bigr]. \end{equation}
+One question decides everything that follows: does $\Pi$ rise with $e$? If it does, a higher price always needs more own money. If somewhere it does not, a higher price there pays for itself.
+
+For loans of a share $q$ of the price, $\Pi'(e)=(1-q)-(2q-1)e$ until lenders reach their total. So $\Pi$ rises everywhere if $q\le\frac12$, and also if the total is small enough, $C<q^2(1-q)/(2q-1)^2$. For a fixed sum on each unit, $\Pi'(e)=1-K+e>0$.
+
+\begin{theorem}\label{ld:thm:alone} Let units be fixed and let there be no correctors. Let $a+c\ge d$, $b(0)<a$ and $M'(0)>0$, and let $\Pi$ rise everywhere: loans of at most half the price, or a total $C<q^2(1-q)/(2q-1)^2$, or a fixed sum $K<1$ on each unit. If $G_D(e)<a$ for all $e>0$, belief dies out and the error goes to zero, from every start.\end{theorem}
+\begin{proof} $\Pi$ has a slope above a positive number, so $e$ is a rising Lipschitz function of $\Pi$ (with a corner where lenders reach their total), and $(B,\Pi)$ is a motion in the plane. It is bounded, because $M$ grows faster than anything on the other side of (\ref{ld:eq:f}). A point at rest with $B>0$ has $b(e)(1-B)=a$ and $vB=M(e)$, that is $G_D(e)=a$. There is none, so there is no closed curve either, which would go round one. By the theorem of Poincaré and Bendixson the motion comes to a point at rest with $B=0$. There $M(e)=0$, so $e=0$. This point is stable, as $b(0)<a$ and $M'(0)>0$, so no motion leaves it and returns.\end{proof}
+
+So under these conditions no error lives by boom and break. Three things are to be kept in mind.
+
+The theorem says when errors die. It does not say that an error lasts where the condition holds: the level at which it could stand still may be unsteady, and belief may die on the way. This happens without any loans, for example with $a=1$, $c=2$, $d=0$, $v=2.8125$ and $b(e)=0.5+9/(1+\exp(-(e-0.5)/0.05625))$. The largest value of $G_D$ is $1.02\,a$, the point at rest is $e=0.5$, $B=0.8$, and the error died from all seven starts that were tried (computed).
+
+If $b(0)>a$, the belief lives without any error, and no rule of the lenders ends it.
+
+And a safe way of moving is no safe level. Loans of half the price, or less, can still carry an error that stands still for good (Section~\ref{ld:sec:condition}).

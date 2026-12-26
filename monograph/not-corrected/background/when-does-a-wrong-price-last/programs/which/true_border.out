@@ -1,0 +1,6 @@
+(0.5, 8, 0.2, 0.2) rule (2) -0.460 | front stands still between -0.438 and -0.435 (70 cells in zeta), -0.438 and -0.435 (180) | belief dies at zero error below 0.500
+(0.5, 4, 0.3, 0.1) rule (2) -0.050 | front stands still between -0.045 and -0.043 (70 cells in zeta), -0.045 and -0.043 (180) | belief dies at zero error below 0.500
+(0.5, 6, 0.4, 0.1) rule (2) -0.390 | front stands still between -0.383 and -0.380 (70 cells in zeta), -0.383 and -0.380 (180) | belief dies at zero error below 0.500
+(0.7, 5, 0.15, 0.05) rule (2) -0.067 | front stands still between -0.050 and -0.047 (70 cells in zeta), -0.050 and -0.047 (180) | belief dies at zero error below 0.300
+(0.5, 8, 0.2, 0.05) rule (2) -0.225 | front stands still between -0.138 and -0.135 (70 cells in zeta), -0.138 and -0.135 (180) | belief dies at zero error below 0.500
+(0.5, 4, 0.3, 0.02) rule (2) 0.128 | front stands still between 0.165 and 0.168 (70 cells in zeta), 0.165 and 0.168 (180) | belief dies at zero error below 0.500

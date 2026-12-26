@@ -1,0 +1,192 @@
+SECOND PROGRAM: rerun_hb.py (pure Python stdlib)
+==============================================================================
+SECTION 1: Lagged-memory Hopf thresholds
+==============================================================================
+
+--- (b1) 2D (F, m): lambda=0, lam_hi=0.60 ---
+Equilibrium: F* = e* = 0.314797 (first 0.3148), m* = 0.372520
+J11 = K - h_F = 0.194145 (first 0.1941), F* lambda' = 1.482009 (first 1.4820)
+Exact Hopf / Dulac threshold tau_m* = 5.150786 yr (first 5.1508 yr)
+
+2D Sweep (T=300 yr, dt=0.01 vs dt=0.005, RK4):
+  tau_m     [min, max] dt=0.01   amp_0.01    [min, max] dt=0.005  amp_0.005   diff_amp
+   0.50 [  0.3148,   0.3148]       0.0000 [  0.3148,   0.3148]       0.0000   0.000000
+   1.50 [  0.3148,   0.3148]       0.0000 [  0.3148,   0.3148]       0.0000   0.000000
+   3.00 [  0.3148,   0.3148]       0.0000 [  0.3148,   0.3148]       0.0000   0.000000
+   3.50 [  0.3148,   0.3148]       0.0000 [  0.3148,   0.3148]       0.0000   0.000000
+   4.00 [  0.3148,   0.3148]       0.0001 [  0.3148,   0.3148]       0.0001   0.000000
+   5.00 [  0.3051,   0.3252]       0.0201 [  0.3051,   0.3252]       0.0201   0.000000
+   8.00 [  0.1653,   0.6607]       0.4953 [  0.1653,   0.6607]       0.4953   0.000000
+  12.00 [  0.0416,   0.8340]       0.7924 [  0.0416,   0.8340]       0.7924   0.000000
+
+--- (b2) 3D (F, z, m): w=0.3, k_s=0.12, lam_hi=0.50 ---
+NOTE: Literal e = v*F - lam*(z-1) with lam=0.4 gives e*=0.324073, tr0=-1.5028, det0=+0.3579;
+      e = v*F - (z-1) (i.e. lam=1 on z-1, with k_s/w=0.4) matches the first program, e*=0.3107, tr0=-1.9985, det0=+0.5054!
+Equilibrium: e* = 0.310733 (first 0.3107), F* = 0.435026, z* = 1.124293, m* = 0.294249
+Reduced 2D (tau_m=0): tr = -1.998491 (first -1.9985), det = 0.505356 (first +0.5054)
+Exact 3D Routh-Hurwitz Hopf root tau_m* = 16.005785 yr (first 16.0058 yr)
+
+3D Sweep (T=350 yr, dt=0.01 vs dt=0.005, RK4):
+ tau_m          H      maxRe      [min, max] 0.01  amp_0.01  amp_0.005   diff_amp
+  14.0    0.00202   -0.00472 [ 0.3055,  0.3158]     0.0103     0.0103   0.000000
+  15.5    0.00043   -0.00108 [ 0.2976,  0.3244]     0.0267     0.0267   0.000000
+  16.0    0.00000   -0.00001 [ 0.2939,  0.3287]     0.0347     0.0347   0.000000
+  18.0   -0.00134    0.00367 [ 0.2707,  0.3594]     0.0888     0.0888   0.000000
+  22.0   -0.00296    0.00907 [ 0.2421,  0.4081]     0.1659     0.1659   0.000000
+  30.0   -0.00436    0.01562 [ 0.2252,  0.4460]     0.2207     0.2207   0.000000
+
+==============================================================================
+SECTION 2: Hidden-range fee-cut & leverage backfires
+==============================================================================
+HB equilibria: e1=0.0675 (first 0.0675), e2=0.8468 (first 0.8468), L*=0.013900, e_see=0.3015 (first 0.3015)
+
+No-shorting check (W0=0, B0=0.45) by lam_hi (ref: t_die=10.1, I_e=0.79):
+  lam_hi=0.50: t_die=12.16, max_e=0.4500, I_e=0.9562, T_vP=0.0471
+  lam_hi=0.60: t_die=10.13, max_e=0.4500, I_e=0.7884, T_vP=0.0389
+  lam_hi=0.80: t_die=7.60, max_e=0.4500, I_e=0.5837, T_vP=0.0288
+  lam_hi=1.00: t_die=6.07, max_e=0.4500, I_e=0.4634, T_vP=0.0229
+  lam_hi=1.50: t_die=4.04, max_e=0.4500, I_e=0.3059, T_vP=0.0151
+
+Sensitivity of t_die to die_tol (W0=0, B0=0.45, lam_hi=0.60):
+  die_tol=1e-02: t_die=6.42, I_e=0.7884
+  die_tol=5e-03: t_die=7.54, I_e=0.7884
+  die_tol=1e-03: t_die=10.13, I_e=0.7884
+  die_tol=1e-04: t_die=13.84, I_e=0.7884
+
+--- Fee sweep (L=0.80, om=0, W0=0.40, B0=0.45, lam_hi=0.60, die_tol=1e-3) ---
+      A      e0  died?    t_die   max_e   I_e@200   I_e@500   I_e@1000  T_vP@200
+ 0.0010  0.0169   True    342.5   0.130      4.03      4.80       4.80     0.234
+ 0.0030  0.0526   True    543.6   0.130     10.89     19.47      19.59     0.619
+ 0.0035  0.0619   True    742.2   0.130     12.69     30.51      34.04     0.715
+ 0.0038  0.0676  False      inf   0.130     13.78     34.07      67.87     0.773
+ 0.0100  0.2000  False      inf   0.200     40.00    100.00     200.00     2.000
+ 0.0120  0.2500  False      inf   0.279     51.69    126.69     251.69     2.464
+ 0.0135  0.2903   True     59.4   0.302     15.09     15.09      15.09     0.704
+ 0.0145  0.3187   True     10.1   0.319      0.74      0.74       0.74     0.037
+ 0.0200  0.5000   True     10.1   0.450      0.79      0.79       0.79     0.039
+
+Ratio I_e(A=0.012) / I_e(A=0.020) at 500 yr = 160.69x (first 161.78x / 162x)
+
+Step-size halving check (dt=0.01 vs 0.005, T=200):
+  A=0.0030: I_e(0.01)=10.8927, I_e(0.005)=10.8924, diff=0.00027
+  A=0.0120: I_e(0.01)=51.6945, I_e(0.005)=51.6944, diff=0.00005
+  A=0.0200: I_e(0.01)=0.7884, I_e(0.005)=0.7884, diff=0.00005
+
+Slow-decay check below e1 (die_tol=1e-2 vs 1e-3, T=1000):
+  A=0.0010: tol=1e-2 t_die=219.5 I_e=4.80 | tol=1e-3 t_die=342.5 I_e=4.80 | dt=0.005 t_die=342.5 I_e=4.80
+  A=0.0030: tol=1e-2 t_die=420.6 I_e=19.59 | tol=1e-3 t_die=543.6 I_e=19.59 | dt=0.005 t_die=543.6 I_e=19.59
+  A=0.0035: tol=1e-2 t_die=619.2 I_e=34.04 | tol=1e-3 t_die=742.2 I_e=34.04 | dt=0.005 t_die=742.2 I_e=34.04
+
+--- Leverage sweep (A=0.010, om=0.005, W0=0.40, B0=0.45, T=200 yr) ---
+    L    e_c  died?    t_die   max_e      I_e     T_vP  T_hold_th
+ 0.20  0.700   True     10.1   0.370     0.69    0.035        0.0
+ 0.35  0.486   True     10.1   0.310     0.64    0.033        0.0
+ 0.50  0.400   True     15.7   0.302     2.17    0.105       59.6
+ 0.80  0.325   True     53.5   0.302    10.12    0.499      153.6
+ 1.20  0.283   True    124.8   0.302    24.41    1.213      234.7 (!)
+ 2.00  0.250  False      inf   0.216    40.03    2.001      336.8 (!)
+
+Ratio I_e(L=2.00) / I_e(L=0.35) = 62.30x (first 63x)
+Ratio I_e(L=0.80) / I_e(L=0.35) = 15.76x (first 15.7x)
+Ratio T_vP(L=2.00) / T_vP(L=0.35) = 59.88x (first 61x)
+
+--- Draining money om sweep in HB (A=0.010, L=0.80, W0=0.40, B0=0.45, T=200 yr) ---
+  om=0.000: died=False, t_die=   inf, max_e=0.200, I_e= 40.00, T_vP=2.000
+  om=0.002: died= True, t_die=  85.1, max_e=0.302, I_e= 16.87, T_vP=0.832
+  om=0.005: died= True, t_die=  53.5, max_e=0.302, I_e= 10.12, T_vP=0.499
+  om=0.050: died= True, t_die=  19.6, max_e=0.302, I_e=  2.79, T_vP=0.138
+
+==============================================================================
+SECTION 3: Reporting cadence
+==============================================================================
+  dt_rep  Bonf_z   p_det  lam_det   lam_FA   excess   fix_FA  fix_FA_uc    SPRT  HB_t_die   HB_Ie
+  0.0040    3.54  0.0002   0.0564   0.0513   0.0051   10.000     12.926  0.0259     108.2    8.99
+  0.0833    2.63  0.0060   0.0717   0.0513   0.0204    0.616      0.616  0.0259      83.5    6.42
+  1.0000    1.64  0.1066   0.1127   0.0513   0.0614    0.051      0.051  0.0255      52.7    3.68
+ 10.0000    0.25  0.8449   0.1864   0.0513   0.1351    0.005      0.005  0.0229      32.0    2.10
+ 20.0000    0.00  0.9632   0.1651   0.0513   0.1138    0.003      0.003  0.0206      36.1    2.39
+ 50.0000    0.00  0.9977   0.1212   0.0513   0.0699    0.001      0.001  0.0157      49.1    3.38
+
+Excess detection ratio (10-yr / daily) = 26.40x (first 26x)
+Fixed-z FA ratio daily/annual: uncapped = 252.00x (first 252x), capped@10 = 194.96x (first 192x)
+10-yr window false-alarm chance (alpha_yr=0.05) = 40.13% (first 40%)
+
+==============================================================================
+SECTION 4: Disclosure vulnerability
+==============================================================================
+
+--- (a) Fee-shifting in EQ (d=0.04, f=0.005, sig_shown=0.001, sig_raw=0.15, T=100 yr) ---
+L*_shown(T_H=10 yr) = 0.000786 (first 0.000786)
+
+ s_sh  f_shown    f_hid   T_see_sh  blind10  noDiv_Ie  withDiv_Ie  noDiv_die
+ 0.00   0.0050   0.0000       0.25        N      0.08        0.04       True
+ 0.25   0.0037   0.0013       0.44        N      0.15        0.05       True
+ 0.50   0.0025   0.0025       0.99        N      0.35        0.06       True
+ 0.75   0.0013   0.0037       3.96        N      1.89        0.12       True
+ 0.90   0.0005   0.0045      24.73        Y     33.33        0.28      False
+ 0.95   0.0003   0.0047      98.92        Y     33.33        0.44      False
+ 1.00   0.0000   0.0050        inf        Y     33.33        0.71      False
+
+Pure fee-drag (d=0, f=0.005, s_sh=0.85): f_shown=0.00075 < L*_shown=0.000786, T_see=10.99 yr (blind at 10 yr: True)
+
+--- (b) Two-cohort vs Pooled disclosure & Attention fade in HB (T=150 yr) ---
+
+Alpha_read sweep (delta_att=0, HB, T=150 yr):
+ alpha  Pool_die  Pool_td  Pool_Ie  2C_die    2C_td    2C_Ie  2C_Bend
+  0.10      True     80.5     4.11   False      inf    29.99   0.4478
+  0.20      True     41.5     1.80   False      inf    29.82   0.3822
+  0.30      True     28.1     1.17   False      inf    27.23   0.2749
+  0.50      True     17.1     0.69   False      inf     4.61   0.0012
+  0.70      True     12.3     0.49    True    108.3     2.08   0.0002
+  1.00      True      8.7     0.34    True      8.7     0.34   0.0000
+
+Analytical 2-cohort threshold at e0=0.20: alpha_crit = 1 - h/(b0+beta*e0) = 0.5000
+Exact steady-state 2-cohort threshold (G=b0+beta*e0=0.100): alpha_crit = 0.5417
+
+Attention fatigue sweep (alpha0=0.80, alpha_inf=0.02, HB, T=150 yr):
+ delta  half_life  Pool_die  Pool_Ie  2C_die    2C_Ie
+  0.00        inf      True     0.42    True     1.36
+  0.05       13.9      True     0.48   False     2.13
+  0.15        4.6      True     0.84   False     2.92
+  0.30        2.3      True     2.20   False     3.46
+  0.50        1.4     False     4.89   False     3.86
+  1.00        0.7     False    27.24   False     4.39
+2-cohort ratio I_e(delta=0.05) / I_e(delta=0.0) = 1.57x (first 5.1x)
+
+==============================================================================
+SECTION 5: Exact math & lasting-error Ito cancellation check
+==============================================================================
+
+--- 5.1 v_P* = A invariance and draining v_P*(e_c), v_V*(e_c) ---
+  om=0, A=0.02, d=0.06: e0=0.5000, v_P*=0.020000000000 (err=3.47e-18), v_V*=0.030000
+  om=0, A=0.02, d=0.12: e0=0.2000, v_P*=0.020000000000 (err=0.00e+00), v_V*=0.024000
+  om=0, A=0.02, d=0.25: e0=0.0870, v_P*=0.020000000000 (err=0.00e+00), v_V*=0.021739
+  Unit bill change d=0.06 -> 0.25 (A=0.02): -27.54% (first -28%)
+
+  Draining money (A=0.015, om=0.005, L=0.8, delta=0.00625):
+    d=0.02: e_c=4.2500, v_P*(e_c)=0.016190, formula=0.016190, diff=0.00e+00
+    d=0.06: e_c=0.4722, v_P*(e_c)=0.019245, formula=0.019245, diff=0.00e+00
+    d=0.12: e_c=0.2024, v_P*(e_c)=0.020198, formula=0.020198, diff=3.47e-18
+    d=0.25: e_c=0.0904, v_P*(e_c)=0.020732, formula=0.020732, diff=3.47e-18
+    d=0.50: e_c=0.0438, v_P*(e_c)=0.020988, formula=0.020988, diff=3.47e-18
+
+--- 5.2 Planner PV_D (g=0.20, d=0.04, r=0.08) ---
+  Check discount factor at r-d=0.04:
+    5.00% * (1 - exp(-0.04*1)) = 0.1961% (first 0.196%)
+    5.00% * (1 - 1/1.04)       = 0.1923%
+    Note: exact flow implied by 5.00% at r-d=0.04 is c = 0.05*0.04 = 0.002/yr.
+
+--- 5.3 e < 0 asymmetry & saddle-node ---
+  At u=0.80: (1+u)/(1-u) = 9.00x (first 9x)
+  d=0.04, kappa=0.25: u_SN = 0.6000, f'(u_SN) = -5.55e-17
+  d=0.06, kappa=0.54: u_SN = 0.6667, f'(u_SN) = 2.22e-16
+
+--- 5.4 Lasting-error Ito cancellation check (bounded OU y = log(1+e)) ---
+  T=2000 yr, dt=0.005, rho=0.5, sV=0.25, se=0.2, d=0.06, kappa_ou=1.0:
+    mean(d*e/(1+e))           = 0.01130656
+    -log(W_P/W_V)/T (total)   = 0.01126347
+    -(y_T - y_0)/T (boundary) = -0.00004309
+    gap - mean_shortfall      = -4.31e-05 (exact identity: = boundary term!)
+    identity residual         = 8.38e-16
+
+DONE.

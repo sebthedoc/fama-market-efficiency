@@ -20,12 +20,12 @@
   "sections": "c987195163050966caa8ff2d4d4fcab7feace9b0cbca48bfac817e2e17476ed1"
  },
  "learning": {
-  "edition": "v53.5",
-  "sections": "cca32c3fccd6ffa2aac5e398ecb474d53bce4d752d313f86633ef687799e3cdc"
+  "edition": "v53.12",
+  "sections": "2d558cb8860f0dbb6d7b914101d6b2927da5cc09023ae4208c63645681a79541"
  },
  "markets": {
-  "edition": "v53.5",
-  "sections": "0352b5515e3af935fd3368019b7cf6e9b74a8fe7b52446d2d2324d3d20d23e88"
+  "edition": "v53.12",
+  "sections": "49a4d605c56986c0d1cd1d239afe6b6dd0402d3feb02e2ac57c5bf936f08a64d"
  },
  "not-corrected": {
   "edition": "v53.10",
@@ -44,15 +44,15 @@
   "sections": "d426f093228fd532e175e9035c0bf58fa7b167ea79c0437a7d862fc5258acd64"
  },
  "what-helps": {
-  "edition": "v53.11",
-  "sections": "9350efe241883f687a06b94b51acbaf45a837ab0c8c7038432341030b761bfb9"
+  "edition": "v53.12",
+  "sections": "da4d63923b1894d981f9c8ca5d1889368b2630a2c655ab86fb2eedd7aa0ea402"
  },
  "what-keeps-right": {
   "edition": "v53.8",
   "sections": "1a94dbe13a3664a03d26cc64cf7c60a2dda7161905e4add517a6e9eb027cff27"
  },
  "who-pays": {
-  "edition": "v53.11",
-  "sections": "a046ad454cb70bb8c9b12254a1af283715aed6155336b775772aba962738ed3b"
+  "edition": "v53.12",
+  "sections": "ded39adca3d9f5ff069a138efd52c2c2c35299a05b6d47976236e858c09f13ad"
  }
 }

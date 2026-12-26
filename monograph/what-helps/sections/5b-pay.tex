@@ -7,8 +7,9 @@ How should the money reach the correctors, and what does a given accuracy cost a
 
 \emph{The idea.} One can pay correctors for being right or for being there.
 The share of all gains above is of the one kind, and what follows is its case with a negative share: every gain at the price is raised by some per cent, and every loss by the same per cent.
-To that part we add four things: the least that the payers must lose for a given error, that this rule meets it, by how much other ways miss it, and two rules for a value that is never revealed.
+To that part we add four things: the least that the payers must lose for a given error, that this rule meets it, by how much other ways miss it, and three rules for a value that is never revealed.
 `Pay' in the marks is the background text \emph{The best way to pay those who correct prices}.
+`Never' is another, \emph{Can one pay for right prices when nobody ever sees the value?}
 
 \emph{What a given error costs.} The correctors' receipts, from gains and fees together, must cover their bills, all fees come from the payers as a flat charge that does not change how they trade, and the payment itself tells the public nothing while the market is open.
 If the value is normally distributed and drawn back to a usual level, and each corrector hires capacity for good and not by lot, there is for every error a least sum that the payers must lose in the long run, however the correctors are paid, and it can be reached (Section~7.7 tells why there is such a sum) \ours{Pay, Theorem~1}.
@@ -69,7 +70,8 @@ But a later price can be pushed: a group that knows nothing can buy, move the pr
 With trading costs this pays exactly if the group has more capacity than a certain amount, and then without limit, as long as the others go on as before \ours{Pay, Theorem~11}.
 In the worked cases that amount runs from less than half of the capacity of all correctors together to about 300 times that capacity; it depends on the delay and on the error that is wanted.
 Settling on the value itself is safe from such pushing.
-Whether an average of many later prices would shut this door is open.
+% Join to the chapter's own notes on later prices and averages. The mark has no title since the notes are not public yet.
+An average of many later prices shuts this door under conditions that are named below, where nobody ever sees the value.
 
 \emph{Payers who leave.} If the payers stop trading when they lose more than a certain sum on each unit of their trade, that sum sets a least error again, for every way to pay.
 In the example, if they leave above 150, no rule brings the typical miss below about 6.2 per cent.
@@ -79,13 +81,30 @@ With a fixed bill on top, such as the cost of running the market, and trade that
 \emph{Other news.} For a value that jumps between two levels the least sum is known as well: it can be approached and is not met by any market whose law stays the same in time, near it next to nothing is earned at the price, so that fees must carry the bills, a lot lowers it for the larger errors, and the raise on gains costs at most about 12.4 per cent more, a figure that is computed and not proved \ours{Pay, Theorems~12 and~13, Propositions~14 and~15}.
 
 \emph{What it means.} In this model, and for normal news, whoever wants a more exact price does best to pay for being right, which needs a day on which the value is known, or a later figure that is right on average.
-Where that day never comes, the two rules we have looked at leave a choice between waste and a door for a large group.
+Where that day never comes, a rebate on volume wastes something, a single later price leaves a door for a large group, and an average of later prices needs, above all, every order under the rule and correctors who do not invent the news together.
 The two objections to the share of all gains hold here with the sign turned.
 A corrector who is under the rule can deal with a partner outside it at a price that the two agree on: what the one gains the other loses, the raise comes on top, the price of the market does not move, and the two can collect the raise as often as they like. If the raise is reckoned from the price they agree on, they need not even know the value: far below any likely value will do.
 So every trade must be under the rule.
 And somebody who trades to insure themselves, if they are under it, has their gains and losses raised like everybody else.
 The model leaves that out.
 None of this has been measured.
+
+\emph{When nobody ever sees the value.} For a share or a house there is no day on which the value is known, so the best rule above cannot be used as it stands.
+In a model with a linear market one can still pay for right prices: pay each order by how a long average of later prices differs from the price the order got.
+With normal news that fades at a known speed, with every order under the rule, and with correctors who all learn the news at the same time, every error below $2k$ (and below the error with no correctors) is then an equilibrium, though for very small errors not the only one, at the least loss of the payers \ours{Never, Theorem~1}.
+Somebody who knows nothing gains nothing by pushing the price, however large, as long as all of that trader's accounts are under the rule and whoever sets the price does not react to the push; a group taken from the correctors themselves is covered only if at least half of the correctors' capacity stays outside it and goes on as before, and only for what it gains by moving the price.
+If some learn the news earlier than the rest, this rule cannot bring about the cheapest plan in which both trade: there those who are early must keep more of each unit of the miss than the others, and the rule would leave them less.
+Three things break the rule.
+The first is an account outside it: a trader pushes with the hidden account and collects with the other, and if trades between one's own accounts cost nothing, every safe rule that is linear in the orders leaves the error at $2k$ or above, and so does a rule of any other shape if those who know must not gain by such trades either \ours{Never, Theorem~3}.
+The second lies deeper. If all who should know the value agree on an invented story and trade on it as they would on the truth, their orders, the prices and the pay look exactly as in an honest market, and no rule that sees neither the value nor the payouts can tell the difference \ours{Never, Theorem~4}.
+Compared with honest traders they lose only what the thing itself would have paid them while they held it: dividends or rent, not the price at resale.
+If their orders cost them nothing, no such rule brings the error safely below $2k$ divided by the square of the share of the value that comes in as payouts during the holding time; with a yield of 4 per cent a year that is 9.2 times $2k$ for ten years of holding, 3.3 times for twenty and 1.6 times for forty.
+If they bear all their costs, some part of the value comes in as payouts and the honest market earns no profit, this cheat loses money and alone sets no floor. If gains come from resale only, any cost they save breaks every such rule that covers the bills of honest traders.
+The third is the cost of learning: pay of this kind can buy trading, but to keep inventing from paying, what it costs to find the value out must be covered by the part of the trading gains that comes from payouts \ours{Never, Theorem~5}.
+So for things whose value is never shown, how far pay can lower the error depends on hidden accounts, on who bears which cost, and on how long things are held.
+That traders with short horizons can agree on information that has nothing to do with the value is known \known{\citealp[Proposition~3]{frootscharfsteinstein1992}}, and so is joint faking of reports that are checked only against each other \known{\citealp[Proposition~8.8 and Corollary~8.9]{kongschoenebeck2019}}; settling on an average of prices to make pushing harder is an old idea \known{\citealp[Section~4.2]{hillionsuominen2004}}.
+The pay rule with its statement on pushing, and the floor with the share of payouts, were not found in what we opened.
+These proofs were written, attacked and read by AI models of one maker; no human has checked them, and the price setter in them never suspects a push.
 
 \subsubsection*{What is not shown}
 \begin{itemize}\setlength{\itemsep}{0pt}

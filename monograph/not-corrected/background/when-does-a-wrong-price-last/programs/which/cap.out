@@ -1,0 +1,4 @@
+b0=0.5 beta=4 k/y=0.45: stake at rest 0.115, X_att 0.125 | X=0.095 below the stake at rest ; X=0.115 below the stake at rest ; X=0.135 ENDS (29) ; X=0.155 ENDS (17)
+b0=0.5 beta=4 k/y=0.3: stake at rest 0.112, X_att 0.112 | X=0.082 below the stake at rest ; X=0.102 below the stake at rest ; X=0.122 ENDS (14) ; X=0.142 ENDS (10)
+b0=0.5 beta=8 k/y=0.4: stake at rest 0.330, X_att 0.355 | X=0.325 below the stake at rest ; X=0.345 lasts at 0.400 (1) ; X=0.365 ENDS (28) ; X=0.385 ENDS (17)
+b0=0.7 beta=5 k/y=0.2: stake at rest 0.212, X_att 0.212 | X=0.182 below the stake at rest ; X=0.202 below the stake at rest ; X=0.222 ENDS (12) ; X=0.242 ENDS (8)
