@@ -1,1 +1,1 @@
-Edition v53.19: Six more open problems solved, checked by Lean: how many messages a hired agent needs, when players settle, what an auction of places brings in, the order of trades, fees on automatic exchanges, and the cost of learning
+Edition v53.20: Six more open problems solved, checked by Lean: a list of offers that is not the best, bets that need not be tried, how long people do the same, the worth of informed managers, learning from the crowd, and games that go in circles

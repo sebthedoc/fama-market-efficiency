@@ -373,5 +373,98 @@
   ],
   "edition": "v53.19",
   "part": false
+ },
+ {
+  "name": "curry-asymmetric-2good-amm-menu",
+  "title": "A market maker in two goods should also sell one good alone",
+  "question": "Is the conjectured list of offers the best for a market maker in two goods?",
+  "source": "Curry, Fan and Parkes",
+  "place": "arXiv 2402.09129, version 1, 2024, page 16, Section 5.3 and Table 3; WINE 2025",
+  "answer": "No: adding one more offer to the list, a single unit of one good at a fixed price, earns the market maker strictly more.",
+  "theorems": [
+   "CurryFanParkes.table3_improved",
+   "CurryFanParkes.not_optimal",
+   "CurryFanParkes.table3_exists"
+  ],
+  "edition": "v53.20",
+  "part": false
+ },
+ {
+  "name": "kelly-undominated-lottery",
+  "title": "A bet that another one beats is never the best to add",
+  "question": "Building a set of bets one by one, may one skip every bet that another one beats?",
+  "source": "Tepelyan and Lam",
+  "place": "arXiv 2604.24723, version 2, 2026, page 6, footnote 4",
+  "answer": "Yes: a bet that another free bet beats in average gain and in gain for its risk is never the best one to add next.",
+  "theorems": [
+   "KellyUndominated.kelly_undominated_lottery_conjecture",
+   "KellyUndominated.kelly_undominated_any_wealth",
+   "KellyUndominated.G_snoc_lt_of_dominated",
+   "KellyUndominated.G_snoc_lt_of_strict_dominated"
+  ],
+  "edition": "v53.20",
+  "part": false
+ },
+ {
+  "name": "huang-action-volatility-bound",
+  "title": "Crowds turn more often than the known bound says",
+  "question": "How long does a crowd keep doing the same before it turns?",
+  "source": "Huang",
+  "place": "arXiv 2208.14570, version 3, 2026, page 16, Section 7",
+  "answer": "No: the bound for how long people go on doing the same can always be made smaller, as the simulations of the author suggest.",
+  "theorems": [
+   "HuangVolatility.start_belief_bounds",
+   "HuangVolatility.cascade_duration_le_Kfloor",
+   "HuangVolatility.learnTail_le_pi1_pow",
+   "HuangVolatility.runDur_le_A2",
+   "HuangVolatility.huang_M_not_tight_unconditional",
+   "HuangVolatility.huang_M_not_tight_uniform",
+   "HuangVolatility.huang_gap_lb",
+   "HuangVolatility.huang_simulation_point_gap"
+  ],
+  "edition": "v53.20",
+  "part": false
+ },
+ {
+  "name": "malamud-petrov-substitutes",
+  "title": "The more managers know, the less it pays to know",
+  "question": "Is good information always worth less when more fund managers have it?",
+  "source": "Malamud and Petrov",
+  "place": "EPFL and Swiss Finance Institute, working paper of 5 February 2014, page 13",
+  "answer": "Yes, always: the more fund managers are well informed, the less it is worth to become one of them.",
+  "theorems": [
+   "MalamudPetrov.A_neg",
+   "MalamudPetrov.A_printed_eq",
+   "MalamudPetrov.densities_integrate_to_one",
+   "MalamudPetrov.gain_eq"
+  ],
+  "edition": "v53.20",
+  "part": false
+ },
+ {
+  "name": "abmf-degroot-prob-matching",
+  "title": "A second naive way of learning that always finds the truth",
+  "question": "Is there only one naive way of learning from a crowd that always finds the truth?",
+  "source": "Arieli, Babichenko and Mueller-Frank",
+  "place": "arXiv 2101.02897, version 1, 2021, page 20; version of February 2024, page 15",
+  "answer": "No: people who trust the crowd more and then act less firmly also find the truth, and they behave differently.",
+  "theorems": [
+   "conjecture_fails"
+  ],
+  "edition": "v53.20",
+  "part": false
+ },
+ {
+  "name": "golden-brc-length-bound",
+  "title": "Three actions on one side allow circles of any length",
+  "question": "Do long rounds of better and better replies need many actions on both sides?",
+  "source": "Golden",
+  "place": "arXiv 2607.23360, version 1, 2026, page 22, Remark 4.3",
+  "answer": "No: three actions for one player are enough for rounds of any length, if the other player has enough actions.",
+  "theorems": [
+   "SupermodularCycle.conjecture_false"
+  ],
+  "edition": "v53.20",
+  "part": false
  }
 ]

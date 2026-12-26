@@ -2,6 +2,25 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.20, 26 December 2026
+
+Edition v53.20 settles six more questions that other researchers left open in print: on the best list of offers for a market maker, on bets that need not be tried, on how long people go on doing the same, on the worth of informed fund managers, on learning from the crowd, and on games that go in circles. Lean has checked the statement of each answer.
+
+- *A list of offers* (Curry, Fan and Parkes, 2024, page 16 of arXiv 2402.09129v1). Their list of seven offers for a market maker in two goods is not the best: an eighth offer, one unit of one good at a fixed price, earns strictly more. Which list is the best stays open.
+- *Bets that need not be tried* (Tepelyan and Lam, 2026, page 6 of arXiv 2604.24723v2). The conjecture is right: a bet that another one beats both in average gain and in gain for its risk is never the best one to add next.
+- *How long people do the same* (Huang, 2026, page 16 of arXiv 2208.14570v3). The known bound for the average time between two changes of what people do can always be made smaller, as the simulations of the author suggest. The new bound is not the least one either.
+- *Informed fund managers* (Malamud and Petrov, 2014, page 13 of the working paper). The number that they found negative in all their computations always is: the more managers are well informed, the less it is worth to become one of them. This is for one contract that is the same for all.
+- *Learning from the crowd* (Arieli, Babichenko and Mueller-Frank, 2021 and 2024). As printed in both versions, the conjecture is false: people who trust the crowd more and then act less firmly also find the truth, and they behave differently from the known rule.
+- *Games that go in circles* (Golden, 2026, page 22 of arXiv 2607.23360v1). The conjecture is false: three actions for one player are enough for circles of any length, if the other player has enough actions.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.19, 26 December 2026, 03:26:01 UTC
 
 Edition v53.19 settles six more questions that other researchers left open in print: on how many messages a hired agent needs, on when players settle, on what an auction of places brings in, on the order of trades, on fees at automatic exchanges, and on the cost of learning. Lean has checked the statement of each answer.

@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 26 problems were open. We have solved them, one of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 32 problems were open. We have solved them, one of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -29,8 +29,14 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [22. How long until players who learn from each other agree for good?](#problem-22-how-long-it-takes-until-players-agree-for-good) | D'Andrea, Gensbittel and Renault, 2026 | Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start. | whole | [Main.lean](proofs/open-problems-solved/ew-coordination-time/Main.lean) |
 | [23. How much of the winners' value does an auction take in when everybody pays their own bid?](#problem-23-how-much-of-the-winners-value-a-pay-your-bid-auction-takes-in) | Gafni and Yaish, 2024 | Yes: with fewer places than bidders, the auction takes on average at least the share (n - B)/n of what the places are worth to the winners. | whole | [Main.lean](proofs/open-problems-solved/gafni-yaish-pabga/Main.lean) |
 | [24. Can a rule for the order of trades protect two users?](#problem-24-no-fixed-order-of-trades-protects-two-users) | Ferreira and Parkes, 2023 | No, not without chance: whatever fixed rule orders the trades, whoever builds the block can gain without risk from two users. | whole | [Main_allM.lean](proofs/open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/Main_allM.lean) |
+| [25. Is the conjectured list of offers the best for a market maker in two goods?](#problem-25-a-market-maker-in-two-goods-should-also-sell-one-good-alone) | Curry, Fan and Parkes, 2024 | No: adding one more offer to the list, a single unit of one good at a fixed price, earns the market maker strictly more. | whole | [Main.lean](proofs/open-problems-solved/curry-asymmetric-2good-amm-menu/Main.lean) |
 | [27. Once the price has moved far enough, do lenders to an automatic exchange always lose?](#problem-27-lenders-to-an-automatic-exchange-can-lose-and-gain-again-further-out) | Bichuch and Feinstein, 2025 | No: as the price moves further away, the loss of those who lend to the exchange can turn into a gain a second time. | whole | [Main.lean](proofs/open-problems-solved/bichuch-feinstein-divergence-fees/Main.lean) |
 | [28. Is there a second measure of the cost of learning that meets two natural demands?](#problem-28-two-demands-leave-only-one-measure-of-the-cost-of-learning) | Bloedel and Zhong, 2025 | No, there is no other: two natural demands on what it costs to learn leave only one measure of cost, up to its unit. | whole | [Main.lean](proofs/open-problems-solved/bloedel-zhong-mlr/Main.lean) |
+| [29. Building a set of bets one by one, may one skip every bet that another one beats?](#problem-29-a-bet-that-another-one-beats-is-never-the-best-to-add) | Tepelyan and Lam, 2026 | Yes: a bet that another free bet beats in average gain and in gain for its risk is never the best one to add next. | whole | [Main.lean](proofs/open-problems-solved/kelly-undominated-lottery/Main.lean) |
+| [30. How long does a crowd keep doing the same before it turns?](#problem-30-crowds-turn-more-often-than-the-known-bound-says) | Huang, 2026 | No: the bound for how long people go on doing the same can always be made smaller, as the simulations of the author suggest. | whole | [Main.lean](proofs/open-problems-solved/huang-action-volatility-bound/Main.lean) |
+| [31. Is good information always worth less when more fund managers have it?](#problem-31-the-more-managers-know-the-less-it-pays-to-know) | Malamud and Petrov, 2014 | Yes, always: the more fund managers are well informed, the less it is worth to become one of them. | whole | [Main.lean](proofs/open-problems-solved/malamud-petrov-substitutes/Main.lean) |
+| [32. Is there only one naive way of learning from a crowd that always finds the truth?](#problem-32-a-second-naive-way-of-learning-that-always-finds-the-truth) | Arieli, Babichenko and Mueller-Frank, 2021 | No: people who trust the crowd more and then act less firmly also find the truth, and they behave differently. | whole | [Main.lean](proofs/open-problems-solved/abmf-degroot-prob-matching/Main.lean) |
+| [33. Do long rounds of better and better replies need many actions on both sides?](#problem-33-three-actions-on-one-side-allow-circles-of-any-length) | Golden, 2026 | No: three actions for one player are enough for rounds of any length, if the other player has enough actions. | whole | [Main.lean](proofs/open-problems-solved/golden-brc-length-bound/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 
 Each problem below opens when you press its heading.
@@ -836,6 +842,34 @@ So for every rule that names an order from the pool and the list of trades, with
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 25: A market maker in two goods should also sell one good alone
+
+*Who asked.* Michael J. Curry, Zhou Fan and David C. Parkes, Optimal Automated Market Makers: Differentiable Economics and Strong Duality, [arXiv 2402.09129](https://arxiv.org/abs/2402.09129), version 1 of 14 February 2024, page 16, Section 5.3:
+
+"The resulting mechanisms display an interesting range of behavior and we conjecture they are optimal."
+
+For one of the cases they work out the offers by formulas, in Table 3. This is the list that we treat. The version published at WINE 2025 still calls it conjectured and shows that it earns at least $96.28$ percent of the most that is possible.
+
+*The answer.* The list of Table 3 is not the best. With one more offer, one unit of the first good for $4/5$, it earns strictly more and keeps all conditions of the paper.
+
+*What it means for prices and markets.* A market maker in two goods need not name one price for each. It can offer pairs, swaps and single goods, each at its own price, and each new offer draws some traders away from the others. The authors let a computer learn such lists and then guessed the exact form of one. In it the market maker buys single goods, but sells them only as a pair or in a swap. The theorem says that it should also sell a single good. The new offer costs something, because some traders who took a dearer deal now take this one. It gains more from traders who took nothing before.
+
+*An example with invented figures.* This is the case of the paper. A trader holds each good to be worth something from $0$ to $1$, with even chances. The market maker holds each to be worth $1/3$. By Table 3 it sells the pair for about $1.231$ and gives one good for the other against about $0.437$. A trader who holds the goods to be worth $0.82$ and $0.41$ finds nothing here and leaves. With the new offer they buy the first good for $0.80$, and the market maker gains $0.80-0.33=0.47$. A trader with $0.90$ and $0.40$ used to buy the pair, which brought $0.56$, and now takes the single good, which brings $0.47$. Over all traders the profit rises from $0.30334$ to $0.30346$ on average.
+
+*The exact theorem.* A trader has values $(x,y)$, uniform on $[0,1]^2$. A trade $(a_1,a_2,t)$ gives them $a_1$ and $a_2$ units of the two goods, each from $-1$ to $1$, for the payment $t$. The trader gains $a_1x+a_2y-t$ and the market maker $t-(a_1+a_2)/3$. A mechanism names a trade for every pair of values. It must be such that nobody gains by naming false values, that nobody loses, and that a trader with values $(1/3,1/3)$ gains nothing.
+
+The list of Table 3 has these trades: none; selling one unit of either good for $1/9$; selling one of each for $(2+\sqrt{2})/9$; one good against the other, either way, with a payment of $p\approx 0.4374$; and buying one of each for $g\approx 1.2313$, where $p$ and $g$ stand for the formulas of the paper. Take any mechanism that gives each trader a best trade from this list, with ties settled in any measurable way. Then there is a mechanism that meets all the conditions and has a strictly higher mean profit.
+
+*What it does not say.* It does not say which list is the best. By our computation, a list with both goods for sale alone at $7/9$ earns $0.30378$; that it is the best is not shown. The other mechanisms that the authors conjecture to be optimal are not touched.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/curry-asymmetric-2good-amm-menu/Main.lean), and the theorem to read is `CurryFanParkes.not_optimal`; `table3_improved` has the better mechanism. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/curry-asymmetric-2good-amm-menu/Main.lean`. Lean uses the formulas of Table 3. In arXiv version 1 the decimals beside them are different ($0.3143$ and $1.2413$). By our computation, which is not in Lean, a list with those decimals earns less still. The figures of the example were computed apart from Lean.
+
+*Known before.* The model, the conditions and the list are the work of the authors. They found their list by asking that gains and losses balance in each region of values. That this alone does not make a list the best is known from Daskalakis, Deckelbaum and Tzamos (*Econometrica*, 2017), whom they cite; we did not open that article.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read arXiv version 1, the published text on a page of one author's university, a survey of 2025 by two of the authors and others, and works that cite the paper, and searched the web by title, authors and topic. We found no earlier solution. Not opened: the publisher's own copy and Bichler and Parkes (2025). OpenAlex and Google Scholar did not give their lists.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/curry-asymmetric-2good-amm-menu/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 27: Lenders to an automatic exchange can lose, and gain again further out
 
 *Who asked.* Maxim Bichuch and Zachary Feinstein, Axioms for Automated Market Makers: A Mathematical Framework in FinTech and Decentralized Finance, [arXiv 2210.01227](https://arxiv.org/abs/2210.01227), version 4 of 1 February 2025, page 30, Remark 20:
@@ -898,6 +932,160 @@ If $C$ is finite for every $\pi$ instead, the same holds for all tests of somebo
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the later work of both authors, at the 25 works that Semantic Scholar lists as citing it (by title, and ten papers in full text), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the copy of the paper on SSRN and the page of one author, which asks for a sign-in. OpenAlex and Google Scholar were not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bloedel-zhong-mlr/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 29: A bet that another one beats is never the best to add
+
+*Who asked.* Ruslan Tepelyan and Daniel Lam, Efficient Multivariate Kelly Optimization Reveals Sigmoidal Scaling Laws, [arXiv 2604.24723](https://arxiv.org/abs/2604.24723), version 2 of 29 April 2026, page 6, footnote 4:
+
+"We conjecture that at each step we only need to consider a lottery for possible inclusion if it is undominated in the sense that there is no other remaining lottery with both a higher Sharpe ratio and a higher expected return."
+
+*The answer.* The conjecture is right at every step. It is enough that the other bet is at least as good on both counts and better on one.
+
+*What it means for prices and markets.* Somebody who wants their money to grow as fast as possible in the long run chooses stakes by the mean of the logarithm of wealth. With many independent bets on offer it is common to add one bet at a time and to set all stakes anew after each. To find the best next bet one would have to try every one that is left. The theorem says that many need no trial. If another bet has the higher average gain and also the higher Sharpe ratio, that is, average gain divided by its spread, the beaten bet can be left aside. This holds whatever is held already. With wealth that is already spread over other bets one might have thought that a poor bet could fit in better than a good one. Among independent bets of this kind it cannot.
+
+*An example with invented figures.* A bettor already holds one bet that doubles the stake or loses it, with a chance of $60$ percent to win. Two others are free. The first pays two for one with a chance of one half: the average gain is $0.50$ for each unit staked, and the Sharpe ratio $0.33$. The second pays one and a half for one with a chance of two thirds: $0.67$ and $0.57$. So the second beats the first. With all stakes set anew, the logarithm of wealth grows by $0.077$ a round with the first and by $0.160$ with the second.
+
+*The exact theorem.* A bet pays $b\gt 0$ for each unit staked with probability $p$ and loses the stake otherwise, and $p(1+b)\gt 1$, so that its average gain $\mu=p(1+b)-1$ is positive. Its Sharpe ratio is $\mu/\sigma$ with $\sigma^2=p(1-p)(1+b)^2$. All bets are independent. Stakes are zero or more and sum to less than the whole wealth, and the rest is kept. For a finite set $S$ of bets let $G(S)$ be the greatest mean of the logarithm of wealth after one round.
+
+Let $L_1$ and $L_2$ be two bets outside $S$, where $L_2$ has at least the average gain and at least the Sharpe ratio of $L_1$, and more of one of them. Then $G(S\cup L_1)\lt G(S\cup L_2)$. The set $S$ may be empty.
+
+*What it does not say.* Adding one bet at a time need not lead to the best set of a given size, and nothing is said about that. Bets that depend on each other, or that have more than two outcomes, are outside the theorem.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/kelly-undominated-lottery/Main.lean). The theorem in the words of the conjecture is `G_snoc_lt_of_strict_dominated`, and the one with equality in one of the two is `G_snoc_lt_of_dominated`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/kelly-undominated-lottery/Main.lean`. The figures of the example were computed apart from Lean.
+
+*Known before.* The answer can be drawn from an older theory, although we did not find that anybody had done so. If two such bets have the same average gain, the one with the higher Sharpe ratio is less spread out, and everybody who shuns risk prefers it (second order stochastic dominance: Hadar and Russell, 1969; Rothschild and Stiglitz, 1970). If they have the same Sharpe ratio, a smaller stake on the better one gives the same mean and spread, and dominance of the third order (Whitmore, 1970) decides. The proof here does not use that theory.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions of the paper, at other papers of the authors on arXiv, at Zenodo, and at the web by title, authors and topic. We found no earlier proof of the conjecture. Not opened: the articles of 1969 and 1970. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/kelly-undominated-lottery/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 30: Crowds turn more often than the known bound says
+
+*Who asked.* Wanying Huang, Action Volatility in a Changing World, [arXiv 2208.14570](https://arxiv.org/abs/2208.14570), version 3 of 3 November 2026, page 16, Section 7:
+
+"Another open question concerns the tightness of the bound in Proposition 2. In particular, one could ask whether this upper bound $M(\alpha, \varepsilon)$ is tight, and if so, whether for a large finite time $N$, the number of action changes is well approximated by $N / M(\alpha, \varepsilon)$. Our simulation results suggest that this is not the case."
+
+*The answer.* The bound is not tight, for any values of the two parameters. We give a smaller one that holds in every case. The second question is asked only "if so", so it falls away.
+
+By "tight" we mean that $M(\alpha,\varepsilon)$ is the least bound that holds for the average time after every change, whatever people believe at that moment.
+
+*What it means for prices and markets.* People often do what those before them did, and rightly so, since the others knew something too. If the truth changes now and then, this makes them slow: they follow the crowd after the crowd has gone wrong. The author showed that they still change what they do more often than the truth itself changes, and gave a bound for the average time between two changes. The theorem says that the time is shorter still. There are two reasons. Right after a change nobody can be very sure, so the new direction is itself soon upset. And the stretch in which people pay no heed to what they see themselves lasts a whole number of rounds, which cuts it short.
+
+*An example with invented figures.* These are the figures that the author uses in a simulation. In every round the truth changes with a chance of $5$ percent, so once in $20$ rounds on average. A single observation is right in nine cases of ten. By the bound of the author, people go on doing the same for at most $14.1$ rounds on average. Our bound says $9.8$. In the author's simulation there were about $14{,}200$ changes in $100{,}000$ rounds, one in every $7$ rounds.
+
+*The exact theorem.* The state is one of two, and changes with probability $\varepsilon$ in every round. In each round one person sees what all before them did and a signal that is right with probability $\alpha$, does what is more likely to fit the state, and leaves. Let $1/2\lt\alpha\lt 1$ and $0\lt\varepsilon\lt\alpha(1-\alpha)$, as in the paper. Put $\bar{\pi}=1-2\alpha(1-\alpha)$, and let $K$ be the whole part of $\log\bar{\pi}/\log(1-2\varepsilon)$. Then after every change of what people do, whatever they believe just then, the average number of rounds to the next change is at most
+
+$$
+M'(\alpha,\varepsilon)=\frac{1+\bar{\pi}K-(K+1)\varepsilon(2\alpha-1)^2}{1-\bar{\pi}}\lt M(\alpha,\varepsilon).
+$$
+
+*What it does not say.* $M'$ is not the least bound either, and we do not give the true average. If "tight" were to mean that the bound is right in the limit of very rare changes of the state, the theorem says nothing: there $M'$ and $M$ come together.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/huang-action-volatility-bound/Main.lean), and the theorem to read is `huang_M_not_tight_unconditional`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/huang-action-volatility-bound/Main.lean`. In Lean the people's common belief moves by the rule of the paper's Section 5.1, and the average time is the sum of the chances that a stretch still lasts. That these are the right belief and the right average for the model with its hidden state is on paper. The figures of the example were computed apart from Lean; the number of changes is the author's.
+
+*Known before.* The model, the bound and the simulation are the work of the author. Both reasons named above can be seen in the author's own proof, in which finer quantities are replaced by coarser ones. We keep the finer ones.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions on arXiv, at the page of the author, at Zenodo, and at the web by title, author and topic. We found no earlier solution. Semantic Scholar and OpenAlex gave no answers on that day, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/huang-action-volatility-bound/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 31: The more managers know, the less it pays to know
+
+*Who asked.* Semyon Malamud and Evgeny Petrov, Portfolio Delegation and Market Efficiency, working paper of EPFL and the Swiss Finance Institute, 5 February 2014, page 13, after equation (20):
+
+"Our extensive numerical tests indicate that $A \lt 0$. However, we do not know whether the inequality $A \lt 0$ always holds."
+
+Here $A$ says how the gain from better information changes with the share of managers who have it: if the share is $m$, the gain is $mA+B$.
+
+*The answer.* $A\lt 0$ holds for all values that the paper allows. The integrals in equation (20) are printed with their limits exchanged; the statement is about the integrals with the limits put right.
+
+*What it means for prices and markets.* Investors give their money to managers and pay them by results, often with a bonus for good years. Such a contract could change what information is worth to a manager. If it became worth more the more others have it, there could be two kinds of market: one where all study and prices are close to the truth, and one where nobody does. The theorem rules this out for one common contract. When more managers know more, prices move closer to the truth, and there is less left to gain. So the share of well informed managers is fixed by what information costs, and there is only one such share (Theorem 2.2 of the authors, which had $A\lt 0$ as a condition).
+
+*An example with invented figures.* An asset is worth $1$ or $-1$. A manager's signal has an error of spread $2$, and with costly study of spread $1$. The contract pays a share of the profit and a bonus above a mark. In suitable units the gain from study is $0.131$ to a manager if nobody else studies, and $0.056$ if all others do. The difference is $A$, about $-0.075$. If study costs $0.09$, about $55$ percent of the managers study: then the gain is just the cost. (In the letters below: $\theta=1$, $d\kappa=1$, $2a/d=1$, $(c-1)/\kappa=1/2$, $\sigma_U=2$, $\sigma_I=1$.)
+
+*The exact theorem.* The asset pays $\theta$ or $-\theta$ with equal chance. A manager who earns the return $R$ is paid $b+aR+d\max(R-c,0)$, with $a,d\gt 0$ and $c\gt 1$, and can take positions up to a limit $\kappa\ge (c-1)/\theta$. Signals have normal errors, with spread $\sigma_I$ for informed and $\sigma_U\gt\sigma_I$ for other managers. Other orders are spread evenly over an interval. Prices are formed as in equations (5), (13) and (15) of the paper, and $A$ is defined by (20) with integrals from $-\theta$ to $\theta$. Then $A\lt 0$.
+
+*The limits of the integrals.* The paper prints them from $\theta$ to $-\theta$. Read in that way, the prices would have negative probabilities, and $B$ would be negative, while the paper says that it is positive. Lean checks both sides of this: with the limits put right the probabilities sum to one and the gain is $mA+B$, and the expression as printed is equal to $-A$.
+
+*What it does not say.* It treats one contract that is the same for all, as in the question. The later sections of the paper, with contracts that differ between investors, are not covered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/malamud-petrov-substitutes/Main.lean), and the theorem to read is `MalamudPetrov.A_neg`. The limits are treated in `MalamudPetrov.gain_eq`, `MalamudPetrov.densities_integrate_to_one` and `MalamudPetrov.A_printed_eq`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/malamud-petrov-substitutes/Main.lean`. Equations (13) to (15) are taken from the paper as definitions. The figures of the example were computed apart from Lean.
+
+*Known before.* The model, the equations and the theorem that needs $A\lt 0$ are the work of the authors. They prove $A\lt 0$ for small $\sigma_I$ or small $\theta$ (Proposition 3.3).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the copy of the paper at EPFL, and looked at six works that are listed as citing it, at arXiv, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the page of the paper on SSRN, which refused us, so a later version there cannot be ruled out. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/malamud-petrov-substitutes/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 32: A second naive way of learning that always finds the truth
+
+*Who asked.* Itai Arieli, Yakov Babichenko and Manuel Mueller-Frank, Sequential Naive Learning. In [arXiv 2101.02897](https://arxiv.org/abs/2101.02897), version 1 of 8 January 2021, page 20:
+
+"Based on the corollary, one may conjecture that observational equivalence with DeGroot prior formation paired with probability matching is a necessary condition for adequate learning within the class of size-invariant prior formation functions."
+
+In the version of 16 February 2024 (SSRN 3753401), page 15:
+
+"We conjecture that observational equivalence with proportional social belief formation paired with probability matching is a necessary condition for universal asymptotic learning within the class of size-invariant social belief formation functions."
+
+A page of one of the authors lists a version of April 2026 under another title and without a file. We have not read it.
+
+*The answer.* The conjecture, as printed in January 2021 and in February 2024, is false. We give another rule that always leads to the truth and behaves differently.
+
+*What it means for prices and markets.* People choose between two products, or two sides of a trade, one after another. Each sees how many chose either, and something of their own. The known rule is this: take the share of those who chose the first as the chance that it is the better one, correct it by what you saw yourself, and choose the first with just that chance. The authors showed that people who all do this come to choose the better one nearly always, whatever kind of thing they get to see. The conjecture was that nothing else does it. The theorem gives people with two faults: they believe the crowd too much, and they act on what they believe too timidly. The two make up for each other as far as the crowd is concerned, and leave only half the weight for what each saw. That is slower, but it is enough.
+
+*An example with invented figures.* Of a hundred people before you, $60$ chose the first product. What you see yourself speaks four to one for it. By the known rule the odds are $60:40$ times $4$, that is $6$ to $1$, and you choose the first with a chance of $86$ percent. By the new rule you square the odds of the crowd, which gives $2.25$, times $4$ makes $9$ to $1$, and you act on the square root, $3$ to $1$, so with $75$ percent. If what you see speaks four to one against the first, the known rule gives $27$ percent and the new one $43$. With only a crowd to go by, both give $60$.
+
+*The exact theorem.* There are two states and two actions. At the start each action has been taken at least once. Each person sees the share $x$ of action $1$ so far and an own signal. They form the prior belief $g(x)$ in state $1$, change it by their signal with the rule of Bayes to $y$, and take action $1$ with probability $\sigma(y)$. The known rule has $g(x)=x$ and $\sigma(y)=y$. Ours is
+
+$$
+g(x)=\frac{x^2}{x^2+(1-x)^2},\qquad \sigma(y)=\frac{\sqrt{y}}{\sqrt{y}+\sqrt{1-y}}.
+$$
+
+Both functions are continuous and strictly increasing. For every kind of signal that says anything at all about the state, for every start and for every chance of the two states, the probability that a person takes the action that fits the state goes to $1$. And there are a signal and a share for which the known rule takes action $1$ with probability $17/25$ and ours with probability $3/5$, so the two do not behave alike.
+
+*What it does not say.* The theorem of the authors, that among rules with $g(x)=x$ only $\sigma(y)=y$ always works, stands: our $g$ is another one. Which pairs $g,\sigma$ work in general is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/abmf-degroot-prob-matching/Main.lean), and the theorem to read is `conjecture_fails`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/abmf-degroot-prob-matching/Main.lean`. In Lean a signal is given by the belief that it leads to when both states are equally likely. That every pair of different laws of signals can be written so is a standard step on paper. The figures of the example were computed apart from Lean.
+
+*Known before.* The model, the known rule with its theorem and the conjecture are the work of the authors.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of January 2021 and February 2024, at the pages of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the version of April 2026, which has no file, and the proceedings of EC 2021. Of a related working paper of 2026 by S. Müller only the abstract was read. OpenAlex and Semantic Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/abmf-degroot-prob-matching/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 33: Three actions on one side allow circles of any length
+
+*Who asked.* Dana Golden, Low-Rank Payoffs and Limit Uniqueness in Global Games, [arXiv 2607.23360](https://arxiv.org/abs/2607.23360), version 1 of 25 July 2026, page 22, Remark 4.3:
+
+"This pattern suggests the conjecture that a supermodular BRC in which each player makes $T$ moves requires $\min(N_1 , N_2 ) \ge T$. We leave the conjecture open."
+
+A BRC, a better response cycle, is a round of moves in which the players take turns, each move is a gain for the one who makes it, and the end is where it began. $N_1$ and $N_2$ are the numbers of actions.
+
+*The answer.* The conjecture is false. With three actions for one player and $2r+1$ for the other there are such rounds with $2r+1$ moves on each side, for every $r$.
+
+*What it means for prices and markets.* In a bank run or an attack on a currency, each wants to do more when others do more. One would expect such players to settle: both high or both low. They can still go round in circles if each only looks for something better than now and not for the best. Where this can happen, some methods for telling which outcome a crowd will reach do not apply. Computations for small games suggested that a player with few actions keeps the circles short. The theorem says that this is not so: it is enough that one side can choose finely.
+
+*An example with invented figures.* The first player has three actions and the second five. These are the payoffs of the first, one row for each own action and one column for each action of the second: $(0,0,0,0,0)$, $(-1,1,3,5,7)$, $(-11,-8,-5,-2,8)$. Those of the second, in the same order: $(10,5,15,0,-3)$, $(10,6,17,25,23)$, $(10,7,19,28,27)$. Each gains more from a step up the higher the other stands. Now let them move in turn, starting with the first player:
+
+$$
+(1,2)\to(2,2)\to(2,1)\to(1,1)\to(1,3)\to(2,3)\to(2,5)\to(3,5)\to(3,4)\to(1,4)\to(1,2).
+$$
+
+Every move is a gain for the one who makes it: $1,4,1,5,3,6,1,1,2,5$. Each has moved five times, although the first has only three actions, and no pair of actions comes twice.
+
+*The exact theorem.* Two players have $N_1$ and $N_2$ actions in a row, at least two each. The game is strictly supermodular if for both players the gain from a step up in the own action rises strictly with every step up of the other. For every whole number $r\ge 1$ there is such a game with $N_1=3$ and $N_2=2r+1$ that has a better response cycle with $2r+1$ moves of each player and no pair of actions twice. For $r\ge 2$ this is against the conjecture.
+
+The definition in the paper allows that a cycle is walked twice, which alone would break the printed sentence. The theorem does not rest on that.
+
+*What it does not say.* The computations that the author reports for games up to $4\times 4$ stand; the size $3\times 5$ is not among them. Whether the larger of the two numbers of actions is a bound for $T$ is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/golden-brc-length-bound/Main.lean), and the theorems to read are `SupermodularCycle.long_cycles` and `SupermodularCycle.conjecture_false`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/golden-brc-length-bound/Main.lean`. The figures of the example were computed apart from Lean.
+
+*Known before.* The author shows that there is no such round of four moves in all, and gives one with three moves on each side for three actions each. Better response cycles and what they rule out go back to Monderer and Shapley (1996).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at Zenodo, and at the web by title, author and topic. We found no earlier solution. Semantic Scholar gave no answer on that day, and OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/golden-brc-length-bound/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Solved in part
 
