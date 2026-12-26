@@ -1,1 +1,1 @@
-Edition v53.41: Three more open problems solved and one in part, checked by Lean: how much traders let prices move, risk measures that depend on the law only, the risk of an absolute value, and auctions with two bidders
+Edition v53.43: Ten more open problems solved and one in part, checked by Lean, plus per-problem subpages and the neutral Disagreements page

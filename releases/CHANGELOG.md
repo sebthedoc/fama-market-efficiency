@@ -2,6 +2,28 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.42, 26 December 2026
+
+Edition v53.42 settles three more questions that other researchers left open in print. It also gives a fuller answer to one that is already in the collection. Lean has checked the statement of each answer.
+
+- *An honest trader against an insider* (Elizalde and Escudero, SIAM Journal on Financial Mathematics, 2022; page 10 of arXiv 2106.10033v2). There is no best horizon: if the two are compared after a fixed share of the horizon, the chance that the honest trader is ahead is the same for every length of the horizon, and it is always below one half. The best horizon seen in the paper belongs to its lower bound. The formula for the difference in wealth is taken from the paper.
+- *How many collateral rates are traded* (Geanakoplos, The Leverage Cycle, 2009, page 22 of Cowles Foundation Discussion Paper 1715). The conjecture says that robustly much fewer collateral rates are traded than there are states or types of agents. If "much less" means at most a fixed share below one, it does not hold in general: for every number S of states from two up, an open set of economies has an equilibrium in which S - 1 different rates are traded. Other equilibria of these economies are not excluded.
+- *A flat fee for private trades* (Nakamura, 2026, page 6 of arXiv 2605.19742v4). We give all equilibria for every fee. The fee that just pays for the privacy never keeps an informed trader away. A larger fee does, first in part and then completely. Noise traders pay the fee and always trade, as in the paper.
+
+Fuller answer:
+
+- *Gold and bubbles* (problem 166: Tirole, Econometrica, 1985, page 1511). Lean now also checks an economy with the same swing of the interest rate in which condition (7) of the article holds at every wage. Until now it was shown only from a certain wage on. That the curvature of the whole utility is bounded is shown on paper and not in Lean.
+
+Problem 56 (Gerhold and Gülüm), which Zhiyuan Liu answered before us, now also gives credit for a related theorem in the first version of Liu's paper. Problem 173 (Čertík) now names a paper by Henry Chan Jung on a part of another question of the same list.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.41, 26 December 2026
 
 Edition v53.41 settles three more questions that other researchers left open in print, and a part of a fourth. Lean has checked the statement of each answer.

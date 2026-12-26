@@ -1,6 +1,6 @@
 # A reserve requirement under which the interest rate swings for ever
 
-The conjecture is on page 1511 of Jean Tirole, Asset Bubbles and Overlapping Generations, Econometrica 53(6), 1985. It says that Propositions 4 to 6, proved there for Cobb-Douglas utility, hold for more general utilities. The Lean file is [Main.lean](Main.lean). This text gives the same proof in words.
+The conjecture is on page 1511 of Jean Tirole, Asset Bubbles and Overlapping Generations, Econometrica 53(6), 1985. It says that Propositions 4 to 6, proved there for Cobb-Douglas utility, hold for more general utilities. The Lean files are [AllWages.lean](AllWages.lean) and [Main.lean](Main.lean). Steps 1 to 3 treat the simpler utility of Main.lean. It meets every assumption of the article, except that its condition (7) is shown only for wages from $54$ on. Step 4 changes the utility where the equilibrium never goes, so that (7) holds at every wage. That is the economy of AllWages.lean.
 
 ## The economy
 
@@ -71,10 +71,43 @@ the slope of $2z^3$. At $z=1.3$ the two sides are about $8.7$ and $10.1$, and th
 
 *Curvature.* $cV'(c)$ never rises and $c^{192}V'(c)$ never falls, so $-\frac{cV''(c)}{V'(c)}$ lies between $1$ and $192$ wherever $V''$ exists.
 
-## Remarks (on paper or by computation only)
+## Step 4: another utility, with (7) at every wage
 
-$V''$ jumps at $\frac{415}{4}$ and $110$. The swing uses only the values and slopes of $V$ at these two points, so the joins can be smoothed around them.
+*The utility.* Put
 
-There are utilities that are not a sum of two parts, have the same swing, and meet condition (7) at every wage. One of them was checked by a program for $320$ wages between $0.001$ and $100000$.
+$$
+q(x)=\min\left(\frac{55x}{3},\max\left(\frac{11869}{115}+\frac{11x}{115},\frac{110x}{71}\right)\right).
+$$
+
+This is the consumption when old that goes with $x$ when the return is $11$: on each of the three pieces $\frac{115}{x}=11V'(q(x))$. The function $q$ is continuous, consists of three straight pieces and rises strictly from $0$ to infinity. Let
+
+$$
+H(x)=\int_1^x\frac{11}{q(t)}dt,\qquad L(x,c)=H(x)+\log c,\qquad J(x)=L(x,q(x)).
+$$
+
+$J$ rises strictly and takes every real value once. Let $F$ be the function with $F(J(x))=115\log x+V(q(x))$. The new utility is
+
+- $115\log x+V(c)$ for $c\le q(x)$,
+- $F(L(x,c))$ for $c\ge q(x)$.
+
+*It is strictly concave and rises in both amounts.* Write $T(c)=cV'(c)$, which is positive and never rises. Along the curve the slope of $115\log x+V(q(x))$ in $x$ is
+
+$$
+\frac{115}{x}+V'(q)q'=T(q)\left(\frac{11}{q}+\frac{q'}{q}\right)=T(q)J'(x).
+$$
+
+So $F'(J(x))=T(q(x))$. It is positive and never rises, so $F$ is increasing and concave. $L$ is strictly concave, because $\frac{11}{q}$ falls. Hence both formulas are strictly concave. On the curve they have the same value and the same slopes, $\frac{115}{x}$ and $V'(q(x))$. Now go along any straight segment. It meets the curve in finitely many points or runs along a piece of it. The slope along the segment is continuous and falls strictly on every part. So the utility is strictly concave on the segment.
+
+*Savings.* The best savings are now $s(w,\min(R,11))$, with the $s$ of Step 1. For $R\le11$ the condition $\frac{115}{x}=RV'(Rs)$ gives $V'(Rs)\ge V'(q(x))$, so $Rs\le q(x)$ and the first formula applies. For $R\gt11$ the savings $s$ are those for the return $11$, so $11s=q(x)$ and $Rs\gt q(x)$. There the second formula gives the ratio of the two slopes $\frac{11c}{q(x)}$, which is $R$ at $c=Rs$. This is the condition for a best choice, and by strict concavity there is no other. Both goods stay normal.
+
+*Condition (7) at every wage.* For $z^2\le2.7$ the return $1+\frac{27}{z^2}$ is at least $11$, so savings do not depend on $k=z^3$. For larger $z$ the estimate of Step 3 holds, since $z\gt1.3$, and it did not use the wage. So $s-2k$ falls strictly in $k$ for every $w\gt0$.
+
+*What stays the same.* The returns in the swing are $11$ and $\frac{83}{27}$, so savings are the same there, and Step 2 holds as it stands. In the steady state without gold the return is $9.1$. The products $z^3\min(R,11)$ rise in $z$ as before, so there is still only one steady state of each kind. The one with a binding requirement still lies between $z=1$ and $z=2$, where $R\le7.2$. $\blacksquare$
+
+*Curvature.* The ratio of the slopes is $\frac{115}{xV'(c)}$ below the curve and $\frac{11c}{q(x)}$ above it. A rise of $x$ by one percent lowers it by one percent below the curve and by between about $\frac{1}{192}$ and one percent above it. A rise of $c$ by one percent raises it by between $1$ and $192$ percent below the curve and by one percent above it. So the curvature is bounded above and away from zero. This is not in Lean for the new utility.
+
+## Remarks (on paper only)
+
+$V''$ jumps at $\frac{415}{4}$ and $110$. The swing uses only the values and slopes of $V$ at these two points, so the joins can be smoothed around them. The second derivatives of the utility of Step 4 also jump on the curve $c=q(x)$.
 
 If savings never fall with the return, nothing is refuted here.

@@ -2680,10 +2680,12 @@
    "Tirole.V1_continuousOn",
    "Tirole.firms",
    "Tirole.portfolio",
-   "Tirole.goods_market_example"
+   "Tirole.goods_market_example",
+   "Tirole.AllWages.conjecture_fails"
   ],
   "edition": "v53.40",
-  "part": false
+  "part": false,
+  "main": "AllWages.lean"
  },
  {
   "name": "acciaio-fontana-kardaras-2016-diffuse-na1-converse",
@@ -2889,5 +2891,184 @@
   "edition": "v53.41",
   "part": true,
   "main": "TwoAgents.lean"
+ },
+ {
+  "name": "elizalde-escudero-optimal-horizon",
+  "title": "An honest trader's chance against an insider is the same for every horizon",
+  "question": "Is there a best length of time for an honest trader to beat an insider?",
+  "source": "Elizalde and Escudero",
+  "place": "SIAM Journal on Financial Mathematics 13(2), 2022, SC39 to SC52, Section 5, page 10 of arXiv:2106.10033v2",
+  "answer": "No, every horizon does equally well. If the two traders are compared after a fixed share of the horizon, the chance that the honest one is ahead is the same for every length of the horizon. It is always below one half. The best horizon seen in the paper belongs to its lower bound and not to the chance itself.",
+  "theorems": [
+   "HonestInsider.win_eq",
+   "HonestInsider.no_optimal_horizon",
+   "HonestInsider.no_optimal_time",
+   "HonestInsider.no_optimal_horizon_fixed_time",
+   "HonestInsider.win_lt_half",
+   "HonestInsider.answer",
+   "HonestInsider.ex_answer"
+  ],
+  "edition": "v53.42",
+  "part": false
+ },
+ {
+  "name": "geanakoplos-2010-collateral-rates-bound",
+  "title": "Almost as many collateral rates can be traded as there are possible outcomes",
+  "question": "Are only a few kinds of collateral loan traded, however many outcomes there are?",
+  "source": "Geanakoplos",
+  "place": "The Leverage Cycle, Cowles Foundation Discussion Paper 1715, July 2009, page 22 (published in NBER Macroeconomics Annual 2009)",
+  "answer": "Not in general, if \"much less\" means at most a fixed share below one of the number of states or of agent types. For every number S of states from two up there is an open set of economies with S states and S types that have an equilibrium in which S - 1 different collateral rates are traded. Other equilibria of these economies are not excluded.",
+  "theorems": [
+   "GeanakoplosCollateralRates.example_equilibrium",
+   "GeanakoplosCollateralRates.example_lender_unique_loan",
+   "GeanakoplosCollateralRates.main_theorem"
+  ],
+  "edition": "v53.42",
+  "part": false
+ },
+ {
+  "name": "nakamura-2026-gm-full-fee-equilibrium",
+  "title": "A fee that just pays for privacy does not drive informed traders away",
+  "question": "Does a fee that pays for hiding trade directions drive informed traders away?",
+  "source": "Nakamura",
+  "place": "arXiv:2605.19742v4, 31 May 2026, Section 6, Remark 3, page 6",
+  "answer": "We give all equilibria for every fee. The flat fee that just pays for the privacy never keeps an informed trader away. A larger fee does, first in part, and from half the difference between the two possible values on completely. Noise traders pay the fee and always trade, as in the paper.",
+  "theorems": [
+   "NakamuraGMFeeEq.fee_eq_unique_full",
+   "NakamuraGMFeeEq.fee_eq_unique_mixed",
+   "NakamuraGMFeeEq.fee_eq_unique_shutdown",
+   "NakamuraGMFeeEq.fee_eq_eta_half",
+   "NakamuraGMFeeEq.breakeven_fee_no_distortion",
+   "NakamuraGMFeeEq.breakeven_fee_unique",
+   "NakamuraGMFeeEq.non_vacuity_three_regimes",
+   "NakamuraGMFeeEq.reader_symmetric",
+   "NakamuraGMFeeEq.reader_gain_eq"
+  ],
+  "edition": "v53.42",
+  "part": false
+ },
+ {
+  "name": "bayraktar-yu-2018-erratum-sclms-nlabp",
+  "title": "NUPBR and NLABP in the robust sense do not imply a consistent local martingale system",
+  "question": "Do NUPBR and NLABP in the robust sense imply the existence of a strictly consistent local martingale system under transaction costs? (Bayraktar and Yu, 2018 / 2025 erratum)",
+  "source": "Bayraktar and Yu",
+  "place": "Erratum to \"On the market viability under proportional transaction costs\", arXiv:1312.3917v7, 15 September 2025 (Mathematical Finance 28(3), 2018, Theorem 2.8)",
+  "answer": "No. The implication (1) implies (2) of Theorem 2.8 does not hold as stated: there is a one-stock market with a deterministic step price (1, 2, 4) and constant proportional transaction cost 1/2 that satisfies both NUPBR and NLABP in the robust sense (even without a position bound), yet has no CLMS and hence no SCLMS.",
+  "theorems": [
+   "bayraktar_yu_erratum_counterexample",
+   "open_arbitrage_at_T"
+  ],
+  "edition": "v53.43",
+  "part": false,
+  "main": "Main.lean"
+ },
+ {
+  "name": "challe-chretien-2018-kyle-global-game-uniqueness",
+  "title": "Imperfect competition in trading widens the uniqueness region in a global game",
+  "question": "Does imperfect competition in a financial market widen the uniqueness region in a global game with price learning?",
+  "source": "Challe and Chrétien",
+  "place": "European Economic Review 102, 2018, Section 5, page 91 (read in hal-03440891v1)",
+  "answer": "Yes. For both market orders and demand schedules, every N >= 2 strategic traders, and every finite private signal precision, a symmetric linear equilibrium exists, and wherever perfect competition gives a unique equilibrium in the coordination stage, so does the imperfectly competitive market.",
+  "theorems": [
+   "challe_chretien_kyle_global_game"
+  ],
+  "edition": "v53.43",
+  "part": false,
+  "main": "Main.lean"
+ },
+ {
+  "name": "lauermann-wolinsky-2022-poisson-participation",
+  "title": "Poisson state-dependent participation in a common-value auction",
+  "question": "Do the common-value auction characterization results extend to Poisson state-dependent participation with mu_h / mu_l replacing n_h / n_l?",
+  "source": "Lauermann and Wolinsky",
+  "place": "Theoretical Economics 17(2), May 2022, 841 to 881, Section 5.2, page 856 (DOI: 10.3982/TE3733)",
+  "answer": "Yes. When state-dependent bidder participation is Poisson distributed with means mu_h and mu_l tending to infinity with ratio mu_h / mu_l -> r in [0, infinity], the characterization results of Theorem 1 (items 1, 2a, and 3) and Corollary 1 extend verbatim with mu_h / mu_l replacing n_h / n_l.",
+  "theorems": [
+   "LW.item1",
+   "LW.item2a",
+   "LW.item3",
+   "LW.conjecture",
+   "LW.exampleSeq"
+  ],
+  "edition": "v53.43",
+  "part": false,
+  "main": "Final.lean"
+ },
+ {
+  "name": "regular-networks-coordination",
+  "title": "Coordination on a network: equal numbers of links are not always best",
+  "question": "If the number of links is fixed, do people coordinate best when everybody has equally many links?",
+  "source": "Wang, Akyol and Vasconcelos",
+  "place": "arXiv:2604.07751v1, Remark 5, page 11 (9 April 2026)",
+  "answer": "No. With 9 agents and 18 links there is a network with unequal numbers of links that beats every regular one, for a certain task and a certain level of rationality.",
+  "theorems": [
+   "RegularNetworksCoordination.irregular_beats_all_4regular",
+   "RegularNetworksCoordination.not_regular_always_optimal"
+  ],
+  "edition": "v53.43",
+  "part": false,
+  "main": "Main.lean"
+ },
+ {
+  "name": "sancetta-2018-hawkes-covariates-stationarity",
+  "title": "Stationarity condition for a covariate-modulated Hawkes process",
+  "question": "Is the condition a_0 > E[exp(g_0(X(t)))] sufficient for a covariate-modulated Hawkes process to stay stationary?",
+  "source": "Sancetta",
+  "place": "Econometric Theory 34(3), 2018, 598 to 627; arXiv:1702.05315v1, Section 5.3.1, page 28, eq. (18)",
+  "answer": "Yes. The condition a_0 > E[exp(g_0(X(t)))] is sufficient for stationarity of the covariate-modulated Hawkes process (18) in Section 5.3.1 (and also for an exogenous calendar-time covariate, proved on paper). In Section 5.3.1 the exact threshold is governed by the harmonic mean: stationary when a_0 * E[exp(-g_0(X_0))] > 1 and transient when a_0 * E[exp(-g_0(X_0))] < 1.",
+  "theorems": [
+   "Sancetta2018.suspFlowPos_measurePreserving",
+   "Sancetta2018.eq18_series_ae",
+   "Sancetta2018.eq18_intensity_time_change",
+   "Sancetta2018.infinitePi_shift_ergodic",
+   "Sancetta2018.section531_supercritical",
+   "Sancetta2018.section531_subcritical",
+   "Sancetta2018.section531_nonvacuous"
+  ],
+  "edition": "v53.43",
+  "part": false,
+  "main": "Main.lean"
+ },
+ {
+  "name": "tsuzuki-forward-value-infinity-finite",
+  "title": "The forward price at infinity can be infinite in a bubble",
+  "question": "Under a strict-local-martingale bubble, is the forward price at infinity always finite?",
+  "source": "Tsuzuki; Champagnat and Villemonais",
+  "place": "arXiv:2401.05549v4, Section 1, page 3 (22 April 2025); Advances in Applied Probability 50, 2018, pages 178 to 203 (arXiv:1506.02385v3, Remark 1, page 8)",
+  "answer": "No. There is a positive, locally Lipschitz volatility for which the discounted price is a strict local martingale, yet the expected price E_y[Y_T] tends to infinity as the starting price y tends to infinity, for every date T > 0.",
+  "theorems": [
+   "ForwardValue.forward_value_infinite"
+  ],
+  "edition": "v53.43",
+  "part": false,
+  "main": "Main.lean"
+ },
+ {
+  "name": "virag-2010-competing-auctions-asymmetric-reserves",
+  "title": "Competing auctions can have an asymmetric pure-strategy equilibrium in reserve prices",
+  "question": "Does a competing-auctions market never have an asymmetric pure-strategy equilibrium in reserve prices?",
+  "source": "Virág",
+  "place": "Theoretical Economics 5(2), 2010, Section 3, page 253, footnote 11",
+  "answer": "No. With two sellers, two buyers, zero seller cost and a continuous strictly positive density on [0, 1], there exists an asymmetric pure-strategy Nash equilibrium in reserve prices with 0 < r_1 < r_2 < 1.",
+  "theorems": [
+   "Virag2010Counterexample.asym_psne_exists"
+  ],
+  "edition": "v53.43",
+  "part": false,
+  "main": "Main.lean"
+ },
+ {
+  "name": "ye-dark-pools-high-precision",
+  "title": "Dark-pool participation and adverse selection in the high-precision limit",
+  "question": "When information becomes very precise, do dark-pool participation and adverse selection decrease with precision?",
+  "source": "Ye",
+  "place": "arXiv:1612.08486v1, Remark 1, page 28 (27 December 2016)",
+  "answer": "Part only. For the model of arXiv:1612.08486v1 with deterministic liquidity demands Z+ = Z- = 5, uniform delay cost G(d) = d/2 on [0, 2], fundamental scale 1, informed mass 1, and total liquidity mean 10, there is a unique equilibrium for all sufficiently small signal noise, and both dark-pool adverse selection and net informed dark-pool participation strictly increase with information precision as noise tends to zero.",
+  "theorems": [
+   "YeDarkPoolsFull.ye_dark_pools_high_precision_monotone"
+  ],
+  "edition": "v53.43",
+  "part": true,
+  "main": "Full.lean"
  }
 ]

@@ -30,6 +30,25 @@
 
   <main>
 <h1>Changes</h1>
+<h2>v53.42, 26 December 2026</h2>
+<p>Edition v53.42 settles three more questions that other researchers left open in print. It also gives a fuller answer to one that is already in the collection. Lean has checked the statement of each answer.</p>
+<ul>
+<li><em>An honest trader against an insider</em> (Elizalde and Escudero, SIAM Journal on Financial Mathematics, 2022; page 10 of arXiv 2106.10033v2). There is no best horizon: if the two are compared after a fixed share of the horizon, the chance that the honest trader is ahead is the same for every length of the horizon, and it is always below one half. The best horizon seen in the paper belongs to its lower bound. The formula for the difference in wealth is taken from the paper.</li>
+<li><em>How many collateral rates are traded</em> (Geanakoplos, The Leverage Cycle, 2009, page 22 of Cowles Foundation Discussion Paper 1715). The conjecture says that robustly much fewer collateral rates are traded than there are states or types of agents. If "much less" means at most a fixed share below one, it does not hold in general: for every number S of states from two up, an open set of economies has an equilibrium in which S - 1 different rates are traded. Other equilibria of these economies are not excluded.</li>
+<li><em>A flat fee for private trades</em> (Nakamura, 2026, page 6 of arXiv 2605.19742v4). We give all equilibria for every fee. The fee that just pays for the privacy never keeps an informed trader away. A larger fee does, first in part and then completely. Noise traders pay the fee and always trade, as in the paper.</li>
+</ul>
+<p>Fuller answer:</p>
+<ul>
+<li><em>Gold and bubbles</em> (problem 166: Tirole, Econometrica, 1985, page 1511). Lean now also checks an economy with the same swing of the interest rate in which condition (7) of the article holds at every wage. Until now it was shown only from a certain wage on. That the curvature of the whole utility is bounded is shown on paper and not in Lean.</li>
+</ul>
+<p>Problem 56 (Gerhold and Gülüm), which Zhiyuan Liu answered before us, now also gives credit for a related theorem in the first version of Liu's paper. Problem 173 (Čertík) now names a paper by Henry Chan Jung on a part of another question of the same list.</p>
+<p>What is not shown, and what could not be seen:</p>
+<ul>
+<li>The page <em>Open problems solved</em> says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.</li>
+<li>Our searches found no earlier answer to any of the questions. If you know one, please tell us.</li>
+<li>The proofs were found, written and read by AI systems. No human referee has seen them.</li>
+</ul>
+<p>Each problem has its folder in <code>proofs/open-problems-solved/</code>, with the proof in words, the Lean file and how to run it.</p>
 <h2>v53.41, 26 December 2026</h2>
 <p>Edition v53.41 settles three more questions that other researchers left open in print, and a part of a fourth. Lean has checked the statement of each answer.</p>
 <p>Correction: <em>How large trading costs must be for calm trading</em> (problem 93: Cordoni and Lillo; page 30 of arXiv 2004.03546, version 4) had been answered before us, by Zhouding Liu on 5 November 2026 (<a href="https://doi.org/10.5281/zenodo.23974653">10.5281/zenodo.23974653</a>, Corollary 9.1). Our search had missed this paper. The page now names Zhouding Liu first and says that we came to the answer later and have not checked the proof there. The problem keeps its number, but we no longer count it among the problems that we have solved.</p>
@@ -1407,7 +1426,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.41, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.42, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

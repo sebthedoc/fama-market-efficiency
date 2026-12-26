@@ -18,7 +18,7 @@ Minhyeok Lee ([arXiv 2607.27649](https://arxiv.org/abs/2607.27649), version 1 of
 
 *The exact theorem.* Prices are given for calls at several dates, with a stock bid and ask and a bank account. Models are all processes with a reference price, a bid and an ask that are at most $\varepsilon$ apart, and trading is self-financing. For every $\varepsilon\gt 0$ there are prices with all strikes above $\varepsilon$ that satisfy (5.4), (5.5) and (5.6), fail (5.7), and allow an arbitrage in all models at once. So they do not allow weak arbitrage.
 
-*What it does not say.* If one also asks that no arbitrage works in all models at once, weak arbitrage does follow. This is on paper, from the authors' own proof of Theorem 5.3 (iv), and not in Lean. The case $\varepsilon=0$ and a full set of conditions for several dates are not treated.
+*What it does not say.* If one also asks that no arbitrage works in all models at once, weak arbitrage does follow. This is on paper, from the authors' own proof of Theorem 5.3 (iv), and not in Lean. For models with finitely many states it follows already from Theorem 7.5 in the first version of the paper by Liu, of 11 December 2026 ([10.5281/zenodo.25034769](https://doi.org/10.5281/zenodo.25034769)). That version does not treat the conjecture itself. The case $\varepsilon=0$ and a full set of conditions for several dates are not treated.
 
 *A remark on a sign.* Formula (5.2) of the paper prints $+2\varepsilon$ where the contract (5.1) gives $-2\varepsilon$; Lee found this. Our answer uses the contract. With the sign as printed the clause fails too, by a second example in the Lean file, whose prices are explained by a constant stock price.
 
