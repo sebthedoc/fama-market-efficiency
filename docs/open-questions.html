@@ -4,8 +4,159 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open questions | The Price of Being Right</title>
-  <meta name="description" content="What is still open about wrong prices, and what the project is working on now.">
+  <meta name="description" content="Master AI-ready list of open problems, partial proofs, Lean walls, and empirical tasks in The Price of Being Right.">
   <link rel="stylesheet" href="style.css">
+  <style>
+.oq-meta {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 0.1rem 0 1.25rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+}
+.oq-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  margin: 1.25rem 0;
+}
+@media (max-width: 720px) {
+  .oq-stats { grid-template-columns: repeat(2, 1fr); }
+}
+.oq-stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 0.9rem;
+}
+.oq-stat strong {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--accent);
+}
+.oq-stat span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+.oq-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.1rem;
+  margin: 0.9rem 0 1.2rem;
+  font-size: 0.93rem;
+}
+.oq-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 1.25rem 0 0.75rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.oq-filter input[type="search"] {
+  flex: 1 1 240px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.94rem;
+}
+.oq-btn {
+  padding: 0.4rem 0.72rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oq-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+.oq-count {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-left: auto;
+}
+.oq-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.95rem 1.1rem;
+  margin: 0.75rem 0;
+}
+.oq-card h3 {
+  margin: 0.25rem 0 0.45rem;
+  font-size: 1.06rem;
+}
+.oq-card p {
+  margin: 0 0 0.4rem;
+  font-size: 0.94rem;
+}
+.oq-card p:last-child {
+  margin-bottom: 0;
+}
+.oq-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  font-size: 0.8rem;
+}
+.oq-id {
+  font-family: "SFMono-Regular", Menlo, Consolas, monospace;
+  font-weight: 700;
+  color: var(--muted);
+}
+.oq-chap {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.oq-src {
+  color: var(--muted);
+}
+.oq-badge {
+  display: inline-block;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.oq-open { background: var(--accent-soft); color: var(--accent); }
+.oq-part { background: var(--ok-bg); color: var(--ok-ink); }
+.oq-wall { background: var(--bad-bg); color: var(--bad-ink); }
+.oq-hold { background: var(--warn-bg); color: #8a5a00; }
+.oq-task { background: var(--accent-soft); color: var(--muted); }
+.oq-hidden { display: none !important; }
+.oq-protocol {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0 2rem;
+}
+.oq-protocol ol {
+  margin: 0.4rem 0 0;
+  padding-left: 1.35rem;
+}
+.oq-protocol li {
+  margin-bottom: 0.45rem;
+}
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -32,83 +183,1253 @@
   </header>
 
   <main>
-<h1>Open questions, and where this is going</h1>
-<p class="lead">This is a living project. Its field is the wrong price: how it is born, how large it can become, how long it
-lasts, what ends it, and who pays. A standing swarm of AI agents, directed by the author, works to widen what is
-understood in this field, one question after another.</p>
-<p>There is no final edition. Each answer usually opens new questions, and the field itself is meant to grow: from errors that nobody can
-see to errors that everybody can see, and from single prices to whole markets. This page says what is still
-open and what is being tried now.</p>
-<p class="small-note">Last revised 25 December 2026. Nothing on this page is a result. Results are in the
-<a href="how-wrong.html">text and its companion works</a>, and in the <a href="results.html">nine parts of the book</a>.</p>
+<h1>Open questions and goals</h1>
+<p class="oq-meta"><strong>Generated: 26 December 2026, 13:35:19 UTC | Edition v53.48</strong> &middot; Markdown version: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/OPEN_QUESTIONS.md"><code>OPEN_QUESTIONS.md</code></a></p>
+<p class="lead">This is the master list of open problems, partial proofs, Lean walls, and empirical tasks in <em>The Price of Being Right</em>. It is organized so that human researchers or AI agents can pick any item directly and work on it.</p>
+<p>Items already solved appear on <a href="solved-problems.html">Open problems solved</a>. Contradictions with stated published theorems are recorded neutrally on <a href="disagreements.html">Disagreements</a>. Nothing on this page is claimed as a new result; dropped, duplicate, answered, and out-of-scope candidates are omitted.</p>
 
-<h2 id="field">The field</h2>
-<p>A market price is supposed to be corrected by those who see that it is wrong, because they can earn by it. That
-correction costs money, takes time and carries risk. So the error in a price has a life of its own: it is born, it grows
-or not, it stays for a while, and it ends. The aim is a theory of that whole life, with formulas that say something which
-could turn out to be false. Several causes may be at work. The theory should then say beforehand which one rules where.</p>
-<p>What exists so far is mostly about one stretch of it: how large an error must remain when correcting it has to
-be paid for, and how correction can stop altogether when the public cannot see the error.
-One kind of visible mistake has been added, the kind that fades by itself: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/background/how-long-can-a-mistake-last.pdf">a companion work</a> says, in models, how fast
-the gap then closes. Birth and end are open, and so is the duration of all other mistakes.</p>
+<div class="oq-stats" aria-label="Open problem counts by tier">
+  <div class="oq-stat"><strong>8</strong><span>Tier 1: Grand goals</span></div>
+  <div class="oq-stat"><strong>54</strong><span>Tier 2: Major / walls</span></div>
+  <div class="oq-stat"><strong>30</strong><span>Tier 3: Checked pool</span></div>
+  <div class="oq-stat"><strong>13</strong><span>Tier 4: Empirical &amp; checks</span></div>
+</div>
 
-<h2 id="now">What the swarm is working on now</h2>
-<h3>The same promise at two prices</h3>
-<ul>
-<li>Why do gaps between nearly equal claims stay open for years, although everybody can see them?</li>
-<li>What sets how long such a gap lasts? Printed models disagree on whether more money for correction makes its life shorter or longer. For a mistake that fades by itself <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/background/how-long-can-a-mistake-last.pdf">our answer</a> is that it depends on what holds the correctors back. It has not been tested on data.</li>
-<li>Why do closed-end funds return to a usual discount and not to the value of what they own?</li>
-</ul>
-<h3>Prices that move without a visible reason</h3>
-<ul>
-<li>Why do prices seem to move more than news about value explains?</li>
-<li>What causes large sudden moves for which no news is found?</li>
-<li>Why do calm and stormy times cluster, and why do large moves have so similar a pattern in different markets?</li>
-</ul>
-<h3>What trading does to a price</h3>
-<ul>
-<li>Why does the effect of a large order grow roughly with the square root of its size?</li>
-<li>How strongly does money flowing in or out move the whole market, and how long does the effect last?</li>
-<li>Why is so much traded?</li>
-</ul>
-<h3>Absurd prices</h3>
-<ul>
-<li>How is an absurd price born, and why only sometimes?</li>
-<li>Why does it stay when many say openly that it is absurd?</li>
-<li>When does it end, and does that depend on its age, its size, new supply, or those who hold it giving up?</li>
-</ul>
-<p>Many of these questions have been studied for decades, and most have several proposed answers. What is missing, as far
-as we have found, is agreement on which answer holds where. Much of what has been published on them is collected in <a href="what-others-have-found.html">fifteen reviews</a>.</p>
+<nav class="oq-toc" aria-label="Table of contents">
+  <a href="#tier-1">Tier 1: Grand goals</a>
+  <a href="#tier-2">Tier 2: Major problems &amp; Lean walls</a>
+  <a href="#tier-3">Tier 3: Checked pool</a>
+  <a href="#tier-4">Tier 4: Empirical &amp; verification</a>
+  <a href="#how-to-pick-up">How to pick up a problem</a>
+</nav>
 
-<h2 id="own">Open in our own theory</h2>
-<ul>
-<li>Can correction stop for an error that the public can see and that lives on mistaken followers? Others have shown it by simulation, for a fixed number of traders who choose between two rules (De Grauwe and Grimaldi, 2004). For correctors who look ahead, come and go freely and have a bill to cover it is open, as far as we know. For a mistake that fades by itself there is a first theorem, for correctors who must also pay while they wait.</li>
-<li>Has any result of this theory passed a test on market data?</li>
-<li>How often is a real price within a factor of two of value?</li>
-<li>How fast do new correctors arrive?</li>
-<li>Is there one principle behind the separate laws? We know of none that implies them all.</li>
-</ul>
-<p>The longer list, with what is known and what would settle each question, is in
-<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/open/background/the-record.pdf">the record (PDF)</a>.</p>
+<div class="oq-filter" role="region" aria-label="Filter open questions">
+  <button class="oq-btn active" type="button" data-filter="all">All (105)</button>
+  <button class="oq-btn" type="button" data-filter="1">Tier 1 (8)</button>
+  <button class="oq-btn" type="button" data-filter="2">Tier 2 (54)</button>
+  <button class="oq-btn" type="button" data-filter="3">Tier 3 (30)</button>
+  <button class="oq-btn" type="button" data-filter="4">Tier 4 (13)</button>
+  <input id="oq-search" type="search" placeholder="Search title, author, source, or ID..." aria-label="Search open questions">
+  <span class="oq-count" id="oq-count">105 shown</span>
+</div>
 
-<h2 id="how">How a question becomes a result</h2>
+<section id="tier-1" class="oq-section" data-section="1">
+<h2>Tier 1: Grand open goals</h2>
+<p>The overarching theoretical, empirical, and formalization targets of the project (drawing on <a href="chapters/open.html">Chapter 14: Open questions</a> and the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/open/background/the-record.pdf">record PDF</a>).</p>
+<article class="oq-card" data-tier="1" data-search="t1-1 unified predictive theory of error size and duration ch. 1, 7, 8, 14 can a single falsifiable theory predict beforehand how large a real market mispricing becomes and how long it lasts, covering both hidden errors (known only to informed traders) and visible errors (obvious from public information)? the project currently has separate results for hidden errors and for visible mistakes that fade on their own, with no theorem carrying results across both. a unified model or theorem with non-trivial, independently measurable inputs that yields falsifiable ex-ante predictions for both error size and duration across market types. monograph chapters 7, 8, and 14 (monograph/open/readme.md, questions 1 and 5).">
+  <div class="oq-head">
+    <span class="oq-id">T1-1</span>
+    <span class="oq-badge oq-open">Open</span>
+    <a class="oq-chap" href="chapters/open.html">Ch. 1, 7, 8, 14</a>
+  </div>
+  <h3>Unified predictive theory of error size and duration</h3>
+  <p><strong>Question:</strong> Can a single falsifiable theory predict beforehand how large a real market mispricing becomes and how long it lasts, covering both hidden errors (known only to informed traders) and visible errors (obvious from public information)? The project currently has separate results for hidden errors and for visible mistakes that fade on their own, with no theorem carrying results across both.</p>
+  <p><strong>Counts as a solution:</strong> A unified model or theorem with non-trivial, independently measurable inputs that yields falsifiable ex-ante predictions for both error size and duration across market types.</p>
+  <p class="oq-src"><strong>Reference:</strong> Monograph Chapters 7, 8, and 14 (monograph/open/README.md, Questions 1 and 5).</p>
+</article>
+<article class="oq-card" data-tier="1" data-search="t1-2 decisive real-market tests of the 23 main results ch. 3, 7, 8, 14 has any core theorem of this project passed a decisive, pre-specified test on real market data? so far, none has. one closing-speed prediction was refuted on closed-end funds (ledger v-00044), several prepared suites failed or were inconclusive, and causal empirical tests remain open. an out-of-sample, pre-specified empirical test using independently measured inputs, a plain rival benchmark, and public reproduction code, reporting confirmations and refutations equally. empirical_tests.md, verification/predictions/, and docs/test-it.html.">
+  <div class="oq-head">
+    <span class="oq-id">T1-2</span>
+    <span class="oq-badge oq-open">Open</span>
+    <a class="oq-chap" href="test-it.html">Ch. 3, 7, 8, 14</a>
+  </div>
+  <h3>Decisive real-market tests of the 23 main results</h3>
+  <p><strong>Question:</strong> Has any core theorem of this project passed a decisive, pre-specified test on real market data? So far, none has. One closing-speed prediction was refuted on closed-end funds (ledger V-00044), several prepared suites failed or were inconclusive, and causal empirical tests remain open.</p>
+  <p><strong>Counts as a solution:</strong> An out-of-sample, pre-specified empirical test using independently measured inputs, a plain rival benchmark, and public reproduction code, reporting confirmations and refutations equally.</p>
+  <p class="oq-src"><strong>Reference:</strong> EMPIRICAL_TESTS.md, verification/predictions/, and docs/test-it.html.</p>
+</article>
+<article class="oq-card" data-tier="1" data-search="t1-3 complete lean 4 formalization of the 23 main results proofs &amp; ledger several of the 23 main theorems are already verified in lean 4, while others still rely on continuous-time stochastic calculus, pde/viscosity theory, or measure-theoretic results not yet in mathlib. closing those formalization gaps would remove remaining paper-only proof steps. lean 4 proofs compiling with zero sorry, zero native_decide, standard axioms only (propext, classical.choice, quot.sound), plus a concrete nonvacuous witness. docs/our-results.html, docs/results-lean.html, and verification/ledger/table.md.">
+  <div class="oq-head">
+    <span class="oq-id">T1-3</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <a class="oq-chap" href="our-results.html">Proofs &amp; Ledger</a>
+  </div>
+  <h3>Complete Lean 4 formalization of the 23 main results</h3>
+  <p><strong>Question:</strong> Several of the 23 main theorems are already verified in Lean 4, while others still rely on continuous-time stochastic calculus, PDE/viscosity theory, or measure-theoretic results not yet in Mathlib. Closing those formalization gaps would remove remaining paper-only proof steps.</p>
+  <p><strong>Counts as a solution:</strong> Lean 4 proofs compiling with zero sorry, zero native_decide, standard axioms only (propext, Classical.choice, Quot.sound), plus a concrete nonvacuous witness.</p>
+  <p class="oq-src"><strong>Reference:</strong> docs/our-results.html, docs/results-lean.html, and verification/ledger/TABLE.md.</p>
+</article>
+<article class="oq-card" data-tier="1" data-search="t1-4 can visible-error correction stop endogenously when crowds follow prices? ch. 6, 14 can correction stop for a public mispricing sustained by mistaken trend-followers when forward-looking arbitrageurs enter and exit freely and pay running holding costs? existing simulations (de grauwe and grimaldi, 2004; boehl and hommes, 2025) use fixed rule-switching or past-profit selection rather than free entry with forward-looking payoffs. either a theorem proving endogenous breakdown of correction under free entry, forward-looking arbitrageurs, carrying costs, and trend-following noise, or an impossibility proof ruling it out. monograph/open/readme.md (question 4) and docs/chapters/not-corrected.html.">
+  <div class="oq-head">
+    <span class="oq-id">T1-4</span>
+    <span class="oq-badge oq-open">Open</span>
+    <a class="oq-chap" href="chapters/not-corrected.html">Ch. 6, 14</a>
+  </div>
+  <h3>Can visible-error correction stop endogenously when crowds follow prices?</h3>
+  <p><strong>Question:</strong> Can correction stop for a public mispricing sustained by mistaken trend-followers when forward-looking arbitrageurs enter and exit freely and pay running holding costs? Existing simulations (De Grauwe and Grimaldi, 2004; Boehl and Hommes, 2025) use fixed rule-switching or past-profit selection rather than free entry with forward-looking payoffs.</p>
+  <p><strong>Counts as a solution:</strong> Either a theorem proving endogenous breakdown of correction under free entry, forward-looking arbitrageurs, carrying costs, and trend-following noise, or an impossibility proof ruling it out.</p>
+  <p class="oq-src"><strong>Reference:</strong> monograph/open/README.md (Question 4) and docs/chapters/not-corrected.html.</p>
+</article>
+<article class="oq-card" data-tier="1" data-search="t1-5 how wrong are real prices in practice (factor-of-two benchmark)? ch. 3, 7, 14 how often is a real market price off from realized or ex-post fundamental value by at least a factor of two? separating true mispricing from ex-post cash-flow surprise remains a central measurement gap. a reproducible, pre-specified count over a defined class of claims whose terminal value is observed later, with explicit separation of surprise from error and confidence intervals. monograph/open/readme.md and docs/chapters/how-large.html (section 7.5).">
+  <div class="oq-head">
+    <span class="oq-id">T1-5</span>
+    <span class="oq-badge oq-open">Open</span>
+    <a class="oq-chap" href="chapters/how-large.html">Ch. 3, 7, 14</a>
+  </div>
+  <h3>How wrong are real prices in practice (factor-of-two benchmark)?</h3>
+  <p><strong>Question:</strong> How often is a real market price off from realized or ex-post fundamental value by at least a factor of two? Separating true mispricing from ex-post cash-flow surprise remains a central measurement gap.</p>
+  <p><strong>Counts as a solution:</strong> A reproducible, pre-specified count over a defined class of claims whose terminal value is observed later, with explicit separation of surprise from error and confidence intervals.</p>
+  <p class="oq-src"><strong>Reference:</strong> monograph/open/README.md and docs/chapters/how-large.html (Section 7.5).</p>
+</article>
+<article class="oq-card" data-tier="1" data-search="t1-6 measuring arbitrage capital and mistake correlation directly ch. 4, 5, 7, 14 two core inputs are missing from published data: (a) how much capital stands ready to correct a named mispricing before it opens, what it pays, and how fast new capital arrives; and (b) how correlated investor mistakes are, weighted by money, across a boom-bust cycle. direct pre-event capital inventories from public filings/lenders/brokers, or an investor-holdings panel linked with expectations through at least one boom and validated on synthetic data. monograph/open/readme.md (questions 2 and 3).">
+  <div class="oq-head">
+    <span class="oq-id">T1-6</span>
+    <span class="oq-badge oq-open">Open</span>
+    <a class="oq-chap" href="chapters/what-keeps-right.html">Ch. 4, 5, 7, 14</a>
+  </div>
+  <h3>Measuring arbitrage capital and mistake correlation directly</h3>
+  <p><strong>Question:</strong> Two core inputs are missing from published data: (a) how much capital stands ready to correct a named mispricing before it opens, what it pays, and how fast new capital arrives; and (b) how correlated investor mistakes are, weighted by money, across a boom-bust cycle.</p>
+  <p><strong>Counts as a solution:</strong> Direct pre-event capital inventories from public filings/lenders/brokers, or an investor-holdings panel linked with expectations through at least one boom and validated on synthetic data.</p>
+  <p class="oq-src"><strong>Reference:</strong> monograph/open/README.md (Questions 2 and 3).</p>
+</article>
+<article class="oq-card" data-tier="1" data-search="t1-7 birth, persistence, and death of extreme mispricings (bubbles) ch. 5, 8, 9 why do extreme prices appear only sometimes, why do they persist when many participants openly call them absurd, and what ends them (age, size, new supply, capital exhaustion, or belief collapse)? related puzzles include excess volatility without news, volatility clustering, square-root price impact, persistent flow impact, and high trading volume. pre-specified causal tests or exact equilibrium models explaining birth, survival hazard, and termination triggers that distinguish competing explanations before the outcome is known. monograph/open/readme.md and previous docs/open-questions.html.">
+  <div class="oq-head">
+    <span class="oq-id">T1-7</span>
+    <span class="oq-badge oq-open">Open</span>
+    <a class="oq-chap" href="chapters/going-wrong.html">Ch. 5, 8, 9</a>
+  </div>
+  <h3>Birth, persistence, and death of extreme mispricings (bubbles)</h3>
+  <p><strong>Question:</strong> Why do extreme prices appear only sometimes, why do they persist when many participants openly call them absurd, and what ends them (age, size, new supply, capital exhaustion, or belief collapse)? Related puzzles include excess volatility without news, volatility clustering, square-root price impact, persistent flow impact, and high trading volume.</p>
+  <p><strong>Counts as a solution:</strong> Pre-specified causal tests or exact equilibrium models explaining birth, survival hazard, and termination triggers that distinguish competing explanations before the outcome is known.</p>
+  <p class="oq-src"><strong>Reference:</strong> monograph/open/README.md and previous docs/open-questions.html.</p>
+</article>
+<article class="oq-card" data-tier="1" data-search="t1-8 upper bounds on hidden errors and whether markets learn across booms ch. 3, 11, 12, 14 can a hidden mispricing be bounded from above using only public price and order-flow records (when fundamental variance is unknown and private signals may never reveal themselves)? and do mistaken investors learn, do losers exit permanently, and which policy remedies consistently reduce errors across repeated booms? identification bounds stating the minimal extra observables needed to upper-bound hidden errors, plus account-level evidence tracking the same traders across two booms. monograph/open/readme.md (questions 6 and 7) and chapter 11 (learning).">
+  <div class="oq-head">
+    <span class="oq-id">T1-8</span>
+    <span class="oq-badge oq-open">Open</span>
+    <a class="oq-chap" href="chapters/learning.html">Ch. 3, 11, 12, 14</a>
+  </div>
+  <h3>Upper bounds on hidden errors and whether markets learn across booms</h3>
+  <p><strong>Question:</strong> Can a hidden mispricing be bounded from above using only public price and order-flow records (when fundamental variance is unknown and private signals may never reveal themselves)? And do mistaken investors learn, do losers exit permanently, and which policy remedies consistently reduce errors across repeated booms?</p>
+  <p><strong>Counts as a solution:</strong> Identification bounds stating the minimal extra observables needed to upper-bound hidden errors, plus account-level evidence tracking the same traders across two booms.</p>
+  <p class="oq-src"><strong>Reference:</strong> monograph/open/README.md (Questions 6 and 7) and Chapter 11 (learning).</p>
+</article>
+</section>
+
+<section id="tier-2" class="oq-section" data-section="2">
+<h2>Tier 2: Major unsolved problems, partial proofs, and Lean walls</h2>
+<p>High-priority unsolved problems from our own theory and from published literature, including proofs complete on paper that currently hit a Lean 4 / Mathlib wall or await verification of a paywalled journal version.</p>
+<article class="oq-card" data-tier="2" data-search="t2-own-1 nonlinear equilibria in dispersed-information price correction ch. 6 open the price of being right, chapter 6 (sec. 6.4.1 and 6.7); hard to beat and still wrong (sec. 3-4). equilibrium properties are proved for linear strategies proportional to each trader&#x27;s private signal. whether nonlinear equilibria exist in the same model and whether they leave strictly less pricing error.">
+  <div class="oq-head">
+    <span class="oq-id">T2-OWN-1</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 6</span>
+  </div>
+  <h3>Nonlinear equilibria in dispersed-information price correction</h3>
+  <p class="oq-src"><strong>Source:</strong> The Price of Being Right, Chapter 6 (Sec. 6.4.1 and 6.7); Hard to beat and still wrong (Sec. 3-4).</p>
+  <p><strong>Already done:</strong> Equilibrium properties are proved for linear strategies proportional to each trader&#x27;s private signal.</p>
+  <p><strong>Still open:</strong> Whether nonlinear equilibria exist in the same model and whether they leave strictly less pricing error.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-own-2 crowd learning threshold: sharp falls versus slow falls ch. 6 open the price of being right, chapter 6 (sec. 6.3.5 and 6.7); when correctors end their own pay (sec. 6). model theorem shows visible errors can persist if arbitrageurs absorb the large fall that would teach the crowd. empirical or experimental test comparing sharp versus slow falls of equal total size, and an extension to trend-following buyers.">
+  <div class="oq-head">
+    <span class="oq-id">T2-OWN-2</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 6</span>
+  </div>
+  <h3>Crowd learning threshold: sharp falls versus slow falls</h3>
+  <p class="oq-src"><strong>Source:</strong> The Price of Being Right, Chapter 6 (Sec. 6.3.5 and 6.7); When correctors end their own pay (Sec. 6).</p>
+  <p><strong>Already done:</strong> Model theorem shows visible errors can persist if arbitrageurs absorb the large fall that would teach the crowd.</p>
+  <p><strong>Still open:</strong> Empirical or experimental test comparing sharp versus slow falls of equal total size, and an extension to trend-following buyers.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-01 brunnermeier and sannikov: uniqueness of markov equilibrium ch. 13 paper proof / lean wall m. k. brunnermeier and y. sannikov, a macroeconomic model with a financial sector, aer 2014 (oct 2012 wp). paper proof of non-uniqueness for the oct 2012 numerical example (analytic part of 12 lean files passes). full formalization of the step from ode solution to equilibrium (mathlib lacks stochastic integrals).">
+  <div class="oq-head">
+    <span class="oq-id">T2-01</span>
+    <span class="oq-badge oq-wall">Paper proof / Lean wall</span>
+    <span class="oq-chap">Ch. 13</span>
+  </div>
+  <h3>Brunnermeier and Sannikov: uniqueness of Markov equilibrium</h3>
+  <p class="oq-src"><strong>Source:</strong> M. K. Brunnermeier and Y. Sannikov, A Macroeconomic Model with a Financial Sector, AER 2014 (Oct 2012 WP).</p>
+  <p><strong>Already done:</strong> Paper proof of non-uniqueness for the Oct 2012 numerical example (analytic part of 12 Lean files passes).</p>
+  <p><strong>Still open:</strong> Full formalization of the step from ODE solution to equilibrium (Mathlib lacks stochastic integrals).</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-02 de meyer and fournier (2017): risk-averse cmmv equilibria (q1 and q2) ch. 7 partial lean b. de meyer and g. fournier (2017), risk-averse continuous-time market model with asymmetric information. q1 proved whole on paper; several lean 4 sub-lemmas pass with zero sorry. completing the remaining lean glue lemmas for q1; q2 (general price-based mechanisms) is not sharply formulated in print.">
+  <div class="oq-head">
+    <span class="oq-id">T2-02</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>De Meyer and Fournier (2017): risk-averse CMMV equilibria (Q1 and Q2)</h3>
+  <p class="oq-src"><strong>Source:</strong> B. De Meyer and G. Fournier (2017), risk-averse continuous-time market model with asymmetric information.</p>
+  <p><strong>Already done:</strong> Q1 proved whole on paper; several Lean 4 sub-lemmas pass with zero sorry.</p>
+  <p><strong>Still open:</strong> Completing the remaining Lean glue lemmas for Q1; Q2 (general price-based mechanisms) is not sharply formulated in print.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-03 assa (2026): six-state common-prior worst-case var representation ch. 13 paper proof / lean wall h. assa, choquet quantiles: minimal axioms, worst-case representations and risk sharing, arxiv:2612.33680v1 (2026). self-contained proof on paper with exact certificate verification (read independently). kernel-scale lean 4 verification without native_decide (~1.6 mb certificates, 1,173 downsets, 3,165 farkas leaves).">
+  <div class="oq-head">
+    <span class="oq-id">T2-03</span>
+    <span class="oq-badge oq-wall">Paper proof / Lean wall</span>
+    <span class="oq-chap">Ch. 13</span>
+  </div>
+  <h3>Assa (2026): six-state common-prior worst-case VaR representation</h3>
+  <p class="oq-src"><strong>Source:</strong> H. Assa, Choquet quantiles: minimal axioms, worst-case representations and risk sharing, arXiv:2612.33680v1 (2026).</p>
+  <p><strong>Already done:</strong> Self-contained proof on paper with exact certificate verification (read independently).</p>
+  <p><strong>Still open:</strong> Kernel-scale Lean 4 verification without native_decide (~1.6 MB certificates, 1,173 downsets, 3,165 Farkas leaves).</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-04 fontana, jeanblanc, and song (2014): explicit arbitrage before honest time ch. 3 paper proof / lean wall c. fontana, m. jeanblanc, and s. song, finance and stochastics 18(3), 2014 (arxiv:1312.2433). explicit construction w = u exp(a) proved on paper and checked by independent readers. lean formalization blocked by mathlib 4.36 gap (no continuous-time general theory of processes or stochastic calculus); also check aksamit-jeanblanc (2017) sec. 5.8.">
+  <div class="oq-head">
+    <span class="oq-id">T2-04</span>
+    <span class="oq-badge oq-wall">Paper proof / Lean wall</span>
+    <span class="oq-chap">Ch. 3</span>
+  </div>
+  <h3>Fontana, Jeanblanc, and Song (2014): explicit arbitrage before honest time</h3>
+  <p class="oq-src"><strong>Source:</strong> C. Fontana, M. Jeanblanc, and S. Song, Finance and Stochastics 18(3), 2014 (arXiv:1312.2433).</p>
+  <p><strong>Already done:</strong> Explicit construction W = U exp(A) proved on paper and checked by independent readers.</p>
+  <p><strong>Still open:</strong> Lean formalization blocked by Mathlib 4.36 gap (no continuous-time general theory of processes or stochastic calculus); also check Aksamit-Jeanblanc (2017) Sec. 5.8.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-05 barzykin, bergault, and gueant (2023): dealer value-function regularity ch. 12 hold / lean wall a. barzykin, p. bergault, and o. gueant, mathematical finance (2023). counterexample on paper for c1, differentiability, and semi-concavity; abstract lean lemma passes. semi-convexity remains open; bridging to the real value function hits mathlib 4.36 gap (pdmp/jump-drift control, dpp, viscosity solutions); published mf 2023 pdf unread.">
+  <div class="oq-head">
+    <span class="oq-id">T2-05</span>
+    <span class="oq-badge oq-wall">Hold / Lean wall</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Barzykin, Bergault, and Gueant (2023): dealer value-function regularity</h3>
+  <p class="oq-src"><strong>Source:</strong> A. Barzykin, P. Bergault, and O. Gueant, Mathematical Finance (2023).</p>
+  <p><strong>Already done:</strong> Counterexample on paper for C1, differentiability, and semi-concavity; abstract Lean lemma passes.</p>
+  <p><strong>Still open:</strong> Semi-convexity remains open; bridging to the real value function hits Mathlib 4.36 gap (PDMP/jump-drift control, DPP, viscosity solutions); published MF 2023 PDF unread.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-06 qian and li (2026): transaction-cost consumption boundary monotonicity ch. 7 partial lean qian and li (2026), proportional transaction costs, doi:10.1007/s11579-026-00415-8. buy boundary monotonicity for all gamma in (0, 1) proved on paper; lean comparison lemmas pass under nazarovmaxprinciple hypothesis. instantiating nazarov maximum principle in lean (mathlib parabolic sobolev/abp gap), sell boundary for gamma &lt; 0, and reading the published journal version.">
+  <div class="oq-head">
+    <span class="oq-id">T2-06</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Qian and Li (2026): transaction-cost consumption boundary monotonicity</h3>
+  <p class="oq-src"><strong>Source:</strong> Qian and Li (2026), proportional transaction costs, doi:10.1007/s11579-026-00415-8.</p>
+  <p><strong>Already done:</strong> Buy boundary monotonicity for all gamma in (0, 1) proved on paper; Lean comparison lemmas pass under NazarovMaxPrinciple hypothesis.</p>
+  <p><strong>Still open:</strong> Instantiating Nazarov maximum principle in Lean (Mathlib parabolic Sobolev/ABP gap), sell boundary for gamma &lt; 0, and reading the published journal version.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-07 lakner, reed, and simatos (2017): free limit order book brownian limit ch. 9 paper proof / lean open p. lakner, j. reed, and f. simatos (2017), free one-sided limit order book model. disproof on paper (second reading holds) for empty-book conventions with price at most past infimum. lean 4 formalization not yet done; other empty-book conventions remain open.">
+  <div class="oq-head">
+    <span class="oq-id">T2-07</span>
+    <span class="oq-badge oq-part">Paper proof / Lean open</span>
+    <span class="oq-chap">Ch. 9</span>
+  </div>
+  <h3>Lakner, Reed, and Simatos (2017): free limit order book Brownian limit</h3>
+  <p class="oq-src"><strong>Source:</strong> P. Lakner, J. Reed, and F. Simatos (2017), free one-sided limit order book model.</p>
+  <p><strong>Already done:</strong> Disproof on paper (second reading holds) for empty-book conventions with price at most past infimum.</p>
+  <p><strong>Still open:</strong> Lean 4 formalization not yet done; other empty-book conventions remain open.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-08 jarrow and larsson (2014): constrained equilibrium with strict local martingale ch. 5 paper proof r. a. jarrow and m. larsson, siam j. financial math. 6(1), 804-824 (2015), arxiv:1401.1851v1, sec. 6, q(ii). yes answer constructed on paper and checked by independent readers. lean formalization of the continuous-time stochastic process; verify against jarrow-larsson (2018, 2020) which were unread.">
+  <div class="oq-head">
+    <span class="oq-id">T2-08</span>
+    <span class="oq-badge oq-part">Paper proof</span>
+    <span class="oq-chap">Ch. 5</span>
+  </div>
+  <h3>Jarrow and Larsson (2014): constrained equilibrium with strict local martingale</h3>
+  <p class="oq-src"><strong>Source:</strong> R. A. Jarrow and M. Larsson, SIAM J. Financial Math. 6(1), 804-824 (2015), arXiv:1401.1851v1, Sec. 6, Q(ii).</p>
+  <p><strong>Already done:</strong> YES answer constructed on paper and checked by independent readers.</p>
+  <p><strong>Still open:</strong> Lean formalization of the continuous-time stochastic process; verify against Jarrow-Larsson (2018, 2020) which were unread.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-09 jarrow and larsson (2014): converse from true martingale zs to nd_c ch. 5 partial paper proof r. a. jarrow and m. larsson, siam j. financial math. 6(1), 804-824 (2015), arxiv:1401.1851, sec. 6, q(iii). first half (converse) refuted on paper using the q(ii) market plus cash; checked by second reader. second half of q(iii) stays open; lean formalization and check of jarrow-larsson (2020) pending.">
+  <div class="oq-head">
+    <span class="oq-id">T2-09</span>
+    <span class="oq-badge oq-part">Partial paper proof</span>
+    <span class="oq-chap">Ch. 5</span>
+  </div>
+  <h3>Jarrow and Larsson (2014): converse from true martingale ZS to ND_C</h3>
+  <p class="oq-src"><strong>Source:</strong> R. A. Jarrow and M. Larsson, SIAM J. Financial Math. 6(1), 804-824 (2015), arXiv:1401.1851, Sec. 6, Q(iii).</p>
+  <p><strong>Already done:</strong> First half (converse) refuted on paper using the Q(ii) market plus cash; checked by second reader.</p>
+  <p><strong>Still open:</strong> Second half of Q(iii) stays open; Lean formalization and check of Jarrow-Larsson (2020) pending.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-10 quint and weretka (2022): learning price impact with non-quadratic utility ch. 13 paper proof d. quint and m. weretka, slope-takers in anonymous markets (jan 2022 draft; grape wp 64), sec. 3.2, p. 10. counterexample on paper to the convergence conjecture. independent second search, strict statement check, and lean 4 formalization.">
+  <div class="oq-head">
+    <span class="oq-id">T2-10</span>
+    <span class="oq-badge oq-part">Paper proof</span>
+    <span class="oq-chap">Ch. 13</span>
+  </div>
+  <h3>Quint and Weretka (2022): learning price impact with non-quadratic utility</h3>
+  <p class="oq-src"><strong>Source:</strong> D. Quint and M. Weretka, Slope-Takers in Anonymous Markets (Jan 2022 draft; GRAPE WP 64), Sec. 3.2, p. 10.</p>
+  <p><strong>Already done:</strong> Counterexample on paper to the convergence conjecture.</p>
+  <p><strong>Still open:</strong> Independent second search, strict statement check, and Lean 4 formalization.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-11 carre, collin-dufresne, and gabriel (2022): kyle model with penalties and gaussian noise ch. 12 hold / partial s. carre, p. collin-dufresne, and f. gabriel, insider trading with penalties, arxiv:1809.07545v1, fn. 10, p. 48; jet 203 (2022) 105461. existence proved and lean-verified for the 2018/2021 wording; bounded-orders existence also written on paper. on hold until the published jet 203 (2022) text is read; unbounded orders and uniqueness remain open.">
+  <div class="oq-head">
+    <span class="oq-id">T2-11</span>
+    <span class="oq-badge oq-part">Hold / Partial</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Carre, Collin-Dufresne, and Gabriel (2022): Kyle model with penalties and Gaussian noise</h3>
+  <p class="oq-src"><strong>Source:</strong> S. Carre, P. Collin-Dufresne, and F. Gabriel, Insider trading with penalties, arXiv:1809.07545v1, fn. 10, p. 48; JET 203 (2022) 105461.</p>
+  <p><strong>Already done:</strong> Existence proved and Lean-verified for the 2018/2021 wording; bounded-orders existence also written on paper.</p>
+  <p><strong>Still open:</strong> On hold until the published JET 203 (2022) text is read; unbounded orders and uniqueness remain open.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-12 ostrovsky (2012): destructive equilibria existence and theorem 6 ch. 4 hold / partial lean m. ostrovsky, information aggregation in dynamic markets with strategic traders, econometrica 80(6), 2613 (2012). paper proof of existence for n &gt;= 3; oneperiod.lean passes with zero sorry and assemble.lean is drafted. finish lean assembly (targets2, gametargets) and settle the second printed question (whether theorem 6 holds for such sequences).">
+  <div class="oq-head">
+    <span class="oq-id">T2-12</span>
+    <span class="oq-badge oq-part">Hold / Partial Lean</span>
+    <span class="oq-chap">Ch. 4</span>
+  </div>
+  <h3>Ostrovsky (2012): destructive equilibria existence and Theorem 6</h3>
+  <p class="oq-src"><strong>Source:</strong> M. Ostrovsky, Information aggregation in dynamic markets with strategic traders, Econometrica 80(6), 2613 (2012).</p>
+  <p><strong>Already done:</strong> Paper proof of existence for n &gt;= 3; OnePeriod.lean passes with zero sorry and Assemble.lean is drafted.</p>
+  <p><strong>Still open:</strong> Finish Lean assembly (Targets2, GameTargets) and settle the second printed question (whether Theorem 6 holds for such sequences).</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-13 ostrovsky (2012): generic prior, non-separable security, aggregating equilibrium ch. 4 wall / open m. ostrovsky, econometrica 80(6), 2615 (2012). separate mixed-msr sub-question is already solved (problem #193). numerical exploration done for discount factor 1/10 near uniform prior. does an equilibrium of gamma-msr exist in which information aggregates with probability 1 for generic priors and non-separable securities?">
+  <div class="oq-head">
+    <span class="oq-id">T2-13</span>
+    <span class="oq-badge oq-wall">Wall / Open</span>
+    <span class="oq-chap">Ch. 4</span>
+  </div>
+  <h3>Ostrovsky (2012): generic prior, non-separable security, aggregating equilibrium</h3>
+  <p class="oq-src"><strong>Source:</strong> M. Ostrovsky, Econometrica 80(6), 2615 (2012).</p>
+  <p><strong>Already done:</strong> Separate mixed-MSR sub-question is already solved (problem #193). Numerical exploration done for discount factor 1/10 near uniform prior.</p>
+  <p><strong>Still open:</strong> Does an equilibrium of Gamma-MSR exist in which information aggregates with probability 1 for generic priors and non-separable securities?</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-14 cespa and vives (2012): three-period dynamic trading inequalities ch. 7 partial lean / wall g. cespa and x. vives, dynamic trading and asset prices: keynes vs. hayek, restud 79(2), 539-580 (2012); iese wp-716. general n=3 backward reduction lean-verified (unique a3, period-2 fixed point a2, and both socs). period-1 fixed point a1 = f1(a1, a2) and proving alpha_{p1} &gt; 0, a1 &gt; 0, upsilon_{11} &gt; 0, upsilon_{21} &gt; 0, and rho1 &gt;= rho2 &gt; 1 at every linear equilibrium.">
+  <div class="oq-head">
+    <span class="oq-id">T2-14</span>
+    <span class="oq-badge oq-wall">Partial Lean / Wall</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Cespa and Vives (2012): three-period dynamic trading inequalities</h3>
+  <p class="oq-src"><strong>Source:</strong> G. Cespa and X. Vives, Dynamic Trading and Asset Prices: Keynes vs. Hayek, REStud 79(2), 539-580 (2012); IESE WP-716.</p>
+  <p><strong>Already done:</strong> General N=3 backward reduction Lean-verified (unique a3, period-2 fixed point a2, and both SOCs).</p>
+  <p><strong>Still open:</strong> Period-1 fixed point a1 = F1(a1, a2) and proving alpha_{P1} &gt; 0, a1 &gt; 0, Upsilon_{11} &gt; 0, Upsilon_{21} &gt; 0, and rho1 &gt;= rho2 &gt; 1 at every linear equilibrium.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-15 karatzas and kardaras (2007): instant arbitrage in the presence of jumps ch. 3 partial lean / wall i. karatzas and c. kardaras, finance and stochastics 11(4), 447-493 (2007), arxiv:0803.1877, remark 3.17, pp. 26-27. 54 lean theorems pass across 5 files covering sub-cases. general remark 3.17 (whether instant arbitrage exists in the presence of jumps) hits a documented wall.">
+  <div class="oq-head">
+    <span class="oq-id">T2-15</span>
+    <span class="oq-badge oq-wall">Partial Lean / Wall</span>
+    <span class="oq-chap">Ch. 3</span>
+  </div>
+  <h3>Karatzas and Kardaras (2007): instant arbitrage in the presence of jumps</h3>
+  <p class="oq-src"><strong>Source:</strong> I. Karatzas and C. Kardaras, Finance and Stochastics 11(4), 447-493 (2007), arXiv:0803.1877, Remark 3.17, pp. 26-27.</p>
+  <p><strong>Already done:</strong> 54 Lean theorems pass across 5 files covering sub-cases.</p>
+  <p><strong>Still open:</strong> General Remark 3.17 (whether instant arbitrage exists in the presence of jumps) hits a documented wall.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-16 lukkarinen and pakkanen (2016): no-short arbitrage for non-semimartingales ch. 3 partial / wall j. lukkarinen and m. s. pakkanen, arbitrage without borrowing or short selling?, arxiv:1604.07690v2, open question 2.14, p. 7. pathwise finite-variation theorem and bounded-turnover result established. general positive continuous non-semimartingale case with unbounded turnover remains open.">
+  <div class="oq-head">
+    <span class="oq-id">T2-16</span>
+    <span class="oq-badge oq-wall">Partial / Wall</span>
+    <span class="oq-chap">Ch. 3</span>
+  </div>
+  <h3>Lukkarinen and Pakkanen (2016): no-short arbitrage for non-semimartingales</h3>
+  <p class="oq-src"><strong>Source:</strong> J. Lukkarinen and M. S. Pakkanen, Arbitrage without borrowing or short selling?, arXiv:1604.07690v2, Open Question 2.14, p. 7.</p>
+  <p><strong>Already done:</strong> Pathwise finite-variation theorem and bounded-turnover result established.</p>
+  <p><strong>Still open:</strong> General positive continuous non-semimartingale case with unbounded turnover remains open.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-17 lambert, ostrovsky, and panov (2018): multiperiod linear equilibrium (general) ch. 7 hold / partial lean n. lambert, m. ostrovsky, and m. panov (2018), p. 1123. lean passes for small discount factors with independent noise and maker&#x27;s signal kept. on hold pending reading of bernhardt and miao (2004, jf 59(1), 339-390); general discount factors and correlated noise remain open.">
+  <div class="oq-head">
+    <span class="oq-id">T2-17</span>
+    <span class="oq-badge oq-part">Hold / Partial Lean</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Lambert, Ostrovsky, and Panov (2018): multiperiod linear equilibrium (general)</h3>
+  <p class="oq-src"><strong>Source:</strong> N. Lambert, M. Ostrovsky, and M. Panov (2018), p. 1123.</p>
+  <p><strong>Already done:</strong> Lean passes for small discount factors with independent noise and maker&#x27;s signal kept.</p>
+  <p><strong>Still open:</strong> On hold pending reading of Bernhardt and Miao (2004, JF 59(1), 339-390); general discount factors and correlated noise remain open.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-18 barberis and huang (2008): equilibrium with very many skewed securities ch. 5 open n. barberis and m. huang, aer 98(5), 2088, fn. 9 (2008). form characterized numerically for n &lt;= 10 in the published paper. prove or refute that for very large n at the paper&#x27;s parameters, the equilibrium switches to the single-long/n-1-short form without an all-short group.">
+  <div class="oq-head">
+    <span class="oq-id">T2-18</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 5</span>
+  </div>
+  <h3>Barberis and Huang (2008): equilibrium with very many skewed securities</h3>
+  <p class="oq-src"><strong>Source:</strong> N. Barberis and M. Huang, AER 98(5), 2088, fn. 9 (2008).</p>
+  <p><strong>Already done:</strong> Form characterized numerically for N &lt;= 10 in the published paper.</p>
+  <p><strong>Still open:</strong> Prove or refute that for very large N at the paper&#x27;s parameters, the equilibrium switches to the single-long/N-1-short form without an all-short group.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-19 brunnermeier and pedersen (2009): t=0 margins and illiquidity with informed financiers ch. 4 open m. k. brunnermeier and l. h. pedersen, market liquidity and funding liquidity, rfs 22(6), 2201-2238 (2009), sec. 5, p. 26. demonstrated numerically by the authors via liquidity risk between t=0 and t=1. analytic proof or counterexample for positive relation between t=0 margins and illiquidity when financiers are fully informed.">
+  <div class="oq-head">
+    <span class="oq-id">T2-19</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 4</span>
+  </div>
+  <h3>Brunnermeier and Pedersen (2009): t=0 margins and illiquidity with informed financiers</h3>
+  <p class="oq-src"><strong>Source:</strong> M. K. Brunnermeier and L. H. Pedersen, Market Liquidity and Funding Liquidity, RFS 22(6), 2201-2238 (2009), Sec. 5, p. 26.</p>
+  <p><strong>Already done:</strong> Demonstrated numerically by the authors via liquidity risk between t=0 and t=1.</p>
+  <p><strong>Still open:</strong> Analytic proof or counterexample for positive relation between t=0 margins and illiquidity when financiers are fully informed.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-20 graewe and horst (2017): absence of round trips in optimal liquidation ch. 12 open p. graewe and u. horst, optimal trade execution with instantaneous price impact and stochastic resilience, arxiv:1611.03435v4, sec. 6 (2017). unique optimal trading rate characterized via coupled bsre system (a_t, b_t, c_t). whether the optimal liquidation rate satisfies xi_t* &gt;= 0 a.e. for all admissible parameters (no round-trip buying while liquidating).">
+  <div class="oq-head">
+    <span class="oq-id">T2-20</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Graewe and Horst (2017): absence of round trips in optimal liquidation</h3>
+  <p class="oq-src"><strong>Source:</strong> P. Graewe and U. Horst, Optimal Trade Execution with Instantaneous Price Impact and Stochastic Resilience, arXiv:1611.03435v4, Sec. 6 (2017).</p>
+  <p><strong>Already done:</strong> Unique optimal trading rate characterized via coupled BSRE system (A_t, B_t, C_t).</p>
+  <p><strong>Still open:</strong> Whether the optimal liquidation rate satisfies xi_t* &gt;= 0 a.e. for all admissible parameters (no round-trip buying while liquidating).</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-21 rochet and vila (1991): kyle uniqueness with risk-averse market makers ch. 7 hold / open j.-c. rochet and j.-l. vila, mit wp 3318-91 (may 1991), pp. 21 and 27. open question stated in the working paper; literature check incomplete. check published version and nearby papers first, then settle whether uniqueness in one-period kyle with limit orders survives risk-averse market makers.">
+  <div class="oq-head">
+    <span class="oq-id">T2-21</span>
+    <span class="oq-badge oq-hold">Hold / Open</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Rochet and Vila (1991): Kyle uniqueness with risk-averse market makers</h3>
+  <p class="oq-src"><strong>Source:</strong> J.-C. Rochet and J.-L. Vila, MIT WP 3318-91 (May 1991), pp. 21 and 27.</p>
+  <p><strong>Already done:</strong> Open question stated in the working paper; literature check incomplete.</p>
+  <p><strong>Still open:</strong> Check published version and nearby papers first, then settle whether uniqueness in one-period Kyle with limit orders survives risk-averse market makers.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-22 rosu (2009): welfare effect of new order arrivals in rigid lob equilibrium ch. 12 open i. rosu, a dynamic model of the limit order book, rfs 22(11), 4601, 4624-4626 (2009). second literature search clear; sign convention verified from rfs p. 4606. check whether buyers gain less than sellers lose (f_{m,n} - f_{m+1,n} &gt; g_{m,n} - g_{m+1,n}) across admissible parameters.">
+  <div class="oq-head">
+    <span class="oq-id">T2-22</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Rosu (2009): welfare effect of new order arrivals in rigid LOB equilibrium</h3>
+  <p class="oq-src"><strong>Source:</strong> I. Rosu, A Dynamic Model of the Limit Order Book, RFS 22(11), 4601, 4624-4626 (2009).</p>
+  <p><strong>Already done:</strong> Second literature search clear; sign convention verified from RFS p. 4606.</p>
+  <p><strong>Still open:</strong> Check whether buyers gain less than sellers lose (f_{m,n} - f_{m+1,n} &gt; g_{m,n} - g_{m+1,n}) across admissible parameters.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-23 mayerhofer (2024): shadow price optimality under discounted local mean-variance ch. 7 open e. mayerhofer, almost perfect shadow prices, arxiv:2401.00970v2, p. 13, problem 1 (2024). problem formulation verified; numerical search underway. whether replacing the equivalent safe rate by discounted infinite-horizon local mean-variance makes the candidate shadow price exactly optimal.">
+  <div class="oq-head">
+    <span class="oq-id">T2-23</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Mayerhofer (2024): shadow price optimality under discounted local mean-variance</h3>
+  <p class="oq-src"><strong>Source:</strong> E. Mayerhofer, Almost Perfect Shadow Prices, arXiv:2401.00970v2, p. 13, problem 1 (2024).</p>
+  <p><strong>Already done:</strong> Problem formulation verified; numerical search underway.</p>
+  <p><strong>Still open:</strong> Whether replacing the equivalent safe rate by discounted infinite-horizon local mean-variance makes the candidate shadow price exactly optimal.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-24 banerjee and green (2015): infinite-horizon equilibrium with persistent types ch. 4 open s. banerjee and b. green, signal or noise?, jfe 117(2), 398-423 (2015), p. 408, fn. 21. status search done; proved for i.i.d. types and numerically verified for persistent types in the paper. prove existence (and signal revelation) of the infinite-horizon fixed-point equilibrium when trader types follow a persistent symmetric markov chain.">
+  <div class="oq-head">
+    <span class="oq-id">T2-24</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 4</span>
+  </div>
+  <h3>Banerjee and Green (2015): infinite-horizon equilibrium with persistent types</h3>
+  <p class="oq-src"><strong>Source:</strong> S. Banerjee and B. Green, Signal or noise?, JFE 117(2), 398-423 (2015), p. 408, fn. 21.</p>
+  <p><strong>Already done:</strong> Status search done; proved for i.i.d. types and numerically verified for persistent types in the paper.</p>
+  <p><strong>Still open:</strong> Prove existence (and signal revelation) of the infinite-horizon fixed-point equilibrium when trader types follow a persistent symmetric Markov chain.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-25 banerjee and breon-drish (2020): mixed-strategy information acquisition ch. 7 open s. banerjee and b. breon-drish, jfe 138, sec. 4.2, p. 470 (2020). obstacles documented; linear closed form is lost when the maker does not know whether the trader is informed. prove no mixed-strategy acquisition when time between rounds is small, and no pure-strategy acquisition after t=0 without assumption 1.">
+  <div class="oq-head">
+    <span class="oq-id">T2-25</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Banerjee and Breon-Drish (2020): mixed-strategy information acquisition</h3>
+  <p class="oq-src"><strong>Source:</strong> S. Banerjee and B. Breon-Drish, JFE 138, Sec. 4.2, p. 470 (2020).</p>
+  <p><strong>Already done:</strong> Obstacles documented; linear closed form is lost when the maker does not know whether the trader is informed.</p>
+  <p><strong>Still open:</strong> Prove no mixed-strategy acquisition when time between rounds is small, and no pure-strategy acquisition after t=0 without Assumption 1.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-26 barlevy and veronesi (2003): upward-sloping demand with other noise distributions ch. 9 hold / partial lean g. barlevy and p. veronesi, rational panics and stock market crashes, jet (2003). exact unif[0,6] equilibrium constructed with 5 lean theorems passing on key steps. paused until the printed jet article can be verified; general noise-distribution claim and full measure-theoretic bayes step remain open.">
+  <div class="oq-head">
+    <span class="oq-id">T2-26</span>
+    <span class="oq-badge oq-part">Hold / Partial Lean</span>
+    <span class="oq-chap">Ch. 9</span>
+  </div>
+  <h3>Barlevy and Veronesi (2003): upward-sloping demand with other noise distributions</h3>
+  <p class="oq-src"><strong>Source:</strong> G. Barlevy and P. Veronesi, Rational Panics and Stock Market Crashes, JET (2003).</p>
+  <p><strong>Already done:</strong> Exact Unif[0,6] equilibrium constructed with 5 Lean theorems passing on key steps.</p>
+  <p><strong>Still open:</strong> Paused until the printed JET article can be verified; general noise-distribution claim and full measure-theoretic Bayes step remain open.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-27 hann-caruthers, martynov, and tamuz (2018): gaussian sequential learning upper bound ch. 11 open w. hann-caruthers, v. v. martynov, and o. tamuz, jet 173, 383-409 (2018), arxiv:1707.02689v3, sec. 4, p. 11. lower bound k / t^{1+eps} on mistake probability proved in the paper. find a matching upper bound on the mistake probability p_t = p(a_t != theta) for gaussian private signals.">
+  <div class="oq-head">
+    <span class="oq-id">T2-27</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 11</span>
+  </div>
+  <h3>Hann-Caruthers, Martynov, and Tamuz (2018): Gaussian sequential learning upper bound</h3>
+  <p class="oq-src"><strong>Source:</strong> W. Hann-Caruthers, V. V. Martynov, and O. Tamuz, JET 173, 383-409 (2018), arXiv:1707.02689v3, Sec. 4, p. 11.</p>
+  <p><strong>Already done:</strong> Lower bound k / t^{1+eps} on mistake probability proved in the paper.</p>
+  <p><strong>Still open:</strong> Find a matching upper bound on the mistake probability p_t = P(a_t != theta) for Gaussian private signals.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-28 arieli, babichenko, and mueller-frank (2021): universal sequential naive learning pairs ch. 11 open i. arieli, y. babichenko, and m. mueller-frank, sequential naive learning, arxiv:2101.02897v1, sec. 6, p. 19 (2024 wp sec. 4, p. 14). sharp sub-case identified (size-invariant continuous increasing belief formation functions g). characterize all pairs (g, sigma) of belief formation and decision rule that achieve universal asymptotic learning.">
+  <div class="oq-head">
+    <span class="oq-id">T2-28</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 11</span>
+  </div>
+  <h3>Arieli, Babichenko, and Mueller-Frank (2021): universal sequential naive learning pairs</h3>
+  <p class="oq-src"><strong>Source:</strong> I. Arieli, Y. Babichenko, and M. Mueller-Frank, Sequential Naive Learning, arXiv:2101.02897v1, Sec. 6, p. 19 (2024 WP Sec. 4, p. 14).</p>
+  <p><strong>Already done:</strong> Sharp sub-case identified (size-invariant continuous increasing belief formation functions g).</p>
+  <p><strong>Still open:</strong> Characterize all pairs (g, sigma) of belief formation and decision rule that achieve universal asymptotic learning.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-29 anderson and holmberg (2023): multi-unit auction uniqueness with affiliated signals ch. 12 open e. anderson and p. holmberg, eprg wp 2310 / cwpe 2339, sec. 2.4, p. 10 (2023; ifn wp 1460, 2024). uniqueness proved for independent supply and symmetric bidders. prove or refute equilibrium uniqueness in uniform-price and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.">
+  <div class="oq-head">
+    <span class="oq-id">T2-29</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Anderson and Holmberg (2023): multi-unit auction uniqueness with affiliated signals</h3>
+  <p class="oq-src"><strong>Source:</strong> E. Anderson and P. Holmberg, EPRG WP 2310 / CWPE 2339, Sec. 2.4, p. 10 (2023; IFN WP 1460, 2024).</p>
+  <p><strong>Already done:</strong> Uniqueness proved for independent supply and symmetric bidders.</p>
+  <p><strong>Still open:</strong> Prove or refute equilibrium uniqueness in uniform-price and pay-as-bid multi-unit auctions with uncertain supply and affiliated signals.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-30 angeris, evans, and chitra (2021): cfmm trading fees and theta-decay replication ch. 12 open g. angeris, a. evans, and t. chitra, replicating market makers, digital finance 5(2), 367-387 (2023), arxiv:2103.14769v1, pp. 14, 16, 20. three conjectures verified verbatim from arxiv preprint. settle whether positive trading fees can restore self-financing theta-decay replication for arbitrary cfmms.">
+  <div class="oq-head">
+    <span class="oq-id">T2-30</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Angeris, Evans, and Chitra (2021): CFMM trading fees and theta-decay replication</h3>
+  <p class="oq-src"><strong>Source:</strong> G. Angeris, A. Evans, and T. Chitra, Replicating Market Makers, Digital Finance 5(2), 367-387 (2023), arXiv:2103.14769v1, pp. 14, 16, 20.</p>
+  <p><strong>Already done:</strong> Three conjectures verified verbatim from arXiv preprint.</p>
+  <p><strong>Still open:</strong> Settle whether positive trading fees can restore self-financing theta-decay replication for arbitrary CFMMs.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-31 bikhchandani and riley (1991): asymmetric discontinuous open-auction equilibria ch. 12 open s. bikhchandani and j. g. riley, equilibria in open auctions, jet 53(1), 101-130 (1991), sec. 3, p. 107. finite-signal example checked (does not settle the continuous-signal statement). with n &gt; 2 bidders and continuous affiliated signals, does an asymmetric discontinuous or non-strictly-increasing equilibrium exist?">
+  <div class="oq-head">
+    <span class="oq-id">T2-31</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Bikhchandani and Riley (1991): asymmetric discontinuous open-auction equilibria</h3>
+  <p class="oq-src"><strong>Source:</strong> S. Bikhchandani and J. G. Riley, Equilibria in Open Auctions, JET 53(1), 101-130 (1991), Sec. 3, p. 107.</p>
+  <p><strong>Already done:</strong> Finite-signal example checked (does not settle the continuous-signal statement).</p>
+  <p><strong>Still open:</strong> With n &gt; 2 bidders and continuous affiliated signals, does an asymmetric discontinuous or non-strictly-increasing equilibrium exist?</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-32 ashkenazi-golan, tsodikovich, and viossat (2023): bafo two-stage auction uniqueness ch. 12 open g. ashkenazi-golan, y. tsodikovich, and y. viossat, economic theory 76, 1329-1362 (2023), hal hal-04099021v1, p. 4. second search clear. whether the revenue-maximizing equilibrium remains unique under fewer bidders when less first-stage information is disclosed.">
+  <div class="oq-head">
+    <span class="oq-id">T2-32</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Ashkenazi-Golan, Tsodikovich, and Viossat (2023): BAFO two-stage auction uniqueness</h3>
+  <p class="oq-src"><strong>Source:</strong> G. Ashkenazi-Golan, Y. Tsodikovich, and Y. Viossat, Economic Theory 76, 1329-1362 (2023), HAL hal-04099021v1, p. 4.</p>
+  <p><strong>Already done:</strong> Second search clear.</p>
+  <p><strong>Still open:</strong> Whether the revenue-maximizing equilibrium remains unique under fewer bidders when less first-stage information is disclosed.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-33 amaral (2026): microstructure mean-reversion filtering loss ch. 12 partial amaral, optimal trading of microstructure mean reversion, arxiv:2608.00885v1, sec. 4 (2026). exact correlated-noise kalman-bucy filtering loss derived on the gaussian surrogate and checked numerically. non-gaussian point-process filter loss and lean 4 formalization.">
+  <div class="oq-head">
+    <span class="oq-id">T2-33</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Amaral (2026): microstructure mean-reversion filtering loss</h3>
+  <p class="oq-src"><strong>Source:</strong> Amaral, Optimal Trading of Microstructure Mean Reversion, arXiv:2608.00885v1, Sec. 4 (2026).</p>
+  <p><strong>Already done:</strong> Exact correlated-noise Kalman-Bucy filtering loss derived on the Gaussian surrogate and checked numerically.</p>
+  <p><strong>Still open:</strong> Non-Gaussian point-process filter loss and Lean 4 formalization.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-34 amaral (2026): threshold-band optimality on the pure-jump tick-grid process ch. 12 partial / wall amaral, optimal trading of microstructure mean reversion, arxiv:2608.00885v1, abstract (2026). on the ou surrogate, the symmetric threshold band is optimal; partial pathwise checks done on paper. prove optimality of a spread-state-dependent threshold class on the pure-jump tick process, or construct a strategy beating it.">
+  <div class="oq-head">
+    <span class="oq-id">T2-34</span>
+    <span class="oq-badge oq-wall">Partial / Wall</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Amaral (2026): threshold-band optimality on the pure-jump tick-grid process</h3>
+  <p class="oq-src"><strong>Source:</strong> Amaral, Optimal Trading of Microstructure Mean Reversion, arXiv:2608.00885v1, Abstract (2026).</p>
+  <p><strong>Already done:</strong> On the OU surrogate, the symmetric threshold band is optimal; partial pathwise checks done on paper.</p>
+  <p><strong>Still open:</strong> Prove optimality of a spread-state-dependent threshold class on the pure-jump tick process, or construct a strategy beating it.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-35 burdzy and pitman (2019): coherent opinions of informed experts (r &gt; 2) ch. 11 partial / wall k. burdzy and j. pitman, arxiv:1903.07773, problems 5.3 and 5.4 (2019). range p in [p*, 1-p*], r &gt;= alpha_0 follows by mixing from kravchenko theorem 1.3. case p &lt; p* (blocked at a two-variable state-0 inequality) and problem 5.4 outside eq. (5.5).">
+  <div class="oq-head">
+    <span class="oq-id">T2-35</span>
+    <span class="oq-badge oq-wall">Partial / Wall</span>
+    <span class="oq-chap">Ch. 11</span>
+  </div>
+  <h3>Burdzy and Pitman (2019): coherent opinions of informed experts (r &gt; 2)</h3>
+  <p class="oq-src"><strong>Source:</strong> K. Burdzy and J. Pitman, arXiv:1903.07773, Problems 5.3 and 5.4 (2019).</p>
+  <p><strong>Already done:</strong> Range p in [p*, 1-p*], r &gt;= alpha_0 follows by mixing from Kravchenko Theorem 1.3.</p>
+  <p><strong>Still open:</strong> Case p &lt; p* (blocked at a two-variable state-0 inequality) and Problem 5.4 outside eq. (5.5).</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-36 cai, li, and wu (2026): exact 2/3 welfare guarantee with endogenous disclosure ch. 13 partial paper proof y. cai, y. li, and j. wu, multi-dimensional screening with endogenous information disclosure, arxiv:2502.17809v3 (2026). lower bound improved from 3/5 (0.6000) to 500/833 (about 0.60024) on paper with exact rational verification. close the gap between 500/833 and 2/3, plus second reader check and lean 4 formalization.">
+  <div class="oq-head">
+    <span class="oq-id">T2-36</span>
+    <span class="oq-badge oq-part">Partial paper proof</span>
+    <span class="oq-chap">Ch. 13</span>
+  </div>
+  <h3>Cai, Li, and Wu (2026): exact 2/3 welfare guarantee with endogenous disclosure</h3>
+  <p class="oq-src"><strong>Source:</strong> Y. Cai, Y. Li, and J. Wu, Multi-Dimensional Screening with Endogenous Information Disclosure, arXiv:2502.17809v3 (2026).</p>
+  <p><strong>Already done:</strong> Lower bound improved from 3/5 (0.6000) to 500/833 (about 0.60024) on paper with exact rational verification.</p>
+  <p><strong>Still open:</strong> Close the gap between 500/833 and 2/3, plus second reader check and Lean 4 formalization.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-37 chen (2026): sequential calibration game off-diagonal bound ch. 12 partial / wall e. chen, narrowing the sequential calibration gap from both sides, arxiv:2612.20611v1, sec. 6 (2026). exact table for n &lt;= 12 and gap-buffering witnesses s(11,5)=4 and s(12,8)=5 &gt; s(11,8)=4. determine whether s(n,m) &lt;= (1/2 - eps) n throughout c sqrt(m) &lt;= n &lt;= m.">
+  <div class="oq-head">
+    <span class="oq-id">T2-37</span>
+    <span class="oq-badge oq-wall">Partial / Wall</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Chen (2026): sequential calibration game off-diagonal bound</h3>
+  <p class="oq-src"><strong>Source:</strong> E. Chen, Narrowing the Sequential Calibration Gap from Both Sides, arXiv:2612.20611v1, Sec. 6 (2026).</p>
+  <p><strong>Already done:</strong> Exact table for n &lt;= 12 and gap-buffering witnesses S(11,5)=4 and S(12,8)=5 &gt; S(11,8)=4.</p>
+  <p><strong>Still open:</strong> Determine whether S(n,m) &lt;= (1/2 - eps) n throughout C sqrt(m) &lt;= n &lt;= m.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-38 cohen (2026): static common posted prices with xos buyers ch. 12 open / wall i. r. cohen, balanced posted prices in stationary two-sided markets, arxiv:2610.31153v1 (2026). exhaustive 12,145-instance search found 0 counterexamples with lp-dual rationing (28+ without rationing); lean route obstruction documented. prove or refute a capacity-sensitive c_min/(c_min + 1) guarantee for static common posted prices with xos buyers.">
+  <div class="oq-head">
+    <span class="oq-id">T2-38</span>
+    <span class="oq-badge oq-wall">Open / Wall</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Cohen (2026): static common posted prices with XOS buyers</h3>
+  <p class="oq-src"><strong>Source:</strong> I. R. Cohen, Balanced Posted Prices in Stationary Two-Sided Markets, arXiv:2610.31153v1 (2026).</p>
+  <p><strong>Already done:</strong> Exhaustive 12,145-instance search found 0 counterexamples with LP-dual rationing (28+ without rationing); Lean route obstruction documented.</p>
+  <p><strong>Still open:</strong> Prove or refute a capacity-sensitive C_min/(C_min + 1) guarantee for static common posted prices with XOS buyers.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-39 cvitanic, prelec, radas, and sikic (2026): smooth ic truth serums for n &gt; 2 ch. 12 partial lean j. cvitanic, d. prelec, s. radas, and h. sikic, arxiv:2611.38434v1, sec. 7, p. 18 (2026). lean-verified c1 strictly ic non-pairwise mechanism for m=2, n=3. complete iff characterization of c1 ic mechanisms in the m x n case with n &gt; 2.">
+  <div class="oq-head">
+    <span class="oq-id">T2-39</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Cvitanic, Prelec, Radas, and Sikic (2026): smooth IC truth serums for n &gt; 2</h3>
+  <p class="oq-src"><strong>Source:</strong> J. Cvitanic, D. Prelec, S. Radas, and H. Sikic, arXiv:2611.38434v1, Sec. 7, p. 18 (2026).</p>
+  <p><strong>Already done:</strong> Lean-verified C1 strictly IC non-pairwise mechanism for m=2, n=3.</p>
+  <p><strong>Still open:</strong> Complete iff characterization of C1 IC mechanisms in the m x n case with n &gt; 2.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-40 halpern, kehne, and tucker-foltz (2022): asymmetric interval disclosure ch. 12 hold / open d. halpern, g. kehne, and j. tucker-foltz, can buyers reveal for a better deal?, ijcai 2022 (arxiv:2106.13882v2), conj. 3.2. checked open; surplus 11/64 verified for the proposed asymmetric partition. check 2025 theses of halpern and tucker-foltz first, then prove or refute optimality over all partitional equilibria.">
+  <div class="oq-head">
+    <span class="oq-id">T2-40</span>
+    <span class="oq-badge oq-hold">Hold / Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Halpern, Kehne, and Tucker-Foltz (2022): asymmetric interval disclosure</h3>
+  <p class="oq-src"><strong>Source:</strong> D. Halpern, G. Kehne, and J. Tucker-Foltz, Can Buyers Reveal for a Better Deal?, IJCAI 2022 (arXiv:2106.13882v2), Conj. 3.2.</p>
+  <p><strong>Already done:</strong> Checked open; surplus 11/64 verified for the proposed asymmetric partition.</p>
+  <p><strong>Still open:</strong> Check 2025 theses of Halpern and Tucker-Foltz first, then prove or refute optimality over all partitional equilibria.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-41 frongillo (2025): infinite-time game-theoretic minimax duality ch. 10 partial lean r. frongillo, minimax duality in game-theoretic probability, arxiv:2512.21026v1, sec. 1.4 p. 11 and sec. 6.2 p. 61 (2025). non-full-support lift of example 4.17 to t = infinity verified in lean. printed full-support conjecture for countably infinite time and infinite outcome sets y = [-1,1] or r.">
+  <div class="oq-head">
+    <span class="oq-id">T2-41</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 10</span>
+  </div>
+  <h3>Frongillo (2025): infinite-time game-theoretic minimax duality</h3>
+  <p class="oq-src"><strong>Source:</strong> R. Frongillo, Minimax Duality in Game-Theoretic Probability, arXiv:2512.21026v1, Sec. 1.4 p. 11 and Sec. 6.2 p. 61 (2025).</p>
+  <p><strong>Already done:</strong> Non-full-support lift of Example 4.17 to T = infinity verified in Lean.</p>
+  <p><strong>Still open:</strong> Printed full-support conjecture for countably infinite time and infinite outcome sets Y = [-1,1] or R.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-42 frongillo (2025): price equality beyond chain of measure sets ch. 10 partial lean r. frongillo, minimax duality in game-theoretic probability, arxiv:2512.21026v1, remark 3.23, p. 44 (2025). finite hahn-banach duality and fin 3 witness verified in lean. conditions for sequential price equality e_bar* = e_bar when delta_0^t = delta_0 fails.">
+  <div class="oq-head">
+    <span class="oq-id">T2-42</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 10</span>
+  </div>
+  <h3>Frongillo (2025): price equality beyond chain of measure sets</h3>
+  <p class="oq-src"><strong>Source:</strong> R. Frongillo, Minimax Duality in Game-Theoretic Probability, arXiv:2512.21026v1, Remark 3.23, p. 44 (2025).</p>
+  <p><strong>Already done:</strong> Finite Hahn-Banach duality and Fin 3 witness verified in Lean.</p>
+  <p><strong>Still open:</strong> Conditions for sequential price equality E_bar* = E_bar when Delta_0^T = Delta_0 fails.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-43 ganesh and hartline (2025): partial-prior reduction frameworks ch. 12 open a. ganesh and j. hartline, combinatorial pen testing, itcs 2025, lipics 325, sec. 7, p. 52:20. lean passes for two bounds on single price rules (no reduction framework yet). identify black-box reduction frameworks preserving consumer-surplus guarantees under single-sample or random-order models.">
+  <div class="oq-head">
+    <span class="oq-id">T2-43</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Ganesh and Hartline (2025): partial-prior reduction frameworks</h3>
+  <p class="oq-src"><strong>Source:</strong> A. Ganesh and J. Hartline, Combinatorial Pen Testing, ITCS 2025, LIPIcs 325, Sec. 7, p. 52:20.</p>
+  <p><strong>Already done:</strong> Lean passes for two bounds on single price rules (no reduction framework yet).</p>
+  <p><strong>Still open:</strong> Identify black-box reduction frameworks preserving consumer-surplus guarantees under single-sample or random-order models.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-44 huleihel and shayevitz (2020): exact constant in mismatched cascades ch. 8 partial w. huleihel and o. shayevitz, aistats 2020, pmlr 108:549-558, arxiv:2006.04117v1, sec. 2, p. 7. limit proved to be 0 on part of the parameter range on paper. characterize lim_{t-&gt;inf} t^{e(p,q)} p_{e,t}(p,q) for rho = 1, rho near 1, rho outside (rho0, rho1), and e &gt;= 1.">
+  <div class="oq-head">
+    <span class="oq-id">T2-44</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-chap">Ch. 8</span>
+  </div>
+  <h3>Huleihel and Shayevitz (2020): exact constant in mismatched cascades</h3>
+  <p class="oq-src"><strong>Source:</strong> W. Huleihel and O. Shayevitz, AISTATS 2020, PMLR 108:549-558, arXiv:2006.04117v1, Sec. 2, p. 7.</p>
+  <p><strong>Already done:</strong> Limit proved to be 0 on part of the parameter range on paper.</p>
+  <p><strong>Still open:</strong> Characterize lim_{t-&gt;inf} t^{E(P,Q)} P_{e,t}(P,Q) for rho = 1, rho near 1, rho outside (rho0, rho1), and E &gt;= 1.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-45 kremer, mansour, and perry (2014): first-best stochastic exploration mechanism ch. 11 partial / wall i. kremer, y. mansour, and m. perry, implementing the wisdom of the crowd, jpe 122(5), 1007 (2014). exact finite-horizon lp, strong-duality ic-adjusted bellman characterization, and t=4,5 randomized pooling example. general closed-form characterization (hits non-indexability and global ic coupling wall).">
+  <div class="oq-head">
+    <span class="oq-id">T2-45</span>
+    <span class="oq-badge oq-wall">Partial / Wall</span>
+    <span class="oq-chap">Ch. 11</span>
+  </div>
+  <h3>Kremer, Mansour, and Perry (2014): first-best stochastic exploration mechanism</h3>
+  <p class="oq-src"><strong>Source:</strong> I. Kremer, Y. Mansour, and M. Perry, Implementing the Wisdom of the Crowd, JPE 122(5), 1007 (2014).</p>
+  <p><strong>Already done:</strong> Exact finite-horizon LP, strong-duality IC-adjusted Bellman characterization, and T=4,5 randomized pooling example.</p>
+  <p><strong>Still open:</strong> General closed-form characterization (hits non-indexability and global IC coupling wall).</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-46 luo and wolitzky (2026): folk theorems for social learning joint limits ch. 11 partial / wall d. luo and a. wolitzky, folk theorems for social learning, arxiv:2611.25280v1, sec. 5, p. 26 (2026). event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified. joint limits delta -&gt; 1 faster than n -&gt; inf (or fixed n) beyond binary signals, and dropping extensive-form correlation in general.">
+  <div class="oq-head">
+    <span class="oq-id">T2-46</span>
+    <span class="oq-badge oq-wall">Partial / Wall</span>
+    <span class="oq-chap">Ch. 11</span>
+  </div>
+  <h3>Luo and Wolitzky (2026): folk theorems for social learning joint limits</h3>
+  <p class="oq-src"><strong>Source:</strong> D. Luo and A. Wolitzky, Folk Theorems for Social Learning, arXiv:2611.25280v1, Sec. 5, p. 26 (2026).</p>
+  <p><strong>Already done:</strong> Event-(1) concentration removal for injective rho_1 and small extremal correlation-free threshold-k equilibrium verified.</p>
+  <p><strong>Still open:</strong> Joint limits delta -&gt; 1 faster than N -&gt; inf (or fixed N) beyond binary signals, and dropping extensive-form correlation in general.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-47 oki and sato (2026): potential function for ascending auctions with frictions ch. 12 open t. oki and r. sato, arxiv:2604.10563v3, problem 6.2, pp. 22-23 (2026). draft counterexample found a missing convex hull in eq. (16) rather than settling the intended question. settle problem 6.2 with the convex hull included.">
+  <div class="oq-head">
+    <span class="oq-id">T2-47</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Oki and Sato (2026): potential function for ascending auctions with frictions</h3>
+  <p class="oq-src"><strong>Source:</strong> T. Oki and R. Sato, arXiv:2604.10563v3, Problem 6.2, pp. 22-23 (2026).</p>
+  <p><strong>Already done:</strong> Draft counterexample found a missing convex hull in eq. (16) rather than settling the intended question.</p>
+  <p><strong>Still open:</strong> Settle Problem 6.2 with the convex hull included.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-48 sasaki (2026): self-confirming similarity and tacit collusion ch. 11, 12 partial s. sasaki, self-confirming similarity, arxiv:2612.38196v1, pp. 58-59 (2026). small-noise kappa &gt; 0 pd polarization, global-maximizer collusive monoculture, and two-group threshold proved. m &gt;= 3 actions, general non-pd bound, learning foundation, and history-dependent play under small noise.">
+  <div class="oq-head">
+    <span class="oq-id">T2-48</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-chap">Ch. 11, 12</span>
+  </div>
+  <h3>Sasaki (2026): self-confirming similarity and tacit collusion</h3>
+  <p class="oq-src"><strong>Source:</strong> S. Sasaki, Self-Confirming Similarity, arXiv:2612.38196v1, pp. 58-59 (2026).</p>
+  <p><strong>Already done:</strong> Small-noise kappa &gt; 0 PD polarization, global-maximizer collusive monoculture, and two-group threshold proved.</p>
+  <p><strong>Still open:</strong> M &gt;= 3 actions, general non-PD bound, learning foundation, and history-dependent play under small noise.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-49 tang and wang (2026): tight ratio of spa with reserve (known 2nd order statistic) ch. 12 partial paper proof z. g. tang and s. wang, robust mechanism design with anonymous information, arxiv:2602.20429v3, sec. 6 (2026). universal interval narrowed to 0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076 on paper (n=2 ratio is 2/3). determine the exact tight worst-case ratio rho* and formalize in lean 4.">
+  <div class="oq-head">
+    <span class="oq-id">T2-49</span>
+    <span class="oq-badge oq-part">Partial paper proof</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Tang and Wang (2026): tight ratio of SPA with reserve (known 2nd order statistic)</h3>
+  <p class="oq-src"><strong>Source:</strong> Z. G. Tang and S. Wang, Robust Mechanism Design with Anonymous Information, arXiv:2602.20429v3, Sec. 6 (2026).</p>
+  <p><strong>Already done:</strong> Universal interval narrowed to 0.5857 &lt; rho* &lt;= 1/1.646 &lt; 0.6076 on paper (n=2 ratio is 2/3).</p>
+  <p><strong>Still open:</strong> Determine the exact tight worst-case ratio rho* and formalize in Lean 4.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-50 zachariadis and yang (2026): bundle-recombining double auction ex-ante rate ch. 12 partial k. e. zachariadis and y. yang, the value of recombining bundles in double auctions, arxiv:2608.06134v4, oa.5.4, p. 65 (2026). positive-part reading refuted; one-good net reading proved on paper (lean checks helper steps only). net reading across the entire bounded reporting box for multi-good rules.">
+  <div class="oq-head">
+    <span class="oq-id">T2-50</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Zachariadis and Yang (2026): bundle-recombining double auction ex-ante rate</h3>
+  <p class="oq-src"><strong>Source:</strong> K. E. Zachariadis and Y. Yang, The Value of Recombining Bundles in Double Auctions, arXiv:2608.06134v4, OA.5.4, p. 65 (2026).</p>
+  <p><strong>Already done:</strong> Positive-part reading refuted; one-good net reading proved on paper (Lean checks helper steps only).</p>
+  <p><strong>Still open:</strong> Net reading across the entire bounded reporting box for multi-good rules.</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-51 brown and mccormick (2026): margin-call mechanic in combinatorial lmsr ch. 4, 12 open p. n. brown and c. mccormick, carroll mechanisms, arxiv:2601.01013v1, sec. 4.5.1, p. 20 (2026). initial status check open; full citing-works list still needs review. does a deterministic margin-call mechanic exist in leveraged combinatorial lmsr markets that prevents both insolvency and capital extraction?">
+  <div class="oq-head">
+    <span class="oq-id">T2-51</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 4, 12</span>
+  </div>
+  <h3>Brown and McCormick (2026): margin-call mechanic in combinatorial LMSR</h3>
+  <p class="oq-src"><strong>Source:</strong> P. N. Brown and C. McCormick, Carroll Mechanisms, arXiv:2601.01013v1, Sec. 4.5.1, p. 20 (2026).</p>
+  <p><strong>Already done:</strong> Initial status check open; full citing-works list still needs review.</p>
+  <p><strong>Still open:</strong> Does a deterministic margin-call mechanic exist in leveraged combinatorial LMSR markets that prevents both insolvency and capital extraction?</p>
+</article>
+<article class="oq-card" data-tier="2" data-search="t2-52 babaioff, kleinberg, and paes leme (2012): optimal revenue from uncommitted buyers ch. 12 partial m. babaioff, r. kleinberg, and r. paes leme, ec 2012, 92-109, open problem 5.1, p. 18. exact height-6 peeling protocol on example 5.3 reaches 0.47 &gt; 0.469435 &gt; 7/15; k-step peeling converges to ~0.48269. characterize revenue-maximizing no-positive-transfer protocols and decide whether target revenue r is algorithmically decidable.">
+  <div class="oq-head">
+    <span class="oq-id">T2-52</span>
+    <span class="oq-badge oq-part">Partial</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Babaioff, Kleinberg, and Paes Leme (2012): optimal revenue from uncommitted buyers</h3>
+  <p class="oq-src"><strong>Source:</strong> M. Babaioff, R. Kleinberg, and R. Paes Leme, EC 2012, 92-109, Open Problem 5.1, p. 18.</p>
+  <p><strong>Already done:</strong> Exact height-6 peeling protocol on Example 5.3 reaches 0.47 &gt; 0.469435 &gt; 7/15; k-step peeling converges to ~0.48269.</p>
+  <p><strong>Still open:</strong> Characterize revenue-maximizing no-positive-transfer protocols and decide whether target revenue R is algorithmically decidable.</p>
+</article>
+</section>
+
+<section id="tier-3" class="oq-section" data-section="3">
+<h2>Tier 3: Specific open problems from literature (checked pool)</h2>
+<p>Verified public open, partial, or wall-documented candidates retained in the checked pool, each with exact source, chapter link, question summary, and solution criterion.</p>
+<article class="oq-card" data-tier="3" data-search="t3-01 primitive conditions for log-convexity of the risk-neutral measure ch. 4, 7 open albagli, hellwig, and tsyvinski (2024), jf 79(4), 2715-2758, doi:10.1111/jofi.13361 (hal hal-04867329v1, pp. 30-31). find primitive conditions ensuring log-convexity of the risk-neutral measure m(theta) under noisy information aggregation beyond the canonical &#x27;fundamental plus noise&#x27; sufficient statistic. primitive density/signal conditions with a proof (or counterexample showing sharpness of condition (17) and additivity).">
+  <div class="oq-head">
+    <span class="oq-id">T3-01</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 4, 7</span>
+  </div>
+  <h3>Primitive conditions for log-convexity of the risk-neutral measure</h3>
+  <p class="oq-src"><strong>Source:</strong> Albagli, Hellwig, and Tsyvinski (2024), JF 79(4), 2715-2758, doi:10.1111/jofi.13361 (HAL hal-04867329v1, pp. 30-31).</p>
+  <p><strong>Question:</strong> Find primitive conditions ensuring log-convexity of the risk-neutral measure m(theta) under noisy information aggregation beyond the canonical &#x27;fundamental plus noise&#x27; sufficient statistic.</p>
+  <p><strong>Solution criterion:</strong> Primitive density/signal conditions with a proof (or counterexample showing sharpness of condition (17) and additivity).</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-02 inf-convolution of finitely many countably additive priors per agent ch. 13 open assa (2026), choquet quantiles, arxiv:2612.33680v1, sec. 7(2). is there a measurable space and finite sets p_1, ..., p_n of countably additive (or atomless) probabilities whose var inf-convolution is finite-valued yet a worst-case var at no level? explicit counterexample space and priors, or proof that every finite-valued inf-convolution is a worst-case var.">
+  <div class="oq-head">
+    <span class="oq-id">T3-02</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 13</span>
+  </div>
+  <h3>Inf-convolution of finitely many countably additive priors per agent</h3>
+  <p class="oq-src"><strong>Source:</strong> Assa (2026), Choquet quantiles, arXiv:2612.33680v1, Sec. 7(2).</p>
+  <p><strong>Question:</strong> Is there a measurable space and finite sets P_1, ..., P_n of countably additive (or atomless) probabilities whose VaR inf-convolution is finite-valued yet a worst-case VaR at no level?</p>
+  <p><strong>Solution criterion:</strong> Explicit counterexample space and priors, or proof that every finite-valued inf-convolution is a worst-case VaR.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-03 convex-minimal ex-ante bounded-sample peer-prediction estimators ch. 12 open aznag, bowers, cummings, hartline, vonallmen, and waggoner (2026), arxiv:2608.16838v1, sec. 5. does the unique convex-minimal unbiased mutual-information estimator extend from fixed-sample estimators to sequential / ex-ante bounded-sample estimators? proof of existence and characterization, or proof that no uniformly minimum-variance stopping estimator exists.">
+  <div class="oq-head">
+    <span class="oq-id">T3-03</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Convex-minimal ex-ante bounded-sample peer-prediction estimators</h3>
+  <p class="oq-src"><strong>Source:</strong> Aznag, Bowers, Cummings, Hartline, vonAllmen, and Waggoner (2026), arXiv:2608.16838v1, Sec. 5.</p>
+  <p><strong>Question:</strong> Does the unique convex-minimal unbiased mutual-information estimator extend from fixed-sample estimators to sequential / ex-ante bounded-sample estimators?</p>
+  <p><strong>Solution criterion:</strong> Proof of existence and characterization, or proof that no uniformly minimum-variance stopping estimator exists.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-04 generalized random-offerer guarantee on ordinary bipartite matching ch. 12 open bei, wu, and zhou (2026), arxiv:2609.37997v1, concluding remarks. what is the exact worst-case gains-from-trade guarantee of gro for ordinary bipartite matching without global knapsack constraints? tight constant strictly above 1/e (or a matching ordinary-matching lower bound reaching 1/e).">
+  <div class="oq-head">
+    <span class="oq-id">T3-04</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Generalized random-offerer guarantee on ordinary bipartite matching</h3>
+  <p class="oq-src"><strong>Source:</strong> Bei, Wu, and Zhou (2026), arXiv:2609.37997v1, Concluding remarks.</p>
+  <p><strong>Question:</strong> What is the exact worst-case gains-from-trade guarantee of GRO for ordinary bipartite matching without global knapsack constraints?</p>
+  <p><strong>Solution criterion:</strong> Tight constant strictly above 1/e (or a matching ordinary-matching lower bound reaching 1/e).</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-05 aggregation strategies beyond linear extremization ch. 11 partial lean neyman and roughgarden (2022), ec 2022, arxiv:2111.03153, sec. 4.4. do more exotic aggregation strategies universally outperform linear extremization for substitutable signals? (lean already proves a tighter k=3 linear cap &lt; 0.726 and refutes one spread-dependent candidate.) an aggregation rule strictly beating optimal linear extremization on all information structures, or a proof of optimality.">
+  <div class="oq-head">
+    <span class="oq-id">T3-05</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 11</span>
+  </div>
+  <h3>Aggregation strategies beyond linear extremization</h3>
+  <p class="oq-src"><strong>Source:</strong> Neyman and Roughgarden (2022), EC 2022, arXiv:2111.03153, Sec. 4.4.</p>
+  <p><strong>Question:</strong> Do more exotic aggregation strategies universally outperform linear extremization for substitutable signals? (Lean already proves a tighter k=3 linear cap &lt; 0.726 and refutes one spread-dependent candidate.)</p>
+  <p><strong>Solution criterion:</strong> An aggregation rule strictly beating optimal linear extremization on all information structures, or a proof of optimality.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-06 learning with player-specific strategies in first-price auctions ch. 12 open bichler, hierhager, and hohener (2026), arxiv:2611.28897v2. whether learning dynamics converge when bidders maintain player-specific asymmetric strategies in first-price auctions (starting with n=2, beta_1 != beta_2). convergence theorem or cycling counterexample for asymmetric initial strategies.">
+  <div class="oq-head">
+    <span class="oq-id">T3-06</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Learning with player-specific strategies in first-price auctions</h3>
+  <p class="oq-src"><strong>Source:</strong> Bichler, Hierhager, and Hohener (2026), arXiv:2611.28897v2.</p>
+  <p><strong>Question:</strong> Whether learning dynamics converge when bidders maintain player-specific asymmetric strategies in first-price auctions (starting with n=2, beta_1 != beta_2).</p>
+  <p><strong>Solution criterion:</strong> Convergence theorem or cycling counterexample for asymmetric initial strategies.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-07 when lotteries strictly help with 3 or more products ch. 12 partial lean cai, li, and wu (2026), arxiv:2502.17809v3, sec. 6, p. 23. which value distributions make randomized allocations strictly valuable under endogenous information disclosure with 3+ products? (binary-type m &gt;= 1 case is lean-verified.) necessary and sufficient condition for |v| &gt;= 3 and m &gt;= 3 products.">
+  <div class="oq-head">
+    <span class="oq-id">T3-07</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>When lotteries strictly help with 3 or more products</h3>
+  <p class="oq-src"><strong>Source:</strong> Cai, Li, and Wu (2026), arXiv:2502.17809v3, Sec. 6, p. 23.</p>
+  <p><strong>Question:</strong> Which value distributions make randomized allocations strictly valuable under endogenous information disclosure with 3+ products? (Binary-type m &gt;= 1 case is Lean-verified.)</p>
+  <p><strong>Solution criterion:</strong> Necessary and sufficient condition for |V| &gt;= 3 and m &gt;= 3 products.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-08 adversarial bilateral trade profit maximization with one-bit feedback ch. 12 open / wall castiglioni, lunghi, and marchesi (2026), arxiv:2611.09558v1, sec. 10, p. 42. does one-bit trade feedback allow o_tilde(t^{2/3}) regret in adversarial bilateral trade profit maximization, or is larger regret unavoidable? algorithm achieving o_tilde(t^{2/3}) regret, or an omega(t^{gamma}) lower bound with gamma &gt; 2/3.">
+  <div class="oq-head">
+    <span class="oq-id">T3-08</span>
+    <span class="oq-badge oq-wall">Open / Wall</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Adversarial bilateral trade profit maximization with one-bit feedback</h3>
+  <p class="oq-src"><strong>Source:</strong> Castiglioni, Lunghi, and Marchesi (2026), arXiv:2611.09558v1, Sec. 10, p. 42.</p>
+  <p><strong>Question:</strong> Does one-bit trade feedback allow O_tilde(T^{2/3}) regret in adversarial bilateral trade profit maximization, or is larger regret unavoidable?</p>
+  <p><strong>Solution criterion:</strong> Algorithm achieving O_tilde(T^{2/3}) regret, or an Omega(T^{gamma}) lower bound with gamma &gt; 2/3.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-09 dynamic pricing with size-2 menus against adversarial values ch. 12 open / wall dai, lin, and slivkins (2026), arxiv:2611.10345v1, sec. 5, p. 23. can size-2 menus attain o_tilde(sqrt(t)) regret against adversarial values (the paper solves i.i.d. values)? algorithm attaining o_tilde(sqrt(t)) adversarial regret, or lower bound strictly exceeding sqrt(t).">
+  <div class="oq-head">
+    <span class="oq-id">T3-09</span>
+    <span class="oq-badge oq-wall">Open / Wall</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Dynamic pricing with size-2 menus against adversarial values</h3>
+  <p class="oq-src"><strong>Source:</strong> Dai, Lin, and Slivkins (2026), arXiv:2611.10345v1, Sec. 5, p. 23.</p>
+  <p><strong>Question:</strong> Can size-2 menus attain O_tilde(sqrt(T)) regret against adversarial values (the paper solves i.i.d. values)?</p>
+  <p><strong>Solution criterion:</strong> Algorithm attaining O_tilde(sqrt(T)) adversarial regret, or lower bound strictly exceeding sqrt(T).</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-10 anomaly discovery and arbitrage trading: proposition 2 equilibrium system ch. 4, 7 partial paper proof dong, liu, lu, sun, and yan (2023/2024), jfqa 59(3), 933-955, online appendix fn. 5, p. 5. establish existence and uniqueness for the nonlinear equilibrium system in proposition 2. (two-period existence proved on paper for strictly interior domain; uniqueness open.) uniqueness proof or counterexample for the nonlinear system, plus lean 4 formalization.">
+  <div class="oq-head">
+    <span class="oq-id">T3-10</span>
+    <span class="oq-badge oq-part">Partial paper proof</span>
+    <span class="oq-chap">Ch. 4, 7</span>
+  </div>
+  <h3>Anomaly discovery and arbitrage trading: Proposition 2 equilibrium system</h3>
+  <p class="oq-src"><strong>Source:</strong> Dong, Liu, Lu, Sun, and Yan (2023/2024), JFQA 59(3), 933-955, Online Appendix fn. 5, p. 5.</p>
+  <p><strong>Question:</strong> Establish existence and uniqueness for the nonlinear equilibrium system in Proposition 2. (Two-period existence proved on paper for strictly interior domain; uniqueness open.)</p>
+  <p><strong>Solution criterion:</strong> Uniqueness proof or counterexample for the nonlinear system, plus Lean 4 formalization.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-11 equity-efficiency trade-offs in multi-unit equitable auctions ch. 12 open finster, loiseau, mauras, molina, and pradelski (2026), arxiv:2403.07799v4, conclusion and sec. d.3. characterize equity-efficiency trade-offs in multi-unit uniform-price vs pay-as-bid auctions where equilibrium allocations can be inefficient (smallest case n=2, d=2). exact efficiency/equity comparison or tight bound across multi-unit demand.">
+  <div class="oq-head">
+    <span class="oq-id">T3-11</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Equity-efficiency trade-offs in multi-unit equitable auctions</h3>
+  <p class="oq-src"><strong>Source:</strong> Finster, Loiseau, Mauras, Molina, and Pradelski (2026), arXiv:2403.07799v4, Conclusion and Sec. D.3.</p>
+  <p><strong>Question:</strong> Characterize equity-efficiency trade-offs in multi-unit uniform-price vs pay-as-bid auctions where equilibrium allocations can be inefficient (smallest case n=2, d=2).</p>
+  <p><strong>Solution criterion:</strong> Exact efficiency/equity comparison or tight bound across multi-unit demand.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-12 characterizing elicitation complexity classes c_k ch. 12 partial lean frongillo, kash, and becker (2016), colt 2016, pmlr 49, question 3, p. 3. characterize the classes c_k = {gamma : elic(gamma) = k}. (strict all-k hierarchy for c_k^{lin} is lean-verified.) iff characterization over all identifiable properties, not only linear elicitation.">
+  <div class="oq-head">
+    <span class="oq-id">T3-12</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Characterizing elicitation complexity classes C_k</h3>
+  <p class="oq-src"><strong>Source:</strong> Frongillo, Kash, and Becker (2016), COLT 2016, PMLR 49, Question 3, p. 3.</p>
+  <p><strong>Question:</strong> Characterize the classes C_k = {Gamma : elic(Gamma) = k}. (Strict all-k hierarchy for C_k^{lin} is Lean-verified.)</p>
+  <p><strong>Solution criterion:</strong> Iff characterization over all identifiable properties, not only linear elicitation.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-13 geometric characterization of elicitable vector-valued properties ch. 12 partial lean frongillo, kash, and becker (2016), colt 2016, pmlr 49, question 1, p. 3. which vector-valued properties gamma : p -&gt; r^k are elicitable? (concrete k=2, n=4 hessian-psd obstruction is lean-verified.) full geometric iff level-set characterization for arbitrary dimension k.">
+  <div class="oq-head">
+    <span class="oq-id">T3-13</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Geometric characterization of elicitable vector-valued properties</h3>
+  <p class="oq-src"><strong>Source:</strong> Frongillo, Kash, and Becker (2016), COLT 2016, PMLR 49, Question 1, p. 3.</p>
+  <p><strong>Question:</strong> Which vector-valued properties Gamma : P -&gt; R^k are elicitable? (Concrete k=2, n=4 Hessian-PSD obstruction is Lean-verified.)</p>
+  <p><strong>Solution criterion:</strong> Full geometric iff level-set characterization for arbitrary dimension k.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-14 characterizing all loss functions eliciting a given property ch. 12 partial lean frongillo, kash, and becker (2016), colt 2016, pmlr 49, question 2, p. 3. given an elicitable property gamma : p -&gt; r, characterize all loss functions l(r, y) eliciting gamma. (binary special case verified in lean.) complete characterization for general outcome spaces and properties.">
+  <div class="oq-head">
+    <span class="oq-id">T3-14</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Characterizing all loss functions eliciting a given property</h3>
+  <p class="oq-src"><strong>Source:</strong> Frongillo, Kash, and Becker (2016), COLT 2016, PMLR 49, Question 2, p. 3.</p>
+  <p><strong>Question:</strong> Given an elicitable property Gamma : P -&gt; R, characterize all loss functions L(r, y) eliciting Gamma. (Binary special case verified in Lean.)</p>
+  <p><strong>Solution criterion:</strong> Complete characterization for general outcome spaces and properties.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-15 exact approximation ratio of max{srev, brev} in multi-item auctions ch. 12 open giannakopoulos and hahn (2026), arxiv:2609.35711v3, concluding remarks. pin down the exact approximation ratio of max{srev, brev} for general independent items, currently bounded in [2.19, 2.5] (and [1.1877, 2.15] for i.i.d.). tight constant matching upper and lower bounds.">
+  <div class="oq-head">
+    <span class="oq-id">T3-15</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Exact approximation ratio of max{SREV, BREV} in multi-item auctions</h3>
+  <p class="oq-src"><strong>Source:</strong> Giannakopoulos and Hahn (2026), arXiv:2609.35711v3, Concluding remarks.</p>
+  <p><strong>Question:</strong> Pin down the exact approximation ratio of max{SREV, BREV} for general independent items, currently bounded in [2.19, 2.5] (and [1.1877, 2.15] for i.i.d.).</p>
+  <p><strong>Solution criterion:</strong> Tight constant matching upper and lower bounds.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-16 superlinear trading costs without a power bound (orlicz spaces) ch. 7 open guasoni and rasonyi (2015), ann. appl. probab. 25(4), 2066-2095, arxiv:1506.05895, remark 2.4, p. 7. can the power-law lower bound g_t(x) &gt;= h_t |x|^alpha (alpha &gt; 1) be weakened to a uniform superlinearity condition lim_{|x|-&gt;inf} g(omega, x)/|x| = inf using orlicz spaces? proof of the superhedging/no-arbitrage estimates under uniform orlicz superlinearity, or counterexample.">
+  <div class="oq-head">
+    <span class="oq-id">T3-16</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Superlinear trading costs without a power bound (Orlicz spaces)</h3>
+  <p class="oq-src"><strong>Source:</strong> Guasoni and Rasonyi (2015), Ann. Appl. Probab. 25(4), 2066-2095, arXiv:1506.05895, Remark 2.4, p. 7.</p>
+  <p><strong>Question:</strong> Can the power-law lower bound G_t(x) &gt;= H_t |x|^alpha (alpha &gt; 1) be weakened to a uniform superlinearity condition lim_{|x|-&gt;inf} g(omega, x)/|x| = inf using Orlicz spaces?</p>
+  <p><strong>Solution criterion:</strong> Proof of the superhedging/no-arbitrage estimates under uniform Orlicz superlinearity, or counterexample.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-17 uniqueness and computation in discriminatory multi-unit auctions ch. 12 open hortacsu and kastl (2012), jpe 120(5), 833-881, fn. 27 (see also hortacsu and mcadams 2010, jpe 118(6)). whether equilibrium is unique in discriminatory multi-unit auctions under symmetric ipv, and how to compute equilibria in asymmetric discriminatory auctions. uniqueness proof or multiplicity counterexample, and/or provably convergent computation method.">
+  <div class="oq-head">
+    <span class="oq-id">T3-17</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Uniqueness and computation in discriminatory multi-unit auctions</h3>
+  <p class="oq-src"><strong>Source:</strong> Hortacsu and Kastl (2012), JPE 120(5), 833-881, fn. 27 (see also Hortacsu and McAdams 2010, JPE 118(6)).</p>
+  <p><strong>Question:</strong> Whether equilibrium is unique in discriminatory multi-unit auctions under symmetric IPV, and how to compute equilibria in asymmetric discriminatory auctions.</p>
+  <p><strong>Solution criterion:</strong> Uniqueness proof or multiplicity counterexample, and/or provably convergent computation method.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-18 anonymous pricing revenue guarantee for mixed bidders ch. 12 partial lean jiang and skoulakis (2026), arxiv:2606.30162v1, sec. 8. close the gap between 1/e and 1/c* for anonymous posted pricing facing mixed value- and utility-maximizing bidders. (pure-value/regular case closed in lean; opt &lt;= myerson(g) route refuted for hybrids.) exact sup opt/rev_ap with hybrid bidders in [c*, e].">
+  <div class="oq-head">
+    <span class="oq-id">T3-18</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Anonymous pricing revenue guarantee for mixed bidders</h3>
+  <p class="oq-src"><strong>Source:</strong> Jiang and Skoulakis (2026), arXiv:2606.30162v1, Sec. 8.</p>
+  <p><strong>Question:</strong> Close the gap between 1/e and 1/C* for anonymous posted pricing facing mixed value- and utility-maximizing bidders. (Pure-value/regular case closed in Lean; OPT &lt;= Myerson(G) route refuted for hybrids.)</p>
+  <p><strong>Solution criterion:</strong> Exact sup OPT/REV_AP with hybrid bidders in [C*, e].</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-19 is the tight opt/ar ratio attained only as n -&gt; infinity? ch. 12 open jin, lu, tang, and xiao (2020), sicomp 49(5), 927-958, arxiv:1804.00480v2. is the tight opt/ar ratio (currently in [2.15, c* approx 2.6202]) over regular distributions attained at finite n or only in the limit n -&gt; infinity? proof of strict monotonicity/limiting attainment, or explicit finite-n extremal instance.">
+  <div class="oq-head">
+    <span class="oq-id">T3-19</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Is the tight OPT/AR ratio attained only as n -&gt; infinity?</h3>
+  <p class="oq-src"><strong>Source:</strong> Jin, Lu, Tang, and Xiao (2020), SICOMP 49(5), 927-958, arXiv:1804.00480v2.</p>
+  <p><strong>Question:</strong> Is the tight OPT/AR ratio (currently in [2.15, C* approx 2.6202]) over regular distributions attained at finite n or only in the limit n -&gt; infinity?</p>
+  <p><strong>Solution criterion:</strong> Proof of strict monotonicity/limiting attainment, or explicit finite-n extremal instance.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-20 tightness of (1 + a^2) local-optimum bound in a-submodular exchange economies ch. 12 open lehmann (2020), arxiv:1807.00304v4, sec. 1, 11, and 15. for a &gt; 1, does there exist a finite a-submodular exchange economy with a local optimum f and fractional allocation x attaining val(x) = (1 + a^2) val(f)? exact extremal family attaining 1 + a^2, or strictly sharper upper bound.">
+  <div class="oq-head">
+    <span class="oq-id">T3-20</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Tightness of (1 + a^2) local-optimum bound in a-submodular exchange economies</h3>
+  <p class="oq-src"><strong>Source:</strong> Lehmann (2020), arXiv:1807.00304v4, Sec. 1, 11, and 15.</p>
+  <p><strong>Question:</strong> For a &gt; 1, does there exist a finite a-submodular exchange economy with a local optimum f and fractional allocation x attaining val(x) = (1 + a^2) val(f)?</p>
+  <p><strong>Solution criterion:</strong> Exact extremal family attaining 1 + a^2, or strictly sharper upper bound.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-21 common-price bilateral trade for k &gt;= 3 units ch. 12 partial lean lin et al. (2026), arxiv:2609.35888v2, sec. 15, p. 33. exact common-price welfare constants and extremal structures for k &gt;= 3 units. (lean verifies a 2x2 rational k=3 instance strictly below 0.7275 &lt; 0.7290804.) exact constant r_3* (and general k &gt;= 3) with matching upper and lower bounds.">
+  <div class="oq-head">
+    <span class="oq-id">T3-21</span>
+    <span class="oq-badge oq-part">Partial Lean</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Common-price bilateral trade for k &gt;= 3 units</h3>
+  <p class="oq-src"><strong>Source:</strong> Lin et al. (2026), arXiv:2609.35888v2, Sec. 15, p. 33.</p>
+  <p><strong>Question:</strong> Exact common-price welfare constants and extremal structures for k &gt;= 3 units. (Lean verifies a 2x2 rational k=3 instance strictly below 0.7275 &lt; 0.7290804.)</p>
+  <p><strong>Solution criterion:</strong> Exact constant r_3* (and general k &gt;= 3) with matching upper and lower bounds.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-22 liu and longstaff (2004): collateralized arbitrage beyond log utility ch. 4, 7 open / wall j. liu and f. a. longstaff, rfs 17(3), 611-641 (2004), p. 636, doi:10.1093/rfs/hhg029. do underinvestment in collateralized arbitrage and possible interim losses before convergence hold for virtually all risk-averse preferences beyond log utility? proof for a specified continuous-time or multi-period collateralized model with general risk aversion, or counterexample (note: 1-period crra fails underinvestment).">
+  <div class="oq-head">
+    <span class="oq-id">T3-22</span>
+    <span class="oq-badge oq-wall">Open / Wall</span>
+    <span class="oq-chap">Ch. 4, 7</span>
+  </div>
+  <h3>Liu and Longstaff (2004): collateralized arbitrage beyond log utility</h3>
+  <p class="oq-src"><strong>Source:</strong> J. Liu and F. A. Longstaff, RFS 17(3), 611-641 (2004), p. 636, doi:10.1093/rfs/hhg029.</p>
+  <p><strong>Question:</strong> Do underinvestment in collateralized arbitrage and possible interim losses before convergence hold for virtually all risk-averse preferences beyond log utility?</p>
+  <p><strong>Solution criterion:</strong> Proof for a specified continuous-time or multi-period collateralized model with general risk aversion, or counterexample (note: 1-period CRRA fails underinvestment).</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-23 finite message complexity in bilateral trade with finite types ch. 12 open / wall mao, paes leme, and wang (2022), arxiv:2106.02150v1, sec. 3.4, p. 12. for finite buyer and seller type spaces, is the bilateral-trade message complexity c(d_b, d_s) always finite? general finiteness proof, or explicit finite-type prior pair (d_b, d_s) with c(d_b, d_s) = infinity.">
+  <div class="oq-head">
+    <span class="oq-id">T3-23</span>
+    <span class="oq-badge oq-wall">Open / Wall</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Finite message complexity in bilateral trade with finite types</h3>
+  <p class="oq-src"><strong>Source:</strong> Mao, Paes Leme, and Wang (2022), arXiv:2106.02150v1, Sec. 3.4, p. 12.</p>
+  <p><strong>Question:</strong> For finite buyer and seller type spaces, is the bilateral-trade message complexity C(D_B, D_S) always finite?</p>
+  <p><strong>Solution criterion:</strong> General finiteness proof, or explicit finite-type prior pair (D_B, D_S) with C(D_B, D_S) = infinity.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-24 mayerhofer (2024): non-asymptotic spread threshold eps_0 for control-limit optimality ch. 7 open / wall e. mayerhofer, almost perfect shadow prices, arxiv:2401.00970v2, pp. 13-14, problem 3 (2024). determine an explicit minimum bid-ask spread eps_0 for which control-limit optimal strategies and asymptotic expansions hold (or show optimality for all eps in (0,1)). explicit eps_0 covering realistic spreads, all-eps proof, or breakdown counterexample for large eps.">
+  <div class="oq-head">
+    <span class="oq-id">T3-24</span>
+    <span class="oq-badge oq-wall">Open / Wall</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Mayerhofer (2024): non-asymptotic spread threshold eps_0 for control-limit optimality</h3>
+  <p class="oq-src"><strong>Source:</strong> E. Mayerhofer, Almost Perfect Shadow Prices, arXiv:2401.00970v2, pp. 13-14, problem 3 (2024).</p>
+  <p><strong>Question:</strong> Determine an explicit minimum bid-ask spread eps_0 for which control-limit optimal strategies and asymptotic expansions hold (or show optimality for all eps in (0,1)).</p>
+  <p><strong>Solution criterion:</strong> Explicit eps_0 covering realistic spreads, all-eps proof, or breakdown counterexample for large eps.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-25 exact minimax sequential calibration exponent gamma* ch. 12 open g. noarov, optimal sequential calibration, arxiv:2612.31356v1, sec. 1.5 (2026). determine the exact numerical value of the minimax sequential binary calibration exponent gamma* within (0.58008, 200/329]. exact value or strictly sharper proven upper/lower bounds via the weighted record game.">
+  <div class="oq-head">
+    <span class="oq-id">T3-25</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Exact minimax sequential calibration exponent gamma*</h3>
+  <p class="oq-src"><strong>Source:</strong> G. Noarov, Optimal Sequential Calibration, arXiv:2612.31356v1, Sec. 1.5 (2026).</p>
+  <p><strong>Question:</strong> Determine the exact numerical value of the minimax sequential binary calibration exponent gamma* within (0.58008, 200/329].</p>
+  <p><strong>Solution criterion:</strong> Exact value or strictly sharper proven upper/lower bounds via the weighted record game.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-26 targeted-loss exposure frontier without rank locality ch. 12 open odahara (2026), arxiv:2607.29518v1. characterize the targeted-loss exposure frontier beyond rank-local classes (smallest open case: n=3 symmetric u[0,1] bidders). exact frontier bound or explicit violation instance for n &gt;= 3.">
+  <div class="oq-head">
+    <span class="oq-id">T3-26</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Targeted-loss exposure frontier without rank locality</h3>
+  <p class="oq-src"><strong>Source:</strong> Odahara (2026), arXiv:2607.29518v1.</p>
+  <p><strong>Question:</strong> Characterize the targeted-loss exposure frontier beyond rank-local classes (smallest open case: n=3 symmetric U[0,1] bidders).</p>
+  <p><strong>Solution criterion:</strong> Exact frontier bound or explicit violation instance for n &gt;= 3.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-27 ostrovsky (2012): non-separable security, generic prior (remaining questions) ch. 4 open m. ostrovsky, econometrica 80(6), 2615 (2012). for a small generic perturbation of example 1 with a non-separable security, characterize aggregating and non-aggregating equilibria in the strategic trading game (note: mixed-msr sub-question is solved as #193). existence or non-existence proof in the strategic trading game (not only msr).">
+  <div class="oq-head">
+    <span class="oq-id">T3-27</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 4</span>
+  </div>
+  <h3>Ostrovsky (2012): non-separable security, generic prior (remaining questions)</h3>
+  <p class="oq-src"><strong>Source:</strong> M. Ostrovsky, Econometrica 80(6), 2615 (2012).</p>
+  <p><strong>Question:</strong> For a small generic perturbation of Example 1 with a non-separable security, characterize aggregating and non-aggregating equilibria in the strategic trading game (note: mixed-MSR sub-question is solved as #193).</p>
+  <p><strong>Solution criterion:</strong> Existence or non-existence proof in the strategic trading game (not only MSR).</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-28 takayama (2021): unrestricted multiperiod kyle equilibrium uniqueness ch. 7 open / wall s. takayama, jedc 125 (2021), article 104086, doi:10.1016/j.jedc.2021.104086. in the finite-horizon single-insider gaussian kyle (1985) model, settle equilibrium uniqueness over the unrestricted admissible strategy class beyond linear/analytic restrictions. unrestricted uniqueness proof or a non-linear equilibrium counterexample.">
+  <div class="oq-head">
+    <span class="oq-id">T3-28</span>
+    <span class="oq-badge oq-wall">Open / Wall</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Takayama (2021): unrestricted multiperiod Kyle equilibrium uniqueness</h3>
+  <p class="oq-src"><strong>Source:</strong> S. Takayama, JEDC 125 (2021), article 104086, doi:10.1016/j.jedc.2021.104086.</p>
+  <p><strong>Question:</strong> In the finite-horizon single-insider Gaussian Kyle (1985) model, settle equilibrium uniqueness over the unrestricted admissible strategy class beyond linear/analytic restrictions.</p>
+  <p><strong>Solution criterion:</strong> Unrestricted uniqueness proof or a non-linear equilibrium counterexample.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-29 vodret et al. (2021): uniqueness of linear stationary kyle equilibrium ch. 7 open m. vodret, i. mastromatteo, b. toth, and m. benzaquen, j. stat. mech. 2021, 033410, arxiv:2011.10242v3, sec. 3.1, p. 5. prove or refute uniqueness of the linear stationary equilibrium (fixed point of causal-kernel map eq. (18)) for mean-reverting dividends and general autocovariances. uniqueness proof under explicit kernel/autocovariance hypotheses, or a second linear stationary equilibrium.">
+  <div class="oq-head">
+    <span class="oq-id">T3-29</span>
+    <span class="oq-badge oq-open">Open</span>
+    <span class="oq-chap">Ch. 7</span>
+  </div>
+  <h3>Vodret et al. (2021): uniqueness of linear stationary Kyle equilibrium</h3>
+  <p class="oq-src"><strong>Source:</strong> M. Vodret, I. Mastromatteo, B. Toth, and M. Benzaquen, J. Stat. Mech. 2021, 033410, arXiv:2011.10242v3, Sec. 3.1, p. 5.</p>
+  <p><strong>Question:</strong> Prove or refute uniqueness of the linear stationary equilibrium (fixed point of causal-kernel map eq. (18)) for mean-reverting dividends and general autocovariances.</p>
+  <p><strong>Solution criterion:</strong> Uniqueness proof under explicit kernel/autocovariance hypotheses, or a second linear stationary equilibrium.</p>
+</article>
+<article class="oq-card" data-tier="3" data-search="t3-30 brier-score collective miscalibration for n &gt;= 2 symmetric agents (conj. 9) ch. 12 open (statement mismatch) z. wang, when individually calibrated models become collectively miscalibrated, arxiv:2605.18858v1, app. a.1, conj. 9, p. 14 (2026). determine the exact closed-form brier-optimal deviation for n &gt;= 2 correlated symmetric agents. note: theorem 8 eq. (3) and conjecture 9 eq. (8) disagree by a factor of 2 at n=2 (e.g. rho=1, e[b_i]=1/4 gives 1/8 vs 1/16). reconcile the factor-of-2 discrepancy in the source model, then prove the corrected formula for all n &gt;= 2.">
+  <div class="oq-head">
+    <span class="oq-id">T3-30</span>
+    <span class="oq-badge oq-wall">Open (statement mismatch)</span>
+    <span class="oq-chap">Ch. 12</span>
+  </div>
+  <h3>Brier-score collective miscalibration for n &gt;= 2 symmetric agents (Conj. 9)</h3>
+  <p class="oq-src"><strong>Source:</strong> Z. Wang, When Individually Calibrated Models Become Collectively Miscalibrated, arXiv:2605.18858v1, App. A.1, Conj. 9, p. 14 (2026).</p>
+  <p><strong>Question:</strong> Determine the exact closed-form Brier-optimal deviation for n &gt;= 2 correlated symmetric agents. Note: Theorem 8 Eq. (3) and Conjecture 9 Eq. (8) disagree by a factor of 2 at n=2 (e.g. rho=1, E[b_i]=1/4 gives 1/8 vs 1/16).</p>
+  <p><strong>Solution criterion:</strong> Reconcile the factor-of-2 discrepancy in the source model, then prove the corrected formula for all n &gt;= 2.</p>
+</article>
+</section>
+
+<section id="tier-4" class="oq-section" data-section="4">
+<h2>Tier 4: Empirical testing, journal-version checks, and formalization tasks</h2>
+<p>Empirical tests, direct measurements, source checks, journal-version comparisons, and verification tasks. See <a href="test-it.html">Empirical tests</a>, <a href="checked.html">How it is checked</a>, <a href="disagreements.html">Disagreements</a>, and <a href="take-part.html">Take part</a> for submission mechanics and compute sharing.</p>
+<article class="oq-card" data-tier="4" data-search="t4-01 run or refute the 9 prepared prediction suites and 41 frozen forecasts empirical test call for empirical tests test open suites such as lost-analysts, bubbles, gap-map part 2, and open frozen forecasts (prediction_alone.md, prediction_one_change.md, prediction_deal.md, prediction_beginners.md, prediction_who.md, prediction_debt.md, forecast_half_yearly.md, forecast_after.md, forecast_looking.md, forecast_house.md, draft_forecast.md). refutations are published openly.">
+  <div class="oq-head">
+    <span class="oq-id">T4-01</span>
+    <span class="oq-badge oq-task">Empirical test</span>
+    <a class="oq-chap" href="test-it.html">Call for Empirical Tests</a>
+  </div>
+  <h3>Run or refute the 9 prepared prediction suites and 41 frozen forecasts</h3>
+  <p>Test open suites such as lost-analysts, bubbles, gap-map Part 2, and open frozen forecasts (PREDICTION_ALONE.md, PREDICTION_ONE_CHANGE.md, PREDICTION_DEAL.md, PREDICTION_BEGINNERS.md, PREDICTION_WHO.md, PREDICTION_DEBT.md, FORECAST_HALF_YEARLY.md, FORECAST_AFTER.md, FORECAST_LOOKING.md, FORECAST_HOUSE.md, DRAFT_FORECAST.md). Refutations are published openly.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-02 count the money that stood ready against one named gap (former task 4) measurement chapter 7, sec. 7.5 pick one known gap between two prices and tabulate whose money stood ready to bet against it before it opened, at what date, and from which public source (see also chapter 4, sec. 4.2.7).">
+  <div class="oq-head">
+    <span class="oq-id">T4-02</span>
+    <span class="oq-badge oq-task">Measurement</span>
+    <a class="oq-chap" href="chapters/how-large.html">Chapter 7, Sec. 7.5</a>
+  </div>
+  <h3>Count the money that stood ready against one named gap (former Task 4)</h3>
+  <p>Pick one known gap between two prices and tabulate whose money stood ready to bet against it before it opened, at what date, and from which public source (see also Chapter 4, Sec. 4.2.7).</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-03 estimate the hazard rate that an error ends by its age (former task 5) empirical test chapter 8, sec. 8.5 choose a class with many cases and open data (warrants, tokens, small new shares), pre-specify error and end definitions, publish code and data url, and account for right-censored open cases.">
+  <div class="oq-head">
+    <span class="oq-id">T4-03</span>
+    <span class="oq-badge oq-task">Empirical test</span>
+    <a class="oq-chap" href="chapters/how-long.html">Chapter 8, Sec. 8.5</a>
+  </div>
+  <h3>Estimate the hazard rate that an error ends by its age (former Task 5)</h3>
+  <p>Choose a class with many cases and open data (warrants, tokens, small new shares), pre-specify error and end definitions, publish code and data URL, and account for right-censored open cases.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-04 natural experiment: did more arbitrage capital shorten a real gap? (former task 6) empirical test chapter 8, sec. 8.2.5 and 8.3.5 identify a real gap with an exogenous shift in arbitrage capital measured apart from the gap itself, and compare closing speeds before and after with uncertainty and confounders.">
+  <div class="oq-head">
+    <span class="oq-id">T4-04</span>
+    <span class="oq-badge oq-task">Empirical test</span>
+    <a class="oq-chap" href="chapters/how-long.html">Chapter 8, Sec. 8.2.5 and 8.3.5</a>
+  </div>
+  <h3>Natural experiment: did more arbitrage capital shorten a real gap? (former Task 6)</h3>
+  <p>Identify a real gap with an exogenous shift in arbitrage capital measured apart from the gap itself, and compare closing speeds before and after with uncertainty and confounders.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-05 plan a measurement of money-weighted mistake correlation (former task 7) measurement chapter 5, sec. 5.3.4 and 5.11 identify an investor-holdings register linked with expectations across a boom, define the estimator, and validate nominal coverage (e.g., 95%) on synthetic data where ground truth is known.">
+  <div class="oq-head">
+    <span class="oq-id">T4-05</span>
+    <span class="oq-badge oq-task">Measurement</span>
+    <a class="oq-chap" href="chapters/going-wrong.html">Chapter 5, Sec. 5.3.4 and 5.11</a>
+  </div>
+  <h3>Plan a measurement of money-weighted mistake correlation (former Task 7)</h3>
+  <p>Identify an investor-holdings register linked with expectations across a boom, define the estimator, and validate nominal coverage (e.g., 95%) on synthetic data where ground truth is known.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-06 count how often prices are off by a factor of two (former task 8) measurement chapter 7, sec. 7.5 pre-specify a class of claims whose terminal value is later observed, count how often price misses value by 2x or more with uncertainty, and separate surprise from error (chapter 3, sec. 3.3).">
+  <div class="oq-head">
+    <span class="oq-id">T4-06</span>
+    <span class="oq-badge oq-task">Measurement</span>
+    <a class="oq-chap" href="chapters/how-large.html">Chapter 7, Sec. 7.5</a>
+  </div>
+  <h3>Count how often prices are off by a factor of two (former Task 8)</h3>
+  <p>Pre-specify a class of claims whose terminal value is later observed, count how often price misses value by 2x or more with uncertainty, and separate surprise from error (Chapter 3, Sec. 3.3).</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-07 find uninformed order sizes per contract in a betting market (former task 9) measurement chapter 3, sec. 3.8 locate a published source or open dataset giving uninformed order volume per contract (without using bet outcomes) to test the earnings bound in chapter 4, sec. 4.3.8.">
+  <div class="oq-head">
+    <span class="oq-id">T4-07</span>
+    <span class="oq-badge oq-task">Measurement</span>
+    <a class="oq-chap" href="chapters/seeing-wrong.html">Chapter 3, Sec. 3.8</a>
+  </div>
+  <h3>Find uninformed order sizes per contract in a betting market (former Task 9)</h3>
+  <p>Locate a published source or open dataset giving uninformed order volume per contract (without using bet outcomes) to test the earnings bound in Chapter 4, Sec. 4.3.8.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-08 read abstract-only sources in chapter 5 in full (former task 1) source check chapter 5 take ten works cited from abstracts in monograph/going-wrong/sources.bib, read them in full, and return exact page numbers and revised wording where our sentence is wrong or too strong.">
+  <div class="oq-head">
+    <span class="oq-id">T4-08</span>
+    <span class="oq-badge oq-task">Source check</span>
+    <a class="oq-chap" href="chapters/going-wrong.html">Chapter 5</a>
+  </div>
+  <h3>Read abstract-only sources in Chapter 5 in full (former Task 1)</h3>
+  <p>Take ten works cited from abstracts in monograph/going-wrong/sources.bib, read them in full, and return exact page numbers and revised wording where our sentence is wrong or too strong.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-09 check published work against chapter 2 table 2.7 gaps (former task 2) literature check chapter 2, sec. 2.7 find papers that explain items listed as unexplained by risk-pricing or behavioral accounts in table 2.7; report assumptions, what is answered, and what remains open.">
+  <div class="oq-head">
+    <span class="oq-id">T4-09</span>
+    <span class="oq-badge oq-task">Literature check</span>
+    <a class="oq-chap" href="chapters/right-price.html">Chapter 2, Sec. 2.7</a>
+  </div>
+  <h3>Check published work against Chapter 2 Table 2.7 gaps (former Task 2)</h3>
+  <p>Find papers that explain items listed as unexplained by risk-pricing or behavioral accounts in Table 2.7; report assumptions, what is answered, and what remains open.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-10 search for an earlier source of dispersed-belief error vanishing (former task 3) prior-art check chapter 4, sec. 4.3.3 check whether price-taking traders losing a shared mistake as order noise vanishes (and its rate) already appears in print, starting from lambert-ostrovsky-panov (2018) and lou et al. (2019).">
+  <div class="oq-head">
+    <span class="oq-id">T4-10</span>
+    <span class="oq-badge oq-task">Prior-art check</span>
+    <a class="oq-chap" href="chapters/what-keeps-right.html">Chapter 4, Sec. 4.3.3</a>
+  </div>
+  <h3>Search for an earlier source of dispersed-belief error vanishing (former Task 3)</h3>
+  <p>Check whether price-taking traders losing a shared mistake as order noise vanishes (and its rate) already appears in print, starting from Lambert-Ostrovsky-Panov (2018) and Lou et al. (2019).</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-11 verify paywalled journal versions for held items and disagreements journal check disagreements compare preprint vs. final published pdfs for items on hold or in disagreements: zhang and vasconcelos (ieee cdc 2024), bayraktar and yu (math. finance 2018), carre-collin-dufresne-gabriel (jet 2022), bernhardt and miao (jf 2004), jarrow and larsson (2018, 2020), barlevy and veronesi (jet 2003), and barzykin-bergault-gueant (math. finance 2023).">
+  <div class="oq-head">
+    <span class="oq-id">T4-11</span>
+    <span class="oq-badge oq-task">Journal check</span>
+    <a class="oq-chap" href="disagreements.html">Disagreements</a>
+  </div>
+  <h3>Verify paywalled journal versions for held items and disagreements</h3>
+  <p>Compare preprint vs. final published PDFs for items on hold or in Disagreements: Zhang and Vasconcelos (IEEE CDC 2024), Bayraktar and Yu (Math. Finance 2018), Carre-Collin-Dufresne-Gabriel (JET 2022), Bernhardt and Miao (JF 2004), Jarrow and Larsson (2018, 2020), Barlevy and Veronesi (JET 2003), and Barzykin-Bergault-Gueant (Math. Finance 2023).</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-12 settle open or re-read items in the verification ledger (former task 12) verification how it is checked pick an open item in verification/ledger/table.md (excluding working: entries), verify it, and record the verdict (including failures) using ledger.py add and ledger.py validate.">
+  <div class="oq-head">
+    <span class="oq-id">T4-12</span>
+    <span class="oq-badge oq-task">Verification</span>
+    <a class="oq-chap" href="checked.html">How it is checked</a>
+  </div>
+  <h3>Settle open or re-read items in the verification ledger (former Task 12)</h3>
+  <p>Pick an open item in verification/ledger/TABLE.md (excluding working: entries), verify it, and record the verdict (including failures) using ledger.py add and ledger.py validate.</p>
+</article>
+<article class="oq-card" data-tier="4" data-search="t4-13 close lean 4 / mathlib gaps for paper-only proofs formalization take part formalize any paper-only proof listed in tier 2 (especially t2-01 through t2-10), or document new mathlib primitives needed (stochastic integrals, pdmp control, parabolic sobolev/abp, and kernel-scale certificate checking without native_decide).">
+  <div class="oq-head">
+    <span class="oq-id">T4-13</span>
+    <span class="oq-badge oq-task">Formalization</span>
+    <a class="oq-chap" href="take-part.html">Take part</a>
+  </div>
+  <h3>Close Lean 4 / Mathlib gaps for paper-only proofs</h3>
+  <p>Formalize any paper-only proof listed in Tier 2 (especially T2-01 through T2-10), or document new Mathlib primitives needed (stochastic integrals, PDMP control, parabolic Sobolev/ABP, and kernel-scale certificate checking without native_decide).</p>
+</article>
+</section>
+
+<section id="how-to-pick-up">
+<h2>How to pick up a problem (for humans and AI agents)</h2>
+<div class="oq-protocol">
 <ol>
-<li>What is in print about it is gathered, evidence and theory.</li>
-<li>A candidate must say something that it was not given and that could be false.</li>
-<li>Agents that did not write it try to break it, and search for it in print.</li>
-<li>If it survives, it is proved, read again and published as a new companion work or as part of an old one.</li>
-<li>If it fails, it goes into the record with the reason, so that nobody has to repeat the same attempt. The question itself stays open: not found does not mean that no answer exists.</li>
+  <li><strong>Verify it is still open first.</strong> Check the latest revision of the cited paper, citing works, and <a href="solved-problems.html">Open problems solved</a> so effort is not duplicated.</li>
+  <li><strong>Solve in full or clearly mark a part.</strong> State exact assumptions, quantifiers, and domain. A partial proof or counterexample is welcome if labeled plainly as a part.</li>
+  <li><strong>Formalize in Lean 4 when feasible.</strong> Aim for zero <code>sorry</code>, zero <code>native_decide</code>, standard axioms only (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>), and a concrete nonvacuous witness example.</li>
+  <li><strong>Disclose gaps and prior exposure.</strong> Note any remaining paper-only steps, unread paywalled versions, failed attempts, and which AI models or humans produced and checked the work.</li>
+  <li><strong>Submit openly.</strong> Coordinate in <a href="https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/ideas">GitHub Discussions</a>, submit via <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">issue</a> or <a href="https://github.com/sebthedoc/the-price-of-being-right/pulls">pull request</a>, or write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>. See <a href="take-part.html">Take part</a> for guidelines and crediting.</li>
 </ol>
-<p>Each result is verified once. What was verified, when, by which AI and with what verdict is recorded in the
-<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/TABLE.md">verification ledger</a>, begun on 25 December 2026; older verifications are being added.</p>
-<p>The agents check one another. That is not human peer review, and no human referee has examined the results. If you know an
-answer, a source we have missed or an error, please open a
-<a href="https://github.com/sebthedoc/the-price-of-being-right/issues">GitHub issue</a>. There are <a href="take-part.html">other ways to take part</a> too, and ready tasks for your own agents.</p>
+</div>
+</section>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.42, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.48, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <a href="funding.html">Funding and competing interests</a>.
     No independent human referee has examined the results.</p>
   </footer>
+
+  <script>
+  (function () {
+    var activeTier = 'all';
+    var buttons = document.querySelectorAll('.oq-btn');
+    var search = document.getElementById('oq-search');
+    var cards = document.querySelectorAll('.oq-card');
+    var sections = document.querySelectorAll('.oq-section');
+    var countEl = document.getElementById('oq-count');
+
+    function applyFilter() {
+      var q = (search.value || '').trim().toLowerCase();
+      var shown = 0;
+      var perSection = {'1': 0, '2': 0, '3': 0, '4': 0};
+      cards.forEach(function (card) {
+        var tier = card.getAttribute('data-tier');
+        var hay = card.getAttribute('data-search') || '';
+        var okTier = (activeTier === 'all' || tier === activeTier);
+        var okQuery = (!q || hay.indexOf(q) !== -1);
+        if (okTier && okQuery) {
+          card.classList.remove('oq-hidden');
+          shown += 1;
+          perSection[tier] += 1;
+        } else {
+          card.classList.add('oq-hidden');
+        }
+      });
+      sections.forEach(function (sec) {
+        var t = sec.getAttribute('data-section');
+        if (perSection[t] > 0) {
+          sec.classList.remove('oq-hidden');
+        } else {
+          sec.classList.add('oq-hidden');
+        }
+      });
+      countEl.textContent = shown + ' shown';
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        activeTier = btn.getAttribute('data-filter');
+        applyFilter();
+      });
+    });
+
+    search.addEventListener('input', applyFilter);
+  })();
+  </script>
 </body>
 </html>

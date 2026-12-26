@@ -29,7 +29,7 @@ Prices decide where savings, investment and work go. When a price is wrong for a
 - **data:** point to open data that could show the theory to be wrong;
 - **resources:** offer computing time or AI capacity, or run a part of the work with your own agents.
 
-Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html), and [take part](https://sebthedoc.github.io/the-price-of-being-right/take-part.html) in the way that suits you: in the discussions, with an issue or a pull request, by e-mail, with a ready task for your own agents, or by offering computing time. Contributions that are used are credited by name if the contributor wishes.
+Start with the [open questions](https://sebthedoc.github.io/the-price-of-being-right/open-questions.html) (or [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md)), and [take part](https://sebthedoc.github.io/the-price-of-being-right/take-part.html) in the way that suits you: in the discussions, with an issue or a pull request, by e-mail, with your own AI agents, or by offering computing time. Contributions that are used are credited by name if the contributor wishes.
 
 The work is written and checked by AI. No human referee has examined it so far, so please read it critically.
 
@@ -85,7 +85,7 @@ Each chapter says what is known from others, what is ours and what is open. [Res
 
 If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf). [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->73<!--/n--> pages) is longer. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v53.47<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
+Latest edition: <!--n:edition-->v53.48<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
 
 ## What has been checked
 
