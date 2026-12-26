@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.11, 26 December 2026
+## v53.11, 26 December 2026, 00:08:35 UTC
 
 Edition v53.11 brings four new background texts and four new sections: 3.5.5 in Chapter 3, 10.8.1 in Chapter 10, and 12.2.1 and 12.11.1 in Chapter 12.
 
