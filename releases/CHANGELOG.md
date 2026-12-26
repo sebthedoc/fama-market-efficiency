@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.18, 26 December 2026
+## v53.18, 26 December 2026, 03:10:38 UTC
 
 Edition v53.18 settles six more questions that other researchers left open in print: on safe public debt, on prices that move less than beliefs, on the price of data, on what buyers reveal, on contracts for a search, and on sellers whom nobody can hold to their own rules. Lean has checked the statement of each answer.
 
