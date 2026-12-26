@@ -4,14 +4,14 @@
 
 ## Main Result
 
-Under the literal definition of generalized $\delta$ on p. 37, namely
+Under the literal definition of generalized $\delta$ on p. 37: namely
 $$\delta := \min\{\eta_1(t_1 \mid \theta) : \theta \in \Theta,\; t_1 \in T_1,\; \eta_1(t_1 \mid \theta) > 0\} \in (0, 1],$$
 with $\gamma_{\min} := \min\{\gamma_{ij} : \gamma_{ij} > 0\} > 0$, full-support priors $\rho^i \in \Delta(\Theta)$ ($\rho_{\min} := \min_{i,\theta} \rho^i(\theta) > 0$), agents $i \ne 1$ at most $\varepsilon$-noisy ($\varepsilon \in (0, 1/2)$, $|T_i| = |\Theta|$ bijectively), and $\hat{B} = B_{\hat{\pi}, \Gamma}$ irreducible (**Reading A**, keeping $\gamma_{\min}$ in the prefactor just as in eq. (17)):
 
 1. **A bound with the ratio alone.** We prove an explicit bound of the form $C \cdot y_{\max} \cdot \varepsilon / \delta$ with $C$ depending only on $(|N|, |\Theta|, |S|, \gamma_{\min}, \rho_{\min})$ and **independent of $\varepsilon$ and $\delta$** (hence also $C \varepsilon / \delta^\kappa$ for every $\kappa \ge 1$, including the diameter $D(\hat{B})$).
 2. **The replacement is not necessary.** Contrary to the second sentence of Section 8.3.1 ("it is not possible to write a bound analogous to (17) that depends on $\varepsilon$ and our generalized $\delta$ only through $\varepsilon / \delta$"), the bound below **does** depend on $\varepsilon$ and $\delta$ solely through $\varepsilon / \delta$.
 
-*(We also note **Reading B**: if $\gamma_{\min}$ is not held in $C$ and positive entries of $\Gamma$ may shrink to $\delta$, then the eigenvector centrality $c_{\min}$ of $\Gamma$ can scale as $\delta^{|N|-1}$ and the MMFPT bound grows as $\delta^{-|N|}$; see Section 4 below.)*
+*(We also note **Reading B**: if $\gamma_{\min}$ is not held in $C$ and positive entries of $\Gamma$ may shrink to $\delta$, then the eigenvector centrality $c_{\min}$ of $\Gamma$ can scale as $\delta^{|N|-1}$ and the MMFPT bound grows as $\delta^{-|N|}$: see Section 4 below.)*
 
 ---
 

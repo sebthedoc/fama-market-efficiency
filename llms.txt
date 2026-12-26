@@ -1,6 +1,37 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.39`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.40`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.40
+
+Edition v53.40 settles eight more questions that other researchers left open in print, and a part of two others. It also gives a fuller answer to one that is already in the collection: the question of Pagano and Röell, until now solved in part, is now solved whole. Lean has checked the statement of each answer.
+
+Correction: *When option quotes fail only the last condition* (problem 56: Gerhold and Gülüm, Mathematical Finance, 2020) had been answered before us, by Zhiyuan Liu on 21 December 2026 ([10.5281/zenodo.25472645](https://doi.org/10.5281/zenodo.25472645), Theorem 10.1 (b)). Our search had missed this paper. The page now names Liu first and says that we came to the answer later and have not checked Liu's proof. The problem keeps its number, but we no longer count it among the problems that we have solved.
+
+Fuller answer:
+
+- *What noise traders pay when orders are seen* (problem 157: Pagano and Röell, Journal of Finance, 1996, page 597). Lean has now checked the theorem for all symmetric laws with finite means and any number of noise traders. Until now it was checked for laws with finitely many values and sizes only.
+
+New:
+
+- *Prediction markets without discounting* (Ostrovsky, Econometrica, 2012, footnote 11 on page 2607, and page 2616). An equilibrium need not exist. In a market with three traders there is none on any finite list of prices that contains 0, 1/200, 1/4 and 1, and none when every price from 0 to 1 is allowed.
+- *Several equilibria in a model of emerging economies* (Fostel and Geanakoplos, American Economic Review, 2008, page 1241, footnote 30). There can be other equilibria. In one economy the good country sells about 31 percent of its asset in one separating equilibrium and about 37 percent in another, at different prices. Equilibria in which both types sell the same amount are not settled.
+- *Markets with dealers* (Hugonnier, Lester and Weill, Review of Economic Studies, 2020, page 1444). The steady-state equilibrium is not unique in general. In one market customers trade through dealers in one equilibrium and cannot trade at all in the other. In a second market both equilibria have trade with customers.
+- *Trade at many prices* (Bond and Eraslan, Journal of Economic Theory, 2010, page 1700). A finer list of possible offers allows trade at as many different prices as one likes, in every symmetric market of their kind. Markets without this symmetry, such as the authors' numerical example, are not covered.
+- *What speculators study* (Froot, Scharfstein and Stein, Journal of Finance, 1992, page 1471, and footnote 13 on page 1476). The four quantities of the model have closed forms, and the equations have exactly one positive solution for every number of speculators and every horizon above zero. The polynomial that says when noise is as good to study as the asset is a cubic, and we give its roots.
+- *Gold and bubbles* (Tirole, Econometrica, 1985, page 1511). The conjecture that the results on reserve requirements hold for more general utilities is false as stated. In an economy where people must hold four fifths of their savings in gold, the interest rate can swing between two values for ever. In this example people save less when they earn more on their savings.
+- *Beliefs that move without jumps* (Cardaliaguet and Rainer, Mathematics of Operations Research, 2009; pages 29 and 39 of arXiv 0810.0220v1). The informed player does not always have an optimal plan under which the belief of the other player moves only by jumps. In a game with five states and payoffs that change with time, the belief moves without a jump until the end under every optimal plan.
+- *A secret number* (Acciaio, Fontana and Kardaras, Stochastic Processes and their Applications, 2016; Remark 1.13 on page 9 of arXiv 1401.7198v3). Every single value of the secret can be ruled out with a chance of at least one half when public news comes, while no set of values of positive size is ever ruled out as a whole. This closes one way to build a gain for the insider, not the gain itself.
+- *Signals that leak, a part* (Haghtalab, Qiao and Yang, 2025, page 20 of arXiv 2411.16624v2). A leak inside a group is not always harder for the sender than a leak to one person. The questions on leaks to everybody and on leaks that grow stay open.
+- *Clearing payments with credit default swaps, a part* (Čertík, 2026, pages 47 and 48 of arXiv 2611.00855v1). When each bank holds at most two swaps, no fast method is to be expected at the error 1/9, the lower end of the open range. Lean checks the central step of the reduction; the rest is cited or on paper. The range above 1/9 stays open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
 
 ## Corrected and new in v53.39
 

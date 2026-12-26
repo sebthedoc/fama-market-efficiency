@@ -1,0 +1,35 @@
+# Clearing two default swaps per bank with the error one ninth
+
+How precisely can one compute who can pay when each bank holds at most two default swaps?
+
+*Who asked.* Michal Čertík, Approximate Clearing in Financial Networks With Credit Default Swaps: Hardness Thresholds, a Box Algorithm, Barriers, and Exact Solvency at Bounded Degree, [arXiv:2611.00855v1](https://arxiv.org/abs/2611.00855), 31 October 2026. Section 13 lists open questions. Item 5, on pages 47 and 48, says:
+
+"at smaller errors, held degree 2 is open for $1/9\le E\lt1/5$"
+
+Banks owe money and hold *credit default swaps*. Such a contract pays when another bank, its reference bank, cannot pay its debts in full, and it pays more the larger the loss is. So how much one bank can pay depends on the losses of others, and these depend on others again. *Clearing* means finding losses for all banks that fit together. One allows an error $E$: the loss of each bank may be off by at most $E$. *Exact solvency* asks in addition that a bank with clearly enough money is counted as having no loss at all. The held degree is the number of swaps that a bank may hold. The article shows for which $E$ the task has a fast method and for which it is *PPAD-complete*. This means that it is as demanding as computing a Nash equilibrium of a game, for which no fast method is known. For two swaps and errors from $\frac{1}{9}$ to $\frac{1}{5}$ it leaves the question open.
+
+*The answer.* We settle one point of this range, its lower end $E=\frac{1}{9}$. There the task is PPAD-complete. For $\frac{1}{9}\lt E\lt\frac{1}{5}$ nothing is settled, so this is a part of the question. The proof has four pieces. The central one is checked in Lean: from any instance of a known problem, Pure-Circuit, we build a network with at most two swaps for each bank, and each solution of the network gives a solution of the instance. Two pieces are cited from the literature: Pure-Circuit is PPAD-hard, and the clearing task lies in PPAD. That the network can be built in polynomial time is argued on paper.
+
+*What it means for prices and markets.* A supervisor who wants to know which banks survive a shock has to solve this task. One could hope that it becomes manageable if each bank may hold only two swaps. At an error of one ninth, about $11$ percent of the debt, it does not: if there were a fast method for all such networks, there would be one for Nash equilibria too. A limit on the number of contracts for each bank is thus not enough to make losses predictable at this precision. The result is about the worst networks. Networks that occur in practice may be much simpler.
+
+*An example with invented figures.* Bank A owes $900$ million euros. It holds two swaps, on B and on C, and each pays $900$ million times the share of the debt that the reference bank fails to pay. If B fails to pay $30$ percent and C $50$ percent, A receives $720$ million and pays $80$ percent of its debt. Its loss is $20$ percent. With the error $\frac{1}{9}$ a solution may state any loss from about $8.9$ to $31.1$ percent. If B fails to pay $60$ percent and C $55$, A receives $1035$ million. This is more than $\frac{10}{9}$ of its debt, which is $1000$ million, so A must be counted as having no loss. With at least $900$ but fewer than $1000$ million received, a solution could still state a loss of up to $\frac{1}{9}$.
+
+*The exact theorem.* Each bank $b$ has a list $N_b$ of at most two reference banks, not itself, and the same bank may stand there twice. Let $S_b=\sum_{k\in N_b}x_k$. A solution with the error $E$ gives each bank a loss $x_b\in[0,1]$ such that
+
+$$
+\left|x_b-\max(0,1-S_b)\right|\le E,\qquad\text{and}\qquad x_b=0\text{ if }S_b\ge1+E.
+$$
+
+Pure-Circuit is a puzzle on a circuit whose nodes get the value $0$, $1$ or undecided. Its gates are NAND and PURIFY. PURIFY copies a decided value to two nodes and, for every input, makes at least one of the two decided. For every such circuit we give a network with $13$ further banks for each gate. In every solution of it with $E=\frac{1}{9}$, read the loss $0$ as the value $1$, a loss of at least $\frac{8}{9}$ as the value $0$, and any other loss as undecided. Then the values solve the circuit. This is what Lean proves. With the cited results the clearing task for two swaps and $E=\frac{1}{9}$ is PPAD-complete.
+
+*What it does not say.* Nothing is settled for any error between $\frac{1}{9}$ and $\frac{1}{5}$, nor for the ranges that the article leaves open for three and four swaps. At errors above $\frac{1}{9}$ one part of our network no longer works, and we do not know whether another could replace it. Lean does not check that the task is PPAD-complete as a whole. The banks that write the swaps and the creditor are not in Lean either. They are described on paper.
+
+*Lean.* The theorem to read is `reduction_sound` in [Main.lean](Main.lean). The two conditions on a bank are `BankOK`, a network is `R2Net`, a solution is `IsDE`, the reading of losses is `decode`, and the network built from a circuit is `reduceNet`. That the PURIFY part works is in `purify_v_arm_e19_full` and `purify_w_arm_e19_full`. An example of a circuit with a solution of its network is `concrete_isDE`. That every network has a solution is known from the literature and is not in Lean. Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/certik-2026-held-degree-2-exact-solvency/Main.lean`.
+
+*Known before.* The model, the reading of losses and the answers for other errors are from the article. Its Theorem 8.5 has PPAD-completeness for errors below $\frac{1}{9}$ and says that the endpoint is left out. Pure-Circuit and its PPAD-completeness are from Deligkas, Fearnley, Hollender and Melissourgos, Pure-Circuit: Strong Inapproximability for PPAD, FOCS 2022 ([arXiv:2209.15149](https://arxiv.org/abs/2209.15149)). Membership in PPAD is in the proof of Theorem 8.2 of the article.
+
+*How we searched.* On 26 December 2026 the version of 31 October was the only one on arXiv, and Semantic Scholar and OpenCitations listed no citing works. We looked through later work of the author and of the authors of the closest references, and through Zenodo and public code. A second search was made by an AI session that had no part in the solution. DataCite, which did not reply at first, was asked later. We found no earlier answer. OpenAlex was not read.
+
+*The proof.* It is written out for people in [PROOF.md](PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+The page [Open problems solved](../../../OPEN_PROBLEMS_SOLVED.md) holds this and the other problems. `make verify-open-problems`, in the main folder, runs Lean on all of them. If you know an earlier solution or find an error, please [tell us](https://github.com/sebthedoc/the-price-of-being-right/issues).

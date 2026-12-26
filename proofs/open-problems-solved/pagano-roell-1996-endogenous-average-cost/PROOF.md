@@ -1,6 +1,6 @@
 # With an insider who chooses, noise traders do not pay more in the transparent auction
 
-The question comes from Marco Pagano and Ailsa Röell, Transparency and Liquidity, Journal of Finance 51(2), 1996, page 597. This text proves the theorem for all laws. The file `Main.lean` proves it for laws with finitely many values and order sizes.
+The question comes from Marco Pagano and Ailsa Röell, Transparency and Liquidity, Journal of Finance 51(2), 1996, page 597. This text proves the theorem for all laws. The file [General.lean](General.lean) proves it in Lean for all these laws. The file [Main.lean](Main.lean) is an earlier version for laws with finitely many values and order sizes.
 
 ## Setting
 

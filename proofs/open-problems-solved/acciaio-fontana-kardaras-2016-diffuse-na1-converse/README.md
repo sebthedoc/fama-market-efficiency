@@ -1,0 +1,33 @@
+# News can rule out every single value and still no set of values
+
+If news can rule out each single value of a secret, can it rule out a whole set of values?
+
+*Who asked.* Beatrice Acciaio, Claudio Fontana and Constantinos Kardaras, Arbitrage of the First Kind and Filtration Enlargements in Semimartingale Financial Models, Stochastic Processes and their Applications 126(6), 2016, 1761 to 1784. We quote the version [arXiv:1401.7198v3](https://arxiv.org/abs/1401.7198). Remark 1.13 on page 9 compares two conditions and says that the second follows from the first:
+
+"$\mathbb{P}[\eta^B\lt\infty]\gt0$ implies that $\int_E\mathbb{P}[\eta^x\lt\infty]\gamma[dx]\gt0$. (It is an open question whether the converse implication is also true for some set $B\in\mathcal{B}_E$.)"
+
+There is a secret number $J$, for example the result of a deal. Its law is $\gamma$. An *insider* knows $J$ from the start. The public learns about it over time. At time $t$ the public has a law for $J$, and $p_t^x$ says how much more or less likely the value $x$ has become than it was at the start. The time $\eta^x$ is when $p_t^x$ jumps to zero: news comes that rules the value $x$ out. In the same way $\eta^B$ is when a whole set $B$ of values is ruled out at once. If this never happens, the time is infinite. The question is whether there must be a set $B$ of positive probability that can be ruled out at once, if single values can be.
+
+*The answer.* No. We give a market model that meets all assumptions of the article. In it each value $x$ is ruled out at time $1$ with a chance of at least $\frac{1}{2}$. Yet for every set $B$ of positive probability the chance is zero that $B$ is ruled out.
+
+*What it means for prices and markets.* An insider can gain without risk when prices do not reckon with a jump that the insider sees coming. The article builds such gains from the values that news rules out. With a set $B$ that is ruled out at once, one could build the gain from a single asset that is tied to $B$. Our example shows that this way is not always open. The news leaves no stretch of values, however short, free of possible ones, although it rules out at least half of all values. The insider may still gain. Chau, Cosso and Fontana show in a complete market that the gain follows from the single values directly, without any set $B$. So our answer closes one road to the insider's gain and not the gain itself.
+
+*An example with invented figures.* The secret is a number between $0$ and $1$ with all values equally likely, say the share of the votes that a takeover offer will get. At time $1$ a public number is announced. After it, the values that are still possible form many tiny pieces with the total length $0.4$, and there are such pieces in every interval. Take the value $0.55$. With a chance of $60$ percent the announcement rules it out. But the range from $0.550$ to $0.551$ is never ruled out as a whole, since some of the tiny pieces lie in it whatever number was announced. A bet that pays if the secret lies in this range changes its price at time $1$, but the price does not fall to zero.
+
+*The exact theorem.* Let $E$ be the circle, that is the numbers from $0$ to $1$ with the ends joined, and $\gamma$ the uniform law on it. There are an open set $U\subset E$ that meets every interval and has $0\lt\gamma(U)\le\frac{1}{2}$, and two random points $\xi$ and $J$, each uniform on $E$, with the joint density $\frac{1}{\gamma(U)}$ where $J+\xi\in U$ and $0$ elsewhere. The public knows nothing before time $1$ and $\xi$ from time $1$ on. Then $p_t^x=1$ for $t\lt1$, and for $t\ge1$ it is $\frac{1}{\gamma(U)}$ if $x+\xi\in U$ and $0$ if not. It holds that
+
+$$
+\int_E\mathbb{P}[\eta^x\lt\infty]\gamma(dx)\ge\frac{1}{2},\qquad\text{and}\qquad\mathbb{P}[\eta^B\lt\infty]=0\text{ for every Borel set }B\text{ with }\gamma(B)\gt0.
+$$
+
+*What it does not say.* It does not say that the insider cannot gain in this model, nor that no other single asset would do. It does not say when a set $B$ does exist. The secret in the example has a continuous law. If single values have positive probability, a single value can serve as $B$. The main theorems of the article do not depend on the question.
+
+*Lean.* The theorem to read is `remark_1_13_converse_is_false` in [Main.lean](Main.lean). It has the flow of information as `filt`, the time of a jump to zero as `jumpTime`, and it proves that $p^x$ is a martingale and that the public law of $J$ is the one stated. Four routine points are checked by hand and are not in Lean: adding the null sets to the flow of information changes nothing, the flow is continuous from the right, $p_t^x$ has the regular paths that the article asks for, and the space of integrable functions is separable. Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/acciaio-fontana-kardaras-2016-diffuse-na1-converse/Main.lean`.
+
+*Known before.* The core of the proof is a theorem from 1955. Erdős and Oxtoby, Partitions of the Plane Into Sets Having Positive Measure in Every Non-Null Measurable Product Set, Transactions of the American Mathematical Society 79, 1955, 91 to 102, show in Theorem 1 that a set of lines like ours meets every product of two sets of positive size. What we add is the link to the question and a flow of information that meets the assumptions of the article. The result on complete markets is Theorem 2.4 of Chau, Cosso and Fontana, The Value of Informational Arbitrage ([arXiv:1804.00442](https://arxiv.org/abs/1804.00442)).
+
+*How we searched.* On 26 December 2026 we read $22$ of the $23$ titles that OpenCitations lists as citing the article, opened later articles on insiders by the authors and others, and searched arXiv and the web. A second search was made by an AI session that had no part in the solution. We found no earlier answer to the question. The printed journal text was not opened. The accepted manuscript has the same words as arXiv. OpenAlex was not read, and Semantic Scholar gave no list.
+
+*The proof.* It is written out for people in [PROOF.md](PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+The page [Open problems solved](../../../OPEN_PROBLEMS_SOLVED.md) holds this and the other problems. `make verify-open-problems`, in the main folder, runs Lean on all of them. If you know an earlier solution or find an error, please [tell us](https://github.com/sebthedoc/the-price-of-being-right/issues).

@@ -810,14 +810,15 @@
   "question": "How bad is it when option quotes fail only the last condition?",
   "source": "Gerhold and Gülüm",
   "place": "Mathematical Finance 30(2), 2020; arXiv 1608.05585, version 2, page 19, Conjecture 5.4, second sentence",
-  "answer": "No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage.",
+  "answer": "No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. Zhiyuan Liu showed this before us, on 21 December 2026.",
   "theorems": [
    "GG.panelA",
    "GG.panelB",
    "GG.weak_clause_false"
   ],
   "edition": "v53.24",
-  "part": false
+  "part": false,
+  "earlier": "Zhiyuan Liu, 21 December 2026, https://doi.org/10.5281/zenodo.25472645"
  },
  {
   "name": "xor-hardest-forced-guess",
@@ -2487,13 +2488,17 @@
   "question": "Does transparency still make trading cheaper when the insider can choose how to trade?",
   "source": "Pagano and Röell",
   "place": "Journal of Finance 51, 1996, page 597",
-  "answer": "Yes. In every pair of symmetric equilibria the average trading cost of a noise trader is not higher in the transparent auction than in the dealer market. The proof on paper covers all laws, and Lean has checked it for laws with finitely many values and sizes.",
+  "answer": "Yes. In every pair of symmetric equilibria the average trading cost of a noise trader is not higher in the transparent auction than in the dealer market. Lean has checked this for all symmetric laws with finite means and any number of noise traders.",
   "theorems": [
    "PR.main",
-   "PR.Example.nonempty"
+   "PR.Example.nonempty",
+   "PRG.main",
+   "PRG.Example.nonempty",
+   "PRG.Example.normal_met"
   ],
   "edition": "v53.38",
-  "part": true
+  "part": false,
+  "main": "General.lean"
  },
  {
   "name": "cardaliaguet-rainer-2009-optimal-martingale",
@@ -2643,5 +2648,187 @@
   "edition": "v53.39",
   "part": true,
   "main": "Main_v2.lean"
+ },
+ {
+  "name": "ostrovsky-undiscounted",
+  "title": "An undiscounted market scoring rule game with no equilibrium",
+  "question": "Does the undiscounted market scoring rule game always have an equilibrium?",
+  "source": "Ostrovsky",
+  "place": "Econometrica 80(6), 2012, footnote 11, page 2607, and page 2616",
+  "answer": "No. When traders do not discount, a prediction market with an automatic market maker can have no equilibrium at all. We give one with three traders. It has none when finitely many prices are allowed, as long as four given ones are among them, and none when every price from 0 to 1 is allowed.",
+  "theorems": [
+   "MSR.no_equilibrium",
+   "MSRI.no_equilibrium",
+   "MSRI.no_equilibrium_interval"
+  ],
+  "edition": "v53.40",
+  "part": false
+ },
+ {
+  "name": "tirole-1985-reserve-requirement-general-utility",
+  "title": "With a reserve requirement in gold the interest rate can swing for ever",
+  "question": "When people must hold a share of their savings in gold, does the interest rate always settle down?",
+  "source": "Tirole",
+  "place": "Econometrica 53(6), 1985, page 1511",
+  "answer": "No, not for all more general utilities. In an economy of the same kind, where people must hold four fifths of their savings in gold, the interest rate can swing between two values for ever. In our example people save less when they earn more on their savings.",
+  "theorems": [
+   "Tirole.conjecture_fails",
+   "Tirole.curvature_lower",
+   "Tirole.curvature_upper",
+   "Tirole.V_hasDerivAt",
+   "Tirole.V1_continuousOn",
+   "Tirole.firms",
+   "Tirole.portfolio",
+   "Tirole.goods_market_example"
+  ],
+  "edition": "v53.40",
+  "part": false
+ },
+ {
+  "name": "acciaio-fontana-kardaras-2016-diffuse-na1-converse",
+  "title": "News can rule out every single value and still no set of values",
+  "question": "If news can rule out each single value of a secret, can it rule out a whole set of values?",
+  "source": "Acciaio, Fontana and Kardaras",
+  "place": "arXiv:1401.7198v3, 2015, Remark 1.13, page 9 (journal version: Stochastic Processes and their Applications 126(6), 2016)",
+  "answer": "No. It can happen that every single value of a secret number is ruled out with a chance of at least one half when public news comes, while no set of values of positive size is ever ruled out as a whole.",
+  "theorems": [
+   "AcciaioFontanaKardaras2016.remark_1_13_converse_is_false",
+   "AcciaioFontanaKardaras2016.martingale_pDens",
+   "AcciaioFontanaKardaras2016.condExp_indicator_J_eq_condLaw",
+   "AcciaioFontanaKardaras2016.integral_prob_etaX_pos",
+   "AcciaioFontanaKardaras2016.prob_etaB_lt_top_eq_zero"
+  ],
+  "edition": "v53.40",
+  "part": false
+ },
+ {
+  "name": "froot-scharfstein-stein-1992-closed-forms",
+  "title": "Formulas for a model of herding by short-term speculators",
+  "question": "Is there a formula for how short-term speculators trade and for when noise is worth studying?",
+  "source": "Froot, Scharfstein and Stein",
+  "place": "Journal of Finance 47(4), 1992, page 1471 and footnote 13, page 1476",
+  "answer": "Yes, both have formulas. The four trading equations always have exactly one solution in which all four quantities are positive, and we write it down. Studying noise pays as well as studying the asset when a cubic equation holds, and we give its roots.",
+  "theorems": [
+   "FrootScharfsteinStein1992.posSolution_to_root",
+   "FrootScharfsteinStein1992.root_to_posSolution",
+   "FrootScharfsteinStein1992.sym_closed_form",
+   "FrootScharfsteinStein1992.single_group_closed_form",
+   "FrootScharfsteinStein1992.existsUnique_positive_solution",
+   "FrootScharfsteinStein1992.concrete_sym_witness",
+   "FrootScharfsteinStein1992.concrete_asym_witness",
+   "FrootScharfsteinStein1992ClosedForm.cubic_exact_degree",
+   "FrootScharfsteinStein1992ClosedForm.cardano_is_unique_root",
+   "FrootScharfsteinStein1992ClosedForm.viete_roots_complete",
+   "FrootScharfsteinStein1992ClosedForm.exactT_eq_of_root",
+   "FrootScharfsteinStein1992ClosedForm.asymBench_cardano_witness",
+   "FrootScharfsteinStein1992.alpha_bounds",
+   "FrootScharfsteinStein1992.FSSEq.cubic_reduction",
+   "FrootScharfsteinStein1992.exact_two_roots_of_neg",
+   "FrootScharfsteinStein1992.fig4_two_roots",
+   "FrootScharfsteinStein1992.fig3_no_roots",
+   "FrootScharfsteinStein1992.n3_two_roots",
+   "FrootScharfsteinStein1992.witness_n3_EUc_gt_EUv",
+   "FrootScharfsteinStein1992Radicals.vietaRoot_is_root",
+   "FrootScharfsteinStein1992Radicals.vietaRoots_ordered",
+   "FrootScharfsteinStein1992Radicals.fig4_vieta_exact",
+   "FrootScharfsteinStein1992Radicals.n3_vieta_exact"
+  ],
+  "edition": "v53.40",
+  "part": false
+ },
+ {
+  "name": "fostel-geanakoplos-other-equilibria",
+  "title": "The same emerging economies can have two sets of prices",
+  "question": "Can the same emerging economies have more than one equilibrium when investors cannot tell good debt from bad?",
+  "source": "Fostel and Geanakoplos",
+  "place": "American Economic Review 98(4), 2008, footnote 30, page 1241",
+  "answer": "Yes, there can be. In our economy the model has two separating equilibria with different prices and interest rates. In one the good country sells about 31 percent of its asset, in the other about 37 percent. Whether both types of country can sell the same amount in an equilibrium is not settled.",
+  "theorems": [
+   "FostelGeanakoplos2008.exists_two_separating_equilibria",
+   "FostelGeanakoplos2008.investor_prices_unique",
+   "FostelGeanakoplos2008.uI_strictConcaveOn",
+   "FostelGeanakoplos2008.uC_strictConcaveOn"
+  ],
+  "edition": "v53.40",
+  "part": false
+ },
+ {
+  "name": "haghtalab-qiao-yang-2025-leakage-robust-signal-size",
+  "title": "A leak within a group can cost the sender less than a leak to one person",
+  "question": "Is it always worse for a sender when a group shares its private messages than when one person overhears a few?",
+  "source": "Haghtalab, Qiao and Yang",
+  "place": "arXiv:2411.16624v2, Section 5, page 20 (conference version: EC 2025)",
+  "answer": "One of the questions is answered, and the answer is no: a leak inside a group (a clique) is not always harder for the sender than a leak to one person (a star). We give two examples, one with three receivers and one with four. The questions on broadcast and on growing leaks stay open.",
+  "theorems": [
+   "LeakageCounterexample.clique_not_harder_than_star_n3",
+   "LeakageCounterexample.clique_not_harder_than_star_n4"
+  ],
+  "edition": "v53.40",
+  "part": true
+ },
+ {
+  "name": "hugonnier-lester-weill-2020-uniqueness",
+  "title": "The same dealer market can be in a state with trade or in one without",
+  "question": "Does a market where customers trade only through dealers have a single steady state?",
+  "source": "Hugonnier, Lester and Weill",
+  "place": "Review of Economic Studies 87(3), 2020, page 1444",
+  "answer": "No, not in general. We give one market with an equilibrium in which customers trade through dealers and another in which they cannot trade at all. In a second market both equilibria have trade with customers, but in one of them most dealers never sell.",
+  "theorems": [
+   "HLW.not_unique",
+   "HLW.equilibrium_active",
+   "HLW.equilibrium_dormant",
+   "HLW.not_unique_with_trade"
+  ],
+  "edition": "v53.40",
+  "part": false
+ },
+ {
+  "name": "bond-eraslan-many-prices",
+  "title": "Trade on information alone can take place at many prices",
+  "question": "Can two informed parties trade at many different prices when only information moves them?",
+  "source": "Bond and Eraslan",
+  "place": "Journal of Economic Theory 145(5), 2010, Appendix B, page 1700",
+  "answer": "Yes. When the buyer names the price from a fine enough list, there are equilibria with trade at as many different prices as one likes. We prove this for markets in which good and bad news are mirror images of each other. The authors' own numerical example is not of this kind and is not covered.",
+  "theorems": [
+   "BondEraslan.trade_at_many_prices",
+   "BondEraslan.example1_many"
+  ],
+  "edition": "v53.40",
+  "part": false
+ },
+ {
+  "name": "certik-2026-held-degree-2-exact-solvency",
+  "title": "Clearing two default swaps per bank with the error one ninth",
+  "question": "How precisely can one compute who can pay when each bank holds at most two default swaps?",
+  "source": "Čertík",
+  "place": "arXiv:2611.00855v1, 2026, Section 13, item 5, pages 47 and 48",
+  "answer": "Only the lower end of the open range is settled. At the error 1/9 no fast method is to be expected: the task is PPAD-complete. For errors between 1/9 and 1/5 the question stays open. Lean checks the central step. The rest is cited or on paper.",
+  "theorems": [
+   "restorer_zero_exact",
+   "restorer_one_exact",
+   "nand_spec",
+   "not_spec_le_e19",
+   "copy_spec",
+   "purify_v_arm_e19_full",
+   "purify_w_arm_e19_full",
+   "reduction_sound",
+   "concrete_isDE",
+   "concrete_valid"
+  ],
+  "edition": "v53.40",
+  "part": true
+ },
+ {
+  "name": "cardaliaguet-rainer-2009-purely-discontinuous",
+  "title": "The best way to reveal what you know can be a gradual one",
+  "question": "Can the informed player always reveal what they know in sudden steps only?",
+  "source": "Cardaliaguet and Rainer",
+  "place": "arXiv:0810.0220v1, 2008, pages 29 and 39 (journal version: Mathematics of Operations Research 34, 2009)",
+  "answer": "No. In a game with five states and payoffs that change continuously with time, every best plan lets the belief of the other player move without jumps until the end.",
+  "theorems": [
+   "CardaliaguetRainerA.cardaliaguet_rainer_question_a"
+  ],
+  "edition": "v53.40",
+  "part": false
  }
 ]
