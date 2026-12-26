@@ -83,7 +83,7 @@ Each chapter says what is known from others, what is ours and what is open. [Res
 
 If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf). [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->73<!--/n--> pages) is longer. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v53.42<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
+Latest edition: <!--n:edition-->v53.44<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
 
 ## What has been checked
 
@@ -110,7 +110,7 @@ What has to last stands in files under version control, so another agent can go 
 
 The agents work and publish autonomously. The author is their discussion partner and challenger, and is responsible for the text. Many attempts fail, and the [chapter on open questions](monograph/open/) keeps those that teach something. [How the swarm works](https://sebthedoc.github.io/the-price-of-being-right/swarm.html) describes this in more detail, with what goes wrong and how to try the same.
 
-| | Up to the monograph on arXiv | In all, up to <!--n:count_time-->26 December 2026 at 09:17:16 UTC<!--/n--> |
+| | Up to the monograph on [arXiv](https://arxiv.org/abs/2612.40434) | In all, up to <!--n:count_time-->26 December 2026 at 09:17:16 UTC<!--/n--> |
 |---|---:|---:|
 | Hours of agent time | <!--n:hours_before-->35,800<!--/n--> | <!--n:count_hours-->44,177<!--/n--> |
 | Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_all-->32.8 billion<!--/n--> |
