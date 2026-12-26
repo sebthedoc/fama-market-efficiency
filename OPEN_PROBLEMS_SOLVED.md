@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 88 problems were open. We have solved them, 16 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 98 problems were open. We have solved them, 18 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -76,7 +76,15 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [76. Does slower learning let the simpler story win?](#problem-76-two-stories-that-fit-equally-well) | Jin, 2026 | Not with a fixed power: then no story ever wins for good. With a power that falls at a suitable rate it can, as an example shows. | whole | [General.lean](proofs/open-problems-solved/jin-singular-equilibrium-fractional-posterior/General.lean) |
 | [80. When people follow the majority around them, does each further point of early support bring more than the last?](#problem-80-following-the-majority-of-the-neighbours) | Amir, Baldasso and Beilin, 2023 | No: there is a network of 488 people in which a further point of early support brings less at the end than the point before it. | whole | [Main.lean](proofs/open-problems-solved/median-marginal-convexity/Main.lean) |
 | [86. Can a popular way of training forecasts push the rarest of three outcomes even lower?](#problem-86-forecasts-trained-with-the-focal-loss-and-the-rarest-of-three-outcomes) | Shah, Cardone and Dytso, 2026 | Yes: with three outcomes the smallest probability is always raised, for every strength of the loss and every distribution that is not uniform. | whole | [Main.lean](proofs/open-problems-solved/shah-cardone-dytso-focal-entropy-ternary/Main.lean) |
+| [89. Can an adviser who limits how often to say yes come as close as one likes to the best possible result?](#problem-89-advice-with-a-limit-the-adviser-sets-alone) | Wang, 2026 | No: in one example every rule that looks back over a finite record, however long, leaves the adviser at least one fortieth of a unit below the limit of four ninths. | whole | [Main.lean](proofs/open-problems-solved/wang-2026-repeated-cheap-talk-ceiling-approx/Main.lean) |
 | [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
+| [91. In which order should experts of different ability vote one after another?](#problem-91-the-order-in-which-experts-vote) | Alpern and Chen, 2021 | No: with five voters another order can give a slightly higher chance of a right majority than the order the authors propose. | whole | [Main.lean](proofs/open-problems-solved/ado-jury-order/Main.lean) |
+| [92. Can one compute, at least nearly, the talk that serves the listener best?](#problem-92-finding-the-talk-that-serves-the-client-best) | Babichenko, Talgam-Cohen, Xu and Zabarnyi, 2024 | No fast method exists, unless P equals NP: it is NP-hard to find an equilibrium of cheap talk in which the listener gets within 1/7620 of the most that is possible. | whole | [Main.lean](proofs/open-problems-solved/babichenko-etal-2024-cheap-talk-receiver-utility-approx/Main.lean) |
+| [93. How large must trading costs be so that several traders in several assets do not trade back and forth?](#problem-93-the-trading-cost-that-keeps-linked-markets-calm) | Cordoni and Lillo, 2024 | Yes: the largest trading cost that is ever needed to keep trading calm is a quarter of the largest eigenvalue of the cross-impact matrix times the number of traders less one. | whole | [Main.lean](proofs/open-problems-solved/cordoni-multi-asset-threshold/Main.lean) |
+| [94. Does a longer trial phase before the opening bring the price to the true value when an insider takes part?](#problem-94-a-longer-trial-phase-does-not-remove-the-error-when-an-insider-takes-part) | Medrano and Vives, 2001 | Yes, in every linear equilibrium with market orders: once an informed trader who acts strategically takes part, the price before the opening learns only a limited amount, however many rounds there are. | whole | [Main.lean](proofs/open-problems-solved/medrano-vives-precision-bound/Main.lean) |
+| [95. When the wish to be approved outweighs the cost of exaggerating, is it best to refuse at random until no bad project applies?](#problem-95-refusing-at-random-until-no-bad-project-applies-is-never-the-best-rule) | Lovén and Tarkoma, 2026 | No, never: in every case of this kind some rule that lets a few bad projects pass gives more than the rule of the paper. | whole | [General.lean](proofs/open-problems-solved/loven-tarkoma-2026-scored-reporting-qsat/General.lean) |
+| [96. When nobody knows how many informed traders there are, do the equations for the price effect of very large orders have only one solution?](#problem-96-the-exponent-of-price-impact-is-unique) | Çetin and Lin, 2026 | Yes: the equations never have more than one solution, and they have exactly one whenever two or more informed traders are possible. | whole | [Main.lean](proofs/open-problems-solved/cetin-lin-exponent-uniqueness/Main.lean) |
+| [97. Can one reserve back claims on rare events at a rate that grows faster than the square root of the number of markets?](#problem-97-pooling-rare-bets-helps-only-by-the-square-root-of-their-number) | Li, Chaliasos and Xu, 2026 | No: for independent markets with the same chance, and with this chance and both tail levels fixed, it never grows faster than the square root of the number of markets, however the claims are spread. | whole | [Main.lean](proofs/open-problems-solved/li-puamm-utilization-rate/Main.lean) |
 | [114. Can fixed prices for reports always earn more than one third of what the information is worth?](#problem-114-fixed-prices-for-reports-always-earn-more-than-one-third-of-the-value-of-information) | Zhang, Liu and Wang, 2026 | Yes. When each alternative has two possible values, fixed prices can always earn more than one third of what full information is worth: at least 1003/3000 of it, for every number of alternatives. | whole | [Main.lean](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
@@ -94,6 +102,8 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [85. Does a theory of how public debt fixes inflation survive when prices change at random times?](#problem-85-public-debt-inflation-and-prices-that-change-at-random-times) | Piergallini, 2026 | Not in general: with the usual form of Calvo pricing there is an economy in which no path except the steady state itself leads to the target. Usual parameter values, and prices indexed to the target, stay open. | part | [Source.lean](proofs/open-problems-solved/piergallini-2026-calvo-global-determinacy/Source.lean) |
 | [87. Do fire sales come to rest when each fund chooses which assets to sell?](#problem-87-fire-sales-that-never-come-to-rest) | Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi, 2023 | An equilibrium need not exist: we give two funds and two assets for which no pair of fixed plans is stable. Which cases have an equilibrium, and how to compute it, stays open. | part | [Main.lean](proofs/open-problems-solved/bertschinger-2023-fire-sale-non-even-sales/Main.lean) |
 | [88. When do two like-minded traders move a price as far as one trader with both budgets?](#problem-88-when-the-budgets-of-like-minded-traders-add-up) | Devanur, Dudík, Huang and Pennock, 2015 | Yes for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open. | part | [Main.lean](proofs/open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/Main.lean) |
+| [98. How are two ways to measure the cost of information related?](#problem-98-two-classes-of-information-costs-neither-inside-the-other) | Bloedel, Denti and Pomatto, 2026 | A part: neither of the two classes contains the other, not even among continuous costs, and they share more than the family known before. The full description stays open. | part | [ContinuousSep.lean](proofs/open-problems-solved/bdp-f-information-vs-slp/ContinuousSep.lean) |
+| [99. Can market makers who quote at random or follow a common signal end up at other prices than those of the plain equilibrium?](#problem-99-chance-and-common-signals-bring-no-new-prices-when-one-middle-price-fits) | Onger and Foscari, 2026 | A part: no, whenever only one middle price fits the values of the asset. Then the best quotes are almost surely those of the equilibrium without chance. The case of several such middle prices stays open. | part | [Main.lean](proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -2350,6 +2360,46 @@ With Proposition 16 and Corollary 3 of the paper it follows that, for three outc
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/shah-cardone-dytso-focal-entropy-ternary/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 89: Advice with a limit the adviser sets alone
+
+*Who asked.* Haohui Wang, Observable Self-Restraint in Repeated Cheap Talk, [arXiv 2610.33390](https://arxiv.org/abs/2610.33390), version 4 of 6 December 2026, Section 4.3, page 29:
+
+"Which restriction is optimal, and whether deterministic finite-memory restrictions, under the passive response, can approximate the ceiling arbitrarily closely at each fixed β > β∗, remain open."
+
+And in Section 6, page 34: "whether some restriction attains or approaches it at every discount factor above β∗ is open."
+
+In every round an adviser sees whether a project is good or bad and says yes or no to a new client. The client never learns whether the advice was right. The adviser gains from every yes, also for a bad project, but less. The adviser publishes a rule that says after which records of past advice a yes is allowed. If the rule is broken, nobody listens any more: this is the passive response. The ceiling is the highest value the adviser can reach in this way.
+
+*The answer.* No. We give an example in which every such rule, however long the record it looks at, stays below the ceiling by at least a fixed amount, although the discount factor $\beta$ lies above the threshold $\beta^\ast$. The other question in the same sentence, which rule is best, stays open.
+
+*What it means for prices and markets.* Analysts, rating firms and brokers gain when they say buy, and clients often cannot check the advice. A published limit, such as at most one buy in two weeks, makes a buy worth something, because a buy today uses up the room for tomorrow. The theorem shows a cost of this that a finer rule cannot remove. To keep the adviser honest, a yes must cost enough later. If the adviser cares only so much about the future, the only way to make it cost enough is to forbid a yes in the round after it. Then some good projects are lost, and no longer record and no cleverer count brings them back.
+
+*An example with invented figures.* A project is good with chance $1/2$. A yes brings the adviser $90$ euros if it is good and $10$ if it is bad. One euro in the next round counts as $0.40$ euros now. All values are means per round, with later rounds counting less. The ceiling is $40$ euros. With the rule of at most one yes in two rounds the adviser says yes to good projects only, since a yes costs $15$ euros later, more than the $10$ that a bad project brings. This gives $37.50$ euros. By the theorem no rule of any memory gives more than $37.75$. We went through all rules that look back up to four rounds, and none gives more than $37.50$.
+
+*The exact theorem.* The state is $H$ with chance $p$ and $L$ otherwise, independent in each round. Advice 1 that is followed brings the adviser $1$ in $H$ and $\ell$ in $L$, with $0\lt\ell\lt 1$, and advice 0 brings nothing. The discount factor is $\beta$. The ceiling is $p(1-\ell)$ and the threshold is $\beta^\ast=\ell/(\ell+p(1-\ell))$. Suppose that
+
+$$
+\beta\gt\frac{\ell}{p(1-\ell)},\qquad p(1-\ell)-\frac{1-\beta}{\beta}\ell\lt(1-\beta)p
+$$
+
+Then $\beta\gt\beta^\ast$, and for every deterministic restriction with finite memory that the adviser follows and the client believes, the value at the start is at most
+
+$$
+\frac{(1-\beta)p+\beta^2p^2(1-\ell)}{1-\beta(1-p)}\lt p(1-\ell)
+$$
+
+For $p=1/2$ and $\ell=1/9$ the threshold is $1/5$ and the ceiling $4/9$. At $\beta=2/5$ the bound is $151/360=4/9-1/40$. For the same $p$ and $\ell$ there is a gap at each $\beta$ above $1/4$ and up to $2/5$.
+
+*What it does not say.* The gap is shown for a range of discount factors, not for all above the threshold. At $\beta=1/2$ the paper gives a rule that reaches the ceiling in the same example. The conditions can be met only if $\ell$ is small enough compared with $p$. Nothing is said about which rule is best, about rules that use chance, or about clients who draw conclusions from a broken rule.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/wang-2026-repeated-cheap-talk-ceiling-approx/Main.lean), and the theorems to read are `ceiling_gap_general`, `ceiling_gap_example` and `ceiling_gap_interval`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/wang-2026-repeated-cheap-talk-ceiling-approx/Main.lean`. The rule in the example, one yes in two rounds, is in the file too and meets all conditions. That each restriction of the paper has the form used in the file is shown on paper, with the help of Proposition 1 of Wang.
+
+*Known before.* The model, the ceiling for such rules, the threshold and the question are Wang's. The ceiling itself goes back to Kuvalekar, Lipnowski and Ramos (2022), who show that it is reached by a patient adviser when chance may be used in public. Wang shows that rolling limits come near to it when the adviser becomes patient.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at all its references, at older work on reputation and on games with bounded memory, at Zenodo, and at the web by title, author and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used in the second search. The paper is three weeks old in this version.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/wang-2026-repeated-cheap-talk-ceiling-approx/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 90: Hiding orders from those who follow them
 
 *Who asked.* Liyan Yang and Haoxiang Zhu, Back-Running: Seeking and Hiding Fundamental Information in Order Flows, [Review of Financial Studies 33(4)](https://doi.org/10.1093/rfs/hhz070), 2020, pages 1484 to 1533. On pages 1506 and 1507:
@@ -2385,6 +2435,246 @@ Condition (58) of the paper is $G\gt 0$. For the symmetric linear equilibria of 
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the titles of 251 works that cite the paper and the nearest of them, the pages of the authors, and searched arXiv, Zenodo, Crossref and the web. We found no earlier solution. Not opened: several older journal papers and the first versions on SSRN. The list of citing works in OpenAlex has not been read yet, and Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/yang-zhu-coexistence/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 91: The order in which experts vote
+
+*Who asked.* Steve Alpern and Bo Chen, Optimizing Voting Order on Sequential Juries: A Median Voter Theorem and Beyond, [arXiv 2006.14045](https://arxiv.org/abs/2006.14045), version 2 of 9 October 2021, page 24:
+
+"Conjecture 1. For any fixed set of an odd number of distinct abilities for a jury, the ordering that produces the highest reliability is the ADO."
+
+The voters decide between two cases that are equally likely. Each has a private signal, better or worse according to ability, sees the votes before, and votes for the case that now seems more likely. The majority decides, and the reliability is the chance that it is right. In the ADO, the ascending-descending order, the voter of middle ability begins, then come the more able ones upward, and then the less able ones downward. The authors prove that it is best for three voters. On page 25 they write that their search for a counterexample "is far from exhaustive", and that the order is a good rule in practice even if it should not always be the best.
+
+*The answer.* The conjecture is false for five voters. We give five abilities for which another order has a strictly higher reliability.
+
+*What it means for prices and markets.* Credit committees, boards and panels of analysts often speak in turn, and those who speak later follow those before. A price too is formed by traders who come one after another and see what the others did. So the order matters for how much of the knowledge reaches the result. The theorem says that no fixed pattern of ranks is the best in all cases: it depends on how able the members are and not only on who is more able than whom. The rule of the authors stays a good one. In our example it is second among all $120$ orders and loses almost nothing.
+
+*An example with invented figures.* This is the example of the proof. Five members of a credit committee say in turn whether a borrower will pay. Alone, each would be right with a chance of $56.3$, $57.8$, $59.4$, $60.9$ and $62.5$ percent. Number them from 1, the least able, to 5. The ascending-descending order is 3, 4, 5, 2, 1, and its majority is right in $66.7415$ percent of all cases. The order 2, 4, 5, 3, 1 is right in $66.7429$ percent. In a million decisions this is about $14$ more right ones. A bad order costs much more: with 3, 2, 1, 4, 5 the majority is right in only $62.7$ percent.
+
+*The exact theorem.* A voter of ability $a$, from $0$ to $1$, gets a signal $s$ between $-1$ and $1$ with the density $(1+as)/2$ in case A and $(1-as)/2$ in case B. Both cases have chance $1/2$. The voter forms the chance of A from the earlier votes and the signal by Bayes' rule, taking the earlier votes as honest, and votes for the more likely case. For the abilities
+
+$$
+\frac{1}{4},\quad\frac{5}{16},\quad\frac{3}{8},\quad\frac{7}{16},\quad\frac{1}{2}
+$$
+
+the order $5/16,7/16,1/2,3/8,1/4$ has a strictly higher reliability than the ascending-descending order $3/8,7/16,1/2,5/16,1/4$. So the conjecture is false.
+
+*What it does not say.* The gain here is about $0.000014$ in probability. In a computer search the largest gains we met were about $0.00026$ with five voters and $0.00095$ with seven. This is a search and not a bound. Which order is best for given abilities is not answered. Nothing is said about voters who vote with a plan.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/ado-jury-order/Main.lean), and the theorems to read are `Jury.conjecture_false` and `Jury.better`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/ado-jury-order/Main.lean`. Lean checks the model with its integrals, the thresholds and the strict inequality. That the order found is the best of all $120$ was computed in exact fractions outside Lean, and the searches are outside it too.
+
+*Known before.* The model, the order, the proof for three voters and the conjecture are the work of Alpern and Chen. They also prove that a best order ends with the last two in falling order, and ours does. They tested the conjecture by simulation on one group of five and on $500$ random groups of seven. For the group of five no order beats theirs by our count either.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions of the paper, at the few works that cite it, at other papers of the authors and on voting in turn, and at Zenodo. We found no earlier solution. Not opened: the journal text (Social Choice and Welfare 58, 2022, pages 527 to 565). OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ado-jury-order/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 92: Finding the talk that serves the client best
+
+*Who asked.* Yakov Babichenko, Inbal Talgam-Cohen, Haifeng Xu and Konstantin Zabarnyi, Algorithmic Cheap Talk, [arXiv 2311.09011](https://arxiv.org/abs/2311.09011), version 2 of 9 September 2024, Section 5, page 28:
+
+"The hardness of approximating the maximal receiver's utility (or conversely a polynomial approximation algorithm) remains an open problem."
+
+A sender knows the state of the world and says something that costs nothing and binds nobody. A receiver hears it and acts. In an equilibrium neither has a reason to do otherwise. There are often many equilibria, from empty talk to talk that tells much. The authors show that it is NP-hard to find the best one for the sender, even nearly, and the exactly best one for the receiver.
+
+*The answer.* For the receiver a near solution is NP-hard too. NP-hard means that a method which is fast in all cases would give fast methods for a large class of problems for which nobody knows one, and most researchers believe that there is none. With all payoffs between $0$ and $1$, the error can be as small as $1/7620$, added or as a factor.
+
+*What it means for prices and markets.* Advice from brokers, analysts and firms is cheap talk when nobody can check it. Clients and supervisors would like to know how much honest advice a market could give at best, and by which convention of speaking. The theorem says that no fast general method can find such a convention in every market, not even up to a small loss. So one should not expect that talk between advisers and clients settles at the best convention by itself, or that a supervisor can compute it. For small or special markets it may still be done.
+
+*An example with invented figures.* An adviser knows which of three firms has news and whether its share will rise or fall. All six cases are equally likely. The client earns $100$ euros by trading that share in the right direction, and $50$ by a bet that it will move either way. The adviser earns $100$ if the client makes this second bet on the right firm, and $50$ if the client trades it in the right direction. Firm 2 is a rival of firm 1 and of firm 3. If the client trades a rival instead, in the direction of the news, the adviser earns $75$. If the adviser named the direction for two rivals, it would pay to name the wrong one of the two. So the direction can be told only for firms that are not rivals. The best talk tells it for firms 1 and 3 and gives only the name for firm 2. The client then earns $83.33$ euros on average. With many firms one must find the largest group without rivals, and this is a well-known NP-hard problem.
+
+*The exact theorem.* A game has finitely many states with equal chances, finitely many actions, and payoffs from $0$ to $1$. An equilibrium may use any finite set of signals, and both sides may use chance. For each network with $n$ points there is such a game with $2n$ states and $3n$ actions for which the largest expected payoff of the receiver in an equilibrium is
+
+$$
+\frac{1}{2}+\frac{\alpha}{2n}
+$$
+
+where $\alpha$ is the size of the largest set of points without a link between them. From a formula with $1016M$ clauses of three terms one gets in this way a game with the following property. If at least $(1016-1/20)M$ clauses can be true together, there is an equilibrium with at least $1/2+6773/40640$ for the receiver. If at most $(1015+1/20)M$ can, no equilibrium gives more than $1/2+6767/40640$. The difference is $3/20320$, more than $1/7620$. To tell the two cases apart is NP-hard by a theorem of Berman, Karpinski and Scott (2004), in the form of Lemma A.1 of the paper. So it is NP-hard to compute an equilibrium within $1/7620$ of the best for the receiver, or within the factor $1-1/7620$.
+
+*What it does not say.* It is about finding an equilibrium. For the best value alone the same holds for an estimate that is never too high, or for one with an error below $3/40640$ on either side. The constant is not the best possible. Methods with a larger guaranteed error are not excluded.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/babichenko-etal-2024-cheap-talk-receiver-utility-approx/Main.lean), and the theorems to read are `completeness`, `soundness`, `gap_from_max3sat`, `additive_approx_separates` and `multiplicative_approx_separates`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/babichenko-etal-2024-cheap-talk-receiver-utility-approx/Main.lean`. Lean checks the whole step from the formula to the game. Two things are not in Lean: the known theorem that the two cases for the formula are NP-hard to tell apart, which is cited, and the remark that the game can be written down quickly, which is argued on paper.
+
+*Known before.* The question, the result for the sender and the exact result for the receiver are the work of the authors, and so is the form of Lemma A.1. Cheap talk goes back to Crawford and Sobel (1982). The step from formulas to sets of points without links is a standard one.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at its references, at later papers of the authors in Crossref, at OpenCitations and at Zenodo. We found no earlier solution. Not opened: the conference version (EC 2024). OpenAlex, Semantic Scholar and Google Scholar were not used in the second search.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/babichenko-etal-2024-cheap-talk-receiver-utility-approx/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 93: The trading cost that keeps linked markets calm
+
+*Who asked.* Francesco Cordoni and Fabrizio Lillo, Instabilities in Multi-Asset and Multi-Agent Market Impact Games, [arXiv 2004.03546](https://arxiv.org/abs/2004.03546), version 4, Section 5.3.2, page 30. After the conjecture of Luo and Schied (2020) for one asset they write:
+
+"therefore, given the results of Section 5, our conjecture is that"
+
+and then comes their equation (14):
+
+$$
+\sup_{N,\gamma}\theta^\ast(M,J,N,\gamma)=G(0)\frac{(J-1)\lambda_{\max}}{4}
+$$
+
+Here $J$ traders trade $M$ assets at $N+1$ dates. Each order moves the prices, also those of linked assets, and the effect fades with time. The number $\gamma$ is their aversion to risk. An order of size $x$ also costs $\theta x^2$. If $\theta$ is small, the best plans may swing between buying and selling even for somebody who only wants to sell. Then the market is called unstable. The number $\theta^\ast$ is the border below which this happens.
+
+*The answer.* The formula is right, in the setting in which it was stated and somewhat beyond it.
+
+*What it means for prices and markets.* When several funds sell the same assets, each wants to be ahead of the others and may then buy back at the low price. Orders go back and forth, and prices swing without any news. A cost on trading, such as a tax or a fee that grows with the order, stops this. The theorem says how large it must be. It grows with the number of traders and with the strength of the link between the assets. One number describes the link: the impact of trading the most strongly linked mix of the assets. So a cost that is enough for each asset by itself can be too small when the assets are linked.
+
+*An example with invented figures.* Four funds sell three assets. The price effect of an order is $1$ in its own asset and half as much in each of the other two. The largest eigenvalue is then $2$, and the formula gives the border $1.5$. For a single asset it would be $0.75$. Let there be eleven dates and no aversion to risk, and let all four funds sell the same amount of each asset. With $\theta=0.2$ the plan of each fund is to sell $73$ percent of its holding at once, then to buy back $40$ percent, to sell $34$, to buy back $14$, and so on. With $\theta=1.5$ it sells $46$ percent at once and then between $5$ and $6$ percent at each date, and never buys. For these eleven dates the border itself is $1.18$. With $301$ dates it is $1.49$.
+
+*The exact theorem.* The dates are $k/N$ for $k=0,\dots,N$, and the effect of an order fades as $G(t)=e^{-t}$. The cross-impact matrix $Q$ is symmetric with positive eigenvalues, the largest being $\lambda_{\max}$, and the covariance matrix of the prices commutes with $Q$. A cost $\theta$ is stable if the fundamental solutions of the paper have no negative entry in any of the virtual assets, that is, the mixes of assets that belong to the eigenvectors of $Q$. Then for all $M\ge 1$, $J\ge 2$, $N\ge 1$ and $\gamma\ge 0$
+
+$$
+\frac{\lambda_{\max}}{2}\left(Je^{-1/N}-\frac{J+1}{2}\right)\le\theta^\ast(M,J,N,\gamma)\le\frac{(J-1)\lambda_{\max}}{4}
+$$
+
+and so the supremum over $N$ and $\gamma$ is $(J-1)\lambda_{\max}/4$. For the matrix of the paper, with ones on the diagonal and $q$ between $0$ and $1$ elsewhere, $\lambda_{\max}=1+q(M-1)$. The paper takes $q=1/2$.
+
+*What it does not say.* It is about effects that fade exponentially and about equal steps in time. It does not give the border for a given number of dates, only the two bounds. Covariances that do not commute with $Q$ are not covered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/cordoni-multi-asset-threshold/Main.lean), and the theorems to read are `cordoni_conjecture_eq`, `cordoni_one_factor_eq` and `thetaStar_bounds`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/cordoni-multi-asset-threshold/Main.lean`. The game itself is not in the file. That the best plans are made up of the fundamental solutions, asset by asset, is Theorem 3.6 and Section 5.3.1 of the paper, and the paper computes $\theta^\ast$ from these solutions too.
+
+*Known before.* The formula follows from two printed results taken together, though we have not seen it written down. Deep and Rachev ([arXiv 2612.01403](https://arxiv.org/abs/2612.01403), Corollary 2.4, 1 December 2026) prove the case of one asset, for every effect that fades along a convex curve. Section 5.3.1 of Cordoni and Lillo reduces several assets to one at a time. Our proof uses neither for the bounds. For two traders without aversion to risk Cordoni and Lillo prove the formula themselves (Theorem 5.4). The conjectures for one asset are those of Schied and Zhang (2019) and of Luo and Schied (2020).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the full text of Deep and Rachev, at Zenodo, and at the web by title, authors and topic. We found nobody who states the formula for several assets as a theorem. Not opened: the thesis of Cordoni, where the conjecture stands too, and the journal text (Annals of Operations Research 336, 2024). OpenAlex, Semantic Scholar and Google Scholar were not used in the second search.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cordoni-multi-asset-threshold/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 94: A longer trial phase does not remove the error when an insider takes part
+
+*Who asked.* Luis Angel Medrano and Xavier Vives, Strategic Behavior and Price Discovery, RAND Journal of Economics 32(2), 2001, pages 221 to 248. On page 243, after the case in which the insider is the only informed trader ($\mu=1$), they write:
+
+"Our simulations support the conjecture that this is also the case when µ > 0."
+
+Vives states it again in Information and Learning in Markets, Chapter 9, draft of December 2009, page 34:
+
+"Further simulations support the conjecture that for µ > 0, as in the case of a monopolistic insider (µ = 1), for any given γ there is an upper bound for the price precision τ, no matter the length T of the horizon."
+
+Before some exchanges open, orders are collected and trial prices are shown in several rounds. In each round the market may open, and only then do the orders count. In the model many small informed traders each know a little, and one insider knows the value. The number $\mu$ is the share of the insider among the informed. The precision of the price is one divided by the variance of the value that is left when the prices are known. The chance of opening in round $t$ of $T$, if the market has not opened before, is $\gamma^{T-t}$.
+
+*The answer.* The conjecture is true for every linear equilibrium with market orders. For given $\gamma$ and given values of the other parameters, one bound holds for every number of rounds, and even for every size of the insider. The same bound also holds when traders submit demand schedules, that is, orders that depend on the price. The authors state this on page 243 without proof; it is proved here.
+
+*What it means for prices and markets.* Without an insider the trial prices come as near to the true value as one likes if there are enough rounds. With an insider they do not. The insider earns from what the price does not yet show. In the early rounds, when the market will hardly open, the insider can place orders against the others, which cost nothing if the market stays closed, and so hide what they reveal. Only close to the opening does the price learn, and by then few rounds are left. So a longer trial phase is no remedy. What counts is how likely it is that the orders become real. A very small insider is also not close to none: the insider is small as a share of the traders, but the size of the orders is not limited.
+
+*An example with invented figures.* Before the first round the value has a spread (standard deviation) of $10$ euros around the price. All parameters of the model are set to one in these units, and $\gamma=0.3$. Without an insider the error of the last price has a spread of $4.17$ euros after $6$ rounds, $2.26$ after $20$ and $1.00$ after $100$. If half of the informed are the insider, it is $5.41$ euros after $6$ rounds, and still $5.41$ after $20$ and after $100$. In the case of $20$ rounds almost nothing is learned in the first sixteen. With an insider of only one percent it stays at $4.03$ euros. With demand schedules and half of the informed as the insider, it is $3.48$ euros after $6$ rounds and after $20$.
+
+*The exact theorem.* The value has precision $\tau_\theta$ at the start, the noise trade in each round $\tau_u$, and the signals of the small traders $\tau_\varepsilon$. Their aversion to risk is $\rho$. All four are positive. Let $\tau_T$ be the precision of the price in the last round. Then for each $\gamma$ between $0$ and $1$ there is a number $C$, which depends only on $\gamma$ and these four, such that
+
+$$
+\frac{\tau_T}{\tau_\theta}\le C
+$$
+
+for every number of rounds $T\ge 1$, every $\mu$ with $0\lt\mu\le 1$ and every linear equilibrium. The precision rises from round to round, so the bound holds in all rounds. The same statement holds, with another $C$, for every linear equilibrium with demand schedules (Proposition A1 of the article).
+
+*What it does not say.* With market orders, linear equilibria are those of Proposition 9.3 in the chapter by Vives. That one exists for each $T$ when $0\lt\mu\lt 1$ is not proved, neither by the authors nor here. With demand schedules the authors state that there is exactly one linear equilibrium, with the proof on request; that result is theirs. The bound for demand schedules is not one of their conjectures. The bounds can be very large when $\gamma$ is close to one.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/medrano-vives-precision-bound/Main.lean), and the theorem to read is `precision_uniform_bound`. The case of demand schedules is in [Demand.lean](proofs/open-problems-solved/medrano-vives-precision-bound/Demand.lean), theorem `demand_precision_uniform_bound`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/medrano-vives-precision-bound/Main.lean`. The same holds for the second file. The files start from the equations and the second-order conditions of Proposition 9.3 and of Proposition A1. That these describe the trading game is the work of the authors and is not in the files. Lean also proves that an equilibrium with demand schedules exists (`demand_equilibrium_exists`), which the authors state with the proof on request. A case with two rounds in exact fractions (`concreteEquilibrium2`) shows that the conditions for market orders can be met.
+
+*Known before.* The model, the equations and the conjecture are the work of Medrano and Vives. For an insider who is the only informed trader, $\mu=1$, they prove the bound (Corollary 2). For no insider, $\mu=0$, the precision grows without limit (Vives, 1995). The insider who trades slowly to hide what is known goes back to Kyle (1985).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the article, at the draft chapter, at the lists of citing works in OpenCitations and Semantic Scholar, at Crossref and Zenodo, and at the web by authors and topic. We found no earlier solution. Not opened: the printed book (Princeton University Press, 2008) and two working papers of the article. Some records of citing works did not load. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/medrano-vives-precision-bound/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 95: Refusing at random until no bad project applies is never the best rule
+
+*Who asked.* Lauri Lovén and Sasu Tarkoma, The Endogeneity of Miscalibration: Impossibility and Escape in Scored Reporting, [arXiv 2605.07671](https://arxiv.org/abs/2605.07671), version 4 of 19 November 2026, page 23, Section 6.5. In a list of open directions they name
+
+"whether $q_{sat}$ beats every rule approving types below $p_{min}$ (Proposition 4.15)".
+
+An agent knows the chance $p$ that a project will succeed and reports a number $r$. The agent loses more the further the report is from the truth, and gains if the project is approved. The principal sees only the report and chooses a rule $q$, which gives the chance of approval for each report. Projects with $p$ below $p_{min}$ should be refused. In the case in question the gain from approval is so large that an agent with such a project would even report full certainty, $r=1$, to get it. The rule $q_{sat}$ then approves only the report $1$, and only with a certain chance below one. That chance is set so low that it does not pay for anybody below $p_{min}$ to report $1$.
+
+*The answer.* No. In every game of the paper in which the gain from approval is that large, there is a rule that approves some projects below $p_{min}$ and gives the principal more than $q_{sat}$. The proof takes the same rule and approves the report $1$ slightly more often.
+
+*What it means for prices and markets.* Advisers, forecasters and computer programs that act for people are often paid for being right and also gain when their proposal is accepted. If the second gain is large, they say that they are sure. The principal can take away the reason to exaggerate by refusing some proposals at random, but this also refuses good ones. Refusing so often that no bad project comes in always goes too far. If a few more reports of full certainty are approved, the first bad projects to slip through are just below the line and do little harm, while the good projects that are no longer refused are on average well above it. So under a better rule a report of full certainty does not prove that the project is good.
+
+*An example with invented figures.* A project that succeeds brings the principal $1000$ euros and one that fails brings nothing. Refusing brings $500$ euros, so projects with a chance of at least one half should be approved. All chances from $0$ to $1$ are equally likely. The agent loses $100$ euros times the square of the distance between report and truth, and gains $36$ euros from approval. An agent whose project has the chance $0.45$ loses $30.25$ euros by reporting $1$, which is less than $36$. The rule of the paper approves the report $1$ with the chance $25/36$, about $69$ percent. Then only agents with a chance of one half or more report $1$, and the principal gets $586.81$ euros on average. If the report $1$ is always approved, all agents with a chance of $0.40$ or more report it, and the principal gets $620$ euros. A principal who knew every chance would get $625$.
+
+*The exact theorem.* A report $r$ costs an agent of type $p$ the amount $\beta D(p,r)$, where $D$ is the loss that belongs to a strictly proper score with a strictly convex function $G$, continuous on $[0,1]$ and continuously differentiable inside. Approval is worth $\gamma$ to the agent. The types have a continuous positive density on $[0,1]$. The principal gets more from success than from refusal and more from refusal than from failure. Let $W(q)$ be what the principal expects under the rule $q$. If
+
+$$
+\frac{\gamma}{\beta}\gt D(p_{min},1),
+$$
+
+then there is a rule $q$ with $W(q)\gt W(q_{sat})$ that approves, with a positive chance, all types in some interval just below $p_{min}$. The paper calls this case the saturated regime.
+
+In the example the cost is $(p-r)^2$ (the Brier score), the types are uniform, the principal gets $1$ from success, $0$ from failure and $\frac{1}{2}$ from refusal, and approval is worth $\frac{9}{25}$. The rule $q_1$ approves the report $1$ with certainty and no other. Then
+
+$$
+W(q_1)-W(q_{sat})=\frac{3}{25}-\frac{25}{288}=\frac{239}{7200}\gt 0.
+$$
+
+*What it does not say.* Which rule is best stays open, as the paper says, and we do not claim that $q_1$ is the best in the example. The authors prove that $q_{sat}$ is the best among the rules that refuse almost every type below $p_{min}$, and that stands.
+
+*Lean.* The file is [General.lean](proofs/open-problems-solved/loven-tarkoma-2026-scored-reporting-qsat/General.lean), and the theorem to read is `qsat_never_optimal`. The example is in [Main.lean](proofs/open-problems-solved/loven-tarkoma-2026-scored-reporting-qsat/Main.lean), theorem `qsat_not_optimal`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/loven-tarkoma-2026-scored-reporting-qsat/General.lean`. The same holds for the file of the example. The game, the best reports of the agent and the rule for ties (in favour of the principal) are in the files as the paper defines them. The theorem says that a better rule exists. That it can be $q_{sat}$ with a slightly higher chance is in the proof, not in the statement.
+
+*Known before.* The model, the rule $q_{sat}$ and the question are the work of Lovén and Tarkoma. The nearest older text is Lauri Lovén, Nam Do, Hassan Mehmood, Dinesh Kumar Sah and Sasu Tarkoma, The Behavioral Credibility Trilemma, [arXiv 2605.25739](https://arxiv.org/abs/2605.25739), version 2, Theorem 29 and Remark 30. It treats the rule $q_1$ for the Brier score in the same case and says that approval by chance can do better still. It does not compare $q_1$ with $q_{sat}$. That an agent with a stake in the decision will not report honestly under a proper score was shown by Boutilier (2012).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the list of versions on arXiv, where version 4 is the newest, at the companion paper in full, at works that the paper cites, at OpenCitations, which lists no work that cites them, at Crossref, and at Zenodo, which has only the numerical files of the authors. We found no earlier solution. The paper is accepted at ACM Transactions on Economics and Computation, and we found no journal version to open. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/loven-tarkoma-2026-scored-reporting-qsat/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 96: The exponent of price impact is unique
+
+*Who asked.* Umut Çetin and Mingwei Lin, A Limit Order Market with Uncertain Informed Trading Participation, [arXiv 2607.04221](https://arxiv.org/abs/2607.04221), version 1 of 5 July 2026, page 20, on their equations (4.1) and (4.2):
+
+"For general distributions of N, although uniqueness is not established theoretically in full generality, it is observed in all numerical specifications considered below. We therefore impose uniqueness in the following comparative statics result."
+
+In their market, suppliers of liquidity post prices for orders of every size. Some orders come from informed traders and the rest is noise. The suppliers do not know how many informed traders there are. They know only the chances of $N=0,1,2$ and so on. The value of the asset lies between a lowest and a highest possible value. The larger a buy order is, the closer its price comes to the highest value. For very large orders the remaining gap follows a power law: it shrinks like $x^\rho$, where $x$ is the size of the order and $\rho$ is a number between $-1$ and $0$. The authors prove that $\rho$ solves equation (4.1). For sell orders the same is true of (4.2).
+
+*The answer.* Neither equation ever has more than one solution between $-1$ and $0$. If two or more informed traders are possible, each has exactly one. So the uniqueness that the authors assumed always holds in that case.
+
+*What it means for prices and markets.* The exponent says how fast large orders use up the distance between the price and the most extreme value. If the equation had several solutions, the shape of the order book far from the current price would not follow from what the suppliers know. It does follow: how likely extreme values are, together with the chances of each number of informed traders, fixes the exponent. The average number of informed traders is not enough, as the authors point out. Their comparison of markets also holds without the extra assumption: when values close to the highest possible one are less likely, the exponent is closer to zero, and large orders move the price less sharply.
+
+*An example with invented figures.* A share is worth between $0$ and $100$ euros, and all values are equally likely. In one market there are $1$ or $3$ informed traders with equal chances. In another there is $1$ with a chance of $90$ percent, and there are $11$ with a chance of $10$ percent. Both have two on average. The only solution is $\rho=-0.711$ in the first market and $\rho=-0.613$ in the second. Suppose that a very large order is priced at $90$ euros, so that the gap is $10$ euros. By the power law an order of twice the size leaves a gap of about $6.11$ euros in the first market and $6.54$ in the second. An order of ten times the size leaves $1.95$ and $2.44$ euros.
+
+*The exact theorem.* Let $\psi$ be a number between $0$ and $1$, which describes how thin the distribution of the value is close to its end, and let $k=\frac{\psi}{1-\psi}$. Let $E$ be the mean under the condition that there is at least one informed trader. Suppose that this has a positive chance and that $N^{1+k}$ has a finite mean. Then the equation
+
+$$
+\psi\cdot\frac{E[N^{-(k+1)\rho}]}{E[N^{-k\rho}]}\cdot E[\rho N^{\rho-1}+N^\rho]-1=\rho
+$$
+
+has at most one solution $\rho$ between $-1$ and $0$. If $N\ge 2$ has a positive chance, it has exactly one. This is (4.1) with the value of $\psi$ at the upper end, and (4.2) with the value at the lower end. The condition on the mean is the one of the paper.
+
+*What it does not say.* It is about these two equations. That the exponent of the equilibrium solves them is the theorem of the authors. Whether the market has only one equilibrium is another question and is not covered. If there is never more than one informed trader, the equation has no solution between $-1$ and $0$.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/cetin-lin-exponent-uniqueness/Main.lean), and the theorems to read are `at_most_one` and `exactly_one`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/cetin-lin-exponent-uniqueness/Main.lean`. The equation is typed as it is printed. The market behind it is not in the file. The figures of the example were computed apart from Lean.
+
+*Known before.* The model, the equations, the power law and the comparison of markets are the work of Çetin and Lin. For a known number of informed traders the equation is linear in $\rho$ and has one solution, as they say; the model for that case is in Umut Çetin and Henri Waelbroeck, Power laws in market microstructure (2023). The doctoral thesis of Lin (London School of Economics, 2026) has the same equation and no proof of uniqueness; it says that the equilibrium is verified numerically to be unique.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at the thesis, at the paper of 2023, at the lists of both authors on arXiv, at the page of Çetin, at OpenCitations, which lists no work that cites the paper, at Crossref for Lin, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not reached: Semantic Scholar and the entry for Çetin in Crossref. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cetin-lin-exponent-uniqueness/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 97: Pooling rare bets helps only by the square root of their number
+
+*Who asked.* Weilin Li, Stefanos Chaliasos and Jiahua Xu, A Portfolio Underwriting AMM for Tail Liquidity in Rare-Event Prediction Markets, [arXiv 2611.41626](https://arxiv.org/abs/2611.41626), version 1 of 30 November 2026, Section 5.2, page 9:
+
+"Whether $U^\ast$ grows faster than $\sqrt{n}$ remains open, and a faster rate would only favor us and add capacity."
+
+In a prediction market somebody has to sell claims that pay one euro if a rare event happens. If each claim is backed by its full payout, much money is locked for little. The authors propose one seller for $n$ markets with one common reserve. Two rules protect the buyers. The premiums must cover the average payout in the worst share $\sigma_2$ of all cases. Premiums and reserve together must cover it in the rarer worst share $\sigma_1$. The number $U^\ast$ is the largest amount of claims that one euro of reserve can back under these rules, when the claims are spread over the markets in the best way.
+
+*The answer.* No. For independent markets with the same chance $p$, and with $p$ and both levels $\sigma_1$ and $\sigma_2$ fixed, $U^\ast$ is at most a constant times $\sqrt{n}$. The authors show that it is at least a constant times $\sqrt{n}$ (Corollary 2). Together the rate is exactly $\sqrt{n}$.
+
+*What it means for prices and markets.* Bets on rare events are often thin and dear, because selling them ties up money. A common pool helps, since rare events in independent markets seldom come together. The theorem says how far this goes. To back twice as many claims with the same reserve, the pool needs about four times as many independent markets. The authors note that an equal split over the markets is not always the best. A cleverer split can gain a constant factor, but not a better rate. So a seller who wants to grow faster than that has to bring in more money or accept more risk.
+
+*An example with invented figures.* The reserve is $1000$ euros. Each event has a chance of $2$ percent, and the levels are $\sigma_1=0.01$ and $\sigma_2=0.10$, as in the experiments of the paper. With an equal split over $100$ markets the reserve backs claims that pay $55340$ euros in all if every event happens. With $400$ markets it is $129610$ euros, with $1600$ it is $280630$, and with $6400$ it is $592680$. The last step has four times as many markets and gives $2.11$ times as much. The first of these figures is in the paper. The others are our computation, and they are for the equal split, not for the best one.
+
+*The exact theorem.* Let $X_1,\dots,X_n$ be independent, each equal to $1$ with the chance $p$ and to $0$ otherwise. Let $0\lt\sigma_1\lt\sigma_2\lt 1$ and $0\lt p\lt\sigma_2$. Write $T_\sigma(Y)$ for the mean of $Y$ over its worst share $\sigma$, that is, the least value over all $h$ of $h+\frac{1}{\sigma}E\max(Y-h,0)$. Then there is a number $c\gt 0$, which depends only on $p$, $\sigma_1$ and $\sigma_2$, such that for every $n$ and all $u_1,\dots,u_n\ge 0$ with $Y=u_1X_1+\dots+u_nX_n$
+
+$$
+T_{\sigma_1}(Y)-T_{\sigma_2}(Y)\ge c\sqrt{u_1^2+\dots+u_n^2}.
+$$
+
+By Theorem 2 of the paper, $U^\ast$ is one divided by the least value of the left side over all $u$ with sum one. For these the root is at least $\frac{1}{\sqrt{n}}$, so $U^\ast\le\frac{1}{c}\sqrt{n}$.
+
+*What it does not say.* It covers independent markets with the same chance. Markets that depend on each other, or have different chances, are not covered, nor are chances and levels that change with $n$. The constant is not the best one. The condition $p\lt\sigma_2$ is that of the paper.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/li-puamm-utilization-rate/Main.lean), and the theorems to read are `Ustar_le_sqrt` and `f_ge_norm`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/li-puamm-utilization-rate/Main.lean`. The first is the bound on $U^\ast$, the second the inequality above. Two things are taken from the paper and are not in the file: that $U^\ast$ has this form (Theorem 2), and that it is at least a constant times $\sqrt{n}$ (Corollary 2). The figures of the example were computed apart from Lean.
+
+*Known before.* The mechanism, its form as a least value, the lower bound and the question are the work of Li, Chaliasos and Xu. The formula for the mean over the worst share is due to Rockafellar and Uryasev (2000). That the spread of a sum of independent terms grows like the square root of their number is classical.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at older theorems on sums of independent terms, at OpenCitations, which lists no work that cites it, and at Zenodo. We found no earlier solution. Semantic Scholar and Crossref did not answer. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/li-puamm-utilization-rate/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Problem 114: Fixed prices for reports always earn more than one third of the value of information
 
@@ -2946,3 +3236,69 @@ A face is the set of outcomes at which some linear function is smallest.
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper on arXiv, at its references, at Crossref by authors and by topic, also for later work on quadratic rules with budgets, at OpenCitations and at Zenodo. We found no earlier solution. The conference print could not be opened. OpenAlex, Semantic Scholar and Google Scholar were not used in the second search.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 98: Two classes of information costs, neither inside the other
+
+*Who asked.* Alexander W. Bloedel, Tommaso Denti and Luciano Pomatto, Modeling information acquisition: divergences, duality, and discrete choice, [arXiv 2510.03482](https://arxiv.org/abs/2510.03482), version 2 of 18 August 2026, Section 1, page 7:
+
+"While the classes of f-information and sequential learning-proof costs are known to overlap (both include the family of uniformly posterior-separable costs), a full characterization of their relationship remains an open question."
+
+Economists who study what people choose to know need a price for knowledge. An f-information cost measures how much the signals of a test differ between the possible states of the world, by a fixed formula with a convex function $f$. A cost is sequential learning-proof if nobody can save by learning the same thing in several steps. The uniformly posterior-separable costs measure how much a fixed convex function of the belief rises on average. They lie in both classes.
+
+*The answer.* We give a part. Neither class contains the other. That some f-information costs are not sequential learning-proof follows already from Example 2 in the paper of the authors; we add a natural case, the squared Hellinger cost. In the other direction we give a continuous cost that is sequential learning-proof and not an f-information cost. The classes also share more than the uniformly posterior-separable costs: the total variation cost lies in both. Which costs lie in both, in general, stays open.
+
+*What it means for prices and markets.* What traders know depends on what it costs them to find out, and so do prices. A model has to choose a class of costs. If the cost is not sequential learning-proof, a trader who may learn step by step pays less than the formula says, and the model gives too little information in the price. The result says that this has to be checked for each f-information cost on its own. It also says that a model with f-information leaves out some costs that no splitting can beat.
+
+*An example with invented figures.* An asset is good or bad with equal chances, and full knowledge is priced with the squared Hellinger cost, scaled so that one unit is $1000$ euros. To learn everything at once costs $585.79$ euros. An analyst can instead buy a rough test first, after which the chance of good is $36$ or $64$ percent, and then the full answer. The first step costs $20.10$ euros and the second $531.40$, together $551.50$. So the formula asks for $34.29$ euros more than anybody would need to pay.
+
+*The exact theorem.* There are two states, and $q$ is the belief that the first is true. A test gives a distribution of beliefs with the mean $m$, the belief before the test. Put
+
+$$
+H_1(q)=3|q-\frac{1}{4}|,\quad H_2(q)=|q-\frac{1}{2}|,\quad H_3(q)=3|q-\frac{3}{4}|.
+$$
+
+Let $L_i$ be the mean of $H_i(q)$ minus $H_i(m)$, and let $C$ be the largest of $L_1$, $L_2$ and $L_3$. Then $C$ is continuous, it never falls when a test tells more, and two steps never cost less than one. But for the belief $\frac{1}{2}$ before the test there is no f-information cost that equals $C$ for all tests with beliefs among $0,\frac{1}{4},\frac{3}{8},\frac{5}{8},\frac{3}{4}$ and $1$. The function $f$ may take the value $\infty$, as in the paper.
+
+*What it does not say.* It does not say which f-information costs are sequential learning-proof. That is the main part of the question and stays open. The examples have two states.
+
+*Lean.* The file is [ContinuousSep.lean](proofs/open-problems-solved/bdp-f-information-vs-slp/ContinuousSep.lean), and the theorems to read are `max3_not_f_info`, `max3_monotone` and `max3_subadditive`. The squared Hellinger cost (`hellinger_f_info_not_slp`) and the formula for total variation (`mlr_div_eq`) are in [Main.lean](proofs/open-problems-solved/bdp-f-information-vs-slp/Main.lean). Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/bdp-f-information-vs-slp/ContinuousSep.lean`. The same holds for the second file. Not in Lean: that monotone and subadditive costs are the sequential learning-proof ones (Theorem 1 of Bloedel and Zhong), that the total variation cost is sequential learning-proof and not uniformly posterior-separable (their Theorem 5), and that every convex $f$ of the paper has the properties that the file asks for, which is standard.
+
+*Known before.* The class of f-information costs and the question are the work of Bloedel, Denti and Pomatto. Sequential learning-proof costs are the work of Alexander W. Bloedel and Weijie Zhong, The Cost of Optimally Acquired Information, [arXiv 2511.05466](https://arxiv.org/abs/2511.05466) (2025). They also show that the largest of several such costs is again one (Lemma B.3), so that half of the continuous example is theirs. New here is that it is not an f-information cost.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both papers in full, at OpenCitations, Crossref and Zenodo, and at the web by title, authors and topic. We found no earlier solution. Five related papers were judged by their summaries only. OpenAlex and Semantic Scholar did not answer, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bdp-f-information-vs-slp/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 99: Chance and common signals bring no new prices when one middle price fits
+
+*Who asked.* Matteo Onger and Luigi Foscari, Equilibria and Learning in Competitive Market Making, [arXiv 2610.30891](https://arxiv.org/abs/2610.30891), version 1 of 22 October 2026, page 11, on the ways to add chance or a common signal to a pure equilibrium:
+
+"What we cannot show in general is the converse: that these are the only routes to an MSNE or CE."
+
+"Indeed, under the regularity of Section 4 and uniqueness of the PSNE mid-price, we establish an asymptotic version of this characterization, but achieving it without such assumptions remains a nontrivial open problem."
+
+Two or more market makers each post a price at which they buy (bid) and one at which they sell (ask). A trader knows the value of the asset. The trader buys at the lowest ask if the value is above the middle of the best two prices, and sells at the highest bid if it is below. A mixed equilibrium (MSNE) lets each maker choose quotes at random. In a correlated equilibrium (CE) a common signal tells each maker what to quote, and nobody gains by quoting something else.
+
+*The answer.* We give a part. For a middle price $m$ let $a(m)$ be the mean value above $m$ and $b(m)$ the mean value below. These are the quotes at which a maker neither gains nor loses. The middle price fits if it lies halfway between $a(m)$ and $b(m)$. If only one $m$ fits, then in every mixed and every correlated equilibrium the best quotes are almost surely $a(m)$ and $b(m)$, and at least two makers post each of them. That is a pure equilibrium, in which the other makers do not trade. The case in which several middle prices fit stays open.
+
+*What it means for prices and markets.* One may fear that dealers keep the gap between bid and ask wide by quoting at random or by following a common signal, without any promise to each other. In this model, with one round of trading, they cannot if only one middle price fits. The gap is then what covers the losses to a trader who knows more, and no more. Two makers are enough. The result says nothing about dealers who meet again and again and can punish each other later.
+
+*An example with invented figures.* An asset is worth between $0$ and $100$ euros, and all values are equally likely. The only middle price that fits is $50$. The mean value above it is $75$ and the mean below is $25$, so in every equilibrium the best quotes are $25$ and $75$ euros. If high values are more likely, in proportion to the value, the middle price is $61.80$, and the best quotes are $41.20$ and $82.40$ euros.
+
+*The exact theorem.* The value $V$ has a distribution on $[0,1]$ in which no single value has a positive chance. There are $N\ge 2$ makers with quotes $0\le b_i\le a_i\le 1$. The lowest ask is $X$ and the highest bid is $Y$, and makers with the same best quote share the trade equally. Let $a(m)=E[V|V\gt m]$ and $b(m)=E[V|V\lt m]$. Suppose that
+
+$$
+\frac{a(m)+b(m)}{2}=m
+$$
+
+holds for exactly one $m$ with values on both sides. Then in every correlated equilibrium, and so in every mixed one, almost surely $X=a(m)$ and $Y=b(m)$, and at least two makers post each of these quotes.
+
+*What it does not say.* If several $m$ fit, we show only that $X$ and $Y$ lie between the lowest and the highest of these quotes. The authors assume a density with a further condition and one pure equilibrium, and their result is a limit for two makers on a grid of prices. We need no density, and the result is exact for any number of makers. But we ask that one $m$ fits, which without their condition is more than one pure equilibrium. So their assumption of uniqueness is changed and not removed.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean), and the theorems to read are `all_equilibria_trivial` and `all_msne_trivial`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean`. The bounds for several middle prices are `lower` and `upper`. In Lean a correlated equilibrium is defined for all prices between $0$ and $1$; the paper defines it on a grid. The second case of the example was computed apart from Lean.
+
+*Known before.* The model, the pure equilibria, their existence and the question are the work of Onger and Foscari. For sellers who compete by price on one side of a market, Ole Jann and Christoph Schottmüller, Correlated equilibria in homogeneous good Bertrand competition (2015), show that correlated equilibria bring nothing new; we know this work from its summary only. Here the two sides of the market are tied together by the middle price.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at older work on competition by price, at later papers on arXiv, at Zenodo and at the web. We found no earlier solution. Not opened: older journal papers behind a paywall. Semantic Scholar and OpenAlex did not answer, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/onger-foscari-msne-ce-market-making/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

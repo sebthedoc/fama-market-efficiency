@@ -223,10 +223,10 @@ He does not hand out the tasks, approve the steps or release the editions. The a
 
 ## What it has taken
 
-| | Up to `v40.1` | In all, up to <!--n:count_time-->26 December 2026 at 05:09:11 UTC<!--/n--> |
+| | Up to `v40.1` | In all, up to <!--n:count_time-->26 December 2026 at 05:17:08 UTC<!--/n--> |
 |---|---:|---:|
-| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_all-->30.7 billion<!--/n--> |
-| Hours of agent time | <!--n:hours_before-->35,800<!--/n--> | <!--n:count_hours-->38,774<!--/n--> |
+| Tokens | about <!--n:tokens_before-->15.3 billion<!--/n--> | about <!--n:tokens_all-->30.8 billion<!--/n--> |
+| Hours of agent time | <!--n:hours_before-->35,800<!--/n--> | <!--n:count_hours-->38,777<!--/n--> |
 
 A token is a piece of text, often a part of a word. What came after `v40.1` is counted by program, the tokens from the logs of one computer, so they are a lower bound. Of the tokens counted there <!--n:tokens_again-->96 per cent<!--/n--> are text that a model had already read and read again: at each step a model takes in its whole conversation anew. Newly written were about <!--n:tokens_written-->104 million<!--/n-->.
 

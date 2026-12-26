@@ -1379,5 +1379,195 @@
   ],
   "edition": "v53.28",
   "part": false
+ },
+ {
+  "name": "wang-2026-repeated-cheap-talk-ceiling-approx",
+  "title": "Advice with a limit the adviser sets alone",
+  "question": "Can an adviser who limits how often to say yes come as close as one likes to the best possible result?",
+  "source": "Wang",
+  "place": "arXiv 2610.33390, version 4, 2026, Section 4.3, page 29, and Section 6, page 34",
+  "answer": "No: in one example every rule that looks back over a finite record, however long, leaves the adviser at least one fortieth of a unit below the limit of four ninths.",
+  "theorems": [
+   "WangCheapTalkGap.payoff_le_ceiling",
+   "WangCheapTalkGap.ceiling_gap_general",
+   "WangCheapTalkGap.beta_gt_betaStar",
+   "WangCheapTalkGap.ceiling_gap_example",
+   "WangCheapTalkGap.ceiling_gap_interval",
+   "WangCheapTalkGap.quota21"
+  ],
+  "edition": "v53.29",
+  "part": false
+ },
+ {
+  "name": "ado-jury-order",
+  "title": "The order in which experts vote",
+  "question": "In which order should experts of different ability vote one after another?",
+  "source": "Alpern and Chen",
+  "place": "arXiv 2006.14045, version 2, 2021, page 24, Conjecture 1",
+  "answer": "No: with five voters another order can give a slightly higher chance of a right majority than the order the authors propose.",
+  "theorems": [
+   "Jury.conjecture_false",
+   "Jury.better"
+  ],
+  "edition": "v53.29",
+  "part": false
+ },
+ {
+  "name": "babichenko-etal-2024-cheap-talk-receiver-utility-approx",
+  "title": "Finding the talk that serves the client best",
+  "question": "Can one compute, at least nearly, the talk that serves the listener best?",
+  "source": "Babichenko, Talgam-Cohen, Xu and Zabarnyi",
+  "place": "arXiv 2311.09011, version 2, 2024, Section 5, page 28",
+  "answer": "No fast method exists, unless P equals NP: it is NP-hard to find an equilibrium of cheap talk in which the listener gets within 1/7620 of the most that is possible.",
+  "theorems": [
+   "BabichenkoCheapTalkReceiver.completeness",
+   "BabichenkoCheapTalkReceiver.soundness",
+   "BabichenkoCheapTalkReceiver.gap_from_max3sat",
+   "BabichenkoCheapTalkReceiver.additive_and_multiplicative_gap",
+   "BabichenkoCheapTalkReceiver.additive_approx_separates",
+   "BabichenkoCheapTalkReceiver.multiplicative_approx_separates"
+  ],
+  "edition": "v53.29",
+  "part": false
+ },
+ {
+  "name": "cordoni-multi-asset-threshold",
+  "title": "The trading cost that keeps linked markets calm",
+  "question": "How large must trading costs be so that several traders in several assets do not trade back and forth?",
+  "source": "Cordoni and Lillo",
+  "place": "arXiv 2004.03546, version 4, Section 5.3.2, page 30, equation (14)",
+  "answer": "Yes: the largest trading cost that is ever needed to keep trading calm is a quarter of the largest eigenvalue of the cross-impact matrix times the number of traders less one.",
+  "theorems": [
+   "CordoniMultiAsset.gamma_exp_posDef",
+   "CordoniMultiAsset.phi_posSemidef",
+   "CordoniMultiAsset.Ac_posDef",
+   "CordoniMultiAsset.exists_unique_Ac_sol",
+   "CordoniMultiAsset.exists_nonneg_nullvec",
+   "CordoniMultiAsset.Ac_nonneg_of_theta_ge",
+   "CordoniMultiAsset.Ac_neg_of_theta_lt",
+   "CordoniMultiAsset.cordoni_upper_bound",
+   "CordoniMultiAsset.cordoni_lower_bound",
+   "CordoniMultiAsset.cordoni_conjecture_eq",
+   "CordoniMultiAsset.oneFactorQ_eigenvalues",
+   "CordoniMultiAsset.cordoni_one_factor_eq"
+  ],
+  "edition": "v53.29",
+  "part": false
+ },
+ {
+  "name": "medrano-vives-precision-bound",
+  "title": "A longer trial phase does not remove the error when an insider takes part",
+  "question": "Does a longer trial phase before the opening bring the price to the true value when an insider takes part?",
+  "source": "Medrano and Vives",
+  "place": "RAND Journal of Economics 32, 2001, page 243, and Vives, Information and Learning in Markets, Chapter 9, draft of December 2009, page 34",
+  "answer": "Yes, in every linear equilibrium with market orders: once an informed trader who acts strategically takes part, the price before the opening learns only a limited amount, however many rounds there are.",
+  "theorems": [
+   "MedranoVives.LinearEquilibrium.corollary_step",
+   "MedranoVives.LinearEquilibrium.mu_h_cancel",
+   "MedranoVives.LinearEquilibrium.y_exact_recursion",
+   "MedranoVives.lemma2_phi_lower_bound",
+   "MedranoVives.prod_inv_one_sub_pow_bound",
+   "MedranoVives.precision_uniform_bound",
+   "MedranoVives.concreteEquilibrium2",
+   "MedranoVivesDemand.DemandEquilibrium.mu_h_cancel",
+   "MedranoVivesDemand.DemandEquilibrium.g_exact_recursion",
+   "MedranoVivesDemand.lemma2_psi_lower_bound",
+   "MedranoVivesDemand.prod_inv_one_sub_pow_bound",
+   "MedranoVivesDemand.demand_precision_uniform_bound",
+   "MedranoVivesDemand.demand_equilibrium_exists",
+   "MedranoVivesDemand.demand_exists_and_bounded",
+   "MedranoVivesDemand.concreteDemand2"
+  ],
+  "edition": "v53.29",
+  "part": false
+ },
+ {
+  "name": "loven-tarkoma-2026-scored-reporting-qsat",
+  "title": "Refusing at random until no bad project applies is never the best rule",
+  "question": "When the wish to be approved outweighs the cost of exaggerating, is it best to refuse at random until no bad project applies?",
+  "source": "Lovén and Tarkoma",
+  "place": "arXiv 2605.07671, version 4, 2026, page 23, Section 6.5",
+  "answer": "No, never: in every case of this kind some rule that lets a few bad projects pass gives more than the rule of the paper.",
+  "theorems": [
+   "LovenTarkomaQSatGeneral.qsat_never_optimal",
+   "LovenTarkomaQSat.qsat_not_optimal"
+  ],
+  "edition": "v53.29",
+  "part": false,
+  "main": "General.lean"
+ },
+ {
+  "name": "cetin-lin-exponent-uniqueness",
+  "title": "The exponent of price impact is unique",
+  "question": "When nobody knows how many informed traders there are, do the equations for the price effect of very large orders have only one solution?",
+  "source": "Çetin and Lin",
+  "place": "arXiv 2607.04221, version 1, 2026, page 20",
+  "answer": "Yes: the equations never have more than one solution, and they have exactly one whenever two or more informed traders are possible.",
+  "theorems": [
+   "UncertainInsiders.at_most_one",
+   "UncertainInsiders.exactly_one"
+  ],
+  "edition": "v53.29",
+  "part": false
+ },
+ {
+  "name": "li-puamm-utilization-rate",
+  "title": "Pooling rare bets helps only by the square root of their number",
+  "question": "Can one reserve back claims on rare events at a rate that grows faster than the square root of the number of markets?",
+  "source": "Li, Chaliasos and Xu",
+  "place": "arXiv 2611.41626, version 1, 2026, Section 5.2, page 9",
+  "answer": "No: for independent markets with the same chance, and with this chance and both tail levels fixed, it never grows faster than the square root of the number of markets, however the claims are spread.",
+  "theorems": [
+   "PuAMM.Ustar_le_sqrt",
+   "PuAMM.f_ge_norm"
+  ],
+  "edition": "v53.29",
+  "part": false
+ },
+ {
+  "name": "bdp-f-information-vs-slp",
+  "title": "Two classes of information costs, neither inside the other",
+  "question": "How are two ways to measure the cost of information related?",
+  "source": "Bloedel, Denti and Pomatto",
+  "place": "arXiv 2510.03482, version 2, 2026, Section 1, page 7",
+  "answer": "A part: neither of the two classes contains the other, not even among continuous costs, and they share more than the family known before. The full description stays open.",
+  "theorems": [
+   "BDPContinuousSep.H_continuous",
+   "BDPContinuousSep.max3_nonneg",
+   "BDPContinuousSep.max3_normalized",
+   "BDPContinuousSep.max3_monotone",
+   "BDPContinuousSep.max3_subadditive",
+   "BDPContinuousSep.table_valid",
+   "BDPContinuousSep.table_values",
+   "BDPContinuousSep.table_excludes_concave_combo",
+   "BDPContinuousSep.step1_fenchel_minorant",
+   "BDPContinuousSep.affine_small_of_int",
+   "BDPContinuousSep.max3_not_f_info",
+   "BDPContinuousSep.mlrPerspective",
+   "BDPContinuousSep.chi2Perspective",
+   "BDPvsSLP.hellinger_f_info_not_slp",
+   "BDPvsSLP.mlr_div_eq"
+  ],
+  "edition": "v53.29",
+  "part": true,
+  "main": "ContinuousSep.lean"
+ },
+ {
+  "name": "onger-foscari-msne-ce-market-making",
+  "title": "Chance and common signals bring no new prices when one middle price fits",
+  "question": "Can market makers who quote at random or follow a common signal end up at other prices than those of the plain equilibrium?",
+  "source": "Onger and Foscari",
+  "place": "arXiv 2610.30891, version 1, 2026, page 11",
+  "answer": "A part: no, whenever only one middle price fits the values of the asset. Then the best quotes are almost surely those of the equilibrium without chance. The case of several such middle prices stays open.",
+  "theorems": [
+   "OF.lower",
+   "OF.upper",
+   "OF.all_equilibria_trivial",
+   "OF.all_msne_trivial",
+   "OF.unif_equilibrium",
+   "OF.unif_fixed"
+  ],
+  "edition": "v53.29",
+  "part": true
  }
 ]
