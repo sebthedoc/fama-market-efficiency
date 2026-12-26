@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.13, 26 December 2026
+## v53.13, 26 December 2026, 00:33:46 UTC
 
 Edition v53.13 brings two new background texts, *Are the losers the same people?* with Chapter 10 and *Which shapes can a wrong price have in time?* with Chapter 5, a new Section 5.9.3, and three sentences in Chapters 10 and 11.
 
