@@ -28,7 +28,9 @@
   flex-wrap: wrap;
   gap: 0.6rem;
   align-items: center;
-  margin: 1.25rem 0 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 0.85rem;
 }
 .filter-bar input[type="search"] {
   flex: 1 1 240px;
@@ -143,16 +145,75 @@
   border-radius: 6px;
   font-size: 0.95rem;
 }
-.table-wrap { overflow-x: auto; }
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+.chapter-tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent, #1d4e89);
+  white-space: nowrap;
+}
+.table-wrap { overflow-x: auto; width: 100%; }
 table.stack { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
 table.stack th, table.stack td {
   text-align: left;
-  padding: 0.55rem 0.65rem;
+  padding: 0.45rem 0.5rem;
   border-bottom: 1px solid var(--border, #dfe4ea);
   vertical-align: top;
 }
 table.stack thead th { font-weight: 700; background: var(--surface, #ffffff); }
 table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
+#solved-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+#solved-table th, #solved-table td {
+  padding: 0.42rem 0.48rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+#solved-table th.col-problem, #solved-table td.col-problem { width: 34%; }
+#solved-table th.col-authors, #solved-table td.col-authors { width: 14%; }
+#solved-table th.col-answer, #solved-table td.col-answer { width: 29%; }
+#solved-table th.col-chapter, #solved-table td.col-chapter { width: 8%; white-space: nowrap; }
+#solved-table th.col-status, #solved-table td.col-status { width: 8%; white-space: nowrap; text-align: center; }
+#solved-table th.col-lean, #solved-table td.col-lean { width: 7%; white-space: nowrap; text-align: right; }
+#solved-table thead th.col-authors { white-space: nowrap; }
+#solved-table td.col-lean a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+@media (max-width: 820px) {
+  #solved-table { table-layout: auto; }
+  #solved-table th, #solved-table td { width: auto !important; white-space: normal !important; text-align: left !important; }
+  #solved-table thead { display: none; }
+  #solved-table tbody tr {
+    display: block;
+    border-bottom: 2px solid var(--border, #dfe4ea);
+    padding: 0.5rem 0;
+  }
+  #solved-table tbody td {
+    display: block;
+    border: none;
+    padding: 0.2rem 0.35rem;
+  }
+  #solved-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted, #526071);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #solved-table tbody td.col-problem::before { content: none; }
+}
 </style>
 </head>
 <body>
@@ -180,6 +241,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <h1>Problem 56: When option quotes fail only the last condition</h1>
 <p class="problem-meta"><span class="badge badge-earlier">answered earlier by Zhiyuan Liu</span> &middot; <strong>Gerhold and Gülüm, 2020</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean">Main.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> How bad is it when option quotes fail only the last condition?</div>
+<div class="chapter-box"><strong>Related to <a href="../chapters/what-keeps-right.html">Chapter 4: What keeps prices right</a>.</strong> Shows that option quotes violating a final static condition can allow model-independent arbitrage, stronger than weak arbitrage.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Stefan Gerhold and I. Cetin Gülüm, Consistency of option prices under bid-ask spreads, <em>Mathematical Finance</em> 30(2), 2020, pages 377 to 402. The words are those of <a href="https://arxiv.org/abs/1608.05585">arXiv 1608.05585</a>, version 2, page 19, the second sentence of Conjecture 5.4:</p>
 <blockquote class="exact-quote"><p>"There is weak arbitrage whenever (5.4), (5.5), and (5.6) hold but (5.7) fails."</p></blockquote>
@@ -291,13 +353,13 @@ def C55 (P : Panel) (ε c : ℝ) : Prop := ∀ (V : CVB P ε) (u l : ℕ),
 <p class="small-note">See also <a href="../disagreements.html">Disagreements with published statements</a> for cases where a result contradicts a published theorem or stated claim.</p>
 <nav class="turn" aria-label="Problem navigation">
 <a href="../solved-problems.html"><span>Index</span>Back to all open problems</a>
-<a href="problem-194-dark-pool-participation-and-adverse-selection-in-the-high-precision-limit.html"><span>Previous</span>Problem 194: When information becomes very precise, do dark-pool participation and </a>
+<a href="problem-195-risk-neutral-wisdom-of-the-crowd-fails-under-low-crra-risk-aversion.html"><span>Previous</span>Problem 195: Does Theorem 2 (risk-neutral wisdom of the crowd, WOCRN) still hold wh</a>
 <a href="problem-93-the-trading-cost-that-keeps-linked-markets-calm.html"><span>Next</span>Problem 93: How large must trading costs be so that several traders in several ass</a>
 </nav>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.43, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.44, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

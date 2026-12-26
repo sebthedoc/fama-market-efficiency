@@ -3070,5 +3070,20 @@
   "edition": "v53.43",
   "part": true,
   "main": "Full.lean"
+ },
+ {
+  "name": "dindo-massari-2020-wocrn-low-rra",
+  "title": "Risk-neutral wisdom of the crowd fails under low CRRA risk aversion",
+  "question": "Does Theorem 2 (risk-neutral wisdom of the crowd, WOCRN) still hold when surviving agents have CRRA risk aversion below 1?",
+  "source": "Dindo and Massari",
+  "place": "Theoretical Economics 15(4), November 2020, 1627 to 1668, Section 4.2, page 1643 (DOI: 10.3982/TE3924)",
+  "answer": "No. In an explicit two-state, three-agent economy satisfying all hypotheses A1 to A5 with identical CRRA risk aversion 1/100, constant endowments, and discount factor 1/10, the risk-neutral price stays bounded away from the true probability in every competitive equilibrium as alpha tends to zero.",
+  "theorems": [
+   "DindoMassariLowRRA.dindoMassari_2020_full_result",
+   "DindoMassariLowRRA.ceEconomy_example_nonvacuous"
+  ],
+  "edition": "v53.44",
+  "part": false,
+  "main": "Main.lean"
  }
 ]

@@ -6,7 +6,7 @@
 
 **What we found.** The theory develops the core laws that bound how wrong a price can be, how long that can last and what ends it — linking information costs, trading capacity, strategic interaction and verification timing. [Read the main results and the overview](https://sebthedoc.github.io/the-price-of-being-right/our-results.html).
 
-**Open problems solved.** Others wrote in print that 181 problems in this field were open; we have solved them (38 in part), and Lean has checked the theorems. Two more had been answered earlier by others and are not counted. [See the full list, with the original words, the theorems and the Lean files](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html).
+**Open problems solved.** We have solved 182 published open problems in this field (144 in full and 38 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. [Browse the full list, including the original statements, theorems, and Lean files.](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html)
 
 **Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are recorded neutrally on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
 

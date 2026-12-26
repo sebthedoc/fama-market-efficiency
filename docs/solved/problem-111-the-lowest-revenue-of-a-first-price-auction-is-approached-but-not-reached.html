@@ -28,7 +28,9 @@
   flex-wrap: wrap;
   gap: 0.6rem;
   align-items: center;
-  margin: 1.25rem 0 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 1.1rem 0 0.85rem;
 }
 .filter-bar input[type="search"] {
   flex: 1 1 240px;
@@ -143,16 +145,75 @@
   border-radius: 6px;
   font-size: 0.95rem;
 }
-.table-wrap { overflow-x: auto; }
+.chapter-box {
+  margin: 1rem 0 1.35rem;
+  padding: 0.78rem 1.05rem;
+  background: var(--accent-soft, #eef4fa);
+  border: 1px solid var(--border, #dfe4ea);
+  border-left: 3px solid var(--accent, #1d4e89);
+  border-radius: 6px;
+  font-size: 0.94rem;
+}
+.chapter-box strong { color: var(--accent, #1d4e89); }
+.chapter-tag {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent, #1d4e89);
+  white-space: nowrap;
+}
+.table-wrap { overflow-x: auto; width: 100%; }
 table.stack { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
 table.stack th, table.stack td {
   text-align: left;
-  padding: 0.55rem 0.65rem;
+  padding: 0.45rem 0.5rem;
   border-bottom: 1px solid var(--border, #dfe4ea);
   vertical-align: top;
 }
 table.stack thead th { font-weight: 700; background: var(--surface, #ffffff); }
 table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
+#solved-table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+}
+#solved-table th, #solved-table td {
+  padding: 0.42rem 0.48rem;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+#solved-table th.col-problem, #solved-table td.col-problem { width: 34%; }
+#solved-table th.col-authors, #solved-table td.col-authors { width: 14%; }
+#solved-table th.col-answer, #solved-table td.col-answer { width: 29%; }
+#solved-table th.col-chapter, #solved-table td.col-chapter { width: 8%; white-space: nowrap; }
+#solved-table th.col-status, #solved-table td.col-status { width: 8%; white-space: nowrap; text-align: center; }
+#solved-table th.col-lean, #solved-table td.col-lean { width: 7%; white-space: nowrap; text-align: right; }
+#solved-table thead th.col-authors { white-space: nowrap; }
+#solved-table td.col-lean a { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+@media (max-width: 820px) {
+  #solved-table { table-layout: auto; }
+  #solved-table th, #solved-table td { width: auto !important; white-space: normal !important; text-align: left !important; }
+  #solved-table thead { display: none; }
+  #solved-table tbody tr {
+    display: block;
+    border-bottom: 2px solid var(--border, #dfe4ea);
+    padding: 0.5rem 0;
+  }
+  #solved-table tbody td {
+    display: block;
+    border: none;
+    padding: 0.2rem 0.35rem;
+  }
+  #solved-table tbody td::before {
+    content: attr(data-label) ": ";
+    font-weight: 700;
+    color: var(--muted, #526071);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  #solved-table tbody td.col-problem::before { content: none; }
+}
 </style>
 </head>
 <body>
@@ -180,6 +241,7 @@ table.stack tbody tr:hover { background: var(--accent-soft, #eef4fa); }
 <h1>Problem 111: The lowest revenue of a first-price auction is approached but not reached</h1>
 <p class="problem-meta"><span class="badge badge-part">part</span> &middot; <strong>Zhang, 2026</strong> &middot; <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean">Main.lean</a></p>
 <div class="callout-neutral"><strong>Question asked:</strong> Can the revenue of a first-price auction with learning bidders fall to its lower bound?</div>
+<div class="chapter-box"><strong>Related to <a href="../chapters/what-helps.html">Chapter 12: Remedies</a>.</strong> Shows that no equilibrium with two uniform-value buyers attains the coarse revenue lower bound in a first-price auction.</div>
 <section class="section-card"><h2>Exact printed words</h2>
 <p>Linchen Zhang, Coarse Revenue Guarantee in First Price Auction and Beyond, <a href="https://arxiv.org/abs/2610.24901">arXiv 2610.24901</a>, version 1 of 17 October 2026, Section 7, page 25, after Theorem 4:</p>
 <blockquote class="exact-quote"><p>"Whether some other BCCE attains the bound is left open."</p></blockquote>
@@ -298,7 +360,7 @@ lemma fpaPayoff_sum (v₁ v₂ a₁ a₂ : ℝ) :
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.43, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.44, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

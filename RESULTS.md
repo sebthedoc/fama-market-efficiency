@@ -647,6 +647,6 @@ The [monograph](monograph/README.md) tells all this in fourteen chapters, with t
 
 ## Open problems solved
 
-Others wrote in print that 181 problems in this field were open; we have solved them (38 in part), and Lean has checked the theorems of each answer. Two more had been answered earlier by others and are not counted. [See the full list, with the original words, the theorems and the Lean files](OPEN_PROBLEMS_SOLVED.md).
+We have solved 182 published open problems in this field (144 in full and 38 in part), with Lean-checked proofs. Two additional problems were later found to have earlier answers and are excluded from the count. [Browse the full list, including the original statements, theorems, and Lean files.](OPEN_PROBLEMS_SOLVED.md)
 
 See also [Disagreements with published statements](DISAGREEMENTS.md) for cases where a result here contradicts a published theorem or stated claim.
