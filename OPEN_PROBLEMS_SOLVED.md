@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 98 problems were open. We have solved them, 18 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 105 problems were open. We have solved them, 20 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -85,6 +85,11 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [95. When the wish to be approved outweighs the cost of exaggerating, is it best to refuse at random until no bad project applies?](#problem-95-refusing-at-random-until-no-bad-project-applies-is-never-the-best-rule) | Lovén and Tarkoma, 2026 | No, never: in every case of this kind some rule that lets a few bad projects pass gives more than the rule of the paper. | whole | [General.lean](proofs/open-problems-solved/loven-tarkoma-2026-scored-reporting-qsat/General.lean) |
 | [96. When nobody knows how many informed traders there are, do the equations for the price effect of very large orders have only one solution?](#problem-96-the-exponent-of-price-impact-is-unique) | Çetin and Lin, 2026 | Yes: the equations never have more than one solution, and they have exactly one whenever two or more informed traders are possible. | whole | [Main.lean](proofs/open-problems-solved/cetin-lin-exponent-uniqueness/Main.lean) |
 | [97. Can one reserve back claims on rare events at a rate that grows faster than the square root of the number of markets?](#problem-97-pooling-rare-bets-helps-only-by-the-square-root-of-their-number) | Li, Chaliasos and Xu, 2026 | No: for independent markets with the same chance, and with this chance and both tail levels fixed, it never grows faster than the square root of the number of markets, however the claims are spread. | whole | [Main.lean](proofs/open-problems-solved/li-puamm-utilization-rate/Main.lean) |
+| [100. When people see only some of the others, can every reasonable outcome be justified by finitely many cases?](#problem-100-reasons-that-never-come-to-an-end) | FayazBakhsh and Fazli, 2026 | No: there is a game of six players with two actions each in which one possible outcome can be justified only by an infinite set of outcomes, even if players may spread their beliefs over several cases. | whole | [Main.lean](proofs/open-problems-solved/fayazbakhsh-fazli-2026-belief-conjectures-finite-witness/Main.lean) |
+| [101. Can three traders who learn from the price trade in another way than along straight demand lines?](#problem-101-three-traders-have-only-the-straight-demand-lines) | Du and Zhu, 2017 | No: with three traders whose values depend on each other, every equilibrium of the kind studied by the authors trades as the linear one does, and if the own signal has a weight of at most two thirds there is none. | whole | [Main.lean](proofs/open-problems-solved/du-zhu-three-traders/Main.lean) |
+| [102. Must two people agree if they need not be certain of their own opinions?](#problem-102-agreement-without-certainty-about-ones-own-opinion) | Yang and Brandenburger, 2026 | Yes to both questions: two people who are certain of each other's opinions, and so on without end, must agree, and a true fact that both are certain of in this way is common knowledge, also if they are not sure of their own opinions. | whole | [yang-brandenburger-agreement-no-reflection/Main.lean](proofs/open-problems-solved/yang-brandenburger/yang-brandenburger-agreement-no-reflection/Main.lean) |
+| [104. Does more capacity in a payment network always help payments go through?](#problem-104-more-capacity-can-make-a-payment-less-likely-to-go-through) | Goel and Ramseyer, 2020 | No. On a network of eight nodes, raising the capacity of one channel strictly lowers the share of states in which a certain payment goes through. | whole | [Main.lean](proofs/open-problems-solved/goel-ramseyer-monotone-liquidity/Main.lean) |
+| [106. How far can the number of models behind a cautious risk rule fall when the level rises a little?](#problem-106-a-small-step-in-the-level-can-halve-the-number-of-models) | Assa, 2026 | Yes, by any amount: on eight states there is a rule that needs eight probability models at the level five eighths and at most four just above it, and with more states the drop can be made as large as one likes. This is the first of three open questions in the paper. | whole | [Main.lean](proofs/open-problems-solved/assa-2026-choquet-quantile-drop/Main.lean) |
 | [114. Can fixed prices for reports always earn more than one third of what the information is worth?](#problem-114-fixed-prices-for-reports-always-earn-more-than-one-third-of-the-value-of-information) | Zhang, Liu and Wang, 2026 | Yes. When each alternative has two possible values, fixed prices can always earn more than one third of what full information is worth: at least 1003/3000 of it, for every number of alternatives. | whole | [Main.lean](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
@@ -104,6 +109,8 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [88. When do two like-minded traders move a price as far as one trader with both budgets?](#problem-88-when-the-budgets-of-like-minded-traders-add-up) | Devanur, Dudík, Huang and Pennock, 2015 | Yes for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open. | part | [Main.lean](proofs/open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/Main.lean) |
 | [98. How are two ways to measure the cost of information related?](#problem-98-two-classes-of-information-costs-neither-inside-the-other) | Bloedel, Denti and Pomatto, 2026 | A part: neither of the two classes contains the other, not even among continuous costs, and they share more than the family known before. The full description stays open. | part | [ContinuousSep.lean](proofs/open-problems-solved/bdp-f-information-vs-slp/ContinuousSep.lean) |
 | [99. Can market makers who quote at random or follow a common signal end up at other prices than those of the plain equilibrium?](#problem-99-chance-and-common-signals-bring-no-new-prices-when-one-middle-price-fits) | Onger and Foscari, 2026 | A part: no, whenever only one middle price fits the values of the asset. Then the best quotes are almost surely those of the equilibrium without chance. The case of several such middle prices stays open. | part | [Main.lean](proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean) |
+| [103. How much computation does it take to decide whether a fire sale comes to rest?](#problem-103-to-decide-whether-a-fire-sale-comes-to-rest-is-np-hard) | Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi, 2023 | Solved in part. Deciding whether a fire sale game with concave price impact has a pure Nash equilibrium is NP-hard, already for one fixed value of the price parameter between zero and one and one fixed leverage cap. The exact complexity class remains open. | part | [Main.lean](proofs/open-problems-solved/bertschinger-2023-fire-sale-existence-complexity/Main.lean) |
+| [105. Does a seller go through cycles of honesty and deception when each change costs something?](#problem-105-when-changing-costs-much-the-cycle-of-trust-stops) | Arcaklioglu and Eksin, 2026 | Solved in part, for the paper's approximate cycle payoff: when a change between honesty and deception costs much, never changing beats every cycle, and when it costs little some cycle beats both policies that never change. The actual trust process is not covered. | part | [Main.lean](proofs/open-problems-solved/arcaklioglu-eksin-2026-switching-cost-bands/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -2676,6 +2683,161 @@ By Theorem 2 of the paper, $U^\ast$ is one divided by the least value of the lef
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/li-puamm-utilization-rate/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 100: Reasons that never come to an end
+
+*Who asked.* Mojtaba FayazBakhsh and MohammadAmin Fazli, Who Observes Whom: Network Rationalizability and Its Complexity, [arXiv 2611.20110](https://arxiv.org/abs/2611.20110), version 1 of 15 November 2026, Section 8, page 12:
+
+"Second, whether belief conjectures always admit finite witness sets, in contrast to Theorem 6.2(ii), is open."
+
+In their model a network says who sees whose behavior. An outcome says how each player acts, with chances. A player may believe anything about the players who are not seen, as long as it fits what is seen and is itself believable. A set of outcomes is self-sustaining if, for each outcome in it and each player, the player's behavior is best against a belief about outcomes in the same set that agree with what the player sees. An outcome is reasonable if it lies in such a set. The set is then a witness for it. A belief may be a single outcome (a point conjecture) or may spread chances over several (a belief conjecture). For point conjectures the authors give a game in which some witnesses must be infinite. In the same game belief conjectures need only finite ones.
+
+*The answer.* No. We give a game of six players with two actions each and a reasonable outcome for which every witness is infinite, also with belief conjectures.
+
+*What it means for prices and markets.* A trader sees the orders of some others and not of the rest, and must decide what to believe about those. The belief should make sense: the unseen traders should also act well, given what they see. To justify one belief one then needs a second case, for this a third, and so on. If finitely many cases were always enough, one could write down the full reasons for an outcome as a finite list. The answer says that this can fail in a small game, even if people may weigh several cases against each other. What is reasonable to believe can thus rest on a chain of cases that never closes.
+
+*An example with invented figures.* Three traders stand in a circle, and each sees the next one. Each buys with a chance of $50$ percent. For trader 1, who sees trader 2, both actions are equally good only if trader 3 buys with half the chance of trader 2. So trader 1 must believe that trader 3 buys with $25$ percent. In that case trader 2 sees trader 3 and must believe that trader 1 buys with $12.5$ percent, and so on: $6.25$ percent, then $3.125$. After ten steps the chance is below $0.05$ percent, and it never repeats. Three watchers, each seen by one trader, make sure that beliefs over several cases do not help.
+
+*The exact theorem.* The players are $1,2,3$ in a circle and three observers $R_1,R_2,R_3$. Player $i$ sees $i+1$ and $R_i$. The observer $R_i$ sees $i+1$ and $i+2$. Action $0$ pays $0$. Action $1$ pays both $i$ and $R_i$
+
+$$
+2s_{i+2}-s_{i+1},
+$$
+
+where $s_j$ is the action of $j$, $0$ or $1$. Let the outcome be that the three players choose action $1$ with the chance $\frac{1}{2}$ and the observers choose it for sure. This outcome lies in a set that is self-sustaining even under point conjectures. Every set that contains it and is self-sustaining under belief conjectures is infinite. Beliefs may be spread over any finite number of outcomes.
+
+*What it does not say.* We do not say that six is the least number of players, and nothing is shown here about fewer. The first question of the authors in the same section, whether one can always decide if an outcome is reasonable, is not touched.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/fayazbakhsh-fazli-2026-belief-conjectures-finite-witness/Main.lean), and the theorems to read are `belief_conjectures_not_always_finite` and `every_belief_witness_infinite`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/fayazbakhsh-fazli-2026-belief-conjectures-finite-witness/Main.lean`. The network, beliefs and best actions are in the file as the paper defines them. That the formula used for the gain from action $1$ is the difference of the expected payoffs is proved for sure actions (`gain_eq_pure_diff`). For chances it follows because the payoffs are linear, which is not stated in the file.
+
+*Known before.* The model and the question are the work of FayazBakhsh and Fazli. The three players in the circle are their game of Theorem 6.2, with payoffs doubled, and the chain of halvings is their argument for point conjectures. New are the three observers. They make each value that a player may believe in lie on one side of zero, so a mean of zero leaves no choice.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its list of references, at OpenCitations, which lists no work that cites it, at arXiv by author, and at Zenodo by title and topic. A general web search on the same day, by topic and by authors and title, found only the paper itself, which lists the question as open. We found no earlier solution. The full texts of the older papers in the list were not opened. Semantic Scholar, OpenAlex and Google Scholar were not searched.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/fayazbakhsh-fazli-2026-belief-conjectures-finite-witness/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 101: Three traders have only the straight demand lines
+
+*Who asked.* Songzi Du and Haoxiang Zhu, Bilateral trading in divisible double auctions, [Journal of Economic Theory 167](https://doi.org/10.1016/j.jet.2016.11.001) (2017), 285-311, Section 4, page 296, after Proposition 3:
+
+"Our proof technique does not work for this rather specific case, and it remains an open question whether nonlinear equilibria exist for {$n=3$, $\alpha\lt1$}."
+
+Traders meet in one auction and each hands in a demand curve: how much to buy or sell at each price. One price clears the market. Each trader has a private signal about the asset. The value for a trader counts the own signal with the weight $\alpha$ and the signals of the others with the rest, so the price tells each trader something about the value. An equilibrium is here one in which nobody would change the own curve even after seeing all signals. The authors show that only straight demand lines are possible with four or more traders, and with three if $\alpha=1$.
+
+*The answer.* No. With three traders and $\alpha\lt 1$, every equilibrium of this kind with smooth curves gives the same trades as the straight lines at all prices that clear the market. If $\alpha\le 2/3$, there is no such equilibrium at all.
+
+*What it means for prices and markets.* In a market with few traders each one moves the price, and models of such markets mostly assume straight demand lines. One may ask whether curved demands would give other prices and another cost of trading. With three traders they do not, under the conditions named here. The price is the mean of the three signals, and how far each trader holds back is fixed. The second part says when such trading breaks down: if the own signal counts for two thirds or less, each trader reads so much from the price that no such demand curves fit together.
+
+*An example with invented figures.* Let the own signal count for $80$ percent and each of the other two for $10$ percent. The signals of the three traders are $1$, $2$ and $3$ euros, and holding $q$ units costs a trader $q^2/4$ euros. The market clears at $2$ euros. The unit is worth $1.30$, $2.00$ and $2.70$ euros to them. The first sells $0.4$ units, the third buys $0.4$ units, and the second does not trade. The first and the third each gain $0.24$ euros. Without their influence on the price they would trade $1.4$ units each. If the own signal counts for only two thirds, the trade of $0.4$ falls to zero, and no equilibrium of this kind is left.
+
+*The exact theorem.* The value for trader $i$ is $v_i=\alpha s_i+\frac{1-\alpha}{2}\sum_{j\ne i}s_j$, with $0\lt\alpha\lt1$ and signals in a closed interval. Who buys $q$ units at the price $p$ gets $v_iq-\frac{\lambda}{2}q^2-pq$, with $\lambda\gt0$, and a negative $q$ is a sale. The demands $x_i(p;s_i)$ are twice continuously differentiable, fall in $p$ and rise in $s_i$, and need not be the same function for all three. This is the class of Proposition 3 in the paper. For all signals there is a price $p^\ast(s)$ at which they add up to zero, and no trader gains by another price on the demand left by the other two. Then
+
+$$
+x_i(p^\ast(s);s_i)=\frac{3\alpha-2}{2\lambda}\left(s_i-p^\ast(s)\right)
+$$
+
+for all signals and all $i$. For $\alpha\le\frac{2}{3}$ no such demands exist.
+
+*What it does not say.* Nothing is said about demands at prices that never clear the market, as in the paper. Curves with jumps or kinks are not excluded, and neither are equilibria that are best only on average over the signals of the others.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/du-zhu-three-traders/Main.lean), and the theorems to read are `du_zhu_three_traders` and `du_zhu_empty_of_le`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/du-zhu-three-traders/Main.lean`. The equilibrium is defined by profits, and the condition on marginal profit is proved. Smoothness is asked only where the paper asks it, for signals inside the interval.
+
+*Known before.* The model, the cases of four or more traders and of $\alpha=1$, the straight-line equilibrium, the step from profits to marginal profits and the question are the work of Du and Zhu.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the article in the authors' copy, at Crossref, at 25 works that OpenCitations and 19 that Semantic Scholar list as citing it (by title and abstract), at the page of Songzi Du, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The citing works were not read in full. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/du-zhu-three-traders/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 102: Agreement without certainty about one's own opinion
+
+*Who asked.* Erya Yang and Adam Brandenburger, Conditional Probability Spaces and the Structure of Agreement, [arXiv 2605.30017](https://arxiv.org/abs/2605.30017), version 2 of 22 July 2026, Section 5.3, page 11, with two questions:
+
+"First, it is one of the hypotheses of our Agreement Theorem, appearing as a condition for Lemma 3, which establishes saturation. We do not know if our Agreement Theorem remains true or fails without this condition."
+
+"Next, certainty reflection is a hypothesis of Theorem 4 above on when (common) certainty implies (common) knowledge. We do not know if this result holds without certainty reflection."
+
+Aumann showed in 1976 that two people who start from the same beliefs cannot agree to disagree. If each knows the opinion of the other, knows that this is known, and so on, the opinions are equal. Yang and Brandenburger prove this in a model in which each person has a probability for each piece of evidence, also for evidence that had the chance zero before. Certainty reflection says that a person who gives an event the chance $q$ is certain of doing so.
+
+*The answer.* Yes to both. The two theorems hold on finite spaces without certainty reflection, with all other conditions of the paper kept.
+
+*What it means for prices and markets.* The theorem on agreement stands behind the argument that people with the same starting beliefs do not trade on news alone. If the opinions are open to all, they are equal, and there is nothing to bet on. Real people do not always draw conclusions from news that did not come, and so they may misjudge their own opinion. One could hope to explain trade in this way. In this model that is not enough. To have two different opinions that both are certain of, without end, something else must fail: the probabilities of the two do not match, or they do not count an event as possible evidence although they are certain of it.
+
+*An example with invented figures.* A share pays $100$ euros if a drug is approved and nothing if not. Anna hears from a friend if a rival gives up, which has the chance one half and says nothing about the approval. If no call comes, Anna does not draw the conclusion and still gives the call one half. So Anna is not certain of the own opinion about the rival: with a chance of one half it would be one, and not one half. Ben has such a friend at another rival. Both give the approval $70$ percent, whatever they have heard, and value the share at $70$ euros. Could Ben value it at $60$, and both be certain of the two values, certain that the other is certain, and so on? If their probabilities match on what both can learn, the theorem says no.
+
+*The exact theorem.* The space is finite. Each person has a family of events, the possible evidence, that covers the space and is closed under unions and nonempty intersections. For each event $G$ in it there is a probability $p_G$ with $p_G(G)=1$ and $p_G(E)=p_G(F)p_F(E)$ for $E\subseteq F\subseteq G$. In a state the person uses the smallest event of the family that contains it. The family is 1-closed: a part of $G$ with the probability one under $p_G$ is in the family too. An event is common certainty if both are certain of it, both are certain of that, and so on.
+
+- First theorem. Suppose that in the state $\omega$ it is common certainty that one person gives $E$ the chance $q_A$ and the other $q_B$. Suppose also that the two have the same probability on the smallest event that contains $\omega$ and lies in both families. Then $q_A=q_B$.
+- Second theorem. If $E$ is common certainty in $\omega$ and $\omega$ lies in $E$, then $E$ is common knowledge in $\omega$: the evidence of both lies inside $E$, both know this, and so on.
+
+*What it does not say.* The other conditions stay. The paper shows by examples that people can disagree if a family is not 1-closed, and that one can be certain of something false without knowing it. The second theorem is for certainty, and says nothing about other chances. Infinite spaces are not treated.
+
+*Lean.* There are two files. The first theorem is `agreement_without_certainty_reflection` in [Main.lean](proofs/open-problems-solved/yang-brandenburger/yang-brandenburger-agreement-no-reflection/Main.lean), and the second is `theorem4_without_certainty_reflection` in [Main.lean](proofs/open-problems-solved/yang-brandenburger/yang-brandenburger-common-certainty-knowledge/Main.lean). Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/yang-brandenburger/yang-brandenburger-agreement-no-reflection/Main.lean`. This holds for both files. Each also has a small example in which all conditions hold and certainty reflection fails. In the paper common knowledge starts from certainty; Lean also proves the second theorem if it starts from knowledge.
+
+*Known before.* The model, both theorems with certainty reflection, the averaging argument at the end of the first and the last induction of the second are the work of Yang and Brandenburger. New is that one can look only at the states with a positive chance in the first theorem, and only at the states where the event is true in the second.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions of the paper, at the authors' lists on arXiv, at older theorems on agreement, at Crossref, at OpenCitations, which lists no work that cites the paper, and at Zenodo. A third AI session searched the web by title and topic. We found no earlier solution. Semantic Scholar did not answer, and OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/yang-brandenburger/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 104: More capacity can make a payment less likely to go through
+
+*Who asked.* Ashish Goel and Geoffrey Ramseyer, Continuous Credit Networks and Layer 2 Blockchains: Monotonicity and Sampling, [ACM Conference on Economics and Computation 2020](https://doi.org/10.1145/3391403.3399533) and [arXiv 2004.06167](https://arxiv.org/abs/2004.06167), version 3 of 26 June 2020, Conjecture 5.1:
+
+"Let $G=(V,E)$ be a credit network with edge capacities $c(\cdot)$, let $\tau$ be a transaction from a vertex $x$ to another vertex $y$ of size $k$, and let $\pi$ be the uniform stationary measure induced by a symmetric, connected transaction model. For any pair of vertices $(w,z)\in V\times V$, increasing $c(w,z)$ in $G$ should not decrease the liquidity of $\tau$ with respect to $\pi$."
+
+In a payment network two neighbors put money into a shared channel, and each payment through it moves money from one side to the other. The total in a channel, its capacity, stays the same. A payment between two people who share no channel goes through others, and it may be split over several paths. It succeeds if each channel on the way has enough on the right side. After many payments in all directions each possible state of the balances is equally likely. The liquidity of a payment is the share of these states in which it succeeds.
+
+*The answer.* No. On a network of eight nodes, raising the capacity of one channel strictly lowers the share of states in which a certain payment goes through.
+
+*What it means for prices and markets.* Money that is locked in channels earns nothing elsewhere, so one wants to know where more of it helps. The conjecture says that more capacity never harms. The example shows that it can. The new money goes between two hubs that are at the same level for this payment, so the payment has no use for it. But it lets the balances of the whole network take more positions, and among the added positions the share in which the payment succeeds is a little smaller. In the cases that we computed the loss is small, under one percent of the liquidity. An operator who adds money to a channel should still look at the payments that matter and not take the gain for granted.
+
+*An example with invented figures.* Two hubs $a$ and $b$ each have a channel of $5000$ euros with each of four middlemen. The payer has a channel of $1000$ euros with two of the middlemen, and the receiver has one of $1000$ euros with each of the other two. The payer wants to send $1990$ euros. At most $2000$ could ever pass, so this succeeds in only about $1.381$ of $100000$ states. If the two hubs open a channel of $5000$ euros between them, it is $1.375$, and with $10000$ euros $1.371$. In a second network the hubs' channels hold $4000$ euros and the payment is $1800$ euros. It succeeds in $0.5244$ percent of the states without a channel between the hubs, and in $0.5223$ percent with one of $4000$ euros. That the first liquidity falls is proved in Lean; the figures themselves are computed with exact fractions.
+
+*The exact theorem.* The nodes are $x,y,s_1,s_2,t_1,t_2,a,b$. Each of $s_1,s_2,t_1,t_2$ is joined to $a$ and to $b$ with the capacity $5$. The node $x$ is joined to $s_1$ and $s_2$, and $y$ to $t_1$ and $t_2$, with the capacity $1$. The nodes $a$ and $b$ are joined with the capacity $T\ge0$, where $T=0$ means no channel. The payment is $k=\frac{199}{100}$ from $x$ to $y$. Under the uniform measure its liquidity is strictly decreasing in $T$ on all of $T\ge0$. So the conjecture fails for a new channel, and also for a channel that has a positive capacity already, for example from $5$ to $10$.
+
+*What it does not say.* The measure is the uniform one. The authors prove that more capacity does not harm in two cases: when the payer and the receiver share a channel that is large enough, and when the payment is small. Both theorems stand. Networks in which all payments have the size of one unit lead to another open question, on random forests, which is not touched. We do not say that eight nodes are the fewest.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/goel-ramseyer-monotone-liquidity/Main.lean), and the theorem to read is `liquidity_strictAnti`; the file also proves the negation of the conjecture. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/goel-ramseyer-monotone-liquidity/Main.lean`. Two theorems of the paper are used and are not proved in Lean. Theorem 4.5 says that symmetric and connected payments lead to the uniform measure. Theorem 4.7 says that every other way to write down the states gives the same liquidity.
+
+*Known before.* The model, the conjecture, the two theorems named under Lean, the formula for the volume of all states and the two cases in which more capacity does no harm are the work of Goel and Ramseyer.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper on arXiv, at four later works that Crossref lists as citing it (three by their abstracts, one by its title), at its 39 references, and at Zenodo. The doctoral thesis of Ramseyer (Stanford, 2023) was searched as well. It only cites the paper. We found no earlier solution. Not opened: the printed text of the conference, the full text of an article by Kotzer and Rottenstreich on a paradox of fees in payment networks, and an article of 2026 by Alizadeh and Khabbazian. Semantic Scholar, OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/goel-ramseyer-monotone-liquidity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 106: A small step in the level can halve the number of models
+
+*Who asked.* Hirbod Assa, Choquet quantiles: minimal axioms, worst-case representations and risk sharing, [arXiv 2612.33680](https://arxiv.org/abs/2612.33680), version 1 of 20 December 2026, Section 7, page 18, as the first of three open questions:
+
+"Can $k(v,\cdot)$ drop by more than $2$? The decrease is $1$ or $2$ in all examples we know (Proposition 4.11)"
+
+"we do not know whether more late bundles can do so in a way that lowers $k$ by more than $2$."
+
+Value-at-Risk at the level $\alpha$ is the largest amount that the loss reaches with a chance above $\alpha$. It needs one probability model. Who does not trust a single model can take several and use the largest result. A Choquet quantile starts from the other side. It says for each event whether it counts or not, and the risk of a loss is the largest amount $x$ for which the event "the loss is at least $x$" counts. Assa asks how many models are needed to write such a rule $v$ as a worst case of Value-at-Risk at the level $\alpha$. The least number is $k(v,\alpha)$.
+
+*The answer.* Yes. On $8$ states there is an example that needs $8$ models at $\alpha=5/8$ and at most $4$ at every level just above it. With more states the drop can be made as large as one likes: at least $2r$ on $2r+4$ states, for every $r$. This answers the first of the three open questions in Section 7 of the paper; the other two, on infinite spaces, remain open.
+
+*What it means for prices and markets.* Banks and supervisors often state caution as a list of models or stress scenarios, and a longer list looks like more caution. The result says that the length of the list can depend on a small detail. The rule is the same and gives the same capital for each position, but a level of $62.5$ percent needs eight models and a level of $65$ percent at most four. So the number of models should not be read as a measure of how unsure somebody is.
+
+*An example with invented figures.* There are eight states of the market: $0$, $1$, $2$, $z$ and $x_1,x_2,x_3,x_4$. An event counts if it contains one of nine groups of three states: $0,1,2$, or $0,1,x_i$, or $2,x_i,z$. A position that loses $100$ euros in the states $0$, $1$ and $x_1$ has the risk $100$ euros. One that loses $100$ euros in $0$, $1$ and $z$ has the risk zero. At the level of $62.5$ percent one model can serve the group $0,1,x_1$ with the chances $25$, $25$, $18.75$, $18.75$ and $12.5$ percent for $0$, $1$, $2$, $x_1$, $z$. It gives the group $68.75$ percent, and no event that does not count more than $62.5$. But no model can do this for two of the eight groups with an $x_i$, so there must be eight. At the level of $65$ percent the chances $27.5$, $27.5$, $12.5$, $12.5$, $12.5$ and $7.5$ percent for $0$, $1$, $2$, $x_1$, $x_2$, $z$ serve two groups at once, with $67.5$ percent each. Four such models are enough.
+
+*The exact theorem.* The states are $0,1,2,z$ and $x_1,\dots,x_{2r}$, with $r\ge1$. An event counts, $v(S)=1$, if it contains one of the sets
+
+$$
+A_0=(0,1,2),\qquad A_i=(0,1,x_i),\qquad B_i=(2,x_i,z),\qquad i=1,\dots,2r.
+$$
+
+A set of probabilities represents $v$ at the level $\alpha$ if each event that does not count has at most the chance $\alpha$ under all of them, and each event that counts has a chance above $\alpha$ under at least one. Then $k(v,\frac{5}{8})=4r$, and $k(v,\alpha)\le2r$ for all $\alpha$ with $\frac{5}{8}\lt\alpha\lt\frac{11}{16}$.
+
+*What it does not say.* Just above $\frac{5}{8}$ we give an upper bound and not the exact number, so the drop is at least $2r$. For a larger drop the example has more states; for one fixed rule the number does not fall without limit. We do not say that eight states are the fewest for a drop of more than $2$.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/assa-2026-choquet-quantile-drop/Main.lean), and the theorems to read are `drop_ge_four_on_8_states` and `unbounded_drop`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/assa-2026-choquet-quantile-drop/Main.lean`. Lean works with the two conditions on events in the theorem. That they say the same as equality of the two rules for all losses is Lemma 2.2 of the paper, which is cited and not proved in Lean.
+
+*Known before.* The model, the question, the example with $r=1$, in which the number falls from $4$ to $2$ (Proposition 4.11(c)), and the idea of groups that become usable together only above a level are the work of Assa. New is that more such groups can be added without disturbing each other.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at the author's list on arXiv, at OpenCitations and Semantic Scholar, which list no work that cites it, at Crossref, and at Zenodo. We found no earlier solution. A general web search was refused, and OpenAlex answered only in part. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/assa-2026-choquet-quantile-drop/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 114: Fixed prices for reports always earn more than one third of the value of information
 
 *Who asked.* Shuo Zhang, Boyu Liu and Zihe Wang, Pricing Information in Search with Nonobligatory Inspection, [arXiv 2610.34369](https://arxiv.org/abs/2610.34369), version 1 of 25 October 2026. In Section 6, page 14, they write:
@@ -3302,3 +3464,76 @@ holds for exactly one $m$ with values on both sides. Then in every correlated eq
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at older work on competition by price, at later papers on arXiv, at Zenodo and at the web. We found no earlier solution. Not opened: older journal papers behind a paywall. Semantic Scholar and OpenAlex did not answer, and Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/onger-foscari-msne-ce-market-making/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 103: To decide whether a fire sale comes to rest is NP-hard
+
+*Who asked.* Nils Bertschinger, Martin Hoefer, Simon Krogmann, Pascal Lenzner, Steffen Schuldenzucker and Lisa Wilhelmi, Equilibria and Convergence in Fire Sale Games, [arXiv 2206.14429](https://arxiv.org/abs/2206.14429), version 3 of 26 May 2023, Section 7, page 19:
+
+"For α ∈ (0, 1) and concave price impact, an equilibrium need not exist. It is an interesting open problem to study the computational complexity of deciding existence of equilibria in a given fire sale game."
+
+Funds that have borrowed may hold only so many risky assets for each unit of their own money. Each fund chooses which part of its assets to keep. Sales push prices down, and that touches the other funds. The number $\alpha$ says at which price a seller sells: at the price before the sales if it is $0$, at the price after them if it is $1$, and at a mix in between. In a pure Nash equilibrium no fund gains by selling more or less.
+
+*The answer.* Solved in part. Deciding whether a fire sale game with concave price impact has a pure Nash equilibrium is NP-hard, already for one fixed $\alpha$ in $(0,1)$ and one fixed leverage cap. The exact complexity class remains open. NP-hard means that a quick method for all such games would also give a quick method for thousands of other problems, such as making timetables, for which nobody has found one.
+
+*What it means for prices and markets.* A supervisor who knows every balance sheet may want to compute where a fire sale ends. The answer says that even with full data there is no quick method that works for all cases, unless one exists for all these other problems too. Already the first question, whether there is a state of rest at all, has this difficulty. It is a statement about the most involved networks of holdings. A given market of a few large funds can still be worked out.
+
+*An example with invented figures.* This is a part of the game in the proof, in millions of euros. Fund P has other assets of $750$, debts of $600$, all of a small asset worth $10$ and half of a large asset worth $1000$. Fund Q has other assets of $11850$, debts of $11000$, a fifth of the large asset and all of an asset worth $10000$. Three other funds hold the remaining $30$ percent of the large asset. Suppose that these three sell. If Q sells all, P does better to keep all. If P keeps all, Q does better to keep all. If Q keeps all, P does better to sell, and if P sells, Q does better to sell. So the two chase each other and never rest. If at least one of the three others keeps $72.5$ percent of its assets, the chase ends: P sells all, Q keeps all, and neither wants to change. In the proof each of the three stands for one part of a condition such as "this or that or a third", and the market can rest only if all conditions are met at once.
+
+*The exact theorem.* Fund $i$ holds the share $x_{ij}$ of asset $j$ and keeps the part $y_i$ of all its holdings, from $0$ to $1$. Let $X_j=\sum_i y_ix_{ij}$. With other assets $a_i^I$ and debts $l_i$,
+
+$$
+a_i=a_i^I+y_i\sum_j x_{ij}p_j(X_j),\qquad e_i=a_i+(1-y_i)\sum_j x_{ij}\left((1-\alpha)p_j(1)+\alpha p_j(X_j)\right)-l_i.
+$$
+
+A fund with $y_i\gt0$ must have $e_i\gt0$ and $a_i/e_i\le\lambda$, and its utility is $e_i$. Take $\alpha=\frac{1}{100000}$ and $\lambda=2$. For each formula with $n$ yes-or-no variables and $m$ conditions, each of three different parts, there is a game with $2n+2m$ funds, $3n+3m$ assets and prices that are increasing, concave and piecewise linear, such that the formula can be satisfied exactly when the game has a pure Nash equilibrium.
+
+*What it does not say.* The result is for one value of $\alpha$ and one leverage cap, not for all. It says nothing about equilibria in which funds choose at random. Which complexity class describes the problem exactly remains open.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/bertschinger-2023-fire-sale-existence-complexity/Main.lean), and the theorem to read is `sat_iff_reductionGame_nash`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/bertschinger-2023-fire-sale-existence-complexity/Main.lean`. Lean proves that a 3-SAT formula is satisfiable exactly when the constructed game has an equilibrium. That the construction has polynomial size is shown on paper, and the hardness of 3-SAT is a known theorem, cited.
+
+*Known before.* The model and the fact that an equilibrium need not exist for such $\alpha$ and concave prices are the work of the authors. That 3-SAT is NP-hard is due to Cook (1971) and Karp (1972). New is the game that carries a formula. Another question of the same section, on funds that choose which asset to sell, is treated in the entry on fire sales that never come to rest.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at its references, at Crossref, at OpenCitations, which lists no work that cites it, at four works that Semantic Scholar lists as citing it, and at Zenodo. We found no earlier solution. A general web search on the same day showed only the authors' paper and neighboring work, and no result on how much computation the question of existence needs. OpenAlex, Google Scholar and the text in the proceedings were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bertschinger-2023-fire-sale-existence-complexity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 105: When changing costs much, the cycle of trust stops
+
+*Who asked.* Ahmet E. Arcaklioglu and Ceyhun Eksin, Dynamic Persuasion: Managing Reputation under Censored Feedback, [arXiv 2610.40881](https://arxiv.org/abs/2610.40881), version 1 of 29 October 2026, Section 3.4, page 24:
+
+"Since a degenerate band switches modes in a positive fraction of periods while a wide band switches only twice per cycle, we expect nondegenerate bands to become strictly optimal once η is large enough; we do not prove this, and state it as a conjecture supported by the switching-cost experiment in Section 4."
+
+A seller offers one item after another, some good and some bad, and buyers see only a public score of trust. Admitting that an item is bad raises the score. Calling a bad item good may sell it, but lowers the score if it is found out. Under a band policy the seller is honest until the score reaches an upper level $S$, then deceives until it falls below a lower level $s$, and begins again. A band is degenerate if $s=S$. Each change of mode costs $\eta$. The paper computes the payoff of one cycle by an approximation in which the score moves at its mean speed.
+
+*The answer.* Solved in part, for the paper's approximate cycle payoff. There the conjecture does not hold as it is worded: for large $\eta$ no nondegenerate band is optimal. We compare the bands with the two constant policies, always honest and always deceptive, which the paper includes as the endpoints of its class. They never change and so never pay. For small $\eta\gt0$ some band beats both constant policies, when the sales at some level of trust between are higher than at both ends. The actual trust process is not covered. The authors gave their reason for cutoffs at which the seller keeps switching, and our answer comes from the policies that never switch.
+
+*What it means for prices and markets.* One could think that a cost of changing the way one speaks, such as a new campaign, leads to long waves: a firm builds up trust for years and then uses it up. In this formula that is so only while the cost is not too high. Above some level the firm stays with one way of speaking for good. A buyer who wants to know whether a good name will be used up one day should ask what a change costs the firm, and the answer goes in both directions.
+
+*An example with invented figures.* Take the main case of the paper: $30$ percent of the items are good, a deception is found out with a chance of $30$ percent, a bad purchase costs a buyer as much as a good one gives, and the score moves by $5$ percent of the distance each time. Each sale earns the seller $50$ euros. A seller who is always honest sells to $30$ of $100$ buyers, and one who always deceives also to $30$. If a change of mode costs $50$ euros, the best band goes from $0.52$ to $0.91$, and after the costs it earns as much as $39.1$ sales. At $250$ euros the best band earns as much as $34.0$ sales. At $650$ euros every band earns less than $30$. The border lies at about $12.04$ sales, which is $602$ euros. All these figures are from the approximate formula, by computer.
+
+*The exact theorem.* The share of good items is $p_h$, the chance of being found out is $\gamma$, the tolerance of the buyers is $M$, and $\rho$ is the speed of the score, with $0\lt p_h\lt1$, $0\lt\gamma\le1$, $M\gt0$ and $\rho\gt0$. At the level of trust $r$ let
+
+$$
+q(r)=\frac{p_hM}{p_hM+(1-p_h)(1-r)},\qquad W(r)=\frac{1}{1-r}+\frac{1}{\gamma r},\qquad G(r)=q(r)\frac{1-r+p_h\gamma r}{1-r+\gamma r}.
+$$
+
+The approximate payoff of a band $0\lt s\lt S\lt1$ is
+
+$$
+J_\eta(s,S)=\frac{\int_s^SW(r)G(r) dr-2\rho(1-p_h)\eta}{\int_s^SW(r) dr}.
+$$
+
+Always deceiving earns $G(0)$, and always being honest earns $G(1)=p_h$.
+
+- If $\eta\gt\frac{1}{2\rho\gamma}\left(1+\frac{1}{p_hM}\right)$, every band earns less than the larger of $G(0)$ and $G(1)$.
+- If $G(r)$ is larger than both for some $r$ between $0$ and $1$, there is a band that beats both constant policies for all small enough $\eta\gt0$.
+
+*What it does not say.* The actual trust process, in which the score jumps and does not move at its mean speed, is not covered. The bound for $\eta$ is enough and not sharp. We do not say which band is best when $\eta$ is small. In the formula the cost of a very narrow band grows without limit, while a real seller changes at most once in a period, so nothing follows about narrow bands in the actual process. Sellers who deceive at random are not treated; the paper notes that they avoid the cost.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/arcaklioglu-eksin-2026-switching-cost-bands/Main.lean), and the theorems to read are `no_band_beats_corners_of_large_eta` and `band_beats_corners_of_small_eta`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/arcaklioglu-eksin-2026-switching-cost-bands/Main.lean`. A third theorem, `degenerate_limit_neg_inf`, is the remark on narrow bands. The figures of the example are not in Lean.
+
+*Known before.* The model, the approximate payoff, the result that without a cost of changing no band beats the best single cutoff, and the conjecture are the work of Arcaklioglu and Eksin. That a high fixed cost can make it best never to switch is familiar from the theory of optimal switching. New is the proof for this payoff, with a bound that holds for all bands at once.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at both authors' lists on arXiv, at Crossref, at OpenCitations and Semantic Scholar, which list no work that cites it, and at Zenodo. We found no earlier solution. A general web search on the same day showed only the paper itself and neighboring work, and no earlier answer. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/arcaklioglu-eksin-2026-switching-cost-bands/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

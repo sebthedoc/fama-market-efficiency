@@ -147,7 +147,7 @@ def lean(p, project):
                 if not here:
                     continue
                 asked.update(here)
-                last.write_text('import %s\n\nset_option pp.fullNames true' % f[:-5].replace('/', '.') + ''.join('\n#print axioms %s' % x for x in here) + '\n', encoding='utf-8')
+                last.write_text('import %s\n\nset_option pp.fullNames true' % '.'.join(q if q.isidentifier() else '«%s»' % q for q in f[:-5].split('/')) + ''.join('\n#print axioms %s' % x for x in here) + '\n', encoding='utf-8')
                 r = subprocess.run(['lake', 'env', 'lean', str(last)], cwd=project, env=env, capture_output=True, text=True)
                 answer += r.stdout + r.stderr
                 if r.returncode:

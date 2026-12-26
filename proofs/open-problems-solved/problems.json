@@ -1569,5 +1569,132 @@
   ],
   "edition": "v53.29",
   "part": true
+ },
+ {
+  "name": "fayazbakhsh-fazli-2026-belief-conjectures-finite-witness",
+  "title": "Reasons that never come to an end",
+  "question": "When people see only some of the others, can every reasonable outcome be justified by finitely many cases?",
+  "source": "FayazBakhsh and Fazli",
+  "place": "arXiv 2611.20110, version 1, 2026, Section 8, page 12",
+  "answer": "No: there is a game of six players with two actions each in which one possible outcome can be justified only by an infinite set of outcomes, even if players may spread their beliefs over several cases.",
+  "theorems": [
+   "FayazBakhshFazliCounterexample.no_self_loops",
+   "FayazBakhshFazliCounterexample.gain_eq_pure_diff",
+   "FayazBakhshFazliCounterexample.starProfile_in_Rbeta",
+   "FayazBakhshFazliCounterexample.every_belief_witness_infinite",
+   "FayazBakhshFazliCounterexample.belief_conjectures_not_always_finite"
+  ],
+  "edition": "v53.30",
+  "part": false
+ },
+ {
+  "name": "du-zhu-three-traders",
+  "title": "Three traders have only the straight demand lines",
+  "question": "Can three traders who learn from the price trade in another way than along straight demand lines?",
+  "source": "Du and Zhu",
+  "place": "Journal of Economic Theory 167, 2017, Section 4, page 296",
+  "answer": "No: with three traders whose values depend on each other, every equilibrium of the kind studied by the authors trades as the linear one does, and if the own signal has a weight of at most two thirds there is none.",
+  "theorems": [
+   "DuZhu.du_zhu_three_traders",
+   "DuZhu.du_zhu_alpha_gt",
+   "DuZhu.du_zhu_empty_of_le",
+   "DuZhu.linearEq",
+   "DuZhu.concreteEq",
+   "DuZhu.concrete_instance_conclusion"
+  ],
+  "edition": "v53.30",
+  "part": false
+ },
+ {
+  "name": "yang-brandenburger",
+  "title": "Agreement without certainty about one's own opinion",
+  "question": "Must two people agree if they need not be certain of their own opinions?",
+  "source": "Yang and Brandenburger",
+  "place": "arXiv 2605.30017, version 2, 2026, Section 5.3, page 11",
+  "answer": "Yes to both questions: two people who are certain of each other's opinions, and so on without end, must agree, and a true fact that both are certain of in this way is common knowledge, also if they are not sure of their own opinions.",
+  "theorems": [
+   "YangBrandenburger2026.agreement_without_certainty_reflection",
+   "YangBrandenburger2026.nonvacuity_example",
+   "YangBrandenburger.theorem4_without_certainty_reflection",
+   "YangBrandenburger.theorem4_strong_common_knowledge",
+   "YangBrandenburger.example_nonvacuous"
+  ],
+  "edition": "v53.30",
+  "part": false,
+  "main": "yang-brandenburger-agreement-no-reflection/Main.lean"
+ },
+ {
+  "name": "bertschinger-2023-fire-sale-existence-complexity",
+  "title": "To decide whether a fire sale comes to rest is NP-hard",
+  "question": "How much computation does it take to decide whether a fire sale comes to rest?",
+  "source": "Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi",
+  "place": "arXiv 2206.14429, version 3, 2023, Section 7, page 19",
+  "answer": "Solved in part. Deciding whether a fire sale game with concave price impact has a pure Nash equilibrium is NP-hard, already for one fixed value of the price parameter between zero and one and one fixed leverage cap. The exact complexity class remains open.",
+  "theorems": [
+   "FireSaleNPHard.p1_concave",
+   "FireSaleNPHard.p2v_concave",
+   "FireSaleNPHard.p2c_concave",
+   "FireSaleNPHard.p3_concave",
+   "FireSaleNPHard.clause_unsat_no_ne",
+   "FireSaleNPHard.clause_sat_ne",
+   "FireSaleNPHard.var_dichotomy",
+   "FireSaleNPHard.sat_implies_exists_ne",
+   "FireSaleNPHard.sat_iff_exists_ne",
+   "FireSaleNPHard.reductionGame_valid",
+   "FireSaleNPHard.reductionGame_alpha_mem_Ioo",
+   "FireSaleNPHard.reductionGame_p_one_pos",
+   "FireSaleNPHard.reductionGame_prices_concave",
+   "FireSaleNPHard.reductionGame_nash_iff_isGameNE",
+   "FireSaleNPHard.sat_iff_reductionGame_nash"
+  ],
+  "edition": "v53.30",
+  "part": true
+ },
+ {
+  "name": "goel-ramseyer-monotone-liquidity",
+  "title": "More capacity can make a payment less likely to go through",
+  "question": "Does more capacity in a payment network always help payments go through?",
+  "source": "Goel and Ramseyer",
+  "place": "ACM Conference on Economics and Computation 2020 and arXiv 2004.06167, version 3, Conjecture 5.1",
+  "answer": "No. On a network of eight nodes, raising the capacity of one channel strictly lowers the share of states in which a certain payment goes through.",
+  "theorems": [
+   "PaymentNetwork.liquidity_strictAnti",
+   "PaymentNetwork.conjecture51_false",
+   "PaymentNetwork.success_depends_on_holdings"
+  ],
+  "edition": "v53.30",
+  "part": false
+ },
+ {
+  "name": "arcaklioglu-eksin-2026-switching-cost-bands",
+  "title": "When changing costs much, the cycle of trust stops",
+  "question": "Does a seller go through cycles of honesty and deception when each change costs something?",
+  "source": "Arcaklioglu and Eksin",
+  "place": "arXiv 2610.40881, version 1, 2026, Section 3.4, page 24",
+  "answer": "Solved in part, for the paper's approximate cycle payoff: when a change between honesty and deception costs much, never changing beats every cycle, and when it costs little some cycle beats both policies that never change. The actual trust process is not covered.",
+  "theorems": [
+   "SwitchingCostBands.no_band_beats_corners_of_large_eta",
+   "SwitchingCostBands.band_beats_corners_of_small_eta",
+   "SwitchingCostBands.degenerate_limit_neg_inf"
+  ],
+  "edition": "v53.30",
+  "part": true
+ },
+ {
+  "name": "assa-2026-choquet-quantile-drop",
+  "title": "A small step in the level can halve the number of models",
+  "question": "How far can the number of models behind a cautious risk rule fall when the level rises a little?",
+  "source": "Assa",
+  "place": "arXiv 2612.33680, version 1, 2026, Section 7, question (1), page 18",
+  "answer": "Yes, by any amount: on eight states there is a rule that needs eight probability models at the level five eighths and at most four just above it, and with more states the drop can be made as large as one likes. This is the first of three open questions in the paper.",
+  "theorems": [
+   "Assa2026Drop.k_at_five_eighths_ge",
+   "Assa2026Drop.k_at_five_eighths_le",
+   "Assa2026Drop.k_after_five_eighths_le",
+   "Assa2026Drop.unbounded_drop",
+   "Assa2026Drop.drop_ge_four_on_8_states"
+  ],
+  "edition": "v53.30",
+  "part": false
  }
 ]
