@@ -622,7 +622,7 @@ def build_overview(
 
   <main>
     <h1>Results</h1>
-    <p class="lead">This page collects 23 theorems on how wrong a market price can stay, why correction can fail, and what can or cannot be detected from prices alone. Each result has its own page with the exact statement, full MathML formulas, proof references, ledger records, and limitations. No result on this page has passed a test on market data, and one empirical prediction (Result 8) was tested and refuted.</p>
+    <p class="lead">This page collects the 23 main results proved in this project so far, on how wrong a market price can stay, why correction can fail, and what can or cannot be detected from prices alone. Each result has its own page with the exact statement, full MathML formulas, proof references, ledger records, and limitations. No result on this page has passed a test on market data, and one empirical prediction (Result 8) was tested and refuted.</p>
 
     <section class="status-summary" aria-label="Verification status summary">
       <div class="status-summary-head">

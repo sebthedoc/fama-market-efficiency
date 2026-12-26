@@ -10,6 +10,8 @@
 
 **Disagreements with published statements.** Cases where a result here contradicts a published theorem or stated claim are recorded neutrally on [Disagreements with published statements](https://sebthedoc.github.io/the-price-of-being-right/disagreements.html).
 
+**Call for empirical tests.** Because no core theorem has yet passed a decisive test on market data, researchers with market data are warmly invited to test and try to refute the prepared predictions on [Call for Empirical Tests](https://sebthedoc.github.io/the-price-of-being-right/test-it.html) (or in [`EMPIRICAL_TESTS.md`](EMPIRICAL_TESTS.md)).
+
 ## Why do prices stay wrong?
 
 In 2013 Eugene Fama and Robert Shiller shared the Nobel prize in economics, together with Lars Peter Hansen. Fama is known for the idea that markets price things right. Shiller is known for showing that share prices swing far more than the dividends behind them seem to justify. Both were rewarded for the same subject, and the question between them is still open.
@@ -83,7 +85,7 @@ Each chapter says what is known from others, what is ours and what is open. [Res
 
 If you read one text, read the [*Introduction*](monograph/introduction/introduction.pdf). [*How wrong can a price be?*](monograph/introduction/background/how-wrong-can-a-price-be.pdf) (<!--n:pages_start-->73<!--/n--> pages) is longer. If you know one market well, start with [its part of Chapter 13](monograph/markets/). An AI that is asked to study the work should start at [`llms.txt`](llms.txt).
 
-Latest edition: <!--n:edition-->v53.45<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
+Latest edition: <!--n:edition-->v53.46<!--/n-->, <!--n:date-->26 December 2026<!--/n--> ([what changed](releases/)). The first complete version of the theory is on arXiv as [arXiv:2612.40434](https://arxiv.org/abs/2612.40434), edition `v40.1`. The work here on GitHub moves faster than arXiv can check new versions, so everything after it, corrections too, is here first. We aim to update the manuscript on arXiv from time to time.
 
 ## What has been checked
 
