@@ -1,1 +1,1 @@
-Edition v53.18: Six more open problems solved, checked by Lean: safe public debt, prices that move less than beliefs, the price of data, what buyers reveal, contracts for a search, and sellers whom nobody can hold to their rules
+Edition v53.19: Six more open problems solved, checked by Lean: how many messages a hired agent needs, when players settle, what an auction of places brings in, the order of trades, fees on automatic exchanges, and the cost of learning

@@ -276,12 +276,102 @@
   "question": "Does it cost a seller something if nobody can hold them to their own rules?",
   "source": "Tucker-Foltz and Zeckhauser",
   "place": "arXiv 2606.01250, version 1, 2026, page 10, footnote 3",
-  "answer": "Yes: a seller whom nobody can hold to the announced rules, facing a buyer who may walk away from any loss, can earn less.",
+  "answer": "Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet.",
   "theorems": [
    "CredibleIR.credibility_costs",
    "CredibleIR.bound_reached"
   ],
   "edition": "v53.18",
+  "part": true
+ },
+ {
+  "name": "contract-signal-count",
+  "title": "How many messages the best mix of information and pay needs",
+  "question": "How many messages does the best mix of information and pay need?",
+  "source": "Castiglioni and Chen",
+  "place": "arXiv 2407.05459, version 1, 2024, pages 3, 10 and 27; SODA 2025",
+  "answer": "As many as there are states of the world: that is always enough, and sometimes no fewer will do.",
+  "theorems": [
+   "ContractSignals.states_suffice",
+   "ContractSignals.needs_all_states",
+   "ContractSignals.one_signal_suffices",
+   "ContractSignals.signal_count"
+  ],
+  "edition": "v53.19",
+  "part": false
+ },
+ {
+  "name": "ew-coordination-time",
+  "title": "How long it takes until players agree for good",
+  "question": "How long until players who learn from each other agree for good?",
+  "source": "D'Andrea, Gensbittel and Renault",
+  "place": "arXiv 2407.06676, version 2, 2026, page 23, Section 7, item 3",
+  "answer": "Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start.",
+  "theorems": [
+   "exists_EWProcess",
+   "lockTime_integrable"
+  ],
+  "edition": "v53.19",
+  "part": false
+ },
+ {
+  "name": "gafni-yaish-pabga",
+  "title": "How much of the winners' value a pay-your-bid auction takes in",
+  "question": "How much of the winners' value does an auction take in when everybody pays their own bid?",
+  "source": "Gafni and Yaish",
+  "place": "arXiv 2210.07793, version 5, 2024, page 12, Remark 5.13",
+  "answer": "Yes: with fewer places than bidders, the auction takes on average at least the share (n - B)/n of what the places are worth to the winners.",
+  "theorems": [
+   "PayAsBid.revenue_share"
+  ],
+  "edition": "v53.19",
+  "part": false
+ },
+ {
+  "name": "ferreira-parkes-2023-two-tx-sequencing",
+  "title": "No fixed order of trades protects two users",
+  "question": "Can a rule for the order of trades protect two users?",
+  "source": "Ferreira and Parkes",
+  "place": "arXiv 2209.15569, version 2, 2023, page 6, footnote 5; STOC 2023",
+  "answer": "No, not without chance: whatever fixed rule orders the trades, whoever builds the block can gain without risk from two users.",
+  "theorems": [
+   "FerreiraParkesTwoTxFull.mem_allPerms_of_counts",
+   "FerreiraParkesTwoTxFull.allPerms_have_profit",
+   "FerreiraParkesTwoTxFull.impossibility_two_user_tx"
+  ],
+  "edition": "v53.19",
+  "part": false,
+  "main": "Main_allM.lean"
+ },
+ {
+  "name": "bichuch-feinstein-divergence-fees",
+  "title": "Lenders to an automatic exchange can lose, and gain again further out",
+  "question": "Once the price has moved far enough, do lenders to an automatic exchange always lose?",
+  "source": "Bichuch and Feinstein",
+  "place": "arXiv 2210.01227, version 4, 2025, page 30, Remark 20",
+  "answer": "No: as the price moves further away, the loss of those who lend to the exchange can turn into a gain a second time.",
+  "theorems": [
+   "BF.remark20_false",
+   "BF.divergence_loss_changes_sign_twice",
+   "BF.P_is_oracle"
+  ],
+  "edition": "v53.19",
+  "part": false
+ },
+ {
+  "name": "bloedel-zhong-mlr",
+  "title": "Two demands leave only one measure of the cost of learning",
+  "question": "Is there a second measure of the cost of learning that meets two natural demands?",
+  "source": "Bloedel and Zhong",
+  "place": "arXiv 2511.05466, version 1, 2025, pages 36 and 37, Section 5.3",
+  "answer": "No, there is no other: two natural demands on what it costs to learn leave only one measure of cost, up to its unit.",
+  "theorems": [
+   "MLRUnique.MLR_SLP",
+   "MLRUnique.MLR_priorInvariant",
+   "MLRUnique.MLR_unique_rich",
+   "MLRUnique.MLR_unique_full"
+  ],
+  "edition": "v53.19",
   "part": false
  }
 ]

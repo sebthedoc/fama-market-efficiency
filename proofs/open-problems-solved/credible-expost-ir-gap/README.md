@@ -6,9 +6,9 @@ Does it cost a seller something if nobody can hold them to their own rules?
 
 "If we drop the requirement that seller's allocation satisfies ex post IR, then this transformation shows that any commitment mechanism can be made credible. However, we do not know if the combination of credibility and ex post IR constraints can reduce the seller's optimal utility relative to their commitment profit. Computational experiments failed to find any such examples."
 
-Rules are credible if the seller never gains by breaking them in a way that the buyer cannot notice. The second condition we read, with the text around the footnote, as this: the buyer may walk away with no goods and no payment, and so never ends with a loss.
+Rules are credible if the seller never gains by breaking them in a way that the buyer cannot notice. The second condition, ex post IR, says that somebody never ends with a loss. The footnote does not say plainly who. The words "seller's allocation" point to the seller, or to both sides. Our theorem is about the reading in which the buyer is protected: the buyer may walk away with no goods and no payment.
 
-*The answer.* The two together can lower the profit. In an example with two goods, a seller who is bound to the rules earns $2$ on average, and one who is not earns at most $11/6$, whatever rules they announce.
+*The answer.* If the buyer is protected, the two together can lower the profit. In an example with two goods, a seller who is bound to the rules earns $2$ on average, and one who is not earns at most $11/6$, whatever rules they announce.
 
 *What it means for prices and markets.* A seller often knows something about their own costs that the buyer does not. If the rules of the sale bind the seller, they can contain a deal that is bad for the seller too, because it keeps buyers from claiming what is not so. A seller who is not bound will avoid that deal: they act as if their costs were others and hand over the good that is cheaper for them. The buyer sees nothing wrong. A higher price in just that case would repair it, but then the buyer would end with a loss and walk away. So the seller cannot earn the full amount. This is one reason why a seller may gain from an auction house or a platform that holds them to their own rules.
 
@@ -27,6 +27,10 @@ A seller with costs $3$ and $5$ who is not bound would rather hand over the firs
 Then the seller earns at most $11/6$ on average. A protocol with the first two properties earns $2$.
 
 The third property is the least that credible rules must have, since a buyer who does not see the costs can never notice such a change of plan. Every fuller meaning asks for more, so the bound holds for it as well.
+
+*The other readings.* If both sides are protected, the example above shows no difference: the best profit is $7/4$ with and without credible rules. Another example does. Let the two kinds of buyer have the values $(3,7)$ and $(7,4)$ and the two kinds of seller the costs $(2,5)$ and $(1,6)$. With both sides protected, a seller who is bound earns $33/8$ on average, and one who is not at most $65/16$. These figures come from linear programs that were computed twice, by two separate programs. They are not in Lean. If only the seller is protected, neither example shows a difference under the least meaning of credible, and under fuller ones the question is open.
+
+*A correction.* In version 53.18 this entry called the question answered as a whole. That was too much, and it now stands among the parts. The theorem and the Lean file are the same.
 
 *What it does not say.* Under the least meaning just named, $11/6$ is reached. Under a fuller one the best may be lower, and we have not found it. How large the loss can be in other markets is not answered.
 

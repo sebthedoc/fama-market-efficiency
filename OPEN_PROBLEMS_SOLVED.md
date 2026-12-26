@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 20 problems were open. We have solved them, and the computer program Lean has checked the mathematics of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 26 problems were open. We have solved them, one of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -25,7 +25,13 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [17. Does one price per unit of data always earn at least half of the best?](#problem-17-one-price-per-unit-can-lose-nearly-all-that-data-could-earn) | Ray Chaudhury, Garg, Sharma and Song, 2026 | No: there are markets in which one price per unit brings in as small a share as you like of what a rising price brings in. | whole | [Main.lean](proofs/open-problems-solved/data-pricing-linearity-gap/Main.lean) |
 | [18. Can it pay a buyer to leave to chance what they reveal?](#problem-18-leaving-to-chance-what-a-buyer-reveals-can-lower-the-price) | Halpern, Kehne and Tucker-Foltz, 2022 | Yes: a buyer who leaves to chance what to reveal can end better off than in any equilibrium without chance. | whole | [Main.lean](proofs/open-problems-solved/buyer-disclosure-mixed/Main.lean) |
 | [19. Must a contract for a search ever pay more than the find is worth?](#problem-19-a-search-never-calls-for-paying-more-than-the-find-is-worth) | Hoefer, Schecker and Schewior, 2025 | No: some best contract never pays more for a find than the find is worth to the one who pays. | whole | [Main.lean](proofs/open-problems-solved/exploration-contract-overpay/Main.lean) |
-| [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes: a seller whom nobody can hold to the announced rules, facing a buyer who may walk away from any loss, can earn less. | whole | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
+| [21. How many messages does the best mix of information and pay need?](#problem-21-how-many-messages-the-best-mix-of-information-and-pay-needs) | Castiglioni and Chen, 2024 | As many as there are states of the world: that is always enough, and sometimes no fewer will do. | whole | [Main.lean](proofs/open-problems-solved/contract-signal-count/Main.lean) |
+| [22. How long until players who learn from each other agree for good?](#problem-22-how-long-it-takes-until-players-agree-for-good) | D'Andrea, Gensbittel and Renault, 2026 | Yes: the average time until the players agree for good is finite, and there is a bound for it from how likely they are to agree at the start. | whole | [Main.lean](proofs/open-problems-solved/ew-coordination-time/Main.lean) |
+| [23. How much of the winners' value does an auction take in when everybody pays their own bid?](#problem-23-how-much-of-the-winners-value-a-pay-your-bid-auction-takes-in) | Gafni and Yaish, 2024 | Yes: with fewer places than bidders, the auction takes on average at least the share (n - B)/n of what the places are worth to the winners. | whole | [Main.lean](proofs/open-problems-solved/gafni-yaish-pabga/Main.lean) |
+| [24. Can a rule for the order of trades protect two users?](#problem-24-no-fixed-order-of-trades-protects-two-users) | Ferreira and Parkes, 2023 | No, not without chance: whatever fixed rule orders the trades, whoever builds the block can gain without risk from two users. | whole | [Main_allM.lean](proofs/open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/Main_allM.lean) |
+| [27. Once the price has moved far enough, do lenders to an automatic exchange always lose?](#problem-27-lenders-to-an-automatic-exchange-can-lose-and-gain-again-further-out) | Bichuch and Feinstein, 2025 | No: as the price moves further away, the loss of those who lend to the exchange can turn into a gain a second time. | whole | [Main.lean](proofs/open-problems-solved/bichuch-feinstein-divergence-fees/Main.lean) |
+| [28. Is there a second measure of the cost of learning that meets two natural demands?](#problem-28-two-demands-leave-only-one-measure-of-the-cost-of-learning) | Bloedel and Zhong, 2025 | No, there is no other: two natural demands on what it costs to learn leave only one measure of cost, up to its unit. | whole | [Main.lean](proofs/open-problems-solved/bloedel-zhong-mlr/Main.lean) |
+| [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -700,15 +706,212 @@ There are a contract with $0\le t_{ij}\le b_{ij}$ for all $i$ and $j$ and a best
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/exploration-contract-overpay/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 21: How many messages the best mix of information and pay needs
+
+*Who asked.* Matteo Castiglioni and Junjie Chen, Hiring for An Uncertain Task: Joint Design of Information and Contracts, [arXiv 2407.05459](https://arxiv.org/abs/2407.05459), version 1 of 7 July 2024 (also SODA 2025), page 3:
+
+"We leave the following as an interesting open question: How many signals are required by an optimal mechanism with a menu of explicit contracts?"
+
+Page 27 adds: "We suspect that an exponential number of signals is needed for the optimal design."
+
+*The answer.* If there are $d$ states of the world, $d$ messages are always enough. As soon as the agent has two actions to choose from and there are two possible outcomes, there are cases in which no fewer will do. With one action or one outcome, one message is enough. So the number does not grow exponentially.
+
+*What it means for prices and markets.* A firm often knows more about a task than the one it hires, and it decides two things at once: what to tell, and what to pay for which result. A client and a broker, or a fund and an outside manager, stand like this to each other. The two decisions work together. If the agent learns that the task is promising, a small bonus is enough, and if not, it takes a larger one. The theorem says that the best design is never a long list of finely graded hints, each with its own pay. It needs at most one message for every state of the world.
+
+*An example with invented figures.* A task is worth $2880$ to a firm if it succeeds. It is in one of three states, equally likely. If the agent works, it succeeds with chance $1/4$, $5/12$ or $7/12$. If not, with chance $0$, $1/12$ or $1/6$. Work costs the agent $180$. The firm sees the state and pays only for success.
+
+- *Three messages.* The firm tells the state. It must then promise $720$, $540$ or $432$ to make the agent work, and earns $540$, $975$ or $1428$. That is $981$ on average.
+- *Two messages.* The best is to say whether the state is the worst one. In the other two the firm promises $480$ and earns $1200$ on average. In all that makes $980$.
+- *One message.* The firm says nothing, promises $540$ and earns $975$.
+
+The authors ask how many messages the best design needs. Here it needs three, as many as there are states, and the theorem says that no design with more earns more than $981$.
+
+*The exact theorem.* There are $d$ states with known probabilities, $n$ actions with costs from $0$ to $1$, one of them free, and $m$ outcomes with rewards from $0$ to $1$. State and action fix the probabilities of the outcomes. The principal chooses finitely many signals, the probability of each signal in each state, and for each signal a payment of zero or more for each outcome. After each signal the agent takes an action that is best for them, and among equally good ones the one that is best for the principal. The principal earns the reward less the payment. Then:
+
+- for every such design there is one with at most $d$ signals that earns the principal at least as much, with contracts and actions taken from the first;
+- for all $d\ge 1$, $n\ge 2$ and $m\ge 2$ there is a case that has a best design and in which every best design sends at least $d$ signals;
+- with $n=1$ or $m=1$, one signal and no payment are best.
+
+*What it does not say.* It does not say how to find the best design, or how long that takes. In the cases of the second part, actions beyond the second are copies of work, and outcomes beyond the second never happen.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/contract-signal-count/Main.lean), and the theorem to read is `signal_count`. Its parts are `states_suffice`, `needs_all_states` and `one_signal_suffices`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/contract-signal-count/Main.lean`. The figures of the example were computed apart from Lean, in exact fractions.
+
+*Known before.* That $d$ signals are enough follows an argument of Kamenica and Gentzkow (*American Economic Review*, 2011, online appendix, Proposition 4) for a sender who only informs and does not pay. We add the contract to it. That $d$ signals can be needed we did not find in print. The authors show, with an example of three states, that as many signals as actions need not be enough.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the arXiv version, opened the works that Semantic Scholar lists as citing it as far as they could be had (at least eleven of thirteen), and looked at later work of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the SODA 2025 text, which is not free. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/contract-signal-count/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 22: How long it takes until players agree for good
+
+*Who asked.* Maurizio D'Andrea, Fabien Gensbittel and Jérôme Renault, Games played by Exponential Weights Algorithms, [arXiv 2407.06676](https://arxiv.org/abs/2407.06676), version 2 of 18 November 2026, page 23, Section 7, item 3 (the paper has appeared in *Mathematics of Operations Research*):
+
+"More generally, in the class of strict coordination games, our results imply that there exists a random time $T$ such that the players always play one of the strict Nash equilibria after stage $T$. Is it possible to have any quantitative estimate to bound $T$ ? Is it true that $T$ is integrable?"
+
+We read "strict coordination games" as the strong coordination games of their Definition 4: every player gains if all do the same, and nobody gains anything otherwise.
+
+*The answer.* Both are true in these games: $T$ has a finite average, and the average is at most a constant times $1/q_0-1$. Here $q_0$ is the chance that in the first round all play the action on which they are most likely to agree.
+
+*What it means for prices and markets.* Traders gain from being where the others are: on the same exchange, in the same currency, with the same standard contract. Suppose that each turns more and more to what has paid so far. The authors showed that in the end all settle on one place for ever. But something can be certain to happen and still take infinitely long on average. The theorem rules this out. It also says what the average time depends on: the more likely the players are to agree at the start, the sooner it is over.
+
+*An example with invented figures.* Two traders choose between two exchanges in every round. A round pays $1$ to both if they meet, and nothing otherwise. After each round each trader doubles the weight of the exchange where the other one was. Both start with equal weights, so $q_0=1/4$. Before the first round the chance that they will meet at one and the same exchange from then on for ever is about $9$ percent. After ten rounds it is $81$ percent on average, and after twenty $98.7$ percent. The average number of rounds until they are settled is $6.9$. The bound of the proof is far larger than that; it is made to hold for every game and every start.
+
+*The exact theorem.* There are $n\ge 2$ players with the same finite set of actions. Player $i$ gets $u_i(a)\gt 0$ if all play the same action and $0$ otherwise. At every stage each player draws an action by their own weights, independently of the others. They then multiply the weight of every action $k$ by $e^{\eta_i u}$, where $u$ is what $k$ would have paid against the actions of the others and $\eta_i\gt 0$ is a fixed rate, and scale the weights to sum $1$. At the start all weights $p_0(i,k)$ are positive. Let $T$ be the first stage from which on all play one and the same action for ever. Then $T$ is finite with probability one and has a finite mean, and
+
+$$
+E[T]\le C\left(\frac{1}{q_0}-1\right),\qquad q_0=\max_k\prod_i p_0(i,k),
+$$
+
+with a constant $C$ that depends on the game and the rates $\eta_i$, but not on the start.
+
+*What it does not say.* Lean shows that $C$ exists. The proof on paper gives a formula for it, which is very large, and we do not claim that it is the best. The first sentence of item 3, on a formula for the chance of ending at a given action, is not answered here. Games in which players also gain something without all doing the same are outside the theorem.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/ew-coordination-time/Main.lean), and the theorem to read is `lockTime_integrable`. That such a process exists for every game and every start is `exists_EWProcess`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/ew-coordination-time/Main.lean`. The figures of the example were computed apart from Lean, by two routes.
+
+*Known before.* The model is the work of the authors, and so is the theorem that the players settle with probability one (their Theorem 3). Our proof starts from a step of theirs: in their Lemma 7 they follow the value $1/\max_k\prod_i p_i(k)$ from stage to stage and show that it falls on average when it is large.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at the lists of citing works of Crossref, OpenCitations and Semantic Scholar, which are empty, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the journal. One work that a web search counts as citing the paper could not be identified. OpenAlex and Google Scholar gave no answers.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ew-coordination-time/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 23: How much of the winners' value a pay-your-bid auction takes in
+
+*Who asked.* Yotam Gafni and Aviv Yaish, Discrete & Bayesian Transaction Fee Mechanisms, [arXiv 2210.07793](https://arxiv.org/abs/2210.07793), version 5 of 22 May 2024, page 12, Remark 5.13 (also in the proceedings of MARBLE 2024):
+
+"We conjecture that Claim 5.12 generally holds for any B. However, proving it for an arbitrary block size requires proving a general non-holonomic identity, which is outside the scope of our work."
+
+Claim 5.12 says that with $n$ bidders and $B\le 10$ places the seller gets on average at least the share $(n-B)/n$ of the winners' value.
+
+*The answer.* The conjecture is right for every number of places $B$ below the number of bidders $n$. With as many places as bidders the share named is zero, and there is nothing to show.
+
+*What it means for prices and markets.* Bonds, power and room in a block of a blockchain are sold in auctions in which the highest bids win and each winner pays what they bid. Everybody then bids less than the thing is worth to them, and the less competition there is, the lower they bid. The theorem says how much this can cost the seller, if the values are spread evenly: with twice as many bidders as places, at least half of the winners' value still goes to the seller, and with ten times as many, at least nine tenths. The number of places alone does not matter, only its share in the number of bidders.
+
+*An example with invented figures.* Four people bid for two places. The places are worth $0.90$, $0.70$, $0.50$ and $0.20$ to them. Each knows only their own value, and that the others' lie anywhere from $0$ to $1$ with equal chance. In the equilibrium they bid about $0.488$, $0.416$, $0.313$ and $0.131$. The first two win and pay $0.903$ together, for places that are worth $1.60$ to them. That is a share of about $0.56$, above the $(4-2)/4=0.50$ of the theorem.
+
+*The exact theorem.* There are $n$ bidders and $k$ places with $1\le k\lt n$. The values are independent and uniform on $[0,1]$. The $k$ highest bids win, and each winner pays their own bid. Let
+
+$$
+s(v)=\frac{(n-k)v}{n}\cdot\frac{P_{n,k}(v)}{P_{n-1,k}(v)},\qquad P_{m,k}(v)=\sum_{i=0}^{k-1}C(m,m-i)C(m-i-1,m-k)(-v)^{k-1-i}.
+$$
+
+Here $C(a,b)$ is the number of ways to choose $b$ things out of $a$. This is the formula of the authors. Then:
+
+- if all others bid by $s$, no bid is better for a bidder of value $v$ than $s(v)$, whatever the rule for ties;
+- $P_{n,k}(v)/P_{n-1,k}(v)\ge 1$ for $0\lt v\le 1$;
+- if $V$ is the sum of the $k$ highest values and $R$ the sum of the $k$ highest bids, the mean of $R/V$ is at least $(n-k)/n$.
+
+*What it does not say.* It is about values that are spread evenly. It does not say that this equilibrium is the only one; the paper takes that from others.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/gafni-yaish-pabga/Main.lean), and the theorem to read is `PayAsBid.revenue_share`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/gafni-yaish-pabga/Main.lean`. The figures of the example were computed apart from Lean, in exact fractions.
+
+*Known before.* The bids in such an auction are given by a classical formula, which goes back to Vickrey and to Weber (1983); we did not open these works. The bound can be drawn from that formula, but we found it stated nowhere. Cox, Smith and Walker (*Journal of Finance*, 1984, pages 983 to 1010) study the same auction with evenly spread values. We could not open their article, so we cannot rule out that the bound is remarked there. The formula in the form above, and the bound for at most ten places, are the work of the authors.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the eleven works that Semantic Scholar lists as citing it (by title, and four papers in full text), and at the web by title, authors and topic. We found no earlier solution. Not opened: Cox, Smith and Walker (1984), the older books and articles on such auctions, and the text of the proceedings. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/gafni-yaish-pabga/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 24: No fixed order of trades protects two users
+
+*Who asked.* Matheus V. X. Ferreira and David C. Parkes, Credible Decentralized Exchange Design via Verifiable Sequencing Rules, [arXiv 2209.15569](https://arxiv.org/abs/2209.15569), version 2 of 17 April 2023, page 6, footnote 5 (also STOC 2023):
+
+"With a single user transaction in the block, our greedy sequencing rule ensures the miner cannot obtain risk-free profits. Our impossibility constructs an attack on any sequencing rule when blocks contain three or more user transactions. We leave as an open question the case where blocks have two user transactions."
+
+*The answer.* No rule that fixes the order without using chance protects two users. Rules that draw the order by chance are another question of the authors, in their Section 6, and are not answered here.
+
+*What it means for prices and markets.* On an automatic exchange the price moves with every trade, so it matters who trades first. Whoever puts the trades of the next moment together, the miner, can add trades of their own and choose the order. To stop this, one can prescribe a rule for the order that everybody can check, and that does not look at who sent which trade. The theorem says that this is not enough, already with two users. The miner sends several trades that look the same as those of the users. In every order some of these equal trades get better prices than others. The miner says afterwards that the good ones were theirs, and nobody can tell.
+
+*An example with invented figures.* A pool holds $14$ units of a stock and $14$ of money, and its rule keeps the product at $196$. One user buys $3$ units of stock, another sells $2$. The miner adds two more purchases of $3$ and three more sales of $2$. So the block has three equal purchases and four equal sales. Suppose the rule always lets a purchase follow when the pool is at or above its first stock, and a sale otherwise. This is the kind of rule that the authors use. The order is then buy, sell, sell, buy, sell, buy, sell. The purchases cost $3.82$, $3.27$ and $3.82$ in money, and the sales bring $2.74$, $2.01$, $2.33$ and $2.74$. The miner takes the two cheapest purchases for $7.09$ and the three best sales for $7.82$. That leaves as much stock as before and about $0.73$ more money. The users are left with a dear purchase and the worst sale.
+
+*The exact theorem.* The pool starts with $14$ units of each of two tokens, and trades keep the product of its holdings at $196$. The block consists of three purchases of $3$ units of the first token and four sales of $2$ units, without limits on the price. In each of the $35$ orders of these seven trades one can give two purchases and three sales to the miner, and one purchase and one sale to the users, so that the miner ends with the same amount of the first token and at least $217/1020$, about $0.21$, more of the second.
+
+So for every rule that names an order from the pool and the list of trades, without seeing who sent which, there is a block with two trades of users in which the miner gains without risk. The miner can fix the block beforehand. Only which of several equal trades is whose depends on the order, as in the proof of the authors for three users.
+
+*What it does not say.* Nothing is said here about rules that use chance, or about how large such gains are on real exchanges.
+
+*Lean.* The file is [Main_allM.lean](proofs/open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/Main_allM.lean), and the theorem to read is `FerreiraParkesTwoTxFull.impossibility_two_user_tx`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/Main_allM.lean`. Lean goes through all $35$ orders in exact fractions. A second file, Main.lean, has results for blocks of four trades that the answer does not need. The figures of the example were computed apart from Lean.
+
+*Known before.* The model, the rule that protects one user and the attack with three are the work of the authors. Li, Zhang, Li, Chen, Chen and Deng (2023) study how a miner finds the best attack under the rule of the authors. They do not treat this question.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at later work of the authors, at works that cite the paper, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the STOC proceedings. OpenAlex and Google Scholar did not give their lists.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ferreira-parkes-2023-two-tx-sequencing/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 27: Lenders to an automatic exchange can lose, and gain again further out
+
+*Who asked.* Maxim Bichuch and Zachary Feinstein, Axioms for Automated Market Makers: A Mathematical Framework in FinTech and Decentralized Finance, [arXiv 2210.01227](https://arxiv.org/abs/2210.01227), version 4 of 1 February 2025, page 30, Remark 20:
+
+"Though only provided as a sufficient condition for divergence gain, we hypothesize that Lemma 5.4(2) can be strengthened insofar as we conjecture that $\Delta(p) \gt 0$ for $p \notin [p_\ast, p^\ast]$ under (SI) with fees $\gamma \in (0, 1)$."
+
+Here $\Delta(p)$ is the divergence loss: what a lender has lost at the price $p$ compared with keeping the two goods. Between $p_\ast$ and $p^\ast$, around the price at the start, it is negative, that is, a gain. The article has since appeared in *Operations Research* 74(3), 2026. We could not read that text, so the words are those of the arXiv version.
+
+*The answer.* The conjecture is false. There is an exchange that meets all the conditions of the authors, with a fee of one half, at which the lender loses at one price below the start and gains at a still lower one.
+
+*What it means for prices and markets.* Whoever lends two goods to an automatic exchange earns fees, but ends up with more of the good that has lost value. The usual picture is that the fees win while the price stays near the start, and the loss wins once it has gone far enough. The theorem says that this picture is not a law. It depends on how the exchange sets its prices. If it lets the price move quickly at first and then very slowly, a great deal must be traded in the slow part. The fees on that can make up for the loss once more.
+
+*An example with invented figures.* A lender puts half a unit of each of two goods into an exchange that already holds as much. The first good costs $10.10$ units of the second. Its price then falls to $0.139$. Had the lender kept the goods, they would now be worth $0.570$ units of the second good. In the exchange the lender has $0.084$ less. The price falls on to $0.099$. The goods kept would be worth $0.550$, and in the exchange the lender now has $0.207$ more. The exchange is made for this purpose, and its fee is far larger than those in use.
+
+*The exact theorem.* The exchange follows the function $u(x,y)=\log x+\int_1^{y/x}\frac{ds}{s+g(s)}$ of its two holdings, with $g(r)=\frac{1000r}{10000r+1}+10r^8$. When $x$ and $y$ are its holdings, its price is $g(y/x)$. This $u$ meets all the conditions of the authors' Assumption 5.1 (UfB, QC, SI, I+ and SC). The fee is $\gamma=1/2$, the exchange holds $1/2$ of each good, and the lender adds $1/2$ of each. Then:
+
+- $\Delta\gt 0$ at the price $g(1/2)$ and $\Delta\lt 0$ at the lower price $g(1/100)$, and trading reaches both;
+- so there is no $p_\ast$ below the price at the start with $\Delta\lt 0$ from there up to the start and $\Delta\gt 0$ at every positive price below it.
+
+*What it does not say.* It does not say that this happens at an exchange in use, or for every fee. For the most common rule, the constant product, the authors show that their conjecture holds (Example 5.5). Which further condition would make it true is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/bichuch-feinstein-divergence-fees/Main.lean), and the theorem to read is `BF.remark20_false`; the two prices are in `BF.divergence_loss_changes_sign_twice`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/bichuch-feinstein-divergence-fees/Main.lean`. A further condition of the paper, (UfA), is not part of the conjecture and fails for this $u$. On paper, $g$ can be changed beyond $r=2$ so that it holds too, and the two prices stay as they are. The figures of the example were computed apart from Lean.
+
+*Known before.* The conditions, the notion of loss with fees, and the gain near the start (Lemma 5.4) are the work of the authors.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions on arXiv, at later work of the authors, at 18 of the 24 works found to cite the paper, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text in *Operations Research*, six citing works that are not on arXiv, and some texts on SSRN.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bichuch-feinstein-divergence-fees/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 28: Two demands leave only one measure of the cost of learning
+
+*Who asked.* Alexander W. Bloedel and Weijie Zhong, The Cost of Optimally Acquired Information, [arXiv 2511.05466](https://arxiv.org/abs/2511.05466), version 1 of 7 November 2025, pages 36 and 37, Section 5.3:
+
+"While we conjecture that the MLR cost does not uniquely characterize the intersection of SLP and Prior Invariance: (a) it is currently the only known example in this class, and (b) its key properties are common to other cost functions that might exist in this class."
+
+SLP, sequential learning-proofness, says that nobody can learn the same for less by going in steps. Prior invariance says that the cost of a test depends on the test alone and not on what one believed before, as long as the same states were held possible. MLR stands for minimal likelihood ratio.
+
+*The answer.* The conjecture is false for the costs that the authors treat in their Theorem 5, those with rich domain. Such a cost is finite for every test that never rules out a state for certain, or comes near to it without limit, and for no other test except learning nothing. Among them the MLR cost is the only one with both properties, up to a positive factor.
+
+*What it means for prices and markets.* How much investors find out depends on what it costs them, and models of this need a measure of that cost. One can write down many. Two demands seem natural. If a cheaper way in steps existed, one would take it, so the stated cost should already be the lowest. And a test, like a credit check, costs the same whoever orders it, whatever they believe. The theorem says that whoever accepts both has no choice left but the unit. The measure that remains is plain: the part of a test in which all states give the same answers equally often costs nothing, and the rest is paid for by its size.
+
+*An example with invented figures.* A credit check says "sound" of nine in ten sound firms and of two in ten unsound ones. Whatever the state of the firm, "sound" comes at least two times in ten and "unsound" at least one time in ten. These three tenths teach nothing. So the MLR cost is $1-0.3=0.7$, if a check that never errs costs $1$. A check that says "sound" of six in ten sound firms and five in ten unsound ones costs $1-0.5-0.4=0.1$. By the theorem, every cost that meets the two demands makes the one check seven times as dear as the other. This holds for a buyer who thinks nearly all firms sound as well as for one who does not.
+
+*The exact theorem.* There are finitely many states, at least two. What a test teaches is given by $\pi$, the distribution of the belief after it, and $p$ is the belief before it. A cost $C$ gives every $\pi$ a value from $0$ to $\infty$, and $0$ if nothing is learned. The MLR cost of $\pi$ is the mean of
+
+$$
+1-\min_{\theta:p(\theta)\gt 0}\frac{q(\theta)}{p(\theta)}
+$$
+
+over the beliefs $q$ after the test. Let $C$ be finite exactly for learning nothing and for those $\pi$ whose beliefs lie in a compact set of beliefs that hold every state possible. If $C$ has both properties and is not zero for all of these, then there is a number $c\gt 0$ such that $C(\pi)$ is $c$ times the MLR cost of $\pi$ for all of them.
+
+If $C$ is finite for every $\pi$ instead, the same holds for all tests of somebody who holds every state possible beforehand, provided that $C$ is not zero for all of these.
+
+*What it does not say.* If $C$ is finite for every $\pi$, the factor may be another one for people who rule out some states beforehand, so there it is not the only cost. And if nothing is asked about where $C$ is finite, there are empty cases, such as an infinite cost for everything.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/bloedel-zhong-mlr/Main.lean), and the theorem to read is `MLRUnique.MLR_unique_rich`; the second part is `MLRUnique.MLR_unique_full`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/bloedel-zhong-mlr/Main.lean`. That the factor can differ between groups of states is shown on paper only. The figures of the example were computed apart from Lean.
+
+*Known before.* The framework, the MLR cost and the proof that it has both properties are the work of the authors. So is a step that we use, that the cost of a test that is run only with some probability is proportional to that probability. Their Corollary 6 already has one case: all tests that show for certain in which group of states the truth lies cost the same.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the later work of both authors, at the 25 works that Semantic Scholar lists as citing it (by title, and ten papers in full text), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the copy of the paper on SSRN and the page of one author, which asks for a sign-in. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bloedel-zhong-mlr/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Solved in part
+
+Here a part of the question is answered. Each entry says which part, and what stays open.
+
 ## Problem 20: What it costs a seller that nobody can hold them to the rules
 
 *Who asked.* Jamie Tucker-Foltz and Richard Zeckhauser, Cheap Talk in Bilateral Trade, [arXiv 2606.01250](https://arxiv.org/abs/2606.01250), version 1 of 31 May 2026, page 10, footnote 3:
 
 "If we drop the requirement that seller's allocation satisfies ex post IR, then this transformation shows that any commitment mechanism can be made credible. However, we do not know if the combination of credibility and ex post IR constraints can reduce the seller's optimal utility relative to their commitment profit. Computational experiments failed to find any such examples."
 
-Rules are credible if the seller never gains by breaking them in a way that the buyer cannot notice. The second condition we read, with the text around the footnote, as this: the buyer may walk away with no goods and no payment, and so never ends with a loss.
+Rules are credible if the seller never gains by breaking them in a way that the buyer cannot notice. The second condition, ex post IR, says that somebody never ends with a loss. The footnote does not say plainly who. The words "seller's allocation" point to the seller, or to both sides. Our theorem is about the reading in which the buyer is protected: the buyer may walk away with no goods and no payment.
 
-*The answer.* The two together can lower the profit. In an example with two goods, a seller who is bound to the rules earns $2$ on average, and one who is not earns at most $11/6$, whatever rules they announce.
+*The answer.* If the buyer is protected, the two together can lower the profit. In an example with two goods, a seller who is bound to the rules earns $2$ on average, and one who is not earns at most $11/6$, whatever rules they announce.
 
 *What it means for prices and markets.* A seller often knows something about their own costs that the buyer does not. If the rules of the sale bind the seller, they can contain a deal that is bad for the seller too, because it keeps buyers from claiming what is not so. A seller who is not bound will avoid that deal: they act as if their costs were others and hand over the good that is cheaper for them. The buyer sees nothing wrong. A higher price in just that case would repair it, but then the buyer would end with a loss and walk away. So the seller cannot earn the full amount. This is one reason why a seller may gain from an auction house or a platform that holds them to their own rules.
 
@@ -727,6 +930,10 @@ A seller with costs $3$ and $5$ who is not bound would rather hand over the firs
 Then the seller earns at most $11/6$ on average. A protocol with the first two properties earns $2$.
 
 The third property is the least that credible rules must have, since a buyer who does not see the costs can never notice such a change of plan. Every fuller meaning asks for more, so the bound holds for it as well.
+
+*The other readings.* If both sides are protected, the example above shows no difference: the best profit is $7/4$ with and without credible rules. Another example does. Let the two kinds of buyer have the values $(3,7)$ and $(7,4)$ and the two kinds of seller the costs $(2,5)$ and $(1,6)$. With both sides protected, a seller who is bound earns $33/8$ on average, and one who is not at most $65/16$. These figures come from linear programs that were computed twice, by two separate programs. They are not in Lean. If only the seller is protected, neither example shows a difference under the least meaning of credible, and under fuller ones the question is open.
+
+*A correction.* In version 53.18 this entry called the question answered as a whole. That was too much, and it now stands among the parts. The theorem and the Lean file are the same.
 
 *What it does not say.* Under the least meaning just named, $11/6$ is reached. Under a fuller one the best may be lower, and we have not found it. How large the loss can be in other markets is not answered.
 

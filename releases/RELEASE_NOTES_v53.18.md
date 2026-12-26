@@ -7,7 +7,7 @@ Edition v53.18 settles six more questions that other researchers left open in pr
 - *The price of data* (Ray Chaudhury, Garg, Sharma and Song, 2026, page 11 of arXiv 2609.36589v1). The conjecture is wrong: one price per unit can earn as small a share as you like of what a rising price earns. The number of buyers grows as the share falls.
 - *What buyers reveal* (Halpern, Kehne and Tucker-Foltz, 2022, page 16 of arXiv 2106.13882v2). A buyer who leaves to chance what to reveal can gain more than in any equilibrium without chance. This is one example with three values.
 - *Contracts for a search* (Hoefer, Schecker and Schewior, 2025, page 5 of arXiv 2403.02317v3). In every case of their model some best contract never pays more for a find than the find is worth to the one who pays.
-- *Sellers whom nobody can hold to their rules* (Tucker-Foltz and Zeckhauser, 2026, page 10 of arXiv 2606.01250v1). If the buyer may also walk away from any loss, such a seller can earn less than one who is bound: in our example at most 11/6 instead of 2.
+- *Sellers whom nobody can hold to their rules* (Tucker-Foltz and Zeckhauser, 2026, page 10 of arXiv 2606.01250v1). If the buyer may also walk away from any loss, such a seller can earn less than one who is bound: in our example at most 11/6 instead of 2. *Corrected in v53.19:* this settles only a part of the question, namely the reading in which the buyer is protected from a loss; so v53.18 settled five questions as a whole and this one in part.
 
 What is not shown, and what could not be seen:
 

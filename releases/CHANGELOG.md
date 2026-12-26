@@ -2,6 +2,27 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.19, 26 December 2026
+
+Edition v53.19 settles six more questions that other researchers left open in print: on how many messages a hired agent needs, on when players settle, on what an auction of places brings in, on the order of trades, on fees at automatic exchanges, and on the cost of learning. Lean has checked the statement of each answer.
+
+- *Messages for a hired agent* (Castiglioni and Chen, 2024, arXiv 2407.05459v1). Whoever decides both what an agent is told and how the agent is paid never needs more different messages than there are states of the world, and sometimes needs that many.
+- *When players settle* (D'Andrea, Gensbittel and Renault, 2026, page 23 of arXiv 2407.06676v2). If players gain only by all doing the same, the average time until they agree for good is finite. Games in which they also gain otherwise are not covered.
+- *An auction of places* (Gafni and Yaish, 2024, page 12 of arXiv 2210.07793v5). The conjecture is right: if each winner pays their own bid and there are fewer places than bidders, the seller gets at least a known share of what the places are worth to the winners. Values are spread evenly.
+- *The order of trades* (Ferreira and Parkes, 2023, page 6 of arXiv 2209.15569v2). Whatever fixed rule orders the trades on an automatic exchange, whoever builds the block can gain without risk as soon as there are trades of two users. Rules that use chance are not covered.
+- *Fees at automatic exchanges* (Bichuch and Feinstein, 2025, page 30 of arXiv 2210.01227v4). The conjecture is wrong for exchanges of the kind they study: as the price moves away, the loss of those who lend can turn into a gain a second time. For the most common rule, the constant product, the authors show that their conjecture holds.
+- *The cost of learning* (Bloedel and Zhong, 2025, pages 36 and 37 of arXiv 2511.05466v1). They conjectured that there are other costs with two natural properties besides the one they knew. For the kind of cost that their theorem treats there is none, up to the unit.
+
+A correction: edition v53.18 said that the question of Tucker-Foltz and Zeckhauser on sellers whom nobody can hold to their rules (Problem 20) was settled as a whole. That was too much. Our theorem covers the reading in which the buyer is protected from a loss. The words of the footnote point to the seller, or to both sides, and for these readings Lean has no answer yet. The problem now stands among those that are solved in part, and its page names the readings. The theorem and the Lean file are the same.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.18, 26 December 2026, 03:10:38 UTC
 
 Edition v53.18 settles six more questions that other researchers left open in print: on safe public debt, on prices that move less than beliefs, on the price of data, on what buyers reveal, on contracts for a search, and on sellers whom nobody can hold to their own rules. Lean has checked the statement of each answer.
