@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.30, 26 December 2026
+## v53.30, 26 December 2026, 05:31:18 UTC
 
 Edition v53.30 settles five more questions that other researchers left open in print, and a part of two others: on outcomes that need infinitely many cases, on three traders who learn from the price, on people who are not certain of their own opinions, on payment networks, on measures of risk, on fire sales, and on sellers who build up trust and use it up. Lean has checked the statement of each answer.
 
