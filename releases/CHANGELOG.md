@@ -2,6 +2,27 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.41, 26 December 2026
+
+Edition v53.41 settles three more questions that other researchers left open in print, and a part of a fourth. Lean has checked the statement of each answer.
+
+Correction: *How large trading costs must be for calm trading* (problem 93: Cordoni and Lillo; page 30 of arXiv 2004.03546, version 4) had been answered before us, by Zhouding Liu on 5 November 2026 ([10.5281/zenodo.23974653](https://doi.org/10.5281/zenodo.23974653), Corollary 9.1). Our search had missed this paper. The page now names Zhouding Liu first and says that we came to the answer later and have not checked the proof there. The problem keeps its number, but we no longer count it among the problems that we have solved.
+
+One sentence is new in problem 160 (Grossman and Stiglitz, Conjecture 6): it tells what the authors wrote in their Reply of 1982 to a comment on the article.
+
+- *How strongly traders answer to the price* (Anthropelos, Kardaras and Vichos, Mathematical Finance, 2020; footnote 3 on page 16 of arXiv 1707.05096v2). The conjecture is true: in the game of submitted elasticities there is exactly one Nash equilibrium for any betas, with at least two traders and a total exposure that is not zero. The best response to an infinite elasticity is given by equation (2.6) of the paper; without that rule there can be several.
+- *Risk measures that depend on the law only* (Fadina, Liu and Wang, Finance and Stochastics, 2024; Remark 1 on page 13 of arXiv 2110.10792v2). The two weaker forms of law invariance together give the strong form on every measurable space, not only on standard Borel spaces.
+- *The risk of an absolute value* (Huang and Wang, Finance and Stochastics, 2026; Remark A.6 on page 28 of arXiv 2404.03783v3). The folding score is finite for every law-invariant coherent risk measure on bounded losses other than the mean. The proof rests on the known representation of such measures, which is cited and not checked in Lean.
+- *Auctions with two bidders, a part* (Malik and Mishra, Journal of Economic Theory, 2021; Remark 1 on page 26 of arXiv 2009.12114v1). For two bidders the authors' conjecture is right: for any number of objects from two up, there is a preference and an auction with all four properties. Three bidders with more than two objects stay open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.40, 26 December 2026
 
 Edition v53.40 settles eight more questions that other researchers left open in print, and a part of two others. It also gives a fuller answer to one that is already in the collection: the question of Pagano and Röell, until now solved in part, is now solved whole. Lean has checked the statement of each answer.

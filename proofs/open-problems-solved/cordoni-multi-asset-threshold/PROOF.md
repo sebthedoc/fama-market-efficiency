@@ -56,4 +56,6 @@ Every bracket is negative: the first by assumption, the second because $D\ge\fra
 If $Q$ has ones on the diagonal and $q$ elsewhere, $0\lt q\lt1$, its eigenvalues are $1+q(M-1)$ and, if $M\gt1$, $1-q$. So $\lambda_{\max}=1+q(M-1)$.
 
 ## Relation to printed results
+Zhouding Liu, Transaction-Cost Thresholds, Optimal Fees, and Risk Heterogeneity in Transient-Impact Games, 5 November 2026 ([10.5281/zenodo.23974653](https://doi.org/10.5281/zenodo.23974653)), Corollary 9.1, states the formula for several assets earlier and for more general effects. We came to it later and have not checked that proof.
+
 For one asset the supremum is Corollary 2.4 of Deep and Rachev, arXiv 2612.01403v1, for every convex falling kernel. Applied to each eigenvector, with Section 5.3.1 of Cordoni and Lillo, it gives the formula too. The proof above does not use it.
