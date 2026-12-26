@@ -7,20 +7,20 @@
   "agent_hours": 35800
  },
  "since": "2026-12-24T07:40:45+00:00",
- "until": "2026-12-26T02:28:33+00:00",
+ "until": "2026-12-26T02:49:46+00:00",
  "sessions": 727,
- "runs": 9805,
- "tokens": 14567683319,
+ "runs": 9953,
+ "tokens": 14689389795,
  "tokens_by_kind": {
-  "input": 150252,
-  "cache_write": 562180379,
-  "cache_read": 13906900222,
-  "output": 98452466
+  "input": 151634,
+  "cache_write": 565755832,
+  "cache_read": 14024294430,
+  "output": 99187899
  },
  "counted": {
-  "at": "2026-12-26T02:28:33+00:00",
+  "at": "2026-12-26T02:49:51+00:00",
   "lean_lines": 75918,
   "ledger_verified": 4623,
-  "agent_hours": 36909
+  "agent_hours": 37044
  }
 }

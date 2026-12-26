@@ -1,1 +1,1 @@
-Edition v53.16: A conjecture of Tanaka, Skoglund and Ugrinovskii proved and checked by Lean: no cleverer way of watching a moving value needs less information than the best linear one
+Edition v53.17: Six more open problems solved, checked by Lean: two on markets of a few large traders, and one each on the errors of a crowd, talk before a sale, votes handed on, and bans on short sales

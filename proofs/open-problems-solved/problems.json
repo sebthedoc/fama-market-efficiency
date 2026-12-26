@@ -107,5 +107,89 @@
   "edition": "v53.16",
   "part": false,
   "main": "TSU/Main.lean"
+ },
+ {
+  "name": "kyle-symmetry",
+  "title": "Large traders who are alike trade alike",
+  "question": "Can large traders who are alike end up trading differently?",
+  "source": "Kyle",
+  "place": "Review of Economic Studies 56(3), 1989, page 329",
+  "answer": "The conjecture is right: in a linear equilibrium, large traders who are alike must trade alike.",
+  "theorems": [
+   "Kyle.kyle_conjecture",
+   "Kyle.projection",
+   "Kyle.example_informed"
+  ],
+  "edition": "v53.17",
+  "part": false
+ },
+ {
+  "name": "kyle-1989-elastic-noise",
+  "title": "A little reaction to the price is enough for one equilibrium",
+  "question": "Does a market of a few large traders settle if the other orders react a little to the price?",
+  "source": "Kyle",
+  "place": "Review of Economic Studies 56(3), 1989, page 329",
+  "answer": "Yes, there is exactly one symmetric linear equilibrium, however little the other orders react to the price, except with no informed trader and two or more uninformed ones who do not mind risk, where there is none.",
+  "theorems": [
+   "KyleElastic.kyle_elastic_noise",
+   "KyleElastic.no_equilibrium_excluded",
+   "KyleElastic.belief_informed",
+   "KyleElastic.belief_uninformed"
+  ],
+  "edition": "v53.17",
+  "part": false
+ },
+ {
+  "name": "cascade-errors",
+  "title": "The smallest number of errors in a crowd that follows itself",
+  "question": "How many people must be wrong when everybody follows the others?",
+  "source": "Peres, Rácz, Sly and Stuhl",
+  "place": "Annals of Applied Probability 30(6), 2020, page 2811; arXiv 1711.04024, version 2, page 16",
+  "answer": "The conjecture is right, and the constant is found: with the best plan, the number of errors grows like the logarithm of the size of the crowd.",
+  "theorems": [
+   "CascadeErrors.expected_errors"
+  ],
+  "edition": "v53.17",
+  "part": false
+ },
+ {
+  "name": "cheap-talk-profit",
+  "title": "Talk that binds nobody can multiply a seller's profit",
+  "question": "Can mere talk before a sale double what the seller earns?",
+  "source": "Tucker-Foltz and Zeckhauser",
+  "place": "arXiv 2606.01250, version 1, 2026, Section 7.2, page 22",
+  "answer": "Yes, by a factor of 2 and by any other factor: a word from the buyer that binds nobody can multiply what a seller earns.",
+  "theorems": [
+   "CheapTalk.cheap_talk_factor",
+   "CheapTalk.cheap_talk_factor_unbounded"
+  ],
+  "edition": "v53.17",
+  "part": false
+ },
+ {
+  "name": "delegation-games",
+  "title": "Handing on one's vote always has a resting point",
+  "question": "If everybody may hand their vote to somebody else, is there always a state in which nobody wants to change?",
+  "source": "Bloembergen, Grossi and Lackner",
+  "place": "AAAI 2019; arXiv 1802.08020, version 4, pages 8, 13 and 14",
+  "answer": "Yes: every delegation game has a state in which nobody gains by changing whether, or to whom, they hand on their vote.",
+  "theorems": [
+   "Delegation.exists_pure_nash"
+  ],
+  "edition": "v53.17",
+  "part": false
+ },
+ {
+  "name": "short-sale-ban",
+  "title": "Under a ban on short sales a claim can cost more than any fair price",
+  "question": "Can a ban on short sales make a claim worth more than any fair price?",
+  "source": "Pulido",
+  "place": "Annals of Applied Probability 24(1), 2014; arXiv 1012.3102, version 6, Section 5, page 21",
+  "answer": "No: under a ban on short sales a claim can have a highest value that no fair price measure gives.",
+  "theorems": [
+   "ShortBan.pulido_question"
+  ],
+  "edition": "v53.17",
+  "part": false
  }
 ]

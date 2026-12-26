@@ -2,6 +2,26 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.17, 26 December 2026
+
+Edition v53.17 settles six more questions that other researchers left open in print, two of them on markets of a few large traders, and one each on the errors of a crowd, on talk before a sale, on votes that are handed on, and on bans on short sales. Lean has checked the statement of each answer.
+
+- *Large traders who are alike* (Kyle, 1989, page 329). The conjecture is right: in a linear equilibrium, large traders who know equally much and fear risk equally all use the same rule, even if each may have a rule of its own.
+- *When the other orders react to the price* (Kyle, 1989, the same page). There is exactly one symmetric linear equilibrium, however little the other orders react. The one exception is a market with no informed trader and two or more uninformed ones who do not mind risk: there is none.
+- *The errors of a crowd* (Peres, Rácz, Sly and Stuhl, 2020, page 2811). The conjecture is right, and the constant is found: with the best plan of letting some people act on what they know themselves, the number of wrong choices grows like a fixed multiple of the logarithm of the number of people.
+- *Talk before a sale* (Tucker-Foltz and Zeckhauser, 2026, page 22 of arXiv 2606.01250v1). A remark by the buyer that binds nobody can raise what a seller expects to earn by a factor of 2, and by any other factor.
+- *Votes that are handed on* (Bloembergen, Grossi and Lackner, 2019). In every delegation game of their model there is a state in which nobody gains by changing alone.
+- *Bans on short sales* (Pulido, 2014, page 21 of arXiv 1012.3102v6). The answer is no: under a ban a claim can have a highest value that no fair price measure gives. The claim has no upper bound; for bounded claims Pulido's own theorem says yes.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened. For both questions of Kyle, one step is taken from the paper and is not in Lean: that the best amount in each case is also best among all rules.
+- The best plan for a crowd is found only up to terms that are small beside the logarithm, and it needs to know how many people will choose.
+- Two searches for each question found no earlier answer. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.16, 26 December 2026, 02:42:36 UTC
 
 Edition v53.16 proves a conjecture that Tanaka, Skoglund and Ugrinovskii stated in 2017 on the least information that it takes to follow a moving value, and Lean has checked the whole of it.

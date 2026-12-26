@@ -99,7 +99,7 @@ def in_order(d, main):
 
 def lean(p, project):
     d, main = HOME / p['name'], p.get('main', 'Main.lean')
-    ask = ''.join('\n#print axioms %s' % x for x in p['theorems']) + '\n'
+    ask = '\nset_option pp.fullNames true' + ''.join('\n#print axioms %s' % x for x in p['theorems']) + '\n'   # full names also where the file opens a namespace
     out = ''
     with tempfile.TemporaryDirectory() as t:
         t = pathlib.Path(t)
@@ -134,8 +134,10 @@ def lean(p, project):
         bad.append('%s: Lean warns of an unfinished proof' % p['name'])
     for x in p['theorems']:
         name = re.escape("'%s'" % x)
-        found = re.findall(name + r' depends on axioms:\s*\[([^\]]*)\]', answer)
-        none = re.findall(name + r' does not depend on any axioms', answer)
+        # a file may ask the same itself, with short names: only the last answer is the one to our question
+        said = re.findall(name + r'(?: depends on axioms:\s*\[[^\]]*\]| does not depend on any axioms)', answer)[-1:]
+        found = [q.split('[', 1)[1].rstrip(']') for q in said if '[' in q]
+        none = [q for q in said if '[' not in q]
         used = {a.strip() for q in found for a in q.split(',') if a.strip()}
         if not found and not none:
             bad.append('%s: no answer for %s' % (p['name'], x))
