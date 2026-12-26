@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.23, 26 December 2026
+## v53.23, 26 December 2026, 04:19:59 UTC
 
 Edition v53.23 settles six more questions that other researchers left open in print: on opinions that never settle, on a broker's prices, on endless games, on debts among banks, on honest auctions, and on traders who judge well and still lose. Lean has checked the statement of each answer.
 
