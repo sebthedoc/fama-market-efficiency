@@ -81,6 +81,21 @@ def imports(d, f):
     return [g for g in names if (d / g).is_file()]
 
 
+def declared(f):
+    """The full names of the theorems that a file proves, and of the examples that it defines."""
+    spaces, names = [], set()
+    for line in strip_comments(f.read_text(encoding='utf-8')).split('\n'):
+        m = re.match(r'(namespace|section|noncomputable section)\b *(\S*)', line)
+        if m:
+            spaces.append((m[1], m[2]))
+        elif re.match(r'end\b', line) and spaces:
+            spaces.pop()
+        m = re.match(r'\s*(?:@\[[^\]]*\] *)?(?:protected |noncomputable )*(?:theorem|lemma|def|abbrev|instance) +([^\s:({\[]+)', line)
+        if m:
+            names.add('.'.join([n for k, n in spaces if k == 'namespace'] + [m[1]]))
+    return names
+
+
 def in_order(d, main):
     """All Lean files of the folder, each after those that it imports."""
     done = []
@@ -105,10 +120,11 @@ def lean(p, project):
         t = pathlib.Path(t)
         env = dict(os.environ, LEAN_PATH=str(t))
         last = t / 'Ask.lean'
-        if main == 'Main.lean':
-            last.write_text((d / main).read_text(encoding='utf-8') + '\n' + ask, encoding='utf-8')
+        files = in_order(d, main)
+        single = len(files) == 1
+        if single:
+            last.write_text((d / files[0]).read_text(encoding='utf-8') + '\n' + ask, encoding='utf-8')
         else:
-            files = in_order(d, main)
             print('  %s: %d files' % (p['name'], len(files)), flush=True)
             step = {}   # a file can be compiled as soon as those that it imports are done: two at a time within a step
             for f in files:
@@ -124,9 +140,24 @@ def lean(p, project):
                         out += r.stdout + r.stderr
                         if r.returncode:
                             return ['%s: Lean stops with an error in %s\n%s' % (p['name'], f, (r.stdout + r.stderr)[-3000:])]
-            last.write_text(''.join('import %s\n' % f[:-5].replace('/', '.') for f in files) + ask, encoding='utf-8')
-        r = subprocess.run(['lake', 'env', 'lean', str(last)], cwd=project, env=env, capture_output=True, text=True)
-    answer = r.stdout + r.stderr
+            # each theorem is asked where it is proved; files that do not import each other may use the same names, so each gets a question of its own
+            answer, asked = '', set()
+            for f in files:
+                here = [x for x in p['theorems'] if x in declared(d / f)]
+                if not here:
+                    continue
+                asked.update(here)
+                last.write_text('import %s\n\nset_option pp.fullNames true' % f[:-5].replace('/', '.') + ''.join('\n#print axioms %s' % x for x in here) + '\n', encoding='utf-8')
+                r = subprocess.run(['lake', 'env', 'lean', str(last)], cwd=project, env=env, capture_output=True, text=True)
+                answer += r.stdout + r.stderr
+                if r.returncode:
+                    return ['%s: Lean stops with an error at the theorems of %s\n%s' % (p['name'], f, (r.stdout + r.stderr)[-3000:])]
+            missing = [x for x in p['theorems'] if x not in asked]
+            if missing:
+                return ['%s: no file proves %s' % (p['name'], ', '.join(missing))]
+        if single:
+            r = subprocess.run(['lake', 'env', 'lean', str(last)], cwd=project, env=env, capture_output=True, text=True)
+            answer = r.stdout + r.stderr
     out, bad = out + answer, []
     if r.returncode:
         return ['%s: Lean stops with an error\n%s' % (p['name'], answer[-3000:])]
@@ -134,8 +165,9 @@ def lean(p, project):
         bad.append('%s: Lean warns of an unfinished proof' % p['name'])
     for x in p['theorems']:
         name = re.escape("'%s'" % x)
-        # a file may ask the same itself, with short names: only the last answer is the one to our question
-        said = re.findall(name + r'(?: depends on axioms:\s*\[[^\]]*\]| does not depend on any axioms)', answer)[-1:]
+        # a file may ask the same itself, with short names: then only the last answer is the one to our question
+        said = re.findall(name + r'(?: depends on axioms:\s*\[[^\]]*\]| does not depend on any axioms)', answer)
+        said = said[-1:] if single else said
         found = [q.split('[', 1)[1].rstrip(']') for q in said if '[' in q]
         none = [q for q in said if '[' not in q]
         used = {a.strip() for q in found for a in q.split(',') if a.strip()}

@@ -27,3 +27,25 @@ All terms added to the profit are at least 0, and all shares lie between 0 and 1
 
 ## The bound is reached under the weakest meaning
 Buyer type 1: good 1, for 14/3 from seller type 1 and for 6 from type 2. Buyer type 2: good 1 for 4 from seller type 1, and one third of good 2 for 4/3 from type 2. All the conditions above hold, and the profit is 11/6. A seller who could also misstate the type after hearing the buyer would not keep to this table, so under a stronger meaning the best may be lower.
+
+# Second example: both sides protected (`BothSides.lean`)
+Buyer values (3, 7) and (7, 4), seller costs (2, 5) and (1, 6), all types equally likely.
+
+## With commitment: 33/8
+| Buyer names | Seller type (2, 5) | Seller type (1, 6) |
+|---|---|---|
+| type (3, 7) | (1/2, 1) for 17/2 | (1, 1) for 10 |
+| type (7, 4) | (1, 0) for 7 | (1, 0) for 7 |
+
+Every honest buyer ends with exactly 0. The first type, naming the second, gets 3 - 7 < 0. The second type, naming the first, gets (7/2 + 4 - 17/2)/2 + (11 - 10)/2 = 0. The seller's surplus is 5/2, 3, 5 and 6 in the four cases, never a loss, and 33/8 on average.
+
+## Every credible protocol in which the buyer never loses: at most 65/16
+With r_ik as above, let A' be what the second buyer type loses on average by the plan of the first, and C' what the first seller type loses on average by the plan of the second. Both are at least 0, and
+
+profit + (15/32) r_11 + (7/32) r_12 + (9/32) r_21 + (1/32) r_22 + (3/16) A' + (1/4) C'
+= (33/32) x_11(2) + (9/32) x_12(2) + (15/8) x_21(1) + (7/8) x_22(1) - (3/8) x_21(2) - (3/8) x_22(2).
+
+All shares lie between 0 and 1, so the profit is at most 33/32 + 9/32 + 15/8 + 7/8 = 65/16. The seller's own protection is not used. ∎
+
+## The bound is reached
+The menu (3/4, 1) for 37/4 or (1, 0) for 7, the same for both seller types, meets every condition, with no loss on either side, and gives 65/16. The seller has nothing to misstate, so the bound is reached under every meaning of credibility.

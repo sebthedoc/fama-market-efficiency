@@ -1,1 +1,1 @@
-Edition v53.23: Six more open problems solved, checked by Lean: opinions that never settle, a broker who destroys the gains from trade, an endless game without a best plan, debts among banks, honest auctions, and traders who judge well and lose
+Edition v53.24: Six more open problems solved, checked by Lean: the price of information without continuity, borrowing among banks, news that helps everybody, ordered equilibria, arbitrage in option prices, and tests for those who must guess

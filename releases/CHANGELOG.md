@@ -2,6 +2,27 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.24, 26 December 2026
+
+Edition v53.24 settles six more questions that other researchers left open in print: on the price of information, on borrowing among banks, on news that helps everybody, on games with ordered equilibria, on option prices, and on tests of facts. Lean has checked the statement of each answer.
+
+- *The price of information* (Pomatto, Strack and Tamuz, 2023, online appendix, Section A). Three rules about the price of information already fix its form. The fourth, continuity, can be left out for all studies of their main theorem. For bounded studies the matter was settled before, by Bordoli and Iijima.
+- *Borrowing among banks* (Bichuch and Feinstein, 2022, page 16 of arXiv 2005.05364v3). The conjecture is right for banks that could cover their needs by selling everything. If banks may fail, it holds only if what they leave unpaid counts as borrowed. A rate of zero is not in Lean.
+- *News that helps everybody* (Sato and Shimizu, 2026, page 14 of arXiv 2503.05015v4). One source of information can be better for everybody in every situation while the condition of the authors fails. So the condition is sufficient but not necessary. We give no condition that is both.
+- *Ordered equilibria* (Neary, 2026, page 8 of arXiv 2611.24614v1). With two actions per player, two ordered equilibria always have a common starting point. With three players and three actions each this can fail.
+- *Option prices* (Gerhold and Gülüm, 2020, Conjecture 5.4, second sentence). Prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than the authors expected.
+- *Tests of facts* (Soloviev and Halpern, 2022, Section 6). Also for people who must guess, no question needs more tests than whether an odd number of facts hold. The wording of the adapted theorem is ours.
+
+Problem 20, on sellers whom nobody can hold to their own rules, has a second example, also checked by Lean: such a seller can earn less when neither side may end with a loss (at most 65/16 instead of 33/8). It still counts as solved in part, since the case in which only the seller is protected is not answered.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.23, 26 December 2026, 04:19:59 UTC
 
 Edition v53.23 settles six more questions that other researchers left open in print: on opinions that never settle, on a broker's prices, on endless games, on debts among banks, on honest auctions, and on traders who judge well and still lose. Lean has checked the statement of each answer.

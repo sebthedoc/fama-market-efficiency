@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 51 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 57 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -52,8 +52,14 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [49. Do banks need long lists of priorities to reach a stable way of paying each other?](#problem-49-two-classes-of-debts-are-enough-for-a-stable-way-of-paying) | Hoefer and Wilhelmi, 2022 | Yes: there is always a stable outcome in which every bank uses only two classes of debts, first and second. | whole | [Main.lean](proofs/open-problems-solved/hoefer-wilhelmi-single-threshold/Main.lean) |
 | [50. How fast can an honest auction become efficient as it grows, if each value depends on what others know?](#problem-50-honest-auctions-can-become-efficient-faster-as-they-grow) | Kojima and Yamashita, 2017 | Yes: there is an honest auction whose waste per trader shrinks like the cube root of the size of the market, up to a logarithm, and not only like the sixth root. | whole | [Main.lean](proofs/open-problems-solved/kojima-yamashita-interdependent-da-rate/Main.lean) |
 | [51. Can a trader fade away although both know the odds and share risk almost perfectly?](#problem-51-a-trader-can-fade-away-although-risk-is-shared-ever-better) | Beker and Chattopadhyay, 2010 | Yes, as the authors believed: a trader can lose nearly everything in the long run, although both believe the truth and trade comes ever closer to perfect sharing of risk. | whole | [Main.lean](proofs/open-problems-solved/beker-chattopadhyay-v0/Main.lean) |
+| [52. Must one assume that nearly equal studies cost nearly the same?](#problem-52-three-rules-are-enough-to-fix-the-price-of-information) | Pomatto, Strack and Tamuz, 2023 | No, it is not needed: three plain rules about the price of information already fix its form. | whole | [lean/PstContinuityAxiom.lean](proofs/open-problems-solved/continuity-axiom/lean/PstContinuityAxiom.lean) |
+| [53. When does it matter for a fire sale whether sellers share one average price?](#problem-53-when-the-way-of-pricing-changes-how-much-is-sold-in-a-fire-sale) | Bichuch and Feinstein, 2022 | Yes for banks that can cover their needs by selling everything; if banks may fail, it depends on what one calls borrowing. | whole | [Main.lean](proofs/open-problems-solved/bichuch-feinstein-repo-distinction/Main.lean) |
+| [54. When is a source of information better for everyone who learns from what others did?](#problem-54-a-better-source-for-everybody-without-the-known-condition) | Sato and Shimizu, 2026 | No: one source of information can be better for everybody in every situation while the condition of the authors fails. | whole | [Main.lean](proofs/open-problems-solved/sato-shimizu-social-value-converse/Main.lean) |
+| [55. Do two ordered equilibria always have a common starting point?](#problem-55-low-and-high-equilibrium-without-a-common-starting-point) | Neary, 2026 | No: with three actions per player there need not be a common starting point for two ordered equilibria. | whole | [Main.lean](proofs/open-problems-solved/neary-equilibrium-intervals/Main.lean) |
+| [56. How bad is it when option quotes fail only the last condition?](#problem-56-when-option-quotes-fail-only-the-last-condition) | Gerhold and Gülüm, 2020 | No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. | whole | [Main.lean](proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean) |
+| [57. Which questions need the most noisy tests if one has to answer?](#problem-57-which-questions-need-the-most-tests-when-one-has-to-answer) | Soloviev and Halpern, 2022 | Yes: with their definition of test complexity unchanged, no question needs more tests than whether an odd number of facts hold. Others can need as many. | whole | [Main.lean](proofs/open-problems-solved/xor-hardest-forced-guess/Main.lean) |
 | [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
-| [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
+| [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
 | [35. How much is lost when several advisers cannot work together?](#problem-35-advisers-who-cannot-work-together-lose-more-than-a-square) | Jia, Wang and Xu, 2026 | In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open. | part | [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean) |
 | [36. How far can what people know drive their opinions apart, if their number is odd?](#problem-36-how-far-apart-opinions-can-be-among-an-odd-number-of-people) | Arieli and Babichenko, 2022 | Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. The rest stays open. | part | [Main.lean](proofs/open-problems-solved/polarization-odd/Main.lean) |
@@ -1548,6 +1554,193 @@ $V_0$ is the set of courses of events on which what markets fail to insure dies 
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/beker-chattopadhyay-v0/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 52: Three rules are enough to fix the price of information
+
+*Who asked.* Luciano Pomatto, Philipp Strack and Omer Tamuz, The Cost of Information: The Case of Constant Marginal Costs, *American Economic Review* 113(5), 2023, online appendix, Section A (also in [arXiv 1812.04211](https://arxiv.org/abs/1812.04211)), on the continuity axiom:
+
+"As we show in Theorem 5 it is not required when there are only two states, and we conjecture that it is not required in general."
+
+Section H, which is about bounded experiments and costs that never fall when an experiment tells more, says: "Nevertheless, we conjecture that the continuity axiom is generally redundant."
+
+*The answer.* The conjecture of Section A is right: the axiom can be left out for all experiments of the paper's main theorem, for any finite number of states. It is enough that equally informative experiments cost the same. The conjecture of Section H was settled earlier by Bordoli and Iijima ([arXiv 2509.00229](https://arxiv.org/abs/2509.00229), Appendix B.3.3), and we do not claim it.
+
+*What it means for prices and markets.* What does it cost to find out more about a firm? Models of attention and of research need a formula, and the choice shapes what they predict. The authors start from rules that a price of information should obey if it is bought like any other good at a constant price. A second independent study costs as much as the first. A lottery ticket for a study that wins half the time costs half as much as the study. From these rules and a technical one, that nearly equal studies cost nearly the same, they derive a formula: the price is a weighted sum of how well the study tells each pair of states apart. The theorem says that the technical rule is not needed. So whoever rejects the formula has to reject one of the plain rules.
+
+*An example with invented figures.* A firm is sound or not. A study says which, and is wrong once in four times. How well it tells the two states apart is measured by $\frac{1}{2}\ln 3\approx 0.549$ in either direction. If the weights are $2$ and $3$, the study costs $5\cdot 0.549\approx 2.75$. Two such studies cost $5.49$, and half a chance of one costs $1.37$. The theorem says that every price that obeys the three rules has this form, with some weights.
+
+*The exact theorem.* There are finitely many states. An experiment gives a distribution $\mu_i$ of signals for each state $i$; no signal excludes a state, and the logarithms of the likelihood ratios have finite moments of all orders. A cost gives each experiment a number, zero or more. Suppose that:
+
+- experiments that are equivalent in the sense of Blackwell cost the same (Axiom 1);
+- two independent experiments together cost the sum of their costs (Axiom 2);
+- an experiment that is made with probability $\alpha$ only, and otherwise tells nothing, costs $\alpha$ times as much (Axiom 3).
+
+This holds if and only if there are weights $\beta_{ij}\ge 0$ such that the cost is
+
+$$
+\sum_{i\ne j}\beta_{ij}\int\log\frac{d\mu_i}{d\mu_j}d\mu_i.
+$$
+
+*What it does not say.* If only bounded experiments have a price, our theorem does not apply; there one also assumes that telling more never costs less.
+
+*Lean.* The file is [lean/PstContinuityAxiom.lean](proofs/open-problems-solved/continuity-axiom/lean/PstContinuityAxiom.lean), and the theorem to read is `PST.continuity_axiom_redundant`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/continuity-axiom/lean/PstContinuityAxiom.lean`. In Lean two experiments count as equivalent if the logarithms of their likelihood ratios have the same distribution in state $0$. That this is equivalence in the sense of Blackwell is Lemma 1 of the authors' Appendix B in one direction and a standard fact in the other; both steps are on paper. The figures of the example were computed apart from Lean.
+
+*Known before.* The rules, the formula and the theorem with continuity are the work of the authors, who also need no continuity for two states and bounded experiments. The case of bounded experiments with any finite number of states is due to Bordoli and Iijima.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at all versions on arXiv, at the paper of Bordoli and Iijima, at the works of 2025 and 2026 that are listed as citing the article, at Zenodo, and at the web by title, authors and topic. We found no earlier solution for the experiments of the main theorem. Not opened: Torgersen's book of 1991 and a book of Ruzsa and Székely of 1988, which treat related questions. About 50 works that cite the article were seen by title only. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/continuity-axiom/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 53: When the way of pricing changes how much is sold in a fire sale
+
+*Who asked.* Maxim Bichuch and Zachary Feinstein, A Repo Model of Fire Sales with VWAP and LOB Pricing Mechanisms, [arXiv 2005.05364](https://arxiv.org/abs/2005.05364), version 3, page 16, Section 4.1.3 (published in *European Journal of Operational Research* 296, 2022):
+
+"We conjecture that the distinction between the two setting occurs only if some bank is both liquidating and borrowing."
+
+In both settings banks need cash and can sell an asset or borrow against it at the repo rate $r$. Under VWAP all sellers get the same average price. Under LOB all sell into the order book at the same time, so whoever sells less gets a better average. "Distinction" means that the total amount sold differs.
+
+*The answer.* Let $r\gt 0$.
+
+- If every bank could cover its need by selling all it has, even when all others do so too, the conjecture is right.
+- If banks may fail, it is right if what a failing bank leaves unpaid counts as borrowed, as in the paper's own formula in Section 4.1.
+- It is false if only loans to banks that do not fail count as borrowed.
+
+*What it means for prices and markets.* Models of fire sales have to say at which price each seller gets rid of the asset. The simple choice is one average price for all. The other is closer to a real order book. Does the choice matter for how much is sold and how far the price falls? The theorem says that among sound banks it does not matter, unless some bank does both, selling a part and borrowing on the rest. If banks can fail, there is a further case: under a common average price a large failing bank can pull down a small one that would have got out in time in a real order book.
+
+*An example with invented figures.* A small bank holds $1$ unit of the asset and needs $0.89676$ in cash. A large bank holds $100$ units and needs $101$, more than it can ever raise, so it sells everything. The book pays $1-x/250$ for unit $x$, and loans cost $1$ percent. With one average price both banks sell all, $101$ units at $0.798$, and the small bank fails too. In the order book the small bank sells $0.9$ units, gets exactly $0.89676$ for them and is done, and the total is $100.9$. Nobody has taken a loan.
+
+*The exact theorem.* Bank $i$ holds $a_i\gt 0$ units and needs $h_i\gt 0$ in cash. The book pays $f(x)$ for unit $x$, with $f(0)=1$ and $f$ positive, continuous and strictly decreasing, and the repo price depends only on the total sold. Banks act as in the paper's problem (2.2), and a bank that cannot cover its need sells all. Take any solution of the VWAP setting and any of the LOB setting, with $r\gt 0$. If in neither of them a bank both sells and leaves a part of its need open, the two totals are equal. If every bank could cover its need even when all sell all, a bank that leaves a part open has taken a loan, and this is the conjecture. The example above satisfies the assumptions of the paper and shows that the conjecture fails when only loans to banks that do not fail count.
+
+*What it does not say.* The paper also allows $r=0$. On paper the conjecture holds there for sound banks if each setting has only one solution, and can fail if there are several.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/bichuch-feinstein-repo-distinction/Main.lean), and the theorems to read are `conjecture_solvent`, `conjecture` and `default_example`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/bichuch-feinstein-repo-distinction/Main.lean`. The case $r=0$ is not in Lean.
+
+*Known before.* The model and both ways of pricing are the work of the authors, who also note that the totals are always equal if nobody may borrow.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at all versions on arXiv, at extracts of the published article, at works that cite it (by title, seven opened), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The full text of the journal, a paper of Feinstein and Hałaj (2023) and some other works that cite the article were not opened.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bichuch-feinstein-repo-distinction/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 54: A better source for everybody, without the known condition
+
+*Who asked.* Hiroto Sato and Konan Shimizu, Value of Information in Social Learning, [arXiv 2503.05015](https://arxiv.org/abs/2503.05015), version 4 of 30 July 2026, page 14 (also in *Journal of Economic Theory* 237, 2026):
+
+"As a remark, we do not know whether the converse of Theorem 2 holds, or how close this sufficient condition is to being necessary in general."
+
+Theorem 2 gives a sufficient condition for one source to be better than another for everybody: between the two there must lie a source that either tells the whole truth or tells nothing. "Between" is meant in the order of Blackwell, in which a source is better if the other can be made from it by adding noise.
+
+*The answer.* The converse is false. The second half of the sentence, how close the condition comes to being necessary, is not answered.
+
+*What it means for prices and markets.* Investors, lenders and buyers often act one after another. Each has a source of their own and sees what those before did, but not what they knew. A source that is better for one person alone can then be worse for those who come later, because actions pass on less than the signals behind them. So it is of interest when a better source of data makes everybody better off, whatever they have to decide. The authors show that a source does this if it tells the plain truth often enough. Our example shows that it can do so when it tells the plain truth less often than their condition asks.
+
+*An example with invented figures.* A firm is sound or not, with even odds. People guess one after another, and see the guesses before theirs.
+
+- Source A tells the plain truth in $40$ percent of cases. In the others it gives a hint that is right nine times in ten.
+- Source B only gives hints, which are right three times in four.
+
+The condition asks source A to tell the plain truth in at least $50$ percent of cases, so it fails. Still, with source A the first three people are right in $94$, $96.4$ and $97.84$ percent of cases, and with source B in $75$, $75$ and at most $84.4$ percent. The theorem says that source A is at least as good for everyone in the line, whatever there is to decide and whatever the odds at the start.
+
+*The exact theorem.* There are two states $H$ and $L$, with any prior chance of $H$ strictly between $0$ and $1$. Source A has the four signals $s_0,s_l,s_h,s_1$, with chances $0,\frac{3}{50},\frac{27}{50},\frac{2}{5}$ in state $H$ and $\frac{2}{5},\frac{27}{50},\frac{3}{50},0$ in state $L$. Source B has two signals, each right with chance $\frac{3}{4}$. Agents $1,2,\ldots$ act in turn, each after seeing the earlier actions and a signal of their own. Then:
+
+- for every finite set of actions, every common payoff $u(a,\omega)$, every agent and every pair of equilibria, the expected payoff with source A is at least that with source B;
+- no source that has only the posteriors $0$, the prior and $1$ lies between the two in the order of Blackwell;
+- an equilibrium exists for each source and each such problem, so the first statement is not empty.
+
+*What it does not say.* It gives no condition that is both sufficient and necessary.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/sato-shimizu-social-value-converse/Main.lean), and the theorems to read are `SatoShimizuFull.sato_shimizu_converse_false` and `SatoShimizuFull.exists_equilibrium`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/sato-shimizu-social-value-converse/Main.lean`. The figures of the example were computed apart from Lean, in exact fractions.
+
+*Known before.* The order, the sufficient condition, and a case in which the converse does hold (Corollary 2) are the work of the authors. Their Example 2 gives a necessary condition for sources of this kind. With even odds and source B as above, it asks the better source to tell the plain truth in at least about $13.4$ percent of cases.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (version 4 is the newest), at the records of citing works, at Zenodo, at older work on the social value of information and on repeated experiments, and at the web by title, authors and topic. We found no earlier solution. Not opened: the print in the journal, Semantic Scholar, OpenAlex and Google Scholar.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/sato-shimizu-social-value-converse/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 55: Low and high equilibrium without a common starting point
+
+*Who asked.* Philip R. Neary, On the equilibrium lattice of supermodular games, [arXiv 2611.24614](https://arxiv.org/abs/2611.24614), version 1 of 18 November 2026, page 8, footnote 4, on Theorem 2:
+
+"The proof explicitly relies on the fact each player has only two actions. Whether the result extends to supermodular games with larger, totally ordered action sets is an open question."
+
+Theorem 2 takes any two equilibria, one below the other. It says that there is a starting point from which downward adjustment alone ends at the lower one, and upward adjustment alone at the higher one.
+
+*The answer.* It does not extend. A game with three players and three actions each has no such starting point for its lowest and its highest equilibrium.
+
+*What it means for prices and markets.* In a bank run, in lending in a slump, or in the choice of a trading platform, each does more if the others do more. Such situations can settle low or high. With two actions, to stay or to leave, the theorem of the author says that a low and a high outcome always share a tipping state: from there, fear alone leads to the one and confidence alone to the other. With a middle action this can fail. The middle can hold the players fast, so that every state is cut off from one of the two extremes.
+
+*An example with invented figures.* This is the game of the theorem in words. Three banks choose to lend nothing, some or much. A bank wants to lend nothing if both others lend nothing, much if both others lend much, and some in every other case. There are three equilibria: all nothing, all some, all much. Let the first lend nothing, the second some and the third much. If banks may only cut, the third goes down to some, and that is the end. If they may only expand, the first goes up to some, and that is the end. Neither extreme is reached. The same holds in some way for each of the $27$ states: if at most one bank lends much, expansion never leads to all much, and if at least two banks lend something, cuts never lead to all nothing. One of the two is always the case.
+
+*The exact theorem.* The actions are $0,1,2$. Let $B(a,b)$ be $0$ if $a=b=0$, $2$ if $a=b=2$, and $1$ otherwise. Player $i$ gets
+
+$$
+u_i(x)=2x_iB(x_j,x_k)-x_i^2+4x_jx_k ,
+$$
+
+where $j$ and $k$ are the other two. The game is supermodular, each best response is unique and does not fall when others go up, and $(0,0,0)$ and $(2,2,2)$ are equilibria. There is no state from which a downward path leads to $(0,0,0)$ and an upward path to $(2,2,2)$. This holds for each way to read "adjustment": one player at a time jumps to the best response, one at a time takes any better action in the given direction, or all move at once. A weaker conclusion that the paper draws, that the least and the greatest equilibrium within reach of some state are the two given ones, fails as well.
+
+*What it does not say.* It does not say for which games with more actions the result does hold, nor that three players are needed. For two players we only have a search by computer with up to four actions, which found no such game.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/neary-equilibrium-intervals/Main.lean), and the theorem to read is `NearyCounterexample.neary_2026_footnote4_counterexample`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/neary-equilibrium-intervals/Main.lean`. The file needs no part of Mathlib.
+
+*Known before.* The setting and the theorem for two actions are the work of the author. That monotone adjustment in such games comes to rest is classical.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (there is one version), at the page of the author, at the one work that Semantic Scholar lists as citing the paper, at related work on such games, and at the web by title, author and topic. We found no earlier solution. An article of Kukushkin, Takahashi and Yamamori (*International Journal of Game Theory* 33, 2005, pages 229 to 238) could not be opened. Its abstract is about paths of improvement that lead to an equilibrium. Older books and articles behind a paywall were not opened either, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/neary-equilibrium-intervals/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 56: When option quotes fail only the last condition
+
+*Who asked.* Stefan Gerhold and I. Cetin Gülüm, Consistency of option prices under bid-ask spreads, *Mathematical Finance* 30(2), 2020, pages 377 to 402. The words are those of [arXiv 1608.05585](https://arxiv.org/abs/1608.05585), version 2, page 19, the second sentence of Conjecture 5.4:
+
+"There is weak arbitrage whenever (5.4), (5.5), and (5.6) hold but (5.7) fails."
+
+Minhyeok Lee ([arXiv 2607.27649](https://arxiv.org/abs/2607.27649), version 1 of 30 July 2026, page 18) showed that another part of the conjecture fails and wrote that "the distinct weak-arbitrage clause of Conjecture 5.4 remains open."
+
+*The answer.* The clause is false. Such prices can allow an arbitrage that works in every model at once. That is more than weak arbitrage, which by the definition of the paper (2.10) means that every model has an arbitrage but no portfolio works in all of them.
+
+*What it means for prices and markets.* Quoted option prices can be checked against each other. The authors sort them into three cases. Some model without arbitrage explains the quotes. Or each model allows an arbitrage, but the portfolio depends on the model one believes in. Or a single portfolio makes money whatever happens. The four conditions compare options of one date with the stock and with options of later dates, when the stock has a bid-ask spread. The conjecture says that quotes which fail only the last condition belong to the middle case. The example shows that they can belong to the third. So a desk that finds only the last condition broken cannot conclude that the gain hangs on a model.
+
+*An example with invented figures.* This is the example of the proof, with a spread of at most $1$ euro and no interest. The stock costs $6$. Calls for the first date with strikes $3$ and $15$ cost $5$ and $2$, and a call for the second date with strike $5$ costs $2$. The first three conditions hold and the last fails, because of the call with strike $15$. Now buy two thirds of a share, sell the early call with strike $3$, and buy a third of the late call. This costs $4-5+\frac{2}{3}=-\frac{1}{3}$, so one third of a euro comes in at once. If the stock is below $3$ at the first date, the early call is worth nothing, and one sells the two thirds of a share. Otherwise one sells a whole share, pays the holder of the early call, and is short a third of a share, which the late call covers. At the end nothing is ever owed, whatever the path of the price.
+
+*The exact theorem.* Prices are given for calls at several dates, with a stock bid and ask and a bank account. Models are all processes with a reference price, a bid and an ask that are at most $\varepsilon$ apart, and trading is self-financing. For every $\varepsilon\gt 0$ there are prices with all strikes above $\varepsilon$ that satisfy (5.4), (5.5) and (5.6), fail (5.7), and allow an arbitrage in all models at once. So they do not allow weak arbitrage.
+
+*What it does not say.* If one also asks that no arbitrage works in all models at once, weak arbitrage does follow. This is on paper, from the authors' own proof of Theorem 5.3 (iv), and not in Lean. The case $\varepsilon=0$ and a full set of conditions for several dates are not treated.
+
+*A remark on a sign.* Formula (5.2) of the paper prints $+2\varepsilon$ where the contract (5.1) gives $-2\varepsilon$; Lee found this. Our answer uses the contract. With the sign as printed the clause fails too, by a second example in the Lean file, whose prices are explained by a constant stock price.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean), and the theorem to read is `weak_clause_false`, with the prices in `panelA` and, for the sign as printed, `panelB`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean`.
+
+*Known before.* The definitions, the conditions and the conjecture are the work of Gerhold and Gülüm. Lee showed that the four conditions do not suffice for a model without arbitrage. The trading strategy of our example is his; we add a second early call, so that the last condition fails while the others hold.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv, at the thesis of Gülüm (2016), at fourteen works that cite the article (by title, five opened), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the print in the journal and the thesis of Bauer (Vienna, 2024). OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 57: Which questions need the most tests when one has to answer
+
+*Who asked.* Matvey Soloviev and Joseph Y. Halpern, Information Acquisition Under Resource Limitations in a Noisy Environment, *Journal of the ACM* 69(3), article 20, 2022. The words are those of the authors' copy of July 2022, Section 6, last paragraph; [arXiv 2005.10383](https://arxiv.org/abs/2005.10383), version 1, page 14, has the same:
+
+"The definition of test complexity makes sense in the alternative setting as well, though the values it takes change; we conjecture that the theorem about XOR being hardest can be adapted with few changes."
+
+XOR of $n$ facts is true if an odd number of them hold. In the alternative setting the agent may no longer stay silent and has to guess.
+
+*The answer.* It can be adapted. The paper gives no formula for the adapted theorem, so the wording is ours: we take away the option to stay silent and leave the definition of test complexity and the theorem as they stand. We say nothing about whether the changes are few.
+
+*What it means for prices and markets.* This goes with the other question of these authors on this page, about people who may stay silent. A trader who holds a position, or a judge who has to rule, cannot stay silent. How many checks of the facts does it take before the answer is worth more than nothing on average? The theorem says that the worst case is the same as before: a question in which every single fact can turn the answer around. One thing does change. For those who may stay silent this is the only worst case. For those who must answer, others can be as bad.
+
+*An example with invented figures.* There are two facts, each true with chance one half, and a check is always right. A right answer gains $2$ and a wrong one costs $7$. For the question whether exactly one of the two holds, the best plan yields $-2.50$ on average with no check, the same with one check, and $2$ with two. For the question whether both hold, it yields $-0.25$ with no check, the same with one check, and $2$ with two. Both questions need two checks.
+
+*The exact theorem.* All $2^n$ cases of $n$ facts are equally likely. A test of fact $i$ is right with probability $1/2+\alpha_i$, where $0\le\alpha_i\le 1/2$, independently of other tests. A strategy with $k$ tests picks each test by the outcomes so far and then says true or false. A right answer pays $g\gt 0$, a wrong one $b\lt 0$. The test complexity of a formula is the least $k$ for which some strategy has a positive expected payoff, and infinite if there is none. No formula has a greater test complexity than the XOR of all $n$ facts, and the negation of XOR has the same.
+
+*What it does not say.* The cases must be equally likely. If the test of one fact is a mere coin toss and $g+b\le 0$, the test complexity of XOR is infinite, and the statement has no content.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/xor-hardest-forced-guess/Main.lean), and the theorem to read is `xor_hardest`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/xor-hardest-forced-guess/Main.lean`. That the number is finite when all $\alpha_i\gt 0$ is on paper only. The figures of the example were computed apart from Lean, in exact fractions.
+
+*Known before.* The model, and the theorem for agents who may stay silent, are the work of the authors. The way in which our proof handles the noise is a standard tool in the study of Boolean functions. Evans and Pippenger (1998) and others give lower bounds for the number of noisy tests that XOR needs; as far as their abstracts show, they do not compare it with every other formula.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv, at the copy on Halpern's page, at works that cite the article, at Zenodo, at work on noisy decision trees, and at the web by title, authors and topic. We found no earlier solution. Not opened: the page of the journal, Soloviev's thesis of 2021 (Cornell), and the full text of the older articles. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/xor-hardest-forced-guess/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 90: Hiding orders from those who follow them
 
 *Who asked.* Liyan Yang and Haoxiang Zhu, Back-Running: Seeking and Hiding Fundamental Information in Order Flows, [Review of Financial Studies 33(4)](https://doi.org/10.1093/rfs/hhz070), 2020, pages 1484 to 1533. On pages 1506 and 1507:
@@ -1594,9 +1787,9 @@ Here a part of the question is answered. Each entry says which part, and what st
 
 "If we drop the requirement that seller's allocation satisfies ex post IR, then this transformation shows that any commitment mechanism can be made credible. However, we do not know if the combination of credibility and ex post IR constraints can reduce the seller's optimal utility relative to their commitment profit. Computational experiments failed to find any such examples."
 
-Rules are credible if the seller never gains by breaking them in a way that the buyer cannot notice. The second condition, ex post IR, says that somebody never ends with a loss. The footnote does not say plainly who. The words "seller's allocation" point to the seller, or to both sides. Our theorem is about the reading in which the buyer is protected: the buyer may walk away with no goods and no payment.
+Rules are credible if the seller never gains by breaking them in a way that the buyer cannot notice. The second condition, ex post IR, says that somebody never ends with a loss. The footnote does not say plainly who. The words "seller's allocation" point to the seller, or to both sides. We answer the question for two readings: both sides are protected, or the buyer alone. Protected means free to walk away with no goods and no payment.
 
-*The answer.* If the buyer is protected, the two together can lower the profit. In an example with two goods, a seller who is bound to the rules earns $2$ on average, and one who is not earns at most $11/6$, whatever rules they announce.
+*The answer.* In both readings the two together can lower the profit. In one example with two goods, a seller who is bound to the rules earns $33/8$ on average, and one who is not earns at most $65/16$, whether both sides are protected or the buyer alone. In another, for the buyer alone, the figures are $2$ and $11/6$.
 
 *What it means for prices and markets.* A seller often knows something about their own costs that the buyer does not. If the rules of the sale bind the seller, they can contain a deal that is bad for the seller too, because it keeps buyers from claiming what is not so. A seller who is not bound will avoid that deal: they act as if their costs were others and hand over the good that is cheaper for them. The buyer sees nothing wrong. A higher price in just that case would repair it, but then the buyer would end with a loss and walk away. So the seller cannot earn the full amount. This is one reason why a seller may gain from an auction house or a platform that holds them to their own rules.
 
@@ -1616,19 +1809,19 @@ Then the seller earns at most $11/6$ on average. A protocol with the first two p
 
 The third property is the least that credible rules must have, since a buyer who does not see the costs can never notice such a change of plan. Every fuller meaning asks for more, so the bound holds for it as well.
 
-*The other readings.* If both sides are protected, the example above shows no difference: the best profit is $7/4$ with and without credible rules. Another example does. Let the two kinds of buyer have the values $(3,7)$ and $(7,4)$ and the two kinds of seller the costs $(2,5)$ and $(1,6)$. With both sides protected, a seller who is bound earns $33/8$ on average, and one who is not at most $65/16$. These figures come from linear programs that were computed twice, by two separate programs. They are not in Lean. If only the seller is protected, neither example shows a difference under the least meaning of credible, and under fuller ones the question is open.
+*The example for both sides.* Let the two kinds of buyer have the values $(3,7)$ and $(7,4)$ and the two kinds of seller the costs $(2,5)$ and $(1,6)$, all equally likely. A seller who is bound can earn $33/8$ on average with rules under which neither side ever ends with a loss. If the rules must also be credible in the sense above, the seller earns at most $65/16$, whether or not the seller is protected too. This is reached by a fixed menu: three quarters of the first good and all of the second for $37/4$, or the first good alone for $7$. Under such a menu the seller has nothing to misstate, so $65/16$ is the best under every meaning of credible. In the first example, protecting both sides leaves no difference: the best is then $7/4$ with and without credible rules, by a linear program that is not in Lean.
 
-*A correction.* In version 53.18 this entry called the question answered as a whole. That was too much, and it now stands among the parts. The theorem and the Lean file are the same.
+*A correction.* In version 53.18 this entry called the question answered as a whole, from the first example alone. That was too much, and it now stands among the parts. The example for both sides was added later.
 
-*What it does not say.* Under the least meaning just named, $11/6$ is reached. Under a fuller one the best may be lower, and we have not found it. How large the loss can be in other markets is not answered.
+*What it does not say.* If only the seller is protected, the question is not answered here. In the first example $11/6$ is reached under the least meaning of credible. Under a fuller one the best may be lower, and we have not found it. How large the loss can be in other markets is not answered.
 
-*Lean.* The file is [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean), and the theorem to read is `CredibleIR.credibility_costs`. The parts are `CredibleIR.credible_le` (at most $11/6$), `CredibleIR.commitment_two` (the protocol that earns $2$) and `CredibleIR.bound_reached`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/credible-expost-ir-gap/Main.lean`. Lean has protocols with finitely many outcomes. The bound uses averages only, so it holds beyond them; that is on paper.
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean), and the theorem to read is `CredibleIR.credibility_costs`. The parts are `CredibleIR.credible_le` (at most $11/6$), `CredibleIR.commitment_two` (the protocol that earns $2$) and `CredibleIR.bound_reached`. The second example is in [BothSides.lean](proofs/open-problems-solved/credible-expost-ir-gap/BothSides.lean), with the theorems `gap_both`, `gap_buyer` and `bound_reached`. Lean 4.36.0 with Mathlib accepts both (26 December 2026). They have no gap (no `sorry`) and no axiom of their own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/credible-expost-ir-gap/Main.lean`. The same command with the other name runs the second file. Lean has protocols with finitely many outcomes. The bound uses averages only, so it holds beyond them; that is on paper.
 
 *Known before.* The question and the model are the work of the authors. The notion of credible rules is that of Akbarpour and Li (*Econometrica*, 2020). Banchio, Skrzypacz and Yang ([arXiv 2509.21439](https://arxiv.org/abs/2509.21439)) treat a seller with a private cost and several buyers of one good; we know this work by its summary. The older theory of a seller who knows more than the buyer (Maskin and Tirole, 1990; Mylovanov and Tröger, 2012 and 2014) asks that the buyer expects no loss, not that there is none in the end. We know it by summaries too.
 
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the later papers of both authors on arXiv, at Zenodo, and at arXiv and the web by title, authors and topic. Semantic Scholar listed no work that cites the paper. We found no earlier solution. OpenAlex gave no answers on that day, and Google Scholar was not used.
 
-*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/credible-expost-ir-gap/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/credible-expost-ir-gap/PROOF.md). AI sessions held the formal statements against the printed words. The one that read the second file had found its example, by linear programs, but had no part in the Lean proof. No human referee has examined it.
 
 ## Problem 34: Learning players can settle where changing would cost nothing
 

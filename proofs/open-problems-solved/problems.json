@@ -276,10 +276,15 @@
   "question": "Does it cost a seller something if nobody can hold them to their own rules?",
   "source": "Tucker-Foltz and Zeckhauser",
   "place": "arXiv 2606.01250, version 1, 2026, page 10, footnote 3",
-  "answer": "Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet.",
+  "answer": "Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here.",
   "theorems": [
    "CredibleIR.credibility_costs",
-   "CredibleIR.bound_reached"
+   "CredibleIR.bound_reached",
+   "CredibleBothSides.credible_le",
+   "CredibleBothSides.commitment_both",
+   "CredibleBothSides.gap_both",
+   "CredibleBothSides.gap_buyer",
+   "CredibleBothSides.bound_reached"
   ],
   "edition": "v53.18",
   "part": true
@@ -727,6 +732,104 @@
    "BC.footnote14"
   ],
   "edition": "v53.23",
+  "part": false
+ },
+ {
+  "name": "continuity-axiom",
+  "title": "Three rules are enough to fix the price of information",
+  "question": "Must one assume that nearly equal studies cost nearly the same?",
+  "source": "Pomatto, Strack and Tamuz",
+  "place": "American Economic Review 113(5), 2023, online appendix, Section A",
+  "answer": "No, it is not needed: three plain rules about the price of information already fix its form.",
+  "theorems": [
+   "PST.llr_cost_of_laws",
+   "PST.continuity_axiom_redundant"
+  ],
+  "edition": "v53.24",
+  "part": false,
+  "main": "lean/PstContinuityAxiom.lean"
+ },
+ {
+  "name": "bichuch-feinstein-repo-distinction",
+  "title": "When the way of pricing changes how much is sold in a fire sale",
+  "question": "When does it matter for a fire sale whether sellers share one average price?",
+  "source": "Bichuch and Feinstein",
+  "place": "arXiv 2005.05364, version 3, page 16, Section 4.1.3",
+  "answer": "Yes for banks that can cover their needs by selling everything; if banks may fail, it depends on what one calls borrowing.",
+  "theorems": [
+   "Repo.conjecture",
+   "Repo.conjecture_solvent",
+   "Repo.revL_printed",
+   "Repo.default_example"
+  ],
+  "edition": "v53.24",
+  "part": false
+ },
+ {
+  "name": "sato-shimizu-social-value-converse",
+  "title": "A better source for everybody, without the known condition",
+  "question": "When is a source of information better for everyone who learns from what others did?",
+  "source": "Sato and Shimizu",
+  "place": "arXiv 2503.05015, version 4, 2026, page 14; Journal of Economic Theory 237, 2026",
+  "answer": "No: one source of information can be better for everybody in every situation while the condition of the authors fails.",
+  "theorems": [
+   "SatoShimizuCounterexample.pi_valid",
+   "SatoShimizuCounterexample.pi'_valid",
+   "SatoShimizuCounterexample.garbling_valid",
+   "SatoShimizuCounterexample.garbling_produces_pi'",
+   "SatoShimizuCounterexample.pi_conclusive_eq",
+   "SatoShimizuCounterexample.suff_cond_fails",
+   "SatoShimizuCounterexample.tv_overlap_i2",
+   "SatoShimizuCounterexample.central_odd_ge_pow",
+   "SatoShimizuCounterexample.central_even_ge_pow",
+   "SatoShimizuCounterexample.tv_overlap_ge_pow_all_ge2",
+   "SatoShimizuCounterexample.lemma8_recurrence_bound",
+   "SatoShimizuFull.no_mixture_between",
+   "SatoShimizuFull.exists_equilibrium",
+   "SatoShimizuFull.sato_shimizu_converse_false"
+  ],
+  "edition": "v53.24",
+  "part": false
+ },
+ {
+  "name": "neary-equilibrium-intervals",
+  "title": "Low and high equilibrium without a common starting point",
+  "question": "Do two ordered equilibria always have a common starting point?",
+  "source": "Neary",
+  "place": "arXiv 2611.24614, version 1, 2026, page 8, footnote 4",
+  "answer": "No: with three actions per player there need not be a common starting point for two ordered equilibria.",
+  "theorems": [
+   "NearyCounterexample.neary_2026_footnote4_counterexample"
+  ],
+  "edition": "v53.24",
+  "part": false
+ },
+ {
+  "name": "gerhold-guluem-weak-arbitrage",
+  "title": "When option quotes fail only the last condition",
+  "question": "How bad is it when option quotes fail only the last condition?",
+  "source": "Gerhold and Gülüm",
+  "place": "Mathematical Finance 30(2), 2020; arXiv 1608.05585, version 2, page 19, Conjecture 5.4, second sentence",
+  "answer": "No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage.",
+  "theorems": [
+   "GG.panelA",
+   "GG.panelB",
+   "GG.weak_clause_false"
+  ],
+  "edition": "v53.24",
+  "part": false
+ },
+ {
+  "name": "xor-hardest-forced-guess",
+  "title": "Which questions need the most tests when one has to answer",
+  "question": "Which questions need the most noisy tests if one has to answer?",
+  "source": "Soloviev and Halpern",
+  "place": "Journal of the ACM 69(3), article 20, 2022, Section 6, last paragraph; arXiv 2005.10383, version 1, page 14",
+  "answer": "Yes: with their definition of test complexity unchanged, no question needs more tests than whether an odd number of facts hold. Others can need as many.",
+  "theorems": [
+   "XorForcedGuess.xor_hardest"
+  ],
+  "edition": "v53.24",
   "part": false
  }
 ]
