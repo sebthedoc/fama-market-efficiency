@@ -948,5 +948,103 @@
   ],
   "edition": "v53.25",
   "part": false
+ },
+ {
+  "name": "rahi-zigrand-parameter-existence",
+  "title": "When a market with costly information has an equilibrium",
+  "question": "When does a market in which information costs money have an equilibrium?",
+  "source": "Rahi and Zigrand",
+  "place": "Journal of Economic Theory 177, 2018, page 572, Section 6, after Proposition 6.7",
+  "answer": "In their symmetric model an equilibrium exists exactly if two explicit inequalities in the correlation and the costs of information hold for some number of types.",
+  "theorems": [
+   "RZ.exists_iff_test",
+   "RZ.equilibrium_exists_iff",
+   "RZ.exists_iff_without_stability"
+  ],
+  "edition": "v53.26",
+  "part": false
+ },
+ {
+  "name": "disclosure-symmetric-nothing",
+  "title": "Two bidders who reveal alike cannot gain",
+  "question": "Can two bidders gain by telling the seller, in the same way, roughly what they would pay?",
+  "source": "Halpern, Kehne, and Tucker-Foltz",
+  "place": "arXiv 2106.13882, version 2, page 8, Conjecture 3.3; also IJCAI 2022",
+  "answer": "Yes: if both buyers reveal in the same way in which interval their value lies, no way of doing so is better for them than revealing nothing.",
+  "theorems": [
+   "DisclosureSymmetricNothingFull.uA_scale",
+   "DisclosureSymmetricNothingFull.selfTerm_nonneg",
+   "DisclosureSymmetricNothingFull.crossRight_unit_nonneg",
+   "DisclosureSymmetricNothingFull.crossRight_nonneg",
+   "DisclosureSymmetricNothingFull.welfare_merge_diff",
+   "DisclosureSymmetricNothingFull.sym_interval_disclosure_le_one_sixth"
+  ],
+  "edition": "v53.26",
+  "part": false,
+  "main": "Main_full.lean"
+ },
+ {
+  "name": "ascending-uniqueness",
+  "title": "Two outcomes in an ascending auction with three bidders",
+  "question": "Does an ascending auction with three bidders have only one outcome?",
+  "source": "Ausubel and Schwartz",
+  "place": "working paper, University of Maryland, 5 July 1999, Section 7, pages 15 and 16",
+  "answer": "No, for the game in which bidders may raise their demand again: with three bidders there can be two equilibria with different bids and different gains.",
+  "theorems": [
+   "AscendingAuctionFine.three_bidders_not_unique_small_increment",
+   "AscendingAuctionFine.small_increment"
+  ],
+  "edition": "v53.26",
+  "part": false,
+  "main": "Fine.lean"
+ },
+ {
+  "name": "koh-li-speed-balance-frontier",
+  "title": "Simple bad news does not give every best trade-off",
+  "question": "Is news that only reveals bad products the best there is?",
+  "source": "Koh and Li",
+  "place": "arXiv 2610.25814, version 1, 2026, page 25, footnote 30",
+  "answer": "No: in one example, news with three possible signals is both faster and more often right in the end than any news that only ever reveals a bad product.",
+  "theorems": [
+   "KohLi.no_binary_bad_news_reaches",
+   "KohLi.footnote30_false",
+   "KohLi.no_binary_bad_news_reaches_KL",
+   "KohLi.path_balance",
+   "KohLi.standing",
+   "KohLi.law",
+   "KohLi.bayes",
+   "KohLi.measurable_Eff",
+   "KohLi.frontier_not_traced"
+  ],
+  "edition": "v53.26",
+  "part": false
+ },
+ {
+  "name": "babaioff-aftermarket-nonmonotone",
+  "title": "An auction with resale puts the good in the right hands",
+  "question": "Does a good reach the right owner when it can be resold after the auction?",
+  "source": "Babaioff, Immorlica, Li and Lucier",
+  "place": "arXiv 2107.05853, version 2, 2022, page 30, footnote 22; ITCS 2023",
+  "answer": "Yes: with two buyers alike in expectation, the good always ends up with the one who values it more, whatever the bids look like.",
+  "theorems": [
+   "BabaioffAftermarket.babaioff_aftermarket_nonmonotone_efficient"
+  ],
+  "edition": "v53.26",
+  "part": false
+ },
+ {
+  "name": "subgaussian-nonatomic-admissibility",
+  "title": "The standard bet against small errors cannot be improved",
+  "question": "Can the standard bet against a claim of small errors be improved?",
+  "source": "Ramdas, Ruf, Larsson and Koolen",
+  "place": "arXiv 2009.03167, version 3, 2022, end of Section 9, page 30",
+  "answer": "Yes, when each new observation, given those before it, takes no single value with positive probability: no other fair bet does at least as well always and better sometimes.",
+  "theorems": [
+   "SubgaussianNonatomic.subgaussian_eprocess_admissible_one_step",
+   "SubgaussianNonatomic.subgaussian_eprocess_admissible_one_step_randomized",
+   "SubgaussianNonatomic.subgaussian_eprocess_admissible"
+  ],
+  "edition": "v53.26",
+  "part": false
  }
 ]

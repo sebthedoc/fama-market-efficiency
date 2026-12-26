@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 63 problems were open. We have solved them, six of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 69 problems were open. We have solved them, six of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -60,8 +60,14 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [57. Which questions need the most noisy tests if one has to answer?](#problem-57-which-questions-need-the-most-tests-when-one-has-to-answer) | Soloviev and Halpern, 2022 | Yes: with their definition of test complexity unchanged, no question needs more tests than whether an odd number of facts hold. Others can need as many. | whole | [Main.lean](proofs/open-problems-solved/xor-hardest-forced-guess/Main.lean) |
 | [58. Does a market with fat tails need several competing insiders?](#problem-58-fat-tails-with-a-single-informed-trader) | Çetin and Waelbroeck, 2023 | Not in general: for every tail index above one there is a fat-tailed value for which a market with a single informed trader has an equilibrium. For which fat-tailed values it exists is still open. | whole | [Main.lean](proofs/open-problems-solved/cetin-waelbroeck/Main.lean) |
 | [59. How much revenue does a short price list cost, exactly?](#problem-59-what-a-short-price-list-costs-exactly) | Jin and Li, 2026 | The exact constant follows from a short recursion for every number of prices. With three prices it is 1 + 1/(e(e - 1)), about 1.2141. | whole | [General.lean](proofs/open-problems-solved/jin-li-coarse-price-exact-constant/General.lean) |
+| [62. When does a market in which information costs money have an equilibrium?](#problem-62-when-a-market-with-costly-information-has-an-equilibrium) | Rahi and Zigrand, 2018 | In their symmetric model an equilibrium exists exactly if two explicit inequalities in the correlation and the costs of information hold for some number of types. | whole | [Main.lean](proofs/open-problems-solved/rahi-zigrand-parameter-existence/Main.lean) |
+| [63. Can two bidders gain by telling the seller, in the same way, roughly what they would pay?](#problem-63-two-bidders-who-reveal-alike-cannot-gain) | Halpern, Kehne, and Tucker-Foltz, 2022 | Yes: if both buyers reveal in the same way in which interval their value lies, no way of doing so is better for them than revealing nothing. | whole | [Main_full.lean](proofs/open-problems-solved/disclosure-symmetric-nothing/Main_full.lean) |
 | [65. When do traders who trust their own information more than that of others keep trading?](#problem-65-when-traders-who-trust-their-own-information-keep-trading) | Kyle, Obizhaeva and Wang, 2018 | Yes: large traders who differ only in how far they trust their own news keep trading exactly when each trusts it enough, by the condition of the paper. | whole | [Main.lean](proofs/open-problems-solved/kow-existence/Main.lean) |
 | [66. When do large traders with private reasons to hold an asset trade?](#problem-66-when-private-reasons-to-hold-an-asset-are-strong-enough-for-trade) | Kyle, Obizhaeva and Wang, 2018 | Yes, for value functions of the form that the paper assumes: trade lasts exactly when the private reasons to hold the asset are strong enough. | whole | [Main.lean](proofs/open-problems-solved/kow-private-values/Main.lean) |
+| [67. Does an ascending auction with three bidders have only one outcome?](#problem-67-two-outcomes-in-an-ascending-auction-with-three-bidders) | Ausubel and Schwartz, 1999 | No, for the game in which bidders may raise their demand again: with three bidders there can be two equilibria with different bids and different gains. | whole | [Fine.lean](proofs/open-problems-solved/ascending-uniqueness/Fine.lean) |
+| [68. Is news that only reveals bad products the best there is?](#problem-68-simple-bad-news-does-not-give-every-best-trade-off) | Koh and Li, 2026 | No: in one example, news with three possible signals is both faster and more often right in the end than any news that only ever reveals a bad product. | whole | [Main.lean](proofs/open-problems-solved/koh-li-speed-balance-frontier/Main.lean) |
+| [69. Does a good reach the right owner when it can be resold after the auction?](#problem-69-an-auction-with-resale-puts-the-good-in-the-right-hands) | Babaioff, Immorlica, Li and Lucier, 2022 | Yes: with two buyers alike in expectation, the good always ends up with the one who values it more, whatever the bids look like. | whole | [Main.lean](proofs/open-problems-solved/babaioff-aftermarket-nonmonotone/Main.lean) |
+| [70. Can the standard bet against a claim of small errors be improved?](#problem-70-the-standard-bet-against-small-errors-cannot-be-improved) | Ramdas, Ruf, Larsson and Koolen, 2022 | Yes, when each new observation, given those before it, takes no single value with positive probability: no other fair bet does at least as well always and better sometimes. | whole | [Main.lean](proofs/open-problems-solved/subgaussian-nonatomic-admissibility/Main.lean) |
 | [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
@@ -1825,6 +1831,76 @@ For every $j\ge 1$ the largest value of $A(\theta)-S_j(\theta)$ is $1/(ep_{j-1}(
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/jin-li-coarse-price-exact-constant/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 62: When a market with costly information has an equilibrium
+
+*Who asked.* Rohit Rahi and Jean-Pierre Zigrand, Information acquisition, price informativeness, and welfare, *Journal of Economic Theory* 177, 2018, page 572, Section 6, after Proposition 6.7 ([DOI 10.1016/j.jet.2018.07.007](https://doi.org/10.1016/j.jet.2018.07.007)):
+
+"A general characterization of parameters for which an equilibrium exists, beyond the polar cases discussed in Proposition 6.7, is an interesting open question that we leave for future work."
+
+At this point the paper treats symmetric economies in which the values of any two types of traders have the same correlation. That is the scope of our answer.
+
+*The answer.* An equilibrium exists exactly if two explicit inequalities, given below, hold for some number $n$ of types.
+
+*What it means for prices and markets.* If prices tell too much, nobody pays for information, and then prices tell nothing, so that everybody would pay again. This is the old puzzle of Grossman and Stiglitz. In this model there are no noise traders. What keeps prices from telling everything is that different types of traders value the asset differently. The theorem says when this is enough. Information must be cheap, compared with how much the price gives away about a trader's own value through the trades of the others.
+
+*An example with invented figures.* There are two types with the same cost. Let $\alpha$ be the share up to which the price may reveal what a trader could buy, so that buying still pays; the cheaper the information, the nearer $\alpha$ is to one. For two such types the two inequalities say that $\alpha$ must be at least $(1+\rho)/2$, where $\rho$ is the correlation. With $\rho=0.25$ and $\alpha=0.81$ an equilibrium exists: all buy, the price reveals the share $0.625$, and buying still pays. With $\rho=0.5$ and $\alpha=0.25$ there is none. If all buy, the price reveals the share $0.75$, which is too much. If nobody buys, it reveals nothing and all want to buy. Nothing in between works either.
+
+*The exact theorem.* There are $N\ge 2$ types with common correlation $\rho$, where $-1/(N-1)\lt\rho\lt 1$, and positive costs in ascending order. Let $\alpha_i$ in $(0,1)$ be the number that the paper computes from the cost of type $i$ in (14), $a_i=\sqrt{\alpha_i}$ and $S_n=a_1+\ldots+a_n$. An equilibrium with a linear price exists if and only if for some $n$ from $1$ to $N$
+
+$$
+\rho S_n\le a_n(1+(n-1)\rho)
+$$
+
+and
+
+$$
+\rho S_n^2\le (1+(n-1)\rho)(\alpha_1+\ldots+\alpha_n-(1-\rho)).
+$$
+
+The same holds for stable equilibria, which is what the paper means by the word. It is also the same as the existence of numbers $\lambda_i$ in $[0,1]$, not all zero, with $\lambda' R\lambda\le(\sum_i a_i\lambda_i)^2$, where $R$ is the matrix of correlations.
+
+*What it does not say.* It is about existence only, not about the number of equilibria. Economies with different correlations are not covered, apart from a remark in the proof on paper.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/rahi-zigrand-parameter-existence/Main.lean), and the theorems to read are `RZ.equilibrium_exists_iff`, `RZ.exists_iff_test` and `RZ.exists_iff_without_stability`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/rahi-zigrand-parameter-existence/Main.lean`. Lean starts from the authors' conditions (9), (12) and (13) for an equilibrium. The way from the portfolios of the traders to these conditions is the authors' and is not in Lean.
+
+*Known before.* The model and the conditions are the work of the authors, who also settled two extreme cases. The puzzle goes back to Grossman and Stiglitz (1980).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the thirty-two works that OpenCitations lists as citing the article (by title and abstract), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The full texts of the citing works were not opened. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/rahi-zigrand-parameter-existence/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 63: Two bidders who reveal alike cannot gain
+
+*Who asked.* Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, Can Buyers Reveal for a Better Deal?, [arXiv 2106.13882](https://arxiv.org/abs/2106.13882), version 2, page 8 (also IJCAI 2022):
+
+"Conjecture 3.3. For $v_A, v_B \sim U[0,1]$ nondisclosure maximizes expected buyer welfare for the class of all symmetric message sets which are interval partitions."
+
+Two buyers have independent values, spread evenly between $0$ and $1$. Each tells the seller in which interval of a given partition their value lies, and both use the same partition. The seller then runs the auction that is best for the seller.
+
+*The answer.* The conjecture is right: no such partition gives the two buyers together more than $1/6$, which is what they get if they reveal nothing.
+
+*What it means for prices and markets.* A buyer who tells a seller something about what they would pay can sometimes gain. A buyer with a low value may be offered a lower price instead of being turned away. In an auction with two buyers this help to one is a threat to the other. The theorem says that if both speak by the same rule, and only in ranges, the two effects never leave them better off together. Saying nothing is among the best they can do.
+
+*An example with invented figures.* Two bidders value a flat at anything between $0$ and $1$ million euros. If they reveal nothing, they gain about 166,700 euros together on average. If both say whether their value is above 250,000 or not, it is the same. If both say whether it is above 750,000 or not, they gain only about 119,800.
+
+*The exact theorem.* Let $[0,1]$ be cut into finitely many intervals. A buyer with value in $[a,b]$, whose rival has the value $v$ in $[c,d]$, wins if their own value is at least
+
+$$
+\max(a, b/2, v+(b-d)/2),
+$$
+
+and pays this amount. This is the auction that is best for the seller, by Myerson. The expected gain of the two buyers together is at most $1/6$, with equality if nothing is revealed.
+
+*What it does not say.* Saying nothing is not the only best rule: a single threshold of at most $1/2$ gives the same, which the authors showed. Buyers who use different partitions are another conjecture of the paper (3.2), which is not treated here.
+
+*Lean.* The file is [Main_full.lean](proofs/open-problems-solved/disclosure-symmetric-nothing/Main_full.lean), and the theorem to read is `sym_interval_disclosure_le_one_sixth`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/disclosure-symmetric-nothing/Main_full.lean`. Lean covers partitions into finitely many intervals. For partitions into infinitely many a limit argument is on paper. Lean also starts from a formula for the gain of a buyer in each pair of intervals, whose derivation from the auction is on paper. We checked it against a direct computation of the auction.
+
+*Known before.* The model, the conjecture and the case of one threshold of at most $1/2$ are the work of the authors. The best auction is due to Myerson (1981).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (version 2 is the newest), at Zenodo, at a thesis of one of the authors (2025), and at the web by title, authors and topic. We found no earlier solution. The full list of works that cite the paper could not be opened, and the thesis of another author was not opened. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/disclosure-symmetric-nothing/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 65: When traders who trust their own information keep trading
 
 *Who asked.* Albert S. Kyle, Anna A. Obizhaeva and Yajun Wang, Smooth Trading with Overconfidence and Market Power, *Review of Economic Studies* 85(1), 2018, pages 611 to 662. The problem is Conjecture 1 on page 625:
@@ -1894,6 +1970,120 @@ if and only if $k^2\gt N/(N-2)$. This is the same as $\pi_J$ above the bound tha
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the works that cite the paper (75 records in OpenCitations and 73 in Semantic Scholar, most of them by title only), at later papers of the authors, at work on auctions with private values and large traders, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex and Google Scholar were not used for this question.
 
 *The proof.* It is written out for people in two parts: [PROOF.md](proofs/open-problems-solved/kow-private-values/PROOF.md) for the equations, and [VERIFICATION.md](proofs/open-problems-solved/kow-private-values/VERIFICATION.md) for the step from the equations to the market. AI sessions that had no part in the solution held the formal statements against the printed words and followed the second part step by step. No human referee has examined it.
+
+## Problem 67: Two outcomes in an ascending auction with three bidders
+
+*Who asked.* Lawrence M. Ausubel and Jesse A. Schwartz, The Ascending Auction Paradox, working paper, University of Maryland, 5 July 1999, Section 7, pages 15 and 16:
+
+"We conjecture that, in our framework, the uniqueness result does generalize to more than two bidders."
+
+The result for two bidders is that there is only one path of play in a subgame-perfect equilibrium. The paper proves it for two games. In the Unconstrained Eligibility Game a bidder may ask for more again after having asked for less (Theorem 1). In the Monotonic Eligibility Game that is not allowed (Theorem 2).
+
+*The answer.* In the Unconstrained game the conjecture is false. We give three bidders and small price steps for which two equilibria exist, with different first bids, different shares and different gains. For the Monotonic game with small price steps the question stays open.
+
+*What it means for prices and markets.* Many goods that can be divided, such as bonds, power or radio frequencies, are sold while the price rises step by step and buyers say how much they still want. Each buyer has a reason to ask for less early, so that the auction ends at a low price. With two buyers who know each other's values, the theory names one outcome. With three it can leave two, and which one comes about hangs on what the buyers expect of each other late in the auction, in rounds that are never reached. So the values of the buyers alone do not tell what the seller will receive.
+
+*An example with invented figures.* This is the example of the proof. One unit is for sale and can be divided. The price starts at $0$ and rises by $1$ each round, and the bidders take turns. The unit is worth $8.50$, $6.50$ and $3.50$ euros to them. In the first equilibrium bidder 1 asks for about $0.581$ of the unit at price $1$, bidder 2 for about $0.356$ at price $2$, and bidder 3 then ends the auction and takes what is left, about $0.063$, at price $0$. They gain about $4.36$, $1.60$ and $0.22$ euros. In the second equilibrium bidder 1 asks for the whole unit, bidder 2 for $0.4$, bidder 3 leaves, and bidder 1 takes the other $0.6$ at price $1$. They gain $4.50$, $1.80$ and nothing. The seller receives about $1.29$ euros in the first and $1.40$ in the second.
+
+*The exact theorem.* The bidders are $1$, $2$ and $3$, and they move in this order. The price of round $t$ is $t$, and a bid is any share from $0$ to $1$. The auction ends when the standing bids come to at most one unit. The bidder who ends it gets the rest of the unit at the price of their own bid before. The values are $17/2$, $13/2$ and $7/2$. Then for every last round $L\ge 10$ there are two subgame-perfect equilibria, one with the first bid $61/105$ and the gains $(61/14,8/5,2/9)$, the other with the first bid $1$ and the gains $(9/2,9/5,0)$. The price step is small in the sense of Assumption 1 of the paper for each pair of bidders.
+
+*What it does not say.* The paper gives rules for two bidders only; the order of the three and the rule at the end are our extension. The end may come in round 2 or only from round 3 on, and both readings are covered. Both equilibria contain bids above a bidder's value in rounds that are not reached. Theorems 1 and 2 of the paper allow this. In the examples of its Section 6 such bids are excluded, and for that case nothing is claimed here. For the Monotonic game we have only an example with large steps, in which one bidder can never bid below their value.
+
+*Lean.* The file is [Fine.lean](proofs/open-problems-solved/ascending-uniqueness/Fine.lean), and the theorems to read are `three_bidders_not_unique_small_increment` and `small_increment`. The example with large steps, for both games, is in [Main.lean](proofs/open-problems-solved/ascending-uniqueness/Main.lean). Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/ascending-uniqueness/Fine.lean`. Lean compares each equilibrium with every other plan of a bidder that uses no chance. That plans with chance do no better, and that the result holds without a last round, is on paper.
+
+*Known before.* The auction, the two theorems for two bidders and the conjecture are the work of Ausubel and Schwartz. They themselves point out that bargaining by turns has one outcome with two people and many with three (Osborne and Rubinstein, 1990).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the pages of both authors, at Crossref, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the doctoral thesis of Schwartz, which we did not find, and the list of works that cite the paper. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ascending-uniqueness/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 68: Simple bad news does not give every best trade-off
+
+*Who asked.* Andrew Koh and Ricky Li, Balanced Social Learning, [arXiv 2610.25814](https://arxiv.org/abs/2610.25814), version 1 of 19 October 2026, page 25, footnote 30:
+
+"We conjecture that every point on the speed–balance frontier can be achieved with binary bad news experiments, i.e., that varying $p \gt 0$ traces out the frontier."
+
+*The answer.* The conjecture is false. In one example a kind of news with three signals does better than all binary bad news in both respects at once. The paper draws the frontier in its Figure 6 and does not define it. We read it as the pairs of speed and balance that no other pair beats.
+
+*What it means for prices and markets.* Buyers who choose one after the other between two new products learn from what earlier buyers report. Two things matter. The first is how soon they choose well. The second is how likely it is that they choose well in the long run, since a good product can be dropped for ever after a slow start. Binary bad news means that a bad product is found out with a fixed chance $p$ at each try, and a good one never. A larger $p$ is faster and more risky. The conjecture says that nobody who designs reviews needs anything else. The example shows that it can pay to let good reports differ in strength as well.
+
+*An example with invented figures.* This is the example of the proof. Each of two products is good with chance $0.3$. A good product gives a mild good report with chance $0.3$ and a strong one with chance $0.7$. A bad product gives the mild one with chance $0.12$, the strong one with chance $0.007$, and otherwise a bad report. After one mild report a buyer thinks the product good with chance $0.517$, after a strong one with chance $0.977$. In the long run the buyers choose right with chance $0.9144$, and the measure of speed is $0.8332$. Binary bad news with $p=0.77$ comes to $0.9140$ and $0.8287$, and with $p=0.80$ to $0.9125$ and $0.8305$. Both are behind in both respects.
+
+*The exact theorem.* There are two actions, each of high value with chance $3/10$, independently. The private tastes of each person are uniform on the square from $0$ to $1/2$, everybody sees the whole record, and the discount factor is $\delta=1/4$. Let $V$ be the probability that the loss from wrong choices goes to zero, and $S$ the discounted share of right choices, as in the paper. Let $\phi$ be the experiment of the example. Then for no $p$ from $0$ to $1$ does binary bad news $\phi^p$ have both
+
+$$
+V(\phi^p)\ge V(\phi)-\frac{1}{100000}\quad\text{and}\quad S(\phi^p)\ge S(\phi)-\frac{1}{100000}.
+$$
+
+So there is a point on the frontier that binary bad news does not reach, not even in the limit. The same holds if speed is measured by the rate of Definition 2 of the paper.
+
+*What it does not say.* This is one example with one discount factor. An exact calculation outside Lean gives the same for $\delta=1/2$. Whether the conjecture holds in other cases, or for $\delta$ near $1$, is not decided. The theorems of the paper are not touched. Which kinds of news do give the whole frontier is open.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/koh-li-speed-balance-frontier/Main.lean), and the theorems to read are `no_binary_bad_news_reaches`, `frontier_not_traced` and `no_binary_bad_news_reaches_KL`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/koh-li-speed-balance-frontier/Main.lean`. The run takes several minutes and about 11 GB of memory. In `frontier_not_traced` the frontier is that of experiments with three signals. For experiments of every kind the same argument works on paper.
+
+*Known before.* The model, the two measures, the theorems on bad news and the conjecture are the work of Koh and Li.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the one work that Semantic Scholar lists as citing it (by title), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/koh-li-speed-balance-frontier/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 69: An auction with resale puts the good in the right hands
+
+*Who asked.* Moshe Babaioff, Nicole Immorlica, Yingkai Li and Brendan Lucier, Making Auctions Robust to Aftermarkets, [arXiv 2107.05853](https://arxiv.org/abs/2107.05853), version 2 of 16 November 2022, page 30, footnote 22 (also ITCS 2023):
+
+"We conjecture that this assumption is unnecessary and that any BNE of the combined market is efficient, even without this assumption."
+
+The assumption is that a buyer with a higher value never bids less in the auction. BNE stands for Bayesian Nash equilibrium, and the combined market is the auction together with the trade after it.
+
+*The answer.* The conjecture is right. In every equilibrium the good ends with the buyer who values it more, except with probability zero. This holds for the auction in which the winner pays the own bid and for the one in which everybody pays the own bid.
+
+*What it means for prices and markets.* Bonds, licences and houses are often sold on soon after an auction. That changes how people bid. Somebody may bid high only to sell on, or bid low to hide how much they want the good. So the winner need not be the one who values it most, and what becomes known after the auction shapes the later bargain. The theorem says that with two buyers whose values are drawn alike none of this leaves the good in the wrong hands. Whatever is made public, and however the later trade is run, as long as nobody can be forced to trade and nobody puts money in from outside, the good ends where it is worth most.
+
+*An example with invented figures.* Two dealers bid for a bond. To each it is worth between $0$ and $100$ euros more than its price elsewhere, every amount being equally likely, and each knows only their own figure. Take a dealer with the figure $60$. Whatever the equilibrium, there is a bid that beats the other in $60$ percent of cases. The dealer can make this bid, keep the bond when it is won, and refuse every later trade. In equilibrium the dealer cannot do worse than that. Adding this up over both dealers and the seller gives $66.67$ euros on average, and that is all there is to share: the higher of the two figures is $66.67$ on average. So nothing can be lost, in the auction or after it.
+
+*The exact theorem.* Two buyers have values drawn independently from the same distribution on $[0,H]$, which gives no single value a positive probability. They bid in an auction in which the highest bid wins and either the winner or everybody pays the own bid. Ties are broken by lot. Then signals about the auction are sent out, by any rule, and a second market follows, by any rule under which each buyer can always keep what they have and the payments between the buyers do not need money from outside. Bids and later actions may use chance. In every Bayesian Nash equilibrium the final welfare equals $\max(v_1,v_2)$ almost surely.
+
+*What it does not say.* It is about two buyers with the same distribution. The paper asks also that every value in the range be possible; this is not needed here.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/babaioff-aftermarket-nonmonotone/Main.lean), and the theorem to read is `babaioff_aftermarket_nonmonotone_efficient`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/babaioff-aftermarket-nonmonotone/Main.lean`. Lean asks that a buyer can keep what they have for each outcome of the lots drawn in the second market, while the paper asks it on average over them. Since shares of the good are allowed in Lean, the second case is covered by taking averages, and this step is on paper.
+
+*Known before.* The model, the theorem for bids that rise with the value, and the conjecture are the work of the authors. Hafalir and Krishna (2008) treat resale at a price named by the winner, in equilibria in which bids rise with the value. We know their article only from summaries.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the one work that OpenCitations lists as citing it, which is on another subject, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text in the proceedings, the article of Hafalir and Krishna, and the lists of citing works in Semantic Scholar and OpenAlex. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/babaioff-aftermarket-nonmonotone/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 70: The standard bet against small errors cannot be improved
+
+*Who asked.* Aaditya Ramdas, Johannes Ruf, Martin Larsson and Wouter Koolen, Admissible anytime-valid sequential inference must rely on nonnegative martingales, [arXiv 2009.03167](https://arxiv.org/abs/2009.03167), version 3 of 5 November 2022, end of Section 9, page 30:
+
+"Despite the substantial progress made above, it remains unclear to us whether (23) is admissible for the class of all nonatomic 1-subGaussian distributions, that is continuous distributions which may or may not have densities with respect to the Lebesgue measure."
+
+A few lines later: "We do conjecture that admissibility continues to hold, but a formal proof evades us at the present moment." Here (23) is the process $\exp(X_1+\cdots+X_t-t/2)$.
+
+*The answer.* The conjecture is right when the condition is asked of each observation given those before it. The paper does not spell out what "nonatomic" means for a whole sequence. Other readings give other classes, and they are not treated here.
+
+*What it means for prices and markets.* A claim about risk can be tested by betting against it. Somebody says that the daily error of a price model has mean zero and is no wilder than a normal curve with variance one. A doubter starts with one euro and makes a bet each day that is fair, or worse than fair, if the claim is true. If the doubter grows rich, the claim is in doubt, and one may look at any time. The question is whether the standard bet wastes money: could another bet, just as fair, never pay less and sometimes pay more? The authors showed that it could not, if the errors may be of any kind, and also not if they have a density. In between lie errors without single values of positive probability. A smaller class makes fairness less demanding, but also gives fewer cases in which to be better, so neither result settles it.
+
+*An example with invented figures.* The errors of three days are $0.8$, $1.5$ and $-0.2$. The standard bet then stands at $\exp(2.1-1.5)\approx 1.82$ euros. Suppose somebody offers a bet for one day that never pays less and pays $0.10$ euros more on some set of errors between $-1$ and $1$, a set that can occur. The proof builds an allowed distribution under which this bet pays more than one euro on average, about $0.0000007$ more. It is a normal curve made very slightly narrower, with the probability of an interval of length $0.001$ moved onto that set. So the better bet was not fair.
+
+*The exact theorem.* Take the class of all laws of $X_1,X_2,\ldots$ under which, almost surely, the law of each $X_t$ given the past has mean zero, gives no single value a positive probability, and satisfies
+
+$$
+E[e^{\lambda X_t}\mid X_1,\ldots,X_{t-1}]\le e^{\lambda^2/2}\quad\text{for all real }\lambda.
+$$
+
+Let $e_t=\exp(X_1+\cdots+X_t-t/2)$. Let $g_t\ge 0$ be a function of $X_1,\ldots,X_t$ for each $t$, with mean at most $1$ at every time $t$ under every law of the class. If $g_t\ge e_t$ almost surely, at all times and under all these laws, then $g_t=e_t$ almost surely, at all times and under all these laws.
+
+*What it does not say.* The paper asks for a mean of at most $1$ also when one stops at a time chosen on the way. We ask it of $g$ only at fixed times. This allows more rivals, so the result covers those of the paper.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/subgaussian-nonatomic-admissibility/Main.lean), and the theorem to read is `subgaussian_eprocess_admissible`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/subgaussian-nonatomic-admissibility/Main.lean`. Rivals that use a random number drawn at the start are covered in Lean for one observation. For all times they are covered on paper, by averaging over that number. That the process (23) is itself fair is known, and is not proved in the last theorem.
+
+*Known before.* The process (23) is standard. The notion of admissibility used here, both neighbouring results (Theorem 35 and Proposition 36 of the paper) and the conjecture are the work of the authors. Their proof for all distributions moves probability onto a single point, which is not allowed here. Ours follows its plan and moves the probability onto a set without such points.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at 27 of the 168 works that Semantic Scholar lists as citing it, at later papers of the authors (by abstract), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the other citing works, and the full text of two later papers by Larsson, Ramdas and Ruf (2025, 2026). OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/subgaussian-nonatomic-admissibility/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Problem 90: Hiding orders from those who follow them
 

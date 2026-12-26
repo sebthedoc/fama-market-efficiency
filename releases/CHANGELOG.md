@@ -2,6 +2,25 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.26, 26 December 2026
+
+Edition v53.26 settles six more questions that other researchers left open in print: on markets with costly information, on buyers who may reveal what they know, on ascending auctions, on fast and reliable news, on auctions with a second market, and on a standard bet against a claim. Lean has checked the statement of each answer.
+
+- *Costly information* (Rahi and Zigrand, 2018, page 572). In their symmetric model an equilibrium exists exactly if two explicit inequalities in the correlation and the costs of information hold for some number of types. Lean starts from the authors' own conditions for an equilibrium.
+- *Buyers who may reveal what they know* (Halpern, Kehne and Tucker-Foltz, 2022, Conjecture 3.3 of arXiv 2106.13882v2). If both reveal in the same way in which interval their value lies, no way of doing so is better for them than revealing nothing. Lean covers finitely many intervals and starts from a formula for the gain that is derived on paper.
+- *Ascending auctions* (Ausubel and Schwartz, 1999, pages 15 and 16). In the game in which bidders may raise their demand again, three bidders can have two equilibria with different bids and different gains. The extension of the rules to three bidders is ours. The other game of the paper stays open for small price steps.
+- *Fast and reliable news* (Koh and Li, 2026, page 25 of arXiv 2610.25814v1). In one example, news with three possible signals is both faster and more often right in the end than any news that only ever reveals a bad product.
+- *Auctions with a second market* (Babaioff, Immorlica, Li and Lucier, 2022, page 30 of arXiv 2107.05853v2). With two buyers whose values follow the same law, the good always ends up with the one who values it more. The condition that bids rise with the value is not needed.
+- *A standard bet against a claim* (Ramdas, Ruf, Larsson and Koolen, 2022, page 30 of arXiv 2009.03167v3). The standard bet against the claim that errors are small cannot be improved, when each new observation, given those before it, takes no single value with positive probability. This is how we read the authors' word nonatomic for a whole sequence; other readings are not treated.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.25, 26 December 2026, 04:49:14 UTC
 
 Edition v53.25 settles four more questions that other researchers left open in print, and a part of two others: on when large traders keep trading, on fat tails, on the loss from coarse prices, on the choice between experts, and on payment for honest answers. What Lean checks is said for each.
