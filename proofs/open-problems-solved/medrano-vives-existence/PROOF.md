@@ -1,6 +1,6 @@
 # Trading before the opening with market orders: no linear equilibrium, one, or several
 
-Conjecture of Medrano and Vives, Strategic Behavior and Price Discovery, RAND Journal of Economics 32(2), 2001, page 229. Part 1 is the whole answer for two rounds with market orders. The files in `MV` prove it. Part 2 shows that for every number of rounds from two up there are parameters without a linear equilibrium. Part 3 gives three linear equilibria for the same parameters with three rounds. Part 4 is the earlier proof for one set of numbers, which the file `Existence.lean` proves.
+Conjecture of Medrano and Vives, Strategic Behavior and Price Discovery, RAND Journal of Economics 32(2), 2001, page 229. Part 1 is the whole answer for two rounds with market orders. The files in `MV` prove it. Part 2 shows that for every number of rounds from two up there are parameters without a linear equilibrium. Part 3 gives three linear equilibria for the same parameters with three rounds. Part 4 shows that for every number of rounds from three up there are parameters with at least two. Part 5 is the earlier proof for one set of numbers, which the file `Existence.lean` proves.
 
 ## Part 1. The whole answer for two rounds
 
@@ -146,7 +146,7 @@ $$\gamma_a=\frac{H_a}{1+H_a},\qquad\gamma_b=\frac{H_b}{1+H_b}.\qquad\blacksquare
 
 *The two ends.* At $x_a$ and $x_b$ both $c=1$ and $g=H$ hold. The insider's gain from an order in the first round is then the same for every order. The strict second-order condition of the article excludes this.
 
-*Figures.* For precisions of $1$ and $\rho=\mu=\frac{1}{5}$ we have $K=4\gt2\sqrt{2}$, and the formulas give $\gamma_a\approx0.0148$ and $\gamma_b\approx0.0675$. For the numbers of Part 4 they give $\gamma_a\approx0.0000013$ and $\gamma_b\approx0.0573$, and $\gamma=\frac{1}{100}$ lies in between.
+*Figures.* For precisions of $1$ and $\rho=\mu=\frac{1}{5}$ we have $K=4\gt2\sqrt{2}$, and the formulas give $\gamma_a\approx0.0148$ and $\gamma_b\approx0.0675$. For the numbers of Part 5 they give $\gamma_a\approx0.0000013$ and $\gamma_b\approx0.0573$, and $\gamma=\frac{1}{100}$ lies in between.
 
 ## Part 2. Every number of rounds: parameters without an equilibrium
 
@@ -243,7 +243,93 @@ So $\Psi$ has a zero in each of $\left(0,\frac{1}{10}\right)$, $\left(\frac{1}{1
 
 *Figures.* The three have $x_1\approx0.0275$, $0.1964$ and $0.3034$. The variance of the value that is left after the third round is $s_1s_2s_3$ of the variance at the start, about $0.45$, $0.37$ and $0.32$.
 
-## Part 4. The earlier proof for one set of numbers
+## Part 4. Every number of rounds from three up: more than one equilibrium
+
+*Theorem.* Let $T\ge3$, $\tau_u=\tau_\varepsilon=1$, $\mu=\frac{1}{2}$ and $\rho=\frac{1}{4}$. There are $\tau_\theta\gt0$ and $\gamma$ with $0\lt\gamma\lt1$ for which there are two linear equilibria with different $\tau_T$.
+
+*The idea.* Go backwards from the end. For every precision at the end there is exactly one chain of rounds that leads to it, and it starts from one precision $\tau_\theta$. So one can choose the end freely and read off the start. If two different ends belong to the same start, there are two equilibria. For most values, less precision at the end belongs to less at the start. We find a place where this turns round, and then the theorem on intermediate values gives two ends with one start.
+
+### Step 1. One round backwards
+
+Here $K_t^2=4e_t$. So $c_t\le\frac{2\sqrt{e_tx_ts_t}}{1+e_tx_t}\lt1$ for every $x_t\in(0,1)$, and this condition in (9) can be left out.
+
+Count the rounds from the end with $k=T-t=0,1,\ldots,T-1$, and write $x_k$, $s_k$, $c_k$ and $D_k$ for the numbers of round $T-k$. Let $P_k=\frac{1}{\tau_{T-k}}$. So $P_{k+1}=\frac{P_k}{s_k}$, and this is the number $e$ of round $T-k$. With $s+Px=1+(P-1)x$ we get
+
+$$c_k=\frac{2\sqrt{P_kx_k}}{1+P_{k+1}x_k}=\frac{2s_k\sqrt{P_kx_k}}{1+(P_k-1)x_k}.\tag{12a}$$
+
+For $P\ge1$ and $0\lt x\lt1$ let
+
+$$\psi(x;P)=\frac{1}{\sqrt{x}}-\frac{\sqrt{x}}{1-x}+\frac{2\sqrt{P}}{1+(P-1)x}.$$
+
+By (12a), $\sqrt{x_k}s_k\psi(x_k;P_k)=1-2x_k+c_k=D_k$. So $\psi(x_k;P_k)=\frac{1}{L}$ for the number $L$ of this round. With
+
+$$p_k=(1-c_k)\sqrt{\frac{s_k}{x_k}}\gt0,\qquad q_0=0,\qquad q_{k+1}=\frac{1-\gamma^{k+1}}{\gamma}p_k,$$
+
+the conditions (9) say
+
+$$\psi(x_k;P_k)=q_k\qquad\text{for }k=0,1,\ldots,T-1.\tag{13}$$
+
+*Each equation has exactly one solution.* No term of $\psi$ increases in $x$, and the first falls strictly. So $\psi$ falls strictly. Let $q\ge0$. At $x=\frac{1}{(q+2)^2}$ the first term is $q+2$ and the second is at most $\frac{2}{3}$, so $\psi\gt q$. At $x=\frac{9}{10}$ the first term is below $1.1$, the second is above $9$ and the third is at most $2$, so $\psi\lt0$. Hence $\psi(x;P)=q$ has exactly one solution $X(P,q)$. It is continuous in $(P,q)$: $X(P,q)\gt y$ holds exactly if $\psi(y;P)\gt q$, and this remains true for all pairs near $(P,q)$. The same holds with $\lt$.
+
+*The chain.* Fix $\gamma$. Start with $P_0=v\ge1$ and $q_0=0$, and compute $x_0,P_1,q_1,x_1,P_2,\ldots$ in turn. All these numbers are continuous in $v$, and $P_{k+1}\ge P_k$. Put $f(v)=P_T$. Then $f$ is continuous and $f(v)\ge v$. By the lemma of Part 2 the chain is a linear equilibrium for $\tau_\theta=\frac{1}{f(v)}$, and it ends with $\tau_T=\frac{1}{v}$. So it is enough to find $\gamma$ and two numbers $v_1\lt v_3$ with $f(v_1)=f(v_3)$.
+
+We use two bounds. Since $c_k\lt1$, we have $D_k\lt2s_k$, so $\sqrt{x_k}q_k\lt2$ by (13), that is,
+
+$$x_k\lt\frac{4}{q_k^2}\quad\text{if }q_k\gt0.\tag{14}$$
+
+And if $P_1\ge10^8$, then $0.999\le p_0\le1$. For $D_0=0$ gives $x_0=\frac{1+c_0}{2}\ge\frac{1}{2}$ and $s_0=\frac{1-c_0}{2}$. By (12a), $c_0\le\frac{2}{\sqrt{P_1x_0}}\le\frac{3}{\sqrt{P_1}}\le0.0003$. As $p_0=(1-c_0)\sqrt{\frac{1-c_0}{1+c_0}}$ lies between $(1-c_0)^2$ and $1$, the bound follows.
+
+### Step 2. The choice of $\gamma$
+
+Let $v_1=10^8T$. The numbers $x_0$ and $P_1$ do not depend on $\gamma$. Let $V=P_1$ for this $v_1$, and $U=\sqrt{V}$. So $V\ge10^8T$ and $U\ge10^4$. Put $x^\ast=\frac{1}{1+V}$. Then
+
+$$\psi(x^\ast;V)=\sqrt{1+V}\left(1-\frac{1}{V}\right)+U+\frac{1}{U}.$$
+
+This lies between $2U$ and $2.001U$: we have $\sqrt{1+V}=U+\frac{1}{\sqrt{1+V}+U}$, which is between $U+\frac{1}{2.1U}$ and $U+\frac{1}{2U}$, and so $\frac{\sqrt{1+V}}{V}\le\frac{1}{U}+\frac{1}{2U^3}\lt\frac{1}{U}+\frac{1}{2.1U}$.
+
+Choose $G$ by $Gp_0=\psi(x^\ast;V)$, with $p_0$ taken at $v_1$, and $\gamma=\frac{1}{1+G}$, so that $\frac{1-\gamma}{\gamma}=G$. Since $0.999\le p_0\le1$,
+
+$$2U\le G\le2.01U,\qquad\gamma\lt10^{-4}.$$
+
+By this choice $q_1=Gp_0=\psi(x^\ast;V)$ at $v_1$, and therefore $x_1=x^\ast$. From now on $\gamma$ is fixed.
+
+### Step 3. At $v_1$ the start is far away: $f(v_1)\gt\frac{4}{3}V$
+
+At $v_1$ we have $P_2=\frac{V}{1-x^\ast}=1+V$, so $P_2x_1=1$ and $c_1=\sqrt{\frac{V}{1+V}}$. As $4V(1+V)\le(1+2V)^2$, this is at least $\frac{2V}{1+2V}$, so $1-c_1\le\frac{1}{1+2V}$. Also $\sqrt{\frac{s_1}{x_1}}=U$. Hence $p_1\le\frac{U}{1+2V}\lt\frac{1}{2U}$ and
+
+$$q_2=\frac{1-\gamma^2}{\gamma}p_1=(1+\gamma)Gp_1\le1.0001\cdot2.01\cdot\frac{1}{2}\lt1.01.$$
+
+But $\psi\left(\frac{1}{4};P\right)\gt2-\frac{2}{3}=\frac{4}{3}$ for every $P\ge1$. So $x_2\gt\frac{1}{4}$ and $P_3=\frac{P_2}{1-x_2}\gt\frac{4}{3}(1+V)$. As $T\ge3$, $f(v_1)\ge P_3$.
+
+In words: in round $T-1$ the insider is almost indifferent, since $c_1$ is close to $1$. The round before can then be large.
+
+### Step 4. At some $v_2\gt v_1$ the start is nearer: $f(v_2)\lt\frac{4}{3}V$
+
+$P_1$ is continuous in $v$ and at least $v$, and it is $V$ at $v_1$. So there is $v_2$ with $v_1\lt v_2\le\frac{5}{4}V$ at which $P_1=\frac{5}{4}V$. All numbers in this step belong to $v_2$.
+
+*The round $k=1$.* As $P_1\ge10^8$, $1.998U\le q_1=Gp_0\le2.01U$. Let $y=\frac{1.21}{P_1}$. Then $\sqrt{P_1}\ge1.118U$ and
+
+$$\psi(y;P_1)\ge\sqrt{P_1}\left(\frac{1}{1.1}+\frac{2}{2.21}\right)-0.01\gt2.02U\gt q_1.$$
+
+So $x_1\gt y$, and $w=P_2x_1\ge P_1x_1\gt1.21$. By (12a), $c_1\le\frac{2\sqrt{w}}{1+w}$. This falls for $w\ge1$, so $c_1\le\frac{2.2}{2.21}$ and $1-c_1\ge\frac{1}{221}$. By (14), $x_1\le\frac{1.01}{V}$. Therefore
+
+$$p_1\ge\frac{1}{221}\sqrt{\frac{V}{1.01}-1}\ge\frac{U}{226},\qquad q_2\ge Gp_1\ge\frac{V}{113},\qquad P_2-P_1=\frac{P_1x_1}{1-x_1}\lt2.$$
+
+*The rounds $k\ge2$.* We show by induction, for $2\le k\le T$, that $P_k\le\frac{5}{4}V+k$ and, if $k\lt T$, $q_k\ge\frac{V}{113}$. For $k=2$ this was just shown. Let it hold for some $k\lt T$. As $k\lt T\le10^{-8}V$, we have $P_k\lt2V$. By (14), $x_k\lt\frac{4\cdot113^2}{V^2}=\left(\frac{226}{V}\right)^2$. So $P_{k+1}x_k=\frac{P_kx_k}{1-x_k}\lt\frac{110000}{V}\lt0.001$, which gives $P_{k+1}=P_k+P_{k+1}x_k\lt P_k+1$. It also gives $c_k\le2\sqrt{P_{k+1}x_k}\lt\frac{1}{2}$. Hence
+
+$$p_k\ge\frac{1}{2}\sqrt{\frac{1}{x_k}-1}\ge\frac{V}{460},\qquad q_{k+1}\ge Gp_k\ge\frac{2UV}{460}\ge\frac{V}{113}.$$
+
+For $k=T$ we get $f(v_2)=P_T\le\frac{5}{4}V+T\lt\frac{4}{3}V$, because $T\le10^{-8}V$.
+
+In words: here $c_1$ stays a little further from $1$, and this is enough to make every earlier round tiny.
+
+### Step 5. Two ends with one start
+
+Let $e=f(v_1)$. By Steps 3 and 4, $f(v_2)\lt e$ and $v_2\le\frac{5}{4}V\lt e$. Also $f(e)\ge e$. As $f$ is continuous, there is $v_3$ with $v_2\lt v_3\le e$ and $f(v_3)=e$. So $v_1\lt v_2\lt v_3$ and $f(v_1)=f(v_3)$. For $\tau_\theta=\frac{1}{e}$ and the $\gamma$ of Step 2 there are two linear equilibria, one with $\tau_T=\frac{1}{v_1}$ and one with $\tau_T=\frac{1}{v_3}$. $\blacksquare$
+
+*Figures.* These were computed and are not part of the proof. For $T=3$ the construction gives $\gamma\approx2.04\cdot10^{-5}$ and $\tau_\theta\approx1.15\cdot10^{-9}$. At the end the price is about $2.89$ times as precise as at the start in one equilibrium and about $2.00$ times in the other. For $T=4$, $5$ and $8$ the numbers $\gamma$ and $\tau_\theta$ are a little smaller still, and the two ratios are the same to three digits.
+
+## Part 5. The earlier proof for one set of numbers
 
 This part stands by itself. Lean uses slightly different bounds in the two cases at the end.
 

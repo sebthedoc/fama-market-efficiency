@@ -2,6 +2,31 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.37, 26 December 2026
+
+Edition v53.37 settles three more questions that other researchers left open in print, and a part of two others. It also gives fuller answers to two that are already in the collection: the question of Gromb and Vayanos, until now solved in part, is now solved whole. Lean has checked the statement of each answer.
+
+Fuller answers:
+
+- *Arbitrageurs who need collateral* (problem 136: Gromb and Vayanos, Journal of Financial Economics, 2002, page 17 of the authors' version). When the supply shock is uncertain, an equilibrium always exists, for every number of trading periods and all bounded shocks. Until now this half was proved on paper only; now it is in Lean, and the problem is no longer marked as solved in part. As said before, the equilibrium need not be unique.
+- *Trading before the opening* (problem 113: Medrano and Vives, RAND Journal of Economics, 2001, page 229). With market orders uniqueness fails for some parameters with every number of rounds from three up. Until now this page showed it for three rounds only. The earlier Lean files are unchanged, and five are new.
+
+New:
+
+- *Refusing payments in a channel* (Bastankhah and others, 2022, page 11 of arXiv 2209.11936v1). The conjecture is true as a worst case over the fees: no deterministic rule has a better guarantee than about 2.62 times the cost of a planner who knows all payments beforehand, as soon as the fixed part of the rejection fee is small enough. For some other fees a guarantee of 2 is possible.
+- *Agents with more neighbours* (Zhang and Vasconcelos, 2023, page 7 of arXiv 2309.16931v1). The authors conjectured that the expected potential increases with the number of neighbours. It does not in general: from any regular network to any regular network with one more neighbour for each agent it falls, when the choices are nearly random and when they are nearly exact. Between these it can also rise.
+- *Prices that overshoot* (Roşu, Review of Financial Studies, 2009, page 4621, footnote 34). Overshooting does not hold without restrictions on how often orders of each size arrive. If orders for one unit and for two arrive equally often, there is an exact example in which the price rises a little at once and much more afterwards. If the arrival rates of all sizes are equal, no size overshoots.
+- *One asset on several exchanges, a part* (Malamud and Rostek, American Economic Review, 2017, page 3335, footnote 18). The equilibrium is unique whenever no trader can trade the same asset in two exchanges. If some can, there is at most one equilibrium in which every order of a trader moves the prices. Whether there can be another one stays open.
+- *Do larger groups learn faster, a part* (Rospuskova, 2026, page 19 of arXiv 2612.04712v1). If everybody sees everybody, signals are symmetric with finitely many values and there are two actions, three people learn at least as fast as two, and a group of 2n - 1 at least as fast as a group of n. Whether each added person helps stays open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.36, 26 December 2026
 
 Edition v53.36 settles six more questions that other researchers left open in print, and a part of two others. They are about fast news, goods of unknown quality, the sale of advice, market makers, beliefs, and people who learn from each other. Lean has checked the statement of each answer.

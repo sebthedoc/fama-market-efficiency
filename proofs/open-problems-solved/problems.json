@@ -1827,7 +1827,7 @@
   "question": "Does trading before the opening always have a linear equilibrium when an insider takes part?",
   "source": "Medrano and Vives",
   "place": "RAND Journal of Economics 32, 2001, page 229",
-  "answer": "No. With market orders both halves fail for some parameters. For every number of rounds from two up there are parameters without any linear equilibrium. With two rounds there is never more than one, and we give exactly when there is one. With three rounds there can be at least three for the same parameters.",
+  "answer": "No. With market orders both halves fail for some parameters. For every number of rounds from two up there are parameters without any linear equilibrium. With two rounds there is never more than one, and we give exactly when there is one. For every number of rounds from three up there are parameters with more than one, and with three rounds there can be three.",
   "theorems": [
    "MedranoVivesExistence.market_order_no_pair",
    "MedranoVivesExistence.market_order_nonexistence",
@@ -1840,7 +1840,17 @@
    "MVT2.no_equilibrium_explicit",
    "MVT2.exists_parameters_none",
    "MVT2.three_equilibria",
-   "MVT2.not_unique_three"
+   "MVT2.not_unique_three",
+   "MVT2.XX_cont",
+   "MVT2.BChain.equilibrium",
+   "MVT2.st_chain",
+   "MVT2.st_cont",
+   "MVT2.est_first",
+   "MVT2.est_later",
+   "MVT2.est_jump",
+   "MVT2.est_p0",
+   "MVT2.two_equilibria",
+   "MVT2.exists_parameters_two"
   ],
   "edition": "v53.31",
   "part": false,
@@ -2172,14 +2182,18 @@
   "question": "When arbitrageurs with little capital face an uncertain supply, is there one equilibrium?",
   "source": "Gromb and Vayanos",
   "place": "Journal of Financial Economics 66, 2002, end of Section 3.2, page 17 of the authors' version",
-  "answer": "A part in Lean: the equilibrium need not be unique. There is a market with two equilibria, in which the arbitrageurs hold 4 or 6 units. That an equilibrium always exists is proved on paper and not in Lean.",
+  "answer": "The equilibrium need not be unique: there is a market with two equilibria, in which the arbitrageurs hold 4 or 6 units. An equilibrium always exists. This holds for every number of trading periods and all bounded shocks.",
   "theorems": [
    "GrombVayanos.not_unique",
    "GrombVayanos.f_spec",
-   "GrombVayanos.f_deriv"
+   "GrombVayanos.f_deriv",
+   "GrombVayanosLaws.exists_equilibrium_on_supports",
+   "GrombVayanosLaws.exists_symmetric_equilibrium",
+   "GrombVayanosLaws.exists_competitive_equilibrium",
+   "GrombVayanosLaws.example_admissible"
   ],
   "edition": "v53.35",
-  "part": true
+  "part": false
  },
  {
   "name": "pagano-roell-1996-batch-auction",
@@ -2334,5 +2348,91 @@
   ],
   "edition": "v53.36",
   "part": false
+ },
+ {
+  "name": "malamud-rostek-2017-uniqueness",
+  "title": "With many connected exchanges, price impacts are settled in only one way",
+  "question": "When assets trade in many connected exchanges, is there only one equilibrium?",
+  "source": "Malamud and Rostek",
+  "place": "American Economic Review 107, 2017, footnote 18, page 3335",
+  "answer": "A part. The equilibrium is globally unique whenever no trader can trade the same asset in two exchanges. If some traders can, there is at most one equilibrium in which every order of a trader moves the prices. Whether there can be another one, in which some orders move no price, stays open.",
+  "theorems": [
+   "MalamudRostek2017.global_uniqueness",
+   "MalamudRostek2017.example_K2_I3_valid",
+   "MalamudRostek2017.global_uniqueness_singular_V",
+   "MalamudRostek2017.example_singular_V_valid"
+  ],
+  "edition": "v53.37",
+  "part": true
+ },
+ {
+  "name": "bastankhah-etal-one-channel-ratio",
+  "title": "Without knowing the future, the best guarantee on a one-way payment channel is about 2.62, for the worst fees",
+  "question": "Accept a payment, reject it or refill the channel: is about 2.62 the best guarantee without knowing the future?",
+  "source": "Bastankhah, Chatterjee, Maddah-Ali, Schmid, Svoboda and Yeo",
+  "place": "arXiv:2209.11936v1, 2022, Conjecture 1, page 11",
+  "answer": "Yes, as a worst case over the fees. No deterministic rule has a better guarantee than about 2.62 times the cost of a planner who knows all payments beforehand, as soon as the fixed part of the rejection fee is small enough. For some other fees a guarantee of 2 is possible.",
+  "theorems": [
+   "Channel.no_better_ratio",
+   "Channel.conjecture_one",
+   "Channel.ratio_two"
+  ],
+  "edition": "v53.37",
+  "part": false
+ },
+ {
+  "name": "expected-potential-connectivity",
+  "title": "More neighbours do not raise the expected potential of a coordination game",
+  "question": "Do people who coordinate on a network earn more together if each has more neighbours?",
+  "source": "Zhang and Vasconcelos",
+  "place": "arXiv:2309.16931v1, 2023, Remark 2 in Section VI, page 7",
+  "answer": "No. In the whole range of the conjecture the expected potential does not increase with the number of neighbours. From any regular network to any regular network with one more neighbour for each agent it falls, when the choices are nearly random and when they are nearly exact.",
+  "theorems": [
+   "ExpectedPotential.phi_decreases_large",
+   "ExpectedPotential.reward_decreases_large",
+   "ExpectedPotential.conjecture_fails_everywhere",
+   "ExpectedPotential.conjecture_false"
+  ],
+  "edition": "v53.37",
+  "part": false
+ },
+ {
+  "name": "rosu-2009-price-overshooting",
+  "title": "After a market order the price need not overshoot",
+  "question": "Does the price always jump too far after a large market order and then come back?",
+  "source": "Roşu",
+  "place": "Review of Financial Studies 22, 2009, footnote 34, page 4621",
+  "answer": "No, not without restrictions. If orders for one unit and for two units arrive equally often, there is an exact example in which the price rises a little at once and much more afterwards. If the arrival rates of all order sizes are equal, no order size overshoots.",
+  "theorems": [
+   "Rosu.no_overshooting",
+   "Rosu.never_overshoots",
+   "Rosu.equal_rates_hazard",
+   "Rosu.example_book",
+   "Rosu.footnote34_false"
+  ],
+  "edition": "v53.37",
+  "part": false
+ },
+ {
+  "name": "rospuskova-2026-learning-rate-monotonicity",
+  "title": "Three people who watch each other learn at least as fast as two",
+  "question": "Do larger groups learn faster from each other's choices?",
+  "source": "Rospuskova",
+  "place": "arXiv:2612.04712v1, 2026, Section 5, page 19",
+  "answer": "A part. If everybody sees everybody, signals are symmetric with finitely many values and there are two actions, then three people learn at least as fast as two, and for every n a group of 2n - 1 learns at least as fast as a group of n. Whether each added person helps stays open.",
+  "theorems": [
+   "Rospuskova.step0_holder",
+   "Rospuskova.step1_all_wrong_H",
+   "Rospuskova.step1_all_wrong_L",
+   "Rospuskova.step2_lower_bound",
+   "Rospuskova.step3_upper_bound",
+   "Rospuskova.step4_u_strictMono",
+   "Rospuskova.r_double_minus_one_ge",
+   "Rospuskova.r3_ge_r2",
+   "Rospuskova.ex3_r3_ge_r2",
+   "Rospuskova.ex3_r_double_minus_one_ge"
+  ],
+  "edition": "v53.37",
+  "part": true
  }
 ]

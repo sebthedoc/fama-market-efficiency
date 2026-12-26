@@ -1,1 +1,1 @@
-Edition v53.36: Six more open problems solved and two in part, checked by Lean: fast news, markets for goods of unknown quality, selling advice and a fund, a market maker without a limit, asking for beliefs, informed trading with a lognormal value, and people who learn from each other
+Edition v53.37: Three more open problems solved and two in part, and fuller answers to two, checked by Lean: payment channels, agents who choose a side, prices that overshoot, markets with several exchanges, groups that learn, arbitrageurs who need collateral, and trading before the opening

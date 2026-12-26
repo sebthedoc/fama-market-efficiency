@@ -2,7 +2,7 @@
 
 The question comes from Denis Gromb and Dimitri Vayanos, Equilibrium and welfare in markets with financially constrained arbitrageurs, Journal of Financial Economics 66, 2002, end of Section 3.2. Equation numbers with a prime below are ours. Numbers without a prime are those of the paper.
 
-The file `Main.lean` proves part A. Parts B and C are proved here only.
+The file `Main.lean` proves part A. The file `ExistenceLaws.lean` proves part B for every $T\ge2$ and all laws named there. It takes another way than the text below. It uses a fixed point theorem for continuous maps of the plane, which it proves, in place of Kakutani's theorem. And it shows directly, going backwards from the last period, that no other plan of an investor or an arbitrageur is better, also none that treats the two assets differently. The equilibrium it finds is symmetric: opposite premia and opposite positions in $A$ and $B$. Part C is proved here only.
 
 ## The equations
 
