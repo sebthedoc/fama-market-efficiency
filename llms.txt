@@ -1,6 +1,27 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.10`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.11`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.11
+
+Edition v53.11 brings four new background texts and four new sections: 3.5.5 in Chapter 3, 10.8.1 in Chapter 10, and 12.2.1 and 12.11.1 in Chapter 12.
+
+What speaks against them, and what is not shown:
+
+- All of it is theory with invented figures. No market has been measured, and no case is offered as support.
+- *When does a smaller mistake last longer?* finds no law that smaller means longer. It happens in a model only if the chance of ending rises faster than in proportion to the error. In a model by Doblas-Madrid and Lansing, looser lending makes bubbles last longer, which speaks against a simple reading of ours.
+- *Harmless apart, not together* holds for small errors. The number of new believers that one believer wins has been measured for no market.
+- The best way to pay correctors needs a day on which the value is known, or a later figure that is right on average. Where that never comes, each of the two rules we looked at has a fault: one wastes money, and the other can be cheated by a group with enough capacity. The best rule for that case is open. The waste is computed and not proved.
+- Much was known before. That two causes can be calm apart and swing together was shown by Bélair and Mackey in 1989, and the condition is the old one of the hog cycle. That a stricter limit on loans can lengthen a bubble is known from Gai and Haworth (2024). That prices can be tested only together with a view of the return people expect was written by Fama. The texts say which works we read only in part or could not open.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these four texts yet.
+
+*Which wrong prices can be found out, and which cannot* (8 pages, Chapter 3): what shows that a price is wrong can be seen before anything has gone wrong. A thing that ends, a second thing like it, or payouts that come steadily shorten the wait for proof. Where a whole kind is dear alike and nobody knows what return people ask for, or where nothing is paid and no date is promised, prices and payouts can never show it. This is about proof, and not about what makes a mistake end.
+
+*Harmless apart, not together* (10 pages, Chapter 10): a mistaken belief that wins fewer than one new believer for each one lost dies out. So do swings from late supply that answers less strongly than demand. Together they can keep a price swinging between too high and too low.
+
+*When does a smaller mistake last longer?* (8 pages, Chapter 12): some wrong prices are ended by their own size, because holders fail on their loans, new units flood the market, or people notice. A remedy that takes away the size then takes away a part of the end. Chapter 12 has a list for six such ends, and says what to put beside a remedy on the size.
+
+*The best way to pay those who correct prices* (21 pages, Chapters 7 and 12): for each error there is a least sum that the other traders must lose. For normal news it is met by one simple rule: raise every gain and every loss of the correctors by the same share. Doubling them halves the typical miss and costs the others about twice as much. Money for being present buys nothing in this model, and money for capacity costs more than it must.
 
 ## Corrected and new in v53.10
 
@@ -521,6 +542,7 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/going-wrong/background/what-trading-does-to-a-price.pdf`: "What trading does to a price", 24 pages.
 - `monograph/seeing-wrong/background/the-same-thing-at-two-prices.pdf`: "The same thing at two prices", 24 pages.
 - `monograph/seeing-wrong/background/least-wait.pdf`: "Why an absurd price cannot be refuted in time", 7 pages.
+- `monograph/seeing-wrong/background/which-wrong-prices.pdf`: "Which wrong prices can be found out, and which cannot", 8 pages.
 - `monograph/going-wrong/background/absurd-prices.pdf`: "Absurd prices", 28 pages.
 - `monograph/fast-moves/background/prices-that-move-without-a-reason.pdf`: "Prices that move without a reason", 27 pages.
 - `monograph/fast-moves/background/when-nobody-knows.pdf`: "When nobody knows", 50 pages.
@@ -568,9 +590,12 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/not-corrected/background/when-does-a-wrong-price-last.pdf`: "When does a wrong price last?", 26 pages.
 - `monograph/not-corrected/background/who-stays-to-correct.pdf`: "Who stays to correct?", 5 pages.
 - `monograph/what-helps/background/what-helps.pdf`: "What helps", 37 pages, companion work.
+- `monograph/what-helps/background/when-does-a-smaller-mistake-last-longer.pdf`: "When does a smaller mistake last longer?", 8 pages.
 - `monograph/who-pays/background/who-wins.pdf`: "Who wins, and what can be seen from outside", 48 pages, companion work.
+- `monograph/who-pays/background/harmless-apart.pdf`: "Harmless apart, not together", 10 pages.
 - `monograph/how-large/background/when-the-terms-change.pdf`: "When the terms change", 75 pages, companion work.
 - `monograph/how-large/background/two-accounts.pdf`: "Two accounts for the least error", 12 pages.
+- `monograph/how-large/background/best-pay.pdf`: "The best way to pay those who correct prices", 21 pages.
 - `monograph/how-long/background/what-ends-a-mistake-that-feeds-itself.pdf`: "What ends a mistake that feeds itself?", 9 pages.
 - `monograph/how-long/background/how-long-can-a-mistake-last.pdf` and `findings/from-the-works/results-kept-from-the-workshop.pdf`: companion works new in `v43.0`, see above.
 - `monograph/open/background/the-record.pdf`: "The record", 63 pages: cases, open questions, and ideas found false, empty or already known.

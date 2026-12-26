@@ -1,0 +1,10 @@
+\section{Errors that end because people learn from prices}\label{s:sec:learning}
+Let an error of the size $e$ show itself only as a steady drift $e$ a year in something that also moves by chance, with the spread $\sigma$ in a year. People weigh `there is an error of just this size' against `there is none', and act when the evidence for the first has grown to a set amount $B>0$. Evidence is the logarithm of how much more likely the first makes what was seen.
+
+\begin{proposition}[half the error, twice the sum]\label{s:prop:learn} The mean life of the error is $T=2B\sigma^2/e^2$, and the sum of a single error is $eT=2B\sigma^2/e$. With an independent sure end of the yearly chance $\delta$ the sum is
+\[ \frac e\delta\bigl(1-\exp(-B\theta)\bigr),\qquad \theta=-\tfrac12+\sqrt{\tfrac14+\delta/m},\quad m=\frac{e^2}{2\sigma^2} . \]\end{proposition}
+\begin{proof} While the error is there, the evidence is a Brownian motion with the drift $m$ and the variance $2m$ a year. Its mean time to $B$ is $B/m$. For the second part, $\exp(\theta X_t-\delta t)$, with $X$ the evidence and $\theta>0$, keeps its mean if $m\theta+m\theta^2=\delta$, and it is bounded until $X$ reaches $B$. So the time $\tau$ of reaching $B$ has $\E\exp(-\delta\tau)=\exp(-B\theta)$, and the mean life with the sure end is $(1-\E\exp(-\delta\tau))/\delta$.\end{proof}
+
+So half the error takes four times as long to be noticed and adds up to twice as much. Who does not know the size beforehand needs longer still.
+
+\emph{How soon must a sure end come?} Whether a smaller error then lowers the sum depends only on $B$ and on $\delta T$, the chance of a sure end times the life without it. The turn comes at $\delta T=1.12$ for $B=1$, at 1.17 for $B=3$ and at 1.22 for $B=10$ \numbers. For very large $B$ the time to learn is nearly fixed, and the turn is at 1.26, the root of $\exp(x)=1+2x$ above zero. In words: a sure end must come, on average, a little sooner than people would learn by themselves. A remedy that makes a hidden error smaller then lowers the sum, and otherwise it raises it.

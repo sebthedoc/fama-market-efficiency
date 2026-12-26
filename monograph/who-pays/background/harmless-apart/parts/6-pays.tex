@@ -1,0 +1,19 @@
+\section{Who pays}\label{h:sec:pays}
+Count for each party what it pays above the value, or gets below it, when it buys, and the reverse when it sells. Whoever holds units makes good what wears out. Believers and those who follow the opposite mistake hold $F$ in all; ordinary buyers, who only look at the price, hold $-e$, less when it is dear and more when it is cheap; makers sell what is built. The units held add up to $F-e=V$, so what one party gains another loses. Nobody who knows the value trades here.
+
+\begin{proposition}\label{h:prop:pays} In a steady swing at the delay $\ell^*$, in straight lines, the gains for each unit of $\int e^2$ are
+\begin{align*}
+\text{ordinary buyers:}&\quad\omega,\\
+\text{the mistaken:}&\quad-b\,\frac{\nu^2+a\omega}{a^2+\nu^2},\\
+\text{makers:}&\quad\frac{\nu^2(b-\omega)+a\omega(b-a)}{a^2+\nu^2}.
+\end{align*}
+They add up to zero. So if $n<1$ and $b\le\omega$, makers lose, together with the mistaken.\end{proposition}
+\begin{proof} Whoever holds $Q$ and makes good the wear buys $Q'+\omega Q$ a year at $e$ above the value, and gains $-\int e(Q'+\omega Q)$. For $Q=-e$ over full swings this is $\omega\int e^2$, since $\int ee'=0$. For $Q=F$, (\ref{h:eq:F}) makes $F$ equal to $b/(a+i\nu)$ times $e$, and the average of $e(F'+\omega F)$ over that of $e^2$ is the real part of $b(i\nu+\omega)/(a+i\nu)$. Makers gain $\int e(t)\varkappa e(t-\ell)\,dt$, which is $\varkappa\cos(\nu\ell)\int e^2$, and (\ref{h:eq:least}) gives the cosine. For $n<1$ and $b\le\omega$ neither term is above zero, and the second is below.\end{proof}
+
+The makers lose because their units arrive at the wrong time. One swing then takes less than four delays, so what is ordered when the price is high comes mostly when it is low. For $\omega=a$ the three gains are $1$, $-n$ and $-(1-n)$: the weaker the belief, the larger the makers' part of the bill.
+
+At longer delays, with a limited number of people, the ordinary buyers' gain and the sum of zero are still proved for any even swing. The split between the other two is computed. Makers lost in all eight cases tried, and more than at $\ell^*$: for $n=0.9$, $\eta_S/\eta_D=0.5$ and $\omega=a$ they lose 0.29 at a delay of 5 stays and 0.40 at 8, where the formula has 0.10 at $\ell^*$.
+
+\emph{It can be the other way.} If units last much longer than beliefs, swings are slow against the delay, units still arrive while the price is high, and makers can gain. With $\omega=a/20$, $n=0.9$ and $\eta_S/\eta_D=0.5$ they do at $\ell^*$. With $n=0.5$ they lose there too. So the statement that late makers lose is proved for $n<1$ and $b\le\omega$, and can go either way when units last longer.
+
+Who buys by the price gains here without knowing anything about beliefs or makers. This is the pay for standing ready on both sides. That nobody else takes this pay is an assumption: if people who know the value come in, they share it, and with enough of them the swings end (Section~\ref{h:sec:turns}).

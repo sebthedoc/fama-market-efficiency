@@ -1,0 +1,77 @@
+1. FRONTIER, Sigma=1 a=.5 s=1 (V0=1)
+  k=0.1 L_crit=0.8944 lot switch 2s sqrt(ka)=0.4472
+   L= 0.3 V*=0.6897 V*lot=0.6646 Vprice=0.6897 ratio=1.0000 formula=1.0000
+   L= 0.5 V*=0.4444 V*lot=0.4444 Vprice=0.4444 ratio=1.0000 formula=1.0000
+   L= 0.8 V*=0.2381 V*lot=0.2381 Vprice=0.2381 ratio=1.0000 formula=1.0000
+   L= 1.0 V*=0.1667 V*lot=0.1667 Vprice=0.2000 ratio=1.2000 formula=1.2000
+   L= 1.2 V*=0.1220 V*lot=0.1220 Vprice=0.2000 ratio=1.6400 formula=1.6400
+   L= 1.5 V*=0.0816 V*lot=0.0816 Vprice=0.2000 ratio=2.4500 formula=2.4500
+   L= 2.0 V*=0.0476 V*lot=0.0476 Vprice=0.2000 ratio=4.2000 formula=4.2000
+   L= 3.0 V*=0.0217 V*lot=0.0217 Vprice=0.2000 ratio=9.2000 formula=9.2000
+  k=0.3 L_crit=0.6325 lot switch 2s sqrt(ka)=0.7746
+   L= 0.3 V*=0.8696 V*lot=0.8064 Vprice=0.8696 ratio=1.0000 formula=1.0000
+   L= 0.5 V*=0.7059 V*lot=0.6773 Vprice=0.7059 ratio=1.0000 formula=1.0000
+   L= 0.8 V*=0.4839 V*lot=0.4839 Vprice=0.6000 ratio=1.2400 formula=1.2400
+   L= 1.0 V*=0.3750 V*lot=0.3750 Vprice=0.6000 ratio=1.6000 formula=1.6000
+   L= 1.2 V*=0.2941 V*lot=0.2941 Vprice=0.6000 ratio=2.0400 formula=2.0400
+   L= 1.5 V*=0.2105 V*lot=0.2105 Vprice=0.6000 ratio=2.8500 formula=2.8500
+   L= 2.0 V*=0.1304 V*lot=0.1304 Vprice=0.6000 ratio=4.6000 formula=4.6000
+   L= 3.0 V*=0.0625 V*lot=0.0625 Vprice=0.6000 ratio=9.6000 formula=9.6000
+2. PRICE ONLY WITH A LOT, 2k > V0/2: least mean loss at mean error v, by linear programming over outcomes
+   k=0.3 v=0.8: program 0.31623, formula c(2k)(V0-v)/(V0-2k) 0.31623, ratio to lot frontier 1.0206 formula 1.0206
+   k=0.4 v=0.9: program 0.22361, formula c(2k)(V0-v)/(V0-2k) 0.22361, ratio to lot frontier 1.2500 formula 1.2500
+   k=0.3 v=0.65: program 0.55340, formula c(2k)(V0-v)/(V0-2k) 0.55340, ratio to lot frontier 1.0206 formula 1.0206
+3. WAYS TO PAY, k=.1: V, least loss, top-up rho, rebate per capacity f and ratio, coin bonus alpha and ratio
+   V=0.18 L*=0.9545 rho=0.0541 loss=0.9545 | f=0.010 loss=0.9558 ratio=1.0014 | alpha=0.1414 loss=1.0062 ratio=1.0541
+   V=0.15 L*=1.0646 rho=0.1547 loss=1.0646 | f=0.025 loss=1.0756 ratio=1.0104 | alpha=0.2236 loss=1.2293 ratio=1.1547
+   V=0.10 L*=1.3416 rho=0.4142 loss=1.3416 | f=0.050 loss=1.4230 ratio=1.0607 | alpha=0.3162 loss=1.8974 ratio=1.4142
+   V=0.05 L*=1.9494 rho=1.0000 loss=1.9494 | f=0.075 loss=2.4367 ratio=1.2500 | alpha=0.3873 loss=3.8987 ratio=2.0000
+   V=0.02 L*=3.1305 rho=2.1623 loss=3.1305 | f=0.090 loss=5.4447 ratio=1.7393 | alpha=0.4243 loss=9.8995 ratio=3.1623
+   V=0.01 L*=4.4497 rho=3.4721 loss=4.4497 | f=0.095 loss=10.4474 ratio=2.3479 | alpha=0.4359 loss=19.8997 ratio=4.4721
+4. TWO LEVELS, lam=1, V0=1
+   worst bill of the linear rule: y=0.011635 V=0.101006 ratio=1.123566
+   y=0.01: Vhat 0.09019033 direct 0.09019033; i 4.50951666, mean of R(v) 4.50951666
+   y=0.3: Vhat 0.61983737 direct 0.61983737; i 1.03306229, mean of R(v) 1.03306229
+   y=3.0: Vhat 0.92767396 direct 0.92767396; i 0.15461233, mean of R(v) 0.15461233
+   lot tangent V=0.208902, R=2.524619
+   L^2/(4ks^2)=0.1: V*=0.95083 with lot 0.84255; normal news of the same a, Sigma: 0.95238 lot 0.88820
+   L^2/(4ks^2)=0.5: V*=0.77046 with lot 0.64794; normal news of the same a, Sigma: 0.80000 lot 0.75000
+   L^2/(4ks^2)=1.0: V*=0.58020 with lot 0.50211; normal news of the same a, Sigma: 0.66667 lot 0.64645
+   L^2/(4ks^2)=2.0: V*=0.30518 with lot 0.29588; normal news of the same a, Sigma: 0.50000 lot 0.50000
+   L^2/(4ks^2)=4.0: V*=0.06227 with lot 0.06227; normal news of the same a, Sigma: 0.33333 lot 0.33333
+   L^2/(4ks^2)=8.0: V*=0.00133 with lot 0.00133; normal news of the same a, Sigma: 0.20000 lot 0.20000
+   chain check of the lower bound: least phi_delta-phi over v (0 as delta->0)
+     delta 0.01 max|diff| 1.0504920672621134
+     delta 0.001 max|diff| 0.18169086851426464
+     delta 0.0001 max|diff| 0.020135428560267066
+5. DELAYED PRICE MATCH, normal news Sigma=1 a=.5 s=1 k=.1
+   V=0.18 h=0.05: rho=0.2656 best omega*h=1.687 pushing pays above T_c=250.371; market capacity 4.773; T_c/T=52.460
+   V=0.18 h=0.2: rho=0.0905 best omega*h=20.375 pushing pays above T_c=1226.138; market capacity 4.773; T_c/T=256.912
+   V=0.18 h=1.0: rho=0.0547 best omega*h=120.909 pushing pays above T_c=1450.368; market capacity 4.773; T_c/T=303.894
+   V=0.18 h=3.0: rho=0.0541 best omega*h=133.405 pushing pays above T_c=200.330; market capacity 4.773; T_c/T=41.975
+   V=0.15 h=0.05: rho=0.6270 best omega*h=1.418 pushing pays above T_c=53.181; market capacity 5.323; T_c/T=9.991
+   V=0.15 h=0.2: rho=0.2282 best omega*h=14.039 pushing pays above T_c=264.174; market capacity 5.323; T_c/T=49.630
+   V=0.15 h=1.0: rho=0.1552 best omega*h=58.012 pushing pays above T_c=236.410; market capacity 5.323; T_c/T=44.414
+   V=0.15 h=3.0: rho=0.1547 best omega*h=57.810 pushing pays above T_c=32.142; market capacity 5.323; T_c/T=6.038
+   V=0.1 h=0.05: rho=1.1431 best omega*h=1.398 pushing pays above T_c=33.216; market capacity 6.708; T_c/T=4.952
+   V=0.1 h=0.2: rho=0.4962 best omega*h=13.983 pushing pays above T_c=107.206; market capacity 6.708; T_c/T=15.981
+   V=0.1 h=1.0: rho=0.4143 best omega*h=39.031 pushing pays above T_c=60.743; market capacity 6.708; T_c/T=9.055
+   V=0.1 h=3.0: rho=0.4142 best omega*h=32.263 pushing pays above T_c=8.220; market capacity 6.708; T_c/T=1.225
+   V=0.05 h=0.05: rho=1.6306 best omega*h=7.649 pushing pays above T_c=59.297; market capacity 9.747; T_c/T=6.084
+   V=0.05 h=0.2: rho=1.0229 best omega*h=13.861 pushing pays above T_c=63.398; market capacity 9.747; T_c/T=6.504
+   V=0.05 h=1.0: rho=1.0000 best omega*h=45.144 pushing pays above T_c=29.483; market capacity 9.747; T_c/T=3.025
+   V=0.05 h=3.0: rho=1.0000 best omega*h=0.000 pushing pays above T_c=4.031; market capacity 9.747; T_c/T=0.414
+   several equilibria, a=0, Sigma h=1, rho=10, 2k=45: roots V = [20.9109, 2.7684, 0.4653]
+   push simulated: gain per u^2 0.00466, formula 0.00466
+6. PAYERS WHO REACT, V0=.09 a=.5 Sigma=.09 k=.01 s0=1 l0=.25
+   price only: V=.02 loss per unit 0.2646; exit at .40: V_min=0.01000, 1+rho=1.4142
+   F0=0.05 eta=2.0: l=0.6250 s=0.1600 Psi=0.3125 (grid 0.3125) V_min=0.01530
+   F0=0.1 eta=2.0: l=0.3125 s=0.6400 Psi=0.1562 (grid 0.1562) V_min=0.04053
+   F0=0.05 eta=1.5: l=2.7778 s=0.0270 Psi=0.9259 (grid 0.9259) V_min=0.00205
+   F0=.05 eta=2, price only: loss per unit 0.38024280170559616 0.8697571982944038
+7. COUNTEREXAMPLES, Sigma=1 a=.5 s=1 k=.1 V=.1
+   c, L*, gap 0.9486832980505138 1.3416407864998738 0.39295748844936007
+   noise .5/2 half the time:  0.6708203932499369 with mean size 1.25 1.6770509831248424
+   lot k=.4 V=.8: 0.35777087639996635 no lot 0.4472135954999579
+   foolish price k=.3: capacity 61.87980193532711 mean error 0.19
+   one corrector with top-up: V= 0.4641588833612779 best by search 0.4641589635715534

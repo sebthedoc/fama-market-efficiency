@@ -1,0 +1,15 @@
+\section{One error that does not end needs more than one successor}\label{h:sec:one}
+First keep the price from falling below the value, say because people who know the value buy there. Can one error last without a break? Without new units each believer has to be replaced by one other. With new units that is not enough, since they take part of the push away. The number needed is
+\[ n_0=1+\frac{\varkappa}{\omega}=1+\frac{\eta_S}{\eta_D}. \]
+\begin{theorem}[\Alive, Theorem 9.1]\label{h:thm:one} If $n<n_0$ and push and error stay below some bound, the sum of the error over the years is finite as long as it lasts without a break. If people give up at a steady rate, the error goes to zero. This holds for any delay with a bound and whatever correctors do.\end{theorem}
+The reason is a count. Over a long time every unit ordered arrives, however late, so lateness does not help one error that never ends.
+
+\emph{An error may come back.} When the new units have ended an error, some people still believe. If the price then waits at the value, and the extra units are gone before the belief is, those who are left can start the next error. With prompt units and a limited number of people the sum of all errors is still finite (\Alive, Proposition~9.4). With late units it need not be. One case can be done by hand.
+
+\begin{proposition}\label{h:prop:rounds} Let the price stop at the value while units are too many. Let extra units go so fast that $V(t)=(\varkappa/\omega)e(t-\ell)$, and let $e^{(n-1)a\ell}\le\varkappa/\omega$. Then errors come again and again. Each lasts $\ell$ years, each pause lasts $\ell$ years, and each error starts with
+\[ g=e^{(n-2)a\ell} \]
+times the push of the one before. So they fade if $n<2$ and grow if $n>2$.\end{proposition}
+\begin{proof} Let an error start at the date 0 with the push $F_0$ and no extra units. For $\ell$ years none arrive, so $e=F$ and $F$ grows by the factor $e^{(n-1)a\ell}$. Then the first arrive, $V=(\varkappa/\omega)F_0$, which is at least $F$. So the error ends. While the price waits at the value $F$ falls at the rate $a$. The units ordered during the error go on arriving for $\ell$ years, and their number follows the error of $\ell$ years ago, which rose if $n>1$ and fell at the rate $(1-n)a$, no faster than $F$, if $n\le1$. So $V\ge F$ all the time. After $2\ell$ years no more arrive, and the next error starts with $F_0e^{(n-1)a\ell}e^{-a\ell}$.\end{proof}
+Here any strength of supply above a certain size will do, and one lasting error would need $n_0\ge1+e^{(n-1)a\ell}$ successors, more than two if $n>1$. When extra units go less fast the need is another. In a computed example with $\omega=5a$ and $\varkappa=10a$, so that $n_0=3$, errors return for ever from 2.84 successors on if units come 0.3 stays of a believer late, from 2.30 on at one stay and from 1.86 on at three. It is always above one.
+
+So behind a price that stops at the value late supply alone does not make a weak belief last. For that the price must be able to fall too low.

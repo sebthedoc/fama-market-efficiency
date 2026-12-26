@@ -1,0 +1,98 @@
+\section{News that is not normal: two levels}\label{bp:sec:two}
+
+The value is $+1$ or $-1$ and jumps from each level to the other at the rate $\lambda$. So $V_0=1$, and the covariance is that of normal news with $a=2\lambda$ and $\Sigma=4\lambda$. For $V$ in $(0,1)$ write $q=\sqrt{1-V}$.
+
+\num{12}\begin{theorem}\label{bp:thm:twolevel}
+Proved. For two levels, nobody foreseeing, in the long run,
+\[
+ R(V)=\lambda q\ln((1+q)/(1-q)),\qquad q=\sqrt{1-V},
+\]
+and the least loss with all ways to pay, no lot, is $L^*(V)=2\sz\sqrt{kR(V)}$.
+\end{theorem}
+
+\begin{proof}[Proof, lower bound]
+Let $h(q)$ be the entropy in nats of a two-level value with the mean $q$:
+\[
+ h(q)=\ln 2-\text{sum over }j\ge 1\text{ of }q^{2j}/(2j(2j-1)).
+\]
+Let $G$ be a record, $q_t=\E[\mu_t\mid G_t]$, $v_t=1-q_t^2$ the error at $t$ given $G_t$, $d>0$ a step, and $r=\exp(-2\lambda d)$. Nobody foresees, so given $G_t$ the mean of $\mu_{t+d}$ is $rq_t$. The information that comes in between $t$ and $t+d$ is at least what $G_{t+d}$ tells about $\mu_{t+d}$ beyond $G_t$. This is $\E h(rq_t)-\E h(q_{t+d})$. Add up over a grid. The sum is at least $-\ln 2$ plus the sum of $\E[h(rq_t)-h(q_t)]$. And $h(rq)-h(q)=dF_d(1-q^2)$ with
+\[
+ F_d(v)=\text{sum over }j\text{ of }(1-r^{2j})(1-v)^j/(2j(2j-1)d),
+\]
+which is convex and does not increase in $v$. By Jensen's inequality the information on $[0,H]$ is at least $-\ln 2+HF_d(\text{mean of $v$ on the grid})$ up to one step at the edge. The start of the grid can be chosen so that the grid mean is at most the mean over time up to an error that vanishes with $d$. As $d\to 0$, $(1-r^{2j})/d$ rises to $4\lambda j$, so $F_d$ rises to
+\[
+ F(v)=\text{sum over }j\text{ of }2\lambda(1-v)^j/(2j-1)=2\lambda q\,\artanh q.
+\]
+$F$ is convex and strictly decreasing. So the rate is at least $F(V)-(\ln 2)/H$, and the first half follows with $H\to\infty$.
+
+Upper bound, by orders over the flow. Fix $q_1<1$, $e_1$ in $(0,q_1)$ and $M>0$, and let
+\[
+ X=\sz B(q)(\mu-q),\qquad B(q)=M\min(1,(q_1-|q|)^+/e_1),
+\]
+where $q$ is the public mean, which is the price. By the filter $dq=-2\lambda q\,dt+B(q)(1-q^2)\,dI$, $I$ a Brownian motion. At $|q|=q_1$ the noise term vanishes and the drift points inward, so $|q|\le q_1$ for all time if it starts there. By Ito's formula for $q^2$, the time mean of $\E B^2(1-q^2)^2$ is $4\lambda$ times the mean of $q^2$, up to a term that vanishes with the horizon, so at most $4\lambda$. On $|q|\le q_1-e_1$ we have $B=M$ and $1-q^2\ge 1-q_1^2$. So the share of time spent there is at most $4\lambda/(M^2(1-q_1^2)^2)$. For $M$ large and then $e_1$ small, $|q|$ is near $q_1$ nearly all the time and the error tends to $1-q_1^2$. By Ito's formula for $h$, with $h'=-\artanh q$ and $h''=-1/(1-q^2)$,
+\[
+ \text{mean of }B^2(1-q^2)/2=\text{mean of }2\lambda q\,\artanh q=\text{mean of }F(1-q^2),
+\]
+up to a term that vanishes with the horizon. The left side is the mean of $X^2/(2\sz^2)$, which is the rate of information. It tends to $F(1-q_1^2)$. So $R=F$. With $T=\sz\sqrt{R/k}$ the bill is as near to $2\sz\sqrt{kR}$ as we like, and transfers cover it. The lower bound for the loss is \TA, Theorem 1.
+\end{proof}
+
+\num{13}\begin{theorem}[approached, and only without revenue]\label{bp:thm:approach}
+Proved. Two levels, $0<V<1$.
+
+(i) Take rules on horizons $H_n\to\infty$ with errors at most $V+o(1)$ and $\|X\|^2/(2\sz^2)\to R(V)$. Then their revenue $m_n$ at the price tends to $0$.
+
+(ii) No stationary market (one whose law does not change in time) has the error $V$ and the bill $2\sz\sqrt{kR(V)}$.
+
+(iii) One rule that changes in time does have both as long-run means.
+
+(iv) So without transfers the payers' least loss at $V$ is above $2\sz\sqrt{kR(V)}$ by a positive amount, also if signs may alternate.
+\end{theorem}
+
+\begin{proof}
+Let $C_t=\E[Xe\mid F_t]/\sz$, so $dq=-2\lambda q\,dt+C\,dI$. By Cauchy's inequality $C^2\le v\,\E[X^2\mid F]/\sz^2$. Ito's formula for $h$ (stopped before $|q|$ reaches $1$, then let the stopping go) gives
+\[
+ \text{mean of }X^2/(2\sz^2)\;\ge\;\text{mean of }C^2/(2v)\;=\;\text{mean of }F(v)+O(1/H).
+\]
+(i) By assumption the left side tends to $F(V)$, and the mean of $v$ is at most $V+o(1)$. $F$ is strictly convex and strictly decreasing, so $v$ tends to $V$ in probability (over chance and time together), and $|q|$ to $q_0=\sqrt{1-V}$. Take $0<b<q_0$ and the even function $f$ with $f(0)=f'(0)=0$ and $f''=1$ where $||q|-q_0|<b$, and $0$ elsewhere. Then $0\le f'\le 2b$ for $q>0$. Ito's formula for $f$ gives: the mean of $C^2/2$ on that band is the mean of $2\lambda qf'(q)+O(1/H)$, at most $4\lambda b+O(1/H)$. Outside the band lies a share $o(1)$ of the time. The mean of $C^2$ over all time is at most $4\lambda+O(1/H)$, by Ito's formula for $q^2$. So the mean of $|C|$ is at most $\sqrt{8\lambda b}+o(1)$. As $b$ is any small number, it tends to $0$, and $|m|\le\sz$ times this mean.
+(ii) In a stationary market the terms $O(1/H)$ are absent. Equality forces $F(v)$ to have the mean $F(V)$ with the mean of $v$ at most $V$, so $v=V$ at all times, by strict convexity. Then $|q|=q_0$ is constant, the band argument with $b\to 0$ gives $C=0$, and the mean of $C^2$ is $0$. But it equals $4\lambda q_0^2>0$.
+(iii) Play the rule of Theorem~\ref{bp:thm:twolevel} with $q_1=q_0$ in blocks, with $M_n\to\infty$ and $e_1=1/n$ in the block $n$, and blocks so long that the terms left at the edges vanish in the mean. (iv) If not, there were rules as in (i) whose revenue covers bills that tend to $2\sz\sqrt{kR(V)}>0$, against (i).
+\end{proof}
+
+So for two levels $\max\{2k,D\}$, where $D$ is the error with $R(D)=L^2/(4k\sz^2)$, is a lower bound for the error with pay through the price alone, but it is not reached where $D>2k$. How much is lost is open.
+
+\num{14}\begin{proposition}[the lot]\label{bp:prop:twolot}
+Proved. For two levels the least mean loss with a lot is $2\sz\sqrt{kR(V)}$ for $V\le V_1$, and the straight line from there to the point ($V=1$, loss $0$) for $V\ge V_1$. Here $V_1=1-q^2$ with $q$ the only root in $(0,1)$ of $q/(1-q^2)=3\artanh q$. In numbers $V_1=0.2089$ and $R(V_1)=2.525\lambda$ (computed).
+\end{proposition}
+
+\begin{proof}
+By \TA, Theorem 1' we need the convex hull of $\sqrt R$ in $t=1-V=q^2$. The elasticity of $R$ in $t$ is $E(t)=(1+q/((1-q^2)\artanh q))/2$. It rises, because $q/(1-q^2)$ and $\artanh q$ are power series whose coefficients have the rising ratio $2j+1$. It is $1$ at $t=0$ and tends to infinity at $t=1$. So $E=2$ at exactly one $t_1$, and this is the equation above. For $t<t_1$ $\sqrt R/t$ falls, so $\sqrt R$ lies above the line from the origin through the point at $t_1$. For $t>t_1$ the slope of $\sqrt R$ is $(E/2)\sqrt R/t$. Both factors rise, so the curve is convex there, and at $t_1$ its slope is that of the line. So the hull is the line and then the curve. The lot between no trade and rules near the least loss at $V_1$ comes as near as we like.
+\end{proof}
+
+\emph{Table 5.} Computed from the formulas; $\lambda=1$. The least error for the information $L^2/(4k\sz^2)$ that the loss $L$ can buy, and the same for normal news with the same covariance.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$L^2/(4k\sz^2)$ & two levels & with a lot & normal & with a lot\\ \midrule
+$0.1$ & $0.951$ & $0.843$ & $0.952$ & $0.888$\\
+$0.5$ & $0.770$ & $0.648$ & $0.800$ & $0.750$\\
+$1$ & $0.580$ & $0.502$ & $0.667$ & $0.646$\\
+$2$ & $0.305$ & $0.296$ & $0.500$ & $0.500$\\
+$4$ & $0.0623$ & $0.0623$ & $0.333$ & $0.333$\\
+$8$ & $0.00133$ & $0.00133$ & $0.200$ & $0.200$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+So where money buys little information the two are alike, and where it buys much, news of two levels can be told far better for the same loss.
+
+\num{15}\begin{proposition}[the top-up for two levels]\label{bp:prop:waste}
+With the top-up of Theorem~\ref{bp:thm:topup} the error is $2k/(1+\rho)^2$ and the loss is $\sqrt{i/R(V)}$ times the least one. For the market at the signal strength $z$ put $y=\lambda/z^2$. Then, with the Bessel functions $K_0$ and $K_1$ at $y$,
+\[
+ V=2K_0/(K_0+K_1),\qquad i=z^2V/2=\lambda K_0/(y(K_0+K_1)).
+\]
+This is proved. Computed: the loss ratio is largest at $V=0.101$, where it is $1.1236$. A search over $y$ found no larger value.
+\end{proposition}
+
+\begin{proof}
+The public mean obeys $dq=-2\lambda q\,dt+z(1-q^2)\,dI$. Its stationary density is proportional to $(1-q^2)^{-2}\exp(-2y/(1-q^2))$. Put $q=\tanh x$, so $1/(1-q^2)=\cosh^2x$ and $dq=dx/\cosh^2x$. The mean of $1-q^2$ is the integral of $\exp(-2y\cosh^2x)$ over that of $\cosh^2x\exp(-2y\cosh^2x)$. With $2\cosh^2x=1+\cosh 2x$ these are $K_0(y)$ and $(K_0(y)+K_1(y))/2$, times the same factor. The loss is Theorem~\ref{bp:thm:topup}(i).
+\end{proof}
+
+So the simple top-up is not the best way to pay for all news. For two levels it is at most about $12.4$ per cent dearer than the least.

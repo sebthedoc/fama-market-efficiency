@@ -1,0 +1,129 @@
+\subsection{Paying for being right, or for being there}\label{h:sub:pay}
+
+\emph{Setting: the market of Section~\ref{h:sec:howright}, but with payers who trade the same amount whatever they lose, until we say otherwise. Aim: a chosen error at the least loss of the payers.}
+Those who correct a price live on what others lose to them, and the nearer the price is to the value, the less there is to earn.
+So correction stops when the price is near enough, and a more exact price has to be paid for by somebody.
+How should the money reach the correctors, and what does a given accuracy cost at the least?
+
+\emph{The idea.} One can pay correctors for being right or for being there.
+The share of all gains above is of the one kind, and what follows is its case with a negative share: every gain at the price is raised by some per cent, and every loss by the same per cent.
+To that part we add four things: the least that the payers must lose for a given error, that this rule meets it, by how much other ways miss it, and two rules for a value that is never revealed.
+`Pay' in the marks is the background text \emph{The best way to pay those who correct prices}.
+
+\emph{What a given error costs.} The correctors' receipts, from gains and fees together, must cover their bills, all fees come from the payers as a flat charge that does not change how they trade, and the payment itself tells the public nothing while the market is open.
+If the value is normally distributed and drawn back to a usual level, and each corrector hires capacity for good and not by lot, there is for every error a least sum that the payers must lose in the long run, however the correctors are paid, and it can be reached (Section~7.7 tells why there is such a sum) \ours{Pay, Theorem~1}.
+Through the price alone the mean square of the miss cannot come below $2k$, twice the capacity cost, whatever the payers are ready to lose.
+A lot drawn at the start does not change this on average; it can only make some errors above half of the uncorrected one cheaper \ours{Pay, Theorem~2}.
+
+\emph{The best rule.} Raise every gain and every loss at the price by the share $\rho$, and let many small correctors come freely.
+Then the mean square of the miss is $2k/(1+\rho)^2$, for news of any kind, if that is below the error without correction.
+For the normal news above the payers lose exactly the least sum, in the long run \ours{Pay, Theorem~3}.
+Doubling gains and losses makes the mean square four times smaller and the typical miss half as large.
+The reason is that correctors then work each unit of capacity harder, in the same balance of rent and trading cost as in the cheapest plan.
+Other rules can reach the least sum too, but if the correctors also earn all that can be earned at the price, such a rule must do the same where the market settles: raise what one more unit of trading brings by one share, and add on average nothing to what one more unit of capacity brings \ours{Pay, Theorem~5}.
+
+\emph{What misses it.} A rebate on capacity, a part of the rent paid back, also brings the error below $2k$, but correctors then hire more than the task needs, and for normal news the payers always lose more than the least sum.
+A retainer, a fixed sum shared equally by all who come, buys nothing if one may come with as little capacity as one likes: the error stays at $2k$, and the retainer is lost on top \ours{Pay, Proposition~4}.
+
+\emph{An example with invented numbers.} The public alone is wrong by typically 30 per cent, and correctors without fees leave a typical miss of 9 per cent.
+What the payers then lose is called 100.
+With free entry and the normal news above they lose, for smaller misses:
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+Typical miss, in per cent & 9 & 6 & 4.5 & 3 \\
+Gains and losses multiplied by & 1 & 1.5 & 2 & 3 \\
+Loss of the payers with this rule, the least & 100 & 154 & 207 & 313 \\
+Loss with a rebate on capacity & 100 & 167 & 259 & 522 \\
+Loss with a rebate on volume (below), computed & 100 & 159 & 222 & 356 \\
+\end{tabular}
+\end{center}
+So half the miss costs about twice as much at the best, and more than two and a half times as much by way of capacity.
+
+\emph{Who pays the sponsor?} In all this the payers and nobody else fund the raise.
+If a sponsor from outside pays it, the correctors' bill is the same and only its division changes: in the example the miss of 4.5 per cent still costs 207, of which the payers lose half at the price and the sponsor pays half.
+Where a sponsor pays, the least sum is a floor for the bill and no longer for what the payers lose.
+
+\emph{Dealers and bets.} Some firms pay a dealer to stand ready in their shares (a \emph{designated market maker}; Section~\ref{h:sec:evidence} has a study of such payments).
+That is pay for presence.
+Our two results on presence and capacity are about people who find out the value, and such a dealer is paid to trade with all who come, so they are no verdict on these contracts.
+They say only that the same kind of pay, given to those who correct, wastes or buys nothing.
+In a \emph{prediction market}, where people bet on an event, a sponsor often stands behind the prices and may lose a sum to those who know more; how such a subsidy can reward accuracy is told above under scoring rules.
+There the value does come out, and so gains and losses can be known and raised.
+
+\emph{If the value is never revealed.} The best rule can wait for the value: it can be settled when the value has come out, or on any later figure that is right on average, given all that a corrector knew at the time of the trade \ours{Pay, Theorem~3}.
+Where nothing of the kind ever comes out, two other rules are at hand.
+
+The one is a \emph{rebate on volume}: the same small sum for each unit that a corrector trades, in either direction.
+Somebody who knows nothing could trade only to collect it.
+For traders too small to move the price this does not pay, if every order bears its full cost, sham trades included, and the rebate is at most the least that it costs to trade one unit, rent included.
+If trades between two accounts of one person are free, every such rebate can be milked without limit \ours{Pay, Proposition~6}.
+The rebate in the part above grew with the square of the order.
+That is why it needed a fixed capacity, and this one does not.
+Where a market with the rebate on volume has an equilibrium, the error is below $2k$ \ours{Pay, Theorem~7}.
+What it wastes is computed and not proved: 3, 7 and 14 per cent of the least sum at the three smaller misses of the example \numbers.
+In general, a rule that sees only orders and the public record can go below $2k$ and be safe from small traders without knowledge, if whatever is left of a person's orders after their own opposite orders are taken off bears its cost; if orders that cost nothing count for the pay, no safe rule of this kind can \ours{Pay, Theorem~9}.
+
+The other keeps the raise and takes the price a little later in place of the value.
+With small correctors who trade in proportion to the miss, and for normal news, it costs no more than the best rule, though one and the same raise can go with several errors \ours{Pay, Theorem~10}.
+But a later price can be pushed: a group that knows nothing can buy, move the price up and be paid as if it had known.
+With trading costs this pays exactly if the group has more capacity than a certain amount, and then without limit, as long as the others go on as before \ours{Pay, Theorem~11}.
+In the worked cases that amount runs from less than half of the capacity of all correctors together to about 300 times that capacity; it depends on the delay and on the error that is wanted.
+Settling on the value itself is safe from such pushing.
+Whether an average of many later prices would shut this door is open.
+
+\emph{Payers who leave.} If the payers stop trading when they lose more than a certain sum on each unit of their trade, that sum sets a least error again, for every way to pay.
+In the example, if they leave above 150, no rule brings the typical miss below about 6.2 per cent.
+If their trade only shrinks, always by the same per cent for one per cent more of loss, there is no least error, but ever less trade is left.
+With a fixed bill on top, such as the cost of running the market, and trade that shrinks by more than one per cent for each per cent, there is a least error once more \ours{Pay, Theorem~16, normal news, no lot}.
+
+\emph{Other news.} For a value that jumps between two levels the least sum is known as well: it can be approached and is not met by any market whose law stays the same in time, near it next to nothing is earned at the price, so that fees must carry the bills, a lot lowers it for the larger errors, and the raise on gains costs at most about 12.4 per cent more, a figure that is computed and not proved \ours{Pay, Theorems~12 and~13, Propositions~14 and~15}.
+
+\emph{What it means.} In this model, and for normal news, whoever wants a more exact price does best to pay for being right, which needs a day on which the value is known, or a later figure that is right on average.
+Where that day never comes, the two rules we have looked at leave a choice between waste and a door for a large group.
+The two objections to the share of all gains hold here with the sign turned.
+A corrector who is under the rule can deal with a partner outside it at a price that the two agree on: what the one gains the other loses, the raise comes on top, the price of the market does not move, and the two can collect the raise as often as they like. If the raise is reckoned from the price they agree on, they need not even know the value: far below any likely value will do.
+So every trade must be under the rule.
+And somebody who trades to insure themselves, if they are under it, has their gains and losses raised like everybody else.
+The model leaves that out.
+None of this has been measured.
+
+\subsubsection*{What is not shown}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item That a market with a rebate on volume has an equilibrium, or only one. The figures on its waste come from a program, with one random path for each setting. For a value that never returns to a usual level the program shows a waste of at most about 41 per cent; that is not a theorem.
+\item The best rule for somebody who sees only orders and the public record and must not be cheated.
+\item What traders whose own orders move the price can do under a rebate on volume or another rule that sees only orders and record.
+\item What a group that knows the news can gain by pushing a later price, if its capacity is below the amount named above; beyond it such a group too gains without limit. And how the public and the other correctors would answer a push that they recognise.
+\item Which state a market finds where several are possible.
+\item For news in general, the least loss over all ways to pay, and the least loss through the price alone. For two levels the one is known and the other is not.
+\item That 12.4 per cent is the largest waste for two levels. It was found by a search over a grid.
+\item What happens if a rebate on capacity is paid on what traders say about themselves. We take the capacity as seen.
+\item Fear of risk, capacity or lots drawn again in time, several markets, and the cost of collecting the charge.
+\item How the flat charge is laid on the payers. A charge on each trade could change how much they trade; we let them react only to the whole of what they lose.
+\end{itemize}
+
+\subsubsection*{Known and ours}
+`Not found' means not found in what we opened, in a search by topic, author and title; no proof of others was checked.
+
+\emph{The least loss.} A frontier between the error and what the uninformed lose is in print for a special case, with one round, a value and a noise that are uniformly distributed, one informed trader, and penalties as the only tool \known{\citealp[Theorem~6]{carrecollindufresnegabriel2022}}.
+Over all ways to pay it was not found.
+
+\emph{The best rule.} That transfers which depend on what comes out later can steer how strongly people act on what they know is the same idea in another model, with welfare as the aim \known{\citealp[Propositions~4 and~6]{angeletospavan2009}; \citealp[Propositions~4 and~8]{pavansundaresanvives2025}, version of January 2026}.
+So is the thought that a larger multiple of the pay buys more precision \known{\citealp[Proposition~2]{millerresnickzeckhauser2005}, read in a version before publication}.
+That the same share on gains and losses is the cheapest way was not found, nor that a rebate on capacity is dearer.
+The nearest result to the latter points to a use for a tax or subsidy on spending for information, together with transfers on trades, under another aim and with correlated errors in what people learn \known{\citealp[Proposition~7]{pavansundaresanvives2025}}.
+Eduardo D\'avila and Cecilia Parlatore study what trading costs do to how much a price can tell; we read their working paper of 2019 in full and found nothing in it on paying informed traders \known{\citealp{davilaparlatore2021}, working paper of 2019 read in full, journal version not read}.
+
+\emph{The rebate on volume.} That a reward above the cost of a trade invites sham trades is public knowledge \known{\citealp{conglitangyang2023}; from practice, \citealp{multicoin2020}, excerpt}.
+The exact bound, the division by what a sham trade costs, and the waste were not found.
+
+\emph{The later price.} That a later report can stand in for an outcome that is never seen is known from prediction markets \known{\citealp{srinivasankargerchen2025}}, and so is the danger of settling on a price that can be moved \known{\citealp{daijiayu2026}, abstract, beginning and list of statements}.
+Praveen Kumar and Duane Seppi show for futures that a trader without knowledge can profit by moving the price on which the contract is settled, and that this profit falls to zero as the number of such traders grows \known{\citealp{kumarseppi1992}, abstract only; we found no open copy}.
+How much capacity a group needs for this was not found.
+
+\emph{Payers who leave.} Payers who react to their losses are studied in other models \known{\citealp{spiegelsubrahmanyam1992}, excerpt; \citealp{ciprianiguarinouthemann2021}, abstract and beginning}.
+Jaime Luque asks who pays for price discovery when a costly signal is paid for by those who subscribe to it; in one section the hedgers, whose trade is the noise, choose how much to trade \known{\citealp{luque2026}, read in full}.
+A formula for the least error from what payers will bear was not found.
+We did not search for the results on rules that see only orders and record, or on two levels, and many works were seen only as an abstract or excerpt, so that a nearer statement may stand in one of them; the background text lists them.
+
+The proofs were written by an AI and read once by another run of the same AI, which found no theorem and no figure wrong and asked for seven changes of words; no human has checked them.
+That reading checked some tables only in part; the results on which the proofs rest, our own and those of others, were taken as they stand \ours{Pay, Section~9}.

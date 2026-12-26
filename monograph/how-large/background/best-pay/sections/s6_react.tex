@@ -1,0 +1,42 @@
+\section{Payers who react}\label{bp:sec:react}
+
+So far the noise had a fixed size $\sz$. Now let the payers trade less when they lose more.
+
+The convention. We measure what a payer feels by $l=L/\sz$, the loss per unit of time for each unit of noise. The turnover of the noise traders over steps of a fixed length is proportional to $\sz$, so $l$ is proportional to the loss for each unit traded, as a fee in per cent is. The least loss is also proportional to $\sz$, $L^*=\sz\,\Lambda(V)$ with $\Lambda(V)=2\sqrt{kR(V)}$, so the $l$ that an error $V$ requires does not depend on the size of the market. A measure like $L/\sz^2$ would lack both properties.
+
+Let the size be $\sz=D(l)$, where $D$ does not increase. Let the payers also bear a fixed bill $F_0\ge 0$ per unit of time that has nothing to do with correction, such as the cost of running the market. It is counted in $L$.
+
+\num{16}\begin{theorem}\label{bp:thm:react}
+Proved. Normal news, all ways to pay, no lot. An error $V$ in $(0,V_0)$ can be kept if and only if there is an $l$ with $D(l)>0$ and
+\[
+ l-F_0/D(l)\;\ge\;\Lambda(V).
+\]
+Let $P$ be the least upper bound of $l-F_0/D(l)$ over all $l$ with $D(l)>0$. If $P>0$, the least error is
+\[
+ V_{\min}=2k\Sigma/(P^2+4ak),
+\]
+or $0$ if $P$ is infinite. It is reached if $P$ is. In particular:
+
+(i) $D(l)=\sigma_{z,0}(l/l_0)^{-n}$ with $n>0$, and $F_0=0$. Then $P$ is infinite and there is no positive least error. But the trade $\sz$ that is left goes to $0$ as $V$ does.
+
+(ii) Payers leave at $l_{\max}$: $D(l)>0$ exactly for $l\le l_{\max}$, and $F_0=0$. Then $P=l_{\max}$ and $V_{\min}=2k\Sigma/(l_{\max}^2+4ak)$.
+
+(iii) $D$ as in (i) and $F_0>0$. Put $K=F_0/(\sigma_{z,0}l_0^n)$. If $n>1$, then $P=l_1(1-1/n)$ with $l_1=(nK)^{-1/(n-1)}$, and there is a positive least error. If $n<1$, $P$ is infinite. If $n=1$, $P$ is infinite for $F_0<\sigma_{z,0}l_0$, and for $F_0\ge\sigma_{z,0}l_0$ no correction can be paid at all.
+\end{theorem}
+
+\begin{proof}
+At the loss $l$ per unit the size is $\sz=D(l)$ and the payers pay $l\sz$. Of this $F_0$ is spent, and the rest covers the correctors. By Theorem~\ref{bp:thm:frontier} the error $V$ needs at least $\sz\,\Lambda(V)$, and $\sz\,\Lambda(V)$ is enough. If more is left, it can be given to anybody without changing $V$. Divide by $\sz$. The condition $\Lambda(V)\le P$ reads $2k(\Sigma/V-2a)\le P^2$. (i) $l$ has no upper bound. (ii) is clear. (iii) $l-F_0/D(l)=l-Kl^n$. For $n>1$ this is concave with its top where $nKl^{n-1}=1$, and the value there is $l_1-l_1/n$. For $n<1$ it grows without bound. For $n=1$ it is $l(1-K)$ with $K=F_0/(\sigma_{z,0}l_0)$.
+\end{proof}
+
+The top-up reaches $V_{\min}$ in equilibrium with $1+\rho=\sqrt{2k/V_{\min}}$, whatever $\sz$ is, because its error does not depend on $\sz$ (Theorem~\ref{bp:thm:topup}).
+
+Example, computed from the formulas. Without correctors the price is wrong by 30 per cent, so $V_0=0.09$. Let $a=0.5$, $\Sigma=0.09$ and $k=0.01$. Through trading gains alone the error is $0.02$, that is $14.1$ per cent, at the loss of $0.265$ per unit.
+
+\begin{itemize}
+\item Payers who leave at $0.40$ per unit: $V_{\min}=0.01$, that is 10 per cent, with gains raised by 41 per cent. No rule can do better.
+\item Trade that shrinks with the square of the loss ($n=2$, $\sigma_{z,0}=1$, $l_0=0.25$) and a fixed bill $0.05$: the best loss per unit is $0.625$. Trade shrinks to $\sz=0.16$, half of what the payers lose goes to the fixed bill, and $V_{\min}=0.0153$, that is $12.4$ per cent.
+\item The same with the fixed bill $0.10$: $V_{\min}=0.0405$, that is 20 per cent. Through trading gains alone this market cannot stay open at all: the error $0.02$ would need $0.265$ per unit after the fixed bill, and at most $0.156$ can be raised.
+\item The same with $n=1.5$ and the fixed bill $0.05$: $V_{\min}=0.00205$, that is $4.5$ per cent, but trade shrinks to $0.027$.
+\end{itemize}
+
+In the second case the market through the price alone has two states, with losses of $0.380$ and $0.870$ per unit. The second has far less trade. We do not say which one a market would find.

@@ -1,0 +1,31 @@
+\section{Things with an end}\label{ww:sec:end}
+
+Let the thing pay for $h$ more years and then be worth nothing. With $A(k)=(1-e^{-kh})/k$, and $A(0)=h$, the value is $YA(d)$.
+
+\begin{proposition}\label{ww:prop:end}
+A record of $t$ years gives an even chance of refuting that the price is right now if and only if the price is at least $M(t,h)$ times the value, where
+\[ M(t,h)=\frac{A(d-x)}{A(d)},\qquad x=\frac{z\,s}{\sqrt t}. \]
+For a thing that pays for ever it is $1/(1-x/d)$ if $x<d$, and there is no such price if $x\ge d$. If a mistake stands still at $M>1$ times the value of a thing with an end, there is a date before the end at which the chance is even, however small the mistake is.
+\end{proposition}
+\begin{proof}
+With growth faster by $\delta$ the value is $YA(d-\delta)$, so the claim needs the $\delta$ that solves $A(d-\delta)=MA(d)$. There is exactly one, since $A$ falls from infinity to zero as $k$ rises. The chance is even or better if $\delta\ge zs/\sqrt t=x$, which is $M\ge A(d-x)/A(d)$. For a thing that pays for ever put $A(k)=1/k$ for $k>0$. For the last sentence let $H$ be the whole life and $t$ the time gone. The needed $\delta$ is a continuous function of $t$ and grows without limit as $t\to H$: were it bounded, $A(d-\delta)/A(d)$ would go to one and not to $M$. So $\delta\sqrt t-zs$ is negative for small $t$ and positive near $H$, and is zero between.
+\end{proof}
+For small $xh$, $M(t,h)$ is about $1+xh/2$. So the largest mistake that can hide falls in proportion to the years left, but only with the square root of the years of record. Table~\ref{ww:tab:end} gives examples.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lcccccc@{}}\toprule
+ & \multicolumn{6}{c}{years that the thing will still pay}\\
+years of record & 1 & 5 & 10 & 30 & 60 & for ever \\ \midrule
+5 & 1.04 & 1.20 & 1.44 & 2.96 & 8.51 & any \\
+10 & 1.03 & 1.14 & 1.29 & 2.07 & 3.87 & any \\
+30 & 1.02 & 1.08 & 1.15 & 1.48 & 1.99 & 4.01 \\
+100 & 1.01 & 1.04 & 1.08 & 1.23 & 1.41 & 1.70 \\ \bottomrule
+\end{tabular}
+\caption{The price, as a multiple of the value, up to which a mistake has less than an even chance of being refuted. Invented figures: $d=4$ and $s=10$ per cent. `Any': no price is refuted.}\label{ww:tab:end}
+\end{table}
+
+Take a thing with a life of 30 years whose record begins with it. A mistake that stands still at twice the value has an even chance of being refuted after 7.0 years, one of 20 per cent after 19.8 years, and one of 10 per cent after 24.2~\numbers. The claim that the price was right on the first day is another matter. For twice the value it takes 10.9 years, and at 20 per cent the thing ends before the chance is even.
+
+\emph{An end that comes at an unknown time.} Let the thing be exchanged for its usual value $Y/d$ at a time that comes with the chance $\lambda$ a year, and let the faster growth stop then. The price is right if payouts until then grow faster by $\delta$, where
+\[ \frac{Y}{d+\lambda-\delta}+\frac{\lambda}{d+\lambda-\delta}\cdot\frac Yd=M\,\frac Yd,\qquad\text{so}\qquad \delta=(d+\lambda)\left(1-\frac1M\right). \]
+The payout yield $d$ is replaced by $d+\lambda$. With a chance of one in ten a year, the wait at twice the value falls from 68 years to 5.5.

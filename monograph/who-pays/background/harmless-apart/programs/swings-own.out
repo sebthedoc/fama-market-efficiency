@@ -1,0 +1,22 @@
+started, idle was 37 per cent
+no followers, n .5 k .3 L 12                               last quarter/third 0.00959  low -0.000 high 0.000 mean +0.0000
+followers q .4 M 10, n .5 k .3 L 2                         last quarter/third 1.07e-06  low -0.000 high -0.000 mean -0.0000
+followers q .4 M 10, n .5 k .3 L 12                        last quarter/third 7.64  low -284.043 high 202.378 mean -13.4858
+one step, a 1 w .05 n .95 k .049 mean delay 3              last quarter/third 0.0226  low -0.000 high 0.000 mean -0.0000
+one step, a 1 w .05 n .95 k .049 mean delay 25             last quarter/third 37.2  low -210716.989 high 298384.827 mean +10520.4082
+one step, a 1 w .05 n .95 k .049 mean delay 200            last quarter/third 0.372  low -0.007 high 0.006 mean -0.0006
+correctors leave p=0.70, n .9 k .5 L 15 (border .714)      last quarter/third 0.229  low -0.000 high 0.001 mean +0.0000
+correctors leave p=0.75, n .9 k .5 L 15 (border .714)      last quarter/third 1.12  low -0.075 high 0.074 mean -0.0018
+no cut below usual building: n .5 k .8 L 20                last quarter/third 1  low -3.197 high 2.000 mean -0.4799
+  same n 1.1 k .5 L 3.5 start .2                           last quarter/third 1  low -4.609 high 3.127 mean -0.7664
+  same start 25                                            without end at t=134
+pool, n .9 k .5 L 3.2 start 0.05                           last quarter/third 0.008  low -0.000 high 0.000 mean +0.0000
+pool, n .9 k .5 L 3.2 start 0.99                           last quarter/third 0.00748  low -0.000 high 0.000 mean -0.0000
+pool, n .9 k .5 L 5.0 start 0.05                           last quarter/third 1  low -0.871 high 0.871 mean -0.0002
+pool, n .9 k .5 L 5.0 start 0.99                           last quarter/third 1  low -0.871 high 0.871 mean +0.0001
+pool, n .9 k .5 L 8.0 start 0.05                           last quarter/third 1  low -1.197 high 1.197 mean -0.0042
+pool, n .9 k .5 L 8.0 start 0.99                           last quarter/third 1  low -1.197 high 1.197 mean +0.0043
+winning rises with the error, sum .8, start 0.6            last quarter/third 2.13e-05  low -0.000 high 0.000 mean +0.0000
+winning rises with the error, sum .8, start 0.8            last quarter/third 1  low -4.665 high 4.665 mean -0.0157
+pool, pessimists won at .7                                 last quarter/third 1  low -0.539 high 0.616 mean +0.0320
+pool, pessimists leave at .8                               last quarter/third 1  low -0.985 high 0.928 mean -0.0158

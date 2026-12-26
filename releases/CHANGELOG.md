@@ -2,6 +2,27 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.11, 26 December 2026
+
+Edition v53.11 brings four new background texts and four new sections: 3.5.5 in Chapter 3, 10.8.1 in Chapter 10, and 12.2.1 and 12.11.1 in Chapter 12.
+
+What speaks against them, and what is not shown:
+
+- All of it is theory with invented figures. No market has been measured, and no case is offered as support.
+- *When does a smaller mistake last longer?* finds no law that smaller means longer. It happens in a model only if the chance of ending rises faster than in proportion to the error. In a model by Doblas-Madrid and Lansing, looser lending makes bubbles last longer, which speaks against a simple reading of ours.
+- *Harmless apart, not together* holds for small errors. The number of new believers that one believer wins has been measured for no market.
+- The best way to pay correctors needs a day on which the value is known, or a later figure that is right on average. Where that never comes, each of the two rules we looked at has a fault: one wastes money, and the other can be cheated by a group with enough capacity. The best rule for that case is open. The waste is computed and not proved.
+- Much was known before. That two causes can be calm apart and swing together was shown by Bélair and Mackey in 1989, and the condition is the old one of the hog cycle. That a stricter limit on loans can lengthen a bubble is known from Gai and Haworth (2024). That prices can be tested only together with a view of the return people expect was written by Fama. The texts say which works we read only in part or could not open.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these four texts yet.
+
+*Which wrong prices can be found out, and which cannot* (8 pages, Chapter 3): what shows that a price is wrong can be seen before anything has gone wrong. A thing that ends, a second thing like it, or payouts that come steadily shorten the wait for proof. Where a whole kind is dear alike and nobody knows what return people ask for, or where nothing is paid and no date is promised, prices and payouts can never show it. This is about proof, and not about what makes a mistake end.
+
+*Harmless apart, not together* (10 pages, Chapter 10): a mistaken belief that wins fewer than one new believer for each one lost dies out. So do swings from late supply that answers less strongly than demand. Together they can keep a price swinging between too high and too low.
+
+*When does a smaller mistake last longer?* (8 pages, Chapter 12): some wrong prices are ended by their own size, because holders fail on their loans, new units flood the market, or people notice. A remedy that takes away the size then takes away a part of the end. Chapter 12 has a list for six such ends, and says what to put beside a remedy on the size.
+
+*The best way to pay those who correct prices* (21 pages, Chapters 7 and 12): for each error there is a least sum that the other traders must lose. For normal news it is met by one simple rule: raise every gain and every loss of the correctors by the same share. Doubling them halves the typical miss and costs the others about twice as much. Money for being present buys nothing in this model, and money for capacity costs more than it must.
+
 ## v53.10, 26 December 2026, 00:01:14 UTC
 
 Edition v53.10 brings two new background texts, a new section in Chapter 7, and a correction to Chapters 1 and 6.

@@ -1,0 +1,10 @@
+r=0.0724 dt=0.0025 dx=0.1: residual -0.00000 V=0.15034 normal-gap guess 0.15001 L=1.0697 L*=1.0631 ratio=1.0061 A=0.7910 m/c=1.0012
+r=0.1522 dt=0.0025 dx=0.1: residual +0.00000 V=0.10113 normal-gap guess 0.10002 L=1.3659 L*=1.3333 ratio=1.0245 A=0.7821 m/c=1.0012
+r=0.248 dt=0.0025 dx=0.1: residual -0.00004 V=0.05173 normal-gap guess 0.05000 L=2.0499 L*=1.9147 ratio=1.0706 A=0.7688 m/c=1.0009
+r=0.3262 dt=0.0025 dx=0.1: residual -0.00000 V=0.02149 normal-gap guess 0.01999 L=3.4424 L*=3.0180 ratio=1.1406 A=0.7540 m/c=1.0012
+r=0.4 dt=0.0025 dx=0.1: residual +0.00001 V=0.00381 normal-gap guess 0.00330 L=9.1231 L*=7.2279 ratio=1.2622 A=0.7327 m/c=1.0015
+r=0.0724 dt=0.000625 dx=0.1: residual -0.00001 V=0.15034 normal-gap guess 0.15001 L=1.0686 L*=1.0631 ratio=1.0052 A=0.7909 m/c=1.0002
+r=0.1522 dt=0.000625 dx=0.1: residual +0.00001 V=0.10115 normal-gap guess 0.10002 L=1.3646 L*=1.3332 ratio=1.0236 A=0.7820 m/c=1.0003
+r=0.248 dt=0.000625 dx=0.1: residual +0.00002 V=0.05177 normal-gap guess 0.05000 L=2.0478 L*=1.9139 ratio=1.0700 A=0.7686 m/c=1.0004
+r=0.3262 dt=0.000625 dx=0.1: residual -0.00002 V=0.02149 normal-gap guess 0.01999 L=3.4392 L*=3.0175 ratio=1.1397 A=0.7537 m/c=1.0002
+r=0.4 dt=0.000625 dx=0.1: residual +0.00005 V=0.00382 normal-gap guess 0.00330 L=9.1091 L*=7.2189 ratio=1.2618 A=0.7323 m/c=1.0010

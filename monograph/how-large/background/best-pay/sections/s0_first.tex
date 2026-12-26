@@ -1,0 +1,24 @@
+\section*{First page}\addcontentsline{toc}{section}{First page}
+
+The question. Some traders learn what a thing is worth and trade on it until the price is nearly right. We call them correctors. Their work costs money. If they live on their trading gains alone, the price cannot stay closer to the value than a known floor. Somebody else can pay them more. A fee breaks this first floor, but not a second one, which says how much the payers must lose at least for a given error. So what is the best way to pay correctors, and how much smaller can the error get for the same loss of the payers?
+
+The answer in ten lines. The numbers are for one example: without correctors the mean square error is $1$, capacity to trade costs $k=0.1$ per unit and time, and the news fades at the rate $a=0.5$.
+
+\begin{enumerate}
+\item Correctors who live on trading gains alone leave an error of at least $2k=0.2$. The other traders then lose $0.894$ per unit of time.
+\item With the best pay the error can be as small as we like, but each step costs more: $0.1$ costs $1.342$, and $0.05$ costs $1.949$.
+\item For the same loss of $1.5$ the error is $0.082$ with the best pay and $0.2$ without, $2.45$ times smaller. For a loss of $2$ it is $4.2$ times smaller. For a loss under $0.894$ pay beside the price brings nothing that correctors bound to a rule could not bring without it.
+\item The best way is simple: raise every corrector's trading gain, and every trading loss, by the same share $\rho$. The error falls to $2k/(1+\rho)^2$, and for normal news the payers lose exactly the least amount possible.
+\item Doubling every gain ($\rho=1$) makes the error four times smaller, $0.05$ for $0.2$, and the payers lose $1.949$ for $0.894$, about $2.2$ times as much.
+\item A rebate on capacity also works but wastes money: 6 per cent at the error $0.1$, 25 per cent at $0.05$. A fixed retainer shared by all who enter buys nothing.
+\item To raise gains one must know later what the thing was worth. If this is never known, the price a little later can stand in for the value. This works for small traders, but a group with enough capacity can push the price and collect.
+\item A rebate on volume needs no knowledge of the value. It is safe against traders too small to move the price, while each trade costs its full price and the rebate is small, $r$ at most $\sqrt{2k}$. It wastes 2 per cent at the error $0.1$ and 26 per cent at $0.004$. If trades between a person's own accounts are free, every such rebate can be milked without limit.
+\item For news that jumps between two levels the same rule wastes at most $12.4$ per cent.
+\item If the payers leave when they lose too much, there is a least error again, set by the most they will bear.
+\end{enumerate}
+
+The conditions. The noise in the flow of orders has a fixed size and is not foreseen. Capacity is hired for good. Trading cost grows with the square of the order. Correctors tell what they know only through their orders. The price is the best public estimate. Correctors are many and small wherever a market equilibrium is claimed. All items but 9 are for normal news of order one (Section 1); the error in item 4 holds for all news.
+
+What is not shown. We do not know the best rule for a payer who never learns the value and has to be safe against every kind of cheating. We do not know the best pay for general news, nor whether the market with a volume rebate always has an equilibrium. The full list is in Section 9.
+
+Labels. ``Proved'' means that a complete proof stands here or in the base text. ``Computed'' means numbers from a program, with the size of the error stated. ``Open'' means neither.

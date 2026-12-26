@@ -1,0 +1,35 @@
+\section{One against its kind, and the whole kind}\label{ww:sec:kind}
+
+So far the return that people ask for was known. If it is not, one thing alone can never be refuted, since a high price may mean that people ask for less. This is the joint hypothesis problem. But like things may share the return even if nobody knows it.
+
+Let there be $N$ things that pay for ever, whose lasting payout news has the covariance matrix $K$ a year. All bear the same return, which is unknown. Thing $i$ has the usual payout yield $d_i$ and stands at $M_i$ times its value, and $\delta_i=d_i(1-1/M_i)$. We write $\delta$ for the column of these numbers and $\mathbf 1$ for a column of ones. The claim is that \emph{all} are priced right now, at some common return.
+
+\begin{theorem}\label{ww:thm:kind}
+No test on the prices and payouts of all $N$ things over $T$ years, with false alarms in at most one case in twenty whatever the common return is, has a better chance of refuting the claim than
+\[ \Phi\!\left(\sqrt{JT}-z\right),\qquad J=\min_e\,(\delta-e\mathbf 1)^{\mathsf T}K^{-1}(\delta-e\mathbf 1). \]
+If $K$ is known, a test on payouts reaches this in two cases: if the $d_i$ are equal, or known up to one common amount; and, whatever the $d_i$ are, if it is said beforehand which things are suspected, these have the same $\delta_i$ and the others are right.
+\end{theorem}
+\begin{proof}
+Let the claim name the return $r'$. Then thing $i$ needs the growth $r'-Y_i/P_i$, which differs from its true growth $r-d_i$ by $\delta_i+r'-r$. The claim may shift the drifts of all prices by the regression of price news on payout news times these differences. Then, as for one thing, prices drop out, and the likelihood ratio has the evidence $(\delta-e\mathbf 1)^{\mathsf T}K^{-1}(\delta-e\mathbf 1)$ a year with $e=r-r'$. A test has to keep to its false alarms for every $r'$, so its chance is bounded by the one against the $r'$ that is hardest to refute. That is the minimum.
+
+For the second part let $e$ be the number at which the minimum is taken and $w=K^{-1}(\delta-e\mathbf 1)$. The minimum gives $w^{\mathsf T}\mathbf 1=0$. Take the shortfall of payout growth in each thing against $r'-Y_i/P_i$ and add up with the weights $w_i$. Since the weights add to zero, $r'$ drops out, so the sum can be computed. Under the claim its mean is zero whatever $r'$ is. Under the mistake its mean is $w^{\mathsf T}\delta\,T=JT$, and its variance is $w^{\mathsf T}Kw\,T=JT$. So the test that rejects when it is large has the stated chance. It remains to know $w$ up to its size. If the $d_i$ are equal, or known up to a common amount, then $\delta_i=d_i-Y_i/P_i$ is seen up to a common amount, which $e$ absorbs. If the suspected things have the same $\delta_i$ and the others have zero, $\delta$ is known up to its size.
+\end{proof}
+
+\begin{corollary}\label{ww:cor:kind}
+(a) If all $\delta_i$ are equal, then $J=0$ and the claim can never be refuted with an even chance, nor with any chance above one in twenty.\\
+(b) Let all payouts have the news $s$, correlated at $c<1$ between any two. If $m$ of the $N$ things, with $0<m<N$, have the same $\delta_i=\delta$ and the others are right, the least wait is
+\[ \left(\frac{zs}{\delta}\right)^2(1-c)\left(\frac1m+\frac1{N-m}\right). \]
+\end{corollary}
+\begin{proof}
+(a) Take $e$ equal to the common $\delta_i$. (b) Here $\delta-e\mathbf 1$ is taken against $K=s^2((1-c)I+c\,\mathbf 1\mathbf 1^{\mathsf T})$. By symmetry $e=\delta m/N$, so the entries of $\delta-e\mathbf 1$ add to zero and $K^{-1}$ acts on it as $1/(s^2(1-c))$. The sum of squares is $\delta^2m(N-m)/N$.
+\end{proof}
+
+One thing at twice its value among 20, with news correlated at $c=0.8$, takes 14.2 years. That is as long as it would take if the return were known (14.2). Ten of 20 take 2.7 years, 19 of 20 take 14.2, and all 20 can never be refuted. News that moves together is a help here, since the others show what was common.
+
+\emph{What has been refuted} is that all prices are right. That the suspected thing is the wrong one needs trust in the others.
+
+\emph{If nobody says beforehand which thing is suspected}, and the usual yields differ in a way nobody knows, it takes longer. For one in 20 as above it takes about 40 years with a test that looks for the largest gap, and about 63 with one that looks for any gap~\numbers.
+
+\emph{Dear by the same factor is not always dear alike.} What counts in (a) is the same $\delta_i=d_i(1-1/M_i)$. If all things stand at the same multiple of their values but differ in their usual yields, $J$ is above zero. But the evidence is thin. Two things with usual yields of 3 and 5 per cent, both at twice their value and with $c=0.8$, take 108 years, and more if the difference of the usual yields is not known even in sign.
+
+\emph{If the return is known and all $N$ are dear alike}, the wait of one thing is multiplied by $c+(1-c)/N$. Then news that moves together is a hindrance. Twenty things with $c=0.2$ take 16 years in place of 68.

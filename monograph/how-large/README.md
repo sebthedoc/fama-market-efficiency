@@ -252,7 +252,7 @@ The text is [the-size-of-the-error.pdf](the-size-of-the-error.pdf). Its source i
 
 ## What changed last
 
-Edition v53.10, 26 December 2026. New is Section 7.8, on prices that nothing but the payouts can judge. In a model, no bet pays while such an error grows fast enough, and once it has stopped growing, doubt fades slowly and the bill for betting does not fade. The section has not been held against published studies.
+Edition v53.11, 26 December 2026. The end of Section 7.7 now leads to Section 12.11.1 and to the new background text *The best way to pay those who correct prices*. No result of the chapter has changed.
 
 ## Background texts
 
@@ -266,6 +266,7 @@ The proofs and further detail stand in these older texts.
 | Hidden errors: what the correctors do not know, and fear | [*Hard to beat and still wrong*](../not-corrected/background/hard-to-beat-and-still-wrong.pdf), Sections 4, 7, 9, and in Section 11 the parts "The narrowest passage" and "Two rates"; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Sections 5.1, 5.3; [*When correction stops*](../not-corrected/background/when-correction-stops.pdf), Section 7; [*When the terms change*](background/when-the-terms-change.pdf), Section 6 |
 | Hidden errors: a last day | [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), Section 7; [*When the terms change*](background/when-the-terms-change.pdf), in Section 7 the part "The market with an end" |
 | How small the error can be made, and who pays | [*Two accounts for the least error*](background/two-accounts.pdf); [*The new results*](../../proofs/new-results/the-new-results.pdf), Section N29 |
+| How those who correct prices are best paid ([Chapter 12](../what-helps/README.md)) | [*The best way to pay those who correct prices*](background/best-pay.pdf) |
 | A rule for size that we could not confirm | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 9.6; [*Who wins, and what can be seen from outside*](../who-pays/background/who-wins.pdf), Section 14 |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

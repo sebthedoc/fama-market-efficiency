@@ -1,0 +1,62 @@
+A. life with fixed loans and a sure end: formula, run (bridge-corrected, 20000 paths)
+  b 0.75 end 0.02:  18.09  18.31
+  b 0.5 end 0.02:  33.06  33.12
+  b 0.5 end 0.05:  16.93  16.91
+  b 0.375 end 0.05:  18.59  18.45
+B. price limit L with own money y: error x life peaks at L*; from the loosest limit (1/(1+y)) to L* a stricter limit makes the sum larger
+  y 0.75 sure end    0: L* 0.432 sum  35.98  part of the range where stricter is worse 43%
+  y 0.75 sure end 0.01: L* 0.455 sum  14.06  part of the range where stricter is worse 36%
+  y 0.75 sure end 0.02: L* 0.464 sum   9.79  part of the range where stricter is worse 33%
+  y 0.75 sure end 0.05: L* 0.479 sum   5.57  part of the range where stricter is worse 29%
+  y 0.75 sure end  0.1: L* 0.492 sum   3.44  part of the range where stricter is worse 25%
+  y 0.75 sure end  0.2: L* 0.504 sum   2.04  part of the range where stricter is worse 21%
+  y 0.75 sure end  0.5: L* 0.519 sum   0.97  part of the range where stricter is worse 16%
+  y 0.8 sure end    0: L* 0.401 sum  41.91  part of the range where stricter is worse 44%
+  y 0.8 sure end 0.01: L* 0.429 sum  16.00  part of the range where stricter is worse 36%
+  y 0.8 sure end 0.02: L* 0.440 sum  11.05  part of the range where stricter is worse 33%
+  y 0.8 sure end 0.05: L* 0.457 sum   6.21  part of the range where stricter is worse 28%
+  y 0.8 sure end  0.1: L* 0.471 sum   3.80  part of the range where stricter is worse 24%
+  y 0.8 sure end  0.2: L* 0.485 sum   2.24  part of the range where stricter is worse 20%
+  y 0.8 sure end  0.5: L* 0.501 sum   1.06  part of the range where stricter is worse 15%
+  y 0.9 sure end    0: L* 0.337 sum  55.91  part of the range where stricter is worse 44%
+  y 0.9 sure end 0.01: L* 0.379 sum  20.25  part of the range where stricter is worse 34%
+  y 0.9 sure end 0.02: L* 0.395 sum  13.75  part of the range where stricter is worse 31%
+  y 0.9 sure end 0.05: L* 0.417 sum   7.57  part of the range where stricter is worse 26%
+  y 0.9 sure end  0.1: L* 0.434 sum   4.56  part of the range where stricter is worse 22%
+  y 0.9 sure end  0.2: L* 0.450 sum   2.65  part of the range where stricter is worse 18%
+  y 0.9 sure end  0.5: L* 0.468 sum   1.23  part of the range where stricter is worse 14%
+C. chance of ending a year = d + k e^p : sum of error per episode, arithmetic of e/(d + k e^p)
+  p 0.5 d 0: sum at 1.0 20.00, at 0.7 16.73; needed rate at 1.0: 0.00
+  p 0.5 d 0.05: sum at 1.0 10.00, at 0.7 7.62; needed rate at 1.0: 0.00
+  p 0.5 d 0.1: sum at 1.0 6.67, at 0.7 4.94; needed rate at 1.0: 0.00
+  p 1 d 0: sum at 1.0 20.00, at 0.7 20.00; needed rate at 1.0: 0.00
+  p 1 d 0.05: sum at 1.0 10.00, at 0.7 8.24; needed rate at 1.0: 0.00
+  p 1 d 0.1: sum at 1.0 6.67, at 0.7 5.19; needed rate at 1.0: 0.00
+  p 2 d 0: sum at 1.0 20.00, at 0.7 28.57; needed rate at 1.0: 0.05
+  p 2 d 0.05: sum at 1.0 10.00, at 0.7 9.40; needed rate at 1.0: 0.05
+  p 2 d 0.1: sum at 1.0 6.67, at 0.7 5.62; needed rate at 1.0: 0.05
+  p 3 d 0: sum at 1.0 20.00, at 0.7 40.82; needed rate at 1.0: 0.10
+  p 3 d 0.05: sum at 1.0 10.00, at 0.7 10.42; needed rate at 1.0: 0.10
+  p 3 d 0.1: sum at 1.0 6.67, at 0.7 5.98; needed rate at 1.0: 0.10
+D. supply case, own integration (RK4): correctors hold e at e0 or are absent
+  F0 0.5: without peak 1.13 last -0.000 sum 3.70 (below value 4.89); held: last 0.150 sum in 400 y 60.0
+     sure end 0.02: without 3.55  held 7.50
+     sure end 0.03: without 3.48  held 5.00
+     sure end 0.04: without 3.41  held 3.75
+     sure end 0.05: without 3.34  held 3.00
+     sure end 0.08: without 3.15  held 1.88
+  F0 1.0: without peak 1.23 last -0.000 sum 3.69 (below value 4.90); held: last 0.150 sum in 400 y 60.0
+     sure end 0.02: without 3.56  held 7.50
+     sure end 0.03: without 3.50  held 5.00
+     sure end 0.04: without 3.43  held 3.75
+     sure end 0.05: without 3.37  held 3.00
+     sure end 0.08: without 3.20  held 1.88
+  F0 1.5: without peak 1.50 last -0.000 sum 3.68 (below value 4.91); held: last 0.150 sum in 400 y 60.0
+     sure end 0.02: without 3.56  held 7.50
+     sure end 0.03: without 3.50  held 5.00
+     sure end 0.04: without 3.44  held 3.75
+     sure end 0.05: without 3.39  held 3.00
+     sure end 0.08: without 3.23  held 1.88
+  units wear off at 0.5, belief .8: without peak 1.00 last -0.000; held last 0.150
+  units wear off at 0.8, belief .8: without peak 1.00 last 0.200; held last 0.150
+  units wear off at 1.2, belief .8: without peak 1.00 last 0.200; held last 0.150

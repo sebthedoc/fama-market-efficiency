@@ -1,0 +1,16 @@
+\section{The price says which growth it needs}\label{ww:sec:growth}
+
+\subsection*{Setting}
+A thing pays $Y$ a year. The logarithm of the payout grows at a steady rate and wanders by $s$ a year, and this news is lasting. People ask for the return $r$. The mean payout usually grows by $r-d$ a year with $d>0$, so the value is $V=Y/d$ if the thing pays for ever, and $d$ is the usual payout yield. The price is $P=MV$ with $M>1$.
+
+Somebody says that the price is \emph{right now}: payouts have grown faster since the record began, by just so much that $P$ is the value. What the price was before is left open. A test may use all prices and payouts of $T$ years. It must raise a false alarm in at most one case in twenty when the claim is true, whatever rule the price follows. The \emph{wait} is the number of years after which it has an even chance of refuting the claim when payouts in truth grow as usual. We write $z=1.645$, and $\Phi$ for the normal distribution function. As in the earlier text, each statement is for a given $M$.
+
+From that text we need one step. Because the claim leaves past prices open, it may give the price any drift, and it can choose the drift so that prices carry no evidence beyond payouts (theorem of Girsanov). If the claim needs payouts to grow faster by $\delta$, no test has a better chance than $\Phi(\delta\sqrt T/s-z)$, and the test on the growth of payouts reaches it. So the wait is $(zs/\delta)^2$, and for a thing that pays for ever $\delta=d(1-1/M)$.
+
+\begin{proposition}\label{ww:prop:growth}
+Let the thing pay for ever, and let $r$ and $s$ be known. The least wait $(zs/\delta)^2$ is reached by a test that does not use the usual growth of payouts.
+\end{proposition}
+\begin{proof}
+If the price is right, $P=Y/(r-\text{growth})$, so the mean payout must grow by $r-Y/P$ a year. The first number is known and the second is seen. Reject the claim if the logarithm of payouts has grown by less than $(r-Y/P-s^2/2)T-zs\sqrt T$. When the claim is true this happens in one case in twenty, whatever growth was usual. When payouts grow as usual, by $r-d$, they fall short by $(d-Y/P)T=d(1-1/M)T=\delta T$ on average, and the chance of refuting is $\Phi(\delta\sqrt T/s-z)$.
+\end{proof}
+What one cannot say without knowing the usual growth is how large $M$ is. One can refute a price without knowing the value.

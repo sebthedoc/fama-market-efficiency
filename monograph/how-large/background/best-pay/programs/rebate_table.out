@@ -1,0 +1,37 @@
+rebate_a0.out
+  T=0 r=0 dt=0.000625 dx=0.05 V=1.9645 r/sd=inf A=0.7107 revenue/ceiling=0.9960 ratio=1.4016 bound=1.4072
+  T=0 r=0 dt=0.000625 dx=0.1 V=1.9640 r/sd=inf A=0.7104 revenue/ceiling=0.9956 ratio=1.4014 bound=1.4076
+  T=0 r=0 dt=0.0025 dx=0.1 V=1.9656 r/sd=inf A=0.7107 revenue/ceiling=0.9965 ratio=1.4020 bound=1.4070
+  T=0 r=0 dt=0.01 dx=0.1 V=1.9727 r/sd=inf A=0.7121 revenue/ceiling=1.0002 ratio=1.4045 bound=1.4042
+  T=1 r=0 dt=0.000625 dx=0.05 V=1.0003 r/sd=0.000 A=0.7979 revenue/ceiling=1.0003 ratio=1.0003 bound=1.0000
+  T=1 r=0 dt=0.000625 dx=0.1 V=1.0003 r/sd=0.000 A=0.7978 revenue/ceiling=1.0003 ratio=1.0003 bound=1.0000
+  T=1 r=0 dt=0.0025 dx=0.1 V=1.0012 r/sd=0.000 A=0.7979 revenue/ceiling=1.0012 ratio=1.0012 bound=1.0000
+  T=1 r=0 dt=0.01 dx=0.1 V=1.0050 r/sd=0.000 A=0.7981 revenue/ceiling=1.0050 ratio=1.0050 bound=1.0000
+  T=1 r=0.25 dt=0.000625 dx=0.05 V=0.8220 r/sd=0.276 A=0.7872 revenue/ceiling=1.0004 ratio=1.0101 bound=1.0097
+  T=1 r=0.25 dt=0.000625 dx=0.1 V=0.8220 r/sd=0.276 A=0.7871 revenue/ceiling=1.0004 ratio=1.0101 bound=1.0097
+  T=1 r=0.25 dt=0.0025 dx=0.1 V=0.8230 r/sd=0.276 A=0.7873 revenue/ceiling=1.0015 ratio=1.0112 bound=1.0097
+  T=1 r=0.25 dt=0.01 dx=0.1 V=0.8271 r/sd=0.275 A=0.7879 revenue/ceiling=1.0063 ratio=1.0160 bound=1.0096
+  T=1 r=0.5 dt=0.000625 dx=0.05 V=0.6799 r/sd=0.606 A=0.7778 revenue/ceiling=1.0006 ratio=1.0336 bound=1.0330
+  T=1 r=0.5 dt=0.000625 dx=0.1 V=0.6799 r/sd=0.606 A=0.7776 revenue/ceiling=1.0005 ratio=1.0336 bound=1.0330
+  T=1 r=0.5 dt=0.0025 dx=0.1 V=0.6809 r/sd=0.606 A=0.7779 revenue/ceiling=1.0019 ratio=1.0349 bound=1.0329
+  T=1 r=0.5 dt=0.01 dx=0.1 V=0.6852 r/sd=0.604 A=0.7791 revenue/ceiling=1.0077 ratio=1.0405 bound=1.0326
+  T=1 r=1 dt=0.000625 dx=0.05 V=0.4753 r/sd=1.450 A=0.7622 revenue/ceiling=1.0008 ratio=1.0958 bound=1.0949
+  T=1 r=1 dt=0.000625 dx=0.1 V=0.4754 r/sd=1.450 A=0.7619 revenue/ceiling=1.0007 ratio=1.0958 bound=1.0951
+  T=1 r=1 dt=0.0025 dx=0.1 V=0.4764 r/sd=1.449 A=0.7626 revenue/ceiling=1.0028 ratio=1.0977 bound=1.0947
+  T=1 r=1 dt=0.01 dx=0.1 V=0.4810 r/sd=1.442 A=0.7651 revenue/ceiling=1.0117 ratio=1.1058 bound=1.0931
+  T=1 r=2 dt=0.000625 dx=0.05 V=0.2540 r/sd=3.968 A=0.7416 revenue/ceiling=1.0015 ratio=1.2084 bound=1.2066
+  T=1 r=2 dt=0.000625 dx=0.1 V=0.2542 r/sd=3.967 A=0.7408 revenue/ceiling=1.0012 ratio=1.2088 bound=1.2073
+  T=1 r=2 dt=0.0025 dx=0.1 V=0.2554 r/sd=3.958 A=0.7427 revenue/ceiling=1.0059 ratio=1.2124 bound=1.2053
+  T=1 r=2 dt=0.01 dx=0.1 V=0.2601 r/sd=3.922 A=0.7490 revenue/ceiling=1.0241 ratio=1.2270 bound=1.1981
+  T=1 r=4 dt=0.000625 dx=0.05 V=0.0980 r/sd=12.775 A=0.7236 revenue/ceiling=1.0043 ratio=1.3251 bound=1.3195
+  T=1 r=4 dt=0.000625 dx=0.1 V=0.0982 r/sd=12.764 A=0.7210 revenue/ceiling=1.0020 ratio=1.3261 bound=1.3234
+  T=1 r=4 dt=0.0025 dx=0.1 V=0.0995 r/sd=12.680 A=0.7269 revenue/ceiling=1.0167 ratio=1.3359 bound=1.3140
+  T=1 r=4 dt=0.01 dx=0.1 V=0.1043 r/sd=12.388 A=0.7446 revenue/ceiling=1.0659 ratio=1.3709 bound=1.2862
+rebate_a0_scaled.out
+  T=0 r=0 dt=0.0025 dx=0.05 V=1.9644 r/sd=inf A=0.7109 revenue/ceiling=0.9965 ratio=1.4016 bound=1.4066
+  T=0.098 r=12.776 dt=0.000625 dx=0.1 V=0.9972 r/sd=12.794 A=0.7222 revenue/ceiling=1.0007 ratio=1.3226 bound=1.3217
+  T=0.098 r=12.776 dt=0.0025 dx=0.1 V=0.9978 r/sd=12.790 A=0.7228 revenue/ceiling=1.0018 ratio=1.3231 bound=1.3207
+  T=0.254 r=3.968 dt=0.000625 dx=0.1 V=0.9992 r/sd=3.970 A=0.7411 revenue/ceiling=1.0004 ratio=1.2076 bound=1.2071
+  T=0.254 r=3.968 dt=0.0025 dx=0.1 V=1.0006 r/sd=3.967 A=0.7416 revenue/ceiling=1.0018 ratio=1.2088 bound=1.2066
+  T=0.475 r=1.4505 dt=0.000625 dx=0.1 V=1.0007 r/sd=1.450 A=0.7620 revenue/ceiling=1.0005 ratio=1.0955 bound=1.0950
+  T=0.475 r=1.4505 dt=0.0025 dx=0.1 V=1.0018 r/sd=1.449 A=0.7623 revenue/ceiling=1.0016 ratio=1.0965 bound=1.0948

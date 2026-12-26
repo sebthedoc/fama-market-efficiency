@@ -1,0 +1,78 @@
+\section{The frontier: how small the error can be for a given loss}\label{bp:sec:frontier}
+
+\num{1}\begin{theorem}[all ways to pay]\label{bp:thm:frontier}
+Proved. Normal news, any way to pay with (P1) to (P3), no lot. At the error $V$ in $(0,V_0)$ the payers lose at least
+\[
+ L^*(V)=2\sz\sqrt{kR(V)}=\sz\sqrt{2k(\Sigma/V-2a)}=c(V)\sqrt{2k/V},
+\]
+and this can be reached at every $V$. So the least error at the loss $L$ is
+\[
+ V^*(L)=2k\Sigma\sz^2/(L^2+4ak\sz^2).
+\]
+With a lot and $a>0$ the least mean loss is $L^*(V)$ for $V\le V_0/2$ and $4\sz\sqrt{ka}\,(1-V/V_0)$ for $V_0/2\le V\le V_0$. So the least error is $V_0(1-L/(4\sz\sqrt{ka}))$ for $L\le 2\sz\sqrt{ka}$, and $V^*(L)$ for larger $L$. For $a=0$ a lot does not help.
+\end{theorem}
+
+\begin{proof}
+The first bound is \TA, Theorem 1 with (P1) and (P2). By (P3) the public record is still the flow with the draws, so \TA, Theorem 1 applies. It is reached by \TA, Theorem 3: the orders $X=\beta e$ with $\beta=c(V)/V$ and $T=\sz\sqrt{R(V)/k}$ have the bill $L^*(V)$ and the revenue $c(V)$. If $V<2k$, a fee closes the account. If $V\ge 2k$, the timetable of signs in \TA, Theorem 3(iii) brings the revenue down to the bill. Solving $L=L^*(V)$ for $V$ gives $V^*(L)$. The case with a lot is \TA, Theorem 1', where the convex hull is computed, and the straight part is reached by a public lot between no trade and the rule at $V_0/2$. Solve for $V$.
+\end{proof}
+
+\num{2}\begin{theorem}[all pay through the price]\label{bp:thm:lot}
+Proved. Normal news with $2k<V_0$, no transfers, the price the best public estimate. Put $q=2k/V_0$.
+
+(i) No lot. The error at the loss $L$ is at least $\max\{2k,V^*(L)\}$, and this is reached for every $L>0$ by a rule with commitment. The two terms cross at $L_c=c(2k)=\sz\sqrt{\Sigma-4ak}$.
+
+(ii) A lot, $q\le 1/2$. For mean errors $v\ge 2k$ the least mean loss is that of Theorem~\ref{bp:thm:frontier} with a lot. For $v<2k$ there is no such rule.
+
+(iii) A lot, $q>1/2$. For $2k\le v\le V_0$ the least mean loss is $c(2k)(V_0-v)/(V_0-2k)$, reached by a lot between no trade and the market at the error $2k$. For $v<2k$ there is no such rule.
+\end{theorem}
+
+\begin{proof}
+(i) is \TA, Theorem 2'(i) with \TA, Theorem 3(iii). In the crossing put $L=c(2k)$ in $V^*(L)$: $L^2+4ak\sz^2=\sz^2\Sigma$. The floor $v\ge 2k$ in (ii) and (iii) is \TA, Theorem 5.
+(ii) The tangent point $V_0/2$ is at least $2k$, so the rules that reach the hull need no fee, by (i).
+(iii) Let the outcome $j$ have the error $V_j$, the bill $B_j$ and the revenue $m_j$. Then $B_j\ge L^*(V_j)=c(V_j)\sqrt{2k/V_j}$ and $m_j\le c(V_j)$. The bills are covered in the mean, $\E(m-B)\ge 0$. Take
+\[
+ 1+n=2k/(V_0-2k)=q/(1-q),\qquad\text{so } n=(2q-1)/(1-q)>0.
+\]
+Then $\E m\ge\E[m+(1+n)(B-m)]=\E[(1+n)B-nm]\ge\E[\,c(V)((1+n)\sqrt{2k/V}-n)\,]$. As $c(V)=\sz\sqrt{2a}\,\sqrt{V_0-V}$, the last bracket is $\sz\sqrt{2a}\,f(V)(V_0-V)$ with
+\[
+ f(V)=((1+n)\sqrt{2k/V}-n)/\sqrt{V_0-V}.
+\]
+We show that $f$ is least at $V=2k$. At $V\to 0$ $f$ tends to infinity. At $V=V_0$ the numerator is $(q^{3/2}-2q+1)/(1-q)$, and with $y=\sqrt q<1$ we have $y^3-2y^2+1=(y-1)(y^2-y-1)>0$. So $f$ tends to infinity there as well. With $x=\sqrt V$ and $A=(1+n)\sqrt{2k}$ the condition $f'=0$ reads
+\[
+ g(x)=nx^3-2Ax^2+AV_0=0.
+\]
+$g(0)>0$, and $g(\sqrt{V_0})=V_0(n\sqrt{V_0}-A)<0$ because the numerator at $V_0$ is positive. $g$ first falls and then perhaps rises, since $g'=x(3nx-4A)$. So $g$ has exactly one root in $(0,\sqrt{V_0})$, and it is the least point of $f$. By the choice of $n$ it is $V=2k$: there $f'/f=-(1+n)/(4k)+1/(2(V_0-2k))=0$. Hence $\E m\ge\sz\sqrt{2a}\,f(2k)(V_0-v)=c(2k)(V_0-v)/(V_0-2k)$. The lot between $V_0$ (loss $0$) and $2k$ (loss $c(2k)$, the competitive market) has exactly this.
+\end{proof}
+
+\begin{ratios}[the two ratios]\label{bp:cor:ratios}
+Proved. Normal news, $2k<V_0$. For the same loss $L$ and no lot, the error with pay through the price alone is larger than with the best pay by the factor
+\[
+ \max\{1,\;L^2/(\Sigma\sz^2)+2k/V_0\}.
+\]
+It has no upper bound as $L$ grows. For the same error $V$ and no lot, the loss is the same if $V\ge 2k$; if $V<2k$ the price alone cannot do it at any loss. With a lot the ratio of losses at the same $v\ge 2k$ is $1$ if $q\le 1/2$, and $1/(2\sqrt{q(1-q)})$ if $q>1/2$.
+\end{ratios}
+
+\begin{proof}
+Divide $2k$ by $V^*(L)$. For the last ratio divide $c(2k)/(V_0-2k)$ by $4\sz\sqrt{ka}/V_0$ and use $4ak=q\Sigma$.
+\end{proof}
+
+So below the loss $L_c$ pay beside the price brings nothing that a commitment could not bring. The rules for $V>2k$ are commitments, though. In a market with free entry and no transfers the error is $2k$, whatever the payers would prefer.
+
+\emph{Table 1.} Computed from the formulas; $\Sigma=1$, $a=0.5$, $\sz=1$, so $V_0=1$. The last column is the error ratio without a lot.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$k$ & $L$ & best pay & best pay, lot & price only & ratio\\ \midrule
+$0.1$ & $0.3$ & $0.6897$ & $0.6646$ & $0.6897$ & $1$\\
+$0.1$ & $0.5$ & $0.4444$ & $0.4444$ & $0.4444$ & $1$\\
+$0.1$ & $1.0$ & $0.1667$ & $0.1667$ & $0.2$ & $1.20$\\
+$0.1$ & $1.5$ & $0.0816$ & $0.0816$ & $0.2$ & $2.45$\\
+$0.1$ & $2.0$ & $0.0476$ & $0.0476$ & $0.2$ & $4.20$\\
+$0.1$ & $3.0$ & $0.0217$ & $0.0217$ & $0.2$ & $9.20$\\
+$0.3$ & $0.3$ & $0.8696$ & $0.8064$ & $0.8696$ & $1$\\
+$0.3$ & $0.5$ & $0.7059$ & $0.6773$ & $0.7059$ & $1$\\
+$0.3$ & $1.0$ & $0.3750$ & $0.3750$ & $0.6$ & $1.60$\\
+$0.3$ & $2.0$ & $0.1304$ & $0.1304$ & $0.6$ & $4.60$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+The crossing $L_c$ is $0.894$ for $k=0.1$ and $0.632$ for $k=0.3$. A linear program over lots returned the formula of Theorem~\ref{bp:thm:lot}(iii) to five digits in three cases ($k=0.3$ with $v=0.65$ and $0.8$, $k=0.4$ with $v=0.9$).

@@ -1,0 +1,32 @@
+\section{When a smaller error is less error over time}\label{s:sec:ineq}
+An error of the size $e>0$ ends with the yearly chance $\delta+a(e)$. The part $a(e)\ge0$ comes from the error itself. The part $\delta\ge0$ comes whatever its size; we call it a \emph{sure end}, although only its yearly chance is given. After an end the price is right for $R$ years on average, and then the error returns with the same size. While an error lasts, $e$, $\delta$ and $a$ stay as they are. A remedy changes $e$ and nothing else, and $a$ has a derivative.
+
+The mean life is $T=1/(\delta+a(e))$. Over long times the mean error is $eT/(T+R)$, by the renewal--reward theorem.
+
+\begin{theorem}[a small step]\label{s:thm:ineq} The mean error over long times falls when $e$ is made a little smaller if
+\begin{equation}\label{s:eq:ineq} \frac1R+\delta\ >\ e\,a'(e)-a(e), \end{equation}
+and it rises if $<$ stands there. For the sum $eT$ of one single error the same holds with $1/R$ replaced by 0.\end{theorem}
+\begin{proof} The mean error is $e/(1+R(\delta+a(e)))$. Its derivative has the sign of $1+R(\delta+a)-Re\,a'$. Divide by $R$. The sum of a single error is $e/(\delta+a(e))$, and its derivative has the sign of $\delta+a-e\,a'$.\end{proof}
+
+\emph{In words.} The right side asks whether the chance of ending rises faster than in proportion to the error. For $a(e)=ke^p$ it is $(p-1)a(e)$. So for $p\le1$ a smaller error is never more error over time. At $p=1$, without a sure end, a single error adds up to the same whatever its size: what is gained in size is lost in years. For $p>1$ a small step down does harm unless $\frac1R+\delta$ is large enough. A sure end helps, and so does a quick return, since little is gained by the end of an error that soon comes back. The two count in the same way and are added.
+
+\begin{center}\small\begin{tabular}{@{}lccc@{}}\toprule
+The chance of ending rises like & no sure end & 5\% a year & 10\% a year\\ \midrule
+the square root of the error & 20.0 to 16.7 & 10.0 to 7.6 & 6.7 to 4.9\\
+the error & 20.0 to 20.0 & 10.0 to 8.2 & 6.7 to 5.2\\
+its square & 20.0 to 28.6 & 10.0 to 9.4 & 6.7 to 5.6\\
+its cube & 20.0 to 40.8 & 10.0 to 10.4 & 6.7 to 6.0\\ \bottomrule
+\end{tabular}\end{center}
+The table gives the sum of one error of the size 1, and of the same error made smaller to 0.7, if the chance that it ends itself is 5 per cent a year at the size 1.
+
+\begin{proposition}[variants]\label{s:prop:variants}
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item \emph{A step that is not small,} from $e_2$ down to $e_1$, lowers the sum of a single error exactly if $\delta>\bigl(e_1a(e_2)-e_2a(e_1)\bigr)/(e_2-e_1)$.
+\item \emph{Learning from ends.} If after each end the error stays away for good with the chance $x>0$, the same each time and for every size, and otherwise returns with the same size, the errors add up to $eT/x$ on average, and the condition is that of a single error.
+\item \emph{A pause that depends on the size.} If $R=R(e)$, the term $e\,\frac{R'(e)}{R(e)}\,(\delta+a(e))$ is added on the right of (\ref{s:eq:ineq}).
+\item \emph{A sure end that is foreseen.} If the error is $h/\delta$ with a fixed yearly cost $h$ of betting against it, a slightly larger $\delta$ lowers the mean error exactly if $\frac1R+2\delta>e\,a'(e)-a(e)$.
+\item \emph{Many errors side by side.} If new errors open at a fixed rate whether or not old ones have ended, the mean total of error falls under the condition of a single error. A quick return then helps nothing.
+\end{enumerate}\end{proposition}
+\begin{proof} (i) Compare $e_1/(\delta+a(e_1))$ with $e_2/(\delta+a(e_2))$ and multiply out. (ii) The $n$-th error comes with the chance $(1-x)^{n-1}$, so the mean sum is $eT(1+(1-x)+(1-x)^2+\dots)=eT/x$. (iii) The derivative of $e/(1+R(\delta+a))$ has the sign of $1+R(\delta+a)-Re\,a'-eR'(\delta+a)$; divide by $R$. (iv) With $e'(\delta)=-e/\delta$ the derivative of $e/(1+R(\delta+a))$ in $\delta$ has the sign of $-\frac e\delta\bigl(1+R(\delta+a)-Re\,a'\bigr)-eR$. This is below zero exactly if $1+R(\delta+a)-Re\,a'>-R\delta$. (v) If $\nu$ errors open a year, $\nu T$ of them are open on average, by Little's law, so the total is $\nu eT$.\end{proof}
+
+\emph{The steepness belongs to the remedy.} One error can be made smaller in several ways, and $a(e)$ has to be read along the way that the remedy takes. Section~\ref{s:sec:boom} has a boom that new units end. If it starts from a weaker push, it is smaller and still ends. If correctors hold it down, it does not end at all. So to know what ends an error is not yet to know which remedy is safe.

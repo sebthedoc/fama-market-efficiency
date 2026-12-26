@@ -1,0 +1,61 @@
+\section{Errors that take turns need less}\label{h:sec:turns}
+Now let the price move freely on both sides, as in (\ref{h:eq:F}) and (\ref{h:eq:V}).
+
+\begin{theorem}\label{h:thm:turns} \emph{(a)} If
+\[ n+\frac{\eta_S}{\eta_D}\le1, \]
+every error dies out, whatever the delay. \emph{(b)} If $n+\eta_S/\eta_D>1$, while $n<1+\eta_S/\eta_D$ and $b<a+\omega+\varkappa$, so that every error would die out with prompt supply, there is a delay $\ell^*$. Below it every error dies out. Beyond it errors grow, in swings from too high to too low and back.\end{theorem}
+\begin{proof} Put $e=e^{rt}$ into the rules. This is possible if
+\begin{equation}\label{h:eq:char} (r+a-b)(r+\omega)+\varkappa(r+a)e^{-r\ell}=0. \end{equation}
+Every error dies out if and only if no root $r$ has a real part of zero or more.
+
+(a) Divide by $(r+a)(r+\omega)$. A root with real part zero or more would need
+\[ 1-\frac{na}{r+a}=-\frac{\varkappa e^{-r\ell}}{r+\omega}. \]
+The size of the left side is at least $1-n$. That of the right side is below $\varkappa/\omega\le1-n$, unless $r=0$. And at $r=0$ the left side is $1-n\ge\varkappa/\omega>0$ and the right side is below zero.
+
+(b) When the delay grows from zero, roots can reach the side of growth only over the line of real part zero. On it, $r=i\nu$, the sizes of both parts of (\ref{h:eq:char}) must agree. With $y=\nu^2$,
+\[ \bigl(y+(a-b)^2\bigr)(y+\omega^2)=\varkappa^2(y+a^2). \]
+At $y=0$ left less right is $a^2\omega^2[(1-n)^2-(\varkappa/\omega)^2]$. It is below zero, since $|1-n|<\varkappa/\omega$. So there is exactly one root $y>0$, and there left less right is rising. This means that with a longer delay a pair of roots passes to the side of growth, and that none ever passes back. The first passage is at the least $\ell>0$ with
+\begin{equation}\label{h:eq:least} e^{-i\nu\ell}=-\frac{(i\nu+a-b)(i\nu+\omega)}{\varkappa(i\nu+a)}. \qedhere\end{equation}
+\end{proof}
+
+With $n=0$ this is the old cycle of hogs and ships: late supply alone swings for ever only if it answers more strongly than demand. With $\varkappa=0$ it is the belief alone, which needs one successor. The two needs add up in a straight line.
+
+\emph{An old condition in another form.} The sum can be written as
+\[ \eta_S>(1-n)\,\eta_D . \]
+If the price stays one per cent too high for long, people want $\eta_D$ per cent fewer units at first. The push that the price itself keeps up brings back the part $n$ of that. So $(1-n)\eta_D$ is the answer of demand on balance. The condition says that supply answers more strongly than that. This is the condition of the hog cycle, with the demand that is left after the feedback. The belief does not swing the price itself. It takes away the brake that kept late supply calm. For the averaging buyers of (\ref{h:eq:average}) $(1-n)\eta_D=\eta$, and the condition is $\eta_S>\eta$.
+
+It follows that figures have to be read with care. If a study measures how demand answers to a price that has long been high, it may already have measured $(1-n)\eta_D$. Then $n$ must not be counted a second time.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}ccccc@{}}\toprule
+successors $n$ & $\eta_S/\eta_D$ & sum & least delay $\ell^*$, in stays of a believer & one swing, in delays\\ \midrule
+0.5 & 0.8 & 1.3 & 3.6 & 2.8\\
+0.7 & 0.5 & 1.2 & 5.5 & 2.8\\
+0.9 & 0.5 & 1.4 & 3.6 & 3.5\\
+0.9 & 0.2 & 1.1 & 12 & 3.0\\
+1.1 & 0.5 & 1.6 & 2.8 & 4.6\\ \bottomrule
+\end{tabular}
+\caption{Least delay for swings that grow, if extra units go as fast as beliefs do ($\omega=a$). A stay of a believer is $1/a$ years. Computed from (\ref{h:eq:least}).}\label{h:tab:least}
+\end{table}
+
+The delays in Table~\ref{h:tab:least} are long. If a belief is held for a year, units must come about three years late or more in these examples. For things that last much longer than a belief the delay must be longer still: with $\omega=a/20$, $n=0.9$ and $\eta_S/\eta_D=0.5$ it is 8 stays, and one swing takes 45. A strong answer of supply shortens it. If supply answers twice as strongly as demand, 2.5 stays are enough there.
+
+\subsection{Two effects of the same ratio}
+Set beside each other, the two results say that supply that answers more strongly raises the number of successors that one lasting error needs, from 1 to $1+\eta_S/\eta_D$, and lowers the number that swings need, from 1 to $1-\eta_S/\eta_D$, if it comes late enough. So late supply can take away the errors that stay on one side and bring errors that change sides. Whoever looks only at whether bubbles end where building is easy sees the first effect alone.
+
+\subsection{Followers and people who know}
+Let there also be people who buy because the price has risen. For each unit of remembered rise they add $q<1$ to the price, and they forget at the rate $1/M$ a year.
+\begin{proposition}\label{h:prop:q} If $n+\eta_S/\eta_D\le1-q$, every error dies out, whatever the delay and the memory. For every sum above $1-q$, with $n<1-q+\eta_S/\eta_D$, there are a memory and a delay with which errors grow.\end{proposition}
+\begin{proof} With followers the left side of the equation in part (a) gets one more term, $-qrM/(1+rM)$. For $r$ with real part zero or more $|rM/(1+rM)|\le1$. So the size of the left side is at least $1-q-n$, and the proof goes on as before. At $r=0$ the new term is zero.
+
+For the second claim take a small $\nu>0$ and a long memory. At $r=i\nu$ the new term is near $-q$. So the size of the left side is near $|1-q-n|$ and that of the right side near $\varkappa/\omega$, which is larger. Now let the delay grow. Then there is a root near $i\nu$ whose real part is about $1/\ell$ times the logarithm of the second size over the first. This is above zero.\end{proof}
+The number $1-q$ is a limit for long memories. For $n=0.5$, $q=0.4$ and $\omega=a$ the sum must be above 0.86 for a memory of 3 stays of a believer, above 0.69 for 10 and above 0.63 for 30 (computed). For one error without a break followers change nothing (Theorem~\ref{h:thm:one}). For swings they do.
+
+People who know the value make it harder. If they always take the same share of the error away, so that the part $p$ is left, then $e=p(F-V)$, and $n$ and $\varkappa$ are replaced by $pn$ and $p\varkappa$. Swings then need
+\[ p\Bigl(n+\frac{\eta_S}{\eta_D}\Bigr)>1. \]
+If their money is limited this protects against small errors only. In a computed example a small push died out and a large one swung for ever.
+
+\subsection{Building times that differ}
+Not all units take the same time. Let the share $G$ of an order that has arrived rise in any way with its age. Part (a) still holds, since a mixture of delays has at most the size of one. Part (b) weakens. If the time to build is a chain of $m$ steps, each of the same mean length and ending by chance, then for $n<1$, $m\ge3$ and very long mean delays swings grow only if
+\[ \frac{\eta_S}{\eta_D}>\frac{1-n}{\cos^m(\pi/m)}. \]
+\emph{Reason:} for very long delays only slow swings count, for which the sizes of the terms are $1-n$ and $\varkappa/\omega$ times the size of $(1+ix)^{-m}$, at the $x$ where its angle is a half turn, $x=\tan(\pi/m)$. For 8 steps this is 1.9 times the need with one sharp delay, for 4 steps 4 times, and one or two steps never do. Nor do they for times spread evenly from zero to twice the mean, or if half of the units come at once. At middle delays such swings are still possible if extra units go much more slowly than beliefs. With $\omega=0.05a$, $n=0.95$ and $\varkappa=0.049a$ and one step they grow at a mean delay of 25 stays and die out at 3 and at 200 (computed).

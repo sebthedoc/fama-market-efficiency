@@ -1,0 +1,29 @@
+\section{Three ends in three markets}\label{s:sec:markets}
+\subsection{Holders who fail on their loans}\label{s:sec:loans}
+The value is 1 at the start. The payout swings without trend, with the spread $\sigma$ a year, and the value with it: the value $v$ is a geometric Brownian motion without drift. Believers pay own money $y$, with $0<y\le1$, and a loan $b$ for each unit, so the price is $y+b$ and the error $e=y+b-1$, as a share of the value at the start. We hold it fixed. The loan stays fixed and costs the fair rate, and holders spend what is left of the payout. They fail when the payout no longer pays the interest, which is when $v$ has fallen to $b$.
+
+\begin{proposition}[loans]\label{s:prop:loans} (i) The mean life is $T=\frac2{\sigma^2}\ln\frac1b$, and with an independent sure end of the yearly chance $\delta>0$ it is
+\[ T_\delta=\frac{1-b^{w}}\delta,\qquad w=-\tfrac12+\sqrt{\tfrac14+2\delta/\sigma^2}. \]
+(ii) For every $\delta\ge0$ the sum $eT_\delta$ has exactly one top between $b=1-y$, where there is no error, and $b=1$, where holders fail at once. Below the top a smaller loan means a smaller sum, and above it a larger one. (iii) Without a sure end the top is where $\ln\frac1b=1-\frac{1-y}b$, whatever the spread.\end{proposition}
+\begin{proof} (i) $\ln v$ has the drift $-\sigma^2/2$ and has to fall by $\ln(1/b)$, which gives the first formula. For the second, $v^{-w}e^{-\delta t}$ keeps its mean if $\frac{\sigma^2}2w(w+1)=\delta$, and it is at most $b^{-w}$ until the failure at $\tau$. So $\E e^{-\delta\tau}=b^w$. (ii) Put $c=1-y$, so $0\le c<1$ and $e=b-c$. For $\delta=0$ the sum is a positive number times $(b-c)\ln(1/b)$, with the second derivative $-1/b-c/b^2<0$. For $\delta>0$ it is a positive number times $(b-c)(1-b^w)$, with the second derivative $-wb^{w-2}\bigl[(w+1)b-(w-1)c\bigr]$, which is below zero since $b>c\ge0$. A function that is strictly concave, zero at both ends and positive between them has one top. (iii) Set the derivative of $(b-c)\ln(1/b)$ to zero.\end{proof}
+
+With a limit on loans at the share $L$ of the price, $b=Ly/(1-L)$. The range in which there is an error and holders do not fail at once is from $L=1-y$ to $1/(1+y)$.
+
+\begin{center}\small\begin{tabular}{@{}lcccc@{}}\toprule
+Own money $y$ & 0.75 & 0.8 & 0.9 & 1.0\\ \midrule
+Loan at the top, no sure end & 0.57 & 0.53 & 0.46 & 0.37\\
+the same as a share of the price & 0.43 & 0.40 & 0.34 & 0.27\\ \bottomrule
+\end{tabular}\end{center}
+
+A sure end moves the top up and never to the end of the range. For $y=0.75$ and a spread of 10 per cent it is at $L=0.48$ with 5 per cent a year and at 0.52 with 50 per cent, and the range ends at 0.57. So very loose lending ends its own errors soon. Made a little stricter, it gives errors that are smaller, last longer and add up to more. Past the top every further step helps, and at $L=1-y$ no error is left. The more own money believers have, the stricter the limit has to be.
+
+\emph{One curve for all rules.} If own money is given, the size of the loan decides everything here. A limit by the price and a limit by the payout then move along the same curve. They differ only when own money changes, since the second keeps $b$ where it is and the first lets it rise with $y$.
+
+\subsection{Correctors who hold down a boom}\label{s:sec:boom}
+A high price can call out new units. Where these outlast the belief, they can end the mistake in one boom, and correctors who stop where the bet stops paying can prevent that and so keep a smaller error. This is the subject of \emph{Can more correction keep a price wrong?}, beside Chapter~6, where the conditions and proofs are. Here is only the count. In one example with invented numbers the free boom peaks at 1.2 and is over, with a sum of 3.7. Held at 0.15 the error does not end, so with a sure end of the yearly chance $\delta$ its sum is $0.15/\delta$. That is below the sum of the free boom only if $\delta$ is above about 4.4 per cent a year \numbers. A free boom also takes the price below the value afterwards. If that is counted too, the border is about 2.1 per cent \numbers.
+
+\subsection{Holders who run out of cash}\label{s:sec:cash}
+Let holders need each year the share $m$ of the price for spending, fees and new units, and get a fixed sum $D$ a year from the thing, both for a value of 1, with $D>m$. At the price $1+e$ they are short of $m(1+e)-D=m(e-e_c)$ a year, where $e_c=D/m-1$ is the error at which their books just close. If they start with cash $C$ that earns nothing and $e>e_c$, it lasts $T=C/(m(e-e_c))$ years, and then the price falls to $1+e_c$ and not to the value. So the part of the error above $e_c$ adds up to $(e-e_c)T=C/m$, the same for every size. An error at or below $e_c$ is not ended by a shortage of cash at all. So a remedy that makes the error smaller but leaves it above $e_c$ does not lower this part, and the part below $e_c$ is there for longer. A step down to $e_c$ takes the upper part away at once, and leaves an error that no shortage of cash ends. What lowers both parts is to lower $e_c$, by raising the need $m$; to take the cash $C$ lowers the upper part.
+
+\subsection{Where those who know the value may come freely}\label{s:sec:free}
+In none of the three markets do people who foresee the end bet on it in sufficient number. Where people who know the value can bet at any moment and have the money, matters turn round. A high error that was expected to end soon would pay them, so they would come and bring it down. An error can then stay high only if it is not expected to end soon. The shortest life that it can have then grows with its size, so a smaller error can be a gain in size and in years. This is an argument in words and not a theorem of this text. It adds a second question to the first. What ends the error, and who can bet on its end?

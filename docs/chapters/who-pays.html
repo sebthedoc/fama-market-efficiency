@@ -32,7 +32,7 @@
 <p class="breadcrumb"><a href="index.html">The monograph</a>, Chapter 10 of 14</p>
 <h1>10. Winners and losers</h1>
 <p class="lead">Whose money goes to whom when a price is wrong and when it is corrected?</p>
-<p class="small-note version">Version of 25 December 2026, 20:05:29 UTC (edition v53.2). This chapter is work in progress and is updated as the work goes on. <a href="#what-changed-last">What changed last</a></p>
+<p class="small-note version">Version of 26 December 2026 (edition v53.11). This chapter is work in progress and is updated as the work goes on. <a href="#what-changed-last">What changed last</a></p>
 <h2>The question</h2>
 <p>Taiwan records every trade, and so it can be seen who gains. About 450,000 people a year traded within the day between 1992 and 2006. Of those who traded more than a small sum, about 20 per cent gained after costs in a given year. Of all day traders, less than 1 per cent could be expected to gain again the year after (Barber, Lee, Liu and Odean, <em>Journal of Financial Markets</em>, 2014; we read the authors' version of 2013).</p>
 <p>Counted against what a thing turns out to be worth, and before costs, one person's gain is another's loss. This holds whether prices are right or wrong. A price is wrong if it differs from what some information leads one to expect of the later payments, discounted for time and for risk. The error is <em>visible</em> if that information is public, and <em>hidden</em> if only some people have it or could get it at a cost. So somebody can gain by knowing what others do not, or by acting on what everybody could see.</p>
@@ -40,7 +40,7 @@
 <h2>The short answer</h2>
 <p>Few win, and after fees hardly any. Those who pay have other reasons to trade, or are mistaken, and much of what they pay goes to costs and not to winners. The field calls a gain above the required return an <em>abnormal return</em>, and people who trade for another reason than knowing more <em>noise traders</em>. There is evidence that skill does exist, and that it is paid to the managers of funds and not to their clients. The winners are paid for standing ready to trade, for being first, for knowing more or for bearing a risk, and some are lucky.</p>
 <p>What we bring is a limit, in a model, on what all who know can earn together, whatever they know. Take a contract that pays one dollar or nothing, whose price is always the best forecast that the public can make. On average and before fees, those who know earn at most the product of two numbers. One is the typical size of what the others buy or sell, net, in ways that nobody could foresee. The other is the square root of the fall in the average squared miss of the price, from the start to just before the outcome is known. This holds if nobody asks for pay for risk, the size of this noise is public, its unforeseen part is new also to those who know the outcome, orders are placed at a rate and not in single blocks, and nobody sees the orders of others beforehand. For one trader and a normally distributed value the same number was known from <a href="https://doi.org/10.2307/1913210">Kyle (1985)</a>. The limit has not been tested, and with published numbers it rules out very little.</p>
-<div class="callout"><p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/winners-and-losers.pdf">Read the chapter (PDF, 20 pages)</a></p><p>How settled is the answer in research? <a href="index.html#settled"><em>Mostly settled.</em></a> It is well documented that active traders as a group earn less than the market after costs, and that few funds earn their clients anything extra after fees. Why people go on trading at a loss is open. Ours: limits, in a model, on what knowledge can earn. They have not been tested.</p></div>
+<div class="callout"><p><a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/winners-and-losers.pdf">Read the chapter (PDF, 22 pages)</a></p><p>How settled is the answer in research? <a href="index.html#settled"><em>Mostly settled.</em></a> It is well documented that active traders as a group earn less than the market after costs, and that few funds earn their clients anything extra after fees. Why people go on trading at a loss is open. Ours: limits, in a model, on what knowledge can earn. They have not been tested.</p></div>
 <h2>What research has found</h2>
 <ul>
 <li><em>After costs, active investors as a group earn less than the market.</em> If those who only hold the market never trade, this is arithmetic (Sharpe, <em>Financial Analysts Journal</em>, 1991; we read the first part of the author's reprint). American investors paid about 0.67 per cent of the market's value a year from 1980 to 2006 to try to beat it (French, <em>Journal of Finance</em>, 2008).</li>
@@ -134,6 +134,18 @@
 <li><em>Where it fails.</em> If trading is free, a part of the orders that can be foreseen earns nothing, but it is not ruled out. The theorem does not say that an equilibrium exists for each kind of news, and it does not speak of what can be seen in a single account.</li>
 <li><em>Where.</em> Section 10.8. The proof is Theorem 6.1 in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/who-wins.pdf"><em>Who wins, and what can be seen from outside</em></a>.</li>
 </ul>
+<h3>Two weak causes that keep a price wrong together</h3>
+<p>Let people be mistaken, so that the price is no longer the best forecast. A belief that wins fewer than one new believer for each one who gives it up dies out. Makers who answer the price late, but less strongly than buyers do, bring no lasting swings. Each is harmless alone. Together they can keep the price swinging between too high and too low.</p>
+<p>In symbols, let <math alttext="n"><mi>n</mi></math> be the number of new believers that one believer wins by holding the price up, and let <math alttext="\eta_S"><msub><mi>η</mi><mi>S</mi></msub></math> and <math alttext="\eta_D"><msub><mi>η</mi><mi>D</mi></msub></math> be the long-run answers of supply and demand to the price. Once units come late enough, small errors grow into swings if</p>
+<div class="formula"><math display="block" alttext="n+\frac{\eta_S}{\eta_D}\gt 1"><mrow><mi>n</mi><mo>+</mo><mfrac><msub><mi>η</mi><mi>S</mi></msub><msub><mi>η</mi><mi>D</mi></msub></mfrac><mo>&gt;</mo><mn>1</mn></mrow></math></div>
+<p>At one or below they die out, however late the units come. An error that never changes sides needs more: <math alttext="1+\eta_S/\eta_D"><mrow><mn>1</mn><mo>+</mo><msub><mi>η</mi><mi>S</mi></msub><mo>/</mo><msub><mi>η</mi><mi>D</mi></msub></mrow></math> successors. At the shortest delay that lets swings grow, those who hold a mistake lose, and if <math alttext="n"><mi>n</mi></math> is below one and units wear out at least as fast as believers are won, the late makers lose too. Those gain who only buy less when it is dear and more when it is cheap.</p>
+<ul>
+<li><em>What is old.</em> The sum says that supply answers more strongly than demand does on balance, once the feedback has worked. That is the old condition of the hog cycle. Buyers who only average past prices follow the same equations. That two causes can be calm apart and swing together was shown by Bélair and Mackey (<em>Journal of Dynamics and Differential Equations</em>, 1989) for late supply and consumers who remember past prices. The mathematics is in Freedman and Kuang (<em>Funkcialaj Ekvacioj</em>, 1991).</li>
+<li><em>Conditions.</em> Small errors. The delay is long against the time that a belief is held, and building times do not differ much. Makers go by today's price. With prompt supply every error would die out.</li>
+<li><em>Where it fails.</em> If large errors win people more readily than small ones, a large error can swing below the border. If units last much longer than beliefs, makers can gain.</li>
+<li><em>Not known.</em> The number <math alttext="n"><mi>n</mi></math> has been measured for no market that we know of, so we name none in which this happens. Several older works on cycles we could not open.</li>
+<li><em>Where.</em> Section 10.8.1. The proofs are in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/harmless-apart.pdf"><em>Harmless apart, not together</em></a>, Theorem 4.1 and Proposition 6.1.</li>
+</ul>
 <h2>What the evidence says</h2>
 <p>What we say about who pays for correction does not fit all who try to beat a market: by one estimate investors have spent more than ten times what there was to gain, and some very fast traders have kept more than they spent. The evidence on whether an insider leaves a trace in the orders is mixed. Our limits on what those who know can earn have not been tested by any study that we found.</p>
 <div class="table-wrap"><table class="stack">
@@ -165,7 +177,7 @@
 <tr><td>10.5 Known: who the winners are</td><td>Pay for standing ready, being first, knowing more and bearing a risk.</td></tr>
 <tr><td>10.6 Known: how much the winners take</td><td>Two estimates, for American shares and for a betting market, and what they cannot tell.</td></tr>
 <tr><td>10.7 What we add: a limit for all who know</td><td>The limits for a contract, the outline of the proof, what was known, and what breaks them.</td></tr>
-<tr><td>10.8 What we add: which knowledge pays</td><td>Secrets that move in steps, rare news, one single fact, and orders that show no trace.</td></tr>
+<tr><td>10.8 What we add: which knowledge pays</td><td>Secrets that move in steps, rare news, one single fact, and orders that show no trace. Then, for mistaken people, how a weak belief and late supply keep a price wrong together, and who pays.</td></tr>
 <tr><td>10.9 What follows, and how sure</td><td>A table of what follows for somebody who trades or watches, by kind of error.</td></tr>
 <tr><td>10.10 What the evidence says about our results</td><td>Published studies held against four results of the chapter: our account of who pays does not fit all who try to beat a market, studies of insiders and orders point both ways, more against us than for us, and neither the limit for all who know nor what rare great news pays has been tested.</td></tr>
 <tr><td>10.11 Open</td><td>What has not been tested, and six questions for somebody who thinks that they see a gap.</td></tr>
@@ -173,9 +185,9 @@
 </table></div>
 <p>The text is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/winners-and-losers.pdf">winners-and-losers.pdf</a>. Its source is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/chapter.tex"><code>chapter.tex</code></a> with the parts in <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/who-pays/sections"><code>sections/</code></a>, and its literature is in <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/sources.bib"><code>sources.bib</code></a>.</p>
 <h2 id="what-changed-last">What changed last</h2>
-<p>Edition v53.2, 25 December 2026. New are figures from India (Section 10.4), a forecast of ours that is not tested and that the known cases would have brought down without a rule that is kind to it (Section 10.11), and a plainer word on where the results on free entry can be used (Section 10.4).</p>
+<p>Edition v53.11, 26 December 2026. New is Section 10.8.1, on two causes of a wrong price that are harmless apart and not together, with the background text <em>Harmless apart, not together</em>. It is a model for small errors, and the old condition of the hog cycle is credited in it.</p>
 <h2>Background texts</h2>
-<p>The older texts that hold the proofs are listed at the end of the chapter. The main one is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/who-wins.pdf"><em>Who wins, and what can be seen from outside</em></a>.</p>
+<p>The older texts that hold the proofs are listed at the end of the chapter. The main one is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/who-wins.pdf"><em>Who wins, and what can be seen from outside</em></a>. <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/harmless-apart.pdf"><em>Harmless apart, not together</em></a> has the proofs for Section 10.8.1.</p>
 <p>Longer versions and extra detail are in <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/who-pays/background"><code>background/</code></a>. To correct or extend this chapter, see <a href="../take-part.html">how to take part</a>.</p>
 <p class="small-note">This page shows <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/monograph/who-pays">the page of the chapter in the repository</a>.</p>
 <nav class="turn" aria-label="Previous and next chapter">
@@ -185,7 +197,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.10, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.11, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

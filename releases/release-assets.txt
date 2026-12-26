@@ -17,9 +17,12 @@ monograph/not-corrected/background/can-more-correction-keep-a-price-wrong.pdf
 monograph/not-corrected/background/when-does-a-wrong-price-last.pdf
 monograph/not-corrected/background/who-stays-to-correct.pdf
 monograph/what-helps/background/what-helps.pdf
+monograph/what-helps/background/when-does-a-smaller-mistake-last-longer.pdf
 monograph/who-pays/background/who-wins.pdf
+monograph/who-pays/background/harmless-apart.pdf
 monograph/how-large/background/when-the-terms-change.pdf
 monograph/how-large/background/two-accounts.pdf
+monograph/how-large/background/best-pay.pdf
 monograph/how-long/background/how-long-can-a-mistake-last.pdf
 monograph/how-long/background/what-ends-a-mistake-that-feeds-itself.pdf
 findings/from-the-works/results-kept-from-the-workshop.pdf
@@ -30,6 +33,7 @@ monograph/going-wrong/background/how-a-story-moves-a-price.pdf
 monograph/going-wrong/background/what-trading-does-to-a-price.pdf
 monograph/seeing-wrong/background/the-same-thing-at-two-prices.pdf
 monograph/seeing-wrong/background/least-wait.pdf
+monograph/seeing-wrong/background/which-wrong-prices.pdf
 monograph/going-wrong/background/absurd-prices.pdf
 monograph/fast-moves/background/prices-that-move-without-a-reason.pdf
 monograph/fast-moves/background/when-nobody-knows.pdf

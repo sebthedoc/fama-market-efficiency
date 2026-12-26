@@ -1,0 +1,18 @@
+started, idle was 52 per cent
+k 10 w 5 L 0.5 n 2.531 dt 0.002 factor late [0.9587] round 1.566
+k 10 w 5 L 0.5 n 2.531 dt 0.001 factor late [0.9587] round 1.566
+k 10 w 5 L 0.5 n 2.635 dt 0.002 factor late [1.0412] round 1.582
+k 10 w 5 L 0.5 n 2.635 dt 0.001 factor late [1.0422] round 1.581
+k 10 w 5 L 1.0 n 2.250 dt 0.002 factor late [0.9214] round 2.994
+k 10 w 5 L 1.0 n 2.250 dt 0.001 factor late [0.9205] round 2.995
+k 10 w 5 L 1.0 n 2.342 dt 0.002 factor late [1.0915] round 3.064
+k 10 w 5 L 1.0 n 2.342 dt 0.001 factor late [1.0915] round 3.064
+k 10 w 5 L 0.3 n 2.786 dt 0.002 factor late [0.9766] round 1.006
+k 10 w 5 L 0.3 n 2.786 dt 0.001 factor late [0.9757] round 1.007
+k 10 w 5 L 0.3 n 2.900 dt 0.002 factor late [1.029] round 1.014
+k 10 w 5 L 0.3 n 2.900 dt 0.001 factor late [1.028] round 1.015
+k 4 w 5 L 3.0 n 1.700 dt 0.002 factor late [] round None
+k 4 w 5 L 3.0 n 1.700 dt 0.001 factor late [] round None
+k 4 w 5 L 3.0 n 1.780 dt 0.002 factor late [] round None
+k 4 w 5 L 3.0 n 1.780 dt 0.001 factor late [] round None
+a above w (k 10, w .8, L 1, n 2.5): ([], None)

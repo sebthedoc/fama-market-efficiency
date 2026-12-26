@@ -6,14 +6,14 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 
 | State | Items |
 |---|---:|
-| verified | 2814 |
+| verified | 2808 |
 | passed, not tied to the public text | 1816 |
 | withdrawn | 28 |
 | not found in the published text | 717 |
 | repaired, wording only | 131 |
 | repaired, not read again | 23 |
 | partial | 111 |
-| changed | 143 |
+| changed | 149 |
 | repair | 13 |
 | failed | 3 |
 | open | 34 |
@@ -27,6 +27,8 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/markets` | Chapter 13, the comparison: second reading | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `chapter:monograph/open` | Chapter 14, Open questions, in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `chapter:monograph/seeing-wrong` | Chapter 3 in v52.0 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 6 |
+| `chapter:monograph/what-helps` | Chapter 12, Remedies, in v52.0 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
+| `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.C` | A changed required return (an account of others, Section 9.2.5), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F1` | Large orders as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `evidence/fast-moves/9.F2` | Gaps between the offers as the source of very large moves (an account of others, Section 9.2.6), held against published studies | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
@@ -136,7 +138,9 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v51.2/pages/what-we-add` | The column What we add in the list of chapters, and the words on how settled an answer is | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
 | `v52.0/pages/what-we-add-12-14` | What we add, for Chapters 12 and 14, in the contents of the monograph | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 6 |
 | `v53.0/chapter-3/changed-places` | Chapter 3: the sentences changed for its section on evidence | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
+| `v53.1/attacked-closed-end-funds` | The figures of Bradley and others from the draft of December 2008, in five texts | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-11/changed-places` | Chapter 11: the reading that is taken back, and 46 years | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
+| `v53.1/chapter-12/changed-places` | Chapter 12: "What works on the mistake itself?" | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-7/changed-places` | Chapter 7: conditions and doubts added for v53.1 | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/editor/release-note` | The note on edition v53.1 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.1/evidence-sections/changed-places` | The sections on evidence of Chapters 5, 8 and 11: words changed for v53.1 | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 4 |
@@ -145,6 +149,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.1/predictions-page/first-fifteen` | The page of predictions: the first fifteen files | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 5 |
 | `v53.2/chapter-1/changed-places` | Chapter 1: gap, rational bubble, and correctors who end their own pay | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-11/changed-places` | Chapter 11: what teaches a crowd (11.9.5), and pointers | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
+| `v53.2/chapter-12/changed-places` | Opponent reading of coherence_fixes.json | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-13/changed-places` | Chapter 13: eight replacements | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-14/changed-places` | Chapter 14: shorter sentences, and the results on free entry | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
 | `v53.2/chapter-3/changed-places` | Chapter 3, edition after v53.1: reading of the replacements for A4, A14, B6 and D2 and of the page sentences | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
@@ -156,6 +161,7 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v53.2/chapter-9/changed-places` | Chapter 9: a limit of our borders | source-check | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/editor/release-note` | The note on edition v53.2 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/pages/chapters` | The pages of the fourteen chapters: the new words of v53.2 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
+| `v53.3/chapter-12/changed-places` | Chapter 12: every trader must be under the rule on a share of all gains (Section 12.11, its page, and What helps) | proof-read | 2026-12-25 22:07 | claude-opus-5-6 | pass | 1 |
 | `v53.3/chapter-5/changed-places` | Chapter 5: that a rise brings in more followers is an assumption (Section 5.4.2, and the page) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.3/chapter-6/changed-places` | Chapter 6: the outcome of the forecast on the shortest life (Section 6.7) | source-check | 2026-12-25 22:23 | claude-opus-5-6 | pass | 1 |
 | `v53.3/chapter-9/changed-places` | Chapter 9: the outcome of the forecast on moves that come back (Section 9.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
@@ -3313,8 +3319,6 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `chapter:monograph/markets/currencies` | Chapter 13, currencies: second reading | proof-read | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
 | `chapter:monograph/markets/houses` | Chapter 13, houses: second reading | proof-read | 2026-12-25 20:16 | claude-opus-5-6 | pass | 2 |
 | `chapter:monograph/right-price` | Chapter 2 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 8 |
-| `chapter:monograph/what-helps` | Chapter 12, Remedies, in v52.0 | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 7 |
-| `chapter:monograph/who-pays` | Chapter 10 in v52.0 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `charge/num` | Own numbers for two traders and the table | numbers | 2026-12-25 12:33 | claude-opus-5-6 | pass | 3 |
 | `ck:cor:front` | Frontier corollary | own-derivation | 2026-12-25 19:17 | claude-opus-5-6 | pass | 2 |
 | `ck:lem:acc` | Accounting lemma | own-derivation | 2026-12-25 19:17 | claude-opus-5-6 | pass | 2 |
@@ -5551,15 +5555,11 @@ Made by `ledger.py table` from `ledger.jsonl`; do not edit. An item that is not 
 | `v51.2/chapter-4/changed-places` | Chapter 4, the places changed for v51.2 | proof-read | 2026-12-25 22:25 | claude-opus-5-6 | pass | 5 |
 | `v51.2/two-prices/parents` | The same thing at two prices, Section 1: the row on parents worth less than their share | source-check | 2026-12-25 18:48 | claude-opus-5-6 | pass | 1 |
 | `v52.0/editor/release-note` | The release note of v52.0 | proof-read | 2026-12-25 20:16 | claude-opus-5-6 | pass | 1 |
-| `v53.1/attacked-closed-end-funds` | The figures of Bradley and others from the draft of December 2008, in five texts | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/background/ten-corrections` | Ten corrections in six background texts | source-check | 2026-12-25 21:38 | claude-opus-5-6 | pass | 2 |
-| `v53.1/chapter-12/changed-places` | Chapter 12: "What works on the mistake itself?" | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-14/changed-places` | Chapter 14: a known rule that stops paying (14.8), and a failed idea (14.10) | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.1/chapter-8/changed-places` | Chapter 8: reading of the four changes for v53.1 (8.3.5 twice, 8.3.8, Table 8.1) | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-10/changed-places` | Chapter 10: entries D6, B5, C15, C16 and 1 of v532/apply.py | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
-| `v53.2/chapter-12/changed-places` | Opponent reading of coherence_fixes.json | proof-read | 2026-12-25 23:11 | claude-opus-5-6 | pass | 3 |
 | `v53.2/chapter-2/changed-places` | Chapter 2: rational bubble, and the error beside 63 per cent | source-check | 2026-12-25 22:25 | claude-opus-5-6 | pass | 2 |
-| `v53.3/chapter-12/changed-places` | Chapter 12: every trader must be under the rule on a share of all gains (Section 12.11, its page, and What helps) | proof-read | 2026-12-25 22:07 | claude-opus-5-6 | pass | 1 |
 | `v53.3/chapter-8/changed-places` | Chapter 8: two forecasts on ends, neither of them tested (Section 8.4) | source-check | 2026-12-25 22:27 | claude-opus-5-6 | pass | 2 |
 | `v53.4/chapter-13/section-13.10` | Section 13.10: the examples, where the limit ends, the credits and the pointers | proof-read | 2026-12-25 23:49 | claude-opus-5-6 | pass | 3 |
 | `v53.5/editor/release-note` | Release note of v53.5, corrected after the release | proof-read | 2026-12-26 00:03 | claude-opus-5-6 | pass | 2 |

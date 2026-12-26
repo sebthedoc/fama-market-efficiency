@@ -218,7 +218,7 @@ Studies so far: speaks against 2, mixed 3, cannot tell 25. A study that bears on
 | Part | What it tells |
 |---|---|
 | 12.1 The question | A trust that began to redeem its shares, a ban on short selling, and the five main answers of the field. |
-| 12.2 What we add: what a remedy works on | A table of remedies by what each does to the pay of the one who corrects, and how sure each row is. |
+| 12.2 What we add: what a remedy works on | A table of remedies by what each does to the pay of the one who corrects, and how sure each row is. Section 12.2.1 asks what ends an error, and which remedy on its size goes with which remedy on its end (theory only). |
 | 12.3 Before a rule: where to look | Nine questions about the people who hold a thing, tried on twin shares and on internet shares. |
 | 12.4 A right to the value | What happened to gaps when a thing could be exchanged, when new buyers came in, and when only the day was known. |
 | 12.5 Showing the value and the positions | Printed values, published prices and short positions, and the law against trading by insiders. |
@@ -227,7 +227,7 @@ Studies so far: speaks against 2, mixed 3, cannot tell 25. A study that bears on
 | 12.8 Halts, price limits and auctions | What they do to swings, and the two laboratory studies that measure the distance from a value. |
 | 12.9 Leaning against a rise | Interest rates, limits on loans, purchases by states, and the case for leaving prices alone. |
 | 12.10 How right should a price be? | The best error, what competition gets wrong, and when the result does not hold. |
-| 12.11 Who should pay whom | A share of all gains, a refund to the payers, paying for accuracy, and checks. |
+| 12.11 Who should pay whom | A share of all gains, a refund to the payers, paying for accuracy, and checks. Section 12.11.1 asks what a given accuracy costs at the least, and how to pay for it (theory only). |
 | 12.12 Telling more | How a report can drive out the person who would have found out the rest. |
 | 12.13 What the evidence says about our results | Published studies held against five results of the chapter: none tests a remedy as we state it, and where one comes near, it more often leans against us than for us. They are mixed on two and cannot tell on three. |
 | 12.14 How sure, and what is open | What rests on arithmetic, what on models, and four open questions. |
@@ -236,14 +236,16 @@ The text is [remedies.pdf](remedies.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.3, 25 December 2026. A weak point of the rule on a share of all gains is now named: if one of two partners is outside the rule, the two can collect that share of the difference between price and value by trading with each other, as often as they like. So every trader must be under it (Section 12.11).
+Edition v53.11, 26 December 2026. Two parts are new, both theory with invented figures. Section 12.2.1 asks what ends an error, since a remedy that makes an error smaller can also make it last longer. Section 12.11.1 asks what a given accuracy costs at the least and how those who correct prices should be paid. Each has a background text.
 
 ## Background texts
 
-The proofs and further detail stand in these older texts.
+The proofs and further detail stand in these texts.
 
 | Part | From |
 |---|---|
+| When a smaller error lasts longer, and which remedies belong together | [*When does a smaller mistake last longer?*](background/when-does-a-smaller-mistake-last-longer.pdf) (new in v53.11) |
+| Paying those who correct prices | [*The best way to pay those who correct prices*](../how-large/background/best-pay.pdf) (new in v53.11) |
 | How right should a price be, and who pays | [*What helps*](background/what-helps.pdf), Section 8 |
 | What helps to end an error that can be seen | [*How wrong can a price be?*](../introduction/background/how-wrong-can-a-price-be.pdf), Section 6.6; [*What helps*](background/what-helps.pdf), Sections 6.1, 11 |
 | Paying for accuracy | [*What helps*](background/what-helps.pdf), Section 9; [*When correction stops*](../not-corrected/background/when-correction-stops.pdf), Section 6; [*Results kept from the workshop*](../../findings/from-the-works/results-kept-from-the-workshop.pdf), Section 9.3 |

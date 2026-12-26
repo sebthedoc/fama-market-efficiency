@@ -1,0 +1,12 @@
+w 1.00 n 0.9 k/w 0.5 prompt supply calm: True | least delay 3.62, one swing 3.55 delays = 12.8 stays | makers -0.100 buyers +1.000
+w 1.00 n 0.9 k/w 2.0 prompt supply calm: True | least delay 0.81, one swing 3.88 delays = 3.1 stays | makers -0.100 buyers +1.000
+w 1.00 n 0.5 k/w 2.0 prompt supply calm: True | least delay 0.94, one swing 3.45 delays = 3.2 stays | makers -0.500 buyers +1.000
+w 1.00 n 0.5 k/w 0.8 prompt supply calm: True | least delay 3.60, one swing 2.80 delays = 10.1 stays | makers -0.500 buyers +1.000
+w 0.30 n 0.9 k/w 0.5 prompt supply calm: True | least delay 3.99, one swing 4.68 delays = 18.7 stays | makers +0.034 buyers +0.300
+w 0.30 n 0.9 k/w 2.0 prompt supply calm: True | least delay 1.35, one swing 5.41 delays = 7.3 stays | makers +0.239 buyers +0.300
+w 0.30 n 0.5 k/w 2.0 prompt supply calm: True | least delay 2.09, one swing 3.92 delays = 8.2 stays | makers -0.020 buyers +0.300
+w 0.30 n 0.5 k/w 0.8 prompt supply calm: True | least delay 6.85, one swing 3.00 delays = 20.6 stays | makers -0.120 buyers +0.300
+w 0.05 n 0.9 k/w 0.5 prompt supply calm: True | least delay 7.98, one swing 5.67 delays = 45.3 stays | makers +0.011 buyers +0.050
+w 0.05 n 0.9 k/w 2.0 prompt supply calm: True | least delay 2.45, one swing 8.16 delays = 20.0 stays | makers +0.072 buyers +0.050
+w 0.05 n 0.5 k/w 2.0 prompt supply calm: True | least delay 9.04, one swing 3.77 delays = 34.1 stays | makers -0.009 buyers +0.050
+w 0.05 n 0.5 k/w 0.8 prompt supply calm: True | least delay 35.38, one swing 2.87 delays = 101.6 stays | makers -0.023 buyers +0.050

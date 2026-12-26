@@ -176,6 +176,24 @@ $$
 - *Where it fails.* If trading is free, a part of the orders that can be foreseen earns nothing, but it is not ruled out. The theorem does not say that an equilibrium exists for each kind of news, and it does not speak of what can be seen in a single account.
 - *Where.* Section 10.8. The proof is Theorem 6.1 in [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
 
+### Two weak causes that keep a price wrong together
+
+Let people be mistaken, so that the price is no longer the best forecast. A belief that wins fewer than one new believer for each one who gives it up dies out. Makers who answer the price late, but less strongly than buyers do, bring no lasting swings. Each is harmless alone. Together they can keep the price swinging between too high and too low.
+
+In symbols, let $n$ be the number of new believers that one believer wins by holding the price up, and let $\eta_S$ and $\eta_D$ be the long-run answers of supply and demand to the price. Once units come late enough, small errors grow into swings if
+
+$$
+n+\frac{\eta_S}{\eta_D}\gt 1
+$$
+
+At one or below they die out, however late the units come. An error that never changes sides needs more: $1+\eta_S/\eta_D$ successors. At the shortest delay that lets swings grow, those who hold a mistake lose, and if $n$ is below one and units wear out at least as fast as believers are won, the late makers lose too. Those gain who only buy less when it is dear and more when it is cheap.
+
+- *What is old.* The sum says that supply answers more strongly than demand does on balance, once the feedback has worked. That is the old condition of the hog cycle. Buyers who only average past prices follow the same equations. That two causes can be calm apart and swing together was shown by Bélair and Mackey (*Journal of Dynamics and Differential Equations*, 1989) for late supply and consumers who remember past prices. The mathematics is in Freedman and Kuang (*Funkcialaj Ekvacioj*, 1991).
+- *Conditions.* Small errors. The delay is long against the time that a belief is held, and building times do not differ much. Makers go by today's price. With prompt supply every error would die out.
+- *Where it fails.* If large errors win people more readily than small ones, a large error can swing below the border. If units last much longer than beliefs, makers can gain.
+- *Not known.* The number $n$ has been measured for no market that we know of, so we name none in which this happens. Several older works on cycles we could not open.
+- *Where.* Section 10.8.1. The proofs are in [*Harmless apart, not together*](background/harmless-apart.pdf), Theorem 4.1 and Proposition 6.1.
+
 ## What the evidence says
 
 What we say about who pays for correction does not fit all who try to beat a market: by one estimate investors have spent more than ten times what there was to gain, and some very fast traders have kept more than they spent. The evidence on whether an insider leaves a trace in the orders is mixed. Our limits on what those who know can earn have not been tested by any study that we found.
@@ -208,7 +226,7 @@ Studies so far: speaks against 4, mixed 3, cannot tell 22. A study that bears on
 | 10.5 Known: who the winners are | Pay for standing ready, being first, knowing more and bearing a risk. |
 | 10.6 Known: how much the winners take | Two estimates, for American shares and for a betting market, and what they cannot tell. |
 | 10.7 What we add: a limit for all who know | The limits for a contract, the outline of the proof, what was known, and what breaks them. |
-| 10.8 What we add: which knowledge pays | Secrets that move in steps, rare news, one single fact, and orders that show no trace. |
+| 10.8 What we add: which knowledge pays | Secrets that move in steps, rare news, one single fact, and orders that show no trace. Then, for mistaken people, how a weak belief and late supply keep a price wrong together, and who pays. |
 | 10.9 What follows, and how sure | A table of what follows for somebody who trades or watches, by kind of error. |
 | 10.10 What the evidence says about our results | Published studies held against four results of the chapter: our account of who pays does not fit all who try to beat a market, studies of insiders and orders point both ways, more against us than for us, and neither the limit for all who know nor what rare great news pays has been tested. |
 | 10.11 Open | What has not been tested, and six questions for somebody who thinks that they see a gap. |
@@ -217,10 +235,10 @@ The text is [winners-and-losers.pdf](winners-and-losers.pdf). Its source is `cha
 
 ## What changed last
 
-Edition v53.2, 25 December 2026. New are figures from India (Section 10.4), a forecast of ours that is not tested and that the known cases would have brought down without a rule that is kind to it (Section 10.11), and a plainer word on where the results on free entry can be used (Section 10.4).
+Edition v53.11, 26 December 2026. New is Section 10.8.1, on two causes of a wrong price that are harmless apart and not together, with the background text *Harmless apart, not together*. It is a model for small errors, and the old condition of the hog cycle is credited in it.
 
 ## Background texts
 
-The older texts that hold the proofs are listed at the end of the chapter. The main one is [*Who wins, and what can be seen from outside*](background/who-wins.pdf).
+The older texts that hold the proofs are listed at the end of the chapter. The main one is [*Who wins, and what can be seen from outside*](background/who-wins.pdf). [*Harmless apart, not together*](background/harmless-apart.pdf) has the proofs for Section 10.8.1.
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

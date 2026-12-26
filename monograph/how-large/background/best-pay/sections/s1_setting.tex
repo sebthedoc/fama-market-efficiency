@@ -1,0 +1,31 @@
+\section{Setting, units and ways to pay}\label{bp:sec:setting}
+
+The base text is the background text \TA{} (its subtitle: The payers' account, and the floor $2k$ under a lot). Its theorems are used as they stand and are cited by its title and theorem number: Theorems 1, 1', 2, 3, 4, 5. The setting is the same.
+
+The value is $\mu_t$, a function of the news $N$, which may have any law. The flow of orders is $dQ=X\,dt+\sz\,dZ$. Here $X$ is the sum of the correctors' order rates $x_i$, $Z$ is a Brownian motion independent of the news and of all private and public draws, and $\sz>0$ is the size of the noise. The people whose orders make up $\sz\,dZ$ are the noise traders, or payers. The public record $F_t$ is the flow up to $t$ with the public draws. The price $p_t$ is the best public estimate $\E[\mu_t\mid F_t]$, unless we say otherwise. The gap is $e=\mu-p$. The error $V$ is the mean of $e^2$ over time and chance, $V_0$ is the error when nobody corrects, and $\langle f,g\rangle$ is the mean of $f\,g$ over time and chance. All means over time are long-run means, unless we say otherwise. Nobody foresees the news.
+
+Corrector $i$ hires one capacity $T_i>0$ for the whole time and pays the rent $k\,T_i$ and the trading cost $x_i^2/(2T_i)$ per unit of time. $T$ is the sum of the $T_i$. The bill is the sum of all rents and trading costs. The revenue at the price is $m=\langle X,e\rangle$. This is exactly what the noise traders lose by the price, and whoever quotes the price breaks even (\TA, Section 7, U2).
+
+$R(V)$ is the least information about the news, in nats per unit of time, that a record must take in if some estimate from it is to have an error of at most $V$.
+
+Normal news of order one, ``normal news'' for short, is $d\mu=-a\mu\,dt+\sqrt\Sigma\,dW$, stationary if $a>0$. Here $V_0=\Sigma/(2a)$, and
+\[
+ R(V)=(\Sigma/V-2a)/2,\qquad c(V)=\sz\sqrt{\Sigma-2aV},
+\]
+where $c(V)$ is the most that can be earned at the price at the error $V$ (the ceiling on revenue, \WV, Theorem 3.1). For $a=0$ put $V_0=\infty$.
+
+Units. $V$, $k$ and $V_0$ are squares of a price per unit of the good. $L$ is the payers' whole loss, in money per unit of time. The base text writes $L$ for the loss per unit of $\sz$; here that is $l=L/\sz$.
+
+Definition (ways to pay). A way to pay gives corrector $i$ the transfer $\Phi_i$ per unit of time beside the trading gain $x_i e$. We require:
+
+\begin{itemize}
+\item[(P1)] Solvency: all correctors together receive at least their bill in the mean, $m+\E\sum\Phi_i\ge\text{bill}$.
+\item[(P2)] Closed purse: the transfers are paid by the noise traders alone, as a flat charge that changes neither $\sz$ nor the law of $Z$. So the payers' loss is $L=m+\E\sum\Phi_i$.
+\item[(P3)] No leak: $\Phi_i$ may depend on the account $i$, on its orders, on the record, on later prices, on a public or private draw, and, if we say so, on the capacity $T_i$ or on the value itself after it is known. If a payment uses more than the record, it is settled so that the public learns nothing from it while the market runs, for instance at the end.
+\end{itemize}
+
+Without (P3) the payment would be a second channel for news, and $R(V)$ would no longer count what the orders must tell.
+
+A lot is a draw made once at the start, independent of the news and of $Z$, which fixes one capacity for each trader for the whole time and may fix the rules. With a lot $V$ and $L$ are means over the lot too.
+
+``Free entry of small price takers'' means a continuum of correctors who know the news up to now, take the law of the price as given, choose $T_i$ and $x_i$ for the largest mean profit, and enter until the profit is zero.

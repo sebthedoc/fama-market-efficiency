@@ -1,0 +1,76 @@
+\section{The best rule: raise the trading gains}\label{bp:sec:topup}
+
+\num{3}\begin{theorem}[the top-up]\label{bp:thm:topup}
+Proved. Let the transfer be $\Phi_i=\rho x_i e$, with a constant $\rho>-1$. A corrector's gains and losses at the price are both multiplied by $1+\rho$. Let the noise traders fund it by a flat charge of $\rho m$. (For $\rho<0$ this is a tax, handed back to them.) Let the correctors enter freely as small price takers, and let $2k/(1+\rho)^2<V_0$.
+
+(i) News of any law. There is exactly one equilibrium. In it
+\[
+ V=2k/(1+\rho)^2,
+\]
+all orders are linear, $x_i=(1+\rho)T_i e$, together $X=be$, where $b/\sz$ is the signal strength $z$ at which an observer of $z\mu\,dt+dB$ has the error $V$. The capacity is $T=b/(1+\rho)$, and the payers lose
+\[
+ L=(1+\rho)bV=2kT=2\sz\sqrt{ki},\qquad i=z^2V/2.
+\]
+(ii) Normal news in the long run. Then $b=c(V)/V$, $T=c(V)/\sqrt{2kV}=\sz\sqrt{R(V)/k}$, and $L=(1+\rho)c(V)=L^*(V)$. The least loss of Theorem~\ref{bp:thm:frontier} is met exactly.
+
+(iii) Nothing changes if the payment is $\Phi_i=\rho x_i(y-p)$ with a value $y$ that becomes known later and satisfies $\E[y\mid\text{what corrector $i$ knows at $t$}]=\mu_t$.
+\end{theorem}
+
+\begin{proof}
+(i) A corrector with the capacity $T_i$ gets $(1+\rho)xe-x^2/(2T_i)-kT_i$. Write $T'=(1+\rho)T_i$ and $k'=k/(1+\rho)^2$. Then this is
+\[
+ (1+\rho)\,[\,xe-x^2/(2T')-k'T'\,].
+\]
+The factor in front is a positive constant. So the market is the one of the competitive law (\Door{} Appendices, Theorem~B.2(ii)) with the rent $k'$ and capacities $T'$. That market has exactly one equilibrium: $V=2k'$, each orders $T'e$, and the sum of the $T'$ is $\sz z$ with the error of the observer equal to $2k'$. This gives $V$, $X=be$ with $b=\sz z$, and $T=b/(1+\rho)$. The payers lose $m+\rho m=(1+\rho)bV$. Since $(1+\rho)^2V=2k$ this is $2kb/(1+\rho)=2kT$, and also $b\sqrt{2kV}=2\sz\sqrt{kz^2V/2}$. (ii) For normal news the error of the observer in the long run solves $\Sigma-2aV=z^2V^2$, so $z=c(V)/(\sz V)$ and $i=(\Sigma-2aV)/(2V)=R(V)$. (iii) Given what the corrector knows, the mean of $x(y-p)$ is $xe$. The payment is settled later, so by (P3) the record is the same.
+\end{proof}
+
+In words: the correctors compare the raised gain with the full cost of a trade and of capacity. So they trade $1+\rho$ times as hard per unit of capacity, which is the same balance of rent and trading cost as in the cheapest plan of Theorem~\ref{bp:thm:frontier}.
+
+The rate $\rho$ may also be negative. For $2k<V<V_0$ a tax with $1+\rho=\sqrt{2k/V}$, handed back, gives the error $V$ in equilibrium at the least loss $L^*(V)$. So the whole frontier without a lot can be reached in equilibrium, not only by commitment.
+
+\num{4}\begin{proposition}[the other simple rules]\label{bp:prop:rebate}
+Proved. Normal news, free entry of small price takers, target $V<2k$.
+
+(i) A rebate $f$ per unit of capacity, $0<f<k$. Then $V=2(k-f)$, $T=c(V)/V$, and the payers lose $c(V)(1/2+k/V)$. The ratio to the least loss is
+\[
+ (1/2)(\sqrt{V/(2k)}+\sqrt{2k/V})\;>\;1.
+\]
+(ii) A retainer $M$ per unit of time. If it is shared in proportion to capacity it is the rebate $f=M/T$. If it is shared equally among all who enter, and entry needs no least capacity, then $V$ stays $2k$ and the payers lose $c(2k)+M$.
+
+(iii) A rebate $f$ with a top-up $\rho$: $V=2(k-f)/(1+\rho)^2$, and the loss ratio is $(2k-f)/(2\sqrt{k(k-f)})$, which does not depend on $\rho$ and is above $1$ for every $f>0$.
+\end{proposition}
+
+\begin{proof}
+(iii) By the change of variables above with the rent $k-f$, $V=2(k-f)/(1+\rho)^2$ and $T=c(V)/((1+\rho)V)$. Profits are zero, so the payers' loss is the bill. Each corrector orders $(1+\rho)T_i e$, so the trading cost is $(1+\rho)^2TV/2=(k-f)T$ and the bill is $(2k-f)T$. Divide by $L^*=c\sqrt{2k/V}$ and use $(1+\rho)\sqrt V=\sqrt{2(k-f)}$. (i) is $\rho=0$, with $2k-f=k+V/2$. (ii) The proportional share is clear. With equal shares the share does not depend on the size of an entrant or on the order. So the best order is $T_i e$ and a unit of capacity earns $V/2-k$. If $V>2k$, capacity enters. If $V<2k$, every entrant wants less capacity. So $V=2k$, and the entrants, however small, share $M$.
+\end{proof}
+
+\emph{Table 2.} Computed from the formulas; $\Sigma=1$, $a=0.5$, $\sz=1$, $k=0.1$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$V$ & least loss & $\rho$ of the top-up & loss with capacity rebate & ratio\\ \midrule
+$0.18$ & $0.9545$ & $0.054$ & $0.9558$ & $1.001$\\
+$0.15$ & $1.0646$ & $0.155$ & $1.0756$ & $1.010$\\
+$0.10$ & $1.3416$ & $0.414$ & $1.4230$ & $1.061$\\
+$0.05$ & $1.9494$ & $1.000$ & $2.4367$ & $1.250$\\
+$0.02$ & $3.1305$ & $2.162$ & $5.4447$ & $1.739$\\
+$0.01$ & $4.4497$ & $3.472$ & $10.4474$ & $2.348$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+Which rules are best? It is tempting to say: exactly those that add $\rho e$ to the gain from one more unit of order and nothing to the gain from one more unit of capacity. This is false as it stands. The rule $\Phi=-(2+\rho)xe$ makes every corrector order $-(1+\rho)T_i e$. The error does not see the sign, so $V$ is the same. The revenue is $-c(V)$, the transfers are $L^*(V)+c(V)$, and the payers lose exactly $L^*(V)$. The right statement needs one more condition.
+
+\num{5}\begin{theorem}[what a best rule must do]\label{bp:thm:best}
+Proved. Normal news, $0<V<2k$, $1+\rho=\sqrt{2k/V}$. Consider rules whose mean payment to corrector $i$, given what $i$ knows, is $\phi(x,T_i;\text{state})$, where the state (time, record, news) is not moved by $i$, and $\phi$ has derivatives in $x$ and $T_i$ that may be taken inside the mean. Consider an equilibrium of small price takers with zero profits.
+
+(i) Necessary. If the payers lose $L^*(V)$ and the revenue at the price is $c(V)$, then on the path $x_i=(1+\rho)T_i e$, and
+\[
+ d\phi/dx=\rho e,\qquad\E\,d\phi/dT_i=0,\qquad\E\phi=\rho\,\E[x_i e].
+\]
+(ii) Sufficient. If $\phi=\rho xe+\zeta$, where $\zeta$ has the mean zero for every order and every capacity that $i$ can choose, then the equilibrium is that of Theorem~\ref{bp:thm:topup}, with the loss $L^*(V)$.
+\end{theorem}
+
+\begin{proof}
+(i) Profits are zero, so the bill is $L^*(V)$. Then all steps in the proof of \TA, Theorem 1 are equalities: $T=\sz\sqrt{R/k}$, $\|X\|^2=2\sz^2R=c^2/V$, and Cauchy's inequality is an equality, so $x_i/T_i=X/T$. With $\beta=c/V$ and $m=c$ we get $\|X-\beta e\|^2=c^2/V-2\beta c+\beta^2V=0$. So $X=\beta e$ and $x_i=(\beta/T)T_i e$, with $\beta/T=\sqrt{2k/V}=1+\rho$. The best order satisfies $e+d\phi/dx=x_i/T_i$, which is the first claim. The best capacity satisfies $\E\,d\phi/dT_i+\E x_i^2/(2T_i^2)=k$, and $\E x_i^2/(2T_i^2)=(1+\rho)^2V/2=k$. Zero profit says $\E\phi=2kT_i-(1+\rho)T_iV=(1+\rho)^2T_iV-(1+\rho)T_iV=\rho\,\E[x_i e]$. (ii) The mean profit of every plan is the same as under the top-up.
+\end{proof}
+
+The conditions in (i) are about the path only. A rule can satisfy them at the equilibrium and still invite a large deviation, so they are not sufficient by themselves.

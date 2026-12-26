@@ -1,0 +1,19 @@
+\section{What each condition does}\label{bp:sec:conditions}
+
+One example for each condition. Unless stated otherwise $\Sigma=1$, $a=0.5$, $\sz=1$, $k=0.1$ and $V=0.1$, so $L^*=1.342$ and $c(V)=0.949$.
+
+\begin{enumerate}
+\item Noise of a fixed size. Let the size be $0.5$ and $2$ in turns that are short, half of the time each, and let correctors trade only in the quiet turns, at the strength that keeps the error at $V$. The bill is $0.671$, while the formula with the mean size $1.25$ gives $1.677$.
+\item Capacity hired for good. With hire at the moment of use, trade in a share $1/T^2$ of the time with the capacity $T$, at orders larger by the factor $T$. The error stays $V$, and the bill is $4.6/T$, as small as we like (\TA, Section 1).
+\item Noise not foreseen. Correctors who know the next increment of the noise can write any number into the flow at a cost as small as we like (\TA, Section 1).
+\item No other channel (P3). If the payer publishes $\mu$ plus an independent error of a chosen size, the error can be $0.1$ with no orders and no bill for them.
+\item Solvency (P1). Use the orders of Theorem~\ref{bp:thm:frontier} without any fee. The payers lose $0.949$, less than $1.342$, and the correctors are short of $0.393$.
+\item Closed purse (P2). An outside sponsor pays the $0.393$. The payers again lose $0.949$.
+\item No lot in Theorem~\ref{bp:thm:frontier}. For $k=0.4$ and $V=0.8$ a lot costs $0.358$ and the best rule without one $0.447$.
+\item The price is the best public estimate, for the floor $2k$ under a lot. Let $k=0.3$, so $2k=0.6$. With probability $0.9$ correctors keep the error $0.1$ and run a loss. With probability $0.1$ the price is fixed at $0$ for ever, and correctors with the capacity $61.9$ earn so much from it that the bills are covered in the mean. The mean error is $0.19$, far below $0.6$. Whoever quotes the foolish price pays.
+\item Sham trades bear their cost. For $r>\sqrt{2k}$, or with free crossing for any $r>0$, the volume rebate is milked (Proposition~\ref{bp:prop:sham}).
+\item Trading cost that grows with the square. With the cost $|x|^{1.5}/(1.5\sqrt T)$ and trade in a share $S$ of the time at orders larger by $S^{-1/2}$, the trading cost is of the size $S^{1/4}/\sqrt T$. With $T=S^{1/6}$ trading cost and rent both go to $0$ like $S^{1/6}$, at a fixed error.
+\item Many small correctors in Theorem~\ref{bp:thm:topup}. A single corrector with a top-up holds back. With $2k'=2k/(1+\rho)^2=0.1$ and linear orders the error is $(2k'V_0^2)^{1/3}=0.464$ and not $0.1$. To see this, let the corrector choose the best capacity for each $V$. The profit is then proportional to $\sqrt{1-V/V_0}\,(1-\sqrt{2k'/V})$, and its derivative is zero where $V^{3/2}=\sqrt{2k'}\,V_0$.
+\item Normal news in Theorem~\ref{bp:thm:topup}(ii). For two levels the top-up can lose $12.4$ per cent more than the least (Proposition~\ref{bp:prop:waste}).
+\item Payers who stay. If they leave at $l_{\max}=0.5$, the market through trading gains alone, which needs $0.894$ per unit, closes, and the error is $V_0=1$.
+\end{enumerate}

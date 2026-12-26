@@ -1,0 +1,22 @@
+A. own money y: loan b with the largest sum e x life, no sure end; by hand ln(1/b)=1-(1-y)/b
+  y 0.75: fixed b 0.5703 (rest of the hand rule -0.0000) = price limit 0.4319, sum 36.0; topped up b 0.4528 = price limit 0.3765
+  y 0.8: fixed b 0.5347 (rest of the hand rule +0.0000) = price limit 0.4006, sum 41.9; topped up b 0.4096 = price limit 0.3386
+  y 0.9: fixed b 0.4577 (rest of the hand rule +0.0000) = price limit 0.3371, sum 55.9; topped up b 0.3162 = price limit 0.2600
+  y 1.0: fixed b 0.3679 (rest of the hand rule -0.0001) = price limit 0.2690, sum 73.6; topped up b 0.2032 = price limit 0.1689
+B. near the wall, with a pause too: mean error e T/(T+R) at price limits, y .75
+  sure end 0, pause 5: 0.346 0.460 0.527 0.458 0.141
+  sure end 0.05, pause 5: 0.271 0.342 0.339 0.226 0.044
+  sure end 0.5, pause 1: 0.242 0.326 0.368 0.294 0.072
+  sure end 5, pause 0.2: 0.182 0.250 0.312 0.305 0.106
+C. big step: any error below d x (sum now) has a smaller sum
+  L 0.55 d 0.05: error 0.667 sum 2.79; safe below 0.140, sum there 2.57
+  L 0.5 d 0.05: error 0.500 sum 5.40; safe below 0.270, sum there 4.48
+  L 0.55 d 0.2: error 0.667 sum 1.33; safe below 0.266, sum there 1.30
+  L 0.45 d 0.05: error 0.364 sum 5.33; safe below 0.266, sum there 4.43
+D. learning from a noisy price: evidence grows like e^2, ends at B. Least sure end x life without it
+  B 1: d x T0 = 1.125
+  B 3: d x T0 = 1.174
+  B 10: d x T0 = 1.219
+  B 100: d x T0 = 1.252
+  drawn: e 1.0 life 6.24, formula 6.00
+  drawn: e 1.4 life 3.08, formula 3.06

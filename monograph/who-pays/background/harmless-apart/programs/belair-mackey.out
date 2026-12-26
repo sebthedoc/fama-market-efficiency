@@ -1,0 +1,5 @@
+memory 0.0 supply over demand 0.50 number of growing roots at delay {0.0: 0, 0.5: 0, 1.0: 0, 2.0: 0, 3.0: 0, 4.0: 0, 6.0: 0, 10.0: 0}
+memory 2.0 supply over demand 0.50 number of growing roots at delay {0.0: 0, 0.5: 0, 1.0: 0, 2.0: 2, 3.0: 2, 4.0: 2, 6.0: 4, 10.0: 4}
+memory 2.0 supply over demand 0.10 number of growing roots at delay {0.0: 0, 0.5: 0, 1.0: 2, 2.0: 2, 3.0: 0, 4.0: 2, 6.0: 2, 10.0: 4}
+memory 0.3 supply over demand 0.83 number of growing roots at delay {0.0: 0, 0.5: 0, 1.0: 0, 2.0: 0, 3.0: 0, 4.0: 0, 6.0: 0, 10.0: 0}
+memory 0.7 supply over demand 0.95 number of growing roots at delay {0.0: 0, 0.5: 0, 1.0: 0, 2.0: 2, 3.0: 2, 4.0: 2, 6.0: 2, 10.0: 2}

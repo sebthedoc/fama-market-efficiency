@@ -1,0 +1,176 @@
+\section{What the payer of a fee can see}\label{bp:sec:see}
+
+The top-up needs the value, later or now. The rebate on capacity needs the capacity, which no record shows. What can be paid for with less?
+
+A person without knowledge knows the record and nothing else about the value. Such a person can enrol, hire capacity and place orders like everybody else. We say that a rule can be milked if such a person can make a positive mean profit. The question turns on what a sham trade costs. We separate three cases:
+
+\begin{itemize}
+\item[(S1)] Every order $x$ pays its own trading cost $x^2/(2T)$ with hired capacity, also when the same person places the opposite order from a second account.
+\item[(S2)] Opposite orders of one person can be crossed: only the net order pays the trading cost.
+\item[(S3)] A person can place net orders of any size that count for the bonus and pay no trading cost and no rent.
+\end{itemize}
+
+Who is entitled must also be fixed. The noise flow $\sz\,dZ$ has no rate: its volume over steps of length $D$ is $\sz\sqrt{2/(\pi D)}$ per unit of time, without limit as $D\to 0$. A rebate on that volume would cost without limit. So the rebate can only go to enrolled accounts whose orders have a rate, and the payers' own orders collect nothing.
+
+\subsection{The rebate on volume}
+
+\num{6}\begin{proposition}[when it is safe]\label{bp:prop:sham}
+Proved, for persons whose own orders do not move the price they get.
+
+(i) Under (S1) a rule that pays $g(x)$ per unit of time for the order $x$, and nothing else, cannot be milked if and only if $g(x)\le\sqrt{2k}\,|x|$ for all $x$. For the volume rebate $g=r|x|$ this is $r\le\sqrt{2k}$. It holds with any number of accounts.
+
+(ii) Under (S2) every rebate $r>0$ can be milked without limit.
+\end{proposition}
+
+\begin{proof}
+(i) The price is fair, so the trading gain of a person without knowledge has the mean zero. One account earns the mean of $g(x)-x^2/(2T)-kT\le g(x)-\sqrt{2k}\,|x|$, by the inequality between the two means. So $g\le\sqrt{2k}\,|x|$ is enough, for each account. If $g(x)>\sqrt{2k}\,|x|$ for some $x$, order this $x$ for the whole time with $T=|x|/\sqrt{2k}$. (ii) Order $x$ and $-x$ from two accounts: the gain is $2r|x|$, the cost only the rent of whatever capacity the rule asks for, and $x$ is as large as we like.
+\end{proof}
+
+It is sometimes said that a person who already has capacity gains $r^2T/2$ from extra volume for every $r>0$. This is true, but the rent has been paid: the whole account is $(r^2/2-k)T$. In a market with entry it is counted in the next theorem.
+
+\num{7}\begin{theorem}[the market with a volume rebate]\label{bp:thm:volume}
+Proved, for every equilibrium that exists. Free entry of small price takers, (S1), rebate $r$ with $0<r<\sqrt{2k}$, normal news, $V_0>2k$. In every equilibrium with $T>0$:
+\[
+ x_i=T_i\sgn(e)(|e|+r),\qquad\E(|e|+r)^2=2k,\qquad L=2kT.
+\]
+Hence
+\[
+ (\sqrt{2k}-r)^2\;\le\;V\;\le\;2k-r^2-2r\,\E|e|\;<\;2k.
+\]
+With $u=r/\sqrt V$ and $A=\E|e|/\sqrt V$ the loss ratio obeys
+\[
+ L/L^*(V)\;\le\;\sqrt{1+2uA+u^2}/(1+uA)\;\le\;1/A,\qquad L/L^*(V)\;\le\;1/(1-r/\sqrt{2k}).
+\]
+The first bound is an equality exactly if the revenue is at the ceiling, $m=c(V)$.
+\end{theorem}
+
+\begin{proof}
+The profit rate $xe+r|x|-x^2/(2T_i)$ is largest at the order given, where it is $T_i(|e|+r)^2/2$. Free entry makes its mean $kT_i$. The payers lose the bill, which is $kT+T\,\E(|e|+r)^2/2=2kT$. The triangle inequality for $\sqrt{\E(\cdot)^2}$ gives $\sqrt{2k}\le\sqrt V+r$, and multiplying out gives the upper bound for $V$. The revenue is $m=T(V+r\,\E|e|)\le c(V)$. So $L/L^*=2kT/(c\sqrt{2k/V})=T\sqrt{2kV}/c\le\sqrt{2kV}/(V+r\,\E|e|)$. Put $2k=V+2r\,\E|e|+r^2$ to get the first bound. For the second, $A^2(1+2uA+u^2)\le(1+uA)^2$ because $A\le 1$. For the third drop $r\,\E|e|$ and use $V\ge(\sqrt{2k}-r)^2$.
+\end{proof}
+
+So wherever such an equilibrium exists, a safe rule that sees neither the value nor the capacity brings the error below $2k$, and as near to $0$ as we like when $r$ comes near $\sqrt{2k}$. (Theorem~\ref{bp:thm:impossible}(ii) gives a safe rule that does the same and whose equilibrium is shown to exist.) The orders are not linear in the gap, so the gap is not normal, and $A$ has to be computed.
+
+Computed. The filter was run on a lattice, with the exact posterior, and refined in the time step by a factor $16$ and in the space step by a factor $2$. With $r=0$ it returned the known error $1$ as $1.0003$. At the finest step the revenue comes out within $0.1$ per cent of the ceiling (within $0.5$ per cent for pure sign orders), sometimes above it, so the ratios carry an error of about $0.001$. First the case $a=0$, where only $u$ matters:
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$u=r/\sqrt V$ & $0.28$ & $0.61$ & $1.45$ & $3.97$ & $12.8$ & only the sign ($u$ infinite)\\ \midrule
+$A$ & $0.787$ & $0.778$ & $0.762$ & $0.741$ & $0.722$ & $0.711$\\
+loss ratio & $1.010$ & $1.034$ & $1.096$ & $1.208$ & $1.323$ & $1.401$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+If the gap were normal, $A$ would be $\sqrt{2/\pi}=0.798$ and the ratio would stay below $\sqrt{\pi/2}=1.2533$. This is not so: the ratio reaches about $1.40$.
+
+\emph{Table 3.} Computed; the example $\Sigma=1$, $a=0.5$, $\sz=1$, $k=0.1$, with free entry solved so that $\E(|e|+r)^2$ differs from $2k$ by at most $0.00005$.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$r$ & $V$ & loss & least loss & ratio\\ \midrule
+$0.0724$ & $0.1503$ & $1.069$ & $1.063$ & $1.005$\\
+$0.1522$ & $0.1012$ & $1.365$ & $1.333$ & $1.024$\\
+$0.2480$ & $0.0518$ & $2.048$ & $1.914$ & $1.070$\\
+$0.3262$ & $0.0215$ & $3.439$ & $3.018$ & $1.140$\\
+$0.4000$ & $0.0038$ & $9.109$ & $7.219$ & $1.262$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+At moderate targets the volume rebate loses less than the rebate on capacity. A tax $t$ on volume does the opposite: orders are $T_i\sgn(e)(|e|-t)^+$, free entry gives $\E((|e|-t)^+)^2=2k$, and so $V>2k$.
+
+\subsection{What is impossible}
+
+It is tempting to conclude that no rule based on orders and the record alone can bring the error below $2k$ without being milked. It is false: the rule in Theorem~\ref{bp:thm:impossible}(ii) does it under (S1) and under (S2). Under (S1) the volume rebate does it too, wherever its market has an equilibrium.
+
+\num{8}\begin{lemma}\label{bp:lem:cross}
+Proved. Under (S2) let a rule pay $g(x,F)$ for the order $x$, with $g$ bounded for bounded $x$ at each state $F$ of the record. If nobody can gain by orders of several accounts that add up to zero, then there is a number $\alpha(F)$ with $g(x,F)\le\alpha(F)x$ for all $x$.
+\end{lemma}
+
+\begin{proof}
+Fix $F$. Let $x,y>0$. For each $n$ let $j$ be the whole number with $0\le d=nx-jy<y$. Orders $x$ from $n$ accounts, $-y$ from $j$ accounts and $-d$ from one account add up to zero, so $ng(x)+jg(-y)+g(-d)\le 0$. Divide by $nx$ and let $n$ grow. Then $j/(nx)$ tends to $1/y$, and $g(-d)$ stays bounded, so $g(x)/x+g(-y)/y\le 0$. So $\alpha=\sup$ over $x>0$ of $g(x)/x$ is at most $-g(-y)/y$ for every $y>0$. Both numbers are finite. This is the claim for $x$ and for $-y$. For $x=0$ take one account: $g(0)\le 0$.
+\end{proof}
+
+\num{9}\begin{theorem}[rules that see orders and the record only, with free crossing]\label{bp:thm:impossible}
+Proved. Let the price be the best public estimate, no lot, and let the pay be $g(x_i,F_t)$ at $t$.
+
+(i) Under (S2), if the rule cannot be milked by crossing, every market whose correctors cover their bills has $V\ge 2k-\E\alpha^2$, with $\alpha$ from Lemma~\ref{bp:lem:cross} (assumed to be a function of the record that can be measured, with finite mean square).
+
+(ii) The rule $\alpha_t x_i$, with a public timetable, or a public coin tossed again and again, $\alpha_t=+a_0$ or $-a_0$ and $0<a_0<\sqrt{2k}$, pays nothing for crossed orders, and it cannot be milked by price takers. With free entry it gives, for news of any law with $V_0>2k-a_0^2$,
+\[
+ V=2k-a_0^2.
+\]
+For normal news the payers lose $2k\,c(V)/V$, which is $\sqrt{2k/V}$ times the least loss.
+
+(iii) Under (S3) a rule of this kind that cannot be milked pays nothing, $g\le 0$, and then $V\ge 2k$.
+\end{theorem}
+
+\begin{proof}
+(i) Receipts are at most $\langle X,e+\alpha\rangle$, and the bill is at least $\|X\|^2/(2T)+kT$. So $0\le T(\|e+\alpha\|^2/2-k)$. As $\alpha$ is a function of the record, $\langle e,\alpha\rangle=0$, and $\|e+\alpha\|^2=V+\E\alpha^2$. (ii) Orders are $T_i(e+\alpha)$, and a unit of capacity earns $(V+a_0^2)/2-k$, which entry makes zero. The part $T\alpha$ of the orders is known to the public and taken out by the filter. So the record tells what $Te$ tells, and $V$ is the error at the signal strength $T/\sz$, which takes the value $2k-a_0^2$ at exactly one $T$. A person without knowledge earns at most $T(a_0^2/2-k)<0$ with the capacity $T$. Crossed orders give $\alpha(x-x)=0$. The loss is the bill, $\E(X^2)/(2T)+kT=2kT$, and $T=c(V)/V$ for normal news. (iii) Under (S3) crossing is free too, so $g(x)\le\alpha x$ by Lemma~\ref{bp:lem:cross}. Suppose $g(x,F)>0$ on a set of states of positive probability for some order $x$ (a function of the state). Then this order without cost has a positive mean gain, since the price is fair. So $g\le 0$, and $V\ge 2k$ by \Door{} Appendices, Theorem~B.2(iii), since the receipts are at most the trading gains.
+\end{proof}
+
+So what remains impossible is this: if orders that cost nothing count for the bonus, then pay from the record alone cannot break the first floor. As soon as each net order bears its cost, it can. In (ii) the bonus makes correctors trade for no reason but the bonus, and capacity comes with it. This is dear: the ratio is $1.41$ at $V=0.1$ and $2$ at $V=0.05$ in the example (computed from the formula). The best rule that sees orders and the record only and cannot be milked is open, under (S1) and under (S2).
+
+\subsection{The price a little later in place of the value}
+
+Let the transfer be $\Phi_i=\rho x_i(t)(\exp(ah)p_{t+h}-p_t)$, paid at $t+h$, with $h>0$. For news that fades at the rate $a$, $\exp(ah)p_{t+h}$ is a later estimate of the value at $t$. The payer needs orders, prices and $a$, not the value and not the capacity.
+
+\num{10}\begin{theorem}[small price takers]\label{bp:thm:delayed}
+Proved. Normal news, the stationary linear filter, free entry. Put $G(V)=1-\exp(-2R(V)h)$.
+
+(i) For a corrector the mean payment is $\rho G(V)x_i e$. A person without knowledge gets the mean $0$.
+
+(ii) The equilibria with linear orders and $0<V<V_0$ are the solutions of $V(1+\rho G(V))^2=2k$. If $\rho\ge 0$ and $2k<V_0$ there is at least one. Each of them has the least loss $L^*(V)$. Every target $V<2k$ is a solution for $\rho=(\sqrt{2k/V}-1)/G(V)$.
+
+(iii) The solution need not be unique. With $a=0$, $\Sigma h=1$, $\rho=10$ and $2k=45$ there are three: $V=20.91$, $2.768$ and $0.4653$.
+\end{theorem}
+
+\begin{proof}
+(i) With $X=\beta e$ and $\beta=c(V)/V$ the gap obeys $de=-(a+2R(V))e\,dt+\text{noise}$, since $\beta c(V)/\sz^2=(\Sigma-2aV)/V=2R(V)$. The later news and noise have the mean zero given what the corrector knows. So the mean of $\exp(ah)p_{t+h}$ is $\mu_t-\exp(ah)\exp(-(a+2R)h)e_t=\mu_t-\exp(-2Rh)e_t$. Subtract $p_t$. For a person who knows only the record the mean of $e_t$ is $0$. (ii) The rule acts as a top-up at the rate $\rho G(V)$, so Theorem~\ref{bp:thm:topup} applies with $V$ given. The left side of the equation is continuous in $V$, tends to $0$ as $V\to 0$, and to $V_0>2k$ as $V\to V_0$, since $R(V_0)=0$. The loss is $(1+\rho G)c(V)=c(V)\sqrt{2k/V}$. (iii) Put the numbers in; the left side minus $45$ changes sign at the three places (computed).
+\end{proof}
+
+Pushing the price. Now let a group with the total capacity $T'$ act together and count its own effect on the price. We must say how its trades are priced. The convention we use: orders have a rate, every account of the group is enrolled, and each is paid on its rate $x(t)$ and the price at that moment. This fits the setting, where all orders have a rate. The filter and the other correctors go on as before.
+
+\num{11}\begin{theorem}[when pushing pays]\label{bp:thm:push}
+Proved. Normal news, the linear equilibrium with the error $V$, $\rho>0$, $h>0$. Write $R=R(V)$, $D=a+2R$, $g=c(V)/\sz^2$ and
+\[
+ J(w)=g\,[\rho\exp(ah)(D\cos(wh)+w\sin(wh))-(1+\rho)D]/(D^2+w^2),
+\]
+\[
+ 1/(2T_c)=\max\text{ over }w\ge 0\text{ of }J(w).
+\]
+Then the maximum is positive. So without a trading cost pushing pays for every $\rho>0$ and every $h>0$. With the trading cost, a group without knowledge that trades $u(t)$ for a finite time has, before rent, at most the mean gain $(1/(2T_c)-1/(2T'))$ times the integral of $u^2$. It can make a profit after rent if and only if $T'>T_c$, and then without limit.
+\end{theorem}
+
+\begin{proof}
+Extra orders $u$ move the price by $q_t$, where $dq=-aq\,dt+g(u-\beta q)\,dt$: the filter takes $u$ for information, and the correctors trade against the change. Since $g\beta=2R$, $dq=-Dq\,dt+gu\,dt$. Let the price without the push be $p_0$. The group knows $u$, so it knows $p_0$ and the record that goes with it, and no more. Given this, $\mu_t-{p_0}_t$ and $\exp(ah){p_0}_{t+h}-{p_0}_t$ have the mean zero. So its mean gain is the mean of the integral of
+\[
+ u_t(-q_t)+\rho u_t(\exp(ah)q_{t+h}-q_t).
+\]
+Let $u$ vanish outside a finite interval and have a finite integral of $u^2$. By Plancherel's theorem, for each path of $u$, the integral is $(1/(2\pi))$ times the integral of $|U(w)|^2J(w)$ over all $w$, where $U$ is the Fourier transform of $u$: the map from $u$ to $q$ is multiplication by $g/(D+iw)$, and the shift by $h$ is multiplication by $\exp(iwh)$. The real part is $J$. So the gain is at most $\max J$ times the integral of $u^2$, and long waves of the best frequency come as near as we like. $J$ is continuous and tends to $0$ for large $w$, and at $wh=2\pi n+\pi/2$ the bracket is $\rho\exp(ah)w-(1+\rho)D$, positive for large $n$. So the maximum exists and is positive. The trading cost takes $1/(2T')$ times the integral of $u^2$. If $T'>T_c$, the net gain per unit of time grows with the square of the size of the wave and passes the rent $kT'$. If $T'\le T_c$ it is never positive.
+\end{proof}
+
+A direct simulation of a wave gave the gain $0.00466$ per unit of $u^2$, as the formula does. The best waves are often fast. At $w=0$ the sign of $J$ gives the simple condition for a slow steady push: $\rho>1/(\exp(ah)-1)$.
+
+\emph{Table 4.} Computed; the example with $k=0.1$. The number is $T_c$ divided by the capacity $T$ of the whole market. A group needs that many times the capacity of all correctors together before pushing pays.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$V$ & $h=0.05$ & $h=0.2$ & $h=1$ & $h=3$\\ \midrule
+$0.18$ & $52$ & $257$ & $304$ & $42$\\
+$0.15$ & $10.0$ & $49.6$ & $44.4$ & $6.0$\\
+$0.10$ & $5.0$ & $16.0$ & $9.1$ & $1.2$\\
+$0.05$ & $6.1$ & $6.5$ & $3.0$ & $0.41$\\ \bottomrule
+\end{tabular}
+\end{center}
+
+So at modest targets with a well chosen delay pushing pays only for a group larger than the market. At $V=0.05$ and $h=3$ less than half of the market's capacity is enough.
+
+Other conventions. Each differs from ours only for trades in lumps, or in who is enrolled. The thresholds are for no trading cost, one lump or two lumps, and an effect of the first lump that has died out by $t+h$.
+
+\begin{itemize}
+\item Paid against the average price of one's own fill: the limit of our convention for lumps. Two equal lumps pay if $\rho>1/(\exp(ah)-1)$.
+\item Paid against the price just before the lump: two lumps pay if $\rho>\exp(-ah)$. At any $h$ a single lump pays if $\rho>\exp(2Rh)/2$.
+\item Paid against the price just after the lump, all accounts enrolled: two lumps pay if $ah>\ln 2$ and $\rho>1/(\exp(ah)-2)$.
+\item The same, but the second account may stay out: two lumps pay if $\rho>(1+\sqrt{1+\exp(2ah)})/\exp(2ah)$.
+\item In all of them one may trade at a rate with enrolled accounts instead, and then Theorem~\ref{bp:thm:push} applies: without a trading cost pushing pays for every $\rho>0$.
+\end{itemize}
+
+(Check. A first lump $v_1$ moves the price by $gv_1$ and costs $gv_1^2/2$ by its own effect. The bonus on it is $\rho v_1$ times the effect of the second lump $\exp(ah)gv_2$, minus $\rho v_1$ times the part of $gv_1$ that the reference price contains: $1/2$, $0$ or $1$. The second lump is charged in the same way if enrolled. Ask when the quadratic form in $v_1,v_2$ takes positive values.)
+
+Settling against the value itself is safe from pushing. The gain is then $(1+\rho)$ times the integral of $u(-q)$, and its transform is $-(1+\rho)gD/(D^2+w^2)<0$ at every $w$. This is a strong reason to settle against the value wherever it ever becomes known.

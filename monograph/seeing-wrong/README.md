@@ -137,10 +137,32 @@ $$
 
 years. With $d=0.04$ and $s=0.10$ this is 68 years for a price twice the value, 21 for one ten times the value, and never less than 17. The numbers are invented.
 
-- *Conditions.* The usual growth and the required return are known, the news in payouts is lasting and normal, and what has to be refuted is that the price is right now, with faster growth since the record began. How the price moved before is left open.
-- *Where it fails.* Where payouts are steady the wait is only a few years. It does not bind somebody who knows the value in another way, from the business itself, from a twin with the same payouts or on a day when the value is paid. The claim that the price was right all along can be refuted sooner. The claim that people now ask a lower return can never be refuted in this way.
+- *Conditions.* The required return is known (the usual growth need not be, since the price itself says which growth it needs), the news in payouts is lasting and normal, and what has to be refuted is that the price is right now, with faster growth since the record began. How the price moved before is left open.
+- *Where it fails.* Where payouts are steady the wait is only a few years. It does not bind somebody who knows the value in another way, from the business itself, from a twin with the same payouts or on a day when the value is paid. The claim that the price was right all along can be refuted sooner. The claim that people now ask a lower return can never be refuted from one thing alone.
 - *What is known.* The growth that a price asks for is Gordon's formula. That tests need very long records was shown by Summers. We did not find the floor under the wait in print. That was one search, and several works close to it could not be opened.
 - *Where.* Section 3.5.4. The proof is Theorem 1.2 in [*Why an absurd price cannot be refuted in time*](background/least-wait.pdf).
+
+### Which wrong prices can be found out?
+
+A wrong price is found out through something that shows what the price should be. What there is to look at can be seen before anything has gone wrong. Does the thing pay a known sum on a known day, or does it end? Can its value be seen in another way, from what it costs to make another one or from a second thing with the same payouts? Are there things like it whose prices are not wrong in the same way? Does it pay now, and steadily? If it pays nothing yet, is there a date?
+
+Where all the answers are no, prices and payouts cannot show that the price is wrong. This can be said beforehand of two sorts of things: those that pay nothing yet, promise no date and have no second thing with the same payouts beside them, and those that are dear alike as a whole kind, or stand alone, while nobody knows what return people ask for.
+
+In years, for a price of twice the value, with one false alarm in twenty allowed and invented figures (a usual payout of 4 per cent of the value, payouts that wander by 10 per cent a year):
+
+| The thing | Years until proof has an even chance |
+|---|---|
+| Pays a known sum on a known day, return known | none |
+| Pays for 30 years and then ends, while the mistake stands still, watched from the first year, return known | 7 |
+| One dear thing, named beforehand, beside 19 like it that are rightly priced, their payout news closely alike (correlation 0.8), return unknown | 14 |
+| Pays for ever, stands alone, return known | 68 |
+| A whole kind dear alike, return unknown | never |
+| Pays nothing yet, no date promised | never |
+
+- *Conditions.* The news in payouts is lasting and normal, and its size and how far it moves together are known. Like things share the return that people ask for. What has to be refuted is that the price is right now.
+- *What it does not say.* It is about proof from prices and payouts and not about what makes a mistake end. A price can fall without anybody having proved anything. It is theory, and nobody has measured the years.
+- *What is known.* The main thought is old: Fama wrote that prices can be tested only together with a view of the return people expect, Samuelson that markets may be right about single shares and wrong about the whole, Cochrane that a bubble can only mean a return that is too low by some theory. Jung and Shiller test whether the growth comes that a price needs. Only the bound, the years and the order of things by the time that proof takes were not found in print. That was one search, and some works close to it could not be opened.
+- *Where.* Section 3.5.5. The proofs are in [*Which wrong prices can be found out, and which cannot*](background/which-wrong-prices.pdf).
 
 ### What outcomes show
 
@@ -266,7 +288,7 @@ Studies so far: speaks against 2, mixed 3, cannot tell 33. A study that bears on
 | 3.2 Known: tests on prices alone | Swings, forecasts, surveys, event studies, differences between shares, and what investors earn. |
 | 3.3 Known: the value is seen from outside | Bets that end, and a table of claims on the same or nearly the same payments at different prices. |
 | 3.4 Known: an error by an estimate | Four common yardsticks, how each can deceive, and the danger in the search itself. |
-| 3.5 What we add: what returns cannot show | The best test on returns, one error known to the one who bets, whether many shares help, and why an absurd price cannot be refuted from its payouts in time. |
+| 3.5 What we add: what returns cannot show | The best test on returns, one error known to the one who bets, whether many shares help, why an absurd price cannot be refuted from its payouts in time, and which wrong prices can be found out at all. |
 | 3.6 What we add: what prices, orders and outcomes can show | Limits to the error from settled outcomes, from prices and orders, and from the life of a push, and a warning about joined forecasts. |
 | 3.7 What the evidence says about our results | Published studies held against what returns cannot show, the floor from what correctors earn, the reading of prices and orders and the life of a push: none supports a result against its rivals, many bets together mostly did not stand clear of chance, and the floor in per cent is not to be used as an estimate. |
 | 3.8 Open | What has not been tested, and how we weigh the two accounts of the swings of whole markets. |
@@ -275,7 +297,7 @@ The text is [seeing-a-wrong-price.pdf](seeing-a-wrong-price.pdf). Its source is 
 
 ## What changed last
 
-Edition v53.9, 25 December 2026. New is Section 3.5.4, on why an absurd price cannot be refuted in time from prices and payouts, with a background text that holds the proof.
+Edition v53.11, 26 December 2026. New is Section 3.5.5, on which wrong prices can be found out from prices and payouts and which cannot, with a background text that holds the proofs.
 
 ## Background texts
 
@@ -287,7 +309,7 @@ The chapter was put together from these older texts, where the proofs and furthe
 | Known: tests on prices alone | *Prices that move without a reason* and *Pay for risk or a mistake?*, the parts on swings, forecasts and surveys |
 | Known: the value seen from outside | *The same thing at two prices*; *Pay for risk or a mistake?*, Section 4 |
 | Known: an error by an estimate | new, from the material of Chapter 6 |
-| What returns cannot show | *A billion investors*, Sections 10.6 and 11; [*Why an absurd price cannot be refuted in time*](background/least-wait.pdf) |
+| What returns cannot show | *A billion investors*, Sections 10.6 and 11; [*Why an absurd price cannot be refuted in time*](background/least-wait.pdf); [*Which wrong prices can be found out, and which cannot*](background/which-wrong-prices.pdf) |
 | What prices, orders and outcomes can show | *Who wins, and what can be seen from outside*, Sections 9 to 12; *Hard to beat and still wrong*, Section 10; *Results kept from the workshop*, Section 13 |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

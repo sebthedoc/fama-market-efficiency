@@ -1,0 +1,12 @@
+\section{Errors that would break at once, and large steps}\label{s:sec:walls}
+Now the chance of ending need not be constant. Let $T(e)$ be the mean life of an error of the size $e$ without a sure end, and $T_\delta(e)$ its mean life if a sure end with the yearly chance $\delta$, independent of all else, may come first.
+
+\begin{theorem}[a wall]\label{s:thm:wall} Let $T(e)>0$ for $e$ below some finite $E>0$, and let $T(e)\to0$ as $e$ goes up to $E$. Then for every $\delta\ge0$ and every $R>0$ there are, as close below $E$ as one likes, sizes $e_1<e_2$, as close together as one likes, such that the step from $e_2$ down to $e_1$ makes both the sum $eT_\delta$ of a single error and the mean error $eT_\delta/(T_\delta+R)$ larger.\end{theorem}
+\begin{proof} A sure end can only shorten a life, so $0<T_\delta\le T$. The mean error is above zero below $E$ and at most $eT/R$, which goes to zero at $E$. So on any stretch that reaches up to $E$ it cannot be non-decreasing, and it falls over some step in that stretch. Cut this step into parts as small as wanted; it falls over one of them, from $e_1$ to $e_2$. There $T_\delta(e_1)/(T_\delta(e_1)+R)>T_\delta(e_2)/(T_\delta(e_2)+R)$, since $e_1<e_2$. So $T_\delta(e_1)>T_\delta(e_2)$. And
+\[ e_1T_\delta(e_1)=\frac{e_1T_\delta(e_1)}{T_\delta(e_1)+R}\bigl(T_\delta(e_1)+R\bigr)>\frac{e_2T_\delta(e_2)}{T_\delta(e_2)+R}\bigl(T_\delta(e_2)+R\bigr)=e_2T_\delta(e_2).\qedhere \]
+\end{proof}
+Nothing is assumed about how the end comes. The theorem speaks of some sizes near $E$ and not of all. In the example with loans it is all of them (Proposition~\ref{s:prop:loans}).
+
+\begin{proposition}[a large step]\label{s:prop:large} Let $\delta>0$, and let $S=eT_\delta(e)$ be the present sum of a single error. Every error smaller than $\delta S$ has a smaller sum.\end{proposition}
+\begin{proof} No mean life is longer than $1/\delta$. So an error $e_1<\delta S$ has a sum of at most $e_1/\delta<S$.\end{proof}
+The rule is safe and not sharp: somewhat larger errors may do as well. It can be used by somebody who knows only how much error there is over time and how often a sure end comes. Both have to be known, and neither is easy to know.

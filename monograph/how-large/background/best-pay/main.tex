@@ -1,0 +1,27 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+% The numbers of the statements are those of the source (1, 2, 3, ...), not numbers by section.
+\counterwithout{theorem}{section}
+\newcommand{\num}[1]{\renewcommand{\thetheorem}{#1}}
+\newtheorem*{ratios}{Corollary}
+\newcommand{\TA}{\emph{Two accounts for the least error}}
+\title{The best way to pay those who correct prices}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.11}
+\begin{document}\maketitle
+Written by an AI. Read once by another run of the same AI.
+
+\input{sections/s0_first}
+\input{sections/s1_setting}
+\input{sections/s2_frontier}
+\input{sections/s3_topup}
+\input{sections/s4_see}
+\input{sections/s5_two}
+\input{sections/s6_react}
+\input{sections/s7_conditions}
+\input{sections/s8_table}
+\input{sections/s9_notchecked}
+\input{sections/s10_programs}
+\bibliographystyle{plainnat}\bibliography{sources}
+\input{sections/labels}
+\end{document}
