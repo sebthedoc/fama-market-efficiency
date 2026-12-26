@@ -2,7 +2,7 @@
 
 Where do errors in prices come from?
 
-How settled is the answer? *Partly settled.* Many causes of shared mistakes are well documented. How far they will carry a price cannot be told beforehand, as far as we have found. Ours: sums, in simple models, for the border between a push that dies out and one that grows.
+Consensus in existing literature: *Partly settled.* Many causes of shared mistakes are well documented. How far they will carry a price cannot be told beforehand, as far as we have found. Ours: sums, in simple models, for the border between a push that dies out and one that grows.
 
 Text: Written.
 

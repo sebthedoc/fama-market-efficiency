@@ -2,7 +2,7 @@
 
 Who corrects prices, what pays them, and what does that pay limit?
 
-How settled is the answer? *Partly settled.* The reasons why prices can be right are old and well known, and so is the argument that they cannot be perfectly right if knowledge costs money. How much error must remain has no general answer. Ours: an exact answer in a model of errors that only some can see.
+Consensus in existing literature: *Partly settled.* The reasons why prices can be right are old and well known, and so is the argument that they cannot be perfectly right if knowledge costs money. How much error must remain has no general answer. Ours: an exact answer in a model of errors that only some can see.
 
 Text: Written.
 

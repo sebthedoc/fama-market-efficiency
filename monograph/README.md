@@ -27,7 +27,7 @@ The chapters were put together out of older texts, one at a time. All fourteen a
 
 None of what we add has passed a test on market data. A prediction of ours on how long gaps last was refuted by published figures (Chapter 8), and our rule for the size of an error could not be told from a plainer one (Chapter 7). On how an error grows with the cost of correcting it, the only published figure we could read that touches hidden errors counted against us, by a rule that we had fixed beforehand (Chapter 7).
 
-How settled the answer is says how far research as a whole has come with the question of the chapter, and not only this project.
+Consensus in existing literature says how far published research as a whole has come with the question of the chapter, not only this project.
 
 - *Mostly settled:* researchers broadly agree on the main point.
 - *Partly settled:* a part of the answer is known, and something important is missing.

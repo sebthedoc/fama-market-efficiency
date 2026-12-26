@@ -2,7 +2,7 @@
 
 What is a right price, why can a price stay wrong, and what do we add to what is known?
 
-How settled is the answer? *Disputed.* That prices are hard to beat is widely agreed. How often and how far they are wrong has been argued about for decades, and we know of no generally accepted theory that explains both. Ours: one frame that puts the same questions to errors that everybody can see and to errors that only some can see.
+Consensus in existing literature: *Disputed.* That prices are hard to beat is widely agreed. How often and how far they are wrong has been argued about for decades, and we know of no generally accepted theory that explains both. Ours: one frame that puts the same questions to errors that everybody can see and to errors that only some can see.
 
 Text: Written.
 

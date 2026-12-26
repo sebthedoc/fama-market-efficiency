@@ -2,7 +2,7 @@
 
 What do we not know, and what have we tried that failed?
 
-How settled is the answer? *Open.* What nobody knows yet, and what could settle it. Ours: a list of open questions, tests that could prove us wrong, and ideas of our own that failed. No result of this project has passed a test on market data.
+Consensus in existing literature: *Open.* What nobody knows yet, and what could settle it. Ours: a list of open questions, tests that could prove us wrong, and ideas of our own that failed. No result of this project has passed a test on market data.
 
 Text: Written.
 

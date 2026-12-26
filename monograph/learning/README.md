@@ -2,7 +2,7 @@
 
 Do errors get smaller over time, and do the same ones return?
 
-How settled is the answer? *Disputed.* In the United States, published trading rules earn less after publication; elsewhere this is disputed. Whether large errors become rarer over time is not known. Ours: a simple model without correctors, in which the error does not die out as long as new mistaken money arrives.
+Consensus in existing literature: *Disputed.* In the United States, published trading rules earn less after publication; elsewhere this is disputed. Whether large errors become rarer over time is not known. Ours: a simple model without correctors, in which the error does not die out as long as new mistaken money arrives.
 
 Text: Written.
 
