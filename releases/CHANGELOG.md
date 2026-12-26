@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.14, 26 December 2026
+## v53.14, 26 December 2026, 01:30:46 UTC
 
 Edition v53.14 answers two questions that other researchers called open in print, one of Emir Kamenica and Xiao Lin and one of Elliot Lipnowski and Doron Ravid, and Lean has checked the whole statement of each answer.
 
