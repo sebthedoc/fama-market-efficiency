@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.32, 26 December 2026
+## v53.32, 26 December 2026, 05:59:16 UTC
 
 Edition v53.32 settles five more questions that other researchers left open in print, first of all a conjecture of Admati and Pfleiderer from 1986 on how to sell information, and a part of three others. Lean has checked the statement of each answer.
 
