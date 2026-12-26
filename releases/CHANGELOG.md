@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.28, 26 December 2026
+## v53.28, 26 December 2026, 05:14:40 UTC
 
 Edition v53.28 settles two more questions that other researchers left open in print, and a part of eight others: on following the majority, on training forecasts, on persuasion, on forecasts and those who give them, on things for whoever will wait, on bets, on joint beliefs, and on public debt. Lean has checked the statement of each answer. What stays open is said for each.
 
