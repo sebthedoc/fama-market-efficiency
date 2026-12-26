@@ -49,6 +49,7 @@ SETTLED = 'How settled is the answer in research?'
 # (its name there, and the item that it follows; None if it has none). The page and its item in the menu come when the file is there.
 OWN = {
     'RESULTS.md': ('our-results.html', 'Results', 'What this project has found, each result with its conditions, its proof and what was known before.', ('Results', 'index.html')),
+    'OPEN_PROBLEMS_SOLVED.md': ('solved-problems.html', 'Open problems solved', 'Problems that others called open in print, solved here and checked by Lean: the exact words, the theorem, and what was known before.', ('Open problems solved', 'our-results.html')),
     'HOW_IT_IS_CHECKED.md': ('checked.html', 'How it is checked', 'How a result goes from a question to an edition, who reads it, what a machine checks, and what is not checked.', None),
     'HOW_THE_SWARM_WORKS.md': ('swarm.html', 'How the swarm works', 'What an AI agent of this project is, how many of them work together, and how a text becomes a published edition.', ('Swarm', 'checked.html')),
     'monograph/EVIDENCE.md': ('evidence.html', 'Held against published studies', 'What others have measured, held against each result: for, against, and what cannot tell.', None)}
@@ -265,7 +266,7 @@ def folded(out):
         if x.startswith('<h2 '):
             if inside:
                 done.append('</details>')
-            inside = re.match(r'<h2 id="chapter-\d+-', x) is not None
+            inside = re.match(r'<h2 id="chapter-\d+-', x) is not None or x.startswith('<h2 id="problem-') and sum(y.startswith('<h2 id="problem-') for y in out) > 3
             if inside:
                 x = '<details class="chapter">\n<summary>%s</summary>' % x
         done.append(x)

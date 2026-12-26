@@ -1,5 +1,16 @@
 # Results
 
+## Open problems solved
+
+Others wrote in print that these problems were open. We have solved them, and Lean has checked the mathematics of each answer.
+
+- [If it pays to fix how often each grade is given, does it also pay to give some grades by chance? (Kamenica and Lin, 2025)](OPEN_PROBLEMS_SOLVED.md#problem-1-whoever-gains-by-fixing-the-shares-of-the-grades-gains-by-mixing-them) If somebody who grades gains by binding themselves to how often each grade is given, then they gain still more when equal cases may get different grades by chance. This holds whatever the grader wants, for almost all payoffs of those who read the grades. Kamenica and Lin proved it for graders whose wishes have a certain order (supermodular) and asked whether it holds without that. The answer is yes.
+- [Is it enough that an adviser with a known interest names one action? (Lipnowski and Ravid, 2020)](OPEN_PROBLEMS_SOLVED.md#problem-2-an-adviser-who-only-says-what-to-do-can-leave-something-out) When an adviser gains from what the client does, whatever the truth is, plain advice to take one action cannot always give the two of them together what richer messages can. Lipnowski and Ravid (2020) asked whether it always can. The answer is no.
+
+The page [Open problems solved](OPEN_PROBLEMS_SOLVED.md) has the exact words of each problem, the theorem with all conditions, the Lean files and what they do not cover.
+
+## What we have found about prices
+
 A price that is kept right by people who are paid for it cannot be exactly right, and in a precise model we can say how wrong it must stay: the mean square of its error is twice what the means to correct it cost. A price can be so hard to beat that each trader, knowing one part of the value, is typically ahead of it by only one per cent, and still be wrong by seven. Better means of correction can end in the worst price. Adding investors does not remove a mistake that they share. A gap can stay open in full view because it closes too slowly to pay anybody for waiting. And no test on the returns of one thing alone can certify that its price is right.
 
 Correctors live on wrong prices, so correction that works leaves its own workers without pay. More correction can keep a price wrong that would have come right by itself. A price can end its error for no other reason than that people expect it to, and the same mistake can come back years later with no new cause. While an error grows fast enough, no bet held against it pays, not even for those who know the value. And however absurd a price is, proof from its payouts has a least wait.

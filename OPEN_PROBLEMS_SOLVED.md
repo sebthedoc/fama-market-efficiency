@@ -1,0 +1,76 @@
+# Open problems solved
+
+Other researchers wrote in print that these two problems were open. We have solved them, and the computer program Lean has checked the mathematics of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+
+If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
+
+| Problem | Who asked | Where | Answer | Lean |
+|---|---|---|---|---|
+| [1. If it pays to fix how often each grade is given, does it also pay to give some grades by chance?](#problem-1-whoever-gains-by-fixing-the-shares-of-the-grades-gains-by-mixing-them) | Kamenica and Lin | arXiv 2410.17503, version 3, 2025, Section 5 | Yes: if fixing the shares of the grades pays whoever gives them, so does letting chance decide some of the grades. | [Main.lean](proofs/open-problems-solved/kamenica-lin/Main.lean) |
+| [2. Is it enough that an adviser with a known interest names one action?](#problem-2-an-adviser-who-only-says-what-to-do-can-leave-something-out) | Lipnowski and Ravid | *Econometrica*, 2020, Online Supplement, page 6 | No: some results of honest talk with an adviser cannot be had if the adviser only names one action to take. | [Main.lean](proofs/open-problems-solved/lipnowski-ravid/Main.lean) |
+
+## Problem 1: Whoever gains by fixing the shares of the grades gains by mixing them
+
+*Who asked.* Emir Kamenica and Xiao Lin, Commitment and Randomization in Communication, [arXiv 2410.17503](https://arxiv.org/abs/2410.17503), version 3 of 13 November 2025, last paragraph of Section 5, page 13:
+
+"In Online Appendix B.3, we analyze whether partial commitment being valuable (i.e., mandating a curve yields a strictly higher payoff than discretionary grades) implies that randomization under partial commitment is valuable (i.e., among the schemes that yield the mandated curve, every scheme that is optimal is unfair). Under the assumption that the school's preferences are supermodular, we establish that this is indeed the case (Theorem 6). Whether the conclusion of this result holds when preferences are not supermodular remains an open question."
+
+The question stands in versions 2 and 3. It is no longer in the authors' version of October 2026, and neither is Theorem 6. That version gives no answer to it: its note 23 says only that their Theorem 1 does not imply that a school bound to a curve will grade unfairly.
+
+*The answer.* Yes: the conclusion of Theorem 6 holds for every Sender, supermodular or not. The condition on the Receiver stays as in their theorem: it holds for almost all payoffs of the Receiver.
+
+*What it means for prices and markets.* Think of an agency that rates new bonds and is paid when buyers buy. If it may give any grade it likes, buyers know what it wants and trust it less. Suppose that it can bind itself to one thing that everybody can count: how large a share of the bonds gets each grade. The theorem says that if this promise earns the agency anything beyond plain talk, then a rule by which equal bonds always get equal grades is not its best one. It earns more when chance gives some bonds a better grade than others of the same quality. So where such a promise pays, unequal grades for equal bonds need not be a mistake: they can be what serves the agency best. Fixed shares of grades do not by themselves make the grades fair. This holds for almost all payoffs that the buyers may have. The model has one who grades and one who reads the grades, and no market price in it: how a price forms from the grades is another question.
+
+*An example with invented figures.* Of all bonds 60 percent are bad, 20 percent are good and 20 percent are very good. A buyer gets $1$ from leaving a bad bond or from buying a good or very good one, and $1/5$ from the wrong choice. The agency gets nothing if the buyer leaves the bond. If the buyer buys, it gets $1/2$ for a bad bond, $9/10$ for a good one and $1$ for a very good one. A third choice, which the buyer never takes (it gives the buyer $0$, and the agency $1/2$, $1$ and $2/5$), makes this a case that Theorem 6 does not cover. With plain talk the agency gets $0$. With fixed shares and equal grades for equal bonds it gets at most $0.38$ on average, by telling the bad bonds from the rest. If it gives three of every five bad bonds, drawn by chance, the same grade as the good and the very good ones, the buyer still does best to buy what has that grade, and the agency gets $0.56$.
+
+*The exact theorem.* There are finitely many states $\omega$, actions $a$ and messages $m$, at least one of each. The prior gives every state a chance above zero. The Sender (here the agency) chooses for each state the chances of the messages, and the Receiver (the buyer) for each message the chances of the actions. The Sender's payoff $u_S(a,\omega)$ and the Receiver's payoff $u_R(a,\omega)$ depend on action and state. Three payoffs of the Sender are compared, each the highest over the equilibria of its kind:
+
+- $V_{\mathrm{talk}}$: plain talk. The Receiver's answers are best given the messages, and the Sender cannot gain by any other way of sending messages.
+- $V_{\mathrm{curve}}$: fixed shares. The same, but the Sender is compared only with ways of sending that give every message the same total chance.
+- $V_{\mathrm{part}}$: fixed shares without chance. As $V_{\mathrm{curve}}$, but only equilibria in which each state sends one message for certain.
+
+Then for almost every $u_R$ with values from $0$ to $1$, and for every $u_S$:
+
+$$
+V_{\mathrm{curve}}\gt V_{\mathrm{talk}}\quad\Rightarrow\quad V_{\mathrm{curve}}\gt V_{\mathrm{part}}
+$$
+
+"Almost every" means all but a set of volume zero. That set depends on the prior and not on $u_S$. It is enough that no two actions are equally good for a Receiver who knows only that the state lies in some given group of states. This is the condition that the authors use too.
+
+*Why.* Take the best equilibrium with fixed shares and without chance. If no state would rather send the message of another, it is an equilibrium of plain talk as well, so fixed shares without chance earn no more than plain talk. If some state would, one can give each message a price such that no state gains by a change once the price is paid, and such that one state that would like to change is just indifferent. Let that state send the other message with a small chance. The Receiver's answers stay best, the new way of sending is best among all with the same shares, and the Sender earns more.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/kamenica-lin/Main.lean), and the theorem to read is `PartialCommitment.commitment_to_curve_values_randomization`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/kamenica-lin/Main.lean`. Lean checks the whole theorem above, with the words "almost every". It writes each of the three payoffs as a least upper bound where the paper says maximum. That the maximum is reached, so that the two are the same number, is shown on paper; for $V_{\mathrm{part}}$ it is in the Lean file. The example is not in the Lean file: it was computed in exact fractions.
+
+*Known before.* The model, the three payoffs, the condition on the Receiver and the result for supermodular Senders are the work of the authors. Lin and Liu, Credible Persuasion (*Journal of Political Economy*, 2024) study ways of sending that no change with the same shares of messages improves, and give the test by cycles on which our proof rests. Prices from the absence of a gaining cycle are known from Rochet (1987) and, before that, from the theory of optimal transport.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the newest version of the paper on the pages of both authors, looked through the lists of the authors' later papers, and went through the works that cite the paper (12 in Semantic Scholar; five of them searched in full text by words, the others by title and abstract) and those that cite Credible Persuasion (38, by title). They also searched the web and Zenodo by title, authors and topic. We found no earlier solution. Not everything was open to us: Google Scholar was not used, OpenAlex and the search of arXiv gave no answers on that day, slides or recordings of talks were not found, and of one near paper (Kreutzkamp and Lou, *Journal of Economic Theory*, 2025) we could see only the abstract.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/kamenica-lin/PROOF.md). The formal statement was held against the printed words, and the proof on paper was followed step by step, by an AI session that had no part in either. No human referee has examined it. The proof also stands as [a short text in PDF](https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/kamenica-lin/kamenica-lin.pdf).
+
+## Problem 2: An adviser who only says what to do can leave something out
+
+*Who asked.* Elliot Lipnowski and Doron Ravid, Cheap Talk With Transparent Motives, *Econometrica* 88(4), 2020. The question is in the Online Supplement, Appendix C.2.3, page 6. We read the published version with its supplement:
+
+"Second, any S equilibrium payoff is attainable in an equilibrium in which S recommends pure actions that are followed with positive probability. Whether this result holds in general for payoff pairs is an open question."
+
+(S is the adviser. A payoff pair is what the adviser gets and what the client gets.)
+
+*The answer.* No: there is a case with six states and five actions in which a payoff pair of an equilibrium is lost as soon as the adviser may only name actions.
+
+*What it means for prices and markets.* Think of a seller who is paid for every sale, whatever the share is worth, and of a client who knows this. The paper shows that whatever such a seller can earn, they can earn by naming one action each time. The question was whether this also holds for what the seller and the client get together. It does not. In our case the client does as well as is possible only if the messages leave the client undecided between two good actions, one that pays the seller and one that does not. A bare "buy" or "do not buy" cannot say that. So a rule that lets an adviser say only what to do can take away an outcome that was possible before. The example is made up and has ties in its payoffs, and it does not say how often this happens in real advice.
+
+*The exact theorem.* There are six states $(i,j)$ where $i$ is 1 or 2 and $j$ is 1, 2 or 3, all equally likely. The client has five actions, $h_1,h_2,l_1,l_2,l_3$. The adviser gets $1$ if the client takes $h_1$ or $h_2$, and $-1$ if the client takes $l_1$, $l_2$ or $l_3$. In state $(i,j)$ the client gets $1$ from $h_i$ and from $l_j$, and $0$ from the other three. The adviser sees the state and sends a message, and the client then acts. Equilibrium is as in the paper (page 1635): beliefs follow the rule of Bayes, the client takes only actions that are best given the belief, after every message, and the adviser sends only messages that are best for the adviser. Both may choose by chance. Then the pair in which the adviser gets $0$ and the client gets $1$ on average belongs to an equilibrium, but to no equilibrium in which every message sent is the name of an action.
+
+*Why.* In the equilibrium the adviser tells the state, and the client takes $h_i$ or $l_j$ with equal chance. If only actions may be named, there are at most five messages for six states, so two states share a message. For the client to get $1$ on average, the action must be good in both states, and two states have at most one good action in common. So that message leads to one action for certain, worth $1$ or $-1$ to the adviser. But all messages that are sent must be worth the same to the adviser, which here is $0$.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/lipnowski-ravid/Main.lean), and the theorem to read is `PureRec.answer_any`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/lipnowski-ravid/Main.lean`. Lean checks it for every message set, finite or not, that contains the actions and has room for six messages. The message set of the paper is of this kind. In the file the adviser uses finitely many messages in each state. Nothing is lost by this: the equilibrium found uses six messages, and naming actions uses at most five. The paper also asks that each action named is taken with positive probability. Lean shows that the pair is lost even without that.
+
+*What the answer leaves open.* The example has ties in the payoffs: several actions pay the same, only $0$, $1$ and $-1$ occur. The paper asks whether the result holds in general, and one case is enough to say no. Whether it holds for almost all payoffs is not answered here.
+
+*A remark outside the checked theorem.* Five actions are the fewest for such a case: with at most four actions, or at most four states, every payoff pair can be had by naming actions. This is ours, it is proved on paper only, and it is not in the Lean file. Whether five states are enough for a case like this one we do not know.
+
+*Known before.* The model, the result for what the adviser alone gets (Proposition 2 of the supplement) and the question are the work of the authors. They also prove that every payoff pair can be had with messages that each name a mix of at most two actions in equal parts (Proposition 3 there). Our equilibrium is of that kind. Habu, Lipnowski and Ravid (*Journal of Economic Theory*, 2024) show for another model, repeated games in which one side knows more, that a result for the informed player need not carry over to the other one.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the pages, later papers and slides of both authors, at the sentences in which 134 works cite the paper (Semantic Scholar), and at Crossref, Zenodo and the web by title, authors and topic, also for corrections, lecture notes and theses. We found no earlier solution. Not everything was open to us: Google Scholar was not used, OpenAlex and the search of arXiv gave no answers on that day, and most of the citing works were seen only by their title and the sentences that cite the paper.
+
+*The proof.* The paragraph 'Why' above is the whole argument. Two AI sessions that had no part in it held the formal statement against the printed words and followed the proof. No human referee has examined it. The proof also stands as [a short text in PDF](https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/open-problems-solved/lipnowski-ravid/lipnowski-ravid.pdf).

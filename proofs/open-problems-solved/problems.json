@@ -1,0 +1,27 @@
+[
+ {
+  "name": "kamenica-lin",
+  "title": "Committing to a curve and randomizing, for every Sender",
+  "question": "If somebody who informs others gains by binding themselves to how often each message is sent, must they then also gain by mixing messages, whatever their preferences are?",
+  "source": "E. Kamenica and X. Lin, Commitment and Randomization in Communication, arXiv 2410.17503v3 (2025)",
+  "place": "end of Section 5",
+  "answer": "Yes, for every Sender and almost every Receiver",
+  "theorems": [
+   "PartialCommitment.commitment_to_curve_values_randomization"
+  ],
+  "edition": "v53.14"
+ },
+ {
+  "name": "lipnowski-ravid",
+  "title": "An adviser's plain recommendations do not reach every pair of payoffs",
+  "question": "When an adviser's interest is known to all, can every pair of payoffs that they and the listener can have be had with plain recommendations of one action each?",
+  "source": "E. Lipnowski and D. Ravid, Cheap Talk With Transparent Motives, Econometrica 88(4) (2020)",
+  "place": "Online Supplement, C.2.3, p. 6",
+  "answer": "No, by an example with six states and five actions",
+  "theorems": [
+   "PureRec.answer_any",
+   "PureRec.answer"
+  ],
+  "edition": "v53.14"
+ }
+]

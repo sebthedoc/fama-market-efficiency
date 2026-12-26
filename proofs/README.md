@@ -34,6 +34,10 @@ That residual error persists for structural reasons, not because markets are slo
 - **References:** 288 entries in the bibliography.
 - **Source and claims:** [LaTeX source](./) · [`llms.txt`](../llms.txt) · [`claims_v410.json`](../releases/claims/claims_v410.json) (112 headline, 1123 statement and 33 open-problem records) · [`LEAN_PROSE_BRIDGE.md`](LEAN_PROSE_BRIDGE.md)
 
+## Open problems of others
+
+Questions that other authors have called open in print, with our answers, stand in [`open-problems-solved/`](open-problems-solved/). Each has a proof in words and a Lean file that checks the whole statement.
+
 ## The longer texts
 
 Behind the text to start with stand three longer ones, 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. Within the theory, start with the core text.

@@ -6,13 +6,14 @@
 PYTHON ?= python3 -B
 LEAN_DIR ?= proofs/lean
 
-.PHONY: help text verify-fast verify-lean-scan verify-lean verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all check-release filters
+.PHONY: help text verify-fast verify-lean-scan verify-lean verify-open-problems verify-certs verify-mr-radii verify-g1 verify-fb4 verify-b14 verify-g5-inputs verify-docs verify-all check-release filters
 
 help:
 	@echo "Available targets:"
 	@echo "  make verify-fast       Fast checks: claims registry, G3 exact-rational, G5 band, DR6 (< 5 s)"
 	@echo "  make verify-lean-scan  Comment-aware scan for sorry/admit/axiom/native_decide (< 1 s)"
 	@echo "  make verify-lean       lean-scan + lake exe cache get + lake build (5 to 15 min cold)"
+	@echo "  make verify-open-problems  Lean on the solved open problems only, with their axioms"
 	@echo "  make verify-certs      Tractable interval certificates (~12 to 16 min; excludes 800-tile Cert 5.25)"
 	@echo "  make verify-mr-radii   Macroscopic uniqueness radii, 3 worker processes (~6 min)"
 	@echo "  make verify-docs       Check links, local paths and the figures of the front page (a few seconds)"
@@ -41,9 +42,15 @@ verify-fast:
 
 verify-lean-scan:
 	$(PYTHON) verification/scan_lean.py
+	$(PYTHON) verification/check_open_problems.py
 
 verify-lean: verify-lean-scan
 	cd $(LEAN_DIR) && lake exe cache get && lake build
+	$(PYTHON) verification/check_open_problems.py --lean
+
+verify-open-problems: verify-lean-scan
+	cd $(LEAN_DIR) && lake exe cache get
+	$(PYTHON) verification/check_open_problems.py --lean
 
 verify-certs:
 	@echo "Running tractable interval certificates (~12 to 16 min total)."

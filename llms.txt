@@ -1,6 +1,30 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.13`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.14`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.14
+
+Edition v53.14 answers two questions that other researchers called open in print, one of Emir Kamenica and Xiao Lin and one of Elliot Lipnowski and Doron Ravid, and Lean has checked the whole statement of each answer.
+
+*Kamenica and Lin: mixing the grades.* If somebody who grades gains by binding themselves to how often each grade is given, then they gain still more by mixing, so that equal cases can get different grades. This holds whatever the grader wants, for almost all payoffs of those who read the grades.
+
+- Where it was asked: *Commitment and Randomization in Communication*, arXiv 2410.17503v3 (13 November 2025), end of Section 5: "Whether the conclusion of this result holds when preferences are not supermodular remains an open question." The authors had proved it for supermodular preferences (their Theorem 6). Their version of October 2026 no longer has the question or that theorem, and gives no answer.
+- What was known: the model and the theorem for supermodular Senders are theirs. The test by cycles is from Lin and Liu (2024), and prices from the absence of gaining cycles go back to Rochet (1987).
+- For markets: where an agency gains by promising how large a share of all bonds gets each rating, unequal ratings for equal bonds can be what serves the agency best.
+
+*Lipnowski and Ravid: plain recommendations.* When an adviser gains from what the client does, whatever the truth is, plain advice to take one action cannot always give the two of them together what richer messages can. The example has six states and five actions.
+
+- Where it was asked: *Cheap Talk With Transparent Motives*, Econometrica 88(4), 2020, Online Supplement, page 6: "Whether this result holds in general for payoff pairs is an open question."
+- What was known: the model, the result for what the adviser alone can earn, and that mixtures of two actions are enough for every pair, are theirs.
+- What stays open: the example has ties. Whether the statement holds for almost all payoffs is not answered.
+
+How both are checked, and what is not:
+
+- Lean 4 with Mathlib checks both statements whole. They rest on no unfinished step and on no axiom beyond the three usual ones. AI sessions that had no part in the proofs compared the formal statements with the printed words. For the first, that the payoffs named by the paper as highest are reached is shown on paper only.
+- Two searches for each question found no earlier answer. Not everything could be opened, and the page says what. If you know an earlier answer, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+The proofs (PDF, 3 pages each), the Lean files, how to run them and the words of the authors beside our statements are in `proofs/open-problems-solved/`. The new page *Open problems solved* tells both with examples. A new check, `make verify-open-problems`, runs Lean on each such file and reads the axioms behind its theorem.
 
 ## Corrected and new in v53.13
 
@@ -661,6 +685,8 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 
 - `proofs/core-text/the-core-text.pdf`: the core text with its proof files; start here for the theory with proofs.
 - `proofs/new-results/the-new-results.pdf`: results after v41.0, with full proofs.
+- `proofs/open-problems-solved/lipnowski-ravid/lipnowski-ravid.pdf`: "An adviser's plain recommendations do not reach every pair of payoffs", 3 pages; answers a question that E. Lipnowski and D. Ravid, Cheap Talk With Transparent Motives, Econometrica 88(4) (2020) called open. The Lean file is `proofs/open-problems-solved/lipnowski-ravid/Main.lean`.
+- `proofs/open-problems-solved/kamenica-lin/kamenica-lin.pdf`: "Committing to a curve and randomizing, for every Sender", 3 pages; answers a question that E. Kamenica and X. Lin, Commitment and Randomization in Communication, arXiv 2410.17503v3 (2025) called open. The Lean file is `proofs/open-problems-solved/kamenica-lin/Main.lean`.
 - `releases/claims/claims_v412.json` registers their numbered statements.
 - A core text of 91 pages, the place to start: the main line of the theory, with the files that hold its proofs.
 - How much rivalry destroys of the price's accuracy, and other noise, several channels and several assets.

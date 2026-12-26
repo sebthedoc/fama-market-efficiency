@@ -2,6 +2,30 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.14, 26 December 2026
+
+Edition v53.14 answers two questions that other researchers called open in print, one of Emir Kamenica and Xiao Lin and one of Elliot Lipnowski and Doron Ravid, and Lean has checked the whole statement of each answer.
+
+*Kamenica and Lin: mixing the grades.* If somebody who grades gains by binding themselves to how often each grade is given, then they gain still more by mixing, so that equal cases can get different grades. This holds whatever the grader wants, for almost all payoffs of those who read the grades.
+
+- Where it was asked: *Commitment and Randomization in Communication*, arXiv 2410.17503v3 (13 November 2025), end of Section 5: "Whether the conclusion of this result holds when preferences are not supermodular remains an open question." The authors had proved it for supermodular preferences (their Theorem 6). Their version of October 2026 no longer has the question or that theorem, and gives no answer.
+- What was known: the model and the theorem for supermodular Senders are theirs. The test by cycles is from Lin and Liu (2024), and prices from the absence of gaining cycles go back to Rochet (1987).
+- For markets: where an agency gains by promising how large a share of all bonds gets each rating, unequal ratings for equal bonds can be what serves the agency best.
+
+*Lipnowski and Ravid: plain recommendations.* When an adviser gains from what the client does, whatever the truth is, plain advice to take one action cannot always give the two of them together what richer messages can. The example has six states and five actions.
+
+- Where it was asked: *Cheap Talk With Transparent Motives*, Econometrica 88(4), 2020, Online Supplement, page 6: "Whether this result holds in general for payoff pairs is an open question."
+- What was known: the model, the result for what the adviser alone can earn, and that mixtures of two actions are enough for every pair, are theirs.
+- What stays open: the example has ties. Whether the statement holds for almost all payoffs is not answered.
+
+How both are checked, and what is not:
+
+- Lean 4 with Mathlib checks both statements whole. They rest on no unfinished step and on no axiom beyond the three usual ones. AI sessions that had no part in the proofs compared the formal statements with the printed words. For the first, that the payoffs named by the paper as highest are reached is shown on paper only.
+- Two searches for each question found no earlier answer. Not everything could be opened, and the page says what. If you know an earlier answer, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+The proofs (PDF, 3 pages each), the Lean files, how to run them and the words of the authors beside our statements are in `proofs/open-problems-solved/`. The new page *Open problems solved* tells both with examples. A new check, `make verify-open-problems`, runs Lean on each such file and reads the axioms behind its theorem.
+
 ## v53.13, 26 December 2026, 00:33:46 UTC
 
 Edition v53.13 brings two new background texts, *Are the losers the same people?* with Chapter 10 and *Which shapes can a wrong price have in time?* with Chapter 5, a new Section 5.9.3, and three sentences in Chapters 10 and 11.

@@ -1,1 +1,1 @@
-Edition v53.13: Are the losers the same people, and which shapes can a wrong price have in time? (two new background texts of Chapters 5 and 10)
+Edition v53.14: Two open problems solved, checked by Lean: mixing the grades pays whoever gains by fixing their shares (Kamenica and Lin), and plain recommendations can lose a pair of payoffs (Lipnowski and Ravid)

@@ -70,6 +70,8 @@ monograph/markets/currencies/background/why-do-exchange-rates-move.pdf
 proofs/the-theory-as-one-book.pdf
 proofs/core-text/the-core-text.pdf
 proofs/new-results/the-new-results.pdf
+proofs/open-problems-solved/lipnowski-ravid/lipnowski-ravid.pdf
+proofs/open-problems-solved/kamenica-lin/kamenica-lin.pdf
 proofs/parts/the-theory-part-1-the-four-laws.pdf
 proofs/parts/the-theory-part-2-strategic-trade.pdf
 proofs/parts/the-theory-part-3-a-market-that-pays-all-its-bills.pdf

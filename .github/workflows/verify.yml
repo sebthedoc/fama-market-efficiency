@@ -275,6 +275,9 @@ jobs:
           print("OK: zero sorry/admit/axiom/native_decide hits outside comments.")
           EOF
 
+      - name: Scan the Lean files of the solved open problems
+        run: python3 -B verification/check_open_problems.py
+
   # Full Lean 4 lake build with Mathlib cache.
   # Honest runtime note: ~5 to 15 min cold on ubuntu-latest (Mathlib olean cache download
   # plus compiling 136 project modules); ~2 to 5 min when .lake cache hits.
@@ -322,6 +325,9 @@ jobs:
           done
           echo "Lean modules checked: $total"
           test "$total" -eq 136 && test "$missing" -eq 0
+
+      - name: Lean on each solved open problem, with the axioms behind its theorems
+        run: python3 -B verification/check_open_problems.py --lean
 
       - name: Axiom audit of the three v38.0 cores
         working-directory: proofs/lean

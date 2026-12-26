@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\title{An adviser's plain recommendations do not reach every pair of payoffs\\[4pt]\large An answer to a question of Lipnowski and Ravid}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.14}
+\begin{document}\maketitle
+\begin{abstract}\noindent An adviser gains from what the client does, whatever the truth is, and the client knows it: think of a seller who is paid for every sale. Lipnowski and Ravid showed that whatever such an adviser can earn can be earned by plain recommendations of one action each. They left open whether the same holds for the pair of what the adviser and the client earn. It does not. In an example with six states and five actions, a pair of payoffs of an equilibrium is lost when the adviser may only recommend actions. The whole statement is checked in Lean 4. The proof was written and read by AI systems, and no human referee has seen it.
+\end{abstract}
+
+\section{The question}
+Elliot Lipnowski and Doron Ravid, \emph{Cheap Talk With Transparent Motives}, Econometrica 88(4), 2020, write in Appendix C.2.3 of the Online Supplement, page 6:
+\begin{quote}``Second, any S equilibrium payoff is attainable in an equilibrium in which S recommends pure actions that are followed with positive probability. Whether this result holds in general for payoff pairs is an open question.''\end{quote}
+What the first sentence means is said in their Proposition 2, part 3: the messages that are sent are actions, $M_\sigma\subseteq A$, and each recommended action is played with positive probability, $\rho(a\mid a)>0$ for all $a\in M_\sigma$. It does not mean that the receiver plays only pure actions.
+
+\section{The setting and the answer}
+A sender S sees a state $\theta$, drawn from a prior that gives every state positive probability, and sends a message $m\in M$. A receiver R then takes an action $a\in A$. The payoff of S is $u_S(a)$ and does not depend on the state; that of R is $u_R(a,\theta)$. An equilibrium consists of $\sigma(\cdot\mid\theta)$, $\rho(\cdot\mid m)$ and beliefs $\beta(\cdot\mid m)$ such that beliefs follow Bayes' rule, $\rho(\cdot\mid m)$ is supported on best actions of R for $\beta(\cdot\mid m)$ after every $m$, and $\sigma(\cdot\mid\theta)$ is supported on the messages that are best for S. In the paper $M$ holds all actions, all mixtures of actions and all beliefs, so it is infinite. $M_\sigma$ is the set of messages that are sent.
+
+\emph{The example.} The states are the pairs $(i,j)$ with $i\in\{1,2\}$ and $j\in\{1,2,3\}$, each with probability $1/6$. The actions are $h_1,h_2$, which give S the payoff $1$, and $l_1,l_2,l_3$, which give S the payoff $-1$. In state $(i,j)$ the receiver gets $1$ from $h_i$ and from $l_j$, and $0$ from the other three actions.
+
+\begin{theorem}\label{thm:main}
+Let $M$ be any set of messages that contains the five actions and has room for six messages. The pair $(0,1)$ of payoffs of S and R is had in an equilibrium. It is had in no equilibrium with $M_\sigma\subseteq A$, whether or not the recommendations are followed with positive probability.
+\end{theorem}
+So the answer to the question is no.
+
+\section{The proof}
+\emph{The pair is had.} Take six different messages, one for each state, and let S tell the state. After the message for $(i,j)$ the receiver is certain of the state and plays $h_i$ and $l_j$ with probability $1/2$ each. Every other message is answered, with the same belief, like one of the six. Both actions give R the payoff $1$, the highest there is, so R's play is best. Every message is worth $\frac12\cdot1+\frac12\cdot(-1)=0$ to S, so S has nothing to gain. The payoffs are $0$ and $1$.
+
+\emph{The pair is not had with recommendations of actions.} Suppose that $M_\sigma\subseteq A$ and that the payoffs are $(0,1)$.
+\begin{enumerate}
+\item All messages that are sent are worth the same to S, since each is best. That common worth is the payoff of S, which is $0$.
+\item R's payoff $1$ is the highest possible in every state. So whenever state $(i,j)$ sends $m$, the answer to $m$ plays only $h_i$ and $l_j$.
+\item There are six states and at most five messages, so two different states send a common message $m$.
+\item Two different states share at most one action that is good in both: if they had both $i$ and $j$ in common they would be the same state. So the answer to $m$ is one action for sure, and $m$ is worth $1$ or $-1$ to S. This contradicts the first step.\qed
+\end{enumerate}
+
+The second part uses neither that R's answers are best nor that recommendations are followed with positive probability. The payoffs of the example have ties. Whether the statement holds for almost all payoffs is a different question, and it is not answered here.
+
+\section{What Lean checks}
+The file \texttt{Main.lean} holds the definitions, the example and the whole proof. The theorem \texttt{PureRec.answer\_any} is Theorem~\ref{thm:main} for every set of messages, finite or not; \texttt{PureRec.answer} is the same for finite sets. They rest on no unfinished step and on no axiom beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. In \texttt{answer\_any} each state sends finitely many messages. Nothing is lost by this: the equilibrium above uses six messages, and a strategy with $M_\sigma\subseteq A$ at most five. That the strategies of the first part are measurable, as the paper asks, is not in the file. They are constant except at five of the messages, so they are.
+
+\section{What was known, and by whom}
+The model, the result for the payoff of the sender alone (Proposition 2) and the question are Lipnowski and Ravid's. Their Proposition 3 shows that every pair of payoffs is had when the sender may also recommend even mixtures of two actions. The example shows that this is more than a convenience: with single actions only, a pair can be lost.
+
+\begin{thebibliography}{9}\small
+\bibitem[Lipnowski and Ravid(2020)]{lr} E. Lipnowski and D. Ravid. Cheap Talk With Transparent Motives. \emph{Econometrica} 88(4), 2020, with Online Supplement.
+\end{thebibliography}
+\end{document}

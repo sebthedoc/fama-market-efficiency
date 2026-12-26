@@ -41,6 +41,8 @@ About 76,000 lines of Lean 4 in seven libraries, with 4,132 theorem and lemma de
 
 A second, small Lean project, for Appendices A and D of *How wrong can a price be?*, is in [`proofs/lean-from-the-works/`](../proofs/lean-from-the-works/) and is not in these counts.
 
+The Lean files of the solved open problems are in [`proofs/open-problems-solved/`](../proofs/open-problems-solved/), one for each problem, and are not in these counts either. `make verify-open-problems` runs them and prints the axioms behind their theorems.
+
 ## Reproducibility
 
 - Section 1.26 and Certificates 8.22 and 8.23: the generators were rerun from the distributed copies and reproduce the recorded values.

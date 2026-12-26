@@ -1,0 +1,64 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\title{Committing to a curve and randomizing, for every Sender\\[4pt]\large An answer to a question of Kamenica and Lin}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.14}
+\begin{document}\maketitle
+\begin{abstract}\noindent A rating agency, a school or an analyst can bind themselves to how often each grade is given and still choose freely who gets it. Suppose that this gives them more than plain talk does. Must they then mix, so that equal cases sometimes get different grades? Kamenica and Lin proved this for Senders with supermodular preferences and a generic Receiver, and left open whether it holds for other preferences. We show that it holds for every Sender and for almost every Receiver. The whole statement is checked in Lean 4. The proof was written and read by AI systems, and no human referee has seen it.
+\end{abstract}
+
+\section{The question}
+Emir Kamenica and Xiao Lin, \emph{Commitment and Randomization in Communication}, arXiv 2410.17503v3 (13 November 2025), write at the end of Section 5:
+\begin{quote}``Under the assumption that the school's preferences are supermodular, we establish that this is indeed the case (Theorem 6). Whether the conclusion of this result holds when preferences are not supermodular remains an open question.''\end{quote}
+Their Theorem 6 reads: ``Fix any strictly supermodular $u_S$. For a generic set of Receiver's preferences, if Sender values committing to a curve, then a curve-committed Sender values randomization.'' The passage stands in versions 2 and 3 on arXiv. A later version on the authors' pages, of October 2026, holds neither the question nor Theorem 6.
+
+\section{The setting and the answer}
+There are finite non-empty sets of states $\Omega$, actions $A$ and messages $M$, and a prior $\mu$ with $\mu(\omega)>0$ for every state. Sender chooses $\sigma:\Omega\to\Delta M$ and Receiver $\rho:M\to\Delta A$. Their payoffs are
+\[U_i(\sigma,\rho)=\sum_{\omega,m,a}\mu(\omega)\,\sigma(m\mid\omega)\,\rho(a\mid m)\,u_i(a,\omega),\qquad i=S,R.\]
+The \emph{curve} of $\sigma$ is its distribution of messages, and $D(\sigma)$ is the set of strategies with the same curve. A pair $(\sigma,\rho)$ is a \emph{cheap-talk equilibrium} if each is a best response to the other. It is a \emph{curve equilibrium} if $\rho$ is a best response to $\sigma$, and $\sigma$ is best for Sender within $D(\sigma)$. A strategy is \emph{partitional} if every state sends one message for sure. The cheap-talk payoff, the curve payoff and the curve partitional payoff are the highest payoffs of Sender in a cheap-talk equilibrium, in a curve equilibrium, and in a curve equilibrium with a partitional $\sigma$.
+
+Receiver has \emph{partitional-unique-response} if, after learning only that the state lies in some non-empty set, no two actions are equally good. This condition is Kamenica and Lin's. For a given prior it fails only on finitely many proper hyperplanes, one for each set of states and pair of actions. So it holds for almost every $u_R$ in $[0,1]^{A\times\Omega}$.
+
+\begin{theorem}\label{thm:main}
+Let $\mu$ be an interior prior. For almost every $u_R\in[0,1]^{A\times\Omega}$ and for every $u_S:A\times\Omega\to\mathbb R$: if the curve payoff is above the cheap-talk payoff, then the curve payoff is above the curve partitional payoff.
+\end{theorem}
+The set of Receivers depends on the prior and not on Sender. Theorem 6 of Kamenica and Lin asks for more messages than states and than actions; here any number of messages will do.
+
+\section{The proof}
+Let Receiver have partitional-unique-response. Then partitional curve equilibria have only finitely many payoffs, and there is at least one such equilibrium, in which one message is always sent. So the curve partitional payoff is reached, by some $(\sigma,\rho)$ in which state $\omega$ sends $f(\omega)$. After each message that is sent one action is strictly best, and $\rho$ takes it for sure. We let each message that is not sent be answered like some message that is. The equilibrium stays one, since a strategy with the same curve does not use those messages.
+
+Write $v(m,\omega)$ for Sender's payoff in state $\omega$ from the answer to $m$, and
+\[w(x,y)=v(f(y),x)-v(f(x),x)\]
+for what state $x$ gains by sending the message of state $y$.
+
+\begin{lemma}[Prices]\label{lem:prices}
+There are numbers $p(x)$, $x\in\Omega$, with $p(x)+w(x,y)\le p(y)$ for all $x,y$.
+\end{lemma}
+\emph{Proof.} Let $c\ge0$ be a circulation on $\Omega$: as much flows out of every state as into it. Let each state $x$ move the small mass $\varepsilon c(x,y)$ from its own message to that of $y$. The curve stays the same, and Sender gains $\varepsilon\sum_{x,y}c(x,y)w(x,y)$. Since $\sigma$ is best on its curve, the sum is at most $0$ for every circulation. This is the condition under which such numbers exist (they are potentials, as in Rochet, 1987). The Lean file proves it by induction on the number of states.\qed
+
+\emph{No state gains.} Suppose first that $w\le0$ everywhere. Then no state prefers another message, sent or not sent, and $(\sigma,\rho)$ is a cheap-talk equilibrium. So the curve partitional payoff is at most the cheap-talk payoff, which is below the curve payoff by assumption.
+
+\emph{Some state gains.} Suppose now that $w$ is positive somewhere. Where $w(x,y)>0$, Lemma~\ref{lem:prices} gives $p(y)-p(x)\ge w(x,y)>0$. Let $t$ be the largest value of $w(x,y)/(p(y)-p(x))$ over these pairs, let $(x_0,y_0)$ be a pair that reaches it, and put $q=tp$. Then $0<t\le1$, and
+\[q(x)+w(x,y)\le q(y)\quad\text{for all }x,y,\qquad\text{with equality at }(x_0,y_0).\]
+Where $w(x,y)>0$ this is the choice of $t$. Where $w(x,y)\le0$, put $\delta=p(y)-p(x)\ge w(x,y)$. If $\delta\ge0$, then $t\delta\ge0\ge w(x,y)$; if $\delta<0$, then $t\delta\ge\delta\ge w(x,y)$. States that send the same message have the same $q$, because $w=0$ between them in both directions. So $q$ is a price on the messages that are sent. A message that is not sent gets the price of the one whose answer it copies.
+
+Let $\sigma'$ be $\sigma$, except that $x_0$ sends $f(y_0)$ with probability $\varepsilon>0$.
+\begin{itemize}
+\item \emph{Sender.} Under $\sigma'$ every message that a state sends maximizes $v(m,\omega)-q(m)$ over all $m$. The average of $q$ depends only on the curve. So no strategy on the curve of $\sigma'$ pays more than $\sigma'$.
+\item \emph{Receiver.} The best actions after the messages that are sent were strictly best, so they stay best for small $\varepsilon$.
+\item \emph{Payoff.} Sender gains $\varepsilon\,\mu(x_0)\,w(x_0,y_0)>0$.
+\end{itemize}
+So $(\sigma',\rho)$ is a curve equilibrium that pays more than the curve partitional payoff. In both cases the curve payoff is above the curve partitional payoff, which proves Theorem~\ref{thm:main}.\qed
+
+\section{What Lean checks}
+The file \texttt{Main.lean} holds the definitions, Theorem~\ref{thm:main} with its ``almost every'', and the whole proof. The theorem is \texttt{PartialCommitment.commitment\_to\_curve\_values\_randomization}. It rests on no unfinished step and on no axiom beyond \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The three payoffs are written there as least upper bounds. They are the highest payoffs of the print, because the equilibria form compact sets; that last remark is not in the file, and the theorem does not need it.
+
+\section{What was known, and by whom}
+The model, the two notions of commitment, the genericity condition and the result for supermodular Senders are Kamenica and Lin's. The idea that Sender cannot gain by a strategy with the same distribution of messages, and its test by cycles, is from Lin and Liu (2024). Prices from the absence of gaining cycles go back to Rochet (1987) and to the theory of optimal transport.
+
+\begin{thebibliography}{9}\small
+\bibitem[Kamenica and Lin(2025)]{kl} E. Kamenica and X. Lin. Commitment and Randomization in Communication. arXiv 2410.17503v3, 13 November 2025.
+\bibitem[Lin and Liu(2024)]{ll} X. Lin and C. Liu. Credible Persuasion. \emph{Journal of Political Economy}, 2024.
+\bibitem[Rochet(1987)]{ro} J.-C. Rochet. A necessary and sufficient condition for rationalizability in a quasi-linear context. \emph{Journal of Mathematical Economics} 16, 191--200, 1987.
+\end{thebibliography}
+\end{document}
