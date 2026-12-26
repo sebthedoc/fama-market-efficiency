@@ -1,1 +1,1 @@
-Edition v53.34: Six more open problems solved, checked by Lean: traders who hold for one period only, prices at two dates, a group that agrees and then changes its mind, a limit to an auction's guarantee, firms that pay debts early, and insurers who insure one another
+Edition v53.35: One more open problem solved and one in part, and fuller answers to two, checked by Lean: trading before the opening, traders who hold for one period only, what uninformed traders pay in an auction, and arbitrageurs who need collateral

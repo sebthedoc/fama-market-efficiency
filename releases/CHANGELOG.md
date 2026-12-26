@@ -2,6 +2,28 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.35, 26 December 2026
+
+Edition v53.35 gives fuller answers to two conjectures that are already in the collection, one of Medrano and Vives on trading before the opening and one of Vives on traders who hold for one period only. It also settles one more question that other researchers left open in print, on what traders pay in an auction, and a part of another, on arbitrageurs who need collateral. Lean has checked the statements named below; where a proof is on paper only, this note says so.
+
+Fuller answers:
+
+- *Trading before the opening* (problem 113: Medrano and Vives, RAND Journal of Economics, 2001, page 229). With market orders both halves of the conjecture fail for some parameters. Existence: for every number of rounds from two up there are parameters without any linear equilibrium. Uniqueness: with two rounds there is never more than one, and we now say exactly when there is one; with three rounds there can be at least three. Until now this page treated only the existence half with two rounds. The earlier Lean file is unchanged, and sixteen are new.
+- *Traders who hold for one period only* (problem 133: Vives, Review of Financial Studies, 1995, pages 139 and 140). A second market with three linear equilibria is added. It has five periods and lies inside the range of parameters that the article simulated. As before, only equilibria in which every price moves are meant, and the case of three periods is not settled.
+
+New:
+
+- *What uninformed traders pay in an auction* (Pagano and Röell, Journal of Finance, 1996, page 586). The authors conjectured that an auction in which only the sum of the orders is seen cannot be cheaper for uninformed traders at every trade size than one in which every order is seen. It can. Lean checks an example with one uninformed trader and one with two; for every number of them the proof is on paper. As in the conjecture, the insider trades in the same way in both auctions.
+- *Arbitrageurs who need collateral, a part* (Gromb and Vayanos, Journal of Financial Economics, 2002, page 17 of the authors' version). The authors had shown neither existence nor uniqueness of the equilibrium when the supply shock is uncertain. It need not be unique: there is a market with two equilibria, with a utility function built for the example. For the usual power utilities uniqueness is not settled. That an equilibrium always exists is proved on paper and not in Lean.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.34, 26 December 2026
 
 Edition v53.34 settles six more questions that other researchers left open in print, first of all the uniqueness conjecture of Vives from 1995 on traders who hold for one period only. Lean has checked the statement of each answer.

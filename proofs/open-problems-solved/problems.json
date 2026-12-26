@@ -1827,14 +1827,24 @@
   "question": "Does trading before the opening always have a linear equilibrium when an insider takes part?",
   "source": "Medrano and Vives",
   "place": "RAND Journal of Economics 32, 2001, page 229",
-  "answer": "Not always. With two rounds, a small chance of an early opening and competitive traders who are nearly risk neutral, there is no linear equilibrium. So the conjecture fails in its first half, existence. Whether there can be more than one is not treated.",
+  "answer": "No. With market orders both halves fail for some parameters. For every number of rounds from two up there are parameters without any linear equilibrium. With two rounds there is never more than one, and we give exactly when there is one. With three rounds there can be at least three for the same parameters.",
   "theorems": [
    "MedranoVivesExistence.market_order_no_pair",
-   "MedranoVivesExistence.market_order_nonexistence"
+   "MedranoVivesExistence.market_order_nonexistence",
+   "MVT2.Q_pos",
+   "MVT2.gap_lt",
+   "MVT2.two_rounds",
+   "MVT2.none_small",
+   "MVT2.none_last",
+   "MVT2.no_equilibrium",
+   "MVT2.no_equilibrium_explicit",
+   "MVT2.exists_parameters_none",
+   "MVT2.three_equilibria",
+   "MVT2.not_unique_three"
   ],
   "edition": "v53.31",
   "part": false,
-  "main": "Existence.lean"
+  "main": "MV/T2.lean"
  },
  {
   "name": "kang-var-uninformed-demand-uniqueness",
@@ -2116,12 +2126,13 @@
   "question": "When informed traders hold for one period only, is there always just one linear equilibrium?",
   "source": "Vives",
   "place": "Review of Financial Studies 8(1), 1995, pages 139 to 140, Remark 3.2",
-  "answer": "No, not for every number of periods above two. With four trading periods there is a market with three linear equilibria. This is a counterexample to the conjecture. The case of three periods is not settled.",
+  "answer": "No, not for every number of periods above two. With four trading periods there is a market with three linear equilibria, and with five periods there is one inside the range of parameters that the article simulated. These are counterexamples to the conjecture. The case of three periods is not settled.",
   "theorems": [
    "V95.cara_demand",
    "V95.system_not_unique",
    "V95.not_unique",
-   "V95.market_exists"
+   "V95.market_exists",
+   "V95.not_unique_inside"
   ],
   "edition": "v53.34",
   "part": false
@@ -2154,5 +2165,34 @@
   "edition": "v53.34",
   "part": false,
   "main": "Strong.lean"
+ },
+ {
+  "name": "gromb-vayanos-2002-uncertainty",
+  "title": "Arbitrage under an uncertain supply shock can have two equilibria",
+  "question": "When arbitrageurs with little capital face an uncertain supply, is there one equilibrium?",
+  "source": "Gromb and Vayanos",
+  "place": "Journal of Financial Economics 66, 2002, end of Section 3.2, page 17 of the authors' version",
+  "answer": "A part in Lean: the equilibrium need not be unique. There is a market with two equilibria, in which the arbitrageurs hold 4 or 6 units. That an equilibrium always exists is proved on paper and not in Lean.",
+  "theorems": [
+   "GrombVayanos.not_unique",
+   "GrombVayanos.f_spec",
+   "GrombVayanos.f_deriv"
+  ],
+  "edition": "v53.35",
+  "part": true
+ },
+ {
+  "name": "pagano-roell-1996-batch-auction",
+  "title": "Hiding the single orders can make every trade size cheaper",
+  "question": "Can an auction that hides the single orders be cheaper for uninformed traders at every trade size?",
+  "source": "Pagano and Röell",
+  "place": "Journal of Finance 51(2), 1996, page 586, Section II.B",
+  "answer": "No, the conjecture is false. The auction in which only the sum of the orders is seen can be cheaper for uninformed traders at every trade size. Lean checks an example with one and an example with two uninformed traders. For every number of them the proof is on paper.",
+  "theorems": [
+   "PaganoRoell.whole"
+  ],
+  "edition": "v53.35",
+  "part": false,
+  "main": "Whole.lean"
  }
 ]

@@ -1,6 +1,6 @@
 # A market with short-term traders and three linear equilibria
 
-The question comes from Xavier Vives, Short-Term Investment and the Informational Efficiency of the Market, Review of Financial Studies 8(1), 1995, Remark 3.2, pages 139 to 140. The file `Main.lean` proves the theorem.
+The question comes from Xavier Vives, Short-Term Investment and the Informational Efficiency of the Market, Review of Financial Studies 8(1), 1995, Remark 3.2, pages 139 to 140. The file `Main.lean` proves the theorem, and `Inside.lean` does the same for the second market at the end.
 
 ## The market
 
@@ -96,10 +96,10 @@ The three solutions $(a_1,a_2,a_3,a_4)$, rounded, and the precision $\tau_4$ of 
 | $0.456$ | $0.475$ | $0.605$ | $1$ | $1.53$ |
 | $0.534$ | $0.541$ | $0.632$ | $1$ | $1.72$ |
 
-## A second market, inside the range of Vives's simulations
+## A second market, inside the range that the article simulated
 
-This part is not in Lean. Take $N=5$, $\rho=2$, $\tau_v=1$, error variance $0.11$ and noise variance $0.64$, that is $\tau_\varepsilon=\frac{100}{11}$ and $\tau_u=\frac{25}{16}$. The same steps, from $x=a_4$ backwards, give one equation $G(x)=0$. Computed with exact fractions, $G$ has the signs $+,-,+,-$ at
+Take $N=5$, $\rho=2$, $\tau_v=1$, error variance $0.11$ and noise variance $0.64$, that is $\tau_\varepsilon=\frac{100}{11}$ and $\tau_u=\frac{25}{16}$. The same steps, from $x=a_4$ backwards, give one equation $G(x)=0$. Computed with exact fractions, $G$ has the signs $+,-,+,-$ at
 
 $$x=\frac{6227}{2500},\quad\frac{12557}{5000},\quad\frac{6623}{2500},\quad\frac{27739}{10000}.$$
 
-The denominators $\tau_\varepsilon+\tau_n$ stay positive between these points. A computer checked this with exact fractions on $200$ short intervals that cover the whole. At a zero the numbers $a_n$ increase for the same reason as in Step 3. So this market also has three linear equilibria. The precisions of their last prices are about $11.06$, $11.39$ and $14.19$.
+The denominators $\tau_\varepsilon+\tau_n$ stay positive between these points, as `Inside.lean` proves. At a zero the numbers $a_n$ increase for the same reason as in Step 3. So this market also has three linear equilibria. The precisions of their last prices are about $11.06$, $11.39$ and $14.19$.

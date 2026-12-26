@@ -1,6 +1,28 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.34`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.35`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.35
+
+Edition v53.35 gives fuller answers to two conjectures that are already in the collection, one of Medrano and Vives on trading before the opening and one of Vives on traders who hold for one period only. It also settles one more question that other researchers left open in print, on what traders pay in an auction, and a part of another, on arbitrageurs who need collateral. Lean has checked the statements named below; where a proof is on paper only, this note says so.
+
+Fuller answers:
+
+- *Trading before the opening* (problem 113: Medrano and Vives, RAND Journal of Economics, 2001, page 229). With market orders both halves of the conjecture fail for some parameters. Existence: for every number of rounds from two up there are parameters without any linear equilibrium. Uniqueness: with two rounds there is never more than one, and we now say exactly when there is one; with three rounds there can be at least three. Until now this page treated only the existence half with two rounds. The earlier Lean file is unchanged, and sixteen are new.
+- *Traders who hold for one period only* (problem 133: Vives, Review of Financial Studies, 1995, pages 139 and 140). A second market with three linear equilibria is added. It has five periods and lies inside the range of parameters that the article simulated. As before, only equilibria in which every price moves are meant, and the case of three periods is not settled.
+
+New:
+
+- *What uninformed traders pay in an auction* (Pagano and Röell, Journal of Finance, 1996, page 586). The authors conjectured that an auction in which only the sum of the orders is seen cannot be cheaper for uninformed traders at every trade size than one in which every order is seen. It can. Lean checks an example with one uninformed trader and one with two; for every number of them the proof is on paper. As in the conjecture, the insider trades in the same way in both auctions.
+- *Arbitrageurs who need collateral, a part* (Gromb and Vayanos, Journal of Financial Economics, 2002, page 17 of the authors' version). The authors had shown neither existence nor uniqueness of the equilibrium when the supply shock is uncertain. It need not be unique: there is a market with two equilibria, with a utility function built for the example. For the usual power utilities uniqueness is not settled. That an equilibrium always exists is proved on paper and not in Lean.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
 
 ## Corrected and new in v53.34
 
