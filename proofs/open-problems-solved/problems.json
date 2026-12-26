@@ -1203,5 +1203,181 @@
   ],
   "edition": "v53.27",
   "part": false
+ },
+ {
+  "name": "che-kim-mierendorff-equilibrium-payoffs",
+  "title": "Persuading a listener bit by bit",
+  "question": "What can come of persuading somebody bit by bit?",
+  "source": "Che, Kim and Mierendorff",
+  "place": "arXiv 2003.07338, version 5, 2022, Section 6, page 28 (Journal of Political Economy, 2023)",
+  "answer": "Not for pairs of payoffs: there are equilibria outside the set that Corollary 1 gives. The ranges of Theorem 2 for each side alone are not refuted.",
+  "theorems": [
+   "CheKimMierendorffGame.phaseN_sender_optimal",
+   "CheKimMierendorffGame.bellman_phaseN",
+   "CheKimMierendorffGame.bellman_punish",
+   "CheKimMierendorffGame.punish_sender_optimal",
+   "CheKimMierendorffGame.Upun_ge_max",
+   "CheKimMierendorffGame.sender_no_gain_all_horizons",
+   "CheKimMierendorffGame.recv_no_gain_all_horizons",
+   "CheKimMierendorffGame.on_path_gap_le",
+   "CheKimMierendorffGame.profile_is_equilibrium",
+   "CheKimMierendorffGame.counterexample_outside_corollary1",
+   "CheKimMierendorffGame.ckm_corollary1_disproof",
+   "CheKimMierendorffGame.ckm_corollary1_disproof_example"
+  ],
+  "edition": "v53.28",
+  "part": true
+ },
+ {
+  "name": "frongillo-kash-2015-smallest-interval-complexity",
+  "title": "The smallest prediction range and lists of averages",
+  "question": "How many figures does it take to know the smallest prediction range?",
+  "source": "Frongillo and Kash",
+  "place": "arXiv 1506.07212, version 3, 2020, Section 6, page 18 (Biometrika, 2021)",
+  "answer": "Infinite, if the figures are averages: no finite number of them settles the smallest range. For wider kinds of figures the question stays open.",
+  "theorems": [
+   "FrongilloKashSmallestInterval.exists_full_support_pair_dist",
+   "FrongilloKashSmallestInterval.tangent_annihilates_pair",
+   "FrongilloKashSmallestInterval.constraintMap_surjective",
+   "FrongilloKashSmallestInterval.no_linear_elicitation_dim_lt_m",
+   "FrongilloKashSmallestInterval.intervalMass_pair",
+   "FrongilloKashSmallestInterval.pair_is_unique_smallest_interval",
+   "FrongilloKashSmallestInterval.smallest_interval_not_finitely_linear_elicitable"
+  ],
+  "edition": "v53.28",
+  "part": true
+ },
+ {
+  "name": "exactly-truthful-event-complexity",
+  "title": "An honest contest of forecasters with fewer events",
+  "question": "How many events does an honest contest of forecasters need?",
+  "source": "Frongillo, Gomez, Thilagar and Waggoner",
+  "place": "arXiv 2102.08358, version 2, 2021, Section 7, page 17 (also EC 2021)",
+  "answer": "In part: a knockout contest is exactly truthful and needs a number of events of order n, less than the order n log n known before. Whether log n can be reached stays open.",
+  "theorems": [
+   "Knockout.linear_events"
+  ],
+  "edition": "v53.28",
+  "part": true
+ },
+ {
+  "name": "median-marginal-convexity",
+  "title": "Following the majority of the neighbours",
+  "question": "When people follow the majority around them, does each further point of early support bring more than the last?",
+  "source": "Amir, Baldasso and Beilin",
+  "place": "arXiv 1911.08613, version 2, 2023, Section 3, page 13, Conjecture 3.8 (Stochastic Processes and their Applications, 2023)",
+  "answer": "No: there is a network of 488 people in which a further point of early support brings less at the end than the point before it.",
+  "theorems": [
+   "MedianConvexity.not_conjecture38"
+  ],
+  "edition": "v53.28",
+  "part": false
+ },
+ {
+  "name": "neyman-roughgarden-2022-expected-arbitrage",
+  "title": "Paying three experts so that no group gains by an agreement",
+  "question": "Can experts be paid so that no group of them gains by agreeing on what to say?",
+  "source": "Neyman and Roughgarden",
+  "place": "arXiv 2109.01308, version 2, 2021, Section 5, page 8, Question 5.2 (also AAAI 2022)",
+  "answer": "Yes for three experts: pay each for their own score minus the score of the next one in a circle. For four or more the question stays open.",
+  "theorems": [
+   "NeymanRoughgarden.exists_free_of_expected_arbitrage_le3",
+   "NeymanRoughgarden.linearBrierRule_admits_expected_arbitrage_ge4",
+   "NeymanRoughgarden.exists_free_of_expected_arbitrage_m3"
+  ],
+  "edition": "v53.28",
+  "part": true
+ },
+ {
+  "name": "ganesh-hartline-2025-deferred-acceptance-online-gap",
+  "title": "One thing, many takers, and a price that is lost",
+  "question": "How much is lost when a thing goes to whoever will wait for it, and the waiting is of no use to anybody?",
+  "source": "Ganesh and Hartline",
+  "place": "ITCS 2025, LIPIcs volume 325, article 52, Section 7, page 52:20",
+  "answer": "Yes for a single thing to give away, if the order in which people come is chosen or known when the prices are set. If it is not known, or if several things are given, the question stays open.",
+  "theorems": [
+   "GaneshHartlineOnline.single_item_online_ln_n_bound",
+   "GaneshHartlineOnline.nonvacuity_example"
+  ],
+  "edition": "v53.28",
+  "part": true
+ },
+ {
+  "name": "vovk-2024-bayes-kelly-optimal-conformity",
+  "title": "Betting against random order",
+  "question": "Is there one best way to bet against the claim that data come in random order?",
+  "source": "Vovk",
+  "place": "arXiv 2402.03035, version 1, 2024, Section 4, page 9",
+  "answer": "Not at every step at once: we give a case in which no way of ranking and betting is best both after two observations and after three. A good way to choose the pair for a fixed number of observations stays open.",
+  "theorems": [
+   "VovkBayesKelly.vovk_optimal_pair_exists",
+   "VovkBayesKelly.greedy_conformity_strictly_suboptimal",
+   "VovkBayesKelly.no_pair_optimal_at_both_2_and_3",
+   "VovkBayesKelly.vovk_counterexample_nonvacuous"
+  ],
+  "edition": "v53.28",
+  "part": true
+ },
+ {
+  "name": "chambers-echenique-hayashi-strategyproof-belief-aggregation",
+  "title": "Investing by a joint belief that nobody wants to distort",
+  "question": "Can a group invest by its joint belief without giving anybody a reason to misstate theirs?",
+  "source": "Chambers, Echenique and Hayashi",
+  "place": "arXiv 2405.01655, version 1, 2024, Section 5, pages 18 and 19",
+  "answer": "Yes for investors with logarithmic utility: a rule exists that nobody gains from misleading, that treats all alike, follows a unanimous group and can reach every belief. For other utility functions the question stays open.",
+  "theorems": [
+   "CEHStickBreaking.fromStick_toStick",
+   "CEHStickBreaking.bernLik_mono_left",
+   "CEHStickBreaking.bernLik_anti_right",
+   "CEHStickBreaking.lik_fromStick_succ",
+   "CEHStickBreaking.stickMinRule_sp_lik",
+   "CEHStickBreaking.stickMinRule_sp_log",
+   "CEHStickBreaking.stickMinRule_unanimous",
+   "CEHStickBreaking.stickMinRule_anonymous",
+   "CEHStickBreaking.stickMinRule_surjective",
+   "CEHStickBreaking.stickMinRule_non_dictatorial",
+   "CEHStickBreaking.stickMinRule_non_constant",
+   "CEHStickBreaking.ceh_log_positive_resolution"
+  ],
+  "edition": "v53.28",
+  "part": true
+ },
+ {
+  "name": "piergallini-2026-calvo-global-determinacy",
+  "title": "Public debt, inflation and prices that change at random times",
+  "question": "Does a theory of how public debt fixes inflation survive when prices change at random times?",
+  "source": "Piergallini",
+  "place": "arXiv 2610.32963, version 1, 2026, Section 2, page 6, footnote 9",
+  "answer": "Not in general: with the usual form of Calvo pricing there is an economy in which no path except the steady state itself leads to the target. Usual parameter values, and prices indexed to the target, stay open.",
+  "theorems": [
+   "PiergalliniSource.model_assumptions_verified",
+   "PiergalliniSource.lyapP_ge_sqNorm",
+   "PiergalliniSource.lyapQ_ge_half_sqNorm",
+   "PiergalliniSource.calvoF_hasFDerivAt_zero",
+   "PiergalliniSource.exists_lyap_radius",
+   "PiergalliniSource.repeller_no_converging_path",
+   "PiergalliniSource.no_nonconst_converging_path",
+   "PiergalliniSource.fiscal_dominance_converging_implies_steady_state",
+   "PiergalliniSource.no_converging_equilibrium_off_steady_state",
+   "PiergalliniSource.steady_state_satisfies_all_hypotheses"
+  ],
+  "edition": "v53.28",
+  "part": true,
+  "main": "Source.lean"
+ },
+ {
+  "name": "shah-cardone-dytso-focal-entropy-ternary",
+  "title": "Forecasts trained with the focal loss, and the rarest of three outcomes",
+  "question": "Can a popular way of training forecasts push the rarest of three outcomes even lower?",
+  "source": "Shah, Cardone and Dytso",
+  "place": "arXiv 2603.02533, version 1, 2026, Section 4.3, page 8, Conjecture 1 (AISTATS 2026)",
+  "answer": "Yes: with three outcomes the smallest probability is always raised, for every strength of the loss and every distribution that is not uniform.",
+  "theorems": [
+   "FocalEntropyTernary.conjecture1_ternary",
+   "FocalEntropyTernary.conjecture1_d3_neg",
+   "FocalEntropyTernary.conjecture1_ternary_example"
+  ],
+  "edition": "v53.28",
+  "part": false
  }
 ]

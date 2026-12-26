@@ -1,1 +1,1 @@
-Edition v53.27: Seven more open problems solved and two in part, checked by Lean: fixed prices for information, honest rules for three bidders, forecasts scored together, what a group expects, learning from others, fair bets against a family of models, slowed learning, fire sales, and budgets that add up
+Edition v53.28: Two more open problems solved and eight in part, checked by Lean: following the majority, training forecasts, persuasion bit by bit, contests and pay for forecasters, a thing for whoever will wait, bets against random order, joint beliefs, and public debt

@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 78 problems were open. We have solved them, eight of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 88 problems were open. We have solved them, 16 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -74,6 +74,8 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [74. Can everybody learn faster if people watch different others?](#problem-74-less-than-two-signals-per-generation) | Dasaratha and He, 2026 | No: in the long run somebody always gains at most 2 - 1/K signals per generation, where K is the size of a generation. | whole | [Main.lean](proofs/open-problems-solved/two-signals-per-generation/Main.lean) |
 | [75. When can a fair bet expose a wrong family of models?](#problem-75-a-fair-bet-against-a-mixture-of-models) | Zhang, Ramdas and Wang, 2024 | Not as it stands: a bet can grow without limit against a mixture of the models it is fair for. If the family of models contains all its mixtures, the conjecture is right. | whole | [Main.lean](proofs/open-problems-solved/test-martingale-span-converse/Main.lean) |
 | [76. Does slower learning let the simpler story win?](#problem-76-two-stories-that-fit-equally-well) | Jin, 2026 | Not with a fixed power: then no story ever wins for good. With a power that falls at a suitable rate it can, as an example shows. | whole | [General.lean](proofs/open-problems-solved/jin-singular-equilibrium-fractional-posterior/General.lean) |
+| [80. When people follow the majority around them, does each further point of early support bring more than the last?](#problem-80-following-the-majority-of-the-neighbours) | Amir, Baldasso and Beilin, 2023 | No: there is a network of 488 people in which a further point of early support brings less at the end than the point before it. | whole | [Main.lean](proofs/open-problems-solved/median-marginal-convexity/Main.lean) |
+| [86. Can a popular way of training forecasts push the rarest of three outcomes even lower?](#problem-86-forecasts-trained-with-the-focal-loss-and-the-rarest-of-three-outcomes) | Shah, Cardone and Dytso, 2026 | Yes: with three outcomes the smallest probability is always raised, for every strength of the loss and every distribution that is not uniform. | whole | [Main.lean](proofs/open-problems-solved/shah-cardone-dytso-focal-entropy-ternary/Main.lean) |
 | [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
 | [114. Can fixed prices for reports always earn more than one third of what the information is worth?](#problem-114-fixed-prices-for-reports-always-earn-more-than-one-third-of-the-value-of-information) | Zhang, Liu and Wang, 2026 | Yes. When each alternative has two possible values, fixed prices can always earn more than one third of what full information is worth: at least 1003/3000 of it, for every number of alternatives. | whole | [Main.lean](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
@@ -82,6 +84,14 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [36. How far can what people know drive their opinions apart, if their number is odd?](#problem-36-how-far-apart-opinions-can-be-among-an-odd-number-of-people) | Arieli and Babichenko, 2022 | Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. The rest stays open. | part | [Main.lean](proofs/open-problems-solved/polarization-odd/Main.lean) |
 | [60. For two experts, what does it cost to learn whom to trust and keep both honest?](#problem-60-for-two-experts-honest-reports-cost-less-than-was-believed) | Komiyama, Mehta, and Mortazavi, 2025 | For two experts it can be improved: a truthful way to choose between them has a regret of order sqrt(T) log T. Three or more experts stay open. | part | [Main.lean](proofs/open-problems-solved/komiyama-bandit-regret-rate/Main.lean) |
 | [61. Can people be paid by the information their answers carry, whatever they believe?](#problem-61-paying-for-information-whatever-people-believe) | Cvitanić, Prelec, Radas, and Šikić, 2026 | No, for the second of two questions: payments by information gain cannot be implemented for all beliefs. The first question stays open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/Main.lean) |
+| [77. What can come of persuading somebody bit by bit?](#problem-77-persuading-a-listener-bit-by-bit) | Che, Kim and Mierendorff, 2023 | Not for pairs of payoffs: there are equilibria outside the set that Corollary 1 gives. The ranges of Theorem 2 for each side alone are not refuted. | part | [Main.lean](proofs/open-problems-solved/che-kim-mierendorff-equilibrium-payoffs/Main.lean) |
+| [78. How many figures does it take to know the smallest prediction range?](#problem-78-the-smallest-prediction-range-and-lists-of-averages) | Frongillo and Kash, 2021 | Infinite, if the figures are averages: no finite number of them settles the smallest range. For wider kinds of figures the question stays open. | part | [Main.lean](proofs/open-problems-solved/frongillo-kash-2015-smallest-interval-complexity/Main.lean) |
+| [79. How many events does an honest contest of forecasters need?](#problem-79-an-honest-contest-of-forecasters-with-fewer-events) | Frongillo, Gomez, Thilagar and Waggoner, 2021 | In part: a knockout contest is exactly truthful and needs a number of events of order n, less than the order n log n known before. Whether log n can be reached stays open. | part | [Main.lean](proofs/open-problems-solved/exactly-truthful-event-complexity/Main.lean) |
+| [81. Can experts be paid so that no group of them gains by agreeing on what to say?](#problem-81-paying-three-experts-so-that-no-group-gains-by-an-agreement) | Neyman and Roughgarden, 2022 | Yes for three experts: pay each for their own score minus the score of the next one in a circle. For four or more the question stays open. | part | [Main.lean](proofs/open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/Main.lean) |
+| [82. How much is lost when a thing goes to whoever will wait for it, and the waiting is of no use to anybody?](#problem-82-one-thing-many-takers-and-a-price-that-is-lost) | Ganesh and Hartline, 2025 | Yes for a single thing to give away, if the order in which people come is chosen or known when the prices are set. If it is not known, or if several things are given, the question stays open. | part | [Main.lean](proofs/open-problems-solved/ganesh-hartline-2025-deferred-acceptance-online-gap/Main.lean) |
+| [83. Is there one best way to bet against the claim that data come in random order?](#problem-83-betting-against-random-order) | Vovk, 2024 | Not at every step at once: we give a case in which no way of ranking and betting is best both after two observations and after three. A good way to choose the pair for a fixed number of observations stays open. | part | [Main.lean](proofs/open-problems-solved/vovk-2024-bayes-kelly-optimal-conformity/Main.lean) |
+| [84. Can a group invest by its joint belief without giving anybody a reason to misstate theirs?](#problem-84-investing-by-a-joint-belief-that-nobody-wants-to-distort) | Chambers, Echenique and Hayashi, 2024 | Yes for investors with logarithmic utility: a rule exists that nobody gains from misleading, that treats all alike, follows a unanimous group and can reach every belief. For other utility functions the question stays open. | part | [Main.lean](proofs/open-problems-solved/chambers-echenique-hayashi-strategyproof-belief-aggregation/Main.lean) |
+| [85. Does a theory of how public debt fixes inflation survive when prices change at random times?](#problem-85-public-debt-inflation-and-prices-that-change-at-random-times) | Piergallini, 2026 | Not in general: with the usual form of Calvo pricing there is an economy in which no path except the steady state itself leads to the target. Usual parameter values, and prices indexed to the target, stay open. | part | [Source.lean](proofs/open-problems-solved/piergallini-2026-calvo-global-determinacy/Source.lean) |
 | [87. Do fire sales come to rest when each fund chooses which assets to sell?](#problem-87-fire-sales-that-never-come-to-rest) | Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi, 2023 | An equilibrium need not exist: we give two funds and two assets for which no pair of fixed plans is stable. Which cases have an equilibrium, and how to compute it, stays open. | part | [Main.lean](proofs/open-problems-solved/bertschinger-2023-fire-sale-non-even-sales/Main.lean) |
 | [88. When do two like-minded traders move a price as far as one trader with both budgets?](#problem-88-when-the-budgets-of-like-minded-traders-add-up) | Devanur, Dudík, Huang and Pennock, 2015 | Yes for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open. | part | [Main.lean](proofs/open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/Main.lean) |
 
@@ -2278,6 +2288,68 @@ A class is a set of parameters that all give the same prediction, and the classe
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/jin-singular-equilibrium-fractional-posterior/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 80: Following the majority of the neighbours
+
+*Who asked.* Gideon Amir, Rangel Baldasso and Nissan Beilin, Majority dynamics and the median process: connections, convergence and some new conjectures, [arXiv 1911.08613](https://arxiv.org/abs/1911.08613), version 2 of 2 January 2023, page 13, Conjecture 3.8 (*Stochastic Processes and their Applications*, 2023):
+
+"The function $p\mapsto P[\xi_t^p(x)=1]$ is a convex function when $p$ is restricted to the interval $[0,1/2]$."
+
+People sit in a network and each holds one of two opinions, $0$ or $1$. At the start each holds $1$ with chance $p$, independently. Then each of them now and then looks at the neighbours and takes over the opinion of the majority. On a tie they keep their own. The conjecture is about the chance that a given person $x$ holds opinion $1$ at time $t$. Convex means that each further point of early support adds at least as much to this chance as the point before.
+
+*The answer.* The conjecture is false. In one network of $488$ people the chance is not convex on $[0,1/2]$ at any late enough time.
+
+*What it means for prices and markets.* Views about a share spread in part because people follow those around them. One would expect a minority view to gain speed as it nears one half: little happens at first, and then each new believer counts for more. The theorem says that this is not a law of following the majority. It depends on who is connected with whom. Where large closed groups hang on one well-connected person, the gain from more early support can slow down before one half is reached. So from the share of early believers alone one cannot tell how fast a view will win ground, even when everybody follows the same plain rule.
+
+*An example with invented figures.* This is the network of the proof. Four people all know each other. One of them, $x$, also knows one member in each of four closed groups of $121$ people, and inside a group everybody knows everybody. Let time run on for long. If $47$ percent hold the view at the start, $x$ ends up with it with chance about $0.2970$. With $48.5$ percent it is about $0.3996$, and with $50$ percent it is $0.5$. So the first step of $1.5$ points adds about $0.1026$ and the second only about $0.1004$. A convex function would have to add at least as much in the second step.
+
+*The exact theorem.* It is not true that for every finite network, every vertex $x$ and every time $t\ge 0$ the function $p\mapsto P[\xi_t^p(x)=1]$ is convex on $[0,1/2]$. Each vertex has a clock that rings at random at rate one, independently of the others, and when it rings the vertex takes over the majority opinion of its neighbours, keeping its own on a tie.
+
+The proof shows more. In the network above, with $F_t(p)$ for the chance, $F_t(0.485)$ is larger than the mean of $F_t(0.47)$ and $F_t(0.5)$ for all large $t$. No particular time is named.
+
+*What it does not say.* It is one network. Networks in which all vertices look alike, and the rule that a tie is settled by a coin, are not treated. Conjecture 3.7 of the paper, about the density of the median opinion, fails as well: on a finite network this density is the derivative of $F_t$, and $F_t$ is a polynomial. That step is on paper and not in Lean. Conjectures 3.1 and 3.2 are not touched.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/median-marginal-convexity/Main.lean), and the theorem to read is `not_conjecture38`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/median-marginal-convexity/Main.lean`. The run takes some minutes, since Lean goes through tables of whole numbers for the $1008$ states of the process. The figures of the example were computed apart from Lean, by two separate programs.
+
+*Known before.* The process, its link to the median and the conjectures are the work of the authors. Their paper has an example by Florian Lehner which shows that a more general statement, for all monotone voting rules, is false. Alper Ferudun gave counterexamples to Conjecture 3.1, on change over time, in a manuscript of October 2026; we know it by its summary.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the works that OpenCitations lists as citing it, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The printed article in the journal was not opened. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/median-marginal-convexity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 86: Forecasts trained with the focal loss, and the rarest of three outcomes
+
+*Who asked.* Jaimin Shah, Martina Cardone and Alex Dytso, Functional Properties of the Focal-Entropy, [arXiv 2603.02533](https://arxiv.org/abs/2603.02533), version 1 of 3 March 2026, Section 4.3, page 8, Conjecture 1 (also at the conference AISTATS 2026):
+
+"Let $|S|=3$. Then, for all $\gamma\gt 0$, it holds that $p_{\min}\gt p_{\gamma,a}$, i.e., $d_3\lt 0$ (i.e., the over-suppression regime is absent for $|S|=3$)."
+
+A forecaster gives chances $q$ to several outcomes and is penalised by a loss. The focal loss is $-(1-q)^\gamma\ln q$ for the chance $q$ that was given to what then happened. It is used in machine learning when some outcomes are rare. For $\gamma=0$ it is the logarithmic loss, and the best forecast is the truth $p$. For $\gamma\gt 0$ the best forecast differs from the truth. Here $d_3$ is the smallest true chance minus the one that the best forecast gives to the same outcome. The authors show that with four outcomes a very small chance can be pushed even lower.
+
+*The answer.* The conjecture is true. With three outcomes the best forecast under the focal loss gives the rarest outcome more than its true chance, for every $\gamma\gt 0$ and every distribution that is not uniform. For the uniform distribution nothing changes, and $d_3=0$.
+
+*What it means for prices and markets.* Lenders and insurers use models that give chances to a few outcomes, say paid, late and default, where the last is rare. If such a model is trained with the focal loss, its figures are not chances that one can price with. The theorem gives the direction of the error for the rarest of three outcomes: its chance is always overstated. A loan priced on the raw figure for default would be too dear, never too cheap for that reason. With four outcomes the error can go the other way. So the number of outcomes matters before one trusts even the sign of the correction.
+
+*An example with invented figures.* A loan is paid on time with chance $0.90$, late with chance $0.08$ and not at all with chance $0.02$. With $\gamma=2$ the best forecast under the focal loss is about $0.683$, $0.248$ and $0.069$. So default looks more than three times as likely as it is. Now take four outcomes, three with chance $0.333$ each and one with $0.001$. With $\gamma=1$ the best forecast gives the last one only about $0.00097$.
+
+*The exact theorem.* For $0\lt q\lt 1$ let $\phi_\gamma(q)=(1-q)^{\gamma-1}(1-q-\gamma q\ln q)$. Let $\gamma\gt 0$, let $q_1\ge q_2\ge q_3\gt 0$ add up to $1$, and let $q_3\lt 1/3$. Put
+
+$$
+p_i=\beta\frac{q_i}{\phi_\gamma(q_i)},\qquad \frac{1}{\beta}=\sum_{j=1}^{3}\frac{q_j}{\phi_\gamma(q_j)}.
+$$
+
+Then $p_3\lt q_3$. By Theorem 1 and Remark 2 of the paper, $q$ is the best forecast exactly when the truth is this $p$, and every truth with three positive chances arises in this way.
+
+With Proposition 16 and Corollary 3 of the paper it follows that, for three outcomes, the best forecast is never more certain than the truth: its entropy is at least as high. In the paper this needed a further condition. This step is on paper.
+
+*What it does not say.* It says nothing new about four or more outcomes. It is about the best forecast under the loss, not about what a model reaches in training.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/shah-cardone-dytso-focal-entropy-ternary/Main.lean), and the theorems to read are `conjecture1_ternary` and `conjecture1_d3_neg`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/shah-cardone-dytso-focal-entropy-ternary/Main.lean`. That the formula for $p$ describes the best forecast is a theorem of the authors and is not in Lean.
+
+*Known before.* The question, the formula and the example with four outcomes are the work of the authors. They proved the case of two outcomes and, for three, the case in which the middle probability is not raised. The focal loss is by Lin and others (2017). Charoenphakdee and others (2021) showed that its best forecast is not the truth and how to correct for it.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at its references, at the theory of majorization, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/shah-cardone-dytso-focal-entropy-ternary/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 90: Hiding orders from those who follow them
 
 *Who asked.* Liyan Yang and Haoxiang Zhu, Back-Running: Seeking and Hiding Fundamental Information in Order Flows, [Review of Financial Studies 33(4)](https://doi.org/10.1093/rfs/hhz070), 2020, pages 1484 to 1533. On pages 1506 and 1507:
@@ -2553,6 +2625,250 @@ after a yes and after a no. These are the payments of Example 6.1. Rewards that 
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (there is one version), at Zenodo, at the works that the paper cites on the topic, and at the web by title, authors and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 77: Persuading a listener bit by bit
+
+*Who asked.* Yeon-Koo Che, Kyungmin Kim and Konrad Mierendorff, Keeping the Listener Engaged: A Dynamic Model of Bayesian Persuasion, [arXiv 2003.07338](https://arxiv.org/abs/2003.07338), version 5 of 30 September 2022, Section 6, page 28 (*Journal of Political Economy*, 2023):
+
+"Indeed, we conjecture that for $p_0 \gt \hat{p}$, Theorem 2 and Corollary 1 characterize the full set of equilibrium payoffs."
+
+A sender tries to move a receiver to one of two actions by giving out information over time. Both bear a small cost while this goes on, and the receiver may stop and act at any moment. Here $p_0$ is the belief at the start and $\hat{p}$ the belief from which the receiver would act as the sender wishes. The authors solve the game for players who look only at the present belief. The conjecture is about all equilibria, also those in which players react to the past. By a footnote it refers to the limit of games in discrete time. Theorem 2 gives a range of payoffs for each player alone, and Corollary 1 gives the pairs.
+
+*The answer.* For the pairs of Corollary 1 the conjecture is false. We give equilibria in discrete time whose payoffs tend, as the cost vanishes, to a pair outside the set. For the ranges of Theorem 2 the question stays open: each of our two numbers lies inside its range.
+
+*What it means for prices and markets.* Think of a bank that wants an investor to buy a new share and lets out its analysis piece by piece. In the simpler equilibria the news either ruins the case for the share completely or builds it up. So an investor who does not buy knows for certain that this was right. If both sides also react to what was done before, there are other outcomes. The bank may stop at a report that is only fairly bad, and at good news that is less than convincing. It sells as often as before, but the investor is right less often. What keeps the bank to this course is what would follow if it left it: the investor would then wait until the case is almost proved. So how much the public learns before a sale can hang on what each side expects the other to do after a surprise, and not only on costs and beliefs.
+
+*An example with invented figures.* This is the example of the proof. An investor holds the chance that a share is good to be $3/4$, and would buy from $1/2$ on. The investor wants to be right, and the bank wants a sale. In our equilibrium belief ends at $1/4$ with chance $1/5$, and the investor does not buy, or at $7/8$ with chance $4/5$, and the investor buys. The bank sells with chance $0.80$, and the investor is right with chance $0.85$. The only pair in Corollary 1 with the same chance of a sale has belief ending at $0$ or at $15/16$, and there the investor is right with chance $0.95$. If the bank did anything else, the investor would wait until belief is at least $39/40$ or at most $1/4$, and the bank would sell with chance at most $10/13$, about $0.77$.
+
+*The exact theorem.* The payoffs are those of the example. In each period of length $d$ the sender shows an experiment with finitely many outcomes that moves belief from $p$ to $q$. Its information $E|q-p|/(p(1-p))$ is at most $d$. Both pay $c$ times the information and see the outcome. Then the receiver takes one of the actions or waits. Nothing is discounted. Then for every $d$ with $0\lt d\le 1$ and every $\varepsilon\gt 0$ there is a $c_0\gt 0$ such that for every cost $c$ with $0\lt c\le c_0$ an equilibrium exists whose payoffs, at the belief $3/4$, lie within $\varepsilon$ of $(4/5,17/20)$. This pair is not in the set of Corollary 1. Equilibrium means that after every history no player gains by any other strategy, which may use all that was seen before.
+
+*What it does not say.* It does not refute the ranges of Theorem 2, and it does not describe the full set of payoffs. The cost is in proportion to the information. The authors point out that with a cost that does not depend on the information no belief above $\hat{p}$ can be kept up as a target in discrete time. Nothing is said against their results on players who look only at the present belief.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/che-kim-mierendorff-equilibrium-payoffs/Main.lean), and the theorem to read is `ckm_corollary1_disproof`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/che-kim-mierendorff-equilibrium-payoffs/Main.lean`. Two kinds of departure are covered on paper only: strategies that draw lots, and experiments with infinitely many outcomes.
+
+*Known before.* The model, Theorem 2, Corollary 1 and the conjecture are the work of the authors. For beliefs below $\hat{p}$ they note that equilibria which react to the past can give more. That a course of play can be held up by what follows after a departure is an old idea in the theory of repeated games (Abreu, 1988).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at Zenodo, and at the web by title, authors and topic, for later work on persuasion over time. We found no earlier solution. The printed article in the journal was not opened. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/che-kim-mierendorff-equilibrium-payoffs/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 78: The smallest prediction range and lists of averages
+
+*Who asked.* Rafael Frongillo and Ian A. Kash, Elicitation Complexity of Statistical Properties, [arXiv 1506.07212](https://arxiv.org/abs/1506.07212), version 3 of 27 August 2020, Section 6, page 18 (*Biometrika*, 2021):
+
+"For example, subsequent to our work, the complexity of the mode is shown to be infinite (Dearborn & Frongillo, 2019), while that of the smallest prediction interval remains open (Frongillo & Kash, 2014)."
+
+The smallest prediction interval is the shortest range that holds at least a given share $\alpha$ of the probability. Its complexity is the least number of figures from which it can be computed, where each figure must be of a kind that can be learned from data by keeping a loss small. The paper has four classes of such figures. The smallest class holds the averages, that is, expected values of some function of the outcome.
+
+*The answer.* For averages the complexity is infinite, for every share $\alpha$ strictly between $0$ and $1$. For the three wider classes the question stays open.
+
+*What it means for prices and markets.* Banks and funds describe risk by a few figures: the mean return, the mean square, the mean of what is lost beyond some fixed level. One would like to read off them the narrowest range that holds, say, $95$ percent of the returns. The theorem says that no fixed finite list of averages allows this for all distributions. Whatever the list, there are two distributions that agree on all its figures while no one range serves for both. Whoever needs that range has to look at the distribution itself, or to assume that it has a special form.
+
+*An example with invented figures.* Take a list of two figures, the mean and the mean square. The return of the first share is $1$, $2$, $6$ or $11$ percent, each with chance $1/4$. That of the second is $-1$, $4$, $8$ or $9$ percent, each with chance $1/4$. Both have the mean $5$ and the mean square $40.5$. The shortest range that holds half of the probability is from $1$ to $2$ for the first and from $8$ to $9$ for the second. Someone who has only the two figures cannot tell which it is. A third figure, the mean cube, would tell these two apart. The theorem says that for every longer list there are again two distributions that it does not tell apart in the way needed.
+
+*The exact theorem.* Let $0\lt\alpha\lt 1$ and let $k$ be any whole number. There are no function $\varphi$ from the real line to $\mathbb{R}^k$ and no rule $f$ that turns $k$ numbers into a closed interval such that, for every probability distribution $p$ on finitely many points,
+
+- the interval $f(E_p\varphi(Y))$ holds at least the share $\alpha$ of $p$;
+- it is the shortest such interval whenever there is only one shortest.
+
+It is enough to ask this for distributions on the points $10j$, $10j+1$ and $100(m+1+r)$ with whole numbers $j\lt m$ and $r$. So the same holds for every class of distributions that contains these.
+
+*What it does not say.* It is about averages only. A quantile, such as the median, is not an average of this kind, so a list with quantiles is not covered. The other three classes of the paper (figures learned by strongly convex losses, by strictly convex losses, and all figures with an identification function) stay open. A class that has only distributions with densities needs one more step, which is not written.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/frongillo-kash-2015-smallest-interval-complexity/Main.lean), and the theorem to read is `smallest_interval_not_finitely_linear_elicitable`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/frongillo-kash-2015-smallest-interval-complexity/Main.lean`. Lean asks less of the rule $f$, and allows more functions $\varphi$, than the paper does, so its answer covers the definition of the paper.
+
+*Known before.* The notion of complexity, its four classes and the question are the work of the authors. They also show that infinitely many averages are always enough for outcomes on the real line. Frongillo and Kash ([arXiv 1211.3043](https://arxiv.org/abs/1211.3043)) had shown that the smallest interval cannot be learned directly by keeping one loss small. Dearborn and Frongillo ([arXiv 1804.07742](https://arxiv.org/abs/1804.07742)) proved that the complexity is infinite for the mode and for the range of fixed width with the most probability, also in the widest class, and suspected that their methods could serve for the width of the smallest interval.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, read the two works just named, and searched Zenodo and arXiv, also for new work of the last months of 2026. We found no earlier solution. OpenAlex and Semantic Scholar gave no answers on that day, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/frongillo-kash-2015-smallest-interval-complexity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 79: An honest contest of forecasters with fewer events
+
+*Who asked.* Rafael Frongillo, Robert Gomez, Anish Thilagar and Bo Waggoner, Efficient Competitions and Online Learning with Strategic Forecasters, [arXiv 2102.08358](https://arxiv.org/abs/2102.08358), version 2 of 10 June 2021, Section 7, page 17 (also at the conference EC 2021):
+
+"An interesting open question remains as to what happens in the gap between these two bounds. Are there exactly truthful mechanisms with optimal event complexity?"
+
+Many forecasters give chances for the same events, and one winner is chosen. A rule is exactly truthful if each forecaster has a strictly higher chance to win by saying what they believe than by saying anything else. The event complexity is the number of events after which the winner is almost surely nearly the best. The two bounds are $n\log n$ for the exactly truthful rule ELF with $n$ forecasters, and $\log n$ for a rule that is only approximately truthful. No rule can do better than order $\log n$.
+
+*The answer.* The question itself, whether an exactly truthful rule can reach the order $\log n$, stays open. We show that $n\log n$ is not the limit: a knockout contest is exactly truthful and needs order $n$.
+
+*What it means for prices and markets.* Funds, firms and prize contests pick one forecaster by past results. If the best score wins, it pays to exaggerate: a bold forecast loses more often but wins big when it comes true. A rule that takes this temptation away needs more events before the choice can be trusted. The theorem says that this price of honesty grows with the number of forecasters more slowly than was known. It is a statement about very large numbers. In a contest of real size the bound we prove is above the one known for ELF, so nobody should change their rule because of it.
+
+*An example with invented figures.* Two forecasters meet in a match over one event, rain tomorrow. One says $0.80$, the other $0.50$. A forecast of $r$ scores $1-(1-r)^2$ if it rains and $1-r^2$ if not. The point goes to the first with chance $1/2$ plus a quarter of the difference in scores: $0.5525$ if it rains and $0.4025$ if not. If the first really believes in $0.80$, they expect the point with chance $0.5225$. By saying $0.95$ they would expect it with chance about $0.5169$. So the exaggeration does not pay. With many events the match goes to whoever has more points.
+
+*The exact theorem.* For every number of forecasters $n\ge 2$ there is a rule with these properties.
+
+- For all reports of the others and every belief in independent events, a forecaster's chance to win is strictly higher with the true belief than with any other report.
+- Let accuracy be $1$ minus the mean squared distance between the forecasts and the true chances. For $0\lt\varepsilon\le 1$ and $0\lt\delta\lt 1$, if all report what they believe and the number of events is at least
+
+$$
+\frac{26000n(1+\ln(1/\delta))}{\varepsilon^2},
+$$
+
+then with probability at least $1-\delta$ the winner's accuracy is within $\varepsilon$ of the best.
+
+The rule does not depend on $\varepsilon$ or $\delta$. The forecasters play a knockout contest, and each event is given at random to one match or to none.
+
+*What it does not say.* The bound known for ELF is $5(n-1)\ln(4(n-1)/\delta)/\varepsilon^2$. Ours is smaller only when $\ln n$ is above about $5000$, and for $\delta=0.1$ only above about $17170$. Our constant was not made as small as it could be. A knockout contest cannot go below order $n$ in this way, since matches that touch each other must use different events and there are $n-1$ matches.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/exactly-truthful-event-complexity/Main.lean), and the theorem to read is `linear_events`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/exactly-truthful-event-complexity/Main.lean`.
+
+*Known before.* The question, the notion of event complexity and the bounds for ELF are the work of the authors. ELF itself is by Witkowski, Freeman, Vaughan, Pennock and Krause (2018), and a match of our contest between two forecasters is close to it. Contests in rounds with a shrinking allowance for error are known from the search for the best of several options when nobody acts strategically (Even-Dar, Mannor and Mansour, 2002 and 2006). Komiyama, Mehta and Mortazavi ([arXiv 2502.11483](https://arxiv.org/abs/2502.11483)) study exactly truthful learning over time; their bound does not give order $n$ here.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the $16$ works that OpenCitations lists as citing it, at Zenodo, and at work on contests of forecasters and on the search for the best option. We found no earlier solution. The printed article of the conference was not opened. OpenAlex and Semantic Scholar gave no answers on that day, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/exactly-truthful-event-complexity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 81: Paying three experts so that no group gains by an agreement
+
+*Who asked.* Eric Neyman and Tim Roughgarden, Strictly Proper Contract Functions Can Be Arbitrage-Free, [arXiv 2109.01308](https://arxiv.org/abs/2109.01308), version 2 of 6 September 2021, Section 5, page 8, Question 5.2 (also at the conference AAAI 2022):
+
+"Is there a strictly proper scoring rule that does not admit expected arbitrage?"
+
+Several experts report chances for the same event and are paid by what they said and what happened. The payment is strictly proper if each expert, whatever the others say, expects the most from telling what they believe. It admits expected arbitrage if some group can agree on other reports such that no member expects the group as a whole to earn less, by the member's own belief, and at least one expects it to earn more. The question names no number of experts. We read it as a question about every number.
+
+*The answer.* For three experts there is such a payment, for any number of possible outcomes. Put the three in a circle and pay each their own score minus the score of the next one. For four or more experts the question stays open.
+
+*What it means for prices and markets.* Banks, funds and firms pay several analysts for forecasts of the same thing. A usual way is to pay each for doing better than the others. Then two analysts who disagree can both gain by handing in the same middle figure, and whoever pays gets two reports that hide what the two really think. The theorem gives a way to pay three analysts under which such a deal never looks good to all who take part in it. It also costs nothing, since the three payments always add up to zero.
+
+*An example with invented figures.* Ann thinks that rain has a chance of $0.9$ and Ben of $0.1$, and Cleo says $0.6$. A report that gives rain the chance $r$ has the score $2r-r^2-(1-r)^2$ if it rains and $2(1-r)-r^2-(1-r)^2$ if not. Suppose first that each is paid the own score minus the mean of the two others' scores. Then Ann and Ben together get half the sum of their scores, less Cleo's score. With honest reports each of them expects the half sum to be $0.18$. If both say $0.5$ it is $0.50$ for certain, so both like the deal.
+
+Now pay Ann her score minus Ben's, Ben his score minus Cleo's, and Cleo her score minus Ann's. Together Ann and Ben get Ann's score minus Cleo's, and Ben's report no longer counts. By her own belief Ann expects $0.18$ for the two of them if she says $0.9$, and $-0.14$ if she says $0.5$. So she does not agree.
+
+*The exact theorem.* There are three experts and any number of outcomes. A payment rule gives each expert an amount that depends on the three reports and on the outcome. Let $s$ be the quadratic score and pay expert $i$ the amount $s(p_i)-s(p_{i+1})$, where the third is followed by the first. Then
+
+- each expert expects strictly more from the true belief than from any other report, whatever the others report;
+- if a group changes its reports and no member expects the group to get less than before, by the member's own belief, then no member expects it to get more.
+
+The same holds for every strictly proper score $s$, and Lean has it in that form too (`cyclicRule_three_freeOfExpectedArbitrage`).
+
+*What it does not say.* For four or more experts we know only what does not work. If each is paid the own quadratic score minus a weighted mean of the others' quadratic scores, with weights that are not negative and add up to one, some pair can always gain by an agreement. This is in Lean too. Payments of another form are not ruled out. The rule for three does not treat the experts alike: it matters who comes after whom. The definition in the paper does not ask that they be treated alike.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/Main.lean), and the theorem to read is `exists_free_of_expected_arbitrage_m3`. The result on four or more is `linearBrierRule_admits_expected_arbitrage_ge4`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/Main.lean`.
+
+*Known before.* The question and both notions of arbitrage are the work of the authors. Their own rules leave no gain that is certain, for any number of experts, but for more than two they do admit expected arbitrage. For two experts they give the rule of own score minus the other's, so that case was known. Chen, Devanur, Pennock and Vaughan (2014) treat gains that are certain when experts also stake money. A manuscript by Jack Edwards on the question ([arXiv 2409.07046](https://arxiv.org/abs/2409.07046)) was withdrawn in November 2024.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at OpenCitations, which lists no work that cites it, at Zenodo, and at arXiv and the web by title, authors and topic. We found no earlier solution. The printed article of the conference was not opened. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/neyman-roughgarden-2022-expected-arbitrage/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 82: One thing, many takers, and a price that is lost
+
+*Who asked.* Aadityan Ganesh and Jason Hartline, Combinatorial Pen Testing (Or Consumer Surplus of Deferred-Acceptance Auctions), at the conference ITCS 2025, [LIPIcs volume 325, article 52](https://doi.org/10.4230/LIPIcs.ITCS.2025.52), Section 7, page 52:20:
+
+"We conjecture that the approximation guarantees obtained by applying the reduction framework are not tight, and can be strengthened to $(1+o(1))\ln n$ in both these environments, like in the IID setting (Section 5)."
+
+The authors speak of pens. One wants the pen with the most ink, but the only way to learn how much ink there is, is to write, and that uses it up. As they show, this is the same as giving a thing to one of $n$ people when the price that a person pays is lost to all. The guarantee compares what is left on average, value minus price, with the mean of the highest value, which only somebody who knew all values could reach. The two environments are those in which people come one by one, either in an order that the rule chooses (sequential) or in an order that is given (oblivious).
+
+*The answer.* For one thing to give away the conjecture is right if the rule chooses the order, or knows the order when it sets its prices. The case in which the prices must be fixed without knowing the order stays open, and so does the case of several things under the constraints of a matroid.
+
+*What it means for prices and markets.* Some prices are paid in ways that help nobody: hours in a queue, forms to fill in, computing power that is burnt. Such a price still sorts people by how much they want the thing, but the sorting eats up part of what it finds. The theorem says how much must be given up if the prices are chosen well: with $n$ people, not more than a factor of about the logarithm of $n$, and this also when they come one by one and must be answered on the spot. No rule can promise a better factor for all cases, as was known.
+
+*An example with invented figures.* A flat is given to one of ten people who come in turn. To each of them it is worth $10$, $40$ or $100$ hours of waiting, with chances $0.7$, $0.2$ and $0.1$, and the rule does not know which. If the flat goes to the first person without a wait, $25$ hours of value are gained on average. The best prices ask for a wait of $40$ hours from each of the first four, $10$ from each of the next five, and nothing from the last, where only those take it to whom it is worth more than the price. That leaves about $50.7$ hours on average. The mean of the highest value is about $78.2$, which is $1.54$ times as much. The theorem promises that this factor is never above $6.50$ for ten people, whatever the chances are.
+
+*The exact theorem.* Let $v_1,\dots,v_n$ be independent and not negative, each with finitely many possible values, and let $n\ge 1$. The people come in the order $1,\dots,n$. The first one whose value is above the price $p_i$ takes the thing and pays. Then there are prices $p_i\ge 0$, which may depend on the distributions and on the order, such that
+
+$$
+E[\max_i v_i]\le \left(\sqrt{\ln(n+1)}+1\right)^2\cdot E[v_j-p_j],
+$$
+
+where $j$ is the person who takes the thing, and the difference counts as $0$ if nobody does. The factor divided by $\ln n$ tends to $1$. Since this holds for every order, it holds for one that the rule chooses.
+
+*What it does not say.* The factor comes near to $\ln n$ slowly: it is $6.49$ for ten people, where $\ln n$ is $2.30$, and $22.3$ for a million, where $\ln n$ is $13.8$. Prices that do not depend on the order are not covered, and the paper does not say plainly whether the rule may know the order in the oblivious case. Corollaries 28 and 30 of the paper, on matroids, are not improved.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/ganesh-hartline-2025-deferred-acceptance-online-gap/Main.lean), and the theorem to read is `single_item_online_ln_n_bound`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/ganesh-hartline-2025-deferred-acceptance-online-gap/Main.lean`. Two steps are on paper only: distributions with infinitely many values and a finite mean, and the rule of the paper that a person whose value is equal to the price takes the thing. In the second case the factor holds up to any small amount.
+
+*Known before.* The problem of the pens is due to Qiao and Valiant, and so is the lower bound which shows that a loss of about $\ln n$ cannot be avoided. The link to auctions, the bounds with a further factor of $2$ or $e/(e-1)$, and the conjecture are the work of the authors. Upper bounds of this order go back to Hartline and Roughgarden (2008), who studied payments that are lost when all bids are known at once.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the one later work that OpenCitations lists as citing the paper (Ezra, Schoepflin and Shaulker, 2025, read by its summary), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The full version of the paper ([arXiv 2301.12462](https://arxiv.org/abs/2301.12462)) was not compared with the one in print. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ganesh-hartline-2025-deferred-acceptance-online-gap/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 83: Betting against random order
+
+*Who asked.* Vladimir Vovk, An optimality property of the Bayes-Kelly algorithm, [arXiv 2402.03035](https://arxiv.org/abs/2402.03035), version 1 of 5 February 2024, Section 4, page 9:
+
+"The most obvious open problem arising in connection with Theorem 3.2 is whether there is a way of extending the Bayes-Kelly algorithm and (8) to the case when the conformity measure A also needs to be chosen optimally. When only given the alternative hypothesis Q, how do we choose the pair (A, B), where B is the betting martingale, optimally?"
+
+Somebody claims that the observations were drawn independently from one and the same distribution, so that every order of them is equally likely. A sceptic tests this by betting. The conformity measure $A$ says how to rank each new observation among those seen so far. If the claim is true, every rank is equally likely, and no bet on the ranks can gain on average. The sceptic has a theory $Q$ of their own and wants the capital to grow as fast as possible if $Q$ is true, measured by the mean of its logarithm. Theorem 3.2 of the paper, with formula (8), says that for a fixed $A$ one way of betting is best at each step.
+
+*The answer.* If $A$ may be chosen too, this does not carry over. We give a theory $Q$ for three observations such that no pair $(A,B)$ is best after the second and also after the third. So the theorem cannot be extended with the words "at each step". How to find the best pair for a given number of steps, other than by trying all rankings, stays open.
+
+*What it means for prices and markets.* Many tests of a trading record ask if the days could just as well have come in another order. If they could, there is no trend to use and no change to fear. Such a test can be run as a bet that goes on day after day. Then one has to decide what counts as a strange day. The theorem says that the right choice depends on how long one means to go on. The ranking that finds the most in a short record can give away part of what a longer one would show, and the best for the longer one can look useless at first. So the length of the test should be fixed before the ranking is chosen.
+
+*An example with invented figures.* This is the example of the proof. On each of three days a price falls ($0$), stays ($1$) or rises ($2$). The sceptic believes that the days are stay, fall, rise with chance $1/2$, fall, stay, fall with chance $1/4$, and rise, fall, stay with chance $1/4$. A ranking that is best after two days ranks a fall on the same side of both other results. It makes the capital grow by a factor of $1.140$, taken as the exponential of the mean logarithm. With such a ranking the factor after three days is at most $1.784$. The best that any ranking can reach after three days is $2.265$. But it gives no gain at all in the first two.
+
+*The exact theorem.* Let $Q$ be the distribution on three observations with the values $0$, $1$ and $2$ which gives $(1,0,2)$ the chance $1/2$ and $(0,1,0)$ and $(2,0,1)$ the chance $1/4$ each. There are no conformity measure $A$ and bets on the ranks such that the mean of $\ln S_2$ under $Q$ is the largest that any pair can reach and the mean of $\ln S_3$ is so as well, where $S_N$ is the capital after $N$ observations. Every ranking that is best at step $2$ falls short at step $3$ by at least $(1/8)\ln(27/4)$, about $0.239$. Ties in the ranking are allowed and are broken at random, as in the paper.
+
+*What it does not say.* It is one theory $Q$. For other theories one pair can be best at every step. For finitely many possible values and a fixed number of steps a best pair always exists, since only finitely many rankings matter. That follows from formula (8) and does not tell how to find it quickly. Infinitely many values, and records without an end, are not treated.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/vovk-2024-bayes-kelly-optimal-conformity/Main.lean), and the theorem to read is `no_pair_optimal_at_both_2_and_3`. The gap is in `greedy_conformity_strictly_suboptimal`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/vovk-2024-bayes-kelly-optimal-conformity/Main.lean`. Lean speaks of the order of the ranks on the four sets of values that can occur under $Q$, and of bets that are constant on each rank. That this covers every conformity measure and every bet is on paper.
+
+*Known before.* The way of betting, its best property for a fixed ranking and the question are the work of Vovk. He rests on a lemma from his book with Shafer (2019). To bet so that the mean logarithm grows fastest goes back to Kelly.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the working papers on the author's page, at Zenodo, and at the web by title, author and topic. We found no earlier solution. Not opened: the full text of the author's later works on testing with e-values. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/vovk-2024-bayes-kelly-optimal-conformity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 84: Investing by a joint belief that nobody wants to distort
+
+*Who asked.* Christopher P. Chambers, Federico Echenique and Takashi Hayashi, Manipulation of Belief Aggregation Rules, [arXiv 2405.01655](https://arxiv.org/abs/2405.01655), version 1 of 2 May 2024, Section 5, pages 18 and 19. On page 18:
+
+"A natural question is if we can have any nice strategy-proof rule other than dictatorship or a constant rule."
+
+And on page 19: "Thus, possibility/impossibility remains to be an open question."
+
+Several people invest a common sum. Each has a belief, that is, a chance for each state of the world. A rule turns the reported beliefs into one, and the sum is invested in the way that is best under that belief. A rule is strategy-proof if nobody, by their own true belief, ever gets a better investment by a false report. The authors do not say what a nice rule is.
+
+*The answer.* If all have logarithmic utility, there is a rule for any number of states and any number of people that is strategy-proof and has these properties: it treats all people alike, it follows a group that agrees, and every belief can come out of it. For every other utility function the question stays open.
+
+*What it means for prices and markets.* An investment committee, a family or a fund with several partners must often act on one view although its members hold several. If it takes the mean, a member who disagrees gains by overstating. Then the reports no longer tell what the members think, and the joint view is worth less. With logarithmic utility this can be avoided. The members answer a chain of questions: how likely is the first case; if it does not come, how likely is the second; and so on. For each question the smallest answer counts. Then nobody has a reason to shade an answer. There is a price: the members could sometimes find another investment that all of them like better.
+
+*An example with invented figures.* Two partners invest $800$ euros. There are three cases, and one euro in a case that comes true pays three. The first partner gives the cases the chances $1/2,1/4,1/4$, the second $1/4,1/2,1/4$. If the mean is taken, the first can report $3/4,0,1/4$, and the joint belief is then exactly their own. By our rule the first partner's answers are $1/2$ and $1/2$, the second's $1/4$ and $2/3$. The smallest are $1/4$ and $1/2$, which gives the joint belief $1/4,3/8,3/8$. So $200$ euros go on the first case and $300$ on each of the others. No false report makes this better for either of them. But both would like $240$, $360$ and $200$ euros better, by about as much as $3.6$ percent more money.
+
+*The exact theorem.* Let there be $n\ge 2$ people, at least two states, any prices $\pi_s\gt 0$ and any wealth $w\gt 0$. Under logarithmic utility the best investment for a belief $q$ gives $wq_s/\pi_s$ in state $s$. There is a rule $f$, from the reported beliefs to one belief, such that
+
+- for all beliefs with full support, every person $i$ and every other report, $\sum_s p_i(s)\ln(wf_s/\pi_s)$ is at least as high with the true report $p_i$ as with the other;
+- the same holds for beliefs with zeros, in terms of the product $\prod_s f_s^{p_i(s)}$ with $0^0=1$;
+- $f(p,\dots,p)=p$, the names of the people do not matter, and every belief is reached;
+- no person's belief always comes out, and the result is not always the same, already on beliefs with full support.
+
+*What it does not say.* It is about logarithmic utility only. For $u(x)=2\sqrt{x}$ the same rule fails in our calculations; whether another rule works there is not known. The rule is not efficient, as the example shows. It depends on the order in which the states are numbered, and it can jump where somebody holds a state to be certain. The second open question of the authors, a general condition for strategy-proofness, is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/chambers-echenique-hayashi-strategyproof-belief-aggregation/Main.lean), and the theorem to read is `ceh_log_positive_resolution`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/chambers-echenique-hayashi-strategyproof-belief-aggregation/Main.lean`. That $wq_s/\pi_s$ is the best investment under logarithmic utility is taken from the paper.
+
+*Known before.* The model and the question are the work of the authors. For two states they point to the median rule. Rules that are only neither a dictatorship nor constant are nothing new either: a vote between two fixed beliefs is one. The worry of the authors comes from a theorem of Zhou (1991): when all convex preferences are allowed, a strategy-proof rule can have no more than a one-dimensional range. Ours has the full range, which is possible because the preferences here are fewer. To choose place by place when preferences are separable is the idea of Border and Jordan (1983), and for one place it goes back to Moulin (1980). The authors note that this way is closed because the beliefs do not form a product. For logarithmic utility they do, if a belief is written as a chain of shares of what is left.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at its references, at Zenodo, and at the web by title, authors and topic, also for the same idea in the theory of exchange. We found no earlier solution. Several older journal papers were not read in full. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/chambers-echenique-hayashi-strategyproof-belief-aggregation/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 85: Public debt, inflation and prices that change at random times
+
+*Who asked.* Alessandro Piergallini, Fiscal Dominance and Global Determinacy, [arXiv 2610.32963](https://arxiv.org/abs/2610.32963), version 1 of 23 October 2026, Section 2, page 6, footnote 9:
+
+"Whether the global results extend to Calvo pricing, with price dispersion as an additional state variable, remains an open question."
+
+The paper studies an economy in which the central bank reacts to inflation only mildly and the state does not tie its surplus to its debt. In the paper firms may change prices at any time but bear a cost. If the surplus does not react to debt at all, there is exactly one equilibrium for every starting debt in an interval around its steady value, and it leads to the steady state with the target inflation. If the surplus reacts a little, there are many equilibria that lead to the target. In Calvo pricing each firm can change its price only at random times. Prices of equal goods then lie apart, and how far apart becomes one more quantity that the past hands down.
+
+*The answer.* In general the results do not extend. We give an economy within the assumptions of the paper, with Calvo pricing and no indexation, in which the only path that converges to the steady state is the steady state itself. So the converging equilibrium of the paper is absent for every starting debt other than one, and so are the many converging equilibria of the second case. Whether other equilibria exist that do not converge is not decided. This answers the footnote in part.
+
+*What it means for prices and markets.* There is a theory that public debt fixes the price level: if the state owes more than its future surpluses are worth, prices jump until the real debt fits, and inflation then comes back to the target. The example shows that this return hangs on how prices are set. If firms change prices rarely and the target for inflation is high, the prices of equal goods drift far apart, and this feeds back on demand and costs. The path back to the target can then vanish. A holder of public bonds who counts on a jump and a calm return is assuming something about price setting too, and not only about the budget.
+
+*An example with invented figures.* This is the economy of the proof. People discount the future at $10$ percent a year, and a firm can change its price once in ten years on average. The target for inflation is $9/190$, about $4.7$ percent, a little below the $5$ percent at which the spread of prices would grow without bound. The spread is large: the economy uses $100/19$, about $5.3$, times the labour that it would need if all prices were equal. The steady value of the real debt is ten times the yearly surplus. If the debt starts at $10.5$ times, the theory without random price changes, at a start close enough to the steady state, has one path that jumps and returns. Here no path returns.
+
+*The exact theorem.* Let $u(c)=\ln c$, let the disutility of labour be $z(h)=(200/29)(-h-\ln(1-h))$, the elasticity of demand $2$, the rate of discount and the rate of price changes $1/10$ each, and let the interest rule be $R(\pi)=(\phi/k)\ln(1+e^{k(\pi-\xi)})$ with $\phi=4/5$ and with $k$ and $\xi$ chosen so that $R(9/190)=1/10+9/190$ and $R'(9/190)=1/2$. The surplus is constant and does not depend on the debt. Take any path of output, price spread, the two sums that firms look at when they set prices, and debt, which satisfies the exact equations of the model from time $0$ on. If the first four converge to their steady values and the discounted debt goes to $0$, then all five have their steady values from the start. So there is no such path if the spread does not start at $100/19$ or the debt does not start at ten times the surplus.
+
+*What it does not say.* It does not say that the economy has no equilibrium, or more than one: paths that stay bounded and never converge are not excluded. The example has a rate of discount as high as the rate of price changes. In our numerical scans with usual values (discount of $2$ to $5$ percent, prices that last four years or less) the picture of the paper holds near the steady state at every target that we tried. Those scans are not proofs. Prices indexed to the target are perhaps the closer counterpart to the paper, and that case stays open.
+
+*Lean.* The file is [Source.lean](proofs/open-problems-solved/piergallini-2026-calvo-global-determinacy/Source.lean), and the theorems to read are `fiscal_dominance_converging_implies_steady_state` and `no_converging_equilibrium_off_steady_state`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/piergallini-2026-calvo-global-determinacy/Source.lean`. On paper only: that these equations are Calvo pricing, that the interest rule is strictly convex with the limits that the paper asks for, that it is enough to ask that output and inflation converge, and the case in which the surplus reacts a little to debt.
+
+*Known before.* The theory, its assumptions and the question are the work of Piergallini. That high target inflation changes the behaviour of models with Calvo pricing near the steady state is known (Ascari and Ropele, 2007 and 2009; Ascari and Sbordone, 2014). To count the roots of the linear part is a standard step once the economy is written down. For zero target inflation Benhabib, Schmitt-Grohé and Uribe (2001) showed that the two kinds of pricing agree near the steady state.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at its references, at work on target inflation with Calvo pricing, at Zenodo, and at the web by title, author and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/piergallini-2026-calvo-global-determinacy/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Problem 87: Fire sales that never come to rest
 
