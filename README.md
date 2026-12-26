@@ -39,7 +39,7 @@ The monograph follows the life of a wrong price in fourteen chapters. Each is no
 
 <!--n:contents-->
 
-| | Chapter | What it tells | How settled is the answer in research? | Text |
+| | Chapter | What it tells | Consensus in existing literature | Text |
 |---:|---|---|---|---|
 | 1 | [Introduction](https://sebthedoc.github.io/the-price-of-being-right/chapters/introduction.html) | The question, what a right price is, how information gets into it, the two ways of being wrong, why the question matters, and what we add. | Disputed | written |
 | 2 | [The right price](https://sebthedoc.github.io/the-price-of-being-right/chapters/right-price.html) | What "right" means, and how a fair price can look like a mistake. | Disputed | written |
@@ -56,7 +56,7 @@ The monograph follows the life of a wrong price in fourteen chapters. Each is no
 | 13 | [Different markets](https://sebthedoc.github.io/the-price-of-being-right/chapters/markets.html) | The same questions put to nine kinds of markets, one folder for each, and the famous cases. | Partly settled | written |
 | 14 | [Open questions](https://sebthedoc.github.io/the-price-of-being-right/chapters/open.html) | Open questions, tests that could prove us wrong, and ideas that failed. | Open | written |
 
-How settled the answer is says how far research as a whole has come with the question of the chapter, and not only this project.
+Consensus in existing literature says how far published research as a whole has come with the question of the chapter, not only this project.
 
 - *Mostly settled:* researchers broadly agree on the main point.
 - *Partly settled:* a part of the answer is known, and something important is missing.
