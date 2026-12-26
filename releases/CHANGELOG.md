@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.33, 26 December 2026
+## v53.33, 26 December 2026, 06:25:15 UTC
 
 Edition v53.33 settles five more questions that other researchers left open in print: how much rarer contact may become before a group can fail to agree for ever, whether banks that may hand over debt claims always come to rest, whether burning money can help trade, whether a well-known model of arbitrage capital has a second solution, and how good it is to save the bank with the highest threat index first. Lean has checked the statement of each answer.
 
