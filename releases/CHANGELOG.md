@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.22, 26 December 2026
+## v53.22, 26 December 2026, 04:08:11 UTC
 
 Edition v53.22 settles seven more questions that other researchers left open in print: on informed investors who hide their orders, on which questions need the most tests, on forecasters in doubt, on two games with a better informed player, on spreading heavy losses, and on matching orders by yes or no questions. Lean has checked the statement of each answer.
 
