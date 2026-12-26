@@ -1,1 +1,1 @@
-Edition v53.33: Five more open problems solved, checked by Lean: when a group that listens never agrees, banks that hand over debt claims, burning money in trade, a model of arbitrage capital with one solution and no other, and which bank to save first
+Edition v53.34: Six more open problems solved, checked by Lean: traders who hold for one period only, prices at two dates, a group that agrees and then changes its mind, a limit to an auction's guarantee, firms that pay debts early, and insurers who insure one another

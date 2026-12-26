@@ -2,6 +2,25 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.34, 26 December 2026
+
+Edition v53.34 settles six more questions that other researchers left open in print, first of all the uniqueness conjecture of Vives from 1995 on traders who hold for one period only. Lean has checked the statement of each answer.
+
+- *Traders who hold for one period only* (Vives, Review of Financial Studies, 1995, pages 139 and 140). Vives conjectured from simulations that his market with short-term traders has just one linear equilibrium for any number of trading periods. It does not always: a market with four periods, and all private information at the start, has three. As in the article, only equilibria in which every price moves are meant. The case of three periods is not settled. None of the results of Vives rests on uniqueness, as he says himself.
+- *Redundant information and prices at two dates* (Banerjee, Breon-Drish, Kaniel and Kremer, Journal of Economic Theory, 2023, page 23). The authors could not prove that the equation for their linear equilibrium has only one solution, and found only one in their computations. It can have more. If at least one ninth of the investors at the second date are informed, there is exactly one linear equilibrium, whatever the other parameters are. For every smaller share there are markets with at least three.
+- *When all choose the same* (Gale and Kariv, Games and Economic Behavior, 2003, quoted from page 20 of the preprint). The second of two conjectures in the paper says that people in a network who all choose the same action will do so for ever. In the general model of the paper this is not so: in an example with two people both choose the same action at the first date, and both leave it at the second and never come back. The special cases of the authors stand, and their first conjecture is not touched.
+- *How well an auction can do when the seller does not know what the bidders know* (Du, Econometrica, 2018, page 1582). The author asked whether a rule for sharing out the good could make one number, on which his revenue guarantee rests, grow faster than the logarithm of the number of bidders. For differentiable rules it cannot, so his own rule is best possible up to a constant factor. This is a limit to one sufficient condition in the paper and not to what other auctions can guarantee.
+- *Paying debts early* (Zhou, Wang, Varsos, Bishop, Savani, Calinescu and Wooldridge, Journal of Artificial Intelligence Research, 2024, page 903). When a firm in default pays nothing and firms maximize their total assets, a stable choice of early payments need not exist: there is a network of seven firms without one. With two theorems of the authors, existence is now settled for every size of the default costs. Only choices without chance are meant.
+- *Insurers who insure one another* (Klages-Mundt and Minca, Management Science, 2020, page 4251). The authors conjectured that what each insurer owes is uniquely determined if losses die out in every regime that can occur. This is true for any number of firms and contracts, with or without caps. There is also one metric in which the whole system contracts, so the liabilities can be computed by iteration at a geometric rate.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.33, 26 December 2026, 06:25:15 UTC
 
 Edition v53.33 settles five more questions that other researchers left open in print: how much rarer contact may become before a group can fail to agree for ever, whether banks that may hand over debt claims always come to rest, whether burning money can help trade, whether a well-known model of arbitrage capital has a second solution, and how good it is to save the bank with the highest threat index first. Lean has checked the statement of each answer.

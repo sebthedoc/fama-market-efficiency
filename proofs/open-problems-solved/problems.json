@@ -2066,5 +2066,93 @@
   ],
   "edition": "v53.33",
   "part": false
+ },
+ {
+  "name": "banerjee-et-al-2023-redundant-information-uniqueness",
+  "title": "With few informed investors the same market can have three price rules",
+  "question": "Is the linear equilibrium unique when investors trade at two dates and some of them are informed?",
+  "source": "Banerjee, Breon-Drish, Kaniel and Kremer",
+  "place": "Journal of Economic Theory 214 (2023), 105743, page 23, proof of Lemma 1",
+  "answer": "It is not always unique. If at least one ninth of the investors at the second date are informed, there is exactly one linear equilibrium whatever the other parameters are. For every smaller share there are markets with at least three.",
+  "theorems": [
+   "RedundantInfo.Market.equilibrium_iff",
+   "RedundantInfo.three_equilibria",
+   "RedundantInfo.unique_iff"
+  ],
+  "edition": "v53.34",
+  "part": false
+ },
+ {
+  "name": "gale-kariv-2003-unanimity-absorbing",
+  "title": "All can agree today and all change their minds tomorrow",
+  "question": "If everybody in a network chooses the same, is the matter settled?",
+  "source": "Gale and Kariv",
+  "place": "Games and Economic Behavior 45(2), 2003, 329 to 346; quoted from the preprint of 15 March 2003, page 20",
+  "answer": "No. In their general model all can choose the same action at one date and all leave it at the next. This is the second of two conjectures in the paper; the first is not touched.",
+  "theorems": [
+   "GaleKariv2003.gk2003_unanimity_not_absorbing"
+  ],
+  "edition": "v53.34",
+  "part": false
+ },
+ {
+  "name": "du-2018-allocation-rate",
+  "title": "No rule for sharing out the good beats the logarithm",
+  "question": "Can an auction with N bidders respond to their demands faster than log N?",
+  "source": "Du",
+  "place": "Econometrica 86(5), 2018, page 1582, Section 6",
+  "answer": "No. For every differentiable allocation rule with N bidders 1/A_N is at most 2e(log N + 1), whatever the slopes at the boundary are. The auction in the paper reaches at least log N, so it is best possible up to a constant factor.",
+  "theorems": [
+   "DU.du_open_question",
+   "DU.du_differentiable"
+  ],
+  "edition": "v53.34",
+  "part": false,
+  "main": "Differentiable.lean"
+ },
+ {
+  "name": "vives-1995-short-horizon-uniqueness",
+  "title": "One market with short-term traders, three equilibria",
+  "question": "When informed traders hold for one period only, is there always just one linear equilibrium?",
+  "source": "Vives",
+  "place": "Review of Financial Studies 8(1), 1995, pages 139 to 140, Remark 3.2",
+  "answer": "No, not for every number of periods above two. With four trading periods there is a market with three linear equilibria. This is a counterexample to the conjecture. The case of three periods is not settled.",
+  "theorems": [
+   "V95.cara_demand",
+   "V95.system_not_unique",
+   "V95.not_unique",
+   "V95.market_exists"
+  ],
+  "edition": "v53.34",
+  "part": false
+ },
+ {
+  "name": "zhou-etal-prepayment-alpha-zero",
+  "title": "Paying early to save a debtor need not lead to a stable choice",
+  "question": "If firms may pay debts early and a firm in default pays nothing, is there always a stable choice?",
+  "source": "Zhou, Wang, Varsos, Bishop, Savani, Calinescu and Wooldridge",
+  "place": "Journal of Artificial Intelligence Research 81, 2024, page 903",
+  "answer": "No, a pure Nash equilibrium need not exist when a firm in default pays nothing. There is a network of seven firms without one. With two theorems of the authors, existence is now settled for every size of the default costs.",
+  "theorems": [
+   "Prepayment.no_equilibrium"
+  ],
+  "edition": "v53.34",
+  "part": false
+ },
+ {
+  "name": "klages-mundt-minca-unique-fixed-point",
+  "title": "Claims in a reinsurance network are uniquely determined",
+  "question": "When insurers insure one another, is there just one consistent set of claims?",
+  "source": "Klages-Mundt and Minca",
+  "place": "Management Science 66(9), 2020, page 4251",
+  "answer": "Yes. The conjecture is true for any number of firms and contracts, with or without caps. There is also a single metric in which the whole system contracts, so the liabilities can be computed by iteration at a geometric rate.",
+  "theorems": [
+   "Reinsurance.Network.unique_fixed_point",
+   "Reinsurance.Network.global_contraction",
+   "Reinsurance.Network.unique_fixed_point_strong"
+  ],
+  "edition": "v53.34",
+  "part": false,
+  "main": "Strong.lean"
  }
 ]
