@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.25, 26 December 2026
+## v53.25, 26 December 2026, 04:49:14 UTC
 
 Edition v53.25 settles four more questions that other researchers left open in print, and a part of two others: on when large traders keep trading, on fat tails, on the loss from coarse prices, on the choice between experts, and on payment for honest answers. What Lean checks is said for each.
 

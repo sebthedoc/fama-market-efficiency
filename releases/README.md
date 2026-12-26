@@ -4,7 +4,7 @@ One note for each edition from `v41.0` on. The whole history is in [`CHANGELOG.m
 
 | Edition | Note | DOI of the edition |
 |---|---|---|
-| `v53.25` | [note](RELEASE_NOTES_v53.25.md) | comes with the release |
+| `v53.25` | [note](RELEASE_NOTES_v53.25.md) | [`10.5281/zenodo.25647345`](https://doi.org/10.5281/zenodo.25647345) |
 | `v53.24` | [note](RELEASE_NOTES_v53.24.md) | [`10.5281/zenodo.25647144`](https://doi.org/10.5281/zenodo.25647144) |
 | `v53.23` | [note](RELEASE_NOTES_v53.23.md) | [`10.5281/zenodo.25646800`](https://doi.org/10.5281/zenodo.25646800) |
 | `v53.22` | [note](RELEASE_NOTES_v53.22.md) | [`10.5281/zenodo.25646654`](https://doi.org/10.5281/zenodo.25646654) |
