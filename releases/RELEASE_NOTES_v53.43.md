@@ -1,6 +1,6 @@
 # Edition v53.43: Ten more open problems solved and one in part, checked by Lean, plus per-problem subpages and the neutral Disagreements page
 
-Published 26 December 2026 (building on Edition v53.41 and incorporating the verified Edition v53.42 entries 184 to 186).
+Published 26 December 2026, 12:39:43 UTC (building on Edition v53.41 and incorporating the verified Edition v53.42 entries 184 to 186).
 
 ## New open problems solved in v53.43 (checked by Lean)
 

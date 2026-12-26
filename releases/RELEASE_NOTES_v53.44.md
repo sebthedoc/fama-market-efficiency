@@ -1,6 +1,6 @@
 # Edition v53.44: Dindo and Massari (2020) solved, monograph chapter links, and solved-problems table layout
 
-Published 26 December 2026 (building on Edition v53.43, commit `935a81d`).
+Published 26 December 2026, 13:01:26 UTC (building on Edition v53.43, commit `935a81d`).
 
 ## New open problem solved in v53.44 (checked by Lean)
 
