@@ -1,6 +1,6 @@
 # Kondor and Vayanos with long-lived hedgers: a solution exists, and $A$ need not fall with wealth
 
-Question of Kondor and Vayanos, Liquidity Risk and the Dynamics of Arbitrage Capital, Journal of Finance 74 (2019), 1139 to 1173, page 16 of the authors' version of 27 February 2019, for the system (26)–(27) of the paper. Part I shows that a solution exists for all parameters, with the limits and the monotonicity that carry over. Part II shows that at one set of parameters no solution has $A$ decreasing. The files in `KV` prove both parts in Lean, partly by other routes.
+Question of Kondor and Vayanos, Liquidity Risk and the Dynamics of Arbitrage Capital, Journal of Finance 74 (2019), 1139 to 1173, page 16 of the authors' version of 27 February 2019, for the system (26)–(27) of the paper. Part I shows that a solution exists for all parameters, with the limits and the monotonicity that carry over. Section 5 shows that $A$ falls with wealth whenever $\gamma\le\rho/r$. Part II shows that at one set of parameters no solution has $A$ decreasing. Part III shows that this is so for every $\gamma\gt\rho/r$ once the hedging demand is large enough. The files in `KV` prove all parts in Lean, partly by other routes.
 
 The system is
 $$1=\frac{q^{-1/\gamma}-r}{\rho-r}Aw-\frac{z(A'+A^2)}{(\alpha+A-F')^2}, \tag{26}$$
@@ -18,7 +18,7 @@ $$Q_\infty \equiv r + \frac{\rho - r}{\gamma}, \qquad Q_0 \equiv r + \frac{\rho 
 Note that $Q_0 \gt  0$ for $\gamma \gt  K$, $Q_0 = 0$ for $\gamma = K$, and $Q_0 \lt  0$ for $\gamma \lt  K$.
 
 **Theorem.** *For every admissible parameter tuple $(r, \rho, \alpha, \gamma, \bar{\rho}, \bar{D}, u, \Sigma)$ with $\rho \gt  r$ and $z \gt  0$, there exists a solution $(q, F) \in C^\infty((0, \infty))^2$ with $q(w) \gt  0$ and $\alpha + A(w) - F'(w) \gt  0$ (where $A(w) \equiv \frac{\gamma}{w} - \frac{q'(w)}{q(w)}$) to the printed system (26)–(27) on $(0, \infty)$ satisfying:*
-1. *If $\gamma \le 1$, then $A(w)$ is strictly decreasing on $(0, \infty)$. (For $\gamma \gt  1$ this fails at some parameters, see Part II.)*
+1. *If $\gamma \le \rho/r$, then $A(w)$ is strictly decreasing on $(0, \infty)$. (For every $\gamma \gt  \rho/r$ this fails when $u^\top \Sigma u$ is large, see Part III.)*
 2. *$\lim_{w\to\infty} A(w) w = \gamma$ and $\lim_{w\to\infty} q(w) = Q_\infty^{-\gamma}$.*
 3. *If $\gamma \lt  1$, then $\frac{1}{w} \gt  A(w) \gt  \frac{\gamma}{w}$ and $q(w)$ is strictly decreasing on $(0, \infty)$.*
 4. *If $\gamma \gt  1$, then $\frac{1}{w} \lt  A(w) \lt  \frac{\gamma}{w}$ and $q(w)$ is strictly increasing on $(0, \infty)$.*
@@ -30,7 +30,7 @@ Note that $Q_0 \gt  0$ for $\gamma \gt  K$, $Q_0 = 0$ for $\gamma = K$, and $Q_0
 10. *$\lim_{w\to 0^+} w^2 F''(w) = 0$ and $\lim_{w\to\infty} w^2 F''(w) = 0$ for all $\gamma \gt  0$ (Section 6.3).*
 11. *$F'(w) \gt  0$ on $(0, \infty)$ for all $\gamma \gt  0$ (Section 6.4).*
 
-*What is not claimed.* We prove uniqueness only within the class of pairs $(X, w)$ with the endpoint limits stated in Sections 2.4 and 3.4, and not among all solutions of (26)–(27).
+*Uniqueness.* In this text we prove uniqueness only within the class of pairs $(X, w)$ with the endpoint limits stated in Sections 2.4 and 3.4. That (26)–(27) have no other solution with the boundary conditions of the paper is problem 128 on the page of solved problems and is proved there. So every property above holds for every solution.
 
 ---
 
@@ -260,9 +260,9 @@ At any critical point $T'(y_0) = 0$, $b(y_0) T''(y_0) = \kappa(y_0) T(y_0) - 1$.
 
 ---
 
-## 5. $A(w)$ is strictly decreasing on $(0, \infty)$ for $\gamma \le 1$, and not always for $\gamma \gt  1$
+## 5. $A(w)$ is strictly decreasing on $(0, \infty)$ for $\gamma \le \rho/r$
 
-No other section uses that $A$ is decreasing.
+No other section uses that $A$ is decreasing. Since $\rho \gt  r$, the case $\gamma \le 1$ is contained in $\gamma \le \rho/r$. It is treated apart because the inequality between $w$ and $-w'$ turns round at $\gamma = 1$.
 
 Since $A(w) = -1/w'(y)$ and $y'(w) = 1/w'(y) \lt  0$, we have $A'(w) = w''(y)/(w'(y))^3$, so
 $$A'(w) \lt  0 \iff w''(y) \gt  0.$$
@@ -272,9 +272,21 @@ Equivalently, differentiating $w' = -w/R$ gives $w'' = \frac{w}{R^2}(1 + R')$, s
 
 Here $w(y) = e^{-y}/\rho$, so $w''(y) = e^{-y}/\rho \gt  0$ and $A'(w) = -1/w^2 \lt  0$.
 
-### 5.2 Case $\gamma \gt  1$
+### 5.2 Case $1 \lt  \gamma \le \rho/r$
 
-Here $A$ need not be decreasing. Part II shows this for one set of parameters. We note two equations for later use. Dividing (W) by $w$ and using $w'/w = -1/R$, $w''/w = R'/R^2 + 1/R^2$ and $Q = e^{-y/\gamma}/w$ gives
+Write $d = \rho - r$, $E = e^{-y/\gamma}$ and $g = -w' \gt  0$. By Section 4.1, $R \gt  1$, that is $g \lt  w$. By Section 2.3, $b \gt  0$ and $b' \gt  0$. Equation (W), and (W) differentiated once, read in terms of $g$
+$$E = r w + (d + b) g + b g', \qquad b g'' + (b + b' + d) g' + (b' - r) g + \frac{E}{\gamma} = 0. \tag{g}$$
+We show $g' \lt  0$ everywhere, which is $w'' \gt  0$ and so $A' \lt  0$.
+
+Suppose $g'(y_0) \ge 0$ for some $y_0$. By Section 3.3, $g = w/R \to \infty$ as $y \to -\infty$. So $g$ has a minimum on $(-\infty, y_0]$, at a point $y_1$. Then $g'(y_1) = 0$: if $y_1 \lt  y_0$ the minimum is in the interior, and if $y_1 = y_0$ then $g'(y_0) \le 0$ as well. Also $g''(y_1) \ge 0$, because $g \ge g(y_1)$ to the left of $y_1$.
+
+At $y_1$ the second equation of (g) gives $(r - b') g \ge E/\gamma$, and since $b' \gt  0$,
+$$g(y_1) \gt  \frac{E(y_1)}{\gamma r}.$$
+The first equation of (g) with $g' = 0$ and $w \gt  g$ gives $E \gt  (r + d + b) g = (\rho + b) g$, so
+$$g(y_1) \lt  \frac{E(y_1)}{\rho + b(y_1)}.$$
+Together $\rho + b(y_1) \lt  \gamma r$. But $b \gt  0$ and $\gamma r \le \rho$, a contradiction.
+
+*Two equations for later use (every $\gamma$).* Dividing (W) by $w$ and using $w'/w = -1/R$, $w''/w = R'/R^2 + 1/R^2$ and $Q = e^{-y/\gamma}/w$ gives
 $$R' = (R - 1) - \frac{2 R^2}{\eta^2}\left(Q - r - \frac{\rho - r}{R}\right), \qquad Q' = Q\left(\frac{1}{R} - \frac{1}{\gamma}\right) = \frac{Q(\gamma - R)}{\gamma R}. \tag{RQ}$$
 
 ### 5.3 Case $\gamma \lt  1$
@@ -445,9 +457,121 @@ Let $y_2$ be the point with $x(y_2)=3/4$, so $y_2-y_1=\gamma\log2\le69.32$. Writ
 ### II.8. $w$ is small at $y_2$: the contradiction
 For $y\ge y_2$, Section II.4 and 6.1 give $K\lambda^2\ge M:=K(1-\tfrac34c)^2\gt 5800$. By (W), $u'+u\le E/M$ on $[y_2,\infty)$. So $u-w+\gamma E/M$ has derivative $u'+u-E/M\le0$ there. As $w,E\to0$ and $u\gt 0$, its limit at $+\infty$ is not negative, so it is $\ge0$ at $y_2$:
 $$w_2\le u_2+\gamma E(y_2)/M\le u_1+\frac{\gamma}{2M}E_1\le(0.0123+0.0087)E_1=0.021 E_1 .$$
-This contradicts $w_2\ge0.12 E_1$. $\qquad\blacksquare$
+This contradicts $w_2\ge0.12 E_1$. $\qquad\square$
 
-### Remarks
+### Remarks on Part II
 - "Nonincreasing" is used only through "$u$ is nonincreasing" (Sections II.4, II.7 and II.8).
 - By the scalings of the system the same holds for all $(r,\rho,\alpha)$ with $\rho=2r$, $\gamma=100$ and the same $z=10^5$. These numbers are chosen for a short proof. By computation, not proof, the failure begins near $\alpha^2S/(2\gamma r)=3.32$ for large $\gamma$, against $1000$ here.
 - What $A$ does instead: it rises with $w$ on an interval, where $E$ is close to $K$ (computation).
+
+---
+
+# Part III. For every $\gamma\gt\rho/r$ and a large hedging demand $A$ is not decreasing
+
+**Theorem L.** Let $r$, $\rho$, $\alpha$, $\gamma$, $\bar\rho$ and $m=u^\top\bar D$ be fixed, with $\gamma\gt\rho/r$. There is $S_0$ such that for every $S=u^\top\Sigma u\ge S_0$ the solution of (26), (27) has an $A$ that rises on some interval of wealth.
+
+With Section 5 this gives the exact line: *$A$ is decreasing for every $S\gt0$ if and only if $\gamma\le\rho/r$.* For one given $S$ and $\gamma\gt\rho/r$ nothing is said, nor is there a claim on the size of $S_0$.
+
+*The idea.* When $S$ is large, the coefficient $b$ in (W) jumps within a short interval from almost $0$ to very large values (Lemma J). To the left of the jump $w$ follows almost a first-order equation, to the right it is almost a multiple of $e^{-y}$. A convex $w$ cannot do both if $\gamma\gt\rho/r$ (Lemma W). But $A$ is decreasing only if $w$ is convex.
+
+*Notation of this part.* $d=\rho-r$, $E=e^{-ky}$ with $k=1/\gamma$, and $g=-w'\gt0$. (In Part I the letter $k$ was $r/(\rho-r)$.) Since $\gamma\gt\rho/r\gt1$, we have $k\lt1$ and $k\rho\lt r$. Put $h=\sqrt{S/2}$, $L=\alpha h$ and
+
+$$\beta=\frac{h}{P}=\sqrt{b}.$$
+
+By Section 2.3, $\beta\gt0$, $\beta'\gt0$, $\beta\to0$ at $-\infty$ and $\beta\to\alpha h=L$ at $+\infty$.
+
+### III.1. The jump of $b$
+
+Divide (X) by $h$. Since $\frac{s^2}{2}=h^2$, $X'=-h/\beta$ and $X''=h\beta'/\beta^2$, this gives
+
+$$H:=\beta'+\beta-\frac{d}{\beta}=\frac{rX-C}{h},\qquad H'=f-\frac{r}{\beta},\qquad f:=\frac{r}{L}+\frac{k}{h}E.\tag{J}$$
+
+The function $f$ is positive and decreasing.
+
+**Lemma J.** Let $e,m\gt0$ and $0\lt\eta\le1$. There is $L_0$, which depends on $k,r,d,e,m,\eta$ only, such that $L\ge L_0$ and $\beta(y_0)=e$ imply $\beta(y_0+\eta)\ge m$.
+
+*Proof, first step: for every number $\Phi\gt0$, $f(y_0)\ge\Phi$ if $L$ is large enough.* Suppose $f(y_0)\lt\Phi$. By the mean value theorem there is $c$ in $(y_0-1,y_0)$ with $\beta'(c)=\beta(y_0)-\beta(y_0-1)\lt e$. As $E(c)\le e^{k}E(y_0)$ and $e^k\lt3$ (here $e$ under the power is Euler's number), $f(c)\le3\Phi$.
+
+Let $N=\beta'+\beta\gt0$. By (J), $N=H+d/\beta$, so
+
+$$N'=f-\frac{r}{\beta}-\frac{d\beta'}{\beta^2}\le f.$$
+
+Also $N(c)\le2e$, and $\int_c^\infty\frac{k}{h}E=\frac{E(c)}{h}\le\frac{3\Phi}{k}$. So for $y\ge c$
+
+$$N(y)\le C_1+\frac{r}{L}(y-c),\qquad C_1=2e+\frac{3\Phi}{k}.$$
+
+Let $y_2=c+\frac{C_1L}{2r}$ and $T=\frac{8C_1^2}{r}$, and let
+
+$$L\ge16C_1\qquad\text{and}\qquad L\ge\frac{24\Phi r}{k^2C_1^2}.$$
+
+On $[y_2,y_2+T]$ three things hold.
+
+- $\beta\le N\le C_1+\frac{C_1}{2}+\frac{8C_1^2}{L}\le2C_1$.
+- $f\le\frac{2r}{L}$. For $\frac{k}{h}E(y)\le3\Phi\exp(-k(y-c))\le3\Phi\exp\left(-\frac{kC_1L}{2r}\right)$, and $\exp(-t)\le\frac{2}{t^2}$ makes this at most $\frac{24\Phi r^2}{k^2C_1^2L^2}\le\frac{r}{L}$.
+- So $N'\le f-\frac{r}{\beta}\le\frac{2r}{L}-\frac{r}{2C_1}\le-\frac{r}{4C_1}$.
+
+Hence $N(y_2+T)\le2C_1-\frac{r}{4C_1}T=0$, against $N\gt0$.
+
+*Second step: the jump.* Let
+
+$$J=m+\frac{2m}{\eta},\qquad\Phi=3\left(\frac{r}{e}+\frac{2}{\eta}\left(\frac{d}{e}+J\right)\right),$$
+
+and let $L$ be so large that $f(y_0)\ge\Phi$. On $[y_0,y_0+\eta]$ we have $f\ge\frac{\Phi}{3}$, because $\eta\le1$, and $\beta\ge e$. So $H'\ge\frac{\Phi}{3}-\frac{r}{e}=\frac{2}{\eta}\left(\frac{d}{e}+J\right)$. At $y_0$, $H\ge-\frac{d}{e}$. So on the second half of the interval $\beta'+\beta\ge H\ge J$. If $\beta(y_0+\eta)\lt m$, then $\beta\lt m$ on the interval, so $\beta'\ge J-m=\frac{2m}{\eta}$ on its second half, which has the length $\frac{\eta}{2}$. Then $\beta(y_0+\eta)\ge m$, a contradiction. $\square$
+
+### III.2. A convex $w$ does not pass the jump
+
+**Lemma W.** Let $k\lt1$ and $k\rho\lt r$. There are $\varepsilon,\eta,M\gt0$ with $\eta\le1$, which depend on $k,r,d$ only, such that no $y_0$ and no functions $b$, $w$, $g$ satisfy all of the following: $b\gt0$; $b\le\varepsilon$ for $y\le y_0$; $b\ge M$ for $y\ge y_0+\eta$; $w'=-g$; $g'\le0$; $0\lt g\lt w\le\frac{E}{Q_\infty}$; and
+
+$$b(g'+g)=E-rw-dg.\tag{W'}$$
+
+*Proof.* The conditions do not change if $w$, $g$ and $E$ are divided by $E(y_0)$. So we may write $E=e^{-k(y-y_0)}$, with $E(y_0)=1$. Let $w_0,g_0$ be the values at $y_0$. Then $g_0\lt w_0\le\frac{1}{Q_\infty}$.
+
+*Right of the jump.* For $y\ge y_0+\eta$,
+
+$$\left(w-g-\frac{E}{kM}\right)'=\frac{E}{M}-(g+g')=\frac{E}{M}-\frac{E-rw-dg}{b}\ge0,$$
+
+because $E-rw-dg\le E$ and $b\ge M$. The function in brackets tends to $0$ at $+\infty$. So it is at most $0$, and at $y_0+\eta$ we get $w\le g+\frac{1}{kM}$. As $g$ is nonincreasing, $w_0\le w(y_0+\eta)+\eta g_0$, and so
+
+$$w_0\le(1+\eta)g_0+\frac{1}{kM}.\tag{a}$$
+
+*At $y_0$.* By (W') with $g'\le0$ and $b\le\varepsilon$, $1\le rw_0+(d+\varepsilon)g_0$. With (a) and $g_0\le\frac{1}{Q_\infty}$,
+
+$$\rho g_0\ge1-\tau,\qquad\tau=\frac{\varepsilon+r\eta}{Q_\infty}+\frac{r}{kM}.\tag{b}$$
+
+*Left of the jump.* Let $0\lt\ell\le\frac12$. By the mean value theorem there is $\lambda$ in $(\ell,2\ell)$ with
+
+$$-g'(y_0-\lambda)=\frac{g(y_0-2\ell)-g(y_0-\ell)}{\ell}\le\frac{E(y_0-2\ell)}{Q_\infty\ell}\le\frac{3}{Q_\infty\ell},$$
+
+because $2k\ell\le1$. At the point $y_0-\lambda$ we have $g\ge g_0$ and, since $w$ is convex with the slope $-g_0$ at $y_0$, $w\ge w_0+\lambda g_0\ge(1+\lambda)g_0$. So (W') gives
+
+$$dg_0\le dg=E-rw-bg-bg'\le e^{k\lambda}-r(1+\lambda)g_0+\frac{3\varepsilon}{Q_\infty\ell},$$
+
+that is
+
+$$(\rho+r\lambda)g_0\le e^{k\lambda}+\frac{3\varepsilon}{Q_\infty\ell}.\tag{c}$$
+
+*Together.* Use (b) in (c), and $e^{t}\le1+t+t^2$ for $0\le t\le1$:
+
+$$\left(1+\frac{r}{\rho}\lambda\right)(1-\tau)\le1+k\lambda+k^2\lambda^2+\frac{3\varepsilon}{Q_\infty\ell}.$$
+
+Let $\theta=\frac{r}{\rho}-k$. This is positive because $k\rho\lt r$: *here the line $\gamma=\rho/r$ enters.* Since $\frac{r}{\rho}\lambda\le1$, we get
+
+$$\theta\lambda\le k^2\lambda^2+2\tau+\frac{3\varepsilon}{Q_\infty\ell}.$$
+
+Take $\ell=\frac{\theta}{4}$. This is below $\frac14$, and $\lambda\lt2\ell=\frac{\theta}{2}$ gives $k^2\lambda^2\le\frac{\theta\lambda}{2}$. With $\lambda\gt\ell$,
+
+$$\frac{\theta^2}{8}\lt2\tau+\frac{12\varepsilon}{Q_\infty\theta}=\frac{2\varepsilon}{Q_\infty}+\frac{2r\eta}{Q_\infty}+\frac{2r}{kM}+\frac{12\varepsilon}{Q_\infty\theta}.$$
+
+Now choose
+
+$$\varepsilon=\frac{Q_\infty\theta^3}{384},\qquad\eta=\min\left\lbrace1,\frac{Q_\infty\theta^2}{64r}\right\rbrace,\qquad M=\frac{64r}{k\theta^2}.$$
+
+Each of the four terms on the right is then at most $\frac{\theta^2}{32}$, so the right side is at most $\frac{\theta^2}{8}$, a contradiction. $\square$
+
+### III.3. Proof of Theorem L
+
+Take $\varepsilon,\eta,M$ from Lemma W, then $e=\sqrt\varepsilon$ and $m=\sqrt M$, and $L_0$ from Lemma J. Let $S$ be so large that $L=\alpha\sqrt{S/2}\ge\max\lbrace L_0,e+1\rbrace$.
+
+Take the solution of Part I. Since $\beta$ rises from $0$ to $L\gt e$, there is $y_0$ with $\beta(y_0)=e$. As $b=\beta^2$ is increasing, $b\le\varepsilon$ for $y\le y_0$, and by Lemma J $b\ge M$ for $y\ge y_0+\eta$. Equation (W) is (W'). By Section 4, $R\gt1$ gives $g\lt w$, and $T=w/E\lt T(-\infty)=\frac{1}{Q_\infty}$ gives $w\lt\frac{E}{Q_\infty}$. So all conditions of Lemma W hold except perhaps $g'\le0$. By the lemma $g'\gt0$ somewhere, that is $w''\lt0$, and there $A'(w)\gt0$ by the formula at the start of Section 5. By continuity $A$ rises on an interval.
+
+The solution is the only one (problem 128), so this holds for every solution. $\blacksquare$

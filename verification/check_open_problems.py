@@ -12,7 +12,8 @@ Classical.choice and Quot.sound. Whether the formal statement says what the auth
 compare the two, and the page of each problem sets them side by side.
 
 Most answers are one file, Main.lean. A longer one is a project of several files: problems.json then names the file with the answer in "main", such as
-"TSU/Main.lean", and all files of the folder are compiled, each after those that it imports."""
+"TSU/Main.lean", and all files of the folder are compiled, each after those that it imports. Two answers may share their files: the
+second then names the folder of the first in "lean_in", and its theorems are asked when the files of that folder are compiled."""
 import concurrent.futures
 import json
 import os
@@ -60,8 +61,8 @@ def strip_comments(src):
 
 def quick(p):
     d, bad = HOME / p['name'], []
-    for f in ('README.md', p.get('main', 'Main.lean')):
-        if not (d / f).is_file():
+    for g, f in ((d, 'README.md'), (HOME / p.get('lean_in', p['name']), p.get('main', 'Main.lean'))):
+        if not (g / f).is_file():
             bad.append('%s: %s is missing' % (p['name'], f))
     if bad:
         return bad
@@ -187,6 +188,8 @@ def main():
     bad += ['%s is not in problems.json' % d.name for d in sorted(HOME.iterdir()) if d.is_dir() and d.name not in names]
     for p in problems:
         bad += quick(p)
+        if 'lean_in' in p and not [q for q in problems if q['name'] == p['lean_in'] and 'lean_in' not in q]:
+            bad.append('%s: its Lean files stand in %s, which is not in problems.json' % (p['name'], p['lean_in']))
     print('Open problems: %d; faults: %d' % (len(problems), len(bad)))
     if '--lean' in sys.argv and not bad:
         i = sys.argv.index('--lean') + 1
@@ -196,7 +199,11 @@ def main():
         if not (project / '.lake/packages/mathlib').exists():
             sys.exit('Mathlib is not there yet: run "lake exe cache get" in proofs/lean/')
         for p in problems:
-            bad += lean(p, project)
+            if 'lean_in' in p:
+                print('  %s: its theorems are asked with the files of %s' % (p['name'], p['lean_in']))
+                continue
+            guests = [x for q in problems if q.get('lean_in') == p['name'] for x in q['theorems'] if x not in p['theorems']]
+            bad += lean(dict(p, theorems=p['theorems'] + list(dict.fromkeys(guests))), project)
         print('Lean: %s' % ('faults found' if bad else 'all right'))
     for b in bad:
         print('  ' + b)

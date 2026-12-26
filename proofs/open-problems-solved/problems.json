@@ -1921,14 +1921,29 @@
   "question": "Do richer arbitrageurs always become less careful if those who hedge with them live long?",
   "source": "Kondor and Vayanos",
   "place": "Journal of Finance 74 (2019), 1139 to 1173, page 16 of the authors' version of 27 February 2019",
-  "answer": "A solution exists for all parameters, with all the limits the paper lists. The marginal value of the arbitrageurs' wealth moves with wealth as it does with short-lived hedgers. One property does not always carry over: their dynamic risk aversion falls with wealth if gamma is at most 1, but at some larger gamma it does not.",
+  "answer": "A solution exists for all parameters, with all the limits the paper lists. The marginal value of the arbitrageurs' wealth moves with wealth as it does with short-lived hedgers. One property does not always carry over. Their dynamic risk aversion falls with wealth for every hedging demand if and only if their own risk aversion gamma is at most rho/r, their discount rate over the interest rate. For larger gamma it rises over a range of wealth once the hedging demand is large enough.",
   "theorems": [
    "KV.fullStatement",
    "KV.mainStatement",
    "KV.notMonotoneStatement",
    "KV.exists_and_not_monotone",
    "KV.fig1_solution",
-   "KV.exists_with_F'_pos"
+   "KV.exists_with_F'_pos",
+   "KV.jump",
+   "KV.no_convex",
+   "KV.Short.exists_SS",
+   "KV.shortUniqueStatement",
+   "KV.shortEx_solution",
+   "KV.full_of_ratio",
+   "KV.fig1_A_strictAnti",
+   "KV.A_strictAnti_all",
+   "KV.largeSStatement",
+   "KV.thresholdStatement",
+   "KV.exists_US",
+   "KV.US.Z_bot",
+   "KV.US.Z_top",
+   "KV.uniqueStatement",
+   "KV.exactlyOneStatement"
   ],
   "edition": "v53.32",
   "part": false,
@@ -1974,6 +1989,82 @@
    "HajiaghayiBrokerCounterexample.no_constant_approx_discrete"
   ],
   "edition": "v53.32",
+  "part": false
+ },
+ {
+  "name": "lehrer-shaiderman-2026-consensus-prefactor",
+  "title": "How long the rounds of listening may grow before agreement can fail",
+  "question": "How slowly may people listen to each other and still come to agree? The exact critical prefactor",
+  "source": "Lehrer and Shaiderman",
+  "place": "arXiv 2612.23907, version 1, 2026, Section 6, item 1, pages 14 and 15",
+  "answer": "For three or more agents the critical prefactor is one over the product of two numbers: half of the number of other agents, rounded down, and the logarithm of one over the least weight. Below it there is always agreement. Above it there is a network without.",
+  "theorems": [
+   "LehrerShaiderman.critical_prefactor",
+   "LehrerShaiderman.consensus_at_critical_odd"
+  ],
+  "edition": "v53.33",
+  "part": false,
+  "main": "Whole.lean"
+ },
+ {
+  "name": "kanellopoulos-debt-transfer-equilibria",
+  "title": "Handing over debt claims need not lead to a stable outcome",
+  "question": "Is there always a stable outcome when banks may hand over debt claims?",
+  "source": "Kanellopoulos, Kyropoulou and Zhou",
+  "place": "AAMAS 2023, page 267",
+  "answer": "No, in both cases. There are networks of banks without a stable choice when banks maximize total assets, with no default costs or with full ones, and when they maximize equity, with any default costs.",
+  "theorems": [
+   "DebtTransfer.answers"
+  ],
+  "edition": "v53.33",
+  "part": false
+ },
+ {
+  "name": "babaioff-nisan-shaulker-2026-wbb-bic-correlated-gft",
+  "title": "Burning money cannot guarantee a share of the gains from trade when values are correlated",
+  "question": "Can burning money save a constant share of the gains from trade when values are correlated?",
+  "source": "Babaioff, Nisan and Shaulker",
+  "place": "arXiv 2611.05505, version 1, 2026, Table 2, page 7",
+  "answer": "No. When the two values may depend on each other, no constant share of the possible gains from trade can be guaranteed, even if the rule may burn money.",
+  "theorems": [
+   "MoneyBurning.no_constant_approximation"
+  ],
+  "edition": "v53.33",
+  "part": false
+ },
+ {
+  "name": "kondor-vayanos-uniqueness",
+  "title": "The equations of arbitrage capital have only one solution",
+  "question": "Can the equations of a well-known model of arbitrage capital have a second solution?",
+  "source": "Kondor and Vayanos",
+  "place": "Journal of Finance 74 (2019), 1139 to 1173, page 18 of the authors' version of 27 February 2019",
+  "answer": "No. Under the boundary conditions of the paper the solution is the only one, for all parameters. The same holds when the hedgers live long.",
+  "theorems": [
+   "KV.shortUniqueStatement",
+   "KV.exactlyOneStatement",
+   "KV.shortEx_solution"
+  ],
+  "edition": "v53.33",
+  "part": false,
+  "main": "KV/Short2.lean",
+  "lean_in": "kondor-vayanos-existence"
+ },
+ {
+  "name": "zhou-greedy-bailout-ratio",
+  "title": "Saving the most dangerous bank first is worth at least 63 percent of the best rescue",
+  "question": "How good is it to save the bank with the highest threat index first?",
+  "source": "Zhou",
+  "place": "PhD thesis, University of Essex, 24 November 2023, page 132",
+  "answer": "3/4 does not hold for all such budgets. The greatest share that holds for every one of them, in all networks without default costs, is 1 - 1/e, about 0.632.",
+  "theorems": [
+   "Bailout.best_guarantee",
+   "Bailout.three_quarters_fails",
+   "Bailout.greedy_exists",
+   "Bailout.Network.threat_existsUnique",
+   "Bailout.greedy_unique",
+   "Bailout.family_ratio"
+  ],
+  "edition": "v53.33",
   "part": false
  }
 ]

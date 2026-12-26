@@ -30,6 +30,23 @@
 
   <main>
 <h1>Changes</h1>
+<h2>v53.33, 26 December 2026</h2>
+<p>Edition v53.33 settles five more questions that other researchers left open in print: how much rarer contact may become before a group can fail to agree for ever, whether banks that may hand over debt claims always come to rest, whether burning money can help trade, whether a well-known model of arbitrage capital has a second solution, and how good it is to save the bank with the highest threat index first. Lean has checked the statement of each answer.</p>
+<ul>
+<li><em>When listening does not lead to agreement</em> (Lehrer and Shaiderman, 2026, pages 14 and 15 of arXiv 2612.23907v1). If the rounds of listening grow no faster than a constant times a logarithm, a group comes to agree; the authors asked for the exact constant in the worst case. For three or more agents it is one over the product of two numbers: half of the number of other agents, rounded down, and the logarithm of one over the least weight. Below it there is always agreement, and above it there is a network without. What happens exactly at the constant stays open for an even number of agents.</li>
+<li><em>Banks that hand over debt claims</em> (Kanellopoulos, Kyropoulou and Zhou, AAMAS 2023, page 267). A stable outcome need not exist, in both cases that the authors left open: when banks maximize their total assets, with no default costs or with full ones, and when they maximize their equity, with any default costs. Only choices without chance are meant.</li>
+<li><em>Burning money in a trade between two</em> (Babaioff, Nisan and Shaulker, 2026, page 7 of arXiv 2611.05505v1). When the values of buyer and seller may depend on each other, no rule of the kind asked about can guarantee a constant share of the possible gains from trade, even if it may burn money. This is a worst case; for other distributions burning money may help. An unpublished manuscript of Rubinstein and Wang (2024), which we could not see, shows this without burned money and may already cover it with burned money.</li>
+<li><em>One solution and no other</em> (Kondor and Vayanos, Journal of Finance, 2019, page 18 of the authors' version). The authors construct a solution of their equilibrium equation and say that this does not rule out others. There are none under their own boundary conditions, for all parameters, and the same holds when the hedgers live long. The theorem is about the equations and not about every equilibrium that the market might have.</li>
+<li><em>Which bank to save first</em> (Zhou, doctoral thesis, University of Essex, 2023, page 132). A regulator who always helps the bank with the highest threat index reaches at least three quarters of the best result for small budgets; the author asked how this extends to larger ones. Three quarters does not hold for every budget too small to make all banks solvent. The greatest share that does, in all networks without default costs, is 1 - 1/e, about 0.632.</li>
+</ul>
+<p>Problem 121, on richer arbitrageurs (Kondor and Vayanos, edition v53.32), has a sharper answer now. With hedgers who live long, the arbitrageurs' dynamic risk aversion falls with their wealth for every hedging demand if and only if their own risk aversion is at most the ratio of their discount rate to the interest rate. This line is our addition; the paper does not ask for it. The 27 Lean files of that problem are unchanged and 13 are new, some of them for the question on a second solution.</p>
+<p>What is not shown, and what could not be seen:</p>
+<ul>
+<li>The page <em>Open problems solved</em> says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.</li>
+<li>Our searches found no earlier answer to any of the questions in the works that we could read. The manuscript named above may hold one for the third. If you know an earlier answer, please tell us.</li>
+<li>The proofs were found, written and read by AI systems. No human referee has seen them.</li>
+</ul>
+<p>Each problem has its folder in <code>proofs/open-problems-solved/</code>, with the proof in words, the Lean file and how to run it.</p>
 <h2>v53.32, 26 December 2026, 05:59:16 UTC</h2>
 <p>Edition v53.32 settles five more questions that other researchers left open in print, first of all a conjecture of Admati and Pfleiderer from 1986 on how to sell information, and a part of three others. Lean has checked the statement of each answer.</p>
 <ul>
@@ -1235,7 +1252,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.32, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.33, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

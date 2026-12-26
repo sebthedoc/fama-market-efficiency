@@ -1,1 +1,1 @@
-Edition v53.32: Five more open problems solved and three in part, checked by Lean: how to sell information, arbitrageurs who get richer, a futures market and its equilibrium, two experts who disagree, a broker with one sample, a value-at-risk limit, sellers of data, and two bidders with public budgets
+Edition v53.33: Five more open problems solved, checked by Lean: when a group that listens never agrees, banks that hand over debt claims, burning money in trade, a model of arbitrage capital with one solution and no other, and which bank to save first
