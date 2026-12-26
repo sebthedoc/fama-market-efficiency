@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.27, 26 December 2026
+## v53.27, 26 December 2026, 05:04:57 UTC
 
 Edition v53.27 settles seven more questions that other researchers left open in print, and a part of two others: on what a seller of information can earn with fixed prices, on honest rules for three bidders, on forecasts that are scored together, on what a group expects, on learning from others, on fair bets against a family of models, on slowed learning, on fire sales, and on budgets that add up. Lean has checked the statement of each answer.
 
