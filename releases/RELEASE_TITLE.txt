@@ -1,1 +1,1 @@
-Edition v53.22: Seven more open problems solved, checked by Lean: informed investors who hide their orders, which questions need the most tests, forecasters in doubt, two games with a better informed player, spreading heavy losses, and matching orders by yes or no questions
+Edition v53.23: Six more open problems solved, checked by Lean: opinions that never settle, a broker who destroys the gains from trade, an endless game without a best plan, debts among banks, honest auctions, and traders who judge well and lose

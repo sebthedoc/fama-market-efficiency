@@ -2,6 +2,25 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.23, 26 December 2026
+
+Edition v53.23 settles six more questions that other researchers left open in print: on opinions that never settle, on a broker's prices, on endless games, on debts among banks, on honest auctions, and on traders who judge well and still lose. Lean has checked the statement of each answer.
+
+- *Opinions that never settle* (Proskurnikov and Zabarianska, 2026, page 12 of arXiv 2611.21656v1). Two degrees of openness to the views of others are enough to keep opinions moving for ever: 14 people can go round. The known example had three degrees.
+- *A broker's prices* (Hajiaghayi, Hajiaghayi, Peng and Shin, 2025, page 26 of arXiv 2410.17444v2). A broker who sets the most profitable prices can leave as small a share of the gains from trade as one likes, even if the values follow a law that is called regular. Under the stronger condition of the authors their fixed share stands.
+- *An endless game without a best plan* (Sandomirskiy, 2016, page 18 of arXiv 1509.01727v2). The better informed player need not have an optimal strategy: in our game there is a better plan for every plan. Whether the other player always has one is not answered.
+- *Debts among banks* (Hoefer and Wilhelmi, 2022, page 12 of arXiv 2205.15628v1). There is always a stable outcome in which every bank splits its debts into only two classes.
+- *Honest auctions* (Kojima and Yamashita, 2017, page 1424). The waste per trader can shrink like the cube root of the size of the market, up to a logarithm, and not only like the sixth root. We do not claim that this rate is the best.
+- *Traders who judge well and lose* (Beker and Chattopadhyay, 2010, page 2149). As the authors believed, a trader can lose nearly everything in the long run although both traders believe the truth and trade comes ever closer to perfect sharing of risk.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.22, 26 December 2026, 04:08:11 UTC
 
 Edition v53.22 settles seven more questions that other researchers left open in print: on informed investors who hide their orders, on which questions need the most tests, on forecasters in doubt, on two games with a better informed player, on spreading heavy losses, and on matching orders by yes or no questions. Lean has checked the statement of each answer.

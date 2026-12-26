@@ -649,5 +649,84 @@
   ],
   "edition": "v53.22",
   "part": false
+ },
+ {
+  "name": "hk-two-radii",
+  "title": "Two degrees of openness can keep opinions moving for ever",
+  "question": "Are two degrees of open-mindedness enough to keep opinions moving for ever?",
+  "source": "Proskurnikov and Zabarianska",
+  "place": "arXiv 2611.21656, version 1, 2026, page 12, Section 6.3, item 4",
+  "answer": "Yes: 14 people, some open to views near their own and some to views further away, can go round for ever.",
+  "theorems": [
+   "HKTwoRadii.two_radii_periodic_orbit"
+  ],
+  "edition": "v53.23",
+  "part": false
+ },
+ {
+  "name": "hajiaghayi-broker-regular-mhr-gft",
+  "title": "A broker who seeks profit can destroy nearly all gains from trade",
+  "question": "Does a broker who seeks the greatest profit always leave traders a fixed share of what trade could bring?",
+  "source": "Hajiaghayi, Hajiaghayi, Peng and Shin",
+  "place": "arXiv 2410.17444, version 2, 2025, page 26, Section 5",
+  "answer": "No: a broker who sets the most profitable prices can leave as small a share of the possible gains as one likes.",
+  "theorems": [
+   "Broker.no_constant_factor"
+  ],
+  "edition": "v53.23",
+  "part": false
+ },
+ {
+  "name": "sandomirskiy-finite-time-revelation",
+  "title": "Whoever knows more may have no best way to use it",
+  "question": "If the game never ends, does the better informed player have a best way to play?",
+  "source": "Sandomirskiy",
+  "place": "arXiv 1509.01727, version 2, 2016, page 18, Section 5",
+  "answer": "Not always: there is a game without end in which whoever knows more can come as near to the best total as they like, but never reach it.",
+  "theorems": [
+   "SandomirskiyEx12.sandomirskiy_ex12_no_optimal_strategy1"
+  ],
+  "edition": "v53.23",
+  "part": false
+ },
+ {
+  "name": "hoefer-wilhelmi-single-threshold",
+  "title": "Two classes of debts are enough for a stable way of paying",
+  "question": "Do banks need long lists of priorities to reach a stable way of paying each other?",
+  "source": "Hoefer and Wilhelmi",
+  "place": "arXiv 2205.15628, version 1, 2022, page 12, Section 3.2",
+  "answer": "Yes: there is always a stable outcome in which every bank uses only two classes of debts, first and second.",
+  "theorems": [
+   "MinClearing.single_threshold",
+   "MinClearing.exists_clearing"
+  ],
+  "edition": "v53.23",
+  "part": false
+ },
+ {
+  "name": "kojima-yamashita-interdependent-da-rate",
+  "title": "Honest auctions can become efficient faster as they grow",
+  "question": "How fast can an honest auction become efficient as it grows, if each value depends on what others know?",
+  "source": "Kojima and Yamashita",
+  "place": "Theoretical Economics 12(3), 2017, page 1424, Appendix A.3, Remark 3",
+  "answer": "Yes: there is an honest auction whose waste per trader shrinks like the cube root of the size of the market, up to a logarithm, and not only like the sixth root.",
+  "theorems": [
+   "DoubleAuction.Market.better_rate"
+  ],
+  "edition": "v53.23",
+  "part": false
+ },
+ {
+  "name": "beker-chattopadhyay-v0",
+  "title": "A trader can fade away although risk is shared ever better",
+  "question": "Can a trader fade away although both know the odds and share risk almost perfectly?",
+  "source": "Beker and Chattopadhyay",
+  "place": "Journal of Economic Theory 145, 2010, page 2149, footnote 14",
+  "answer": "Yes, as the authors believed: a trader can lose nearly everything in the long run, although both believe the truth and trade comes ever closer to perfect sharing of risk.",
+  "theorems": [
+   "BC.footnote14"
+  ],
+  "edition": "v53.23",
+  "part": false
  }
 ]

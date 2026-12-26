@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 45 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 51 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -46,6 +46,12 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [43. Can the profit from knowing more grow for ever, but more slowly than the square root of time?](#problem-43-a-profit-from-knowing-more-that-grows-like-a-logarithm) | Sandomirskiy, 2016 | Yes: there is a game in which the total profit from knowing more grows without end, but only like the logarithm of the number of rounds. | whole | [Main.lean](proofs/open-problems-solved/sandomirskiy-subsqrt-almost-fair/Main.lean) |
 | [44. With losses so heavy that spreading makes things worse, does more even spreading always make them worse still?](#problem-44-more-even-shares-are-not-always-riskier-even-for-the-heaviest-losses) | Chen, Embrechts and Wang, 2024 | No: for some losses of this kind, equal shares pass a given level less often than shares of one tenth and nine tenths. | whole | [Main.lean](proofs/open-problems-solved/super-pareto-majorization/Main.lean) |
 | [45. How many yes or no questions about prices does an exchange need to match its orders?](#problem-45-matching-orders-takes-as-many-questions-as-sorting-them) | Garg and Sarswat, 2025 | As many as for sorting: to find the largest matching, a number of questions of order n log n is needed. | whole | [Main.lean](proofs/open-problems-solved/garg-sarswat-2025-exchange-binary-query-complexity/Main.lean) |
+| [46. Are two degrees of open-mindedness enough to keep opinions moving for ever?](#problem-46-two-degrees-of-openness-can-keep-opinions-moving-for-ever) | Proskurnikov and Zabarianska, 2026 | Yes: 14 people, some open to views near their own and some to views further away, can go round for ever. | whole | [Main.lean](proofs/open-problems-solved/hk-two-radii/Main.lean) |
+| [47. Does a broker who seeks the greatest profit always leave traders a fixed share of what trade could bring?](#problem-47-a-broker-who-seeks-profit-can-destroy-nearly-all-gains-from-trade) | Hajiaghayi, Hajiaghayi, Peng and Shin, 2025 | No: a broker who sets the most profitable prices can leave as small a share of the possible gains as one likes. | whole | [Main.lean](proofs/open-problems-solved/hajiaghayi-broker-regular-mhr-gft/Main.lean) |
+| [48. If the game never ends, does the better informed player have a best way to play?](#problem-48-whoever-knows-more-may-have-no-best-way-to-use-it) | Sandomirskiy, 2016 | Not always: there is a game without end in which whoever knows more can come as near to the best total as they like, but never reach it. | whole | [Main.lean](proofs/open-problems-solved/sandomirskiy-finite-time-revelation/Main.lean) |
+| [49. Do banks need long lists of priorities to reach a stable way of paying each other?](#problem-49-two-classes-of-debts-are-enough-for-a-stable-way-of-paying) | Hoefer and Wilhelmi, 2022 | Yes: there is always a stable outcome in which every bank uses only two classes of debts, first and second. | whole | [Main.lean](proofs/open-problems-solved/hoefer-wilhelmi-single-threshold/Main.lean) |
+| [50. How fast can an honest auction become efficient as it grows, if each value depends on what others know?](#problem-50-honest-auctions-can-become-efficient-faster-as-they-grow) | Kojima and Yamashita, 2017 | Yes: there is an honest auction whose waste per trader shrinks like the cube root of the size of the market, up to a logarithm, and not only like the sixth root. | whole | [Main.lean](proofs/open-problems-solved/kojima-yamashita-interdependent-da-rate/Main.lean) |
+| [51. Can a trader fade away although both know the odds and share risk almost perfectly?](#problem-51-a-trader-can-fade-away-although-risk-is-shared-ever-better) | Beker and Chattopadhyay, 2010 | Yes, as the authors believed: a trader can lose nearly everything in the long run, although both believe the truth and trade comes ever closer to perfect sharing of risk. | whole | [Main.lean](proofs/open-problems-solved/beker-chattopadhyay-v0/Main.lean) |
 | [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
@@ -1370,6 +1376,177 @@ questions, where $h$ is the whole part of $m/2$. The number of questions is also
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the published article, at arXiv, at Zenodo, and at the web by title, authors and topic. We found no earlier solution.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/garg-sarswat-2025-exchange-binary-query-complexity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 46: Two degrees of openness can keep opinions moving for ever
+
+*Who asked.* Anton V. Proskurnikov and Iryna Zabarianska, Cycles of Arbitrary Period in Multidimensional Heterogeneous Hegselmann-Krause Dynamics, [arXiv 2611.21656](https://arxiv.org/abs/2611.21656), version 1 of 30 October 2026, page 12, Section 6.3, item 4:
+
+"How many distinct confidence radii are necessary for nonconstant periodic trajectories in the scalar heterogeneous HK model?"
+
+And two sentences later: "It remains open whether two distinct positive confidence radii suffice for periodic behavior in the scalar model, regardless of the number of agents."
+
+In this model everybody has an opinion, a number on a line. In each round all move at the same time to the average of the opinions that are no further from their own than their confidence radius.
+
+*The answer.* Yes. We give $14$ people with the radii $1/8$ and $9/17$ whose opinions return to where they were after $51$ rounds, and not before. With one common radius opinions always settle, as the paper says. So the least number of different radii is two.
+
+*What it means for prices and markets.* Forecasts of traders or analysts often move toward those of others, but only of others who are not too far off. If all are equally open, such a crowd always comes to rest. The theorem shows that two kinds of people are enough to change this: some who listen only to near views and some who listen widely. Then opinions can go round for ever, although nobody learns anything new, nobody errs at random and all follow the same simple rule. Movement in views, or in prices that follow them, need not mean news.
+
+*An example with invented figures.* This is the example of the theorem. Three people stay at $0$ and one stays at $1$, all four with radius $1/8$. Seven more people with this radius start at about $0.589$. Three people have the radius $9/17$, about $0.529$: one starts at about $0.442$ and two at about $0.613$. The wide listeners hear one or both of the ends and pull the seven to and fro. After $51$ rounds everybody is back at the start. The exact starting points are fractions with a denominator of $143$ digits; they are in the Lean file.
+
+*The exact theorem.* For person $i$ with opinion $x_i(t)$ and radius $\rho_i$ let $N_i(t)$ be the set of all $j$, $i$ among them, with $|x_j(t)-x_i(t)|\le\rho_i$, and let $x_i(t+1)$ be the average of $x_j(t)$ over $N_i(t)$. There are $14$ starting points and radii, each of them $1/8$ or $9/17$ and both in use, such that $x_i(t+51)=x_i(t)$ for all $i$ and $t$, and the $51$ states in between are all different. No distance is ever equal to a radius, so it makes no difference whether the model is written with $\le$ or $\lt$.
+
+*What it does not say.* We do not claim that $14$ is the least number of people.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/hk-two-radii/Main.lean), and the theorem to read is `HKTwoRadii.two_radii_periodic_orbit`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/hk-two-radii/Main.lean`. The file counts in whole numbers over one common denominator. That opinions settle with one common radius is known and is not in the file.
+
+*Known before.* The first example on a line that never settles is due to Etesami and Touri ([arXiv 2610.20783](https://arxiv.org/abs/2610.20783), October 2026): six people, three radii, ten rounds. That two radii are enough if opinions have several dimensions is the work of Proskurnikov and Zabarianska.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both papers of 2026 on arXiv, at later papers of the authors, at works of 2025 and 2026 on the model, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex and Semantic Scholar gave no answers on that day.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/hk-two-radii/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 47: A broker who seeks profit can destroy nearly all gains from trade
+
+*Who asked.* Ilya Hajiaghayi, MohammadTaghi Hajiaghayi, Gary Peng and Suho Shin, Gains-from-Trade in Bilateral Trade with a Broker, [arXiv 2410.17444](https://arxiv.org/abs/2410.17444), version 2 of 8 January 2025, page 26, Section 5 (published at SODA 2025):
+
+"First of all, it remains as a major open problem whether a constant-factor approximation is possible for more general classes of distributions (in particular for regular and one-sided MHR distributions) when the broker runs an optimal posted-pricing mechanism."
+
+*The answer.* No, for both classes. The distribution that shows it is from the proofs of the paper itself, the same for buyer and seller.
+
+*What it means for prices and markets.* A broker stands between one buyer and one seller, names a price to each and keeps the difference. The broker does not know what the thing is worth to either, only how likely each value is. If rare buyers with very high values are what brings in the most, the broker sets the price for buyers so high that hardly anybody trades. The trades that are lost would each have brought something, and together they are nearly all there is to gain. The authors proved that this cannot go too far if high values get rare fast enough on both sides. The theorem says that it can go as far as one likes when this holds on one side only, or when only the usual condition for good pricing (regularity) holds.
+
+*An example with invented figures.* A thing is worth between $1$ and $2{,}000$ to the buyer and to the seller, and values above $x$ have the chance $1/x$ for every $x$ up to $1{,}000$. The remaining chance, one in a thousand, is spread evenly above. The broker with the greatest profit asks about $1{,}016$ from the buyer and offers about $32$ to the seller. On average trade then brings $1.43$, and $6.41$ would be possible: $22$ percent. If the values go up to two million in the same way, it is $11$ percent, and with two million million $5.5$ percent.
+
+*The exact theorem.* Buyer and seller draw their values $v$ and $c$ independently from the same distribution. The broker chooses $p$ and $q$ with the greatest expected profit $(p-q)P(c\le q)P(v\ge p)$, and trade takes place if $v\ge p$ and $c\le q$. For every $\varepsilon\gt 0$ there is a distribution with a density such that a best pair of prices exists and, for every best pair, the mean of $v-c$ over the trades that take place is less than $\varepsilon$ times the mean of $\max(v-c,0)$. The distribution is regular for buyers and for sellers and has a monotone hazard rate (MHR) on the seller's side. Its mirror image does the same with a monotone hazard rate on the buyer's side.
+
+*One-sided MHR.* The paper does not define the words. They can mean that a common distribution meets the condition on one side only, or that one of two traders meets it and the other is only regular. The theorem answers both.
+
+*What it does not say.* If both sides have a monotone hazard rate, the authors prove that a fixed share is left, and this stands.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/hajiaghayi-broker-regular-mhr-gft/Main.lean), and the theorem to read is `Broker.no_constant_factor`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/hajiaghayi-broker-regular-mhr-gft/Main.lean`. The figures of the example were computed apart from Lean.
+
+*Known before.* The distribution is the one that the authors use in their Theorems 1.9 to 1.11. Theorem 1.11 has the same conclusion for a broker who may use any mechanism and not only two prices, and Theorem 1.10 for a regular buyer and a seller whose value is known. The best pair of prices, which the question is about, is another case.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at a later paper of the group ([arXiv 2603.03016](https://arxiv.org/abs/2603.03016)), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The text of the proceedings was not opened. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/hajiaghayi-broker-regular-mhr-gft/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 48: Whoever knows more may have no best way to use it
+
+*Who asked.* Fedor Sandomirskiy, On repeated zero-sum games with incomplete information and asymptotically bounded values, [arXiv 1509.01727](https://arxiv.org/abs/1509.01727), version 2 of 12 September 2016, page 18, Section 5 (published in *Dynamic Games and Applications* 8, 2018):
+
+"Do players have optimal strategies in $\Gamma_\infty$?"
+
+He adds that Domansky (2007) gave a positive answer for certain games of trade, where the informed player tells all in finite time, and asks: "Do we have such a counterintuitive effect for all almost-fair piecewise games?" Here $\Gamma_\infty$ is the game without a last round.
+
+*The answer.* Not always. In Example 1.2 of the paper, with its parameter $\alpha=1/2$, the informed player has no optimal strategy whenever the chance of state $1$ is above $0$ and at most one half. This answers the first question. The others stay open.
+
+*What it means for prices and markets.* A trader who knows something has to choose how fast to use it. Fast use gives it away, slow use puts off the gain. In some models of a market there is a best plan, and by it all is told after finitely many deals. The theorem shows that this need not be so. In our game more patience always brings a little more, and only somebody who would wait for ever without gaining anything would miss nothing. So there is a best total that nobody reaches. Whoever looks for the optimal plan of an informed trader should first ask whether there is one.
+
+*An example with invented figures.* This is the game of the theorem. Each player has two actions, and nothing is paid if they differ. If both play the first, the informed player gets $1$ in state $0$ and loses $1$ in state $1$. If both play the second, the informed player loses $1/2$ in state $0$ and gets $1/2$ in state $1$. State $1$ has the chance one third. By a plan made for $1$, $2$, $3$ or $4$ rounds the informed player can be sure of $1/6$, $1/4$, $7/24$ or $5/16$ in all. Each round more halves what is missing from $1/3$. But every single plan for the endless game leaves the other player a reply that keeps the total below $1/3$ by a fixed amount from some round on.
+
+*The exact theorem.* State $1$ is drawn with probability $p$ and told to the first player only; both see all actions. For the game above:
+
+- the value of a single round would be $0$ if nobody knew the state, for every $p$, and the second player gets by with two best replies (the game is almost-fair and piecewise);
+- the greatest total that the first player can make sure of in $N$ rounds lies between $\min((1-2^{-N})p,1-p)$ and $\min(p,1-p)$, so its limit is $V_\infty(p)=\min(p,1-p)$;
+- for every $p$ with $0\lt p\le 1/2$ and every strategy of the first player, the second has one strategy, a number $\delta\gt 0$ and a round $N_0$ such that the expected total after any $N\ge N_0$ rounds is at most $V_\infty(p)-\delta$.
+
+The paper does not define how the endless game is paid. The third point holds for every usual way: the lower or upper limit of the totals, or a limit of their averages.
+
+*What it does not say.* For $p\gt 1/2$ the informed player has an optimal strategy in this game (shown on paper). Whether the second player has one, whether an optimal strategy, if there is one, always tells all in finite time, and what $V_\infty$ looks like in general are not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/sandomirskiy-finite-time-revelation/Main.lean), and the theorem to read is `sandomirskiy_ex12_no_optimal_strategy1`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/sandomirskiy-finite-time-revelation/Main.lean`.
+
+*Known before.* The question and the class of games are the work of the author. The game and the solution of its versions with finitely many rounds are due to Domansky and Kreps ("Eventually revealing" repeated games with incomplete information, *International Journal of Game Theory* 23, 1994). We have not read that article: we found no open copy. Its abstract speaks of games with finitely many rounds only.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions on arXiv, at the page of the author, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the article of 1994 and the text of the journal of 2018. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/sandomirskiy-finite-time-revelation/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 49: Two classes of debts are enough for a stable way of paying
+
+*Who asked.* Martin Hoefer and Lisa Wilhelmi, Seniorities and Minimal Clearing in Financial Network Games, [arXiv 2205.15628](https://arxiv.org/abs/2205.15628), version 1 of 31 May 2022, page 12, Section 3.2 (published at SAGT 2022):
+
+"Note that each improvement step adds one vector of thresholds to the strategy of every player. In contrast, for max-clearing games the strong equilibrium can be obtained using only a single set of thresholds for each player. It is an interesting open problem if a similar property can be shown for min-clearing games with reduction consistent strategies."
+
+A threshold says how much of a debt is paid in the first class; the rest of it comes in the second. In min-clearing, payments start from nothing and grow only as money arrives. In a strong equilibrium no group of banks can change how it pays so that each of the group ends up with more.
+
+*The answer.* Yes: every network has a strong equilibrium under min-clearing with one vector of thresholds for each bank. Reduction consistency, a condition on how payments are split, is not needed. We read "can be obtained" as "exists", as the authors use it for max-clearing. Whether single steps of improvement with one vector lead there from every start is not answered.
+
+*What it means for prices and markets.* A bank in distress may have some choice in whom to pay first, and paying the right one can bring money back in a circle. If many banks do so, the outcome could need long lists of priorities, or never come to rest. The theorem says that a simple rule is always enough. For each debt a bank names one amount that comes first; all first amounts are then paid in full, and nobody, alone or in a group, has reason to change. How the money is shared within each class makes no difference to this.
+
+*An example with invented figures.* Bank A has $1$ million. It owes $2$ million to B and $2$ million to C, and B owes $2$ million to A. If A pays C first, C gets $1$ million, nothing comes back, and A has had $1$ million in all. If A puts its debt to B in the first class, the money goes round: B passes on to A what it gets, until the debts between A and B are settled, and A still has $1$ million for C. Now A has had $3$ million in all, B $2$ and C $1$. This is stable, and A needs only two classes.
+
+*The exact theorem.* There are finitely many banks. Bank $v$ has assets $b_v\ge 0$ from outside, and each debt $e$ has a size $c_e\gt 0$. A strategy says, for each amount that a bank may have, how much goes to each debt; it never falls in the amount, and all money is spent until all debts are paid. The outcome is the least flow of payments that fits all strategies, and a bank wants to have as much as possible. For every network there are thresholds $t_e$ with $0\le t_e\le c_e$ such that the following is a strong equilibrium, in whatever way the banks share the money within a class: each bank first pays its debts up to $t_e$, and then the rest. Groups may depart to any strategies, not only to those with thresholds.
+
+*What it does not say.* Nothing is said about how fast such thresholds can be found, nor about the further question of the paper on improvement steps without reduction consistency.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/hoefer-wilhelmi-single-threshold/Main.lean), and the theorems to read are `single_threshold` and `exists_clearing`, which says that the least flow exists. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/hoefer-wilhelmi-single-threshold/Main.lean`. The figures of the example were computed apart from Lean.
+
+*Known before.* The model and the strong equilibria with many vectors of thresholds (Theorem 11) are the work of the authors, and the last step of our proof follows the idea of their Lemma 10.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv, at 13 works that cite the paper (by title, five of them opened), at later papers of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The text of the proceedings was not opened.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/hoefer-wilhelmi-single-threshold/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 50: Honest auctions can become efficient faster as they grow
+
+*Who asked.* Fuhito Kojima and Takuro Yamashita, Double auction with interdependent values: Incentives and efficiency, *Theoretical Economics* 12(3), 2017, pages 1393 to 1438, on page 1424, Appendix A.3, Remark 3:
+
+"In particular, a canonical groupwise-price mechanism can diminish the per capita inefficiency at a polynomial rate in $N$. Whether a mechanism with a better convergence rate exists is an open question."
+
+Their rate is $O(N^{-1/6})$, where $N$ is the size of the market.
+
+*The answer.* Yes. There is a mechanism with all the properties of theirs whose expected waste, averaged over the traders, is at most $CN^{-1/3}\log N$.
+
+*What it means for prices and markets.* In many markets what a thing is worth to one trader depends on what others know. If a single price is formed from all reports, everybody can bend it by a false report. The authors avoid this by splitting the traders into groups and setting the price of each group from the reports of the others only. Then truth pays, but some trades that should take place do not. How large must a market be before this waste stops mattering? The theorem says: much smaller than was known. The mechanism is of the same kind, but it uses more groups as the market grows, and the proof measures better how far the traders in a group differ from the market as a whole.
+
+*An example with invented figures.* Let a market grow a thousandfold, from a thousand traders on each side to a million. The old bound on the waste falls to a bit less than a third of what it was, the new one to a fifth. With another factor of a thousand the old one falls to a bit less than a third again, and the new one to three twentieths. In the new mechanism the number of groups grows from $10$ to $100$ and then to $1{,}000$. The constants in front of the bounds are not compared here.
+
+*The exact theorem.* The model is that of the paper: buyers and sellers, at least $gN$ and at most $GN$ of each, who trade up to $m$ units each. Types lie in $[0,1]$ and are drawn independently, on each side with a bounded density. Values lie in $[0,1]$ and may depend on the types of all, under the conditions of the paper (single crossing, a small effect of each single other trader, and a least effect of the own type). Then there are $C$ and $N_0$, which do not depend on the market beyond the constants of these conditions, such that for every $N\ge N_0$ there is a mechanism with:
+
+- truth is a best reply whatever the types are (ex post incentive compatible), and nobody loses by taking part;
+- as many units are bought as are sold, and the mechanism never pays out more than it takes in;
+- the expected difference from any competitive allocation, averaged over all traders, is at most $CN^{-1/3}\log N$.
+
+*What it does not say.* The bound is for the average over the traders, which is the per capita inefficiency of Remark 3. In our mechanism traders with the last numbers in a group can lose more. If the numbers are drawn at random first, the same rate holds for each trader; this is shown on paper. We do not claim that the rate is the best one.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/kojima-yamashita-interdependent-da-rate/Main.lean), and the theorem to read is `better_rate`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/kojima-yamashita-interdependent-da-rate/Main.lean`. The paper also lets the distribution depend on one of finitely many states of the market. That this makes no difference is a step on paper.
+
+*Known before.* The model, the idea of prices by groups and the rate $N^{-1/6}$ are the work of the authors. Andreyanov and Sadzik (*Review of Economic Studies* 88, 2021) also build honest mechanisms for such values with a small loss, for goods that can be divided or come in small units. With whole units, as here, their bound does not go to zero.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the published article, at 31 works that cite it, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Some of the citing works were seen by title or summary only. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/kojima-yamashita-interdependent-da-rate/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 51: A trader can fade away although risk is shared ever better
+
+*Who asked.* Pablo F. Beker and Subir Chattopadhyay, Consumption dynamics in general equilibrium: A characterisation when markets are incomplete, *Journal of Economic Theory* 145 (2010), pages 2133 to 2185, on page 2149, footnote 14:
+
+"Although we do not have an example, we believe that on $V_0$ an agent might have consumption that is arbitrarily close to zero infinitely often or even zero eventually as in Theorem 1(ii)."
+
+$V_0$ is the set of courses of events on which what markets fail to insure dies out in the limit, so that both traders come to value one more unit of money in the same proportion. The footnote is about traders who both know the true odds.
+
+*The answer.* Yes, and in the stronger of the two senses: the consumption of one trader goes to zero with probability one.
+
+*What it means for prices and markets.* A common argument says that traders who judge badly lose their money to those who judge well, so that only good judgment is left in the market. Does it follow that whoever judges well stays? With complete markets and equal beliefs it does: both keep a fixed place. Here both are equally patient and both know the odds. They can only lend to each other, so a part of each risk cannot be shared, and this part gets smaller from date to date. One would expect that small and shrinking gaps do no lasting harm. The theorem shows that they can add up. So the disappearance of a trader is no proof of bad judgment.
+
+*An example with invented figures.* A fair coin is tossed at each date, and both discount the next date by one half. At first each consumes $1/2$. At date $1$ the second trader again consumes $1/2$, and the first $4/9$ after heads or $4/7$ after tails. At date $t$ the ratio of the second one's consumption to the first one's goes up or down by a share of $1/(8\sqrt{t})$, with equal chance. On average the ratio does not change, but it goes to zero with probability one. It does so very slowly: by our simulation the middle value of the second trader's share after a million dates is still about $47$ percent. The theorem is about the very long run.
+
+*The exact theorem.* For every discount factor $\beta$ between $0$ and $1$ there is an economy with two traders, one good and one riskless bond that pays $1$. Both have logarithmic utility, the discount factor $\beta$ and the true beliefs about independent tosses of a fair coin. Total endowment always lies between $4/5$ and $4/3$, and that of each trader is at least $(1-\beta)/20$. The economy has an equilibrium in which:
+
+- at every date the ratio of marginal utilities of the two still varies, so markets are incomplete, but its variance goes to zero in every course of events, so $V_0$ is everything;
+- the consumption of the second trader goes to zero with probability one.
+
+*What it does not say.* The endowments depend on the whole past. For endowments that follow a Markov chain with finitely many states, Theorem 2 of the authors excludes such an end in most cases, and this stands. The footnote does not ask for such endowments.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/beker-chattopadhyay-v0/Main.lean), and the theorem to read is `BC.footnote14`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/beker-chattopadhyay-v0/Main.lean`. Lean compares the equilibrium with plans that always consume something. That a plan with no consumption in some event cannot be better, since its utility is minus infinity, is a step on paper. The figures of the example were computed apart from Lean.
+
+*Known before.* The model and the theorems on what happens on $V_0$ and outside it are the work of the authors. They use a construction of a similar kind for their Theorem 4, in which the gaps do not die out.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the working paper of 2006, at a draft of 2009, at the authors' proof of the article, at 40 works that cite it, at later papers of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The words above were read in the authors' proof, not in the final print. Some classical papers on who survives in markets were seen in summary only. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/beker-chattopadhyay-v0/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Problem 90: Hiding orders from those who follow them
 
