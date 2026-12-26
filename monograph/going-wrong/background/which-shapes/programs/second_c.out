@@ -1,0 +1,3 @@
+both, step .004                                R  621 F  598 B  470 RF 317 RB 293 all 241 | sudden = .1 in a month: all 274; milder R,B: 433 | of 1000 [1s]
+both, step .001, lenders .02                   R  619 F  597 B  468 RF 315 RB 290 all 239 | sudden = .1 in a month: all 271; milder R,B: 432 | of 1000 [8s]
+nothing, step .001, lenders .02                R  602 F  182 B   42 RF   6 RB   9 all   1 | sudden = .1 in a month: all   6; milder R,B:  12 | of 1000 [13s]

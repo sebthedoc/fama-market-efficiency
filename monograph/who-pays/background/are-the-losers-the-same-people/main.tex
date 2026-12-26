@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\input{common/preamble}
+\title{Are the losers the same people?\\[4pt]\large What wears out the money behind a wrong price, and what changes the persons}
+\author{Sebastian Sonntag}
+\input{common/edition}\date{Edition \TheEdition{} of \TheDate; text last changed in v53.13}
+\begin{document}\maketitle
+\begin{abstract}\noindent If a price stays wrong for years, somebody goes on holding the wrong side of it. Are they the same people year after year, or new ones who take the place of those who have lost? We first thought that a small yearly loss leaves the same people in place and that a large one needs newcomers. In a simple model this is wrong. The size of the loss decides how fast the \emph{money} is used up, and the rate at which people quit decides whether the \emph{persons} are the same. Somebody with wages can lose their stake every year and be back the next. A steady error in a price is cheap for its holders where little is paid out, and with new savings a part of it stays for good, however large the error. A crowd whose own mood alone moves the price loses nothing by the swings as a whole. Much of this is known in other words, and we say by whom. Printed figures from India, China and Taiwan show both kinds of losers side by side, and bank records from Britain show the same among heavy gamblers. No study that we found follows the stake, the losses, the wages and the quitting of the same persons. The models use invented figures and have not been tested. All proofs and programs were written by AI systems, and no human referee has read them.
+\end{abstract}
+
+\section{The question}\label{sec:q}
+Those who put prices right are paid by others who lose. If the losers left once they had lost, that pay would end, and so might the mistake. Two answers come to mind: the losers do not leave, or others come. They call for different remedies. If the same people go on, warning newcomers does little. If they are always new, teaching the old ones does little.
+
+We began with a guess. If a mistake costs little in a year, people can pay for it out of their savings and stay. If it costs much, it uses them up, and new people must come. The guess mixes two things, money and persons. A large loss does use up the money that was put in. But next month brings a new wage, and the same person can put in new money. So there are two clocks:
+
+\begin{center}\small\begin{tabular}{@{}lL{5.4cm}L{5.4cm}@{}}\toprule
+ & People quit slowly & People quit fast\\\midrule
+Small yearly loss & the same persons with old money & new persons; the old money is taken out or handed on\\
+Large yearly loss & the same persons with new money each year & new persons with new money\\\bottomrule
+\end{tabular}\end{center}
+
+In what follows, the \emph{value} of a thing (an asset) is what its later payments are worth given all that is publicly known, discounted for time and risk. The \emph{error} $e$ is the part by which the price is above it, so the price is $1+e$ times the value. The \emph{bill} is the part of a stake that its holder loses in a year against what the same money would have earned at a right price. Section~\ref{sec:persons} sets the two clocks side by side. Sections~\ref{sec:steady} and~\ref{sec:mood} ask how large the bill of a wrong price is, first when the error rests and then when it swings. Section~\ref{sec:counted} holds the printed figures, and Section~\ref{sec:known} tells what was known.
+
+\section{Two clocks}\label{sec:persons}
+Persons begin at a steady rate and have done so for long. Each puts one unit of new money a year into the mistake, loses the part $l>0$ of the stake in a year, and quits at the rate $q>0$, whatever the losses were. Whoever quits takes the rest of the stake out.
+
+\begin{proposition}\label{prop:persons}
+Of this year's losses, the persons who began more than $Y$ years ago bear the part
+\[ e^{-qY}\Big[1+\frac ql\big(1-e^{-lY}\big)\Big]. \]
+It falls as $l$ rises, from $(1+qY)e^{-qY}$ for a very small bill to $e^{-qY}$ for a very large one. Of the money at stake, the part put in more than $Y$ years ago is $e^{-(l+q)Y}$.
+\end{proposition}
+\Proof
+After $t$ years a stake is $\int_0^te^{-lu}du=(1-e^{-lt})/l$. The number of persons who began $t$ years ago goes as $e^{-qt}$. Losses are the part $l$ of every stake, so they are shared as the stakes are. The stakes of those who began more than $Y$ years ago add up to
+\[ \frac1l\int_Y^\infty e^{-qt}\big(1-e^{-lt}\big)dt=\frac1l\Big[\frac{e^{-qY}}q-\frac{e^{-(q+l)Y}}{q+l}\Big], \]
+and all stakes ($Y=0$) to $1/(q(q+l))$. The quotient is the formula. The term $(1-e^{-lY})/l$ falls in $l$ from $Y$ to $0$, which gives the two ends. New money flows in at a constant rate, and each unit of it shrinks at the rate $l$ by losses and leaves at the rate $q$ with its owner, so what is older than $Y$ is $e^{-(l+q)Y}$ of the whole. \qed
+
+\begin{table}[htbp]\centering\small
+\caption{The part of a year's losses borne by those who began more than five years ago. In brackets: the part of the money that is older than five years. Invented figures, from Proposition~\ref{prop:persons}.}\label{tab:persons}
+\begin{tabular}{@{}lccc@{}}\toprule
+Quit in a year (rate) & bill 1 per cent & bill 50 per cent & bill 200 per cent\\\midrule
+5 per cent & 0.97 (0.74) & 0.85 (0.06) & 0.80 (0.00)\\
+30 per cent & 0.55 (0.21) & 0.35 (0.02) & 0.26 (0.00)\\
+80 per cent & 0.09 (0.02) & 0.05 (0.00) & 0.03 (0.00)\\\bottomrule
+\end{tabular}\end{table}
+
+In Table~\ref{tab:persons} the bill becomes 200 times as large along a row, and the part borne by the old hands falls by less than a factor of four. Down a column it falls more than tenfold. The brackets show the other clock: at a bill of 50 per cent hardly any of the money is old, also where the persons are.
+
+\emph{What the model leaves out.} People differ, and losing can itself make people quit. If a large bill makes quitting much faster, our first guess comes back by that road. In Taiwan experienced day traders who had lost stopped about 1.3 times as often as those who had won (Section~\ref{sec:counted}). It is not known to be weak elsewhere.
+
+\emph{A sign that tells the cases apart.} Suppose that no new persons may begin, or that nobody puts in new money. Table~\ref{tab:stop} gives the time until the money in the mistake is halved. A dear mistake lives on this year's new money, so without it the stake is halved within months. Without new persons it lasts for years. This follows from the model and has not been tested.
+
+\begin{table}[htbp]\centering\small
+\caption{Years until the money in the mistake is halved. Invented figures; computed from the model of this section.}\label{tab:stop}
+\begin{tabular}{@{}lcc@{}}\toprule
+ & no new persons & no new money from anybody\\\midrule
+quit 5 per cent, bill 1 per cent & 31 & 12\\
+quit 5 per cent, bill 100 per cent & 15 & 0.7\\
+quit 30 per cent, bill 1 per cent & 5.5 & 2.2\\
+quit 30 per cent, bill 100 per cent & 3.2 & 0.5\\\bottomrule
+\end{tabular}\end{table}
+
+\section{A steady error is cheap to hold}\label{sec:steady}
+What does a wrong price take from somebody who simply holds the thing? As long as the error rests, only the payout that they miss. Somebody who pays 150 for a thing worth 100 that pays 2 a year gets 2 where 150 would have bought 3. The bill is $d\,e/(1+e)$ a year, where $d$ is the yearly payout as a part of the value. It is always below $d$, however large the error is. A thing that pays nothing costs nothing to hold at a wrong price while the error rests. Fees come on top.
+
+This counts the stake at its market price. One can also count it at its value. Then the whole error is lost on the day of the purchase, and holding on costs nothing more. If payouts are used to buy more of the thing, both ways of counting give the same yearly rate of loss: $d\,e/(1+e)$ of the stake, counted at its price in the first way and at its value in the second.
+
+Now let people go on saving. The mistaken put a part of all new savings into the thing, and their losses eat into the stake. Does their share of all money, and with it the error, fade away?
+
+\emph{The market.} There is one thing, in $N$ units. The value of a unit is $v$; it pays $dv$ a year and grows at the rate $r-d$, where $r$ is what other money earns. The price is $(1+e)v$. The mistaken own $x$ units and nothing else. The others own the remaining units and all other money $S$. The share of the mistaken in all money is $s$, and the price follows it: $e=fs$ with a constant $f>0$. New savings are the part $D>0$ of all money a year, and the part $s_1$ of them goes to the mistaken. The mistaken spend the part $c$ of their paper gain $e\,x\,v$ in a year and put all else they have into the thing. Units are added at the rate $n$ by makers who belong to the others. All rates are constant, and nobody corrects the price.
+
+\begin{theorem}\label{thm:stay}
+Look at any time at which the mistaken do not own every unit and the others have other money left ($0<x\le N$, $S\ge0$).
+\begin{enumerate}[label=(\roman*),nosep]
+\item If the makers of new units gain nothing from the high price (each unit costs them its price), the share $s$ rises whenever $s<s_1D/(D+d+c)$.
+\item If they make units at the cost $v$ and keep the gap, $s$ rises whenever $s<s_1D/(D+\max(d,n)+c)$.
+\end{enumerate}
+So a share that starts at the bound or above it never falls below it while these conditions last. This holds for every $f$, and so for every size of the error.
+\end{theorem}
+\Proof
+Write $P=1+e$, $A=xPv$ for the money of the mistaken, $W=NPv+S$ for all money and $m=Nv/W$. Let $k$ be the cost of a new unit in units of $v$, so $k=P$ in (i) and $k=1$ in (ii). The mistaken buy units for $Pvx'=xdv+s_1DW-cexv$. Since $(Pv)'=Pv(r-d)+e'v$,
+\[ A'=rA+s_1DW-xv\big[(d+c)e-e'\big]. \]
+All money grows by interest, new savings and the gains of makers, less the payout missed and the spending. So
+\[ W'=(r+D)W-Nv(de-e')-cexv+(P-k)vnN. \]
+Put these into $s'=A'/W-sW'/W$ and use $xv/W=s/P$ and $e'=fs'$. Then
+\begin{equation}\label{eq:share}
+\Big(\frac1P+em\Big)s'=D(s_1-s)-\frac sP(d+c)e+smde+\frac{s^2ce}P-smn(P-k).
+\end{equation}
+The factor on the left is $1-fs/P+fsm$ with $fs=e$, so it is positive: that the price moves with the share changes the speed of $s$ and never its direction.
+
+(i) The last term is zero, the third and fourth are not negative, and $e/P<1$. So the right side is at least $D(s_1-s)-(d+c)s$, which is positive below the bound.
+
+(ii) Now $P-k=e$, and the third and last terms add up to $sme(d-n)$. If $n\le d$, this is not negative and (i) applies. If $n>d$, use $mP\le1$, which is $S\ge0$. The right side is at least $D(s_1-s)-(se/P)(n+c)$, and so at least $D(s_1-s)-(n+c)s$, which is positive below the bound. \qed
+
+\emph{An example.} Let savings and payout both be 3 per cent a year, let there be no spending out of gains, and let new units bring their makers no gain. Then a share that begins at $s_1$ never falls below half of $s_1$. Nobody has to join beyond those who take the place of people who die or quit. What keeps the mistake alive is where new savings go, and not who holds the money today.
+
+\emph{How far this reaches.} The conditions can end, since the mistaken buy units all the time: in the end they may own every unit, or the others may have no other money left. The theorem then says nothing. In 160 random markets with invented rates we followed the books until then, or for 150 years at most, and on average that was about 60 years. The share never fell below its bound \numbers. Where makers kept the gap, it fell below the simpler bound of (i) in 37 of 80 markets, so the second case matters. If the mistaken stop saving, $s_1=0$ and the theorem promises nothing. And nobody corrects the price here. Correctors lower the error, and what is then left is another question.
+
+\emph{Without any savings the money still goes slowly.} Let the mistaken own every unit and a fifth of all money, with no savings, no new units, no fees and no loans. After ten years an error of 50 per cent is still 48 at a payout of 1 per cent and 47 at 2 per cent. An error of 200 per cent has come down to 179 and 160, and to 131 at a payout of 4 per cent (invented figures, from equation~\eqref{eq:share}). So for a moderate error in a thing that pays little, savings matter over generations and not within a decade. In the United States personal saving is about half a per cent of the net worth of households a year \ours{our arithmetic on two official series for the third quarter of 2026, \citealp{fred2026}}. At that rate and a bill of 1 per cent only a third of the first share would stay for good, and half of the way there takes about 46 years.
+
+Section~11.9.2 has a sum that looks alike and says something else. There errors change their sign from period to period, every bet is settled after one period, and the losses grow with the square of the error. Here the error lasts in one direction, and what its holders miss in a year stays below the payout.
+
+\section{When is a mood dear?}\label{sec:mood}
+Prices also swing with moods. People buy high and sell low, and that looks expensive. For whom?
+
+Count in values of one unit, without discounting. A crowd holds $X$ units and the error is $e$. When both are back where they began, the crowd has lost $-\oint X\,de$ by the swing: it lost where it held much while the error fell. The payout missed and the fees come on top.
+
+\begin{proposition}\label{prop:loop}
+Let ordinary holders look only at today's price, so that what the crowd holds and what all others hold, $Y$, add up to $X+Y=g(e)$ with one fixed, continuous, rising curve $g$. Let $e$, $X$ and $Y$ be continuous, of bounded variation, and back at their first values at the end. Then what the crowd loses by the swing is what the holders of $Y$ gain by it. If there is no $Y$, the crowd as a whole loses nothing by the swing, however wild it was.
+\end{proposition}
+\Proof
+$\oint X\,de+\oint Y\,de=\oint g(e)\,de=G(e_{\text{end}})-G(e_{\text{start}})=0$, where $G'=g$. So $-\oint X\,de=\oint Y\,de$, and this is zero if $Y=0$. \qed
+
+$Y$ are those who act on more than today's price: correctors, insiders, and firms that sell new shares. In the crowd alone, one member's loss is another's gain, and single people can lose much. If the swing is not over, or if payments are discounted, the sum need not be zero.
+
+\begin{proposition}\label{prop:lag}
+Let the crowd's holding follow the level of the price with a delay, $X'=a(\beta e-X)$ with constants $a,\beta>0$, and let $e$ and $X$ be back at their first values after the time $T$. Then the crowd loses $\frac1{a\beta}\int_0^T X'^2\,dt$ by the swing, whatever moved the price. This is positive unless $X$ never moved.
+\end{proposition}
+\Proof
+The rule says $e=(X+X'/a)/\beta$. On a closed path $-\oint X\,de=\int_0^T e\,X'\,dt=\frac1\beta\int_0^T XX'\,dt+\frac1{a\beta}\int_0^T X'^2\,dt$, and the first integral on the right is zero because $X^2/2$ comes back to where it was. \qed
+
+So in these models a mood is not dear in itself. It is dear for a crowd that comes after the level of the price, or that has somebody on the other side who trades against it at the right time. By Proposition~\ref{prop:loop} a crowd of such followers cannot swing on its own: what they lose has to be somebody's gain.
+
+\section{What has been counted}\label{sec:counted}
+We knew many of these figures before the models were written, so none of them is a test.
+
+\emph{India: a large bill, and two crowds.} The supervisor of the securities market prints the losses of private traders in futures and options against the income that they declare. One lakh is 100{,}000 rupees.
+
+\begin{table}[htbp]\centering\small
+\caption{Net loss of private traders in India against declared income, year to March 2026. Printed: numbers of traders and net losses \citep[Table~28, pp.~72--73]{sebi2026}. The other columns are our arithmetic. Income is known for 43.5 of 78.6 lakh traders.}\label{tab:india}
+\begin{tabular}{@{}lccc@{}}\toprule
+Declared income, lakh a year & Part of these traders & Mean net loss, lakh & As a part of income\\\midrule
+under 5 & 73 per cent & 1.03 & at least 20 per cent\\
+5 to 10 & 19 per cent & 1.86 & 19 to 37 per cent\\
+10 to 25 & 6 per cent & 3.43 & 14 to 34 per cent\\
+25 to 50 & 1 per cent & 5.97 & 12 to 24 per cent\\\bottomrule
+\end{tabular}\end{table}
+
+The table counts winners and losers together, and it takes incomes as they were declared. If people earn more than they declare, the parts are too high. All that Indian households saved in the year to March 2025, homes and gold included, was 21.7 per cent of the gross domestic product, and their net financial saving was 7.1 per cent \ours{our division of official figures, \citealp[pp.~14 and~44]{mospi2026}}. That product is not the same as household income, so this is only a rough yardstick. By it, the mean loss in the two lowest groups is about as large as all that households save, and far above what they save in money.
+
+\emph{Who bears it?} In the same year 88 per cent of the net loss fell on people who had traded in an earlier year since 2021 \known{\citealp[pp.~62--63]{sebi2026}}. Somebody who had begun one year before counts as old here. Those who traded in each of five years and lost in each were 5 per cent of all who traded in those years, and they bore 31 per cent of the net loss \ours{our sums from \citealp[Table~16, p.~35]{sebi2026b} and \citealp{sebi2026}}. So a small core loses year after year, and more than two thirds of the loss falls on people outside it.
+
+\emph{Who quits?} Of those who traded for the first time in the year to March 2025, 44 per cent still traded a year later. Of those who had begun ten years before, 27 per cent did \known{\citealp[Table~13, p.~33]{sebi2026b}}. So more than half leave within a year, and after that some 4 to 6 per cent leave in a year \ours{our arithmetic; it compares people who began in different years and follows nobody through time}. One rate of quitting for all, as in Section~\ref{sec:persons}, does not fit this.
+
+\emph{Taiwan.} More than three quarters of the day traders gave up within two years. But of those with 50 days of practice or more, 95.3 per cent of the ones who had lost so far traded within the day again in the next twelve months, against 96.4 per cent of the winners \known{\citealp{barber2020}, draft of 2017, as told in Section~11.4.1}. This is counted anew each month, so that about 4.7 and 3.6 per cent stopped from one month to the next. Over a year that would be some 44 and 36 per cent \ours{our arithmetic, if the monthly rates stay the same}. So among the experienced, losing made some difference and not a large one, and many stopped whether they had lost or won.
+
+\emph{China's bubble of 2014 and 2015.} The smallest accounts, 85 per cent of all households, lost 28 per cent of what they had at the start by trading, 250 billion yuan. The largest half per cent gained 254 billion \known{\citealp[p.~17 and Table~2]{an2022}, draft of 2021}. So most of what moved, moved between households. About two thirds of it was carried by accounts that were open when the boom began, and a third by new ones \known{the same, p.~18}. The count ends when prices had not come back to where they began, so it is not a closed swing as in Section~\ref{sec:mood}.
+
+\emph{Gambling in Britain, where the bank sees the income.} This is not trading, but the records are the kind that we miss. Among 2{,}168 bank customers for whom gambling was more than a tenth of their total spending in one quarter of 2015, about half had gambled heavily three years before, and 6.9 per cent had not gambled at all six months before \known{\citealp{muggleton2021}, the authors' copy, the part on the time course; customers active in all months from 2012 to 2018}. This counts what was paid to gambling firms by card, and not what was lost. Here too are lasting people and new ones side by side.
+
+\emph{What do swings cost?} The evidence is weak and pulls both ways. For all shares on the two large New York exchanges from 1926 to 2002 bad timing cost investors 0.21 points a year. For the Nasdaq from 1973 to 2002 it was 4.0 points, and 1.8 if four more years are counted \known{\citealp[Tables~V and~VIII]{hayley2014}, version of 2012}. The Nasdaq figure is against the thought that moods are cheap. It came mostly from new money in 1999 and 2000. In the words of Proposition~\ref{prop:loop}, firms that sold new shares near the top would be the other side; that is our reading and not the author's. The method itself is disputed. Its author showed later that it counts about a third of the whole gap too much as bad timing when the mean return is taken from the sample \known{\citealp{hayley2019}, draft}. The version of 2012 took it from there. The rule is derived for returns that cannot be foreseen and money that follows past returns, and over very long spans the author expects less than a third. If it holds in these cases, the Nasdaq cost would be nearer to 2 points. For New York nothing would be left, even if only a sixth of the gap were counted wrongly \ours{our arithmetic: whole gaps of 5.4 and 1.26 points}. Others have called the split flawed \known{\citealp{johnston2015}; not read, from a search result}.
+
+\section{What was known, and what we add}\label{sec:known}
+\emph{That new people or new income keep the mistaken in the market is known.} In a model by \citet[pp.~718--719]{delong1990} noise traders are renewed as new ones keep coming. \citet[draft, p.~19]{garleanu2015} show that an inflow of new members stops any type from taking over the economy; their types differ in preferences and not in mistakes. \citet[working paper, Lemma~1]{condie2016} show that the mistaken keep a part of all wealth if some children think otherwise than their parents. This is the nearest to Theorem~\ref{thm:stay}. \citet[working paper, Proposition~2]{cao2018} gets survival from income that cannot be pledged. \citet[p.~11 of the manuscript]{kogan2017} remark that wages can have this effect, and \citet{bouchaud2022} that newcomers undo selection. The balance of inflow and loss has the form of migration against selection in population genetics \citep[pp.~33--34 of the preprint]{burger2014}. We add a least share for the case in which the inflow is new savings and the loss is a missed payout, and what makers of new units change in it. We did not find this bound in print.
+
+\emph{Against it.} With complete markets, no inflow and equal patience, traders who predict badly are driven out \known{\citealp{sandroni2000}, abstract}. And the mistaken can survive without any inflow under other preferences \known{\citealp{yan2008}, working paper; \citealp{borovicka2020}, draft}. So inflow is one road among several.
+
+\emph{The two propositions on moods are known as sums.} If the price depends only on what is held and not on the way there, a round trip costs nothing as a whole. \citet[p.~36 of the preprint]{farmer2002} says so for a closed market without payouts and a particular rule for the price, and market makers that set prices by a formula are built on it \citep{chen2012}. Proposition~\ref{prop:lag} is the cost of trading fast in the standard model of price impact \citep{almgren2001,gatheral2013}, read from the side of the price. The use for a crowd, and naming who gains, is ours.
+
+\emph{Proposition~\ref{prop:persons} is old arithmetic with one new term.} For a very small bill it is the sum by which most weeks of unemployment fall on people who are out of work for long, although most spells are short \citep[pp.~17--22]{clark1979}. We add the loss of the stake.
+
+\emph{That selection by wealth is slow, and that people learn largely by leaving, is known too} \citep{yan2008,seru2010}. We set the two speeds side by side. We did not find that pairing in print.
+
+\emph{Where we looked.} One day of searches by topic and author, in December 2026: survival of mistaken investors, models with generations and wages, price impact and round trips, lengths of spells, day traders and gamblers. Works near to ours that we could not open are \citet{jarrow1992}, on manipulation by a large trader, and \citet{delong1991}, on the survival of noise traders. A few searches prove no absence, and we do not claim to be first.
+
+\section{What to look at, and what would show us wrong}\label{sec:open}
+\begin{itemize}[nosep]
+\item \emph{How fast is the money used up?} Look at the payout and the fees for somebody who holds, and at the mean loss on a trade, fees included, times the number of trades for somebody who trades.
+\item \emph{Does the error need more believers in order to last?} Compare the share of new savings that goes in with the share of all money that is in. By Theorem~\ref{thm:stay} it needs none, under the conditions there, if the first is more than $1+(d+c)/D$ times the second (with $\max(d,n)$ for $d$ if makers keep the gap).
+\item \emph{Are the persons the same?} Look at how many quit in a year, and not at how much they lose.
+\item \emph{Is a swing dear for the crowd?} Look whether its holdings move after the price, and who sells it new units.
+\end{itemize}
+Our reading for prices that are wrong for years is this. Where little is paid out, where there are no loans and fees are low, the losses of the holders do not end a moderate error within ten years. The large losses of private traders in options come from trading often and losing on the trades. In India fees and taxes were about a quarter of the loss in the year to March 2026, and the rest was lost to the other side \ours{our arithmetic on \citealp[pp.~6--7]{sebi2026}: 72{,}000 crore before costs, about 25{,}000 crore of costs}. They do not show that a wrong price level uses its holders up.
+
+The picture would be wrong if losses, and not other reasons, turned out to decide who quits. Then a large bill would mean new persons after all. It would also be wrong if a dear mistake outlived a stop of new money for long. The study that would settle most follows the same persons for years and prints four things together: what they have at stake, what they lose, what they earn, and when they quit. We found none.
+
+The figures from the models can be computed again with \path{programs/check.py} beside this text.
+
+\bibliographystyle{plainnat}\bibliography{sources}
+\end{document}

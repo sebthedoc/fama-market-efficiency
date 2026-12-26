@@ -1,0 +1,20 @@
+other draw
+  nothing                                      R 1210 F  340 B   74 RF  12 RB   7 all   1 | sudden = .1 in a month: all   6; milder R,B:  36 | of 2000 [2s]
+  units last                                   R 1212 F  359 B  809 RF  22 RB 434 all  16 | sudden = .1 in a month: all  38; milder R,B:  94 | of 2000 [4s]
+  lenders call                                 R 1242 F 1166 B  217 RF 579 RB  88 all  88 | sudden = .1 in a month: all  88; milder R,B: 330 | of 2000 [6s]
+  both                                         R 1243 F 1160 B  972 RF 591 RB 573 all 430 | sudden = .1 in a month: all 523; milder R,B: 837 | of 2000 [9s]
+building weaker (kap 0 to 1.5)
+  nothing                                      R 1294 F  317 B   83 RF  13 RB   8 all   3 | sudden = .1 in a month: all   8; milder R,B:  46 | of 2000 [11s]
+  units last                                   R 1296 F  322 B  552 RF  18 RB 238 all  11 | sudden = .1 in a month: all  40; milder R,B:  92 | of 2000 [13s]
+  lenders call                                 R 1303 F 1131 B  235 RF 572 RB  79 all  79 | sudden = .1 in a month: all  79; milder R,B: 311 | of 2000 [15s]
+  both                                         R 1303 F 1038 B  556 RF 505 RB 274 all 224 | sudden = .1 in a month: all 268; milder R,B: 596 | of 2000 [17s]
+lower loans (l .3 to .5)
+  nothing                                      R 1402 F    0 B    0 RF   0 RB   0 all   0 | sudden = .1 in a month: all   0; milder R,B:   0 | of 2000 [20s]
+  units last                                   R 1402 F    0 B  639 RF   0 RB 420 all   0 | sudden = .1 in a month: all   0; milder R,B:   0 | of 2000 [22s]
+  lenders call                                 R 1402 F  749 B   28 RF 470 RB  18 all  18 | sudden = .1 in a month: all  18; milder R,B: 113 | of 2000 [24s]
+  both                                         R 1402 F  638 B  714 RF 413 RB 482 all 299 | sudden = .1 in a month: all 449; milder R,B: 582 | of 2000 [26s]
+faster crowds (talk 1 to 3)
+  nothing                                      R  204 F  406 B  202 RF   0 RB   4 all   0 | sudden = .1 in a month: all   2; milder R,B:  32 | of 2000 [28s]
+  units last                                   R  204 F  427 B 1227 RF   1 RB 104 all   1 | sudden = .1 in a month: all   8; milder R,B:  45 | of 2000 [31s]
+  lenders call                                 R  206 F 1428 B  303 RF  95 RB   5 all   5 | sudden = .1 in a month: all   5; milder R,B: 127 | of 2000 [33s]
+  both                                         R  206 F 1268 B 1161 RF  75 RB  94 all  53 | sudden = .1 in a month: all  82; milder R,B: 303 | of 2000 [36s]

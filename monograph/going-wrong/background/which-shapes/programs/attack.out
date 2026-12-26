@@ -1,0 +1,28 @@
+A. other clearing, step and speed
+speed 100, dt .0005: loss 0.000 money 1e-14 {'top': 0.335, 'low': -0.237, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 6.27, 'dn4010': 4.75, 'month': (1.071, 0.782), 'mdn': 0.504, 'mup': 0.109, 'back9010': 7.32}
+speed 100, dt .00025: loss 0.000 money 9e-15 {'top': 0.335, 'low': -0.237, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 6.26, 'dn4010': 4.75, 'month': (1.067, 0.782), 'mdn': 0.498, 'mup': 0.107, 'back9010': 7.33}
+speed 300: loss 0.000 money 1e-14 {'top': 0.335, 'low': -0.239, 'up1040': 1.29, 'up4090': 3.74, 'dn9040': 6.27, 'dn4010': 4.71, 'month': (1.094, 0.761), 'mdn': 0.58, 'mup': 0.135, 'back9010': 7.35}
+speed 30: loss 0.000 money 4e-16 {'top': 0.336, 'low': -0.23, 'up1040': 1.31, 'up4090': 3.71, 'dn9040': 6.25, 'dn4010': 4.83, 'month': (0.989, 0.855), 'mdn': 0.237, 'mup': 0.084, 'back9010': 7.28}
+all buyers can be won twice as fast: loss 0.000 money 3e-15 {'top': 0.47, 'low': -0.241, 'up1040': 0.57, 'up4090': 2.01, 'dn9040': 4.13, 'dn4010': 6.93, 'month': (1.071, 0.78), 'mdn': 0.41, 'mup': 0.158, 'back9010': 7.52}
+others spend a fixed sum (1/P): loss 0.000 money 1e-15 {'top': 0.399, 'low': -0.177, 'up1040': 1.16, 'up4090': 0.28, 'dn9040': 10.95, 'dn4010': 6.42, 'month': (1.086, 0.834), 'mdn': 0.438, 'mup': 0.399, 'back9010': 9.67}
+building a year late: loss 0.000 money 1e-15 {'top': 0.348, 'low': -0.262, 'up1040': 1.21, 'up4090': 0.71, 'dn9040': 5.3, 'dn4010': 5.76, 'month': (1.066, 0.759), 'mdn': 0.503, 'mup': 0.117, 'back9010': 4.43}
+no loans: loss 0.000 money 2e-15 {'top': 0.263, 'low': 0.004, 'up1040': 2.21, 'up4090': 2.4, 'dn9040': 4.66, 'dn4010': 8.65, 'month': (1.201, 1.198), 'mdn': 0.011, 'mup': 0.019}
+no units: loss 0.000 money 2e-14 {'top': 0.566, 'low': 0.001, 'up1040': 1.27, 'up4090': 4.37, 'dn9040': 8.39, 'dn4010': 3.82, 'month': (1.307, 1.258), 'mdn': 0.086, 'mup': 0.078}
+B. those who see it coming
+share 0.1 of borrowers leaves when the crowd turns: loss 0.000 money 2e-15 {'top': 0.335, 'low': -0.233, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 5.91, 'dn4010': 4.42, 'month': (1.072, 0.786), 'mdn': 0.503, 'mup': 0.109, 'back9010': 7.35}
+share 0.3 of borrowers leaves when the crowd turns: loss 0.000 money 2e-15 {'top': 0.335, 'low': -0.225, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 5.18, 'dn4010': 3.91, 'month': (1.073, 0.793), 'mdn': 0.499, 'mup': 0.109, 'back9010': 7.4}
+share 0.6 of borrowers leaves when the crowd turns: loss 0.000 money 4e-15 {'top': 0.335, 'low': -0.215, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 0.01, 'dn4010': 7.62, 'month': (1.076, 0.804), 'mdn': 0.494, 'mup': 0.109, 'back9010': 7.48}
+share 0.9 of borrowers leaves when the crowd turns: loss 0.000 money 3e-15 {'top': 0.335, 'low': -0.207, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 0.01, 'dn4010': 0.01, 'month': (1.304, 1.002), 'mdn': 0.558, 'mup': 0.109, 'back9010': 7.54}
+short sellers with money for 0.01 units: loss 0.000 money 8e-16 {'top': 0.332, 'low': -0.228, 'up1040': 1.41, 'up4090': 3.66, 'dn9040': 6.16, 'dn4010': 5.02, 'month': (1.074, 0.792), 'mdn': 0.503, 'mup': 0.12, 'back9010': 7.5}
+short sellers with money for 0.02 units: loss 0.000 money 5e-15 {'top': 0.329, 'low': -0.22, 'up1040': 1.53, 'up4090': 3.58, 'dn9040': 6.05, 'dn4010': 5.28, 'month': (1.072, 0.797), 'mdn': 0.501, 'mup': 0.134, 'back9010': 7.69}
+short sellers with money for 0.05 units: loss 0.000 money 1e-15 {'top': 0.32, 'low': -0.197, 'up1040': 1.85, 'up4090': 3.36, 'dn9040': 5.75, 'dn4010': 5.93, 'month': (1.069, 0.821), 'mdn': 0.479, 'mup': 0.195, 'back9010': 8.4}
+short sellers with money for 0.1 units: loss 0.000 money 7e-15 {'top': 0.304, 'low': -0.174, 'up1040': 1.78, 'up4090': 3.63, 'dn9040': 8.12, 'dn4010': 3.98, 'month': (1.072, 0.851), 'mdn': 0.463, 'mup': 0.204, 'back9010': 9.26}
+short sellers with money for 0.2 units: loss 0.000 money 7e-15 {'top': 0.261, 'low': -0.151, 'up1040': 1.33, 'up4090': 4.7, 'dn9040': 12.39, 'dn4010': 0.18, 'month': (1.067, 0.873), 'mdn': 0.471, 'mup': 0.03, 'back9010': 10.24}
+lenders keep the share below 0.9 P/(P+U): loss 0.000 money 2e-15 {'top': 0.342, 'low': -0.022, 'up1040': 1.44, 'up4090': 3.25, 'dn9040': 6.2, 'dn4010': 2.84, 'month': (1.13, 1.123), 'mdn': 0.019, 'mup': 0.027, 'back9010': None}
+lenders keep the share below 1.0 P/(P+U): loss 0.000 money 8e-15 {'top': 0.335, 'low': -0.046, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 6.27, 'dn4010': 3.66, 'month': (0.992, 0.975), 'mdn': 0.045, 'mup': 0.097, 'back9010': 16.35}
+lenders keep the share below 1.1 P/(P+U): loss 0.000 money 1e-14 {'top': 0.335, 'low': -0.237, 'up1040': 1.3, 'up4090': 3.73, 'dn9040': 6.27, 'dn4010': 4.75, 'month': (1.071, 0.782), 'mdn': 0.504, 'mup': 0.109, 'back9010': 7.32}
+C. chance, 60 paths, medians
+talk 0.3 price 0: {'top': 0.341, 'low': -0.237, 'up1040': 0.82, 'up4090': 2.85, 'dn9040': 6.37, 'dn4010': 4.8, 'back9010': 7.33, 'mup': 0.117, 'mdn': 0.463} break>=.5: 3
+talk 0 price 0.02: {'top': 0.351, 'low': -0.249, 'up1040': 0.95, 'up4090': 3.6, 'dn9040': 6.22, 'dn4010': 5.48, 'back9010': 5.0, 'mup': 0.156, 'mdn': 0.469} break>=.5: 13
+talk 0.3 price 0.02: {'top': 0.354, 'low': -0.255, 'up1040': 0.92, 'up4090': 3.23, 'dn9040': 5.92, 'dn4010': 5.55, 'back9010': 4.93, 'mup': 0.168, 'mdn': 0.459} break>=.5: 8
+[11 s]

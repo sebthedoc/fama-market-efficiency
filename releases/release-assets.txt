@@ -20,6 +20,7 @@ monograph/what-helps/background/what-helps.pdf
 monograph/what-helps/background/when-does-a-smaller-mistake-last-longer.pdf
 monograph/who-pays/background/who-wins.pdf
 monograph/who-pays/background/harmless-apart.pdf
+monograph/who-pays/background/are-the-losers-the-same-people.pdf
 monograph/how-large/background/when-the-terms-change.pdf
 monograph/how-large/background/two-accounts.pdf
 monograph/how-large/background/best-pay.pdf
@@ -37,6 +38,7 @@ monograph/seeing-wrong/background/the-same-thing-at-two-prices.pdf
 monograph/seeing-wrong/background/least-wait.pdf
 monograph/seeing-wrong/background/which-wrong-prices.pdf
 monograph/going-wrong/background/absurd-prices.pdf
+monograph/going-wrong/background/which-shapes.pdf
 monograph/fast-moves/background/prices-that-move-without-a-reason.pdf
 monograph/fast-moves/background/when-nobody-knows.pdf
 monograph/what-keeps-right/background/whose-money-corrects-a-price.pdf

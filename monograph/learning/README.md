@@ -155,7 +155,7 @@ The text is [learning.pdf](learning.pdf). Its source is `chapter.tex` with the p
 
 ## What changed last
 
-Edition v53.12, 26 December 2026. Section 11.5 now says that a loss must show before anybody can learn from it, and that a holder of a dear thing may need centuries to see it in returns alone. The new background text *Why do holders not see what a wrong price costs them?* has the sums.
+Edition v53.13, 26 December 2026. One sentence is new in Section 11.9.2: under conditions that can end, a least share of all money stays with the mistaken as long as new savings come in. The proof is in *Are the losers the same people?*, beside Chapter 10.
 
 ## Background texts
 

@@ -235,10 +235,10 @@ The text is [winners-and-losers.pdf](winners-and-losers.pdf). Its source is `cha
 
 ## What changed last
 
-Edition v53.12, 26 December 2026. One sentence is new in Section 10.11: some losers may not see that they pay, since what they lose in a year is small beside the swings of the price.
+Edition v53.13, 26 December 2026. Two sentences are new, in Sections 10.4 and 10.11, on whether those who lose are the same people year after year. In India those who traded and lost in each of five years were 5 per cent of the traders and bore 31 per cent of the net loss. The background text is *Are the losers the same people?*
 
 ## Background texts
 
-The older texts that hold the proofs are listed at the end of the chapter. The main one is [*Who wins, and what can be seen from outside*](background/who-wins.pdf). [*Harmless apart, not together*](background/harmless-apart.pdf) has the proofs for Section 10.8.1.
+The older texts that hold the proofs are listed at the end of the chapter. The main one is [*Who wins, and what can be seen from outside*](background/who-wins.pdf). [*Harmless apart, not together*](background/harmless-apart.pdf) has the proofs for Section 10.8.1. [*Are the losers the same people?*](background/are-the-losers-the-same-people.pdf) asks who goes on losing, and is new in v53.13.
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

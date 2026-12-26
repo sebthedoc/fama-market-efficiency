@@ -1,0 +1,31 @@
+1. Who bears this year's bill (Proposition 2.1): formula / a crowd drawn at random; money older than Y in brackets
+   quit  5% a year: bill   1%: 0.97/0.97 (0.74)   bill  50%: 0.85/0.85 (0.06)   bill 200%: 0.80/0.80 (0.00)
+   quit 30% a year: bill   1%: 0.55/0.55 (0.21)   bill  50%: 0.35/0.35 (0.02)   bill 200%: 0.26/0.26 (0.00)
+   quit 80% a year: bill   1%: 0.09/0.09 (0.02)   bill  50%: 0.05/0.04 (0.00)   bill 200%: 0.03/0.03 (0.00)
+2. Years until the money in the mistake is halved: no new persons / no new money from anybody
+   quit  5%, bill   1%: 30.7 / 11.6
+   quit  5%, bill 100%: 14.8 / 0.7
+   quit 30%, bill   1%: 5.5 / 2.2
+   quit 30%, bill 100%: 3.2 / 0.5
+3. Least part that stays (Theorem 3.1): books of random markets, kept in money, units and shares of the whole
+   makers of new units gain nothing:     80 markets: least share / its bound 1.0008; below s1 D/(D+d+c): 0; mean years followed 64
+   makers of new units keep the gain:    80 markets: least share / its bound 1.0017; below s1 D/(D+d+c): 37; mean years followed 62
+4. No new savings at all: a steady error after ten years, mistaken own every unit and a fifth of all money
+   from  50%: payout 1%: 48.2%, payout 2%: 46.6%, payout 4%: 43.5%
+   from 200%: payout 1%: 178.7%, payout 2%: 160.2%, payout 4%: 130.6%
+   savings 0.5% of all money a year, bill 1%: part that stays 0.33, half of the way in 46 years
+5. Closed paths (Propositions 4.1 and 4.2)
+   crowd alone: 0.00000; with others: crowd loses 0.01002, others gain 0.01002
+   100 persons alone in the market: together -0.00000, the losers among them 2.1554
+   follower: loss 0.00884, formula 0.00884
+6. Sums on printed figures (India, year to March 2026; Indian saving)
+   income under 5  lakh: 73% of traders, loss 1.03 lakh each, at least 20.5%
+   income 5 to 10  lakh: 19% of traders, loss 1.86 lakh each, 18.6 to 37.2%
+   income 10 to 25 lakh: 6% of traders, loss 3.43 lakh each, 13.7 to 34.3%
+   income 25 to 50 lakh: 1% of traders, loss 5.97 lakh each, 11.9 to 23.9%
+   not new: 88% of the net loss; lost in each of five years: 5.2% of persons, 31% of the net loss
+   entrants still trading, 1 and 10 years: 44.1 and 27.0, a yearly 5.5% between; from 2 years on 4.1%
+   saving 2024-25: 21.7 and 7.1% of GDP
+   Nasdaq: a third of the whole gap of 5.4 points is 1.8; New York: a third of 1.26 is 0.42
+   costs in the net loss, year to March 2026: 26%
+   Taiwan: 4.7 and 3.6% a month are 44 and 36% in twelve months

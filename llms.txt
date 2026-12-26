@@ -1,6 +1,22 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.12`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.13`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.13
+
+Edition v53.13 brings two new background texts, *Are the losers the same people?* with Chapter 10 and *Which shapes can a wrong price have in time?* with Chapter 5, a new Section 5.9.3, and three sentences in Chapters 10 and 11.
+
+What speaks against them, and what is not shown:
+
+- Published studies do not show the shape that is mostly told of a boom (years up, weeks down, a long low) as the usual one, and for house prices they speak against the sudden fall.
+- Our first thought about the losers was wrong. We had expected that a small yearly loss keeps the same people in and that a large one needs new ones. In a simple model the size of the loss decides only how fast the money is used up.
+- The models have invented figures and have not been tested. No study that we found follows the stake, losses, wages and quitting of the same persons.
+- That new people or new income can keep the mistaken in a market was known, and so were the sums on swings of mood. The text says by whom. Many works were read as drafts, in part or as abstracts, and three could not be opened.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these texts yet.
+
+*Are the losers the same people?* (10 pages, Chapter 10): wages bring new money to those who lose, and it is the rate of quitting that decides whether the persons are the same. A steady error costs its holders little where little is paid out. Under stated conditions, which can end, a part of the mistaken money stays as long as savings go on coming in. In India those who traded and lost in each of five years were 5 per cent of the traders and bore 31 per cent of the net loss, so a small core stays and most of the loss falls on others.
+
+*Which shapes can a wrong price have in time?* (12 pages, Chapter 5): in a model with invented numbers some shapes cannot be. A price does not fall below its value because believers leave, unless units were made or sold by others. A small boom leaves no hole that is both deep and long. The shape that is mostly told is possible but rare. It becomes common if nearly all believers leave at the same time, with loans or without.
 
 ## Corrected and new in v53.12
 
@@ -574,6 +590,7 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/seeing-wrong/background/least-wait.pdf`: "Why an absurd price cannot be refuted in time", 7 pages.
 - `monograph/seeing-wrong/background/which-wrong-prices.pdf`: "Which wrong prices can be found out, and which cannot", 8 pages.
 - `monograph/going-wrong/background/absurd-prices.pdf`: "Absurd prices", 28 pages.
+- `monograph/going-wrong/background/which-shapes.pdf`: "Which shapes can a wrong price have in time?", 12 pages.
 - `monograph/fast-moves/background/prices-that-move-without-a-reason.pdf`: "Prices that move without a reason", 27 pages.
 - `monograph/fast-moves/background/when-nobody-knows.pdf`: "When nobody knows", 50 pages.
 - New: `docs/open-science.html`, on why the work is published continuously. Cite an edition by its number, date and version DOI, since a file can keep its name while its text is corrected.
@@ -623,6 +640,7 @@ Edition v50.1 corrects what we said about our own formula for the size of an err
 - `monograph/what-helps/background/when-does-a-smaller-mistake-last-longer.pdf`: "When does a smaller mistake last longer?", 8 pages.
 - `monograph/who-pays/background/who-wins.pdf`: "Who wins, and what can be seen from outside", 48 pages, companion work.
 - `monograph/who-pays/background/harmless-apart.pdf`: "Harmless apart, not together", 10 pages.
+- `monograph/who-pays/background/are-the-losers-the-same-people.pdf`: "Are the losers the same people?", 10 pages.
 - `monograph/how-large/background/when-the-terms-change.pdf`: "When the terms change", 75 pages, companion work.
 - `monograph/how-large/background/two-accounts.pdf`: "Two accounts for the least error", 12 pages.
 - `monograph/how-large/background/best-pay.pdf`: "The best way to pay those who correct prices", 21 pages.

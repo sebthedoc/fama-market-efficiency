@@ -195,7 +195,7 @@ Studies so far: speaks against 7, mixed 8, cannot tell 28, in line with it 6. A 
 | 5.6 Stories | How a choice passes from one person to another, what lies between that and a price, and when following others is reasonable. |
 | 5.7 Borrowed money | How lending can lift a price, what has been seen, and what speaks against credit as the cause. |
 | 5.8 Pushed on purpose | Buying, praising and selling, misstated accounts, and how much of it is seen. |
-| 5.9 Side by side | Five conditions against five cases, and which sharp rises ended badly. |
+| 5.9 Side by side | Five conditions against five cases, which sharp rises ended badly, and whether the cause of a boom can be read from its shape. |
 | 5.10 What the evidence says about our results | Published studies held against four results of the chapter: none was put to a full test and the signs are mixed. Letting doubters sell short did not lower prices in two good tests, and the border for people who follow the price has not been tested. |
 | 5.11 What is open | Three questions, and what the chapter comes to. |
 
@@ -203,7 +203,7 @@ The text is [how-prices-go-wrong.pdf](how-prices-go-wrong.pdf). Its source is `c
 
 ## What changed last
 
-Edition v53.5, 25 December 2026. A laboratory study in which prices did not follow the average mistake is told more exactly: what was drawn and judged, the figures for experienced traders, and where the difference may be chance.
+Edition v53.13, 26 December 2026. New is Section 5.9.3, with a background text. It asks which shapes a wrong price can have in time. In a model with invented numbers some shapes cannot be, and the one that is mostly told (years up, weeks down, a long low) is possible but rare, unless nearly all believers leave at the same time. Published studies do not show it as the usual shape.
 
 ## Background texts
 
@@ -219,6 +219,7 @@ The proofs and further detail stand in these older texts.
 | Trading itself moves the price | [*What trading does to a price*](background/what-trading-does-to-a-price.pdf), Sections 1, 2.1 and 2.2, 2.5, 5.3, 6.1 to 6.3; [*A billion investors*](background/a-billion-investors.pdf), Section 10.7; [*Prices that move without a reason*](../fast-moves/background/prices-that-move-without-a-reason.pdf), Section 2.3 |
 | Borrowed money | [*Markets side by side*](../markets/background/markets-side-by-side.pdf), Section 4 |
 | Prices pushed on purpose | [*Markets side by side*](../markets/background/markets-side-by-side.pdf), Section 5 |
+| Can the cause be read from the shape? | [*Which shapes can a wrong price have in time?*](background/which-shapes.pdf) (new in v53.13; goes with [*What do loans add to a wrong price?*](../markets/background/what-do-loans-add.pdf) beside Chapter 13) |
 | Which sharp rises end badly, and the causes side by side | [*Absurd prices*](background/absurd-prices.pdf), Section 3.1; [*A billion investors*](background/a-billion-investors.pdf), Section 10.9 |
 
 Longer versions and extra detail are in `background/`. To correct or extend this chapter, see [how to take part](../../CONTRIBUTING.md).

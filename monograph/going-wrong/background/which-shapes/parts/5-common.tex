@@ -1,0 +1,58 @@
+\section{What makes the shape common}\label{sh:sec:common}
+\subsection{Not the usual suspects}
+We drew 2,000 markets by lot: $q$ from 0.3 to 0.9, talk from 0.3 to 1.5 a year, giving up from 0.03 to 0.3, $C$ from 0.05 to 1, $\mu$ from 0.02 to 0.4, $\kappa$ from 0 to 4, the money of a newcomer from 0.2 to 1.2. Then we added one fact at a time to the same markets. We say that a market has the \emph{full shape} if the rise from 10 to 90 per cent of the top takes three years or more with at most 15 per cent of it in any month, half of the whole fall comes in one month, and the price is at least 0.1 below the value and needs three years or more to come back. These marks were set before the counts. Lenders look at the price again after a week.
+
+\begin{table}[htbp]\centering\small
+\caption{Markets of 2,000 with each part and with all three. The last columns count those of the full shape whose way back takes at most ten years, and give the middle of the times back. ``After 5 \%'' means as soon as the price is 5 per cent below its top. Owners who hold on give up five times more slowly while they stand at a loss. A call of 98 \% means that lenders bring their limit $C$ down to 2 \% of what it was, for good. Believers leave together once; those who stay go on winning others. Computed.}\label{sh:tab:common}
+\begin{tabular}{@{}L{5.2cm}rrrrrr@{}}\toprule
+Added & rise & fall & hole & all three & in 10 y. & middle\\ \midrule
+nothing & 1209 & 370 & 77 & 6 & 4 & 5.9\\
+owners at a loss hold on & 1205 & 371 & 109 & 12 & & \\
+units take 3 years to build & 1203 & 372 & 147 & 4 & & \\
+no new loans after 5 \% & 1266 & 314 & 95 & 5 & & \\
+no newcomers after 5 \% & 1266 & 327 & 159 & 7 & & \\
+units last 10 times longer & 1212 & 389 & 846 & 28 & & \\
+lenders call 98 \% after 5 \% & 1266 & 1540 & 90 & 36 & 29 & 4.3\\
+the same, and units last & 1264 & 1432 & 847 & 449 & 25 & 30.7\\ \midrule
+50 \% of believers leave after 5 \% & 1225 & 1650 & 45 & 8 & 7 & 6.5\\
+90 \% leave & 1240 & 1893 & 485 & 344 & 305 & 4.4\\
+90 \% leave, spread over a month & 1240 & 1885 & 457 & 325 & 289 & 4.4\\
+90 \% leave, spread over half a year & 1240 & 674 & 410 & 46 & 39 & 3.9\\
+99 \% leave & 1243 & 1897 & 814 & 554 & 461 & 5.2\\
+99 \% leave, and units last & 1239 & 1921 & 1455 & 966 & 13 & 32.8\\ \midrule
+no loans at all: nothing added & 1459 & 0 & 0 & 0 & & \\
+no loans: 99 \% leave & 1459 & 1667 & 643 & 528 & 449 & 5.2\\
+\bottomrule\end{tabular}\end{table}
+
+The four facts that we thought of first do next to nothing. The one that makes the shape common is that believers leave together, and it does so with loans or without. We had at first written that no single fact does it. An AI session set to break that sentence broke it with this one.
+
+\subsection{Why leaving together does it}
+\begin{proposition}\label{sh:thm:together} Let there be no loans, and $s<1$, so that the price stays above zero. Let the share $x$ of the believers' units be sold at once, with no new money coming in at that moment. Then the price falls at once by $x(e+s)$, to the error $(1-x)e-xs$. It lands below the value exactly if
+\begin{equation}\label{sh:eq:x} x>\frac{e}{e+s}. \end{equation}
+If all leave and nobody follows them, it lands $s$ below the value, never goes lower, and comes back as slowly as Proposition~\ref{sh:thm:back} says.\end{proposition}
+\begin{proof} Those who stay have no debt to pay and no new money, so they neither sell nor buy. $U=e+s$ falls to $(1-x)U$, and (\ref{sh:eq:clear}) gives the rest. If $U=0$ then $e=-s$, and since $e<0$ units only go.\end{proof}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}\begin{axis}[width=0.86\linewidth,height=6cm,xmin=0,xmax=45,ymin=0.7,ymax=1.35,xlabel={years},ylabel={price, value 1},axis lines=left,ytick={0.7,0.8,0.9,1,1.1,1.2,1.3},legend style={draw=none,font=\small,at={(0.98,0.98)},anchor=north east},legend cell align=left]
+\addplot[black,dotted,very thick] coordinates {(0.00,1.008) (1.50,1.019) (2.30,1.031) (2.85,1.044) (3.27,1.057) (3.62,1.069) (3.93,1.082) (4.20,1.094) (4.45,1.107) (4.67,1.119) (4.90,1.132) (5.12,1.145) (5.35,1.158) (5.58,1.171) (5.80,1.185) (6.03,1.197) (6.25,1.210) (6.50,1.222) (6.78,1.234) (7.12,1.247) (7.65,1.259) (9.15,1.253) (9.68,1.241) (10.12,1.228) (10.53,1.216) (10.90,1.204) (11.28,1.192) (11.68,1.179) (12.08,1.167) (12.50,1.154) (12.95,1.142) (13.43,1.129) (13.95,1.117) (14.53,1.105) (15.18,1.092) (15.93,1.080) (16.82,1.068) (17.95,1.056) (19.45,1.044) (20.95,1.035) (22.45,1.029) (23.95,1.024) (25.45,1.020) (26.95,1.017) (28.45,1.015) (29.95,1.013) (31.45,1.012) (32.95,1.010) (34.45,1.009) (35.95,1.008) (37.45,1.007) (38.95,1.006) (40.45,1.006) (41.95,1.005) (43.45,1.005) (44.95,1.004)};\addlegendentry{believers leave one by one}
+\addplot[black,thick] coordinates {(0.00,1.008) (1.50,1.019) (2.30,1.031) (2.85,1.044) (3.27,1.057) (3.62,1.069) (3.93,1.082) (4.20,1.094) (4.45,1.107) (4.67,1.119) (4.90,1.132) (5.12,1.145) (5.35,1.158) (5.58,1.171) (5.80,1.185) (6.03,1.197) (6.25,1.210) (6.50,1.222) (6.78,1.234) (7.12,1.247) (7.65,1.259) (9.15,1.253) (9.68,1.241) (10.12,1.228) (10.53,1.216) (10.90,1.204) (11.02,0.769) (11.20,0.781) (11.40,0.794) (11.60,0.806) (11.83,0.819) (12.08,0.832) (12.33,0.844) (12.60,0.856) (12.90,0.869) (13.22,0.881) (13.60,0.893) (14.00,0.906) (14.47,0.918) (15.03,0.931) (15.68,0.943) (16.48,0.955) (17.53,0.967) (19.03,0.979) (20.53,0.987) (22.03,0.991) (23.53,0.995) (25.03,0.997) (26.53,0.998) (28.03,0.999) (29.53,0.999) (31.03,0.999) (32.55,1.000) (34.05,1.000) (35.55,1.000) (37.05,1.000) (38.55,1.000) (40.05,1.000) (41.55,1.000) (43.05,1.000) (44.55,1.000)};\addlegendentry{all leave at once}
+\addplot[black,dashed] coordinates {(0.00,1.008) (1.50,1.019) (2.30,1.031) (2.85,1.044) (3.27,1.057) (3.62,1.069) (3.93,1.082) (4.20,1.094) (4.45,1.107) (4.67,1.119) (4.90,1.132) (5.12,1.145) (5.35,1.158) (5.58,1.171) (5.80,1.185) (6.03,1.197) (6.25,1.210) (6.50,1.222) (6.78,1.234) (7.12,1.247) (7.65,1.259) (9.15,1.253) (9.68,1.241) (10.12,1.228) (10.53,1.216) (10.90,1.204) (11.02,0.769) (12.53,0.779) (14.03,0.789) (15.53,0.798) (17.05,0.807) (18.55,0.816) (20.05,0.824) (21.55,0.832) (23.05,0.839) (24.55,0.846) (26.05,0.853) (27.55,0.859) (29.05,0.865) (30.55,0.871) (32.08,0.877) (33.58,0.883) (35.08,0.888) (36.58,0.893) (38.08,0.897) (39.58,0.902) (41.08,0.906) (42.58,0.910) (44.08,0.914)};\addlegendentry{the same, units last ten times longer}
+\addplot[gray,thin] coordinates {(0,1) (45,1)};
+\end{axis}\end{tikzpicture}
+\caption{One rise and three ways down, without any loans. All believers leave when the price is 5 per cent below its top. The rise is the same line in all three. Invented numbers.}\label{sh:fig:together}\end{figure}
+
+\emph{The rise and the fall no longer hang together.} Under fixed rules for loans a sudden fall has to be prepared by a high price, and a high price that can break has mostly run up. If people leave together, the fall takes nothing from the rise but the units that were made in it. Then the full shape is three facts side by side: a calm rise, enough units made, and units that go slowly.
+
+\emph{Why it must be nearly all.} By (\ref{sh:eq:x}), with an error of 0.3 and 0.1 units made, three quarters of the believers can go and the price has only come down to the value. The hole begins with the last quarter. But depth is not the whole reason why the row for one half is almost empty. In 354 of the 2,000 markets the rise is calm, the fall is sudden and the price does come to lie 0.1 or more below the value, and yet only 8 have the full shape: the way back is too short. Those who stay go on holding units and winning others, so the price is back at the value as soon as the units made have shrunk to what believers hold, and not only when they are gone.
+
+\emph{What lasting units add.} If units go as quickly as they come, quick building makes a deep hole and also closes it soon. If they last, the two no longer work against each other. The price of this is time: the middle way back is then some 30 years.
+
+\emph{Loans are one way of making people leave together.}
+\begin{proposition}\label{sh:thm:call} If lenders bring the total at once from $D$ down to $C'$, and no buyer with new money comes in, the price falls by at least $(D-C')/P$, with $P$ the price before.\end{proposition}
+\begin{proof} Borrowers must find $D-C'$. A unit brings at most $P$, so at least $(D-C')/P$ units are sold, and each lowers the price by 1. If they cannot pay, all $U$ units are sold, and $U\ge D/P$ as long as the debt was covered.\end{proof}
+No condition on $q$ is needed here, so with a call the break can come with loans of less than half the price. But only the part of the units that stands on loans is moved, and so calls do less than a common leaving. They must also be quick: spread over three months they give the shape in fewer than one market in two hundred, and where units last ten times longer in 116 of the 2,000 instead of 449.
+
+\Meaning
+Chapter~5 asks when the mistakes of many point the same way. For the height of a price it is enough that they do so over years, one person after another. For a sudden fall something else must be alike: the moment of giving up. The two need not have the same cause. A story can gather a crowd slowly, and a price, a letter from a lender or a piece of news can send it away in a week.
+
+We have put the common leaving in by hand. The model says what follows from it and not why it happens. In print there are several reasons: a sign that all can see and on which all act \citep{abreubrunnermeier2003}, news that comes faster in good times, so that the turn is learned at once \citep{veldkamp2005}, and loans.

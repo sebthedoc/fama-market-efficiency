@@ -1,0 +1,12 @@
+M, step 0.001
+  top 0.335 low -0.255 | up 10-40 1.40 40-90 3.79 | down 90-40 6.28 40-10 4.73 | back 90-40 1.96 40-10 5.03 | month 1.093->0.745 = 59% of fall at year 20.6, units 0.305 | best month of rise 12%
+M, step 0.0005
+  top 0.335 low -0.246 | up 10-40 1.40 40-90 3.79 | down 90-40 6.28 40-10 4.73 | back 90-40 1.86 40-10 5.29 | month 1.093->0.754 = 58% of fall at year 20.6, units 0.305 | best month of rise 12%
+lenders a tenth of a year behind
+  top 0.336 low -0.218 | up 10-40 1.45 40-90 3.67 | down 90-40 6.26 40-10 4.97 | back 90-40 2.06 40-10 5.26 | month 0.940->0.868 = 13% of fall at year 21.0, units 0.296 | best month of rise 7%
+no loans-like share .5
+  top 0.459 low -0.001 | up 10-40 2.22 40-90 2.16 | down 90-40 2.89 40-10 3.79 | back 90-40 10.14 40-10 13.94 | month 1.331->1.323 = 2% of fall at year 9.6, units 0.347 | best month of rise 2%
+kap .01 (hardly any units)
+  top 0.564 low 0.000 | up 10-40 1.33 40-90 4.41 | down 90-40 8.39 40-10 3.72 | back 90-40 0.00 40-10 0.00 | month 1.315->1.257 = 10% of fall at year 20.4, units 0.004 | best month of rise 8%
+60 per cent leave when the crowd turns
+no price at 9.606

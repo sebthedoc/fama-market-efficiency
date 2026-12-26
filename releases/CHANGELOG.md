@@ -2,6 +2,22 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.13, 26 December 2026
+
+Edition v53.13 brings two new background texts, *Are the losers the same people?* with Chapter 10 and *Which shapes can a wrong price have in time?* with Chapter 5, a new Section 5.9.3, and three sentences in Chapters 10 and 11.
+
+What speaks against them, and what is not shown:
+
+- Published studies do not show the shape that is mostly told of a boom (years up, weeks down, a long low) as the usual one, and for house prices they speak against the sudden fall.
+- Our first thought about the losers was wrong. We had expected that a small yearly loss keeps the same people in and that a large one needs new ones. In a simple model the size of the loss decides only how fast the money is used up.
+- The models have invented figures and have not been tested. No study that we found follows the stake, losses, wages and quitting of the same persons.
+- That new people or new income can keep the mistaken in a market was known, and so were the sums on swings of mood. The text says by whom. Many works were read as drafts, in part or as abstracts, and three could not be opened.
+- The proofs were written by AI systems and read by other sessions of AI. No human referee has seen them. The ledger has no records of these texts yet.
+
+*Are the losers the same people?* (10 pages, Chapter 10): wages bring new money to those who lose, and it is the rate of quitting that decides whether the persons are the same. A steady error costs its holders little where little is paid out. Under stated conditions, which can end, a part of the mistaken money stays as long as savings go on coming in. In India those who traded and lost in each of five years were 5 per cent of the traders and bore 31 per cent of the net loss, so a small core stays and most of the loss falls on others.
+
+*Which shapes can a wrong price have in time?* (12 pages, Chapter 5): in a model with invented numbers some shapes cannot be. A price does not fall below its value because believers leave, unless units were made or sold by others. A small boom leaves no hole that is both deep and long. The shape that is mostly told is possible but rare. It becomes common if nearly all believers leave at the same time, with loans or without.
+
 ## v53.12, 26 December 2026, 00:24:32 UTC
 
 Edition v53.12 brings four new background texts (two with Chapter 7, one each with Chapters 11 and 13), a new Section 13.11, and a new section in *When does a wrong price last?*, the background text of Chapter 6.

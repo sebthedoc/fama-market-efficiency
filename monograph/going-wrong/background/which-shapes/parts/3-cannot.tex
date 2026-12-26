@@ -1,0 +1,56 @@
+\section{What cannot happen}\label{sh:sec:cannot}
+\subsection{Below the value with nothing built}
+\begin{proposition}\label{sh:thm:below} If no units were made, nobody is short, and the others want what they always wanted, the price is never below the value, whoever among the believers sells and however fast.\end{proposition}
+\begin{proof} $e=U-s$ with $s=0$, and $U$ is not below zero.\end{proof}
+Its use is the other way round. A price below its value says that one of three things was there: units made, units sold short, or units sold by people who held them for other reasons. A fourth, that the others came to want less, is a change that the model does not have, and in real cases it is often the first to look for.
+
+\subsection{A sudden fall when people leave one by one}
+\begin{proposition}\label{sh:thm:slow} Without loans, and with no units ever made, $e'\ge-(a+c)\,e$, whatever makes people join. From 90 to 40 per cent of its top the error needs at least $0.81/(a+c)$ years, and from 40 to 10 per cent at least $1.39/(a+c)$.\end{proposition}
+\begin{proof} In a short time $dt$ those who give up sell $aU\,dt$ units, and those who stay sell units worth $cPU\,dt$, that is $cU\,dt$ units. Newcomers and payouts only add. So $U'\ge-(a+c)U$, and $e=U$. The times are $\ln(0.9/0.4)$ and $\ln(0.4/0.1)$ over $a+c$.\end{proof}
+With units made there is still a greatest speed, only a higher one: $e'=U'-s'\ge-(a+c)(e+s)-\mu\max(\kappa e-s,0)$. The two times then no longer hold, but building alone does not make a fall sudden either. In the 2,000 markets of Section~\ref{sh:sec:common} without loans no month had half of the fall.
+If a tenth of the believers give up in a year and the others take out one and a half per cent, the first part takes 7 years or more. The rate $a$ may change over time; then the largest value it takes counts. This is where a common leaving enters: it is a large $a$ for a short time (Section~\ref{sh:sec:common}).
+
+\begin{proposition}\label{sh:thm:loans} Let all believers borrow up to the share $q$, let the total $C$ not be reached, and let lenders follow the price at once. As long as $q(P+U)<P$,
+\begin{equation}\label{sh:eq:speed} P'\ \ge\ -\,\frac{aE+cPU+(d+z)D+(1-q)P\,s'_+}{P-q(P+U)}, \end{equation}
+with $E=(1-q)PU$ the believers' own money, $D=qPU$ their debt, and $s'_+$ the units made a year, zero if units shrink.\end{proposition}
+\begin{proof} Own money changes by $E'=UP'+F$, where $F$ is money coming in less money going out. As $E=(1-q)PU$, also $E'=(1-q)(P'U+PU')$. Put in $U'=P'+s'$ from (\ref{sh:eq:clear}). This gives $P'\,[P-q(P+U)]=F-(1-q)Ps'$, and $F$ is at least $-(aE+cPU+(d+z)D)$.\end{proof}
+So loans do not make a fall sudden by being there. They take the limit on its speed away when $q(P+U)$ comes up to $P$. In words: when the price falls by a little, the loans called on all units held come to as much as the units that must be sold bring in. Without new units this is the height $P_q=q/(2q-1)$ of \emph{What do loans add to a wrong price?} (Chapter~13), which exists only for loans of more than half the price.
+
+\subsection{A break with no run before it}
+\begin{proposition}\label{sh:thm:run} Let the number of units and the rules $q>\frac12$ and $C$ be fixed, all believers borrow as much as they get, and lenders follow the price with a delay so short that it can be neglected. Let the price start below $P_q$, and let $F_0$ be the most money that believers take out in a year, interest included. Until the price has jumped upwards from $P_q$, it can fall in the time $t$ by no more than
+\[ \sqrt{2F_0\,t/(2q-1)}. \]
+So there is no break without a run upwards before it.\end{proposition}
+\begin{proof} Let $\Pi$ be the money paid for the believers' units less the debt on them. With fixed units $e=U$, and the others give up units along their demand, so $\Pi=e+e^2/2-D$. It changes only by money that comes in or goes out: $E=PU-D$ changes by $UP'+F$, so $P\,U'-D'=F$, and $P\,U'$ is the change of $e+e^2/2$. Hence $\Pi'\ge-F_0$, also in a sudden move.
+
+Below $P_q$ (and with $C$ not reached) $D=qPe$, and the derivative of $\Pi$ by $e$ is $1+e-q(1+2e)=(2q-1)(e_q-e)$, with $e_q=P_q-1$. This is positive. A fall by $\delta$ therefore lowers $\Pi$ by at least $(2q-1)\delta^2/2$, and that is at most $F_0t$. If $C$ is reached below $P_q$, then $D=C$ from there on, $\Pi$ rises by $1+e$ for each step of $e$, which is more, and there is no height at which the price breaks. Otherwise no price stays between $P_q$ and the height where the debt reaches $C$, and from below the price leaves $P_q$ only upwards, by the theorem on runs in the text of Chapter~13. The heights from which it could break lie above that stretch.\end{proof}
+Three ways out are left, and each is a fact that can be looked for. Lenders may change their rule. Units may be made in the rise. Or some believers may hold without loans and sell late.
+
+\begin{proposition}\label{sh:thm:door} Let $q>\frac12$, all believers borrow, and $s<1$ units have been made. The stretch at which no price stays begins at
+\[ P_q(s)=\frac{q\,(1-s)}{2q-1},\qquad\text{and it exists only if}\quad C>C_0\,(1-s)^2,\quad C_0=\frac{q^2(1-q)}{(2q-1)^2}. \]\end{proposition}
+\begin{proof} Put $U=P-1+s$ into $q(P+U)=P$. This gives $P_q(s)$ and $U=(1-q)P/q$. The debt there is $qPU=(1-q)P_q(s)^2$, and the stretch exists only if $C$ is larger.\end{proof}
+So with $C$ a little below $C_0$ there is no such stretch in the rise, and there is one later, when units have been added and the price sags. \emph{Building opens the door through which the price then falls.} This is how a calm rise and a sudden fall can come from one fixed rule for loans.
+
+\subsection{A deep and long hole after a small boom}
+\begin{proposition}\label{sh:thm:hole} Let units follow (\ref{sh:eq:units}), with no short sales and no sales by the others out of their normal holdings. Let $A$ be the error above the value, added up over time (error times years) since $s=0$. Let $f$ be the depth of the lowest point below the value, and $T$ the time from there until the error is first a tenth as deep. Then
+\begin{equation}\label{sh:eq:hole} f\le\mu\kappa A,\qquad f\,T\le2.31\,\frac{\mu}{w}\,\kappa A. \end{equation}\end{proposition}
+\begin{proof} $s'$ is at most $\mu\kappa e$ above the value and at most zero below it. So $s_0$, the units at the lowest point, is at most $\mu\kappa A$. As $e\ge-s$, also $f\le s_0$. Below the value $s'\le-ws$, so after the time $t$ at most $s_0\exp(-wt)$ is left, and the error is above $-f/10$ at the latest when that is $f/10$. So $T\le\ln(10s_0/f)/w$. With $y=f/s_0\le1$ we get $fT\le(s_0/w)\,y\ln(10/y)$, which grows with $y$ up to $y=1$, where $\ln10<2.31$.\end{proof}
+The hole is paid for by the boom. How far a hole can outlast the boom depends on the ratio $\mu/w$: how quickly units come, against how quickly they go. The other way round nothing follows: a long boom may leave no hole at all, by Proposition~\ref{sh:thm:below}.
+
+\begin{proposition}\label{sh:thm:back} When all believers are gone, nobody follows them and $s<1$, the hole closes at the rate $w(1+\kappa)$ a year as long as $s\le1/\kappa$, and more slowly while $s$ is larger. From 90 to 10 per cent of its depth takes $\ln9/(w(1+\kappa))$ years or more.\end{proposition}
+\begin{proof} Then $e=-s$, and by (\ref{sh:eq:units}) $s'=-w(s+\min(\kappa s,1))$, which is $-w(1+\kappa)s$ if $\kappa s\le1$.\end{proof}
+
+\subsection{A fall on a day that everybody knows}
+If somebody with money without limit and with small costs is certain that the price falls by a fixed amount on a certain day, there is no such fall on that day. Selling just before and buying back just after earns the whole step, while the cost of holding shrinks with the time between. This is the usual argument against a sure gain, and it is not ours. It is also the least robust statement here. With limited money, or a fall whose size is uncertain, part of the step can stay.
+
+\begin{table}[htbp]\centering\small
+\caption{What is not possible in the model, and which facts would make it possible.}\label{sh:tab:cannot}
+\begin{tabular}{@{}L{5.6cm}L{5.4cm}L{3.2cm}@{}}\toprule
+Not possible & unless & \\ \midrule
+Below the value & units were made, sold short, or sold by the others & Prop.~\ref{sh:thm:below}\\
+Sudden fall without loans & many leave at the same time & Prop.~\ref{sh:thm:slow} and the words after it\\
+Sudden fall with loans while $q(P+U)$ is well below $P$ & lenders call, or many leave at once & Prop.~\ref{sh:thm:loans}\\
+Break with no run before it & lenders change their rule, units are made, or some hold without loans & Prop.~\ref{sh:thm:run}, \ref{sh:thm:door}\\
+Deep and long hole after a small boom & units go much more slowly than they come & Prop.~\ref{sh:thm:hole}\\
+Fall on a day known for certain & money is limited or the size uncertain & usual argument\\
+\bottomrule\end{tabular}\end{table}
+News about the value is left out of the model, and it can of course make any price fall on any day.
