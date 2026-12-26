@@ -2,6 +2,28 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.27, 26 December 2026
+
+Edition v53.27 settles seven more questions that other researchers left open in print, and a part of two others: on what a seller of information can earn with fixed prices, on honest rules for three bidders, on forecasts that are scored together, on what a group expects, on learning from others, on fair bets against a family of models, on slowed learning, on fire sales, and on budgets that add up. Lean has checked the statement of each answer.
+
+- *Fixed prices for information* (Zhang, Liu and Wang, 2026, pages 3, 12 and 14 of arXiv 2610.34369v1). Somebody who sells reports on several offers at prices that are fixed before the search begins can always earn more than one third of what the information is worth to the buyer: at least 1003/3000 of it, however many offers there are. The authors had shown one third and asked whether more is always possible. This is for offers that do not depend on each other and are each worth either a high or a low amount. The best share is not known.
+- *Honest rules for three bidders* (Loiseau, Mauras and Xu, 2026, page 27 of arXiv 2603.18668v1). To find the best one is NP-hard already for three bidders, in the general model of the paper, in which a value need not rise with the information. If values must rise with it, the question stays open.
+- *Forecasts scored together* (Frongillo and Kash, 2015, Conjecture 14). Two figures can be scored together although one of them is no ratio of averages in any form. That such ratios can be scored together is the authors' own result.
+- *What a group expects* (Golub and Morris, 2020, page 37 of arXiv 2009.13802v1). The bound of the authors, with the same simple ratio, also holds when some signals never occur and not everybody is linked to everybody. The authors expected that a higher power would be needed. The constant depends on the smallest link of the network.
+- *Learning from others* (Dasaratha and He, 2026, page 14 of arXiv 1911.10116v11). Whoever watches whom, in the long run somebody gains at most 2 - 1/K signals per generation, where K is the size of a generation. The bound is reached when everybody watches everybody. Lean starts from the authors' formula for the best action.
+- *Fair bets against a family of models* (Zhang, Ramdas and Wang, 2024, page 28 of arXiv 2305.16539v4). Without a condition the conjecture is false: a bet can grow without limit against a mixture of the models for which it is fair. If the family contains all its mixtures, the conjecture is right. The authors had said that conditions may be needed; the weakest one is not found.
+- *Slowed learning* (Jin, 2026, page S13 of the supplement to arXiv 2610.11615v1). If learning is slowed by a fixed power, no story ever wins for good. With a power that falls at a suitable rate one can, as an example shows.
+- *Fire sales, a part* (Bertschinger and others, 2023, page 19 of arXiv 2206.14429v3). If funds may sell their assets in unequal parts, an equilibrium need not exist: we give two funds and two assets for which no pair of fixed plans is stable. Which cases have an equilibrium, and how to compute it, stays open.
+- *When budgets add up, a part* (Devanur, Dudík, Huang and Pennock, 2015, page 8 of arXiv 1510.02045v1). The authors' condition on angles is necessary for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.26, 26 December 2026, 04:55:49 UTC
 
 Edition v53.26 settles six more questions that other researchers left open in print: on markets with costly information, on buyers who may reveal what they know, on ascending auctions, on fast and reliable news, on auctions with a second market, and on a standard bet against a claim. Lean has checked the statement of each answer.

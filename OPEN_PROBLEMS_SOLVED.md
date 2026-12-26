@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 69 problems were open. We have solved them, six of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 78 problems were open. We have solved them, eight of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -68,13 +68,22 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [68. Is news that only reveals bad products the best there is?](#problem-68-simple-bad-news-does-not-give-every-best-trade-off) | Koh and Li, 2026 | No: in one example, news with three possible signals is both faster and more often right in the end than any news that only ever reveals a bad product. | whole | [Main.lean](proofs/open-problems-solved/koh-li-speed-balance-frontier/Main.lean) |
 | [69. Does a good reach the right owner when it can be resold after the auction?](#problem-69-an-auction-with-resale-puts-the-good-in-the-right-hands) | Babaioff, Immorlica, Li and Lucier, 2022 | Yes: with two buyers alike in expectation, the good always ends up with the one who values it more, whatever the bids look like. | whole | [Main.lean](proofs/open-problems-solved/babaioff-aftermarket-nonmonotone/Main.lean) |
 | [70. Can the standard bet against a claim of small errors be improved?](#problem-70-the-standard-bet-against-small-errors-cannot-be-improved) | Ramdas, Ruf, Larsson and Koolen, 2022 | Yes, when each new observation, given those before it, takes no single value with positive probability: no other fair bet does at least as well always and better sometimes. | whole | [Main.lean](proofs/open-problems-solved/subgaussian-nonatomic-admissibility/Main.lean) |
+| [71. How long does it take to find the best honest rule for three bidders?](#problem-71-the-best-honest-rule-for-three-bidders-is-np-hard-to-compute) | Loiseau, Mauras and Xu, 2026 | It is NP-hard, in the general model of the paper, in which a value need not rise with the information: no quick method exists unless P = NP. | whole | [General.lean](proofs/open-problems-solved/loiseau-mauras-xu-rd-n3/General.lean) |
+| [72. Which forecasts can be rewarded together and not only one by one?](#problem-72-two-forecasts-scored-together) | Frongillo and Kash, 2015 | No: two such figures can be scored together although one of them is no ratio of averages, in any form. | whole | [Main.lean](proofs/open-problems-solved/frongillo-kash-2015-nonseparable-conj-14/Main.lean) |
+| [73. How far can shared expectations stray from the view of the least informed?](#problem-73-the-least-informed-trader-and-the-length-of-the-chain) | Golub and Morris, 2020 | No: the same simple ratio still bounds the error when some signals never occur and not everybody is linked to everybody. | whole | [Main.lean](proofs/open-problems-solved/golub-morris-weaker-priors/Main.lean) |
+| [74. Can everybody learn faster if people watch different others?](#problem-74-less-than-two-signals-per-generation) | Dasaratha and He, 2026 | No: in the long run somebody always gains at most 2 - 1/K signals per generation, where K is the size of a generation. | whole | [Main.lean](proofs/open-problems-solved/two-signals-per-generation/Main.lean) |
+| [75. When can a fair bet expose a wrong family of models?](#problem-75-a-fair-bet-against-a-mixture-of-models) | Zhang, Ramdas and Wang, 2024 | Not as it stands: a bet can grow without limit against a mixture of the models it is fair for. If the family of models contains all its mixtures, the conjecture is right. | whole | [Main.lean](proofs/open-problems-solved/test-martingale-span-converse/Main.lean) |
+| [76. Does slower learning let the simpler story win?](#problem-76-two-stories-that-fit-equally-well) | Jin, 2026 | Not with a fixed power: then no story ever wins for good. With a power that falls at a suitable rate it can, as an example shows. | whole | [General.lean](proofs/open-problems-solved/jin-singular-equilibrium-fractional-posterior/General.lean) |
 | [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
+| [114. Can fixed prices for reports always earn more than one third of what the information is worth?](#problem-114-fixed-prices-for-reports-always-earn-more-than-one-third-of-the-value-of-information) | Zhang, Liu and Wang, 2026 | Yes. When each alternative has two possible values, fixed prices can always earn more than one third of what full information is worth: at least 1003/3000 of it, for every number of alternatives. | whole | [Main.lean](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
 | [35. How much is lost when several advisers cannot work together?](#problem-35-advisers-who-cannot-work-together-lose-more-than-a-square) | Jia, Wang and Xu, 2026 | In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open. | part | [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean) |
 | [36. How far can what people know drive their opinions apart, if their number is odd?](#problem-36-how-far-apart-opinions-can-be-among-an-odd-number-of-people) | Arieli and Babichenko, 2022 | Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. The rest stays open. | part | [Main.lean](proofs/open-problems-solved/polarization-odd/Main.lean) |
 | [60. For two experts, what does it cost to learn whom to trust and keep both honest?](#problem-60-for-two-experts-honest-reports-cost-less-than-was-believed) | Komiyama, Mehta, and Mortazavi, 2025 | For two experts it can be improved: a truthful way to choose between them has a regret of order sqrt(T) log T. Three or more experts stay open. | part | [Main.lean](proofs/open-problems-solved/komiyama-bandit-regret-rate/Main.lean) |
 | [61. Can people be paid by the information their answers carry, whatever they believe?](#problem-61-paying-for-information-whatever-people-believe) | Cvitanić, Prelec, Radas, and Šikić, 2026 | No, for the second of two questions: payments by information gain cannot be implemented for all beliefs. The first question stays open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/Main.lean) |
+| [87. Do fire sales come to rest when each fund chooses which assets to sell?](#problem-87-fire-sales-that-never-come-to-rest) | Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi, 2023 | An equilibrium need not exist: we give two funds and two assets for which no pair of fixed plans is stable. Which cases have an equilibrium, and how to compute it, stays open. | part | [Main.lean](proofs/open-problems-solved/bertschinger-2023-fire-sale-non-even-sales/Main.lean) |
+| [88. When do two like-minded traders move a price as far as one trader with both budgets?](#problem-88-when-the-budgets-of-like-minded-traders-add-up) | Devanur, Dudík, Huang and Pennock, 2015 | Yes for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open. | part | [Main.lean](proofs/open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -2085,6 +2094,190 @@ Let $e_t=\exp(X_1+\cdots+X_t-t/2)$. Let $g_t\ge 0$ be a function of $X_1,\ldots,
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/subgaussian-nonatomic-admissibility/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 71: The best honest rule for three bidders is NP-hard to compute
+
+*Who asked.* Patrick Loiseau, Simon Mauras and Minrui Xu, Complexity of Auctions with Interdependence, [arXiv 2603.18668](https://arxiv.org/abs/2603.18668), version 1 of 19 March 2026, Section 5.2, page 27 (also EC 2026):
+
+"Importantly, we will need to have $n = 4$ agents, as embedding an arbitrary formula within an instance with only three agents is not feasible with our current construction. We leave the complexity of computing $R^\ast_D$ when $n = 3$ as an intriguing open question."
+
+*The answer.* In the general model of the paper, where a value need not rise with the information, it is NP-hard. This holds also for telling apart the cases in which the best ratio is $1$ and in which it is above $\beta$, for every number $\beta\gt 1$. If all values must rise with the information, the question stays open.
+
+*What it means for prices and markets.* Bidders for an oil field or a company each hold a piece of information, and what the thing is worth to one depends on what the others know. A seller who wants it to go to the bidder who values it most must ask for that information, in a way that makes the truth the best reply. Not every rule can do this, so some value may be lost. The ratio $R^\ast_D$ measures the loss for the best rule without chance: at $1$ nothing is lost, at $4$ the winner may hold only a quarter of the highest value. The theorem says that already with three bidders there is no quick general method to find this number, or even to tell no loss from a large one, unless P = NP.
+
+*An example with invented figures.* The proof turns logic puzzles into auctions. A puzzle has some yes-or-no variables and some conditions, each of the kind "at least one of these three statements is true". Take $10$ variables and $20$ conditions. The auction then has three bidders, each with $91$ possible pieces of information, and a table with three values for each of the $753,571$ combinations. If the puzzle has a solution, some honest rule always gives the good to a bidder who values it most. If it has none, every honest rule will for some information pick a bidder with only a quarter of the highest value. So whoever could find the best rule quickly could also solve the puzzles quickly.
+
+*The exact theorem.* There are three agents with signals from $1$ to $k$ and whole positive values $v_i(s)$. A rule gives the good to one agent for each $s$. It is truthful if an agent who gets the good still gets it when only their own signal changes and their own value rises by this. Its ratio is the largest value of $\max_j v_j(s)$ divided by the value of the agent chosen at $s$. For every formula in which each clause has three literals, with $n$ variables and $m$ clauses, and for every whole number $c\ge 4$, there is an explicit table with $k=n+4m+1$, such that the least ratio of a truthful rule is $1$ if the formula can be satisfied and $c$ if it cannot.
+
+*From this to NP-hard.* The table has $3k^3$ entries of about $\log(c(n+m))$ digits. Each entry is found by going through $n+13m$ marked cells, whose places are given by formulas. So the table can be written down in polynomial time. This step is on paper.
+
+*What it does not say.* The paper builds its example with four agents so that values rise with the signals. Ours with three does not have this property.
+
+*Lean.* The file is [General.lean](proofs/open-problems-solved/loiseau-mauras-xu-rd-n3/General.lean), and the theorem to read is `main_gap_theorem`; `mkInstance_le` bounds the entries of the table. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/loiseau-mauras-xu-rd-n3/General.lean`.
+
+*Known before.* The model, the theorem for four agents, the result for two and the question are the work of Loiseau, Mauras and Xu. That satisfying such formulas is NP-hard is classical.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at Zenodo, and at the web by title, authors and topic, also for older theorems on matchings in three dimensions. We found no earlier solution. Not opened: the text in the proceedings, and the lists of citing works in Semantic Scholar and OpenAlex. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/loiseau-mauras-xu-rd-n3/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 72: Two forecasts scored together
+
+*Who asked.* Rafael Frongillo and Ian A. Kash, Vector-Valued Property Elicitation, COLT 2015, *JMLR Workshop and Conference Proceedings* 40, pages 1 to 18. The problem is Conjecture 14 on page 8:
+
+"Let $\Gamma(p) = [\gamma_1(p), \ldots, \gamma_k(p)]$ where each $\gamma_i : \mathcal{P} \to \mathbb{R}$ is elicitable. There exist totally nonseparable differentiable scores eliciting $\Gamma$ if and only if each $\gamma_i$ is a link of a ratio of expectations with the same denominator; that is, there exists $b : \Omega \to \mathbb{R}$ such that for each $i$ there exist $\phi_i : \Omega \to \mathbb{R}$ and invertible $\psi_i : \mathbb{R} \to \mathbb{R}$ such that $\gamma_i(p) = \psi_i^{-1}(\mathbb{E}_p[\phi_i]/\mathbb{E}_p[b])$."
+
+*The answer.* "Only if" is false. We give two figures that can each be asked for honestly, and one joint score for both that does not split into two. One of the two figures is not of the form named, with any denominator. "If" is the authors' own result.
+
+*What it means for prices and markets.* A bank, a weather service or a prediction market pays forecasters by a score, chosen so that the honest forecast earns the most on average. Often several figures are asked for at once, say a mean and a chance. One can always pay for each figure by its own score and add up. A joint score does more: what an error in one figure costs can depend on the other. Such scores were known for ratios of averages that share a denominator, and the conjecture says that there are no others. The example shows that there are, so the choice of figures that can be asked for in this way is wider.
+
+*An example with invented figures.* A forecaster gives the chances of three outcomes, $0.5$, $0.4375$ and $0.0625$. The second figure asked for is the chance of the first outcome, $0.5$. The first figure is a number $x$ that solves $x^2+(1+0.5)x=0.4375$, so $x=0.25$. With the score below, the honest report earns $1.3125$ on average. The report $(0.25,0.4)$ earns $0.0325$ less, and the report $(0.35,0.5)$ earns $0.0620$ less. If the score were a sum of two, both errors together would cost $0.0945$. They cost $0.0745$.
+
+*The exact theorem.* The outcomes are $0$, $1$ and $2$ with chances $p_0$, $p_1$ and $p_2$. Let $\gamma_2(p)=p_0$, and let $\gamma_1(p)$ be the solution $x\ge 0$ of $x^2+(1+p_0)x=p_1$. For a report $(x,y)$ let
+
+$$
+S(x,y,\omega)=(6x+y) 1_{\omega=1}+(x-2x^2+xy+6y) 1_{\omega=0}-3x^2-2x^3-xy-x^2y-xy^2-3y^2.
+$$
+
+Then:
+
+- each of $\gamma_1$ and $\gamma_2$ has a strictly proper score of its own;
+- under every $p$ the honest report $(\gamma_1(p),\gamma_2(p))$ earns more on average than any other report in the unit square;
+- on no open set of reports is $S$ a sum of a score for $x$ and a score for $y$;
+- there are no functions $\phi$, $b$ and no invertible $\psi$ with $E_p[\phi]/E_p[b]=\psi(\gamma_1(p))$ for all $p$.
+
+The same holds for every number of outcomes from three on, if all further outcomes are scored like outcome $2$.
+
+*What it does not say.* The example has two figures and finitely many outcomes. Which figures do allow such joint scores is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/frongillo-kash-2015-nonseparable-conj-14/Main.lean), and the theorems to read are `conjecture14_false` for three outcomes and `conjecture14_false_all_n` for any number from three on, which also says that the score is differentiable. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/frongillo-kash-2015-nonseparable-conj-14/Main.lean`.
+
+*Known before.* The notions, the result for ratios with a common denominator and the conjecture are the work of Frongillo and Kash. Fissler and Ziegel (*Annals of Statistics*, 2016; [arXiv 1503.08123](https://arxiv.org/abs/1503.08123)) write that they reject a conjecture of Frongillo and Kash. That is another one: whether figures can be asked for together of which one cannot be asked for alone. In Conjecture 14 each can be asked for alone.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at later papers of the two authors, at Fissler and Ziegel in the version on arXiv, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the article of Fissler and Ziegel as printed, and the full text of the authors' next paper, [arXiv 1506.07212](https://arxiv.org/abs/1506.07212). OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/frongillo-kash-2015-nonseparable-conj-14/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 73: The least informed trader and the length of the chain
+
+*Who asked.* Benjamin Golub and Stephen Morris, Expectations, Networks, and Conventions, [arXiv 2009.13802](https://arxiv.org/abs/2009.13802), version 1 of 29 September 2020, Section 8.3.1, page 37:
+
+"Indeed, we conjecture that the ratio $\varepsilon/\delta$ would be replaced by $C\varepsilon/\delta^\kappa$ for a number $\kappa$ that is increasing in the maximum path length in $\hat{B}$. Moreover, this adjustment would be necessary: In the more general setting we are discussing here, it is not possible to write a bound analogous to (17) that depends on $\varepsilon$ and our generalized $\delta$ only through $\varepsilon/\delta$."
+
+Here $\varepsilon$ says how often the signals of the well-informed are wrong, and $\delta$ is the smallest positive probability of a signal of the least informed. The path length is that of chains of people and signals.
+
+*The answer.* The replacement is not needed. The error is at most a constant times $\varepsilon/\delta$. As in the bound (17) of the paper, the constant depends on the numbers of states and signals and on the smallest positive network weight and prior weight.
+
+*What it means for prices and markets.* In a market where one buys in order to sell on, a price rests on what traders expect other traders to expect, and so on without end. Golub and Morris show that this chain of expectations ends near the first opinion of the trader who knows least, even if all others know the truth almost for certain. Their bound was for markets in which everybody deals with everybody and every signal can occur in every state. The answer says that the same measure of error does for sparse markets too. Long chains between traders can make the constant larger. They do not make the rare signals of the least informed count more than once.
+
+*An example with invented figures.* An asset is worth $0$ or $100$. Three traders stand in a line, and the one in the middle deals with both others. Trader 1, at one end, holds both values to be equally likely at first, so expects $50$. The two others start from a chance of $90$ percent for $100$. If the asset is worth $0$, trader 1 sees a bad signal. If it is worth $100$, trader 1 sees the bad signal with chance $\delta$ and a good one otherwise. The others see signals that are wrong with chance $\varepsilon$. With $\delta=0.1$ and $\varepsilon=0.01$ the chain of expectations ends at $75.03$. With $\varepsilon=0.001$ it ends at $56.01$, near the $50$ of trader 1. If $\delta$ and $\varepsilon$ are both ten times smaller, so that $\varepsilon/\delta$ stays at $0.01$, it ends at $55.74$. The error follows the ratio.
+
+*The exact theorem.* The network $\Gamma$ has rows that sum to one and zeros on the diagonal, and its positive entries are at least $\gamma$. All prior weights are at least $\rho\gt 0$. All positive signal probabilities of agent 1 are at least $\delta$. The other agents are at most $\varepsilon$-noisy, with $0\lt\varepsilon\lt 1/2$. Let the matrix $\hat{B}$ of the paper, in which these others make no errors, be irreducible. Let $n$ be the number of agents, $q$ the number of states and $s$ the number of all signals. Then for every payoff $y$ of size at most $m$ and every stationary distribution of $B$, the consensus expectation differs from agent 1's prior expectation of $y$ by at most
+
+$$
+\left(\frac{4nqs^2(s-1)}{\gamma^n\rho^2}+\frac{2qs}{\rho}\right)m\frac{\varepsilon}{\delta}.
+$$
+
+The same holds if $\delta$ is the smallest positive signal probability over all agents.
+
+*What it does not say.* The constant is large and not the best one; in the example the true error is far smaller. If network weights go to zero together with $\delta$, the bound gets worse through $\gamma$. Nothing is said when $\hat{B}$ is not irreducible.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/golub-morris-weaker-priors/Main.lean), and the theorems to read are `weaker_priors_eps_over_delta` and `weaker_priors_eps_over_delta_all_agents`. That the assumptions can be met, with a signal of probability zero, is `example_satisfies_hypotheses`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/golub-morris-weaker-priors/Main.lean`. Two remarks are on paper only: that each well-informed agent has just one signal for each state, which follows from irreducibility, and that agents may also put weight on themselves.
+
+*Known before.* The model, the bound for complete networks and the conjecture are the work of Golub and Morris. They use a theorem of Cho and Meyer on how the stationary distribution of a Markov chain changes with the chain. Our proof goes another way, by comparing flows in and out of sets of states, and proves all that it needs.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the page of Benjamin Golub, at one paper that cites it (in full text), and at the web by title, authors and topic, also for older theorems on Markov chains. We found no earlier solution. Not opened: the full text of the older works on Markov chains and the lists of citing works in OpenAlex and Semantic Scholar. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/golub-morris-weaker-priors/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 74: Less than two signals per generation
+
+*Who asked.* Krishna Dasaratha and Kevin He, Aggregative Efficiency of Bayesian Learning in Networks, [arXiv 1911.10116](https://arxiv.org/abs/1911.10116), version 11 of October 2026, accepted at the *Journal of Political Economy*. The question stands in Section 4.1, page 14:
+
+"An unresolved question is whether asymmetric observation sets could let all agents aggregate more than two signals per generation."
+
+*The answer.* In the long run they cannot. For every pattern of who watches whom there is a position that gains at most $2-1/K$ signals per generation, where $K$ is the number of people in a generation. When everybody watches everybody, each position gains exactly this in the limit.
+
+*What it means for prices and markets.* Investors learn from what others did before them. Each has some news of their own, and each action seen carries the news of many. One would think that large generations learn fast. They do not, since the actions of one generation all lean on the same older actions, and nobody can fully tell the shared part from the new. The authors measure this by counting signals: a person has gathered $r$ signals if they are as well informed as somebody who saw $r$ independent pieces of news. They showed that with symmetric patterns each generation adds fewer than two. The theorem says that no clever pattern repairs this for everybody. If some learn faster, others stay behind.
+
+*An example with invented figures.* Ten analysts work each year. Each has one piece of news and sees what all ten of the year before concluded. In the second year each gains $10$ signals, in the third $1.98$, and later about $1.90$ a year. After a hundred years an analyst knows as much as $198.5$ pieces of news would tell, although $991$ had been there to be learned from. With two analysts a year the gain goes to $1.5$, with five to $1.8$. The theorem says that no other fixed pattern gives all ten more than $1.9$ a year in the long run.
+
+*The exact theorem.* Generations $t=0,1,2,\ldots$ have $K\ge 1$ positions each. Position $k$ sees the actions of a fixed set $\Psi_k$ of positions in the generation before; the sets can be any. Everybody has a normally distributed signal of their own and acts by Bayes' rule, as in Proposition 1 of the paper. Let $r_{t,k}$ be the number of signals gathered by position $k$ of generation $t$. Then some position $k$ has
+
+$$
+\liminf_{t\to\infty}\frac{r_{t,k}}{t}\le 2-\frac{1}{K}.
+$$
+
+So it cannot be that from some generation on every position gains more than two signals each time. If all sets are complete, $r_{t+1,k}-r_{t,k}$ goes to $2-1/K$ for every $k$.
+
+*What it does not say.* In single early generations everybody can gain more than two, as in the example. The bound is for the slowest position, and one position alone can do better. The sets are the same in every generation, and only the generation before is seen. Whether $r_{t,k}/t$ always has a limit is not shown.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/two-signals-per-generation/Main.lean), and the theorems to read are `slowest_position_liminf`, `not_all_more_than_two` and `complete_network_attains`; `exists_process` shows that the process exists for all sets. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/two-signals-per-generation/Main.lean`. Lean starts from the formula for the best action in Proposition 1 of the paper.
+
+*Known before.* The model, the counting of signals, the bound for symmetric patterns and the limit for the complete one are the work of Dasaratha and He. They also report simulations with $K=100$ in which no position gained more than two in late generations.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the newest versions of the paper and its appendices, at the page of Kevin He, at a survey of the field (Bikhchandani, Hirshleifer, Tamuz and Welch, in the version of 2021), and at the web by title, authors and topic. We found no earlier solution. Not opened: the list of citing works in Semantic Scholar and OpenAlex, and the survey as printed in 2024. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/two-signals-per-generation/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 75: A fair bet against a mixture of models
+
+*Who asked.* Zhenyuan Zhang, Aaditya Ramdas and Ruodu Wang, On the existence of powerful p-values and e-values for composite hypotheses, *Annals of Statistics* 52(5), 2024, pages 2241 to 2267. The words are those of [arXiv 2305.16539](https://arxiv.org/abs/2305.16539), version 4, Section 7, page 28:
+
+"We conjecture that the converse direction in the above corollary also holds, perhaps with some additional conditions; in other words, we conjecture that if a test martingale for $\mathcal{P}$ has power one against $\mathcal{Q}$, then the span of $\mathcal{P}^{\mathrm{mar}}$ does not intersect $\mathcal{Q}^{\mathrm{mar}}$."
+
+A test martingale for $\mathcal{P}$ is a bet that starts at $1$, never falls below $0$ and is fair under every model in $\mathcal{P}$. It has power one if its mean logarithm goes to infinity under every model in $\mathcal{Q}$. The span contains all sums of the null laws with weights of either sign.
+
+*The answer.* Without a condition the conjecture is false. With either of two conditions it is right: if the family of null laws is convex, so that it contains all its mixtures, or if every null law gives a positive probability to all that is possible under the alternatives.
+
+*What it means for prices and markets.* A model of prices can be tested by betting against it. If the bet is fair under the model and still grows and grows, the model is in doubt. Often one does not test a single model but a family. The question is which rival models such a bet can expose. The answer shows a trap. A bet may be fair under each model of the family and yet grow when the truth switches between them from day to day. So growth of the bet does not mean that the truth has nothing to do with the models tested. If the switching models are put into the family as well, the bet no longer exists.
+
+*An example with invented figures.* One model says that a price rises every day, another that it falls every day. The bet stands at $1$ euro as long as all days so far went the same way. Once both a rise and a fall have been seen, it stands at $2^t$ euros on day $t$. Under each model it stays at $1$, so it is fair. In truth the price rises or falls with equal chance. Then the mean logarithm is $0.69$ after two days, $2.43$ after four, $5.50$ after eight and $8.31$ after twelve, and grows for ever. Yet the truth is an even mixture of the two models. Now take as the family all coins with a chance of a rise between $0.4$ and $0.6$, and as the truth a chance of $0.8$. The truth lies in the span, and the family is convex. So no bet on these data that is fair for the whole family can have power one.
+
+*The exact theorem.* Observations are independent and each has the same law. The martingale is adapted to the data.
+
+- There are a null family and an alternative, all with a common reference measure, such that a test martingale has power one although the alternative lies in the span.
+- If the null family is convex, and a test martingale has power one against $\mathcal{Q}^{\mathrm{mar}}$, then the span of the null laws does not meet $\mathcal{Q}^{\mathrm{mar}}$. This holds also if the bettor sees less than the full data.
+- The same conclusion holds for bets on the full data if every alternative is absolutely continuous with respect to every null law.
+- The converse of the corollary itself, with the convex hull of $\mathcal{Q}^{\mathrm{mar}}$ in place of $\mathcal{Q}^{\mathrm{mar}}$, fails even for one null law: a fair coin against the two coins with chances $1/4$ and $3/4$.
+
+*What it does not say.* The weakest condition under which the conjecture holds is not found.
+
+*A remark on Remark 7.2.* Its second half says, for the convex hull of finitely many laws, that a bettor who sees less than the full data can have a nontrivial test martingale. We read "nontrivial" as the paper defines it for e-variables: a mean above $1$ under the alternative. In this sense the sentence holds for the finite set of laws, of which Theorem 4.9 of the paper speaks, and not for its convex hull. This concerns the version on arXiv; we did not open the print.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/test-martingale-span-converse/Main.lean), and the theorems to read are `conjecture_fails`, `converse_of_convex_any_filtration`, `converse_of_dominated` and `converse_with_hull_fails`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/test-martingale-span-converse/Main.lean`. Lean sets the logarithm of $0$ to $0$. This does no harm, since it also proves that the mean of the bet is $1$.
+
+*Known before.* The notions, the corollary and the conjecture are the work of the authors. The convex case follows in substance from the first half of their Remark 7.2. The examples, the case of absolute continuity, the written proof and the step to bettors who see less are ours.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the twelve works that Semantic Scholar lists as citing it (by title, seven searched in the text), at later papers on such bets, at Crossref, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the article as printed. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/test-martingale-span-converse/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 76: Two stories that fit equally well
+
+*Who asked.* David J. Jin, Singular Equilibrium and Selection of Narratives, [arXiv 2610.11615](https://arxiv.org/abs/2610.11615), version 1 of 8 October 2026, Supplemental Appendix S.7, page S13:
+
+"We conjecture that the learning coefficient can select between classes if the agent updates her beliefs using fractional posteriors, but we do not pursue this here."
+
+A class is a set of parameters that all give the same prediction, and the classes in question fit the truth equally well. The learning coefficient is smaller for a class that needs fewer coincidences. In a fractional posterior the likelihood is raised to a power below one, so that data count for less. The paper does not say whether the power is fixed.
+
+*The answer.* It depends on the power. If it is fixed, which is the usual meaning, the conjecture is false: almost surely no class ever takes over, whatever the coefficients. If it falls with time at a suitable rate, selection is possible: we give an example in which the belief settles on the class with the smaller coefficient.
+
+*What it means for prices and markets.* Investors may hold two stories about a market that explain the past equally well, though neither is quite right. Whichever story has had the better luck lately looks true. As more data come in, luck piles up faster than the reward for being the simpler story, so belief swings between the two for ever. Counting each piece of news for half, or for a tenth, does not stop the swings. It stops only if later learning is damped more and more, so that luck cannot pile up while the reward for simplicity still grows.
+
+*An example with invented figures.* This is the example of the proof. Three outcomes are equally likely. One story gives them the chances $1/2$, $1/4$, $1/4$, the other $1/4$, $1/2$, $1/4$. The first has the smaller coefficient. After a million draws the numbers of the first and second outcome differ typically by about $816$. If each piece of news counts for half, belief in the first story is then almost $1$ if the luck was on its side and almost $0$ if not. If the power is $t^{-3/4}$, belief in the first story is $0.856$ in the lucky case and $0.852$ in the unlucky one. After $10^{12}$ draws, again with typical luck, it is $0.951$ in both.
+
+*The exact theorems.* First, let the power be any fixed $\alpha\gt 0$. There are finitely many outcomes, all with positive probability. The parameters form a compact convex set with interior points, the predictions are positive and Lipschitz, and the prior density lies between two positive constants. Two classes have different predictions that fit the truth equally well, and the condition S.1(iv) of the paper holds on a neighbourhood $U$ of one of them. Then almost surely, for every $\varepsilon\gt 0$, the weight of $U$ is below $\varepsilon$ infinitely often. Second, let the power be $t^{-\gamma}$ with $1/2\lt\gamma\lt 1$. In the example the weight of the half of the parameters around the first story goes to $1$ almost surely.
+
+*What it does not say.* This is for a fixed action of the agent. With three or more classes the first theorem says that none takes over. It does not say that each of them returns again and again. That the example meets all assumptions of the paper, and has the coefficients $1/2$ and $1$, is on paper. So are a general theorem for falling powers and the case of the power $1/\ln t$, which does not select.
+
+*Lean.* The files are [General.lean](proofs/open-problems-solved/jin-singular-equilibrium-fractional-posterior/General.lean), with the theorem `fixed_power_no_selection_ae`, and [Main.lean](proofs/open-problems-solved/jin-singular-equilibrium-fractional-posterior/Main.lean), with the theorems `fracPost_selects_class1_ae` and `fracPost_no_selection_fixed_alpha_ae` for the example. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/jin-singular-equilibrium-fractional-posterior/General.lean`. The same command with the other name runs the second file.
+
+*Known before.* The model, the result that ordinary learning does not select between classes, and the conjecture are the work of Jin. The learning coefficient and its part in the weight of evidence come from Watanabe's theory of singular models, which also treats powers of the likelihood. We know his works from summaries only.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at Zenodo, and at the web by title, author and topic, also for work on fractional posteriors and on Watanabe's theory. We found no earlier solution. Not opened: the full text of the older works on these two subjects. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/jin-singular-equilibrium-fractional-posterior/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 90: Hiding orders from those who follow them
 
 *Who asked.* Liyan Yang and Haoxiang Zhu, Back-Running: Seeking and Hiding Fundamental Information in Order Flows, [Review of Financial Studies 33(4)](https://doi.org/10.1093/rfs/hhz070), 2020, pages 1484 to 1533. On pages 1506 and 1507:
@@ -2120,6 +2313,46 @@ Condition (58) of the paper is $G\gt 0$. For the symmetric linear equilibria of 
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the titles of 251 works that cite the paper and the nearest of them, the pages of the authors, and searched arXiv, Zenodo, Crossref and the web. We found no earlier solution. Not opened: several older journal papers and the first versions on SSRN. The list of citing works in OpenAlex has not been read yet, and Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/yang-zhu-coexistence/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 114: Fixed prices for reports always earn more than one third of the value of information
+
+*Who asked.* Shuo Zhang, Boyu Liu and Zihe Wang, Pricing Information in Search with Nonobligatory Inspection, [arXiv 2610.34369](https://arxiv.org/abs/2610.34369), version 1 of 25 October 2026. In Section 6, page 14, they write:
+
+"For binary priors, it remains open whether static prices can always capture more than one third of the surplus."
+
+The question also stands at the end of Section 4.3, page 12.
+
+A buyer wants to choose one of several alternatives, such as suppliers. The value of each is uncertain, and the values are independent. A platform sells a report on each alternative that shows its value. The buyer can buy reports one after another, stop at any time, and also choose an alternative without its report. Prices are static if the platform fixes one price for each report before the search and never changes it. The priors are binary if each alternative has two possible values. The surplus is what full information is worth: the mean of the best value less the value of the best choice without any report. No seller can earn more than that.
+
+*The answer.* Yes. For binary priors there are always static prices that earn at least $\frac{1003}{3000}$ of the surplus, for every number of alternatives. That is a little more than one third.
+
+*What it means for prices and markets.* A platform that sells information would like to charge what a report is worth to the buyer at that moment, but this changes with what the buyer has already seen. Fixed prices are simpler, and a buyer can rely on them. The result says that this simplicity never costs the seller two thirds of the possible revenue or more, in this setting. The proof also shows a way to earn more: give away the report on the alternative that looks best, and sell the one on the second best. If the free report brings bad news, the buyer has a reason to pay for the other.
+
+*An example with invented figures.* Supplier A saves the buyer $30$ or $100$ euros with equal chances, $65$ in the mean. Supplier B saves $80$ euros with a chance of $30$ percent and otherwise $10$, which is $31$ in the mean. Without reports the buyer takes A. With both reports the mean of the better one is $72.50$ euros, so the surplus is $7.50$ euros. Make the report on A free and ask $14$ euros for the one on B. If A turns out to save $100$ euros, the buyer stops. If it is $30$ euros, the buyer can take B unseen for $31$ euros in the mean, or pay $14$ and get $45$ in the mean, which is also $31$ after the payment. At $14$ euros the buyer is indifferent and buys, as the paper assumes; at a cent less the buyer gains by it. The platform earns $7$ euros in the mean. The three price lists of the paper earn $4.50$, $0.50$ and $3$ euros here.
+
+*The exact theorem.* There are $n\ge2$ independent alternatives. Alternative $i$ has the value $h_i$ with the chance $\theta_i$ and otherwise $l_i$, where $0\le l_i\le h_i$. Let $\mu_i$ be its mean. The surplus is
+
+$$
+\Delta=E\left[\max_iX_i\right]-\max_i\mu_i.
+$$
+
+For prices $p=(p_1,\dots,p_n)$ let $R(p)$ be the mean revenue when the buyer follows a best plan and, among several best plans, the one that is best for the seller. Then there are prices $p_i\ge0$ with
+
+$$
+R(p)\ge\frac{1003}{3000}\Delta.
+$$
+
+If $\Delta\gt0$, this is more than $\frac{\Delta}{3}$.
+
+*What it does not say.* We do not say that $\frac{1003}{3000}$ is the best constant. The theorem is about alternatives with two possible values, as in the question. For more values nothing is said. The paper also asks how close to the best static prices one can come with a fast computation; that stays open.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean), and the theorems to read are `static_pricing_gt_one_third` and `static_pricing_strictly_gt_one_third`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean`. The whole argument is in Lean, from the buyer's choice at each step to the last inequality. No theorem of the paper is assumed.
+
+*Known before.* The model, the question, the bound of one third (Theorem 4.2) and several of the price lists used in the proof are the work of Zhang, Liu and Wang. New are the lists that give away the report on the best alternative and sell the one on the second best, and the count that joins them with the others. Chawla, Christou, Dang and Huang, Pricing Pandora's Boxes, [arXiv 2607.23359](https://arxiv.org/abs/2607.23359), version 2, Theorem 12, show that one half can be earned for two-point priors if prices may depend on the values that have been revealed. Such prices are not static, so that theorem does not answer the question.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at later papers on arXiv on the same kind of search, among them a newer one by the same authors, at Crossref, at OpenCitations, which lists no work that cites it, at Zenodo and at public code on GitHub. We found no earlier solution. Semantic Scholar did not answer, and OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Solved in part
 
@@ -2320,3 +2553,80 @@ after a yes and after a no. These are the payments of Example 6.1. Rewards that 
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (there is one version), at Zenodo, at the works that the paper cites on the topic, and at the web by title, authors and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 87: Fire sales that never come to rest
+
+*Who asked.* Nils Bertschinger, Martin Hoefer, Simon Krogmann, Pascal Lenzner, Steffen Schuldenzucker and Lisa Wilhelmi, Equilibria and Convergence in Fire Sale Games, [arXiv 2206.14429](https://arxiv.org/abs/2206.14429), version 3 of 26 May 2023, Section 7, page 19:
+
+"Another open problem is characterizing existence and computation of equilibria for non-even sales."
+
+Funds that have borrowed may hold only so many risky assets for each unit of their own money. Sales push prices down, and that touches the other funds. In the main model of the paper a fund sells the same part of everything it holds. Sales are non-even if it may sell more of one asset and less of another.
+
+*The answer.* An equilibrium need not exist. We give a game with two funds and two assets in which, whatever the two do, at least one of them wants to change. The seller receives the price after the sale, and prices are proportional to the amount not sold. For even sales under the same conditions the paper proves that there always is an equilibrium. The rest of the question stays open: which games have an equilibrium, and how to find it.
+
+*What it means for prices and markets.* In a fire sale one looks for the state in which the selling stops, and reads the price from it. The theorem says that such a state may be missing as soon as funds can choose what to sell. In the example the reason is that one fund moves between two assets. When the other fund stays in the shared asset, its price is higher, and the first fund sells more of it and keeps more of the other asset. That lowers the shared price, and the other fund must leave. When it has left, the first fund goes back, and the price that this gives draws the other in again. So a price can go on moving although no news comes and every fund answers the other as well as it can. How fast real funds would go round is not part of the model.
+
+*An example with invented figures.* This is the game of the proof, in millions of euros. Fund 1 holds half of asset A and all of asset B, other assets worth $404$, and debts of $360$. Fund 2 holds the other half of A, other assets worth $1$, and debts of about $1.383$. If nothing is sold, all of A is worth $4$ and all of B $400$. Risky assets may be at most $1.8$ times a fund's own money, and at first both funds are above that. Suppose that fund 2 has sold all its A. Then fund 1 does best to keep $90.5$ percent of its A and of its B. The price of A is now $1.81$. Fund 2 answers by keeping $82.1$ percent, and the price becomes $3.45$. Now fund 1 does best to keep only $53.7$ percent of its A but $94.8$ percent of its B, and the price of A falls to $2.72$. Fund 2 has risky assets of $2.17$ times its own money and can meet the limit only by selling all. The price falls to $1.08$, fund 1 goes back to $90.5$ percent, and the round begins again.
+
+*The exact theorem.* Agent $i$ holds the share $x_{ij}$ of asset $j$ and keeps the part $y_{ij}$ of it, any number from $0$ to $1$, chosen for each asset by itself. The amount not sold is $X_j=\sum_i y_{ij}x_{ij}$. With other assets $a_i^I$ and debts $l_i$, the risky assets, the money from sales and the own money are
+
+$$
+a_i=a_i^I+\sum_j y_{ij}x_{ij}p_j(X_j),\qquad \Delta_i=\sum_j(1-y_{ij})x_{ij}p_j(X_j),\qquad e_i=a_i+\Delta_i-l_i
+$$
+
+An agent who keeps any part of any asset must have $e_i\gt 0$ and $a_i/e_i\le\lambda$. Otherwise the utility is minus infinity. In all other cases it is $e_i$. Take $\lambda=9/5$, the prices $p_1(X)=4X$ and $p_2(X)=400X$, and
+
+- agent 1 with $a_1^I=404$, $l_1=360$, $x_{11}=1/2$, $x_{12}=1$;
+- agent 2 with $a_2^I=1$, $l_2=83/60$, $x_{21}=1/2$, $x_{22}=0$.
+
+This game meets all conditions of the paper, and it has no pure Nash equilibrium: for every choice of all $y_{ij}$, some agent has another choice with strictly higher utility.
+
+*What it does not say.* Pure means that each fund chooses a fixed plan. Plans that use chance are not considered, neither in the paper nor here. One game is enough to show that an equilibrium can be missing, but it does not tell how common this is. Which games have an equilibrium, and how long it takes to decide this or to find one, is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/bertschinger-2023-fire-sale-non-even-sales/Main.lean), and the theorems to read are `non_even_linear_alpha_one_no_nash_exists` and `ceGame_no_nash`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/bertschinger-2023-fire-sale-non-even-sales/Main.lean`. The conditions on the game are checked in the file too. In the file the agents and the assets have the numbers 0 and 1. The round of the example is not in it: we computed that by itself.
+
+*Known before.* The model, for even and for non-even sales, is the work of the authors. For even sales in which the seller receives the price after the sale they prove that equilibria exist and are ordered (Theorem 1). For non-even sales they show that a fund may answer more selling by keeping more of one asset (Proposition 10), that the best state for all need not be an equilibrium (Proposition 11), and that improving steps can go in a circle (Example 4). A circle of improving steps does not yet mean that no equilibrium exists. That equilibria can be missing for even sales, when the seller does not bear the whole fall and the price impact is concave, is theirs as well. Earlier games of forced selling are those of Braouezec and Wagalath (2019) and Banerjee and Feinstein (2021).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the lists of citing works in Crossref and OpenCitations, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the conference print. OpenAlex, Semantic Scholar and Google Scholar were not used in the second search.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/bertschinger-2023-fire-sale-non-even-sales/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 88: When the budgets of like-minded traders add up
+
+*Who asked.* Nikhil Devanur, Miroslav Dudík, Zhiyi Huang and David M. Pennock, Budget Constraints in Prediction Markets, UAI 2015. We read [arXiv 1510.02045](https://arxiv.org/abs/1510.02045), version 1 of 7 October 2015, Section 5, page 8 of the file:
+
+"The acute angles property is non-trivial and we have seen that without this property, budget additivity need not hold; we conjecture that it is also a necessary condition."
+
+In a prediction market run by a market maker, traders buy papers whose payoffs depend on the outcome. Each trader has a budget and never risks a larger loss. Budgets are additive if two traders with the same belief, one after the other, always move the prices to a place that one trader with both budgets would choose. The authors prove that this holds when the possible payoffs meet a condition on angles.
+
+*The answer.* The condition is necessary for the quadratic market maker. If a single angle is obtuse, there are a belief, a start and two budgets for which two traders in a row do not end where one trader with both budgets would. With the theorem of the authors this gives an exact rule: for this market maker, budgets are additive if and only if the condition on angles holds. For other market makers the conjecture stays open.
+
+*What it means for prices and markets.* One hopes that a crowd of small traders with good information can do the same as one rich trader. Under a market maker this depends on which papers are for sale. With one paper for each outcome, paying one euro if that outcome comes, budgets add up under the quadratic rule, as the authors show. With papers that pay different amounts in several outcomes they may not. Then the first small trade ties the next trader to losses that one large trade would have avoided, and the price stays further from what the traders know. Who sets up such a market can now test the payoffs beforehand: under the quadratic rule the condition on angles leaves out no market in which budgets are additive.
+
+*An example with invented figures.* Two papers are for sale, and buying one more of a paper raises its price by one euro. There are three outcomes. In the first both papers pay nothing. In the second they pay $8$ and $0$ euros, in the third $20$ and $12$. Drawn as points, these make an angle of $135$ degrees at $(8,0)$. The traders give the outcomes the chances $1/4$, $1/12$ and $2/3$, so to them the papers are worth $14$ and $8$. The prices start at $11.50$ and $3.50$. A trader who can lose $0.25$ euros moves them to $11$ and $4$. A second with $4.50$ euros moves them to $11$ and $5$. One trader with $4.75$ euros would have moved them to about $11.50$ and $4.66$, which is nearer to $14$ and $8$. This trader expects to gain about $4.56$ euros, the two together only $4.25$.
+
+*The exact theorem.* Let $\Omega$ be a finite set of points in $n$ dimensions, the payoffs of the $n$ papers in each outcome, and $M$ the set of all mixtures of these points. The cost function is $C(q)=\frac{1}{2}|q|^2$, so the prices in state $q$ are $q$ itself. A trader who moves the state from $q$ to $q'$ gets, in outcome $\omega$,
+
+$$
+U(q',\omega;q)=(q'-q)\cdot\omega-C(q')+C(q)
+$$
+
+With budget $B$ the trader may choose only $q'$ with $U(q',\omega;q)\ge -B$ for all $\omega$, and takes a best one for the belief $\mu$. Suppose that budgets are additive on $M$: for every belief $\mu$ and start $q_0$ in $M$ and all budgets $B,B'\ge 0$, if $q$ is best from $q_0$ with $B$ and $q'$ is best from $q$ with $B'$, then $q$ and $q'$ lie in $M$ and $q'$ is best from $q_0$ with $B+B'$.
+
+Then every face $X$ of $\Omega$ that is not empty has acute angles. That is, for each point $\nu$ of $M$ with projection $\bar{\nu}$ on the flat space through $X$, and each $\omega$ in $\Omega$,
+
+$$
+(\nu-\bar{\nu})\cdot(\omega-\bar{\nu})\ge 0
+$$
+
+A face is the set of outcomes at which some linear function is smallest.
+
+*What it does not say.* It is about the quadratic cost function only. For the logarithmic market maker, which is used more, and for all others nothing is claimed. It does not say how much is lost when an angle is obtuse.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/Main.lean), and the theorem to read is `quadratic_acute_angles_necessary`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/Main.lean`. The condition in the file is Definition 3.8 of the paper, for the quadratic case. That it agrees with the general Definition 5.1 is Proposition G.1 of the paper, and the other direction, that acute angles are enough, is its Theorem 5.2. Both are taken from there and are not in the file. The figures of the example are not in it either.
+
+*Known before.* The model, the condition, its sufficiency and the conjecture are the work of the authors. They also show one triangle with an obtuse angle in which budgets are not additive (Examples 3.6 and E.2). The limit on losses goes back to Fortnow and Sami (2012). The tools of the proof, separation by a plane and projection on convex sets, are classical (Rockafellar, 1970).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper on arXiv, at its references, at Crossref by authors and by topic, also for later work on quadratic rules with budgets, at OpenCitations and at Zenodo. We found no earlier solution. The conference print could not be opened. OpenAlex, Semantic Scholar and Google Scholar were not used in the second search.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/devanur-dudik-huang-pennock-acute-angles-necessary/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

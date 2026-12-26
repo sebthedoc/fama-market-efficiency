@@ -1046,5 +1046,162 @@
   ],
   "edition": "v53.26",
   "part": false
+ },
+ {
+  "name": "loiseau-mauras-xu-rd-n3",
+  "title": "The best honest rule for three bidders is NP-hard to compute",
+  "question": "How long does it take to find the best honest rule for three bidders?",
+  "source": "Loiseau, Mauras and Xu",
+  "place": "arXiv 2603.18668, version 1, 2026, Section 5.2, page 27",
+  "answer": "It is NP-hard, in the general model of the paper, in which a value need not rise with the information: no quick method exists unless P = NP.",
+  "theorems": [
+   "LMX3.main_gap_theorem",
+   "LMX3.ratio_lt_imp_allowed",
+   "LMX3.allowed_imp_ratio_eq_one",
+   "LMX3.isTruthful_iff_coordMonotone",
+   "LMX3.soundness",
+   "LMX3.completeness",
+   "LMX3.lemmaL_src_snk",
+   "LMX3.lemmaL_src_src",
+   "LMX3.lemmaL_snk_snk",
+   "LMX3.cellPos_inj",
+   "LMX3.mkInstance_le"
+  ],
+  "edition": "v53.27",
+  "part": false,
+  "main": "General.lean"
+ },
+ {
+  "name": "frongillo-kash-2015-nonseparable-conj-14",
+  "title": "Two forecasts scored together",
+  "question": "Which forecasts can be rewarded together and not only one by one?",
+  "source": "Frongillo and Kash",
+  "place": "COLT 2015, JMLR W&CP 40, page 8, Conjecture 14",
+  "answer": "No: two such figures can be scored together although one of them is no ratio of averages, in any form.",
+  "theorems": [
+   "conjecture14_false",
+   "Conj14GeneralN.conjecture14_false_all_n"
+  ],
+  "edition": "v53.27",
+  "part": false
+ },
+ {
+  "name": "golub-morris-weaker-priors",
+  "title": "The least informed trader and the length of the chain",
+  "question": "How far can shared expectations stray from the view of the least informed?",
+  "source": "Golub and Morris",
+  "place": "arXiv 2009.13802, version 1, 2020, Section 8.3.1, page 37",
+  "answer": "No: the same simple ratio still bounds the error when some signals never occur and not everybody is linked to everybody.",
+  "theorems": [
+   "GolubMorrisWeakerPriors.weaker_priors_eps_over_delta",
+   "GolubMorrisWeakerPriors.weaker_priors_eps_over_delta_all_agents",
+   "GolubMorrisWeakerPriors.example_satisfies_hypotheses"
+  ],
+  "edition": "v53.27",
+  "part": false
+ },
+ {
+  "name": "two-signals-per-generation",
+  "title": "Less than two signals per generation",
+  "question": "Can everybody learn faster if people watch different others?",
+  "source": "Dasaratha and He",
+  "place": "arXiv 1911.10116, version 11, 2026, Section 4.1, page 14; accepted at the Journal of Political Economy",
+  "answer": "No: in the long run somebody always gains at most 2 - 1/K signals per generation, where K is the size of a generation.",
+  "theorems": [
+   "TwoSignals.exists_process",
+   "TwoSignals.slowest_position",
+   "TwoSignals.slowest_position_liminf",
+   "TwoSignals.not_all_more_than_two",
+   "TwoSignals.complete_network_attains"
+  ],
+  "edition": "v53.27",
+  "part": false
+ },
+ {
+  "name": "test-martingale-span-converse",
+  "title": "A fair bet against a mixture of models",
+  "question": "When can a fair bet expose a wrong family of models?",
+  "source": "Zhang, Ramdas and Wang",
+  "place": "Annals of Statistics 52(5), 2024; arXiv 2305.16539, version 4, Section 7, page 28",
+  "answer": "Not as it stands: a bet can grow without limit against a mixture of the models it is fair for. If the family of models contains all its mixtures, the conjecture is right.",
+  "theorems": [
+   "TestMartingale.converse_of_convex",
+   "TestMartingale.converse_of_convex_any_filtration",
+   "TestMartingale.converse_of_dominated",
+   "TestMartingale.power_one_in_span",
+   "TestMartingale.conjecture_fails",
+   "TestMartingale.converse_with_hull_fails"
+  ],
+  "edition": "v53.27",
+  "part": false
+ },
+ {
+  "name": "jin-singular-equilibrium-fractional-posterior",
+  "title": "Two stories that fit equally well",
+  "question": "Does slower learning let the simpler story win?",
+  "source": "Jin",
+  "place": "arXiv 2610.11615, version 1, 2026, Supplemental Appendix S.7, page S13",
+  "answer": "Not with a fixed power: then no story ever wins for good. With a power that falls at a suitable rate it can, as an example shows.",
+  "theorems": [
+   "JinGeneral.fixed_power_no_selection_ae",
+   "JinFractional.fracPost_selects_class1_ae",
+   "JinFractional.fracPost_no_selection_fixed_alpha_ae"
+  ],
+  "edition": "v53.27",
+  "part": false,
+  "main": "General.lean"
+ },
+ {
+  "name": "bertschinger-2023-fire-sale-non-even-sales",
+  "title": "Fire sales that never come to rest",
+  "question": "Do fire sales come to rest when each fund chooses which assets to sell?",
+  "source": "Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi",
+  "place": "arXiv 2206.14429, version 3, 2023, Section 7, page 19",
+  "answer": "An equilibrium need not exist: we give two funds and two assets for which no pair of fixed plans is stable. Which cases have an equilibrium, and how to compute it, stays open.",
+  "theorems": [
+   "NonEvenFireSale.non_even_linear_alpha_one_no_nash_exists",
+   "NonEvenFireSale.ceGame_hypotheses",
+   "NonEvenFireSale.ceGame_no_nash"
+  ],
+  "edition": "v53.27",
+  "part": true
+ },
+ {
+  "name": "devanur-dudik-huang-pennock-acute-angles-necessary",
+  "title": "When the budgets of like-minded traders add up",
+  "question": "When do two like-minded traders move a price as far as one trader with both budgets?",
+  "source": "Devanur, Dudík, Huang and Pennock",
+  "place": "arXiv 1510.02045, version 1, 2015, Section 5, page 8 of the file",
+  "answer": "Yes for the quadratic market maker, with any finite set of outcomes in any dimension. For other market makers the conjecture stays open.",
+  "theorems": [
+   "DDHP.quadratic_acute_angles_necessary"
+  ],
+  "edition": "v53.27",
+  "part": true
+ },
+ {
+  "name": "zhang-liu-wang-static-pricing-one-third",
+  "title": "Fixed prices for reports always earn more than one third of the value of information",
+  "question": "Can fixed prices for reports always earn more than one third of what the information is worth?",
+  "source": "Zhang, Liu and Wang",
+  "place": "arXiv 2610.34369, version 1, 2026, Section 6, page 14, and Section 4.3, page 12",
+  "answer": "Yes. When each alternative has two possible values, fixed prices can always earn more than one third of what full information is worth: at least 1003/3000 of it, for every number of alternatives.",
+  "theorems": [
+   "StaticPricingBinary.static_pricing_gt_one_third",
+   "StaticPricingBinary.static_pricing_strictly_gt_one_third",
+   "StaticPricingBinary.optUtil_le_capped_with_one",
+   "StaticPricingBinary.reserve_optRev_ge_expMax",
+   "StaticPricingBinary.optUtil_with_one_ge_m",
+   "StaticPricingBinary.optRev_with_one_gt_m",
+   "StaticPricingBinary.optRev_with_one_eq_m_of_lt",
+   "StaticPricingBinary.infoVal_cond_x2_le_C_E",
+   "StaticPricingBinary.three_minus_theta2_bound",
+   "StaticPricingBinary.two_fifths_outside_corner",
+   "StaticPricingBinary.optRev_ge_free_set",
+   "StaticPricingBinary.optRev_ge_single_inf",
+   "StaticPricingBinary.gt_one_third_algebraic"
+  ],
+  "edition": "v53.27",
+  "part": false
  }
 ]

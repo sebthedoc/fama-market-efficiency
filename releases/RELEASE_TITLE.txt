@@ -1,1 +1,1 @@
-Edition v53.26: Six more open problems solved, checked by Lean: markets with costly information, buyers who reveal nothing, ascending auctions, fast and reliable news, auctions with a second market, and a standard bet that cannot be improved
+Edition v53.27: Seven more open problems solved and two in part, checked by Lean: fixed prices for information, honest rules for three bidders, forecasts scored together, what a group expects, learning from others, fair bets against a family of models, slowed learning, fire sales, and budgets that add up
