@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,15 +51,105 @@
 
     <article class="result-body">
 <p>This holds on average and before fees, for a contract that pays one or nothing, if its price is always the best public forecast. The limit is how much cover the other traders give, times how much there is left to learn.</p>
+
+<h2>Why this matters and intuition</h2>
+<p>A common assumption is that traders with better information can earn as much as they like simply by betting more. In a market where prices reflect the aggregate order flow, that fails. Every extra order moves the total flow and reveals a little of what the trader knows. Informed traders can hide only inside the random trading of others (the noise). Result 10 turns that intuition into a tight, strategy-free ceiling that applies to all informed traders combined, regardless of how many there are, how they coordinate, or what private signals they see.</p>
+<p>Two separate forces limit combined earnings: the size of the noise <em>S</em>, and how much uncertainty the price actually resolves, &radic;(<em>M</em><sub>0</sub> &minus; <em>M</em><sub>1</sub>). If the final price before settlement is barely more accurate than the opening price, then very little was learned through the market, so combined informed gains must be small even if noise is huge. Conversely, if noise vanishes, informed orders stand out immediately and cannot collect substantial profit.</p>
+<p>The result does not require modeling who knows what. It depends only on the public price being the best forecast given the public record and on the noise being genuinely new even to those who know the outcome.</p>
+
 <p><em>In a market.</em> A contract starts at 50 cents. What the others buy or sell, net, in ways that nobody could foresee, is typically 1,000 contracts. Over its life the mean squared miss of the price falls from 0.25 to 0.16. All who knew more then earn at most 300 dollars together, on average. With a perfect last price the same sum would allow 500.</p>
+
+<h2>Formal statement</h2>
 <p><em>Exactly.</em> Let <math alttext="M_0"><msub><mi>M</mi><mn>0</mn></msub></math> and <math alttext="M_1"><msub><mi>M</mi><mn>1</mn></msub></math> be the mean squared miss of the price at the start and just before the payment, and <math alttext="S"><mi>S</mi></math> the root of the expected total variance of the noise. The expected gain <math alttext="G"><mi>G</mi></math> of all informed traders together satisfies</p>
 <div class="formula"><math display="block" alttext="G\le S\sqrt{M_0-M_1}"><mrow><mi>G</mi><mo>≤</mo><mi>S</mi><msqrt><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>−</mo><msub><mi>M</mi><mn>1</mn></msub></mrow></msqrt></mrow></math></div>
 <p>The public sees the size of the noise at each moment. The noise itself is a run of small independent pushes, new also to those who know the outcome. Its size may answer to prices, news and past trades. Orders are placed at a rate and not in single blocks.</p>
+<p class="small-note">Theorem 3.2(ii) of <em>Who wins, and what can be seen from outside</em> adds a second bound when the noise intensity is bounded in advance by a deterministic cap with total root-variance <em>S&#772;</em> and initial price <em>p</em><sub>0</sub> &isin; (0, 1): <em>G</em> &le; <em>S&#772;</em> &phi;(&Phi;<sup>&minus;1</sup>(<em>p</em><sub>0</sub>)), which equals 0.399&thinsp;<em>S&#772;</em> at <em>p</em><sub>0</sub> = 0.50.</p>
+
+<figure class="result-figure" style="margin:1.4rem 0;">
+<svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r10-title svg-r10-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r10-title">Result 10: Ceiling on combined informed earnings G/S vs final mean squared miss M1</title>
+  <desc id="svg-r10-desc">Plot of G/S = sqrt(M0 - M1) against final mean squared miss M1 from 0 to 0.25 for a binary contract starting at p0 = 0.50 (M0 = 0.25), with the fixed-noise cap at 0.399 shown as a dashed line.</desc>
+  <line x1="76" y1="198.5" x2="524" y2="198.5" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="202.5" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.1</text>
+  <line x1="76" y1="161.1" x2="524" y2="161.1" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="165.1" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.2</text>
+  <line x1="76" y1="123.6" x2="524" y2="123.6" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="127.6" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.3</text>
+  <line x1="76" y1="86.2" x2="524" y2="86.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="90.2" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.4</text>
+  <line x1="76" y1="48.7" x2="524" y2="48.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="52.7" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.5</text>
+  <text x="66" y="240.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.0</text>
+  <line x1="76.0" y1="236" x2="76.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="76.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.00</text>
+  <line x1="165.6" y1="236" x2="165.6" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="165.6" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.05</text>
+  <line x1="255.2" y1="236" x2="255.2" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="255.2" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.10</text>
+  <line x1="344.8" y1="236" x2="344.8" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="344.8" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.15</text>
+  <line x1="434.4" y1="236" x2="434.4" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="434.4" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.20</text>
+  <line x1="524.0" y1="236" x2="524.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="524.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.25</text>
+  <polygon points="76.00,236.00 76.00,48.73 80.48,49.67 84.96,50.61 89.44,51.56 93.92,52.51 98.40,53.47 102.88,54.43 107.36,55.40 111.84,56.37 116.32,57.35 120.80,58.34 125.28,59.33 129.76,60.32 134.24,61.32 138.72,62.33 143.20,63.34 147.68,64.36 152.16,65.39 156.64,66.42 161.12,67.45 165.60,68.50 170.08,69.55 174.56,70.61 179.04,71.67 183.52,72.74 188.00,73.82 192.48,74.90 196.96,75.99 201.44,77.09 205.92,78.20 210.40,79.32 214.88,80.44 219.36,81.57 223.84,82.71 228.32,83.86 232.80,85.02 237.28,86.18 241.76,87.36 246.24,88.54 250.72,89.74 255.20,90.94 259.68,92.15 264.16,93.38 268.64,94.61 273.12,95.86 277.60,97.11 282.08,98.38 286.56,99.66 291.04,100.96 295.52,102.26 300.00,103.58 304.48,104.91 308.96,106.25 313.44,107.61 317.92,108.99 322.40,110.37 326.88,111.78 331.36,113.20 335.84,114.63 340.32,116.09 344.80,117.56 349.28,119.05 353.76,120.56 358.24,122.09 362.72,123.64 367.20,125.21 371.68,126.80 376.16,128.42 380.64,130.06 385.12,131.73 389.60,133.43 394.08,135.15 398.56,136.90 403.04,138.69 407.52,140.51 412.00,142.36 416.48,144.26 420.96,146.19 425.44,148.16 429.92,150.18 434.40,152.25 438.88,154.37 443.36,156.55 447.84,158.79 452.32,161.09 456.80,163.47 461.28,165.93 465.76,168.48 470.24,171.13 474.72,173.89 479.20,176.78 483.68,179.82 488.16,183.03 492.64,186.45 497.12,190.13 501.60,194.12 506.08,198.55 510.56,203.56 515.04,209.52 519.52,217.27 524.00,236.00 524.00,236.00" fill="var(--accent-soft)" opacity="0.65"/>
+  <line x1="76" y1="86.6" x2="524" y2="86.6" stroke="var(--warn-border)" stroke-width="1.8" stroke-dasharray="6 4"/>
+  <line x1="76" y1="236" x2="524" y2="236" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="76" y1="236" x2="76" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="528,236 520,232 520,240" fill="var(--ink)"/>
+  <polygon points="76,26 72,34 80,34" fill="var(--ink)"/>
+  <text x="300.0" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Final mean squared miss, M1 (starting from M0 = 0.25)</text>
+  <text x="20" y="133.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 133.0)">Ceiling G / S</text>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" points="76.00,48.73 80.48,49.67 84.96,50.61 89.44,51.56 93.92,52.51 98.40,53.47 102.88,54.43 107.36,55.40 111.84,56.37 116.32,57.35 120.80,58.34 125.28,59.33 129.76,60.32 134.24,61.32 138.72,62.33 143.20,63.34 147.68,64.36 152.16,65.39 156.64,66.42 161.12,67.45 165.60,68.50 170.08,69.55 174.56,70.61 179.04,71.67 183.52,72.74 188.00,73.82 192.48,74.90 196.96,75.99 201.44,77.09 205.92,78.20 210.40,79.32 214.88,80.44 219.36,81.57 223.84,82.71 228.32,83.86 232.80,85.02 237.28,86.18 241.76,87.36 246.24,88.54 250.72,89.74 255.20,90.94 259.68,92.15 264.16,93.38 268.64,94.61 273.12,95.86 277.60,97.11 282.08,98.38 286.56,99.66 291.04,100.96 295.52,102.26 300.00,103.58 304.48,104.91 308.96,106.25 313.44,107.61 317.92,108.99 322.40,110.37 326.88,111.78 331.36,113.20 335.84,114.63 340.32,116.09 344.80,117.56 349.28,119.05 353.76,120.56 358.24,122.09 362.72,123.64 367.20,125.21 371.68,126.80 376.16,128.42 380.64,130.06 385.12,131.73 389.60,133.43 394.08,135.15 398.56,136.90 403.04,138.69 407.52,140.51 412.00,142.36 416.48,144.26 420.96,146.19 425.44,148.16 429.92,150.18 434.40,152.25 438.88,154.37 443.36,156.55 447.84,158.79 452.32,161.09 456.80,163.47 461.28,165.93 465.76,168.48 470.24,171.13 474.72,173.89 479.20,176.78 483.68,179.82 488.16,183.03 492.64,186.45 497.12,190.13 501.60,194.12 506.08,198.55 510.56,203.56 515.04,209.52 519.52,217.27 524.00,236.00"/>
+  <circle cx="362.7" cy="123.6" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <line x1="362.7" y1="236" x2="362.7" y2="123.6" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="370.7" y="113.6" font-size="11" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">M1 = 0.16: G/S = 0.30</text>
+  <text x="434.4" y="79.6" text-anchor="middle" font-size="10.5" fill="var(--ink)" font-family="system-ui, sans-serif">fixed-noise cap: phi(0) = 0.399</text>
+  <text x="183.5" y="176.1" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">allowed region</text>
+  <text x="84.0" y="42.7" font-size="10.5" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">perfect final price (0.50)</text>
+</svg>
+  <figcaption><strong>Result 10 (p<sub>0</sub> = 0.50, M<sub>0</sub> = 0.25):</strong> Combined informed profit per unit of noise, <em>G</em>/<em>S</em>, must lie in the shaded region below &radic;(<em>M</em><sub>0</sub> &minus; <em>M</em><sub>1</sub>). The dashed line shows the extra cap from Theorem 3.2(ii) when noise size is fixed in advance.</figcaption>
+</figure>
+
+<h2>Worked numerical example</h2>
+<p>Consider a binary contract paying $1 or $0 that opens at <em>p</em><sub>0</sub> = 0.50, so its initial mean squared miss is <em>M</em><sub>0</sub> = 0.50 &times; 0.50 = 0.25. Let the total noise have root expected variance <em>S</em> = 1,000 contracts. The table below evaluates the ceiling <em>S</em>&radic;(<em>M</em><sub>0</sub> &minus; <em>M</em><sub>1</sub>) as the final pre-settlement mean squared miss <em>M</em><sub>1</sub> improves from 0.24 down to 0.00.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Final miss M<sub>1</sub></th>
+        <th class="num">Variance removed</th>
+        <th class="num">Symmetric final price</th>
+        <th class="num">Bound (i): S&radic;(M<sub>0</sub>&minus;M<sub>1</sub>)</th>
+        <th class="num">With fixed-noise cap (ii)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0.24</td><td class="num">4%</td><td class="num">0.40 or 0.60</td><td class="num">$100</td><td class="num">$100</td></tr>
+      <tr><td class="num">0.20</td><td class="num">20%</td><td class="num">0.28 or 0.72</td><td class="num">$224</td><td class="num">$224</td></tr>
+      <tr><td class="num">0.16</td><td class="num">36%</td><td class="num">0.20 or 0.80</td><td class="num">$300</td><td class="num">$300</td></tr>
+      <tr><td class="num">0.10</td><td class="num">60%</td><td class="num">0.11 or 0.89</td><td class="num">$387</td><td class="num">$387</td></tr>
+      <tr><td class="num">0.05</td><td class="num">80%</td><td class="num">0.05 or 0.95</td><td class="num">$447</td><td class="num">$399</td></tr>
+      <tr><td class="num">0.01</td><td class="num">96%</td><td class="num">0.01 or 0.99</td><td class="num">$490</td><td class="num">$399</td></tr>
+      <tr><td class="num">0.00</td><td class="num">100%</td><td class="num">0.00 or 1.00</td><td class="num">$500</td><td class="num">$399</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>When <em>M</em><sub>1</sub> = 0.16 (for example, a contract whose price moves to 0.20 or 0.80 just before payout), bound (i) limits all informed traders together to $300 on average, tighter than the fixed-noise cap of $399. When the final price is nearly perfect (<em>M</em><sub>1</sub> = 0.01 or 0.00), the fixed-noise cap becomes the tighter constraint if noise volatility is predetermined.</p>
+
+<h2>How the proof works</h2>
+<ol>
+  <li><strong>Define the flow surprise:</strong> Write the public order-flow innovation as <em>N</em><sub><em>t</em></sub> = &int;<sub>0</sub><sup><em>t</em></sup>(<em>X</em> &minus; <em>X&#770;</em>)&thinsp;<em>ds</em> + &int;<sub>0</sub><sup><em>t</em></sup>&sigma;<sub><em>z</em></sub>&thinsp;<em>dZ</em>, where <em>X&#770;</em> = E[<em>X</em> | <em>F</em>] is the public&rsquo;s expected informed order rate. Because the predictable part is subtracted, <em>N</em> is a martingale with respect to the public record, with quadratic variation &int;<sub>0</sub><sup><em>t</em></sup>&sigma;<sub><em>z</em></sub><sup>2</sup>&thinsp;<em>ds</em>.</li>
+  <li><strong>Express expected profit as a covariance:</strong> Because <em>Z</em> is a Brownian motion even for someone who knows the payoff &xi;, the stochastic integral of &sigma;<sub><em>z</em></sub>&thinsp;<em>dZ</em> against &xi; has mean zero. And because <em>X&#770;</em> and <em>p</em> are public and <em>p</em> is the best forecast of &xi;, E[<em>X</em>(&xi; &minus; <em>p</em>)] = E[(<em>X</em> &minus; <em>X&#770;</em>)&xi;]. Integrating over [0, <em>H</em>] yields <em>G</em> = E[&xi;<em>N</em><sub><em>H</em></sub>].</li>
+  <li><strong>Replace &xi; by the price change:</strong> Conditioning on the public record at the final moment before payout turns E[&xi;<em>N</em><sub><em>H</em></sub>] into E[<em>p</em><sub>1</sub><em>N</em><sub><em>H</em></sub>]. Since <em>N</em> is a martingale starting at 0 and <em>p</em><sub>0</sub> is known at the start, E[<em>p</em><sub>0</sub><em>N</em><sub><em>H</em></sub>] = 0, so <em>G</em> = E[(<em>p</em><sub>1</sub> &minus; <em>p</em><sub>0</sub>)<em>N</em><sub><em>H</em></sub>].</li>
+  <li><strong>Apply Cauchy&ndash;Schwarz:</strong> Bounding the covariance gives <em>G</em> &le; &radic;E[<em>N</em><sub><em>H</em></sub><sup>2</sup>]&thinsp;&radic;E[(<em>p</em><sub>1</sub> &minus; <em>p</em><sub>0</sub>)<sup>2</sup>]. The first factor is <em>S</em> by It&ocirc;&rsquo;s isometry. Because <em>p</em> is the best forecast, the Pythagorean identity gives E[(<em>p</em><sub>1</sub> &minus; <em>p</em><sub>0</sub>)<sup>2</sup>] = <em>M</em><sub>0</sub> &minus; <em>M</em><sub>1</sub>.</li>
+</ol>
+
 <p><em>Known, and ours.</em> For one trader and a normal value the number was known from Kyle (1985), and that such gains can be read from how price and orders move together is known too. Ours is the limit for all who know together, whatever they know. For news that keeps arriving <a href="../chapters/what-keeps-right.html">Chapter 4</a> has a limit for each unit of time.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/winners-and-losers.pdf">Chapter 10</a>, Section 10.7; Theorem 3.2 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/who-wins.pdf"><em>Who wins, and what can be seen from outside</em></a>. Verified in the ledger (<code>wi:thm:contract</code>).</p>
 <p><em>Measurements.</em> With published numbers the limit rules out very little, because the size of the noise is not published. Some rules that use only public records have earned money. In this market they could not, so the price there may not have been the best public forecast, or it was luck or pay for a risk.</p>
 <p><em>What it does not say.</em> It fails for somebody who learns of the orders of others before they arrive, and it does not count what can be gained from visible errors.</p>
-
+<p>To explore related numerical experiments and test the model formulas interactively, visit <a href="../test-it.html">Test it</a>.</p>
     </article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>

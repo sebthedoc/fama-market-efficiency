@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,16 +51,102 @@
 
     <article class="result-body">
 <p>The first half holds for a thing that pays for ever, if the return that people ask for is known and the news in payouts is lasting, for the claim that the price is right now because payouts grow faster than usual. The second half holds for a whole kind of things that is dear alike while nobody knows what return people ask for, and for things that pay nothing yet, promise no date and have no twin with the same payouts.</p>
+
+<h2>Why this matters and intuition</h2>
+<p>When a lasting asset trades far above its usual valuation, the classic defense is that its payouts will grow faster from now on. Gordon&rsquo;s formula turns any price multiple <em>M</em> into an exact required extra growth rate &delta; = <em>d</em>(1 &minus; 1/<em>M</em>). The surprising feature is that &delta; saturates below the usual payout yield <em>d</em>, no matter how extreme <em>M</em> becomes. Doubling the price requires &frac12;<em>d</em> extra growth; raising the price a thousandfold requires 0.999<em>d</em>, still less than <em>d</em>.</p>
+<p>Because the extra growth to be tested never exceeds <em>d</em>, and real payouts wander by <em>s</em> each year, proving from payouts alone that &delta; is missing faces a hard floor on waiting time. No clever rule for how the price moves, and no stopping rule that pulls the trigger early, can beat simply measuring the cumulative growth of payouts.</p>
+<p>The second half shows the joint-hypothesis barrier in sharp form. If many assets share a single unknown required return and every one of them needs the same extra growth &delta;, then lowering the assumed common return by &delta; accounts for all of their prices simultaneously. No test on all of their prices and payouts combined can ever distinguish the mistake from the lower return.</p>
+
 <p><em>In a market.</em> A thing is fairly priced when it pays 4 per cent of its price a year. If it costs twice as much, payouts must grow 2 points a year faster to make the price right. If it costs a thousand times as much, still less than 4. Payouts wander by more than that from year to year, here by 10 per cent. So proof has no even chance before 17 years at any price, and at twice the value before 68. If payouts are steady the wait is short: with a yield of 6 per cent and payouts that wander by 5, it is 8 years at twice the value.</p>
+
+<h2>Formal statement</h2>
 <p><em>Exactly.</em> Let <math alttext="d"><mi>d</mi></math> be the usual payout as a share of the value, and let the logarithm of the payout wander by <math alttext="s"><mi>s</mi></math> a year, normally distributed. A price at <math alttext="M\gt 1"><mrow><mi>M</mi><mo>&gt;</mo><mn>1</mn></mrow></math> times the value is right if payouts grow faster than usual by</p>
 <div class="formula"><math display="block" alttext="\delta=d\left(1-\frac{1}{M}\right)"><mrow><mi>δ</mi><mo>=</mo><mi>d</mi><mrow><mo stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mn>1</mn><mi>M</mi></mfrac></mrow><mo stretchy="true">)</mo></mrow></mrow></math></div>
 <p>which is below <math alttext="d"><mi>d</mi></math> however large <math alttext="M"><mi>M</mi></math> is. Take any test on the record of prices and payouts that rejects a right price with a chance of at most <math alttext="\alpha"><mi>α</mi></math>, and let <math alttext="z"><mi>z</mi></math> be the point that a standard normal number passes with the chance <math alttext="\alpha"><mi>α</mi></math> (1.645 for one in twenty). There is an account by which the price is right now, with this growth, that the test has no even chance of rejecting, although payouts in truth grow as usual, before</p>
 <div class="formula"><math display="block" alttext="T=\left(\frac{zs}{\delta}\right)^2\gt\left(\frac{zs}{d}\right)^2"><mrow><mi>T</mi><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi>z</mi><mi>s</mi></mrow><mi>δ</mi></mfrac><mo stretchy="true">)</mo></mrow><mn>2</mn></msup><mo>&gt;</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi>z</mi><mi>s</mi></mrow><mi>d</mi></mfrac><mo stretchy="true">)</mo></mrow><mn>2</mn></msup></mrow></math></div>
 <p>years. No rule by which the price moves shortens this. Now take many things that share an unknown return. If all of them need the same extra growth <math alttext="\delta"><mi>δ</mi></math>, no test on all their prices and payouts, for any number of years, finds the mistake more often than it raises a false alarm.</p>
+
+<figure class="result-figure" style="margin:1.4rem 0;">
+<svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r19-title svg-r19-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r19-title">Result 19: Minimum wait to refute a price multiple from payouts</title>
+  <desc id="svg-r19-desc">Two curves showing minimum years T = (z s / delta)^2 against price multiple M from 1.4 to 10 at alpha = 0.05: d=4%, s=10% (asymptote 16.9 years) and d=6%, s=5% (asymptote 1.9 years).</desc>
+  <line x1="76" y1="190.2" x2="524" y2="190.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="194.2" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">40</text>
+  <line x1="76" y1="144.4" x2="524" y2="144.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="148.4" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">80</text>
+  <line x1="76" y1="98.7" x2="524" y2="98.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="102.7" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">120</text>
+  <line x1="76" y1="52.9" x2="524" y2="52.9" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="56.9" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">160</text>
+  <text x="66" y="240.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="107.3" y1="236" x2="107.3" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="107.3" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">2</text>
+  <line x1="211.4" y1="236" x2="211.4" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="211.4" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">4</text>
+  <line x1="315.6" y1="236" x2="315.6" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="315.6" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">6</text>
+  <line x1="419.8" y1="236" x2="419.8" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="419.8" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">8</text>
+  <line x1="524.0" y1="236" x2="524.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="524.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">10</text>
+  <line x1="76" y1="216.6" x2="524" y2="216.6" stroke="var(--accent)" stroke-width="1.3" stroke-dasharray="6 4" opacity="0.8"/>
+  <line x1="76" y1="236" x2="524" y2="236" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="76" y1="236" x2="76" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="528,236 520,232 520,240" fill="var(--ink)"/>
+  <polygon points="76,26 72,34 80,34" fill="var(--ink)"/>
+  <text x="300.0" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Price over value, M</text>
+  <text x="20" y="133.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 133.0)">Least wait T (years, alpha = 0.05)</text>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" points="76.00,30.00 79.73,47.60 83.47,79.86 87.20,102.55 90.93,119.24 94.67,131.96 98.40,141.92 102.13,149.92 105.87,156.46 109.60,161.89 113.33,166.47 117.07,170.37 120.80,173.74 124.53,176.67 128.27,179.24 132.00,181.51 135.73,183.53 139.47,185.34 143.20,186.97 146.93,188.44 150.67,189.78 154.40,191.00 158.13,192.11 161.87,193.14 165.60,194.09 169.33,194.96 173.07,195.77 176.80,196.52 180.53,197.22 184.27,197.88 188.00,198.49 191.73,199.07 195.47,199.61 199.20,200.12 202.93,200.60 206.67,201.05 210.40,201.48 214.13,201.89 217.87,202.27 221.60,202.64 225.33,202.99 229.07,203.32 232.80,203.63 236.53,203.93 240.27,204.22 244.00,204.50 247.73,204.76 251.47,205.01 255.20,205.26 258.93,205.49 262.67,205.71 266.40,205.93 270.13,206.13 273.87,206.33 277.60,206.52 281.33,206.71 285.07,206.88 288.80,207.06 292.53,207.22 296.27,207.38 300.00,207.54 303.73,207.69 307.47,207.83 311.20,207.97 314.93,208.11 318.67,208.24 322.40,208.37 326.13,208.49 329.87,208.61 333.60,208.73 337.33,208.84 341.07,208.95 344.80,209.06 348.53,209.17 352.27,209.27 356.00,209.37 359.73,209.46 363.47,209.56 367.20,209.65 370.93,209.74 374.67,209.82 378.40,209.91 382.13,209.99 385.87,210.07 389.60,210.15 393.33,210.23 397.07,210.30 400.80,210.37 404.53,210.45 408.27,210.52 412.00,210.59 415.73,210.65 419.47,210.72 423.20,210.78 426.93,210.84 430.67,210.91 434.40,210.97 438.13,211.03 441.87,211.08 445.60,211.14 449.33,211.19 453.07,211.25 456.80,211.30 460.53,211.35 464.27,211.41 468.00,211.46 471.73,211.51 475.47,211.55 479.20,211.60 482.93,211.65 486.67,211.69 490.40,211.74 494.13,211.78 497.87,211.83 501.60,211.87 505.33,211.91 509.07,211.95 512.80,211.99 516.53,212.03 520.27,212.07 524.00,212.11"/>
+  <polyline fill="none" stroke="var(--ok-ink)" stroke-width="2.2" stroke-linecap="round" points="76.00,209.66 79.73,215.07 83.47,218.65 87.20,221.17 90.93,223.03 94.67,224.44 98.40,225.55 102.13,226.44 105.87,227.16 109.60,227.77 113.33,228.27 117.07,228.71 120.80,229.08 124.53,229.41 128.27,229.69 132.00,229.95 135.73,230.17 139.47,230.37 143.20,230.55 146.93,230.72 150.67,230.86 154.40,231.00 158.13,231.12 161.87,231.24 165.60,231.34 169.33,231.44 173.07,231.53 176.80,231.61 180.53,231.69 184.27,231.76 188.00,231.83 191.73,231.90 195.47,231.96 199.20,232.01 202.93,232.07 206.67,232.12 210.40,232.16 214.13,232.21 217.87,232.25 221.60,232.29 225.33,232.33 229.07,232.37 232.80,232.40 236.53,232.44 240.27,232.47 244.00,232.50 247.73,232.53 251.47,232.56 255.20,232.58 258.93,232.61 262.67,232.63 266.40,232.66 270.13,232.68 273.87,232.70 277.60,232.72 281.33,232.75 285.07,232.76 288.80,232.78 292.53,232.80 296.27,232.82 300.00,232.84 303.73,232.85 307.47,232.87 311.20,232.89 314.93,232.90 318.67,232.92 322.40,232.93 326.13,232.94 329.87,232.96 333.60,232.97 337.33,232.98 341.07,232.99 344.80,233.01 348.53,233.02 352.27,233.03 356.00,233.04 359.73,233.05 363.47,233.06 367.20,233.07 370.93,233.08 374.67,233.09 378.40,233.10 382.13,233.11 385.87,233.12 389.60,233.13 393.33,233.14 397.07,233.14 400.80,233.15 404.53,233.16 408.27,233.17 412.00,233.18 415.73,233.18 419.47,233.19 423.20,233.20 426.93,233.20 430.67,233.21 434.40,233.22 438.13,233.23 441.87,233.23 445.60,233.24 449.33,233.24 453.07,233.25 456.80,233.26 460.53,233.26 464.27,233.27 468.00,233.27 471.73,233.28 475.47,233.28 479.20,233.29 482.93,233.29 486.67,233.30 490.40,233.30 494.13,233.31 497.87,233.31 501.60,233.32 505.33,233.32 509.07,233.33 512.80,233.33 516.53,233.34 520.27,233.34 524.00,233.35"/>
+  <circle cx="107.3" cy="158.6" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.4"/>
+  <circle cx="107.3" cy="227.4" r="3.8" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.4"/>
+  <text x="117.3" y="152.6" font-size="11" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">M = 2: 68 yr (d=4%, s=10%)</text>
+  <text x="117.3" y="219.4" font-size="10.5" fill="var(--ok-ink)" font-family="system-ui, sans-serif">M = 2: 7.5 yr (d=6%, s=5%)</text>
+  <text x="518" y="210.6" text-anchor="end" font-size="10.5" fill="var(--accent)" font-family="system-ui, sans-serif">floor at any M: 16.9 yr</text>
+  <text x="518" y="215.8" text-anchor="end" font-size="10" fill="var(--ok-ink)" font-family="system-ui, sans-serif">floor: 1.9 yr</text>
+</svg>
+  <figcaption><strong>Result 19 (&alpha; = 0.05, z = 1.645):</strong> Even as the price multiple <em>M</em> grows without bound, the least wait for an even chance of refuting &ldquo;right now&rdquo; never drops below (<em>zs</em>/<em>d</em>)<sup>2</sup> (dashed line).</figcaption>
+</figure>
+
+<h2>Worked numerical example</h2>
+<p>At false-alarm rate &alpha; = 0.05 (<em>z</em> = 1.645), the table below evaluates <em>T</em> = (<em>zs</em>/&delta;)<sup>2</sup> in years across four combinations of usual payout yield <em>d</em> and payout volatility <em>s</em>, matching Table 1 of <em>Why an absurd price cannot be refuted in time</em>. The rightmost column (&infin;) is the absolute floor (<em>zs</em>/<em>d</em>)<sup>2</sup> that holds for any price multiple, however large.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Yield d, payout news s</th>
+        <th class="num">M = 1.2</th>
+        <th class="num">1.6</th>
+        <th class="num">2</th>
+        <th class="num">2.7</th>
+        <th class="num">5</th>
+        <th class="num">10</th>
+        <th class="num">&infin; (floor)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>4%, 10%</td><td class="num">609</td><td class="num">120</td><td class="num">68</td><td class="num">43</td><td class="num">26</td><td class="num">21</td><td class="num">17</td></tr>
+      <tr><td>4%, 15%</td><td class="num">1370</td><td class="num">271</td><td class="num">152</td><td class="num">96</td><td class="num">59</td><td class="num">47</td><td class="num">38</td></tr>
+      <tr><td>2%, 10%</td><td class="num">2435</td><td class="num">481</td><td class="num">271</td><td class="num">171</td><td class="num">106</td><td class="num">84</td><td class="num">68</td></tr>
+      <tr><td>6%, 5%</td><td class="num">68</td><td class="num">13</td><td class="num">7.5</td><td class="num">4.7</td><td class="num">2.9</td><td class="num">2.3</td><td class="num">1.9</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>For a low-yield, volatile asset (<em>d</em> = 2%, <em>s</em> = 10%), even an absurdly high price cannot be refuted with an even chance before 68 years, and twice fair value takes 271 years. Only when payouts are high and steady (<em>d</em> = 6%, <em>s</em> = 5%) does the wait become short enough to finish within a decade.</p>
+
+<h2>How the proof works</h2>
+<ol>
+  <li><strong>Gordon&rsquo;s formula:</strong> With extra payout growth &delta;, the right price is <em>Y</em>/(<em>d</em> &minus; &delta;). Setting this equal to <em>MY</em>/<em>d</em> gives &delta; = <em>d</em>(1 &minus; 1/<em>M</em>), strictly below <em>d</em> for every finite <em>M</em> &gt; 1.</li>
+  <li><strong>Construct the hardest &ldquo;right now&rdquo; rival:</strong> The claim leaves open what the price was in the past, so it can choose the price drift to match the mistake&rsquo;s price drift plus (<em>c</em>&sigma;/<em>s</em>)&delta;. Changing the payout Brownian motion by <em>dB&prime;</em> = <em>dB</em> &minus; (&delta;/<em>s</em>)&thinsp;<em>dt</em> makes the two price-and-payout models identical except for the drift of <em>B</em>.</li>
+  <li><strong>Apply Girsanov and Neyman&ndash;Pearson:</strong> Because the price drift cancels in the likelihood ratio, the ratio depends solely on the total log-payout growth <em>y</em><sub><em>T</em></sub> &minus; <em>y</em><sub>0</sub>. It is strictly decreasing in payout growth, so the most powerful test looks only at cumulative payout growth and has power &Phi;(&delta;&radic;<em>T</em>/<em>s</em> &minus; <em>z</em>). Setting this to &frac12; gives <em>T</em> = (<em>zs</em>/&delta;)<sup>2</sup>.</li>
+  <li><strong>Shared unknown return (second half):</strong> For <em>N</em> assets sharing an unknown return <em>r&prime;</em>, letting <em>e</em> = <em>r</em> &minus; <em>r&prime;</em> yields yearly evidence <em>J</em> = min<sub><em>e</em></sub>(&delta; &minus; <em>e</em><strong>1</strong>)<sup>T</sup><em>K</em><sup>&minus;1</sup>(&delta; &minus; <em>e</em><strong>1</strong>). When all assets share the same &delta;<sub><em>i</em></sub>, setting <em>e</em> = &delta; gives <em>J</em> = 0, so no test on all <em>N</em> assets can beat its false-alarm rate.</li>
+</ol>
+
 <p><em>Known, and ours.</em> That prices can be tested only together with a view of the return that people expect was written by Fama (1970, 1991). That a price fixes the growth that it asks for is Gordon's formula, and Jung and Shiller (2005) test whether such growth comes. That large errors can hide in returns is in Summers (1986). Things have been ordered before by how surely their value can be found or how hard it is (Shleifer and Vishny, 1997; Hirshleifer, 2001; Baker and Wurgler, 2007). We add the least wait and an order by how long proof takes. We did not find these in print, in one search each, and some works near the subject could not be opened.</p>
 <p><em>Proof.</em> Proved, in a model with invented figures: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/seeing-wrong/seeing-a-wrong-price.pdf">Chapter 3</a>, Sections 3.5.4 and 3.5.5; Theorem 1.2 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/seeing-wrong/background/least-wait.pdf"><em>Why an absurd price cannot be refuted in time</em></a>; Theorem 3.1 and Corollary 3.2 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/seeing-wrong/background/which-wrong-prices.pdf"><em>Which wrong prices can be found out, and which cannot</em></a>. The years in the example are computed.</p>
 <p><em>Measurements.</em> None: we know of no measurement of how long real mistakes took to be refuted.</p>
 <p><em>What it does not say.</em> It does not bind somebody who knows the value in another way: from a twin with the same payouts, from what it costs to build another one, or from a day on which a known sum is paid. The claim that the price was right all along can be refuted sooner. And proof is not the same as an end. A price can fall although nobody has proved anything.</p>
+<p>To explore related numerical experiments and test the model formulas interactively, visit <a href="../test-it.html">Test it</a>.</p>
 <p class="small-note">Ledger record(s) listed in <em>Words and letters</em>: <code>lw:thm:wait</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">public ledger</a>).</p>
     </article>
 

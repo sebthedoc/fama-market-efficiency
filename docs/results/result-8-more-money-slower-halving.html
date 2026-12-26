@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -47,17 +50,145 @@
     
 
     <article class="result-body">
+
 <p>This is proved for a simplified equation, for a mistake that everybody knows and that fades by itself, when the correctors borrow little, are short of money, and are held back by their own caution. More money then makes the gap smaller at every moment, and lengthens the time in which it halves. Still, the gap is down to any given size sooner, or at the same time. If a limit on what they may hold binds them instead, the gap closes faster than the mistake as long as the limit binds.</p>
 <p><em>In a market.</em> A crowd has pushed a price from 100 to 130, and half of the mistake fades in 8.3 months. The bet swings by 25 per cent a year, the bill is 1 per cent of wealth a year, and the risk aversion is 3. With ample money against the mistake the gap is 15.9 points at the start and takes 15.5 months to halve. Ten times that money would change neither number.</p>
 <p><em>Exactly.</em> The mistake <math alttext="f"><mi>f</mi></math> fades smoothly at the constant speed <math alttext="\nu"><mi>ν</mi></math>. Correctors are alike and small, with the relative risk aversion <math alttext="\gamma"><mi>γ</mi></math>. They pay the share <math alttext="\chi"><mi>χ</mi></math> of their wealth a year while they are in, and nothing for each unit held, and no limit on what they may hold binds them. The bet swings by <math alttext="w"><mi>w</mi></math> a year. Mistake, gap and <math alttext="w"><mi>w</mi></math> are shares of the value, so 30 points in the example are 0.3. No day or right closes the gap, and no new money comes from outside. Correctors then ask that the gap fall by <math alttext="h=w\sqrt{2\gamma\chi}"><mrow><mi>h</mi><mo>=</mo><mi>w</mi><msqrt><mrow><mn>2</mn><mi>γ</mi><mi>χ</mi></mrow></msqrt></mrow></math> a year. Write <math alttext="x=\nu f/h"><mrow><mi>x</mi><mo>=</mo><mi>ν</mi><mi>f</mi><mo>/</mo><mi>h</mi></mrow></math>. Let <math alttext="K"><mi>K</mi></math> be the wealth of all correctors, and let the others sell shares worth <math alttext="A"><mi>A</mi></math> for a rise of the price by 1, that is by the whole value. Money is ample if <math alttext="\nu K/(\gamma Aw^2)"><mrow><mi>ν</mi><mi>K</mi><mo>/</mo><mo stretchy="false">(</mo><mi>γ</mi><mi>A</mi><msup><mi>w</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow></math> is at least <math alttext="x-1-\ln x"><mrow><mi>x</mi><mo>−</mo><mn>1</mn><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.17em"></mspace></mrow><mi>x</mi></mrow></math>. With ample money and <math alttext="x \gt 1"><mrow><mi>x</mi><mo>&gt;</mo><mn>1</mn></mrow></math> the gap is</p>
 <div class="formula"><math display="block" alttext="e=\frac{h}{\nu}\left(1+\ln\frac{\nu f}{h}\right)"><mrow><mi>e</mi><mo>=</mo><mfrac><mi>h</mi><mi>ν</mi></mfrac><mrow><mo stretchy="true">(</mo><mrow><mn>1</mn><mo>+</mo><mrow><mi mathvariant="normal">ln</mi><mspace width="0.17em"></mspace></mrow><mfrac><mrow><mi>ν</mi><mi>f</mi></mrow><mi>h</mi></mfrac></mrow><mo stretchy="true">)</mo></mrow></mrow></math></div>
 <p>and if <math alttext="\nu f \le h"><mrow><mi>ν</mi><mi>f</mi><mo>≤</mo><mi>h</mi></mrow></math> nobody comes and the gap is the mistake. That the simplified equation is the right one for correctors who borrow little is worked out and not proved.</p>
+
+    <h2>Why this matters &amp; intuition</h2>
+    <p>Common intuition expects that more arbitrage capital always makes a mispricing disappear faster. Under the simplified equation of Result 8, where correctors borrow little and are limited by their own caution and running bill &chi;, the opposite holds for the <em>half-life</em> of a gap. Adding capital reduces how much of the mistake each dollar of corrector wealth must absorb. Because each corrector carries less risk per unit of wealth, they require a smaller expected rate of fall <em>h</em> to stay invested. The gap is strictly smaller at every moment, so anyone who must buy right now benefits, yet the percentage rate at which the remaining gap shrinks becomes slower, so the time to cut it in half increases.</p>
+    <p>Once wealth reaches the ample threshold <em>a</em> &ge; <em>x</em> &minus; 1 &minus; ln <em>x</em>, extra capital sits idle and neither the gap nor its half-life changes at all. Conversely, if a borrowing cap binds every corrector instead of caution, the gap closes faster than the underlying mistake while the cap binds.</p>
+    <p>Crucially, this theorem makes a sharp empirical prediction for the ample-wealth regime: the absolute yearly fall of a large gap should equal the constant <em>h</em> = <em>w</em>&radic;(2&gamma;&chi;), independent of how large the gap is (like a candle burning at a fixed number of centimeters per hour). As detailed in the refutation section below, published closed-end fund data rejected that prediction.</p>
+
+    <h2>Worked numerical example</h2>
+    <p>Take &nu; = 1.0 (so the mistake alone halves in 8.32 months), news volatility <em>w</em> = 0.25, bill &chi; = 0.01, and risk aversion &gamma; = 3. Then <em>h</em> = <em>w</em>&radic;(2&gamma;&chi;) = 0.0612, so correctors enter whenever <em>f</em> &gt; 6.12 per cent. Write <em>a</em> = &nu;<em>K</em> / (&gamma;<em>Aw</em><sup>2</sup>) for dimensionless wealth. The table compares exact solutions of Theorem 6.1 across three initial mistakes and five wealth levels.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th>Initial mistake <em>f</em><sub>0</sub></th>
+            <th>Wealth <em>a</em></th>
+            <th>Initial gap <em>e</em><sub>0</sub></th>
+            <th>Relative rate <em>r</em> = (&minus;<em>e</em>&#x2032;/<em>e</em>)/&nu;</th>
+            <th>Half-life (months)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td rowspan="5">30% (<em>x</em><sub>0</sub> = 4.90;<br>ample from <em>a</em> = 2.31)</td><td class="num">0 (none)</td><td class="num">30.0%</td><td class="num">1.000</td><td class="num">8.32</td></tr>
+          <tr><td class="num">0.25</td><td class="num">24.0%</td><td class="num">0.996</td><td class="num">8.61</td></tr>
+          <tr><td class="num">0.50</td><td class="num">20.4%</td><td class="num">0.940</td><td class="num">11.08</td></tr>
+          <tr><td class="num">1.00</td><td class="num">17.3%</td><td class="num">0.739</td><td class="num">14.16</td></tr>
+          <tr><td class="num">ample</td><td class="num">15.9%</td><td class="num">0.386</td><td class="num">15.53</td></tr>
+          <tr><td rowspan="3">60% (<em>x</em><sub>0</sub> = 9.80;<br>ample from <em>a</em> = 6.52)</td><td class="num">0.50</td><td class="num">40.1%</td><td class="num">0.992</td><td class="num">8.54</td></tr>
+          <tr><td class="num">1.00</td><td class="num">31.1%</td><td class="num">0.928</td><td class="num">10.08</td></tr>
+          <tr><td class="num">ample</td><td class="num">20.1%</td><td class="num">0.305</td><td class="num">19.69</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="result-figure"><svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r8-title svg-r8-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r8-title">Result 8: Gap paths over time for different levels of corrector wealth</title>
+  <desc id="svg-r8-desc">Plot of the gap e(t) in per cent of value over 30 months starting from a 30 per cent mistake, under the simplified equation with nu=1, w=0.25, chi=0.01, and gamma=3. More wealth lowers the gap at every moment, yet lengthens the half-life from 8.3 months (no correctors) to 11.1 (a=0.5), 14.2 (a=1.0), and 15.5 months (ample wealth).</desc>
+  <line x1="72.0" y1="206.1" x2="518.0" y2="206.1" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="67.0" y1="206.1" x2="72.0" y2="206.1" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="62" y="210.1" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">5%</text>
+  <line x1="72.0" y1="174.2" x2="518.0" y2="174.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="67.0" y1="174.2" x2="72.0" y2="174.2" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="62" y="178.2" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">10%</text>
+  <line x1="72.0" y1="142.4" x2="518.0" y2="142.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="67.0" y1="142.4" x2="72.0" y2="142.4" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="62" y="146.4" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">15%</text>
+  <line x1="72.0" y1="110.5" x2="518.0" y2="110.5" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="67.0" y1="110.5" x2="72.0" y2="110.5" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="62" y="114.5" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">20%</text>
+  <line x1="72.0" y1="78.6" x2="518.0" y2="78.6" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="67.0" y1="78.6" x2="72.0" y2="78.6" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="62" y="82.6" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">25%</text>
+  <line x1="72.0" y1="46.8" x2="518.0" y2="46.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="67.0" y1="46.8" x2="72.0" y2="46.8" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="62" y="50.8" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">30%</text>
+  <line x1="72.0" y1="199.0" x2="355.5" y2="199.0" stroke="var(--bad-ink)" stroke-width="1" stroke-dasharray="3 3" opacity="0.55"/>
+  <!-- Axes -->
+  <line x1="72.0" y1="238.0" x2="524.0" y2="238.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="72.0" y1="238.0" x2="72.0" y2="24.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="528.0,238.0 520.0,234.0 520.0,242.0" fill="var(--ink)"/>
+  <polygon points="72.0,20.0 68.0,28.0 76.0,28.0" fill="var(--ink)"/>
+  <!-- Trajectories -->
+  <polyline points="72.0,46.8 75.7,50.7 79.4,54.6 83.2,58.3 86.9,62.0 90.6,65.7 94.3,69.2 98.0,72.7 101.7,76.1 105.4,79.4 109.2,82.7 112.9,85.9 116.6,89.1 120.3,92.1 124.0,95.1 127.8,98.1 131.5,101.0 135.2,103.8 138.9,106.6 142.6,109.3 146.3,111.9 150.1,114.5 153.8,117.1 157.5,119.6 161.2,122.0 164.9,124.4 168.6,126.7 172.4,129.0 176.1,131.3 179.8,133.5 183.5,135.6 187.2,137.7 190.9,139.8 194.7,141.8 198.4,143.8 202.1,145.8 205.8,147.7 209.5,149.5 213.2,151.3 217.0,153.1 220.7,154.9 224.4,156.6 228.1,158.3 231.8,159.9 235.5,161.5 239.2,163.1 243.0,164.6 246.7,166.2 250.4,167.6 254.1,169.1 257.8,170.5 261.5,171.9 265.3,173.3 269.0,174.6 272.7,175.9 276.4,177.2 280.1,178.4 283.9,179.7 287.6,180.9 291.3,182.1 295.0,183.2 298.7,184.3 302.4,185.4 306.1,186.5 309.9,187.6 313.6,188.6 317.3,189.6 321.0,190.6 324.7,191.6 328.4,192.6 332.2,193.5 335.9,194.4 339.6,195.3 343.3,196.2 347.0,197.1 350.8,197.9 354.5,198.7 358.2,199.5 361.9,200.3 365.6,201.1 369.3,201.9 373.1,202.6 376.8,203.4 380.5,204.1 384.2,204.8 387.9,205.5 391.6,206.1 395.3,206.8 399.1,207.4 402.8,208.1 406.5,208.7 410.2,209.3 413.9,209.9 417.7,210.4 421.4,211.0 425.1,211.6 428.8,212.1 432.5,212.7 436.2,213.2 439.9,213.7 443.7,214.2 447.4,214.7 451.1,215.2 454.8,215.6 458.5,216.1 462.2,216.5 466.0,217.0 469.7,217.4 473.4,217.8 477.1,218.3 480.8,218.7 484.6,219.1 488.3,219.5 492.0,219.8 495.7,220.2 499.4,220.6 503.1,220.9 506.8,221.3 510.6,221.6 514.3,222.0 518.0,222.3" fill="none" stroke="var(--muted)" stroke-width="2.2" stroke-dasharray="6 4" stroke-linejoin="round"/>
+  <polyline points="72.0,107.9 75.7,110.4 79.4,112.9 83.2,115.3 86.9,117.6 90.6,119.9 94.3,122.2 98.0,124.3 101.7,126.5 105.4,128.5 109.2,130.6 112.9,132.5 116.6,134.4 120.3,136.3 124.0,138.1 127.8,139.9 131.5,141.6 135.2,143.3 138.9,144.9 142.6,146.5 146.3,148.0 150.1,149.5 153.8,150.9 157.5,152.3 161.2,153.6 164.9,154.9 168.6,156.2 172.4,157.4 176.1,158.5 179.8,159.7 183.5,160.7 187.2,161.8 190.9,162.7 194.7,163.7 198.4,164.6 202.1,165.4 205.8,166.2 209.5,167.0 213.2,167.8 217.0,168.6 220.7,169.5 224.4,170.3 228.1,171.1 231.8,171.9 235.5,172.7 239.2,173.5 243.0,174.3 246.7,175.2 250.4,176.0 254.1,176.8 257.8,177.6 261.5,178.4 265.3,179.2 269.0,180.0 272.7,180.8 276.4,181.7 280.1,182.5 283.9,183.3 287.6,184.1 291.3,184.9 295.0,185.7 298.7,186.5 302.4,187.4 306.1,188.2 309.9,189.0 313.6,189.8 317.3,190.6 321.0,191.4 324.7,192.2 328.4,193.0 332.2,193.9 335.9,194.7 339.6,195.5 343.3,196.3 347.0,197.1 350.8,197.9 354.5,198.7 358.2,199.5 361.9,200.3 365.6,201.1 369.3,201.9 373.1,202.6 376.8,203.4 380.5,204.1 384.2,204.8 387.9,205.5 391.6,206.1 395.3,206.8 399.1,207.4 402.8,208.1 406.5,208.7 410.2,209.3 413.9,209.9 417.7,210.4 421.4,211.0 425.1,211.6 428.8,212.1 432.5,212.7 436.2,213.2 439.9,213.7 443.7,214.2 447.4,214.7 451.1,215.2 454.8,215.6 458.5,216.1 462.2,216.5 466.0,217.0 469.7,217.4 473.4,217.8 477.1,218.3 480.8,218.7 484.6,219.1 488.3,219.5 492.0,219.8 495.7,220.2 499.4,220.6 503.1,220.9 506.8,221.3 510.6,221.6 514.3,222.0 518.0,222.3" fill="none" stroke="var(--bad-ink)" stroke-width="2.2" stroke-linejoin="round" opacity="0.85"/>
+  <polyline points="72.0,128.0 75.7,129.7 79.4,131.3 83.2,132.9 86.9,134.4 90.6,135.9 94.3,137.3 98.0,138.7 101.7,140.1 105.4,141.4 109.2,142.7 112.9,143.9 116.6,145.1 120.3,146.2 124.0,147.3 127.8,148.4 131.5,149.4 135.2,150.4 138.9,151.4 142.6,152.3 146.3,153.2 150.1,154.0 153.8,154.8 157.5,155.6 161.2,156.4 164.9,157.3 168.6,158.1 172.4,158.9 176.1,159.7 179.8,160.5 183.5,161.3 187.2,162.1 190.9,163.0 194.7,163.8 198.4,164.6 202.1,165.4 205.8,166.2 209.5,167.0 213.2,167.8 217.0,168.6 220.7,169.5 224.4,170.3 228.1,171.1 231.8,171.9 235.5,172.7 239.2,173.5 243.0,174.3 246.7,175.2 250.4,176.0 254.1,176.8 257.8,177.6 261.5,178.4 265.3,179.2 269.0,180.0 272.7,180.8 276.4,181.7 280.1,182.5 283.9,183.3 287.6,184.1 291.3,184.9 295.0,185.7 298.7,186.5 302.4,187.4 306.1,188.2 309.9,189.0 313.6,189.8 317.3,190.6 321.0,191.4 324.7,192.2 328.4,193.0 332.2,193.9 335.9,194.7 339.6,195.5 343.3,196.3 347.0,197.1 350.8,197.9 354.5,198.7 358.2,199.5 361.9,200.3 365.6,201.1 369.3,201.9 373.1,202.6 376.8,203.4 380.5,204.1 384.2,204.8 387.9,205.5 391.6,206.1 395.3,206.8 399.1,207.4 402.8,208.1 406.5,208.7 410.2,209.3 413.9,209.9 417.7,210.4 421.4,211.0 425.1,211.6 428.8,212.1 432.5,212.7 436.2,213.2 439.9,213.7 443.7,214.2 447.4,214.7 451.1,215.2 454.8,215.6 458.5,216.1 462.2,216.5 466.0,217.0 469.7,217.4 473.4,217.8 477.1,218.3 480.8,218.7 484.6,219.1 488.3,219.5 492.0,219.8 495.7,220.2 499.4,220.6 503.1,220.9 506.8,221.3 510.6,221.6 514.3,222.0 518.0,222.3" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" opacity="0.8"/>
+  <polyline points="72.0,136.9 75.7,137.7 79.4,138.6 83.2,139.4 86.9,140.2 90.6,141.0 94.3,141.8 98.0,142.6 101.7,143.4 105.4,144.2 109.2,145.1 112.9,145.9 116.6,146.7 120.3,147.5 124.0,148.3 127.8,149.1 131.5,149.9 135.2,150.8 138.9,151.6 142.6,152.4 146.3,153.2 150.1,154.0 153.8,154.8 157.5,155.6 161.2,156.4 164.9,157.3 168.6,158.1 172.4,158.9 176.1,159.7 179.8,160.5 183.5,161.3 187.2,162.1 190.9,163.0 194.7,163.8 198.4,164.6 202.1,165.4 205.8,166.2 209.5,167.0 213.2,167.8 217.0,168.6 220.7,169.5 224.4,170.3 228.1,171.1 231.8,171.9 235.5,172.7 239.2,173.5 243.0,174.3 246.7,175.2 250.4,176.0 254.1,176.8 257.8,177.6 261.5,178.4 265.3,179.2 269.0,180.0 272.7,180.8 276.4,181.7 280.1,182.5 283.9,183.3 287.6,184.1 291.3,184.9 295.0,185.7 298.7,186.5 302.4,187.4 306.1,188.2 309.9,189.0 313.6,189.8 317.3,190.6 321.0,191.4 324.7,192.2 328.4,193.0 332.2,193.9 335.9,194.7 339.6,195.5 343.3,196.3 347.0,197.1 350.8,197.9 354.5,198.7 358.2,199.5 361.9,200.3 365.6,201.1 369.3,201.9 373.1,202.6 376.8,203.4 380.5,204.1 384.2,204.8 387.9,205.5 391.6,206.1 395.3,206.8 399.1,207.4 402.8,208.1 406.5,208.7 410.2,209.3 413.9,209.9 417.7,210.4 421.4,211.0 425.1,211.6 428.8,212.1 432.5,212.7 436.2,213.2 439.9,213.7 443.7,214.2 447.4,214.7 451.1,215.2 454.8,215.6 458.5,216.1 462.2,216.5 466.0,217.0 469.7,217.4 473.4,217.8 477.1,218.3 480.8,218.7 484.6,219.1 488.3,219.5 492.0,219.8 495.7,220.2 499.4,220.6 503.1,220.9 506.8,221.3 510.6,221.6 514.3,222.0 518.0,222.3" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Half-life dots -->
+  <circle cx="195.7" cy="142.4" r="4" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.4"/>
+  <circle cx="302.9" cy="187.5" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="355.5" cy="199.0" r="3.8" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.4"/>
+  <text x="62" y="242.0" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="72.0" y1="238.0" x2="72.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="72.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="161.2" y1="238.0" x2="161.2" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="161.2" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">6</text>
+  <line x1="250.4" y1="238.0" x2="250.4" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="250.4" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">12</text>
+  <line x1="339.6" y1="238.0" x2="339.6" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="339.6" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">18</text>
+  <line x1="428.8" y1="238.0" x2="428.8" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="428.8" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">24</text>
+  <line x1="518.0" y1="238.0" x2="518.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="518.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">30</text>
+  <text x="20" y="136" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 136)">Gap e(t), % of value</text>
+  <text x="295" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Time, months</text>
+  <!-- Labels -->
+  <text x="104.7" y="59.5" text-anchor="start" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">a = 0 (t&#x00BD; = 8.3 mo)</text>
+  <text x="161.2" y="119.4" text-anchor="start" font-size="10.8" font-weight="600" fill="var(--bad-ink)" font-family="system-ui, sans-serif">a = 0.5 (11.1 mo)</text>
+  <text x="243.0" y="160.2" text-anchor="start" font-size="10.8" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">a = 1 (14.2 mo)</text>
+  <text x="86.9" y="153.9" text-anchor="start" font-size="11" font-weight="700" fill="var(--accent)" font-family="system-ui, sans-serif">Ample (15.5 mo)</text>
+  <text x="361.5" y="192.0" text-anchor="start" font-size="10.2" fill="var(--bad-ink)" font-family="system-ui, sans-serif">exit: h/&#x03BD; = 6.1%</text>
+</svg><figcaption>Exact gap trajectories <em>e</em>(<em>t</em>) from <em>f</em><sub>0</sub> = 30 per cent under Equation (6.1) of <em>How long can a mistake last that everybody sees?</em>. Higher wealth <em>a</em> keeps the gap strictly lower at every date, yet raises the half-life from 8.3 to 15.5 months.</figcaption></figure>
+
+    <h2>How the proof works</h2>
+    <ol>
+      <li><strong>Normalize to a single ODE.</strong> Set <em>x</em> = &nu;<em>f</em>/<em>h</em>, <em>y</em> = &nu;<em>e</em>/<em>h</em>, and <em>T</em> = ln <em>x</em>. When all wealth is deployed, each unit carries <em>A</em>(<em>f</em> &minus; <em>e</em>)/<em>K</em> and demands fall rate &gamma;<em>w</em><sup>2</sup><em>A</em>(<em>f</em> &minus; <em>e</em>)/<em>K</em>; when some wealth stays out, the required fall rate is <em>h</em>. This yields <em>dy</em>/<em>dT</em> = max(1, (<em>x</em> &minus; <em>y</em>)/<em>a</em>) for <em>x</em> &gt; 1, with <em>y</em> = <em>x</em> for <em>x</em> &le; 1.</li>
+      <li><strong>Solve the ample-wealth branch.</strong> For <em>x</em> &gt; 1 and <em>dy</em>/<em>dT</em> = 1, integration gives <em>y</em> = 1 + ln <em>x</em>. This remains feasible as long as (<em>x</em> &minus; <em>y</em>)/<em>a</em> &le; 1, which is the condition <em>a</em> &ge; <em>x</em> &minus; 1 &minus; ln <em>x</em>.</li>
+      <li><strong>Solve the short-wealth branch and rate law.</strong> Above the unique transition point <em>x</em><sub>1</sub> solving <em>x</em><sub>1</sub> &minus; 1 &minus; ln <em>x</em><sub>1</sub> = <em>a</em>, the linear ODE <em>a</em>&thinsp;<em>y</em>&#x2032; = <em>x</em> &minus; <em>y</em> yields the exact closed form for <em>y</em>. Defining the relative closing rate <em>r</em> = (<em>dy</em>/<em>dT</em>)/<em>y</em> gives <em>dr</em>/<em>dT</em> = (1 &minus; <em>r</em>)(1/<em>a</em> + <em>r</em>), keeping <em>r</em> &lt; 1 for all finite <em>x</em>.</li>
+      <li><strong>Compare two wealth levels.</strong> For <em>a</em><sub>1</sub> &lt; <em>a</em><sub>2</sub>, the two rates coincide up to <em>x</em><sub>1</sub>, diverge downward for <em>a</em><sub>2</sub> between <em>x</em><sub>1</sub> and <em>x</em><sub>2</sub>, and can never cross beyond <em>x</em><sub>2</sub> because 1/<em>a</em><sub>1</sub> &gt; 1/<em>a</em><sub>2</sub>. Hence <em>r</em> is strictly lower with more wealth, which lengthens the half-life while keeping <em>y</em> strictly smaller everywhere.</li>
+    </ol>
+
+    <h2>Context, proof references &amp; limits</h2>
 <p><em>Known, and ours.</em> That a gap can become smaller and live longer at once was known, for another reason (Kondor, 2009), and so was it that beyond a certain amount more money changes nothing (Gromb and Vayanos, 2002). The rule by which correctors come is in substance in Gârleanu and Pedersen (2018). That both signs can stand in one model, by what holds the correctors back, we did not find in print, in a search in which most sources were read in passages only.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/how-long-errors-last.pdf">Chapter 8</a>, Section 8.3.5; Theorems 6.1 and 7.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/background/how-long-can-a-mistake-last.pdf"><em>How long can a mistake last that everybody sees?</em></a>. A reader derived both again, and they passed (ledger, record V-03239); the corrections it asked for were elsewhere in the text.</p>
 <p><em>Measurements.</em> Against. By this model a large gap loses the same number of points a year whatever its size, where money is ample. Published figures on closed-end funds <a href="#what-failed">refuted that</a>.</p>
 <p><em>What it does not say.</em> Not that money for correction is bad: whoever has to buy meanwhile is better served by the smaller gap. Why a mistake fades, and how fast, is put in and not explained.</p>
 
-    </article>
+    
+    <section id="what-failed" class="notice">
+      <h2>What failed on data: closed-end fund discounts</h2>
+      <p><strong>The prediction from this model was refuted.</strong> Before collecting data, the project froze a test of the ample-wealth prediction: large gaps should close by a nearly constant number of points per year (elasticity of yearly gain to gap size below 0.5), and the yearly gain should not exceed 0.45 times the yearly risk (for &gamma; = 3 and bills of 1 to 3.4 per cent).</p>
+      <p>Published figures for 462 US and Canadian closed-end funds alive in June 2001, followed from 1985 to 2001 (Flynn, 2005, Table IV; unpublished working paper), show the opposite pattern:</p>
+      <div class="table-wrap">
+        <table class="stack">
+          <thead>
+            <tr>
+              <th>Discount bucket</th>
+              <th>Yearly gain</th>
+              <th>Standard error</th>
+              <th>Gain / yearly risk</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>10 to 15%</td><td class="num">8.6%</td><td class="num">1.8%</td><td class="num">1.26</td></tr>
+            <tr><td>15 to 20%</td><td class="num">11.2%</td><td class="num">2.5%</td><td class="num">1.22</td></tr>
+            <tr><td>20 to 25%</td><td class="num">23.8%</td><td class="num">3.5%</td><td class="num">1.94</td></tr>
+            <tr><td>25 to 30%</td><td class="num">31.2%</td><td class="num">7.1%</td><td class="num">1.52</td></tr>
+            <tr><td>30 to 35%</td><td class="num">41.6%</td><td class="num">11.5%</td><td class="num">1.67</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Across all discounts and premia of 10 per cent or more, the elasticity of yearly gain to gap size is <strong>1.41 &plusmn; 0.16</strong>, clearly above the pre-specified cutoff of 0.5. By the rule fixed beforehand, the constant-fall prediction is refuted in this market. Bid-ask spreads grow much less than proportionally (1.3 per cent at typical discounts versus 2.3 per cent at 29 to 30 per cent discounts), so trading costs do not appear to explain the failure. The gain-to-risk ratio also stands far above 0.45 before costs (1.22 to 1.94). The theorem remains mathematically verified (ledger record <code>V-03239</code>) for its simplified equation, but that equation should not be stated as a law of real-world gaps.</p>
+    </section>
+
+    <div class="callout"><strong>Empirical testing.</strong> Want to test or try to refute the prepared predictions for this result on market data? See <a href="../test-it.html">Call for Empirical Tests</a>.</div>
+</article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>
 

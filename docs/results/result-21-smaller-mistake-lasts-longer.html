@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -47,17 +50,117 @@
     
 
     <article class="result-body">
+
 <p>This can happen if the error is ended by its own size, if the chance of its end rises faster than in proportion to the size, and if nothing else ends errors often enough. A remedy that takes away the size then takes away a part of the end.</p>
 <p><em>In a market.</em> Buyers have 75 of their own for a thing worth 100 and borrow the rest. They fail when the payout, which wanders by about 10 per cent a year, no longer pays the interest. If lenders give half of the price, the price is 50 per cent too high and stays so for 58 years on average. A stricter limit of 40 per cent halves the error, and it lasts 139 years. Size times years was 29 and is 35. A limit of a third brings an error of 12.5 per cent for 196 years, and the product is 25. The middle step made the sum larger, and the long step made it smaller.</p>
 <p><em>Exactly.</em> Let an error of the constant size <math alttext="e"><mi>e</mi></math> end with the yearly chance <math alttext="\delta+a(e)"><mrow><mi>δ</mi><mo>+</mo><mi>a</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></math>, where <math alttext="a(e)"><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></math> comes from its size and <math alttext="\delta"><mi>δ</mi></math> does not. After an end the price is right for <math alttext="R"><mi>R</mi></math> years on average, and then the error returns with the same size. A slightly smaller error lowers the mean error over long times if</p>
 <div class="formula"><math display="block" alttext="\frac{1}{R}+\delta\gt e\thinspace a&#x27;(e)-a(e)"><mrow><mfrac><mn>1</mn><mi>R</mi></mfrac><mo>+</mo><mi>δ</mi><mo>&gt;</mo><mi>e</mi><mspace width="0.17em"></mspace><msup><mi>a</mi><mo>′</mo></msup><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>−</mo><mi>a</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></math></div>
 <p>and raises it if the sign is the other way round. Here <math alttext="a&#x27;(e)"><mrow><msup><mi>a</mi><mo>′</mo></msup><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></math> is the slope of <math alttext="a"><mi>a</mi></math>. If <math alttext="a(e)"><mrow><mi>a</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></math> rises in proportion to <math alttext="e"><mi>e</mi></math> or more slowly, the right side is never above zero, and a smaller error is never more error over time.</p>
+
+    <h2>Why this matters &amp; intuition</h2>
+    <p>When a policy or market friction shrinks a mispricing <em>e</em>, it is tempting to assume that the total error integrated over time must shrink as well. That holds when the error ends at a constant hazard rate or at a rate proportional to its size. It can fail when a larger error is more likely to destroy itself: if the self-ending hazard <em>a</em>(<em>e</em>) rises faster than proportionally with <em>e</em>, reducing <em>e</em> buys a smaller gap at the cost of a disproportionately longer life.</p>
+    <p>Theorem 2.1 separates two competing forces with a single inequality: 1/<em>R</em> + &delta; &gt; <em>e</em>&thinsp;<em>a</em>&#x2032;(<em>e</em>) &minus; <em>a</em>(<em>e</em>). The right-hand side measures how much faster than linear the self-ending hazard grows. The left-hand side measures how strongly external forces cap duration: an independent "sure end" hazard &delta;, and the frequency 1/<em>R</em> with which errors return after ending. When a power law <em>a</em>(<em>e</em>) = <em>k</em>&thinsp;<em>e<sup>p</sup></em> governs self-ending, the right-hand side is (<em>p</em> &minus; 1)<em>a</em>(<em>e</em>), so trouble can only arise for <em>p</em> &gt; 1.</p>
+    <p>In the leveraged-buyer example of Proposition 5.1, cutting the maximum loan-to-value ratio lowers the price error <em>e</em>, but it also lowers the payout threshold at which borrowers default. Because default becomes much rarer, the smaller error survives far longer, producing a hump-shaped curve of cumulative error <em>e</em> &times; <em>T</em>. A moderate tightening from the loose side can raise cumulative error, whereas a deeper tightening past the peak lowers it monotonically.</p>
+
+    <h2>Worked numerical example</h2>
+    <p>Buyers put in own money <em>y</em> = 0.75 for an asset worth 1.00 and borrow <em>b</em> = <em>Ly</em>/(1 &minus; <em>L</em>), where <em>L</em> is the loan limit as a share of the price. Payout volatility is &sigma; = 10 per cent a year, with no independent sure end (&delta; = 0). Borrowers default when value falls to <em>b</em>, giving mean life <em>T</em> = (2/&sigma;<sup>2</sup>) ln(1/<em>b</em>) and error <em>e</em> = <em>y</em> + <em>b</em> &minus; 1. The peak occurs where ln(1/<em>b</em>) = 1 &minus; (1 &minus; <em>y</em>)/<em>b</em>, which solves to <em>b</em><sup>*</sup> = 0.570 (<em>L</em><sup>*</sup> = 43.2 per cent).</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th>Loan limit <em>L</em></th>
+            <th>Loan <em>b</em></th>
+            <th>Error <em>e</em></th>
+            <th>Mean life <em>T</em> (years)</th>
+            <th>Cumulative <em>e</em> &times; <em>T</em></th>
+            <th>Effect of slightly lower <em>L</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">25.0%</td><td class="num">0.250</td><td class="num">0.0%</td><td class="num">277.3</td><td class="num">0.0</td><td>No error left</td></tr>
+          <tr><td class="num">30.0%</td><td class="num">0.321</td><td class="num">7.1%</td><td class="num">227.0</td><td class="num">16.2</td><td>Lowers <em>e</em> &times; <em>T</em></td></tr>
+          <tr><td class="num">33.3% (1/3)</td><td class="num">0.375</td><td class="num">12.5%</td><td class="num">196.2</td><td class="num">24.5</td><td>Lowers <em>e</em> &times; <em>T</em></td></tr>
+          <tr><td class="num">40.0%</td><td class="num">0.500</td><td class="num">25.0%</td><td class="num">138.6</td><td class="num">34.7</td><td>Lowers <em>e</em> &times; <em>T</em></td></tr>
+          <tr><td class="num">43.2% (peak)</td><td class="num">0.570</td><td class="num">32.0%</td><td class="num">112.3</td><td class="num">36.0</td><td>Turning point</td></tr>
+          <tr><td class="num">45.0%</td><td class="num">0.614</td><td class="num">36.4%</td><td class="num">97.7</td><td class="num">35.5</td><td>Raises <em>e</em> &times; <em>T</em></td></tr>
+          <tr><td class="num">50.0%</td><td class="num">0.750</td><td class="num">50.0%</td><td class="num">57.5</td><td class="num">28.8</td><td>Raises <em>e</em> &times; <em>T</em></td></tr>
+          <tr><td class="num">55.0%</td><td class="num">0.917</td><td class="num">66.7%</td><td class="num">17.4</td><td class="num">11.6</td><td>Raises <em>e</em> &times; <em>T</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="result-figure"><svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r21-title svg-r21-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r21-title">Result 21: Cumulative error e times T as a function of loan limit L</title>
+  <desc id="svg-r21-desc">Hump-shaped curve of cumulative error e times T against loan-to-value limit L from 25 to 57.1 per cent, for own money y=0.75 and payout volatility 10 per cent. Cutting L from 50 to 40 per cent raises e times T from 28.8 to 34.7; the peak is at L=43.2 per cent (36.0); cutting to 33.3 per cent lowers it to 24.5.</desc>
+  <line x1="70.0" y1="189.4" x2="518.0" y2="189.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="65.0" y1="189.4" x2="70.0" y2="189.4" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="60" y="193.4" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">10</text>
+  <line x1="70.0" y1="140.9" x2="518.0" y2="140.9" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="65.0" y1="140.9" x2="70.0" y2="140.9" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="60" y="144.9" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">20</text>
+  <line x1="70.0" y1="92.3" x2="518.0" y2="92.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="65.0" y1="92.3" x2="70.0" y2="92.3" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="60" y="96.3" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">30</text>
+  <line x1="70.0" y1="43.7" x2="518.0" y2="43.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="65.0" y1="43.7" x2="70.0" y2="43.7" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="60" y="47.7" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">40</text>
+  <!-- Shaded zone where tightening raises e*T -->
+  <rect x="323.5" y="34.0" width="194.5" height="204.0" fill="var(--bad-bg)" opacity="0.4"/>
+  <!-- Axes -->
+  <line x1="70.0" y1="238.0" x2="524.0" y2="238.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="70.0" y1="238.0" x2="70.0" y2="24.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="528.0,238.0 520.0,234.0 520.0,242.0" fill="var(--ink)"/>
+  <polygon points="70.0,20.0 66.0,28.0 74.0,28.0" fill="var(--ink)"/>
+  <!-- Curve -->
+  <polyline points="70.0,238.0 73.7,233.2 77.5,228.5 81.2,223.9 84.9,219.3 88.7,214.8 92.4,210.3 96.1,205.9 99.9,201.6 103.6,197.3 107.3,193.1 111.1,188.9 114.8,184.9 118.5,180.8 122.3,176.9 126.0,173.0 129.7,169.2 133.5,165.4 137.2,161.7 140.9,158.0 144.7,154.5 148.4,150.9 152.1,147.5 155.9,144.1 159.6,140.8 163.3,137.5 167.1,134.3 170.8,131.1 174.5,128.1 178.3,125.0 182.0,122.1 185.7,119.2 189.5,116.4 193.2,113.6 196.9,111.0 200.7,108.3 204.4,105.8 208.1,103.3 211.9,100.9 215.6,98.5 219.3,96.3 223.1,94.0 226.8,91.9 230.5,89.8 234.3,87.8 238.0,85.9 241.7,84.1 245.5,82.3 249.2,80.6 252.9,78.9 256.7,77.4 260.4,75.9 264.1,74.5 267.9,73.2 271.6,71.9 275.3,70.8 279.1,69.7 282.8,68.7 286.5,67.7 290.3,66.9 294.0,66.1 297.7,65.5 301.5,64.9 305.2,64.4 308.9,64.0 312.7,63.7 316.4,63.4 320.1,63.3 323.9,63.3 327.6,63.3 331.3,63.5 335.1,63.7 338.8,64.1 342.5,64.5 346.3,65.1 350.0,65.7 353.7,66.5 357.5,67.3 361.2,68.3 364.9,69.4 368.7,70.6 372.4,71.9 376.1,73.4 379.9,74.9 383.6,76.6 387.3,78.4 391.1,80.3 394.8,82.3 398.5,84.5 402.3,86.8 406.0,89.2 409.7,91.8 413.5,94.5 417.2,97.3 420.9,100.3 424.7,103.4 428.4,106.7 432.1,110.1 435.9,113.7 439.6,117.4 443.3,121.3 447.1,125.4 450.8,129.6 454.5,134.0 458.3,138.5 462.0,143.3 465.7,148.2 469.5,153.3 473.2,158.6 476.9,164.0 480.7,169.7 484.4,175.6 488.1,181.6 491.9,187.9 495.6,194.4 499.3,201.1 503.1,208.0 506.8,215.2 510.5,222.5 514.3,230.2 518.0,238.0" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round"/>
+  <!-- Peak line -->
+  <line x1="323.5" y1="63.3" x2="323.5" y2="238.0" stroke="var(--bad-ink)" stroke-width="1.1" stroke-dasharray="4 4" opacity="0.65"/>
+  <!-- Key points -->
+  <circle cx="186.1" cy="118.9" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="279.1" cy="69.7" r="4.2" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="323.5" cy="63.3" r="4.6" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="418.4" cy="98.3" r="4.2" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <text x="60" y="242.0" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="70.0" y1="238.0" x2="70.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="70.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">25%</text>
+  <line x1="139.7" y1="238.0" x2="139.7" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="139.7" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">30%</text>
+  <line x1="209.4" y1="238.0" x2="209.4" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="209.4" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">35%</text>
+  <line x1="279.1" y1="238.0" x2="279.1" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="279.1" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">40%</text>
+  <line x1="348.8" y1="238.0" x2="348.8" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="348.8" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">45%</text>
+  <line x1="418.4" y1="238.0" x2="418.4" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="418.4" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">50%</text>
+  <line x1="488.1" y1="238.0" x2="488.1" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="488.1" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">55%</text>
+  <text x="20" y="136" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 136)">Cumulative error, e &#x00D7; T (years)</text>
+  <text x="294" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Loan limit as share of price, L</text>
+  <!-- Labels -->
+  <text x="421.2" y="46.6" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Tightening raises e &#x00D7; T</text>
+  <text x="323.5" y="52.3" text-anchor="middle" font-size="10.8" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Peak: 36.0 (L=43.2%)</text>
+  <text x="425.4" y="94.3" text-anchor="start" font-size="10.5" fill="var(--ink)" font-family="system-ui, sans-serif">L=50%: 28.8</text>
+  <text x="271.1" y="84.7" text-anchor="end" font-size="10.5" fill="var(--bad-ink)" font-family="system-ui, sans-serif">L=40%: 34.7</text>
+  <text x="178.1" y="112.9" text-anchor="end" font-size="10.5" fill="var(--accent)" font-family="system-ui, sans-serif">L=33.3%: 24.5</text>
+</svg><figcaption>Cumulative error <em>e</em> &times; <em>T</em> against loan-to-value limit <em>L</em> (Proposition 5.1, <em>y</em> = 0.75, &sigma; = 10%, &delta; = 0). Moving <em>L</em> down from 50 per cent to 40 per cent halves the error but more than doubles its mean life, raising <em>e</em> &times; <em>T</em> from 28.8 to 34.7.</figcaption></figure>
+
+    <h2>How the proof works</h2>
+    <ol>
+      <li><strong>Long-run average via renewal-reward.</strong> Each cycle consists of an error of constant size <em>e</em> lasting mean time <em>T</em> = 1 / (&delta; + <em>a</em>(<em>e</em>)), followed by a correct-price pause of mean length <em>R</em>. The long-run mean error is therefore <em>eT</em> / (<em>T</em> + <em>R</em>) = <em>e</em> / [1 + <em>R</em>(&delta; + <em>a</em>(<em>e</em>))].</li>
+      <li><strong>Differentiate in <em>e</em> (Theorem 2.1).</strong> Taking the derivative with respect to <em>e</em> shows the numerator has the sign of 1 + <em>R</em>(&delta; + <em>a</em>(<em>e</em>)) &minus; <em>R</em>&thinsp;<em>e</em>&thinsp;<em>a</em>&#x2032;(<em>e</em>). Dividing by <em>R</em> yields 1/<em>R</em> + &delta; &gt; <em>e</em>&thinsp;<em>a</em>&#x2032;(<em>e</em>) &minus; <em>a</em>(<em>e</em>) for a marginal reduction to help, and the reversed sign for it to worsen the long-run average.</li>
+      <li><strong>Compute the mean default time (Proposition 5.1).</strong> For geometric Brownian motion without drift, ln <em>v</em> has drift &minus;&sigma;<sup>2</sup>/2 and must fall by ln(1/<em>b</em>) to hit the loan level <em>b</em>. This gives mean life <em>T</em> = (2/&sigma;<sup>2</sup>) ln(1/<em>b</em>). With an independent sure end &delta; &gt; 0, the martingale <em>v</em><sup>&minus;<em>w</em></sup><em>e</em><sup>&minus;&delta;<em>t</em></sup> gives <em>T</em><sub>&delta;</sub> = (1 &minus; <em>b<sup>w</sup></em>)/&delta;.</li>
+      <li><strong>Strict concavity guarantees one peak.</strong> Setting <em>c</em> = 1 &minus; <em>y</em> so <em>e</em> = <em>b</em> &minus; <em>c</em>, the cumulative error (<em>b</em> &minus; <em>c</em>) ln(1/<em>b</em>) has second derivative &minus;1/<em>b</em> &minus; <em>c</em>/<em>b</em><sup>2</sup> &lt; 0 on (<em>c</em>, 1) and vanishes at both endpoints. It therefore has a unique maximum where ln(1/<em>b</em>) = 1 &minus; <em>c</em>/<em>b</em>.</li>
+    </ol>
+
+    <h2>Context, proof references &amp; limits</h2>
 <p><em>Known, and ours.</em> That a stricter limit on loans can lengthen a bubble, and that a measure which shortens it then belongs beside the limit, is in Gai and Haworth (2024). There the bubble grows larger, and here the error is smaller. We add the condition. It is a short calculation, and we did not find it where we looked.</p>
 <p><em>Proof.</em> Proved, in a model with invented figures: Theorem 2.1 and, for the loans, Proposition 5.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/what-helps/background/when-does-a-smaller-mistake-last-longer.pdf"><em>When does a smaller mistake last longer?</em></a>. What it means for remedies is in <a href="../chapters/what-helps.html">Chapter 12</a>, Section 12.2.1.</p>
 <p><em>Measurements.</em> How fast the chance of an end rises with the error has been measured for no market that we know of. Against a simple reading: in a model of Doblas-Madrid and Lansing (2014, a draft read in part) looser lending makes bubbles last longer, and not shorter.</p>
 <p><em>What it does not say.</em> No law makes smaller errors last longer. Error times years is not harm: a high error that breaks can do more damage than a low one that stays. If something else ends errors often enough, such as a right to be paid the value, a small step helps too, except at some sizes close to one at which an error would break at once. And where people who know the value can bet at any moment and have the money, a high error that is expected to end soon would pay them, so there a smaller error can last less long.</p>
 
-    </article>
+    
+    <div class="callout"><strong>Empirical testing.</strong> Want to test or try to refute the prepared predictions for this result on market data? See <a href="../test-it.html">Call for Empirical Tests</a>.</div>
+</article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>
 

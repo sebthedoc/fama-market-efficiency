@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -47,17 +50,117 @@
     
 
     <article class="result-body">
+
 <p>This happens if a high price calls out new units that outlast the belief, and if correctors with ample and lasting money sell only while the bet pays. Believers must still replace themselves at the small error, and each must not win so many others that the mistake would stand anyway. A boom ends in the flood of units that it has called out. Correctors hold the price a little too high, the flood never comes, and the belief lives on.</p>
 <p><em>In a market.</em> Each believer wins six others through the high price, if nothing stands against it. Beliefs last two years on average and new units ten. Without correctors the error shoots up to about 10 (eleven times the value) and is over after some seven years. With ample correctors who stop at an error of 0.5, it stays at 0.5 for as long as their money does. The boom is worse for those who live through it. Added up over time, the small error passes it after 79 years.</p>
 <p><em>Exactly.</em> Let people be won only through the price, at the rate <math alttext="\gamma e"><mrow><mi>γ</mi><mi>e</mi></mrow></math> and out of a limited crowd, and give up at the rate <math alttext="a"><mi>a</mi></math>. Let units answer at once and in a straight line, so that what they take off the price grows by <math alttext="\kappa e"><mrow><mi>κ</mi><mi>e</mi></mrow></math> a year and wears off at the rate <math alttext="\omega"><mi>ω</mi></math>, with <math alttext="\omega\lt a"><mrow><mi>ω</mi><mo>&lt;</mo><mi>a</mi></mrow></math>. Write <math alttext="n=\gamma/a"><mrow><mi>n</mi><mo>=</mo><mi>γ</mi><mo>/</mo><mi>a</mi></mrow></math> and <math alttext="n_0=1+\kappa/\omega"><mrow><msub><mi>n</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>κ</mi><mo>/</mo><mi>ω</mi></mrow></math>. If nobody corrects, nobody buys because the price has risen, no units are missing at the start, and</p>
 <div class="formula"><math display="block" alttext="n\le n_0^2\left(1-\frac{\omega}{a}\right)"><mrow><mi>n</mi><mo>≤</mo><msubsup><mi>n</mi><mn>0</mn><mn>2</mn></msubsup><mrow><mo stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mi>ω</mi><mi>a</mi></mfrac></mrow><mo stretchy="true">)</mo></mrow></mrow></math></div>
 <p>every error ends in finite time and does not come back, except for one that stands still exactly and for starts on one single path, both only if <math alttext="n\gt n_0"><mrow><mi>n</mi><mo>&gt;</mo><msub><mi>n</mi><mn>0</mn></msub></mrow></math>. Now let correctors with ample and lasting money stop at <math alttext="e_0"><msub><mi>e</mi><mn>0</mn></msub></math>, and let believers at that error win more than they lose while they alone carry it and its units (<math alttext="n\gt n_0"><mrow><mi>n</mi><mo>&gt;</mo><msub><mi>n</mi><mn>0</mn></msub></mrow></math>, and <math alttext="e_0"><msub><mi>e</mi><mn>0</mn></msub></math> below the error that could stand by itself). If the push of the believers is at least <math alttext="n_0e_0"><mrow><msub><mi>n</mi><mn>0</mn></msub><msub><mi>e</mi><mn>0</mn></msub></mrow></math> at the start, and the units then take no more than <math alttext="(\kappa/\omega)e_0"><mrow><mo stretchy="false">(</mo><mi>κ</mi><mo>/</mo><mi>ω</mi><mo stretchy="false">)</mo><msub><mi>e</mi><mn>0</mn></msub></mrow></math> off the price, the error is <math alttext="e_0"><msub><mi>e</mi><mn>0</mn></msub></math> at every later date.</p>
+
+    <h2>Why this matters &amp; intuition</h2>
+    <p>Normally we treat partial correction as strictly better than no correction: even if arbitragers stop short of the fundamental value at <em>e</em><sub>0</sub>, they still reduce the peak mispricing. Result 14 shows a counterexample when the mispricing is self-limiting through slow-depreciating supply. A high price attracts believers and also calls out new supply units that outlast the belief (&omega; &lt; <em>a</em>). Without correctors, the belief overshoots into a large boom, creates a flood of units, and that flood pushes the error below zero and extinguishes the belief in finite time.</p>
+    <p>Ample, lasting correctors who sell whenever the price exceeds <em>e</em><sub>0</sub> cap the boom before the flood of new supply arrives. Because they keep the price pinned at <em>e</em><sub>0</sub>, where new believers still replace departing ones faster than the steady supply wears down (<em>n</em> &gt; <em>n</em><sub>0</sub>), the belief never hits the oversupply crash that would have ended it. The smaller error <em>e</em><sub>0</sub> persists indefinitely.</p>
+    <p>Notice the trade-off between peak pain and cumulative duration: the uncorrected boom is far worse for traders living through its spike, whereas the permanently held error <em>e</em><sub>0</sub> eventually overtakes the boom in cumulative error over a long enough horizon (79 years in the worked example). This mirrors known dynamics from forest pest spraying and partly immune epidemics.</p>
+
+    <h2>Worked numerical example</h2>
+    <p>Using the exact linear ODE system from Section 5 of <em>Can more correction keep a price wrong?</em>: believer departure rate <em>a</em> = 0.5, supply response &kappa; = 0.3, supply depreciation &omega; = 0.1 (&omega; &lt; <em>a</em>), market capacity <em>v</em> = 20, and initial state <em>F</em>(0) = 1, <em>V</em>(0) = 0. Here <em>n</em><sub>0</sub> = 1 + &kappa;/&omega; = 4, and Theorem 5.2's global-ending threshold is <em>n</em><sub>0</sub><sup>2</sup>(1 &minus; &omega;/<em>a</em>) = 16 &times; 0.8 = 12.8.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th>Ratio <em>n</em> = &gamma;/<em>a</em></th>
+            <th>Peak error (no correctors)</th>
+            <th>When boom ends</th>
+            <th>Cumulative positive error</th>
+            <th>Years until <em>e</em><sub>0</sub> = 0.5 passes it</th>
+            <th>Outcome with ample correctors at <em>e</em><sub>0</sub> = 0.5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">3</td><td class="num">3.23</td><td class="num">8.11 yr</td><td class="num">17.8</td><td class="num">35.5 yr</td><td>Ends (<em>n</em> &lt; <em>n</em><sub>0</sub>)</td></tr>
+          <tr><td class="num">5</td><td class="num">8.53</td><td class="num">7.26 yr</td><td class="num">35.6</td><td class="num">71.2 yr</td><td>Stays at 0.5</td></tr>
+          <tr><td class="num">6</td><td class="num">10.08</td><td class="num">7.13 yr</td><td class="num">39.5</td><td class="num">79.1 yr</td><td>Stays at 0.5</td></tr>
+          <tr><td class="num">10</td><td class="num">13.45</td><td class="num">7.95 yr</td><td class="num">50.8</td><td class="num">101.6 yr</td><td>Stays at 0.5</td></tr>
+          <tr><td class="num">14</td><td class="num">15.04</td><td class="num">Never (rests at 3.64)</td><td class="num">unbounded</td><td class="num">never</td><td>Stays at 0.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small-note">Values computed by fourth-order Runge-Kutta integration (step <em>dt</em> = 0.002). Note that for <em>n</em> = 14, the error already stands without correctors at 3.64, so holding it at 0.5 is strictly better at every horizon.</p>
+    <figure class="result-figure"><svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r14-title svg-r14-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r14-title">Result 14: Uncorrected boom ends while ample correctors hold the error at 0.5</title>
+  <desc id="svg-r14-desc">Plot of price error e(t) over 12 years for n=6, a=0.5, kappa=0.3, omega=0.1, v=20. Without correctors, the error peaks at 10.1 and crosses zero at 7.1 years. With ample lasting correctors who stop at e0=0.5, the error stays at 0.5 indefinitely.</desc>
+  <line x1="68.0" y1="230.7" x2="518.0" y2="230.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="63.0" y1="230.7" x2="68.0" y2="230.7" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="58" y="234.7" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">-2</text>
+  <line x1="68.0" y1="201.6" x2="518.0" y2="201.6" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="63.0" y1="201.6" x2="68.0" y2="201.6" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="58" y="205.6" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="68.0" y1="172.4" x2="518.0" y2="172.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="63.0" y1="172.4" x2="68.0" y2="172.4" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="58" y="176.4" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">2</text>
+  <line x1="68.0" y1="143.3" x2="518.0" y2="143.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="63.0" y1="143.3" x2="68.0" y2="143.3" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="58" y="147.3" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">4</text>
+  <line x1="68.0" y1="114.1" x2="518.0" y2="114.1" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="63.0" y1="114.1" x2="68.0" y2="114.1" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="58" y="118.1" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">6</text>
+  <line x1="68.0" y1="85.0" x2="518.0" y2="85.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="63.0" y1="85.0" x2="68.0" y2="85.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="58" y="89.0" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">8</text>
+  <line x1="68.0" y1="55.9" x2="518.0" y2="55.9" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="63.0" y1="55.9" x2="68.0" y2="55.9" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="58" y="59.9" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">10</text>
+  <!-- Axes -->
+  <line x1="68.0" y1="238.0" x2="524.0" y2="238.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="68.0" y1="238.0" x2="68.0" y2="24.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="528.0,238.0 520.0,234.0 520.0,242.0" fill="var(--ink)"/>
+  <polygon points="68.0,20.0 64.0,28.0 72.0,28.0" fill="var(--ink)"/>
+  <!-- Uncorrected boom -->
+  <polyline points="68.0,187.0 70.2,185.1 72.5,183.0 74.8,180.7 77.0,178.1 79.2,175.2 81.5,172.1 83.8,168.7 86.0,165.0 88.3,161.1 90.5,156.8 92.8,152.2 95.0,147.4 97.3,142.3 99.5,137.0 101.8,131.5 104.0,125.9 106.2,120.2 108.5,114.4 110.7,108.7 113.0,103.1 115.2,97.6 117.5,92.3 119.7,87.2 122.0,82.5 124.2,78.1 126.5,74.0 128.7,70.3 131.0,67.1 133.2,64.2 135.5,61.7 137.7,59.7 140.0,58.0 142.2,56.7 144.5,55.7 146.7,55.1 149.0,54.7 151.2,54.7 153.5,54.9 155.7,55.4 158.0,56.0 160.2,56.9 162.5,57.9 164.7,59.1 167.0,60.4 169.2,61.8 171.5,63.4 173.7,65.0 176.0,66.7 178.2,68.5 180.5,70.3 182.7,72.2 185.0,74.1 187.2,76.1 189.5,78.0 191.7,80.0 194.0,82.1 196.2,84.1 198.5,86.1 200.7,88.1 203.0,90.2 205.2,92.2 207.5,94.2 209.7,96.3 212.0,98.3 214.2,100.3 216.5,102.3 218.7,104.2 221.0,106.2 223.2,108.2 225.5,110.1 227.7,112.0 230.0,113.9 232.2,115.8 234.5,117.7 236.7,119.6 239.0,121.4 241.2,123.2 243.5,125.1 245.7,126.9 248.0,128.6 250.2,130.4 252.5,132.2 254.7,133.9 257.0,135.7 259.2,137.4 261.5,139.1 263.7,140.9 266.0,142.6 268.2,144.3 270.5,146.0 272.7,147.6 275.0,149.3 277.2,151.0 279.5,152.7 281.7,154.4 284.0,156.1 286.2,157.7 288.5,159.4 290.7,161.1 293.0,162.8 295.2,164.6 297.5,166.3 299.7,168.1 302.0,169.8 304.2,171.6 306.5,173.5 308.7,175.3 311.0,177.2 313.2,179.1 315.5,181.1 317.7,183.1 320.0,185.2 322.2,187.4 324.5,189.6 326.7,191.9 329.0,194.3 331.2,196.8 333.5,199.4 335.7,202.1 338.0,204.8 340.2,207.4 342.5,209.8 344.7,212.1 347.0,214.2 349.2,216.3 351.5,218.2 353.7,220.0 356.0,221.7 358.2,223.3 360.5,224.7 362.7,226.1 365.0,227.4 367.2,228.7 369.5,229.8 371.7,230.9 374.0,231.8 376.2,232.7 378.5,233.6 380.7,234.4 383.0,235.1 385.2,235.7 387.5,236.3 389.7,236.8 392.0,237.3 394.2,237.8 396.5,238.1 398.7,238.5 401.0,238.8 403.2,239.0 405.5,239.2 407.8,239.4 410.0,239.5 412.3,239.7 414.5,239.7 416.8,239.8 419.0,239.8 421.3,239.8 423.5,239.7 425.8,239.7 428.0,239.6 430.3,239.5 432.5,239.3 434.8,239.2 437.0,239.0 439.3,238.8 441.5,238.6 443.8,238.4 446.0,238.2 448.3,237.9 450.5,237.7 452.8,237.4 455.0,237.1 457.3,236.8 459.5,236.5 461.8,236.2 464.0,235.9 466.3,235.6 468.5,235.3 470.8,234.9 473.0,234.6 475.3,234.2 477.5,233.9 479.8,233.5 482.0,233.2 484.3,232.8 486.5,232.4 488.8,232.1 491.0,231.7 493.3,231.3 495.5,230.9 497.8,230.6 500.0,230.2 502.3,229.8 504.5,229.4 506.8,229.1 509.0,228.7 511.3,228.3 513.5,227.9 515.8,227.6 518.0,227.2" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linejoin="round"/>
+  <!-- Held error with ample correctors at e0 = 0.5 -->
+  <line x1="68.0" y1="194.3" x2="518.0" y2="194.3" stroke="var(--bad-ink)" stroke-width="2.8" stroke-linecap="round"/>
+  <!-- Peak and zero crossing markers -->
+  <circle cx="186.1" cy="54.7" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="335.4" cy="201.6" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <line x1="68.0" y1="238.0" x2="68.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="68.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="143.0" y1="238.0" x2="143.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="143.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">2</text>
+  <line x1="218.0" y1="238.0" x2="218.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="218.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">4</text>
+  <line x1="293.0" y1="238.0" x2="293.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="293.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">6</text>
+  <line x1="368.0" y1="238.0" x2="368.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="368.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">8</text>
+  <line x1="443.0" y1="238.0" x2="443.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="443.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">10</text>
+  <line x1="518.0" y1="238.0" x2="518.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="518.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">12</text>
+  <text x="20" y="136" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 136)">Price error, e(t)</text>
+  <text x="293" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Time, years</text>
+  <!-- Labels -->
+  <text x="199.2" y="50.0" text-anchor="start" font-size="11" font-weight="700" fill="var(--accent)" font-family="system-ui, sans-serif">No correctors: peak 10.1</text>
+  <text x="343.6" y="224.2" text-anchor="start" font-size="10.8" fill="var(--accent)" font-family="system-ui, sans-serif">ends at 7.1 yr</text>
+  <text x="416.8" y="186.3" text-anchor="middle" font-size="11" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Ample correctors: e&#x2080; = 0.5 forever</text>
+</svg><figcaption>Exact ODE trajectories for <em>n</em> = 6 (<em>a</em> = 0.5, &kappa; = 0.3, &omega; = 0.1, <em>v</em> = 20, <em>F</em>(0) = 1, <em>V</em>(0) = 0). Without correctors, the boom peaks at 10.1 and ends at 7.1 years. With ample lasting correctors stopping at <em>e</em><sub>0</sub> = 0.5, the error stays at 0.5 indefinitely.</figcaption></figure>
+
+    <h2>How the proof works</h2>
+    <ol>
+      <li><strong>Invariance under ample lasting money (Theorem 5.1).</strong> While the error is pinned at <em>e</em><sub>0</sub>, supply <em>V</em> = &lambda;(<em>z</em> &minus; 1) moves monotonically toward (&kappa;/&omega;)<em>e</em><sub>0</sub> and never exceeds it if it starts below. At <em>F</em> = <em>n</em><sub>0</sub><em>e</em><sub>0</sub>, the growth rate of belief is <em>dF</em>/<em>dt</em> = <em>F</em>(<em>G</em>(<em>e</em><sub>0</sub>) &minus; <em>a</em>) &gt; 0, so <em>F</em> stays at or above <em>n</em><sub>0</sub><em>e</em><sub>0</sub>. Hence <em>F</em> &minus; <em>V</em> &ge; <em>e</em><sub>0</sub> permanently, and correctors hold <em>e</em> = <em>e</em><sub>0</sub> at every later date.</li>
+      <li><strong>Change coordinates for the uncorrected boom (Theorem 5.2).</strong> Scaling <em>v</em> = 1 and setting <em>s</em> = <em>V</em>/<em>e</em> and <em>g</em> = &gamma;(1 &minus; <em>F</em>) turns the system into a planar ODE on <em>s</em> &ge; 0, 0 &lt; <em>g</em> &lt; &gamma;. The error ends in finite time precisely when <em>s</em> escapes to infinity.</li>
+      <li><strong>Rule out cycles with a Dulac weight.</strong> Multiplying the vector field by <em>W</em> = <em>s</em><sup>&alpha;</sup>(1 + <em>s</em>)<sup>&minus;1&minus;&alpha;</sup>(&gamma; &minus; <em>g</em>)<sup>&alpha;&minus;1</sup> yields a divergence whose sign is governed by a strictly convex function &psi;(<em>s</em>). Choosing &alpha; = &psi;&#x2032;(<em>s</em><sup>*</sup>)/&omega; makes the divergence non-negative everywhere exactly when <em>n</em> &le; <em>n</em><sub>0</sub><sup>2</sup>(1 &minus; &omega;/<em>a</em>). By Green's theorem, no closed cycle or boundary loop can exist.</li>
+      <li><strong>Poincar&eacute;-Bendixson and non-return.</strong> Since the interior rest point repels, every trajectory except the rest point itself and one saddle-approaching curve escapes to <em>s</em> = &infin; in finite time. After <em>F</em> = <em>V</em>, belief decays at rate <em>a</em> while supply decays at most at &omega; &lt; <em>a</em>, so <em>F</em> &lt; <em>V</em> remains true and the error never returns.</li>
+    </ol>
+
+    <h2>Context, proof references &amp; limits</h2>
 <p><em>Known, and ours.</em> The pattern is known from forests, where spraying against an insect can keep a small outbreak going (Clark and others, 1979, a computed model), and from epidemics among people who are partly immune (Pulliam and others, 2007). What we add is the case of a price and a proof of both halves. We did not find it where we looked.</p>
 <p><em>Proof.</em> Proved for this case, in a model with invented figures: Theorems 5.1 and 5.2 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/not-corrected/background/can-more-correction-keep-a-price-wrong.pdf"><em>Can more correction keep a price wrong?</em></a>. With talk, late units or other shapes the end without correctors is computed only. In the example belief begins smaller than the theorem asks, and that it comes into its reach is computed too.</p>
 <p><em>Measurements.</em> None, and we know of too few cases in print to test it. The studies named under result 13 are reasons not to expect the case to be common. In a laboratory two of six people who knew better were enough to bring prices to the right level (Kluger and Wyatt, 2004, read in summary), where our correctors would stop short of it.</p>
 <p><em>What it does not say.</em> That correction is bad in general. If units wear out as fast as beliefs do, or faster, correctors only make the standing error smaller, for errors close to it (under conditions on the shapes). If they come too late, the boom ends as without them (computed). And somebody who holds the price at the value until the belief has gone, without asking whether it pays, ends such a mistake.</p>
 <p class="small-note">Ledger record(s) listed in <em>Words and letters</em>: <code>z:thm:keep</code>, <code>z:thm:boom</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">public ledger</a>).</p>
-    </article>
+    
+    <div class="callout"><strong>Empirical testing.</strong> Want to test or try to refute the prepared predictions for this result on market data? See <a href="../test-it.html">Call for Empirical Tests</a>.</div>
+</article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>
 

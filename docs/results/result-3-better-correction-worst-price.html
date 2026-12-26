@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -96,17 +99,109 @@
 </svg><figcaption>Illustrative example (<em>L</em> = 0.8&radic;&Sigma;, so <em>V</em><sub>L</sub> = 0.36<em>V</em><sub>0</sub>). As <em>k</em> drops through <em>V</em><sub>L</sub>/2, losing traders quit and the equilibrium error jumps from <em>V</em><sub>L</sub> up to <em>V</em><sub>0</sub>.</figcaption></figure>
 
     <article class="result-body">
+
 <p>This happens if those who lose to the correctors give up at a loss below what a perfectly right price would cost them, and the correctors are many, small, and do not reckon with that.</p>
 <p><em>In a market.</em> A price would be wrong by 30 per cent without correctors. The people who trade against them cut their trading in a straight line as their losses grow, and give up at four fifths of the largest loss. As capacity gets cheaper, the error falls step by step to 18.1 per cent. One more small step, and the error is 30, as if nobody had ever known better. Until then the price gives no warning, since it has only been getting better.</p>
 <p><em>Exactly.</em> News is normally distributed and arrives at the variance rate <math alttext="\Sigma"><mi mathvariant="normal">Σ</mi></math>, and its effect fades at one constant rate. Those who lose choose the strength of their trading once and for all, by the loss for each unit of trading that they expect. It changes without jumps and does not rise with that loss, it is positive below a loss <math alttext="L"><mi>L</mi></math>, and it is zero from <math alttext="L"><mi>L</mi></math> on. Correctors take it as given. A perfectly right price would cost them <math alttext="\sqrt{\Sigma}"><msqrt><mi mathvariant="normal">Σ</mi></msqrt></math>, and <math alttext="0 \lt L \lt \sqrt{\Sigma}"><mrow><mn>0</mn><mo>&lt;</mo><mi>L</mi><mo>&lt;</mo><msqrt><mi mathvariant="normal">Σ</mi></msqrt></mrow></math>. The least mean square that they can bear is</p>
 <div class="formula"><math display="block" alttext="V_L=V_0\left(1-\frac{L^2}{\Sigma}\right)"><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>=</mo><msub><mi>V</mi><mn>0</mn></msub><mrow><mo stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><msup><mi>L</mi><mn>2</mn></msup><mi mathvariant="normal">Σ</mi></mfrac></mrow><mo stretchy="true">)</mo></mrow></mrow></math></div>
 <p>The public sees only the orders. Correctors know the value and do not mind risk. Each may hire one fixed amount of capacity, for good and not by lot, at the cost <math alttext="k"><mi>k</mi></math> for a unit of time whether it is used or not, and they come as long as it pays, with <math alttext="0 \lt 2k \lt V_0"><mrow><mn>0</mn><mo>&lt;</mo><mn>2</mn><mi>k</mi><mo>&lt;</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></math>. If <math alttext="2k \gt V_L"><mrow><mn>2</mn><mi>k</mi><mo>&gt;</mo><msub><mi>V</mi><mi>L</mi></msub></mrow></math>, there is exactly one market with trade, and its error is <math alttext="2k"><mrow><mn>2</mn><mi>k</mi></mrow></math>. If <math alttext="2k \le V_L"><mrow><mn>2</mn><mi>k</mi><mo>≤</mo><msub><mi>V</mi><mi>L</mi></msub></mrow></math>, there is none, and the error is <math alttext="V_0"><msub><mi>V</mi><mn>0</mn></msub></math>. So as the cost falls through <math alttext="V_L/2"><mrow><msub><mi>V</mi><mi>L</mi></msub><mo>/</mo><mn>2</mn></mrow></math>, the error jumps from <math alttext="V_L"><msub><mi>V</mi><mi>L</mi></msub></math> up to <math alttext="V_0"><msub><mi>V</mi><mn>0</mn></msub></math>.</p>
+
+    <h2>Why this matters &amp; intuition</h2>
+    <p>Standard intuition says that making correction cheaper should always make prices better: each fall in cost lets more informed capital enter, which trims the remaining error. That intuition holds only while the people who lose to correctors stay in the market. Those counterparties (traders who need cash, hedge, or act on mistaken beliefs) pay the bill that funds correction. As prices grow more accurate, informed traders can extract a larger loss per unit traded from the remaining uninformed flow. If the remaining payers trade less in response, the market becomes thinner, and the same correction capacity makes the price even more accurate, raising the loss per unit further.</p>
+    <p>This feedback circle can settle down while there is still room. The cliff appears when payers quit altogether at a loss <em>L</em> strictly below the loss a perfectly right price would cost them. Under free entry of small, myopic correctors (Theorem 4.1), nobody internalizes the effect of their own capacity on total volume. At any error just above <em>V<sub>L</sub></em>, one more unit of capacity still covers its rent <em>k</em>, so capacity keeps arriving until the error crosses <em>V<sub>L</sub></em> and the last payers exit. Beyond that border, no open market exists, and the error jumps back to the uncorrected level <em>V</em><sub>0</sub>.</p>
+    <p>A subtle feature of the free-entry case is that nobody inside the market suffers at the border. Payers were already down to a negligible volume, and correctors were earning only their rent. The entire loss falls on outsiders who read the price without trading. In contrast, under a fixed total capacity (Theorem 3.1), both volume and error jump abruptly at the maximum sustainable capacity. And if correctors enter sequentially and foresee how payers respond (Theorem 4.2), they stop early at a higher error <em>V<sub>c</sub></em> and preserve the market.</p>
+
+    <h2>Worked numerical example</h2>
+    <p>Suppose the uncorrected price error is 30 per cent (so <em>V</em><sub>0</sub> = 0.09). Payers reduce their volume linearly with expected loss per unit and quit at <em>L</em> = 0.8&radic;&Sigma;. Then the lowest mean-square error they can bear is <em>V<sub>L</sub></em> = <em>V</em><sub>0</sub>(1 &minus; 0.8<sup>2</sup>) = 0.36<em>V</em><sub>0</sub>, corresponding to a typical error of 18.0 per cent. For correctors who enter sequentially and foresee the reaction (Theorem 4.2), linear demand yields <em>z<sub>c</sub></em> = (1 &minus; &radic;(1 &minus; 0.64)) / 0.8 = 0.50 and <em>V<sub>c</sub></em> = 0.75<em>V</em><sub>0</sub>, or 26.0 per cent.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th>Rent threshold &radic;(2<em>k</em>)</th>
+            <th>2<em>k</em> / <em>V</em><sub>0</sub></th>
+            <th>Normalized loss <em>z</em></th>
+            <th>Payer volume share</th>
+            <th>Myopic error &radic;<em>V</em></th>
+            <th>Foreseeing error</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">28.0%</td><td class="num">0.871</td><td class="num">0.359</td><td class="num">55.1%</td><td class="num">28.0%</td><td class="num">28.0%</td></tr>
+          <tr><td class="num">27.0%</td><td class="num">0.810</td><td class="num">0.436</td><td class="num">45.5%</td><td class="num">27.0%</td><td class="num">27.0%</td></tr>
+          <tr><td class="num">24.0%</td><td class="num">0.640</td><td class="num">0.600</td><td class="num">25.0%</td><td class="num">24.0%</td><td class="num">26.0%</td></tr>
+          <tr><td class="num">21.0%</td><td class="num">0.490</td><td class="num">0.714</td><td class="num">10.7%</td><td class="num">21.0%</td><td class="num">26.0%</td></tr>
+          <tr><td class="num">18.2%</td><td class="num">0.368</td><td class="num">0.795</td><td class="num">0.6%</td><td class="num">18.2%</td><td class="num">26.0%</td></tr>
+          <tr><td class="num">18.1%</td><td class="num">0.364</td><td class="num">0.798</td><td class="num">0.3%</td><td class="num">18.1%</td><td class="num">26.0%</td></tr>
+          <tr><td class="num">18.0%</td><td class="num">0.360</td><td class="num">0.800</td><td class="num">0.0%</td><td class="num">18.0%</td><td class="num">26.0%</td></tr>
+          <tr><td class="num">15.0%</td><td class="num">0.250</td><td class="num">0.866</td><td class="num">0.0%</td><td class="num">30.0%</td><td class="num">26.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="result-figure"><svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r3b-title svg-r3b-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r3b-title">Result 3 comparison: unreactive payers, myopic small correctors, and foreseeing correctors</title>
+  <desc id="svg-r3b-desc">Plot of normalized squared error V/V0 against normalized rent 2k/V0, decreasing from 1 on the left to 0 on the right. Unreactive payers give V=2k. Myopic small correctors follow V=2k down to VL/V0=0.36 and jump to 1. Foreseeing correctors stop at Vc/V0=0.75.</desc>
+  <rect x="359.6" y="42.0" width="158.4" height="196.0" fill="var(--bad-bg)" opacity="0.48"/>
+  <line x1="78.0" y1="42.0" x2="518.0" y2="42.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="78.0" y1="140.0" x2="518.0" y2="140.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="359.6" y1="42.0" x2="359.6" y2="238.0" stroke="var(--bad-ink)" stroke-width="1" stroke-dasharray="4 4" opacity="0.65"/>
+  <line x1="188.0" y1="91.0" x2="188.0" y2="238.0" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+  <!-- Axes -->
+  <line x1="78.0" y1="238.0" x2="524.0" y2="238.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="78.0" y1="238.0" x2="78.0" y2="28.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="528.0,238.0 520.0,234.0 520.0,242.0" fill="var(--ink)"/>
+  <polygon points="78.0,24.0 74.0,32.0 82.0,32.0" fill="var(--ink)"/>
+  <!-- Unreactive payers: V = 2k -->
+  <line x1="78.0" y1="42.0" x2="518.0" y2="238.0" stroke="var(--muted)" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- Foreseeing correctors: V = max(2k, Vc) -->
+  <polyline points="78.0,42.0 188.0,91.0 518.0,91.0" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-dasharray="9 4 2 4" stroke-linejoin="round"/>
+  <!-- Myopic small correctors: V = 2k down to VL, then jump to 1 -->
+  <line x1="78.0" y1="42.0" x2="359.6" y2="167.4" stroke="var(--bad-ink)" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="359.6" y1="167.4" x2="359.6" y2="42.0" stroke="var(--bad-ink)" stroke-width="2" stroke-dasharray="4 3"/>
+  <line x1="359.6" y1="42.0" x2="518.0" y2="42.0" stroke="var(--bad-ink)" stroke-width="2.8" stroke-linecap="round"/>
+  <circle cx="359.6" cy="167.4" r="4.5" fill="var(--surface)" stroke="var(--bad-ink)" stroke-width="2.2"/>
+  <circle cx="359.6" cy="42.0" r="4.5" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="188.0" cy="91.0" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <!-- Ticks -->
+  <line x1="73.0" y1="42.0" x2="78.0" y2="42.0" stroke="var(--ink)" stroke-width="1.3"/>
+  <line x1="73.0" y1="140.0" x2="78.0" y2="140.0" stroke="var(--ink)" stroke-width="1.3"/>
+  <line x1="188.0" y1="238.0" x2="188.0" y2="243.0" stroke="var(--ink)" stroke-width="1.3"/>
+  <line x1="359.6" y1="238.0" x2="359.6" y2="243.0" stroke="var(--ink)" stroke-width="1.3"/>
+  <line x1="518.0" y1="238.0" x2="518.0" y2="243.0" stroke="var(--ink)" stroke-width="1.3"/>
+  <!-- Y labels -->
+  <text x="66" y="46.0" text-anchor="end" font-size="12" fill="var(--ink)" font-family="system-ui, sans-serif">1.0</text>
+  <text x="66" y="144.0" text-anchor="end" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">0.5</text>
+  <text x="66" y="242.0" text-anchor="end" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <text x="22" y="140" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 22 140)">Squared error, V/V&#x2080;</text>
+  <!-- X labels -->
+  <text x="78.0" y="259" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">1.0</text>
+  <text x="188.0" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="var(--accent)" font-family="Georgia, serif" font-style="italic">V&#x1D9C;/V&#x2080; = 0.75</text>
+  <text x="359.6" y="259" text-anchor="middle" font-size="12" font-weight="600" fill="var(--bad-ink)" font-family="Georgia, serif" font-style="italic">V&#x2097;/V&#x2080; = 0.36</text>
+  <text x="518.0" y="259" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <text x="298" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Rent of capacity, 2k/V&#x2080; (cheaper to the right &#x2192;)</text>
+  <!-- Direct labels -->
+  <text x="438.8" y="33.0" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Myopic: no market (V = V&#x2080;)</text>
+  <text x="438.8" y="108.0" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--accent)" font-family="system-ui, sans-serif">Foreseeing: stops at V&#x1D9C;</text>
+  <text x="456.4" y="202.7" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">Unreactive payers (V = 2k)</text>
+  <text x="276.0" y="150.2" text-anchor="middle" font-size="11" font-weight="600" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Myopic active</text>
+</svg><figcaption>Comparison of three regimes as rent 2<em>k</em>/<em>V</em><sub>0</sub> falls from left to right (linear demand, <em>L</em> = 0.8&radic;&Sigma;, matching Figure 1 of Section 4 of <em>When correction stops</em>). Myopic small correctors drive the market past <em>V<sub>L</sub></em>/<em>V</em><sub>0</sub> = 0.36 and trigger the jump to <em>V</em><sub>0</sub>, whereas foreseeing correctors stop at <em>V<sub>c</sub></em>/<em>V</em><sub>0</sub> = 0.75.</figcaption></figure>
+
+    <h2>How the proof works</h2>
+    <ol>
+      <li><strong>Link error, loss, and capacity.</strong> Parameterize the mean-square error as <em>V</em> = <em>V</em><sub>0</sub>(1 &minus; <em>z</em><sup>2</sup>) for 0 &lt; <em>z</em> &lt; 1. Under normal news and linear filtering, the expected loss per unit traded by payers is &ell; = &radic;&Sigma;&middot;<em>z</em>, and matching payer demand to capacity gives the equilibrium condition &Phi;(<em>z</em>) = <em>T</em>, where &Phi;(<em>z</em>) = &radic;&Sigma;&middot;<em>z</em>&middot;<em>D</em>(&radic;&Sigma;&middot;<em>z</em>) / [<em>V</em><sub>0</sub>(1 &minus; <em>z</em><sup>2</sup>)].</li>
+      <li><strong>Fixed capacity creates a ceiling (Theorem 3.1).</strong> Because <em>D</em> is continuous and vanishes at <em>L</em> &lt; &radic;&Sigma;, &Phi;(<em>z</em>) is continuous on [0, <em>L</em>/&radic;&Sigma;], zero at both endpoints, and positive in between. It therefore attains a finite maximum <em>T<sub>c</sub></em> at a point with positive volume and <em>V</em> &gt; <em>V<sub>L</sub></em>. Beyond <em>T<sub>c</sub></em> no open market exists; only the closed market at <em>V</em><sub>0</sub> remains.</li>
+      <li><strong>Free entry pins the error to 2<em>k</em> (Theorem 4.1).</strong> In any open market, each unit of capacity earns <em>V</em>/2 after trading costs. Small correctors who take volume as given keep renting capacity until <em>V</em> = 2<em>k</em>. At that error, payer volume is <em>D</em>(<em>s</em>(2<em>k</em>)), which is positive if and only if <em>s</em>(2<em>k</em>) &lt; <em>L</em>, equivalently 2<em>k</em> &gt; <em>V<sub>L</sub></em>.</li>
+      <li><strong>Check closure and the jump.</strong> When 2<em>k</em> &le; <em>V<sub>L</sub></em>, even a small entrant payer would attract enough correctors to push the loss to <em>s</em>(2<em>k</em>) &ge; <em>L</em>, so the closed market is consistent and unique. As <em>k</em> drops through <em>V<sub>L</sub></em>/2, payer volume falls continuously to zero, while the equilibrium error leaps from <em>V<sub>L</sub></em> up to <em>V</em><sub>0</sub>.</li>
+    </ol>
+
+    <h2>Context, proof references &amp; limits</h2>
 <p><em>Known, and ours.</em> That a market can break down in this circle was known for one fact and one informed trader (Mendelson and Tunca, 2004), and that cheap knowledge can drive the others out of a market was known too (Fishman and Parker, 2015, read in part). Ours are news that keeps arriving, the size of the error, and the jump with its condition.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/not-corrected/why-correction-fails.pdf">Chapter 6</a>, Section 6.4.2; Theorems 3.1 and 4.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/not-corrected/background/when-correction-stops.pdf"><em>When correction stops</em></a>. Theorem 3.1 is for a given amount of capacity and is verified in the ledger (<code>st:thm:close</code>). Theorem 4.1 is verified too (<code>st:thm:entry</code>), after a reader had found that the setting did not say that the public sees only the orders.</p>
 <p><em>Measurements.</em> We know of no market that has been shown to stand beyond this border. There are signs that people who lose seldom stop, and where they bear even the cost of a right price the border is gone.</p>
 <p><em>What it does not say.</em> That the market must be open above the border. For any given amount of capacity an empty market fits too (Theorem 3.1), and we have not shown that free entry rules it out. It compares lasting states and does not say how fast anybody leaves. Correctors who come one after another and do reckon with the answer stop in time, in the example at an error of 26 per cent. And it is about hidden errors. For a visible error a model of ours has correction that ends itself in another way; whether that happens in any real market is open (Chapter 6).</p>
 
-    </article>
+    
+    <div class="callout"><strong>Empirical testing.</strong> Want to test or try to refute the prepared predictions for this result on market data? See <a href="../test-it.html">Call for Empirical Tests</a>.</div>
+</article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>
 

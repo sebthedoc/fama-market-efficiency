@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,13 +51,106 @@
 
     <article class="result-body">
 <p>An order moves a price because somebody behind it may know something. If in truth nobody does, it moves the price for nothing. This holds in a model in which people set the price as the best estimate from the total of all orders, as if somebody knew. Until the value is shown, no test on prices and total orders can then tell a market where somebody knows from one where nobody does.</p>
+
+<h2>Why this matters and intuition</h2>
+<p>In markets with anonymous order flow, prices respond to buys and sells because participants worry that the sender might know something. That mechanism creates an unavoidable mirror image: if nobody in fact knows anything private, the same stream of chance orders still moves the price away from its true right value. And because the informed trader&rsquo;s orders in the comparison market are constructed to look like pure surprises to the public, the total flow looks like Brownian motion in both markets. Up to the moment the true value is revealed, no statistical test on prices and aggregate orders alone can distinguish real price discovery from pure noise.</p>
+<p>The second half supplies a disciplined upper bound. When participants are rational on average and know that someone is informed only in a share <em>g</em> of markets, they cannot push the price too far without losing calibration. The bound is four times sharper in variance (and twice as sharp in typical error) than the classic variance bound of Shiller and LeRoy&ndash;Porter, and it comes from a single line of algebra: completing the square.</p>
+<p>The practical takeaway runs in both directions. First, large price moves without news can happen even when every participant is well calibrated, as long as people reasonably believe someone is usually informed (<em>g</em> close to 1). Second, when <em>g</em> is moderate (say 0.5 or lower), rational doubt keeps the noise-driven error bounded at or below half a spread of the value.</p>
+
 <p><em>In a market.</em> A new kind of thing is traded, and everybody thinks that somebody must know what it is worth. Nobody does. Orders come by chance, the price follows them, and as long as all are sure that somebody knows, the error grows about with the root of the time. What limits it is doubt. If people think rightly that somebody knows in half of such cases, the typical error where nobody knows is at most half of the spread of the value.</p>
+
+<h2>Formal statement</h2>
 <p><em>Exactly.</em> For the first part, let the logarithm of the value be a random walk that is shown to all at dates that have nothing to do with it. In one market a single person knows it and buys at a rate in proportion to the gap between value and price. In the other nobody knows. The orders of the others are the same steady noise in both, and prices are set as if somebody surely knew. Then prices and total orders follow the same law in both markets up to the next date. For the second part, let somebody know something in the share <math alttext="g"><mi>g</mi></math> of all markets, with <math alttext="g\lt 1"><mrow><mi>g</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, let the value have the mean zero and the variance <math alttext="\sigma^2"><msup><mi>σ</mi><mn>2</mn></msup></math>, and let every price be right on average given what people see. In the markets where nobody knows, nothing that anybody sees is related to the value. There the mean square of the price, which is all error there, is at most</p>
 <div class="formula"><math display="block" alttext="\frac{g}{4(1-g)}\thinspace\sigma^2"><mrow><mfrac><mi>g</mi><mrow><mn>4</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>g</mi><mo stretchy="false">)</mo></mrow></mfrac><mspace width="0.17em"></mspace><msup><mi>σ</mi><mn>2</mn></msup></mrow></math></div>
+<p class="small-note">Reversing the inequality gives a lower bound on prior belief: if the normalized mean square error in uninformed markets is &chi; = E<sub>N</sub>[<em>P</em><sup>2</sup>]/&sigma;<sup>2</sup>, then rational calibration requires <em>g</em> &ge; 4&chi;/(1 + 4&chi;).</p>
+
+<figure class="result-figure" style="margin:1.4rem 0;">
+<svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r23-title svg-r23-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r23-title">Result 23: Doubt caps the RMS error in markets where nobody knows</title>
+  <desc id="svg-r23-desc">Plot of the sharp RMS error cap sqrt(g/(4(1-g))) versus prior probability g from 0 to 0.95, compared to the weaker variance-only bound sqrt(g/(1-g)).</desc>
+  <line x1="76" y1="201.7" x2="524" y2="201.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="205.7" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.5</text>
+  <line x1="76" y1="167.3" x2="524" y2="167.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="171.3" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">1.0</text>
+  <line x1="76" y1="133.0" x2="524" y2="133.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="137.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">1.5</text>
+  <line x1="76" y1="98.7" x2="524" y2="98.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="102.7" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">2.0</text>
+  <line x1="76" y1="64.3" x2="524" y2="64.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="68.3" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">2.5</text>
+  <line x1="76" y1="30.0" x2="524" y2="30.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="34.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">3.0</text>
+  <text x="66" y="240.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.0</text>
+  <line x1="76.0" y1="236" x2="76.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="76.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.0</text>
+  <line x1="170.3" y1="236" x2="170.3" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="170.3" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.2</text>
+  <line x1="264.6" y1="236" x2="264.6" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="264.6" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.4</text>
+  <line x1="358.9" y1="236" x2="358.9" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="358.9" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.6</text>
+  <line x1="453.3" y1="236" x2="453.3" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="453.3" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.8</text>
+  <line x1="524.0" y1="236" x2="524.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="524.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.95</text>
+  <polygon points="76.00,236.00 76.00,236.00 79.73,232.93 83.47,231.65 87.20,230.64 90.93,229.79 94.67,229.03 98.40,228.33 102.13,227.68 105.87,227.07 109.60,226.49 113.33,225.93 117.07,225.40 120.80,224.88 124.53,224.37 128.27,223.88 132.00,223.40 135.73,222.92 139.47,222.46 143.20,222.00 146.93,221.55 150.67,221.11 154.40,220.67 158.13,220.23 161.87,219.80 165.60,219.37 169.33,218.95 173.07,218.52 176.80,218.10 180.53,217.68 184.27,217.26 188.00,216.84 191.73,216.42 195.47,216.00 199.20,215.58 202.93,215.16 206.67,214.74 210.40,214.32 214.13,213.90 217.87,213.48 221.60,213.05 225.33,212.63 229.07,212.20 232.80,211.77 236.53,211.33 240.27,210.90 244.00,210.46 247.73,210.02 251.47,209.57 255.20,209.12 258.93,208.67 262.67,208.21 266.40,207.75 270.13,207.28 273.87,206.81 277.60,206.33 281.33,205.85 285.07,205.36 288.80,204.87 292.53,204.36 296.27,203.86 300.00,203.34 303.73,202.82 307.47,202.29 311.20,201.75 314.93,201.21 318.67,200.65 322.40,200.09 326.13,199.51 329.87,198.93 333.60,198.33 337.33,197.72 341.07,197.10 344.80,196.47 348.53,195.83 352.27,195.17 356.00,194.49 359.73,193.80 363.47,193.10 367.20,192.38 370.93,191.64 374.67,190.88 378.40,190.10 382.13,189.30 385.87,188.47 389.60,187.63 393.33,186.75 397.07,185.86 400.80,184.93 404.53,183.97 408.27,182.98 412.00,181.95 415.73,180.89 419.47,179.78 423.20,178.64 426.93,177.44 430.67,176.20 434.40,174.90 438.13,173.55 441.87,172.13 445.60,170.64 449.33,169.07 453.07,167.42 456.80,165.68 460.53,163.84 464.27,161.88 468.00,159.80 471.73,157.58 475.47,155.19 479.20,152.63 482.93,149.86 486.67,146.85 490.40,143.57 494.13,139.97 497.87,135.98 501.60,131.54 505.33,126.55 509.07,120.87 512.80,114.33 516.53,106.67 520.27,97.53 524.00,86.34 524.00,236.00" fill="var(--accent-soft)" opacity="0.65"/>
+  <line x1="76" y1="236" x2="524" y2="236" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="76" y1="236" x2="76" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="528,236 520,232 520,240" fill="var(--ink)"/>
+  <polygon points="76,26 72,34 80,34" fill="var(--ink)"/>
+  <text x="300.0" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Share of markets where someone knows, g</text>
+  <text x="20" y="133.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 133.0)">Max RMS error in N (spreads of value)</text>
+  <polyline fill="none" stroke="var(--muted)" stroke-width="2.0" stroke-dasharray="6 4" points="76.00,236.00 79.73,229.87 83.47,227.29 87.20,225.29 90.93,223.58 94.67,222.06 98.40,220.67 102.13,219.37 105.87,218.14 109.60,216.98 113.33,215.87 117.07,214.79 120.80,213.75 124.53,212.74 128.27,211.76 132.00,210.79 135.73,209.85 139.47,208.92 143.20,208.01 146.93,207.11 150.67,206.22 154.40,205.34 158.13,204.47 161.87,203.60 165.60,202.74 169.33,201.89 173.07,201.04 176.80,200.20 180.53,199.36 184.27,198.52 188.00,197.68 191.73,196.84 195.47,196.00 199.20,195.17 202.93,194.33 206.67,193.49 210.40,192.65 214.13,191.80 217.87,190.96 221.60,190.11 225.33,189.26 229.07,188.40 232.80,187.54 236.53,186.67 240.27,185.80 244.00,184.92 247.73,184.03 251.47,183.14 255.20,182.24 258.93,181.33 262.67,180.42 266.40,179.49 270.13,178.56 273.87,177.62 277.60,176.66 281.33,175.70 285.07,174.72 288.80,173.73 292.53,172.73 296.27,171.71 300.00,170.68 303.73,169.64 307.47,168.58 311.20,167.50 314.93,166.41 318.67,165.30 322.40,164.17 326.13,163.02 329.87,161.85 333.60,160.66 337.33,159.44 341.07,158.21 344.80,156.94 348.53,155.65 352.27,154.33 356.00,152.99 359.73,151.61 363.47,150.20 367.20,148.75 370.93,147.27 374.67,145.75 378.40,144.20 382.13,142.59 385.87,140.95 389.60,139.25 393.33,137.51 397.07,135.71 400.80,133.85 404.53,131.94 408.27,129.95 412.00,127.90 415.73,125.77 419.47,123.57 423.20,121.27 426.93,118.89 430.67,116.40 434.40,113.81 438.13,111.09 441.87,108.25 445.60,105.28 449.33,102.14 453.07,98.85 456.80,95.36 460.53,91.68 464.27,87.76 468.00,83.60 471.73,79.15 475.47,74.39 479.20,69.26 482.93,63.72 486.67,57.71 490.40,51.14 494.13,43.94 497.87,35.97"/>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" points="76.00,236.00 79.73,232.93 83.47,231.65 87.20,230.64 90.93,229.79 94.67,229.03 98.40,228.33 102.13,227.68 105.87,227.07 109.60,226.49 113.33,225.93 117.07,225.40 120.80,224.88 124.53,224.37 128.27,223.88 132.00,223.40 135.73,222.92 139.47,222.46 143.20,222.00 146.93,221.55 150.67,221.11 154.40,220.67 158.13,220.23 161.87,219.80 165.60,219.37 169.33,218.95 173.07,218.52 176.80,218.10 180.53,217.68 184.27,217.26 188.00,216.84 191.73,216.42 195.47,216.00 199.20,215.58 202.93,215.16 206.67,214.74 210.40,214.32 214.13,213.90 217.87,213.48 221.60,213.05 225.33,212.63 229.07,212.20 232.80,211.77 236.53,211.33 240.27,210.90 244.00,210.46 247.73,210.02 251.47,209.57 255.20,209.12 258.93,208.67 262.67,208.21 266.40,207.75 270.13,207.28 273.87,206.81 277.60,206.33 281.33,205.85 285.07,205.36 288.80,204.87 292.53,204.36 296.27,203.86 300.00,203.34 303.73,202.82 307.47,202.29 311.20,201.75 314.93,201.21 318.67,200.65 322.40,200.09 326.13,199.51 329.87,198.93 333.60,198.33 337.33,197.72 341.07,197.10 344.80,196.47 348.53,195.83 352.27,195.17 356.00,194.49 359.73,193.80 363.47,193.10 367.20,192.38 370.93,191.64 374.67,190.88 378.40,190.10 382.13,189.30 385.87,188.47 389.60,187.63 393.33,186.75 397.07,185.86 400.80,184.93 404.53,183.97 408.27,182.98 412.00,181.95 415.73,180.89 419.47,179.78 423.20,178.64 426.93,177.44 430.67,176.20 434.40,174.90 438.13,173.55 441.87,172.13 445.60,170.64 449.33,169.07 453.07,167.42 456.80,165.68 460.53,163.84 464.27,161.88 468.00,159.80 471.73,157.58 475.47,155.19 479.20,152.63 482.93,149.86 486.67,146.85 490.40,143.57 494.13,139.97 497.87,135.98 501.60,131.54 505.33,126.55 509.07,120.87 512.80,114.33 516.53,106.67 520.27,97.53 524.00,86.34"/>
+  <circle cx="311.8" cy="201.7" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.4"/>
+  <circle cx="453.3" cy="167.3" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.4"/>
+  <text x="305.8" y="191.7" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">g=0.5: 0.50 sigma</text>
+  <text x="445.3" y="157.3" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">g=0.8: 1.00 sigma</text>
+  <text x="396.7" y="111.0" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="system-ui, sans-serif">variance bound only (2x RMS)</text>
+  <text x="481.6" y="214.0" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="system-ui, sans-serif">allowed region</text>
+</svg>
+  <figcaption><strong>Result 23 (second part):</strong> Upper bound on the typical (RMS) error in markets where nobody knows, measured in spreads &sigma; of the value, as a function of the share <em>g</em> of markets where someone knows. Completing the square cuts the variance-only bound by a factor of 4 (factor of 2 in RMS).</figcaption>
+</figure>
+
+<h2>Worked numerical example</h2>
+<p>Measure the value in units of its standard deviation (&sigma; = 1) with mean zero. The table below evaluates the sharp variance bound <em>g</em>/(4(1 &minus; <em>g</em>)), the corresponding RMS error cap, the weaker variance-only bound <em>g</em>/(1 &minus; <em>g</em>), and the contribution of uninformed markets to the overall mean square error across all markets, (1 &minus; <em>g</em>)E<sub>N</sub>[<em>P</em><sup>2</sup>] &le; <em>g</em>/4.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Prior share g</th>
+        <th class="num">Sharp var bound (&sigma;<sup>2</sup>)</th>
+        <th class="num">Sharp RMS cap (&sigma;)</th>
+        <th class="num">Variance-only bound (&sigma;<sup>2</sup>)</th>
+        <th class="num">All-market share (g/4)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0.10</td><td class="num">0.028</td><td class="num">0.167</td><td class="num">0.111</td><td class="num">0.025</td></tr>
+      <tr><td class="num">0.20</td><td class="num">0.062</td><td class="num">0.250</td><td class="num">0.250</td><td class="num">0.050</td></tr>
+      <tr><td class="num">0.50</td><td class="num">0.250</td><td class="num">0.500</td><td class="num">1.000</td><td class="num">0.125</td></tr>
+      <tr><td class="num">0.70</td><td class="num">0.583</td><td class="num">0.764</td><td class="num">2.333</td><td class="num">0.175</td></tr>
+      <tr><td class="num">0.80</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">4.000</td><td class="num">0.200</td></tr>
+      <tr><td class="num">0.90</td><td class="num">2.250</td><td class="num">1.500</td><td class="num">9.000</td><td class="num">0.225</td></tr>
+      <tr><td class="num">0.95</td><td class="num">4.750</td><td class="num">2.179</td><td class="num">19.000</td><td class="num">0.237</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>When someone knows in half of markets (<em>g</em> = 0.50), the typical error in an uninformed market cannot exceed 0.50&thinsp;&sigma;. When <em>g</em> = 0.80, the cap reaches 1.00&thinsp;&sigma;. Only when participants rightly believe that someone knows in almost every market (<em>g</em> = 0.95 or higher) can rational calibration allow noise-driven errors of two spreads or more.</p>
+
+<h2>How the proof works</h2>
+<ol>
+  <li><strong>Observational equivalence (Part 1):</strong> In the market where a knower trades at rate &beta;(<em>V</em><sub><em>t</em></sub> &minus; <em>P</em><sub><em>t</em></sub>), the price <em>P</em><sub><em>t</em></sub> is the conditional expectation of <em>V</em><sub><em>t</em></sub> given the past order flow. Therefore E[&beta;(<em>V</em><sub><em>t</em></sub> &minus; <em>P</em><sub><em>t</em></sub>) | <em>F</em><sub><em>t</em></sub>] = 0: the drift vanishes conditionally. The aggregate order flow has zero predictable drift and quadratic variation <em>dt</em>, so by L&eacute;vy&rsquo;s characterization it is a standard Brownian motion, identical in law to pure chance orders.</li>
+  <li><strong>Identical prices up to the showing:</strong> Because the public applies the exact same Kalman&ndash;Bucy filter formula to the order flow in both markets, and the showing date is independent of both value and chance orders, the joint law of prices and total orders matches identically until the value is revealed.</li>
+  <li><strong>Split calibration across regimes (Part 2):</strong> Calibration E[<em>V</em> | <em>P</em>] = <em>P</em> implies E[(<em>V</em> &minus; <em>P</em>)<em>P</em>] = 0 over all markets. Splitting by regime gives <em>g</em>&thinsp;E<sub>K</sub>[(<em>V</em> &minus; <em>P</em>)<em>P</em>] + (1 &minus; <em>g</em>)&thinsp;E<sub>N</sub>[(<em>V</em> &minus; <em>P</em>)<em>P</em>] = 0. In markets where nobody knows, <em>P</em> is unrelated to <em>V</em>, so E<sub>N</sub>[<em>VP</em>] = 0 and therefore (1 &minus; <em>g</em>)&thinsp;E<sub>N</sub>[<em>P</em><sup>2</sup>] = <em>g</em>&thinsp;E<sub>K</sub>[(<em>V</em> &minus; <em>P</em>)<em>P</em>].</li>
+  <li><strong>Complete the square:</strong> For every real pair (<em>V</em>, <em>P</em>), (<em>V</em> &minus; <em>P</em>)<em>P</em> = <em>V</em><sup>2</sup>/4 &minus; (<em>P</em> &minus; <em>V</em>/2)<sup>2</sup> &le; <em>V</em><sup>2</sup>/4. Taking expectations in the informed regime gives E<sub>K</sub>[(<em>V</em> &minus; <em>P</em>)<em>P</em>] &le; &sigma;<sup>2</sup>/4, and dividing by 1 &minus; <em>g</em> yields E<sub>N</sub>[<em>P</em><sup>2</sup>] &le; <em>g</em>&sigma;<sup>2</sup>/(4(1 &minus; <em>g</em>)).</li>
+</ol>
+
 <p><em>Known, and ours.</em> The first part is known in substance (Back and others, 2018). The second makes the old bound of Shiller (1981) and LeRoy and Porter (1981) four times as sharp for this case, by one line of algebra.</p>
 <p><em>Proof.</em> Proved, in models with invented figures: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/fast-moves/fast-moves-without-news.pdf">Chapter 9</a>, Section 9.3.2; Theorems 2.1, 2.4 and 5.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/fast-moves/background/when-nobody-knows.pdf"><em>When nobody knows</em></a>. That the person who knows would trade by the rule in the first part is assumed and not shown to be best.</p>
 <p><em>Measurements.</em> Forecasts were fixed before the studies were searched. None has found support, most could not be tested, and one study can be read as speaking against.</p>
 <p><em>What it does not say.</em> That nobody knows in any given market. Whoever sees single orders or accounts sees more than this record. And errors for nothing can be large only if somebody does know in nearly all markets of the kind, or if people trust the price more than they should.</p>
+<p>To explore related numerical experiments and test the model formulas interactively, visit <a href="../test-it.html">Test it</a>.</p>
 <p class="small-note">Ledger record(s) listed in <em>Words and letters</em>: <code>wn:thm:same_law</code>, <code>wn:thm:cap</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">public ledger</a>).</p>
     </article>
 

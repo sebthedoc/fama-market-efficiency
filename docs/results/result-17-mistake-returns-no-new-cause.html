@@ -7,6 +7,20 @@
   <title>Result 17: A mistake can come back with no new cause | The Price of Being Right</title>
   <meta name="description" content="If a few believers hold out longer than what the high price built up, the same mistake can return with no new cause.">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .deep-section-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; margin: 1.9rem 0 0.65rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+    .deep-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.25rem; }
+    .deep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--border); }
+    .deep-table th, .deep-table td { padding: 0.48rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .deep-table th:first-child, .deep-table td:first-child { text-align: left; }
+    .deep-table thead th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: 0.84rem; }
+    .deep-table tbody tr:last-child td { border-bottom: none; }
+    .deep-table tr.deep-highlight td { background: var(--accent-soft); font-weight: 600; }
+    .deep-steps { margin: 0.6rem 0 1.2rem; padding-left: 1.35rem; }
+    .deep-steps li { margin: 0 0 0.55rem; }
+    .deep-figure { margin: 1.15rem 0 1.45rem; }
+    .deep-note { font-size: 0.88rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +31,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +41,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,14 +65,65 @@
 
     <article class="result-body">
 <p>A high price leaves a stock behind, such as houses, new shares or mines, and this stock can press the price down to the value while many still believe. The end is then only a pause if some believers give up more slowly than the stock wears out. This holds in a model in which the high price wins the believers, correctors are small, and somebody takes the surplus at the value.</p>
+<h2 class="deep-section-title">Why this matters and intuition</h2>
+<p>A long quiet spell after a crash looks like evidence that everyone has learned their lesson. Result 17 shows why that conclusion can fail. A high price leaves behind a physical or financial stock (houses, new shares, mines) that pushes the price down while it lasts. If enough of that stock builds up, it can hold the price at value even while many investors still believe.</p>
+<p>The end is permanent only if belief dies out faster than the stock wears away. Suppose instead that each wave of believers includes a small fraction who hold on more slowly than the stock depreciates. While the price sits at value, nobody wins new believers and no new stock is built. Both decay exponentially, but the stock decays faster. Eventually the slow believers outlast what was built to hold them down, and the mistake revives with no new news or outside cause.</p>
+<p>The formula for the maximum pause reveals why quiet periods can be remarkably long: when the slow believers give up nearly as fast as the stock wears out, the gap in decay rates in the denominator is small, stretching the quiet interval to decades before the next wave appears.</p>
 <p><em>In a market.</em> Most believers give up after about a year and a few after twelve, and what was built lasts seven. The mistake is over and the price is right, for decades. Then the same mistake returns, although nothing has happened. In this example, which is computed with a limited number of people and nobody betting against the price after the first fall, it does so about every 34 years, and for nine tenths of the time there is no error at all. So a long quiet time does not show that a mistake has been unlearnt.</p>
 <p><em>Exactly.</em> New believers are won in proportion to the error, and new units come at once. A fixed share of each new group, above zero, gives up at the slow rate <math alttext="a_2"><msub><mi>a</mi><mn>2</mn></msub></math> and the rest at a faster rate above <math alttext="\omega"><mi>ω</mi></math>, the rate at which the units wear out. If <math alttext="a_2\lt\omega"><mrow><msub><mi>a</mi><mn>2</mn></msub><mo>&lt;</mo><mi>ω</mi></mrow></math>, no end lasts. With no other drop, no news and no units from elsewhere, the error is above zero again after at most</p>
 <div class="formula"><math display="block" alttext="\frac{1}{\omega-a_2}\thinspace\ln\frac{V}{F_2}"><mrow><mfrac><mn>1</mn><mrow><mi>ω</mi><mo>−</mo><msub><mi>a</mi><mn>2</mn></msub></mrow></mfrac><mspace width="0.17em"></mspace><mrow><mi mathvariant="normal">ln</mi><mspace width="0.17em"></mspace></mrow><mfrac><mi>V</mi><msub><mi>F</mi><mn>2</mn></msub></mfrac></mrow></math></div>
 <p>years. Here <math alttext="V"><mi>V</mi></math> is what the units take off the price at the end, and <math alttext="F_2"><msub><mi>F</mi><mn>2</mn></msub></math> is what the slow believers then add to it. An end lasts if and only if the belief that is left never again passes the units that are left.</p>
+
+<h2 class="deep-section-title">Worked numerical example</h2>
+<p>Take units that wear out at rate 0.14 per year (average life about 7.1 years). The table evaluates the exact upper bound on the quiet period, ln(V/F2) / (omega - a2), across three ratios of ending stock push V to slow-believer push F2.</p>
+<div class="deep-table-wrap">
+<table class="deep-table">
+<thead><tr><th>Slow give-up rate, a2</th><th>Gap, omega - a2</th><th>Bound (V/F2 = 2)</th><th>Bound (V/F2 = 5)</th><th>Bound (V/F2 = 10)</th></tr></thead>
+<tbody>
+<tr><td>0.02 / yr</td><td>0.12 / yr</td><td>5.78 y</td><td>13.41 y</td><td>19.19 y</td></tr>
+<tr><td>0.04 / yr</td><td>0.10 / yr</td><td>6.93 y</td><td>16.09 y</td><td>23.03 y</td></tr>
+<tr class="deep-highlight"><td>0.08 / yr</td><td>0.06 / yr</td><td>11.55 y</td><td>26.82 y</td><td>38.38 y</td></tr>
+<tr><td>0.10 / yr</td><td>0.04 / yr</td><td>17.33 y</td><td>40.24 y</td><td>57.56 y</td></tr>
+<tr><td>0.12 / yr</td><td>0.02 / yr</td><td>34.66 y</td><td>80.47 y</td><td>115.13 y</td></tr>
+</tbody>
+</table>
+</div>
+<p class="deep-note">In the monograph's nonlinear limited-crowd simulations (with omega = 0.14, quick rate 0.8, slow share 5%), the repeating booms settle to spacing of 15.6 years (a2 = 0.04), 34.1 years (a2 = 0.08), and 102 years (a2 = 0.12), spending 78%, 90%, and 96% of the time with no error at all.</p>
+<figure class="result-figure deep-figure">
+<svg xmlns="http://www.w3.org/2000/svg" class="result-svg" viewBox="0 0 640 320" role="img" aria-label="Decay of units V(t) versus remaining belief F(t) and slow believers F2(t)">
+  <rect x="0" y="0" width="640" height="320" fill="var(--surface)" rx="6"/>
+  <line x1="60" y1="268.0" x2="612" y2="268.0" stroke="var(--border)" stroke-width="1"/><text x="52" y="272.0" text-anchor="end" font-size="11" fill="var(--muted)">0.0</text><line x1="60" y1="222.7" x2="612" y2="222.7" stroke="var(--border)" stroke-width="1"/><text x="52" y="226.7" text-anchor="end" font-size="11" fill="var(--muted)">0.2</text><line x1="60" y1="177.3" x2="612" y2="177.3" stroke="var(--border)" stroke-width="1"/><text x="52" y="181.3" text-anchor="end" font-size="11" fill="var(--muted)">0.4</text><line x1="60" y1="132.0" x2="612" y2="132.0" stroke="var(--border)" stroke-width="1"/><text x="52" y="136.0" text-anchor="end" font-size="11" fill="var(--muted)">0.6</text><line x1="60" y1="86.7" x2="612" y2="86.7" stroke="var(--border)" stroke-width="1"/><text x="52" y="90.7" text-anchor="end" font-size="11" fill="var(--muted)">0.8</text><line x1="60" y1="41.3" x2="612" y2="41.3" stroke="var(--border)" stroke-width="1"/><text x="52" y="45.3" text-anchor="end" font-size="11" fill="var(--muted)">1.0</text><line x1="60.0" y1="30" x2="60.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="60.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0</text><line x1="170.4" y1="30" x2="170.4" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="170.4" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">8</text><line x1="280.8" y1="30" x2="280.8" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="280.8" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">16</text><line x1="391.2" y1="30" x2="391.2" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="391.2" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">24</text><line x1="501.6" y1="30" x2="501.6" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="501.6" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">32</text><line x1="612.0" y1="30" x2="612.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="612.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">40</text>
+  <line x1="60" y1="268" x2="612" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="60" y1="30" x2="60" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="496.3" y1="30" x2="496.3" y2="268" stroke="var(--bad-ink)" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="60.00,41.33 65.52,53.68 71.04,65.35 76.56,76.39 82.08,86.82 87.60,96.69 93.12,106.02 98.64,114.84 104.16,123.18 109.68,131.07 115.20,138.53 120.72,145.58 126.24,152.24 131.76,158.55 137.28,164.51 142.80,170.15 148.32,175.47 153.84,180.51 159.36,185.28 164.88,189.78 170.40,194.04 175.92,198.07 181.44,201.88 186.96,205.48 192.48,208.89 198.00,212.10 203.52,215.15 209.04,218.03 214.56,220.75 220.08,223.32 225.60,225.76 231.12,228.06 236.64,230.23 242.16,232.29 247.68,234.23 253.20,236.07 258.72,237.81 264.24,239.46 269.76,241.01 275.28,242.48 280.80,243.87 286.32,245.18 291.84,246.43 297.36,247.60 302.88,248.71 308.40,249.76 313.92,250.76 319.44,251.69 324.96,252.58 330.48,253.42 336.00,254.22 341.52,254.97 347.04,255.68 352.56,256.35 358.08,256.98 363.60,257.58 369.12,258.15 374.64,258.69 380.16,259.19 385.68,259.67 391.20,260.13 396.72,260.56 402.24,260.96 407.76,261.34 413.28,261.71 418.80,262.05 424.32,262.37 429.84,262.68 435.36,262.97 440.88,263.24 446.40,263.50 451.92,263.75 457.44,263.98 462.96,264.20 468.48,264.41 474.00,264.60 479.52,264.79 485.04,264.96 490.56,265.13 496.08,265.28 501.60,265.43 507.12,265.57 512.64,265.70 518.16,265.83 523.68,265.95 529.20,266.06 534.72,266.16 540.24,266.26 545.76,266.36 551.28,266.45 556.80,266.53 562.32,266.61 567.84,266.69 573.36,266.76 578.88,266.83 584.40,266.89 589.92,266.95 595.44,267.01 600.96,267.06 606.48,267.11 612.00,267.16"/>
+  <polyline fill="none" stroke="var(--warn-border)" stroke-width="2.5" points="60.00,41.33 65.52,95.17 71.04,134.52 76.56,163.34 82.08,184.52 87.60,200.13 93.12,211.69 98.64,220.31 104.16,226.79 109.68,231.69 115.20,235.46 120.72,238.39 126.24,240.70 131.76,242.56 137.28,244.09 142.80,245.38 148.32,246.47 153.84,247.43 159.36,248.28 164.88,249.05 170.40,249.75 175.92,250.40 181.44,251.01 186.96,251.59 192.48,252.14 198.00,252.66 203.52,253.16 209.04,253.64 214.56,254.10 220.08,254.54 225.60,254.97 231.12,255.38 236.64,255.78 242.16,256.17 247.68,256.54 253.20,256.90 258.72,257.25 264.24,257.59 269.76,257.92 275.28,258.24 280.80,258.55 286.32,258.84 291.84,259.13 297.36,259.41 302.88,259.68 308.40,259.94 313.92,260.20 319.44,260.44 324.96,260.68 330.48,260.91 336.00,261.14 341.52,261.35 347.04,261.56 352.56,261.76 358.08,261.96 363.60,262.15 369.12,262.33 374.64,262.51 380.16,262.69 385.68,262.85 391.20,263.02 396.72,263.17 402.24,263.32 407.76,263.47 413.28,263.61 418.80,263.75 424.32,263.89 429.84,264.02 435.36,264.14 440.88,264.26 446.40,264.38 451.92,264.49 457.44,264.60 462.96,264.71 468.48,264.82 474.00,264.92 479.52,265.01 485.04,265.11 490.56,265.20 496.08,265.29 501.60,265.37 507.12,265.45 512.64,265.53 518.16,265.61 523.68,265.69 529.20,265.76 534.72,265.83 540.24,265.90 545.76,265.97 551.28,266.03 556.80,266.09 562.32,266.15 567.84,266.21 573.36,266.27 578.88,266.32 584.40,266.37 589.92,266.42 595.44,266.47 600.96,266.52 606.48,266.57 612.00,266.61"/>
+  <polyline fill="none" stroke="var(--ok-ink)" stroke-width="1.8" stroke-dasharray="4,3" points="60.00,234.00 65.52,235.07 71.04,236.11 76.56,237.11 82.08,238.08 87.60,239.03 93.12,239.94 98.64,240.82 104.16,241.68 109.68,242.51 115.20,243.31 120.72,244.09 126.24,244.84 131.76,245.57 137.28,246.28 142.80,246.96 148.32,247.62 153.84,248.27 159.36,248.89 164.88,249.49 170.40,250.07 175.92,250.64 181.44,251.18 186.96,251.71 192.48,252.23 198.00,252.72 203.52,253.20 209.04,253.67 214.56,254.12 220.08,254.56 225.60,254.98 231.12,255.39 236.64,255.79 242.16,256.17 247.68,256.55 253.20,256.91 258.72,257.26 264.24,257.59 269.76,257.92 275.28,258.24 280.80,258.55 286.32,258.84 291.84,259.13 297.36,259.41 302.88,259.68 308.40,259.94 313.92,260.20 319.44,260.44 324.96,260.68 330.48,260.91 336.00,261.14 341.52,261.35 347.04,261.56 352.56,261.76 358.08,261.96 363.60,262.15 369.12,262.33 374.64,262.51 380.16,262.69 385.68,262.85 391.20,263.02 396.72,263.17 402.24,263.32 407.76,263.47 413.28,263.61 418.80,263.75 424.32,263.89 429.84,264.02 435.36,264.14 440.88,264.26 446.40,264.38 451.92,264.49 457.44,264.60 462.96,264.71 468.48,264.82 474.00,264.92 479.52,265.01 485.04,265.11 490.56,265.20 496.08,265.29 501.60,265.37 507.12,265.45 512.64,265.53 518.16,265.61 523.68,265.69 529.20,265.76 534.72,265.83 540.24,265.90 545.76,265.97 551.28,266.03 556.80,266.09 562.32,266.15 567.84,266.21 573.36,266.27 578.88,266.32 584.40,266.37 589.92,266.42 595.44,266.47 600.96,266.52 606.48,266.57 612.00,266.61"/>
+  <circle cx="496.3" cy="265.3" r="4.5" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.4"/>
+  <text x="490.3" y="44" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--bad-ink)">Mistake returns: 31.6 y</text>
+  <text x="198.0" y="195.5" font-size="10.5" font-weight="600" fill="var(--accent)">Units V(t), w = 0.14</text>
+  <text x="135.9" y="249.9" font-size="10.5" font-weight="600" fill="var(--warn-border)">Total belief F(t)</text>
+  <text x="308.4" y="263.5" font-size="10" fill="var(--ok-ink)">Slow believers F2(t), a2 = 0.08</text>
+  <text x="336.0" y="308" text-anchor="middle" font-size="12" fill="var(--ink)">Years after the price is pressed to value (e = 0)</text>
+  <text x="16" y="149.0" text-anchor="middle" font-size="12" fill="var(--ink)" transform="rotate(-90 16 149.0)">Remaining push (V = 1 at t = 0)</text>
+</svg>
+<figcaption>Post-crash decay of the excess stock V(t) = exp(-0.14 t) compared with remaining belief F(t) = 0.85 exp(-0.8 t) + 0.15 exp(-0.08 t) and the slow-believer component F2(t) = 0.15 exp(-0.08 t). Because the quick believers vanish rapidly, total belief crosses back above the stock right at the upper bound of 31.6 years.</figcaption>
+</figure>
+<h2 class="deep-section-title">How the proof works</h2>
+<ol class="deep-steps">
+<li>During a pause with the price at value (error equals zero), no new believers are recruited and no new units are ordered. Each component therefore decays strictly exponentially at its own rate.</li>
+<li>Write the net push (belief minus units) as the sum of the quick believers' term, the slow believers' term, minus the remaining stock term.</li>
+<li>Because the slow believers decay more slowly than the stock, the ratio of the slow-believer term to the stock term grows exponentially at the positive rate equal to the difference of their decay rates.</li>
+<li>Evaluate the expression at the exact date where the slow-believer term equals the stock term. Since the quick believers' term is strictly positive at every finite date, the net push is already strictly positive by that time.</li>
+<li>Note that no small corrector can block the return while the price stays at value, because holding a stake at zero error earns nothing.</li>
+</ol>
 <p><em>Known, and ours.</em> That new supply limits how long a bubble lasts is in Glaeser, Gyourko and Saiz (2008). That epidemics can return when immunity wears off is known. What we add is the border between the slowest believers and the stock. We did not find it, in a small search.</p>
 <p><em>Proof.</em> That the mistake returns is proved, in a model with invented figures: Theorem 5.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/background/what-ends-a-mistake-that-feeds-itself.pdf"><em>What ends a mistake that feeds itself?</em></a>. That it goes on returning, and how often, is computed, with a limited number of people and nobody betting against the price after the first fall. In 220 markets drawn by chance the returns went on in 126 and died down in 94.</p>
 <p><em>Measurements.</em> None: nobody has measured, for one mistake, how fast its slowest believers give up and how fast the stock wears out. In a model of property without believers, endless swings are more likely when buildings do not last long (Wheaton, 1999, read in summary).</p>
 <p><em>What it does not say.</em> When a mistake will return in a real market. Correctors who foresee the falls cut the booms down if their bill is small. In the two examples computed the error then stayed near its standing level for as long as was computed, with a higher mean than with nobody betting.</p>
+<div class="callout">
+  <strong>Try it yourself:</strong> Explore how parameters such as corrector capacity, risk aversion, payout rate, drain rate, and delivery delay change equilibrium errors and cycles in <a href="../test-it.html">Test it</a>.
+</div>
 
     </article>
 

@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,17 +51,131 @@
 
     <article class="result-body">
 <p>For a record of any length and an error of any size, there is a speed of fading so slow that no test on these returns finds the error noticeably more often than it raises a false alarm. This is proved for normal and independent news and mistakes, one rate of fading and nobody who corrects.</p>
+
+<h2>Why this matters and intuition</h2>
+<p>Returns are the most common evidence used to judge whether a market price is right. If future returns cannot be forecast from past returns, it is tempting to conclude that the price is already close to its true value. Result 5 shows why that inference does not follow, even with an ideal statistical test that extracts every bit of information in the return series.</p>
+<p>The reason is a mismatch of scales. A price error shows up in the <em>level</em> of the price, but returns only record the <em>change</em> from one month to the next. If a 16 per cent error fades slowly (say, losing 1 per cent of its size each month, so half is gone in 69 months), it nudges each monthly return by only about 0.16 per cent on average. Meanwhile, genuine news moves the price by 4 per cent in a typical month. The tiny drift back toward value is buried under news more than twenty times as large.</p>
+<p>Notice the subtle order of quantifiers in the theorem. First fix the length of the record <em>n</em> and the size of the error <em>v</em>. Then there is a persistence <em>ϑ</em> close enough to 1 that pushes the relative entropy <em>D</em> arbitrarily close to zero. Once <em>ϑ</em> is fixed instead, a sufficiently long record does eventually reveal the error, but the wait can stretch to centuries. Also note the contrast with a terminal payout: if there is a known last day when price must equal value and returns are <em>exactly</em> fair, the price equals the best public estimate at every earlier date (Proposition 11.1 of <em>A billion investors</em>). No finite test on returns can certify exact fairness.</p>
+
 <p><em>In a market.</em> A share moves by typically 4 per cent a month on news. Its price is off by typically 16 per cent, and half of an error is gone after 69 months. Somebody has fifty years of monthly returns and allows a false alarm once in twenty. The best test that there is finds the error with a chance of 6.5 per cent, against 5 if there is nothing to find. After 500 years the chance is 16 per cent.</p>
+
+<h2>Formal statement</h2>
 <p><em>Exactly.</em> The best public estimate moves in independent normal steps with the variance <math alttext="\sigma_\xi^2"><msubsup><mi>σ</mi><mi>ξ</mi><mn>2</mn></msubsup></math>. The error is a stationary normal process with the mean square <math alttext="v"><mi>v</mi></math>, independent of these steps, of which the share <math alttext="\vartheta"><mi>ϑ</mi></math> is left after each step, with <math alttext="0 \lt \vartheta \lt 1"><mrow><mn>0</mn><mo>&lt;</mo><mi>ϑ</mi><mo>&lt;</mo><mn>1</mn></mrow></math>. A return is here the change of the price from one step to the next. It then has the variance <math alttext="\sigma_r^2=\sigma_\xi^2+2(1-\vartheta)v"><mrow><msubsup><mi>σ</mi><mi>r</mi><mn>2</mn></msubsup><mo>=</mo><msubsup><mi>σ</mi><mi>ξ</mi><mn>2</mn></msubsup><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϑ</mi><mo stretchy="false">)</mo><mi>v</mi></mrow></math>. If <math alttext="2(1-\vartheta)v \le \sigma_\xi^2"><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϑ</mi><mo stretchy="false">)</mo><mi>v</mi><mo>≤</mo><msubsup><mi>σ</mi><mi>ξ</mi><mn>2</mn></msubsup></mrow></math>, every test that uses <math alttext="n"><mi>n</mi></math> returns and raises a false alarm with the chance <math alttext="\alpha"><mi>α</mi></math> finds the error with a chance of at most</p>
 <div class="formula"><math display="block" alttext="\alpha+\sqrt{\frac{D}{2}}"><mrow><mi>α</mi><mo>+</mo><msqrt><mfrac><mi>D</mi><mn>2</mn></mfrac></msqrt></mrow></math></div>
 <p>where <math alttext="D"><mi>D</mi></math> measures how far apart the two laws of the <math alttext="n"><mi>n</mi></math> returns are (the relative entropy of the law with the error to that of a right price), and</p>
 <div class="formula"><math display="block" alttext="D\le n\left(\frac{v}{\sigma_r^2}\right)^{2}\frac{(1-\vartheta)^3}{1+\vartheta}"><mrow><mi>D</mi><mo>≤</mo><mi>n</mi><msup><mrow><mo stretchy="true">(</mo><mfrac><mi>v</mi><msubsup><mi>σ</mi><mi>r</mi><mn>2</mn></msubsup></mfrac><mo stretchy="true">)</mo></mrow><mn>2</mn></msup><mfrac><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>ϑ</mi><msup><mo stretchy="false">)</mo><mn>3</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><mi>ϑ</mi></mrow></mfrac></mrow></math></div>
 <p>For fixed <math alttext="n"><mi>n</mi></math> and <math alttext="v"><mi>v</mi></math> the bound on <math alttext="D"><mi>D</mi></math> goes to zero as <math alttext="\vartheta"><mi>ϑ</mi></math> goes to one. A right price is taken here as one whose returns are independent, normal and of the same variance.</p>
+<p class="small-note">The condition 2(1 &minus; <em>ϑ</em>)<em>v</em> &le; &sigma;<sub>&xi;</sub><sup>2</sup> ensures that the off-diagonal terms of the return correlation matrix are small enough for Gershgorin&rsquo;s eigenvalue bound to stay within [&minus;1/2, 1/2].</p>
+
+<figure class="result-figure" style="margin:1.4rem 0;">
+<svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r5-title svg-r5-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r5-title">Result 5: Upper bound on test power as error fading slows</title>
+  <desc id="svg-r5-desc">Plot of the Pinsker upper bound on detection power versus monthly persistence theta from 0.96 to 1.00 for n=600 months, v/sigma_xi^2=16, and alpha=0.05, alongside exact Neyman-Pearson test powers.</desc>
+  <line x1="76" y1="184.5" x2="524" y2="184.5" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="188.5" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.25</text>
+  <line x1="76" y1="133.0" x2="524" y2="133.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="137.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.50</text>
+  <line x1="76" y1="81.5" x2="524" y2="81.5" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="85.5" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.75</text>
+  <line x1="76" y1="30.0" x2="524" y2="30.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="34.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">1.00</text>
+  <text x="66" y="240.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.00</text>
+  <line x1="76.0" y1="236" x2="76.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="76.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.96</text>
+  <line x1="188.0" y1="236" x2="188.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="188.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.97</text>
+  <line x1="300.0" y1="236" x2="300.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="300.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.98</text>
+  <line x1="412.0" y1="236" x2="412.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="412.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.99</text>
+  <line x1="524.0" y1="236" x2="524.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="524.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">1.00</text>
+  <polygon points="174.56,225.70 174.56,113.50 178.86,114.89 183.16,116.29 187.45,117.69 191.75,119.10 196.05,120.51 200.35,121.92 204.65,123.34 208.94,124.76 213.24,126.18 217.54,127.61 221.84,129.04 226.14,130.48 230.43,131.92 234.73,133.37 239.03,134.81 243.33,136.27 247.63,137.72 251.92,139.18 256.22,140.64 260.52,142.11 264.82,143.58 269.12,145.05 273.41,146.53 277.71,148.01 282.01,149.49 286.31,150.98 290.61,152.46 294.90,153.96 299.20,155.45 303.50,156.95 307.80,158.45 312.10,159.95 316.39,161.46 320.69,162.96 324.99,164.47 329.29,165.98 333.59,167.50 337.88,169.01 342.18,170.53 346.48,172.04 350.78,173.56 355.08,175.08 359.37,176.59 363.67,178.11 367.97,179.63 372.27,181.15 376.57,182.66 380.86,184.17 385.16,185.69 389.46,187.19 393.76,188.70 398.06,190.20 402.35,191.70 406.65,193.19 410.95,194.68 415.25,196.16 419.55,197.63 423.84,199.10 428.14,200.56 432.44,202.00 436.74,203.44 441.04,204.86 445.33,206.26 449.63,207.66 453.93,209.03 458.23,210.38 462.53,211.72 466.82,213.03 471.12,214.31 475.42,215.56 479.72,216.78 484.02,217.97 488.31,219.11 492.61,220.20 496.91,221.24 501.21,222.22 505.51,223.13 509.80,223.95 514.10,224.67 518.40,225.26 518.40,225.70" fill="var(--accent-soft)" opacity="0.65"/>
+  <line x1="76" y1="225.7" x2="524" y2="225.7" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <line x1="76" y1="236" x2="524" y2="236" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="76" y1="236" x2="76" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="528,236 520,232 520,240" fill="var(--ink)"/>
+  <polygon points="76,26 72,34 80,34" fill="var(--ink)"/>
+  <text x="300.0" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Persistence per month, theta</text>
+  <text x="20" y="133.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 133.0)">Detection probability (power)</text>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" points="174.56,113.50 178.86,114.89 183.16,116.29 187.45,117.69 191.75,119.10 196.05,120.51 200.35,121.92 204.65,123.34 208.94,124.76 213.24,126.18 217.54,127.61 221.84,129.04 226.14,130.48 230.43,131.92 234.73,133.37 239.03,134.81 243.33,136.27 247.63,137.72 251.92,139.18 256.22,140.64 260.52,142.11 264.82,143.58 269.12,145.05 273.41,146.53 277.71,148.01 282.01,149.49 286.31,150.98 290.61,152.46 294.90,153.96 299.20,155.45 303.50,156.95 307.80,158.45 312.10,159.95 316.39,161.46 320.69,162.96 324.99,164.47 329.29,165.98 333.59,167.50 337.88,169.01 342.18,170.53 346.48,172.04 350.78,173.56 355.08,175.08 359.37,176.59 363.67,178.11 367.97,179.63 372.27,181.15 376.57,182.66 380.86,184.17 385.16,185.69 389.46,187.19 393.76,188.70 398.06,190.20 402.35,191.70 406.65,193.19 410.95,194.68 415.25,196.16 419.55,197.63 423.84,199.10 428.14,200.56 432.44,202.00 436.74,203.44 441.04,204.86 445.33,206.26 449.63,207.66 453.93,209.03 458.23,210.38 462.53,211.72 466.82,213.03 471.12,214.31 475.42,215.56 479.72,216.78 484.02,217.97 488.31,219.11 492.61,220.20 496.91,221.24 501.21,222.22 505.51,223.13 509.80,223.95 514.10,224.67 518.40,225.26"/>
+  <circle cx="188.0" cy="200.4" r="4" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="412.0" cy="222.6" r="4" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="468.0" cy="224.7" r="4" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="501.6" cy="225.5" r="4" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.5"/>
+  <circle cx="412.0" cy="195.0" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <text x="416.0" y="181.0" text-anchor="end" font-size="11" fill="var(--accent)" font-weight="600" font-family="system-ui, sans-serif">theta=0.99: bound 0.199</text>
+  <text x="416.0" y="256.6" text-anchor="end" font-size="10.5" fill="var(--ok-ink)" font-family="system-ui, sans-serif">exact NP: 0.065</text>
+  <text x="210.4" y="120.6" font-size="11" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">Pinsker bound</text>
+  <text x="518" y="219.7" text-anchor="end" font-size="10.5" fill="var(--muted)" font-family="system-ui, sans-serif">false-alarm rate alpha = 0.05</text>
+  <text x="194.0" y="192.4" font-size="10" fill="var(--ok-ink)" font-family="system-ui, sans-serif">0.173</text>
+</svg>
+  <figcaption><strong>Result 5 (n = 600 months, v/&sigma;<sub>&xi;</sub><sup>2</sup> = 16, &alpha; = 0.05):</strong> The solid curve is the theorem&rsquo;s Pinsker upper bound on power, valid for <em>every</em> test on the 600 returns where 2(1 &minus; <em>ϑ</em>)<em>v</em> &le; &sigma;<sub>&xi;</sub><sup>2</sup> (<em>ϑ</em> &ge; 0.96875). Green dots show the exact Neyman&ndash;Pearson best-test powers from Table 1 of Section 11 of <em>A billion investors</em>.</figcaption>
+</figure>
+
+<h2>Worked numerical example</h2>
+<p>Set monthly news volatility to &sigma;<sub>&xi;</sub> = 4% (&sigma;<sub>&xi;</sub><sup>2</sup> = 0.0016), stationary error mean square to <em>v</em> = 16&sigma;<sub>&xi;</sub><sup>2</sup> = 0.0256 (a typical error of 16%, or 4 times monthly news), record length to <em>n</em> = 600 months (50 years), and false-alarm rate to &alpha; = 0.05. The table below computes the return standard deviation &sigma;<sub><em>r</em></sub>, the KL bound, and the resulting Pinsker upper bound on detection power directly from the exact formulas.</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Persistence &vartheta;</th>
+        <th class="num">Half-life</th>
+        <th class="num">2(1&minus;&vartheta;)v / &sigma;<sub>&xi;</sub><sup>2</sup></th>
+        <th class="num">Return std &sigma;<sub>r</sub></th>
+        <th class="num">KL bound</th>
+        <th class="num">Power bound</th>
+        <th class="num">Exact NP power</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0.950</td><td class="num">14 mo</td><td class="num">1.60 (no)</td><td class="num">6.45%</td><td class="num">1.4565</td><td class="num">0.903</td><td class="num">not tabulated</td></tr>
+      <tr><td class="num">0.970</td><td class="num">23 mo</td><td class="num">0.96 (yes)</td><td class="num">5.60%</td><td class="num">0.5480</td><td class="num">0.573</td><td class="num">0.173</td></tr>
+      <tr><td class="num">0.980</td><td class="num">34 mo</td><td class="num">0.64 (yes)</td><td class="num">5.12%</td><td class="num">0.2307</td><td class="num">0.390</td><td class="num">not tabulated</td></tr>
+      <tr><td class="num">0.990</td><td class="num">69 mo</td><td class="num">0.32 (yes)</td><td class="num">4.60%</td><td class="num">0.0443</td><td class="num">0.199</td><td class="num">0.065</td></tr>
+      <tr><td class="num">0.995</td><td class="num">138 mo</td><td class="num">0.16 (yes)</td><td class="num">4.31%</td><td class="num">0.0072</td><td class="num">0.110</td><td class="num">0.055</td></tr>
+      <tr><td class="num">0.998</td><td class="num">346 mo</td><td class="num">0.06 (yes)</td><td class="num">4.13%</td><td class="num">0.0005</td><td class="num">0.066</td><td class="num">0.051</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>At &vartheta; = 0.95 the technical condition fails (ratio 1.60 &gt; 1), so the theorem&rsquo;s bound is not applied there. At &vartheta; = 0.99 the condition holds easily (ratio 0.32), the KL bound is 0.0443, no test can beat power 0.199, and the exact Neyman&ndash;Pearson test achieves only 0.065 against a 0.050 false-alarm rate. By &vartheta; = 0.998 (a half-life of 346 months), the best possible test is virtually indistinguishable from guessing at random.</p>
+
+<p>Now hold &vartheta; = 0.99 fixed and lengthen the record <em>n</em>. Even with five full centuries of monthly returns, the exact best test still detects this 16 per cent error only about 16 per cent of the time:</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Record length</th>
+        <th class="num">KL bound</th>
+        <th class="num">Pinsker power bound</th>
+        <th class="num">Exact NP (monograph)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">5 yr (60 mo)</td><td class="num">0.0044</td><td class="num">0.097</td><td class="num">not tabulated</td></tr>
+      <tr><td class="num">10 yr (120 mo)</td><td class="num">0.0089</td><td class="num">0.117</td><td class="num">not tabulated</td></tr>
+      <tr><td class="num">50 yr (600 mo)</td><td class="num">0.0443</td><td class="num">0.199</td><td class="num">0.065 (0.07)</td></tr>
+      <tr><td class="num">250 yr (3000 mo)</td><td class="num">0.2215</td><td class="num">0.383</td><td class="num">0.11</td></tr>
+      <tr><td class="num">500 yr (6000 mo)</td><td class="num">0.4430</td><td class="num">0.521</td><td class="num">0.16</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2>How the proof works</h2>
+<ol>
+  <li><strong>Autocovariances of price changes:</strong> Because the error <em>d</em><sub><em>t</em></sub> is a stationary Gaussian AR(1) process with variance <em>v</em> and persistence &vartheta;, its first difference <em>d</em><sub><em>t</em></sub> &minus; <em>d</em><sub><em>t</em>&minus;1</sub> has variance &gamma;<sub>0</sub> = 2(1 &minus; &vartheta;)<em>v</em> and lag-<em>h</em> covariance &gamma;<sub><em>h</em></sub> = &minus;<em>v</em>(1 &minus; &vartheta;)<sup>2</sup>&vartheta;<sup><em>h</em>&minus;1</sup> for <em>h</em> &ge; 1. Since the public-news steps are independent of <em>d</em>, the return correlation matrix is <em>I</em> + <em>E</em>, where <em>E</em> has zeros on the diagonal and &gamma;<sub><em>h</em></sub>/&sigma;<sub><em>r</em></sub><sup>2</sup> off the diagonal.</li>
+  <li><strong>Relative entropy via eigenvalues:</strong> Both laws are zero-mean Gaussian with the same diagonal variance &sigma;<sub><em>r</em></sub><sup>2</sup>, so the Kullback&ndash;Leibler divergence simplifies to <em>D</em> = &frac12;&Sigma;<sub><em>j</em></sub>(<em>e</em><sub><em>j</em></sub> &minus; ln(1 + <em>e</em><sub><em>j</em></sub>)), where <em>e</em><sub><em>j</em></sub> are the eigenvalues of <em>E</em>.</li>
+  <li><strong>Gershgorin bound and quadratic inequality:</strong> Gershgorin&rsquo;s theorem bounds every |<em>e</em><sub><em>j</em></sub>| by 2&Sigma;<sub><em>h</em>&ge;1</sub>|&gamma;<sub><em>h</em></sub>|/&sigma;<sub><em>r</em></sub><sup>2</sup> = 2(1 &minus; &vartheta;)<em>v</em>/&sigma;<sub><em>r</em></sub><sup>2</sup>. Under the condition 2(1 &minus; &vartheta;)<em>v</em> &le; &sigma;<sub>&xi;</sub><sup>2</sup>, we have |<em>e</em><sub><em>j</em></sub>| &le; &frac12;, where <em>x</em> &minus; ln(1 + <em>x</em>) &le; <em>x</em><sup>2</sup> holds. Summing the squared entries of <em>E</em> gives the geometric series bound <em>D</em> &le; <em>n</em>(<em>v</em>/&sigma;<sub><em>r</em></sub><sup>2</sup>)<sup>2</sup>(1 &minus; &vartheta;)<sup>3</sup>/(1 + &vartheta;).</li>
+  <li><strong>Pinsker&rsquo;s inequality:</strong> Total variation distance between the two return laws is at most &radic;(<em>D</em>/2). For any test, power minus false-alarm rate &alpha; cannot exceed total variation distance, so power &le; &alpha; + &radic;(<em>D</em>/2). Choosing &vartheta; sufficiently close to 1 makes this smaller than &alpha; + &eta; for any preset &eta; &gt; 0.</li>
+</ol>
+
+<p class="small-note">The monograph also notes that pooling <em>q</em> securities that share a single common error along their common risk vector &gamma; reduces the relative entropy to that of one equivalent security with higher news variance (Proposition 11.2 of <em>A billion investors</em>), so a panel does not break the bound for a shared error.</p>
+
 <p><em>Known, and ours.</em> That the usual tests have little chance against slow errors was shown by Lawrence Summers (1986). The nearest result that we know is about a general family of tests (Blough, 1992, read in abstract only). Ours is an explicit limit for every test, in one pair of models.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/seeing-wrong/seeing-a-wrong-price.pdf">Chapter 3</a>, Section 3.5.1; Theorem 11.2 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/going-wrong/background/a-billion-investors.pdf"><em>A billion investors</em></a>. Verified in the ledger (<code>cr:thm:tests</code>). Lean has checked the last step of the arithmetic. The chances in the example were computed.</p>
 <p><em>Measurements.</em> The result is itself about what measurements can show. James Poterba and Lawrence Summers (1988) estimated a large passing part in the prices of whole markets, and could not reject that there is none.</p>
 <p><em>What it does not say.</em> It does not cover a test that also sees dividends or pools many shares. It says nothing against setting a price beside something of known value, which is where gaps have been measured.</p>
-
+<p>To explore related numerical experiments and test the model formulas interactively, visit <a href="../test-it.html">Test it</a>.</p>
     </article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>

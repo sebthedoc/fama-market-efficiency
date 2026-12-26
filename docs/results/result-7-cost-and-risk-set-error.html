@@ -7,6 +7,20 @@
   <title>Result 7: The cost and the risk can set the error, and not the mistake | The Price of Being Right</title>
   <meta name="description" content="With free entry of risk-averse correctors settled at final value, cost and risk (not mistake size) pin down the remaining error.">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .deep-section-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; margin: 1.9rem 0 0.65rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+    .deep-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.25rem; }
+    .deep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--border); }
+    .deep-table th, .deep-table td { padding: 0.48rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .deep-table th:first-child, .deep-table td:first-child { text-align: left; }
+    .deep-table thead th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: 0.84rem; }
+    .deep-table tbody tr:last-child td { border-bottom: none; }
+    .deep-table tr.deep-highlight td { background: var(--accent-soft); font-weight: 600; }
+    .deep-steps { margin: 0.6rem 0 1.2rem; padding-left: 1.35rem; }
+    .deep-steps li { margin: 0 0 0.55rem; }
+    .deep-figure { margin: 1.15rem 0 1.45rem; }
+    .deep-note { font-size: 0.88rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +31,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +41,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,14 +65,58 @@
 
     <article class="result-body">
 <p>This holds if anybody may come who pays a cost and accepts a risk, decides before seeing how large the error is, and is paid the value at the end, and if the mistake is large enough to draw somebody. A larger mistake then draws more correctors and leaves the same error.</p>
+<h2 class="deep-section-title">Why this matters and intuition</h2>
+<p>In a market with a fixed pool of correctors, a bigger mistake leaves a bigger error. Result 7 shows what happens when that barrier to entry disappears: anyone who already knows the best public estimate may step in, pay a fixed participation cost, and take a position until final value is revealed.</p>
+<p>Once entry is free, the size of the mistaken demand loses control of the remaining error. If mistaken investors double their bias, the initial mispricing becomes more profitable, more risk-averse correctors enter, and the equilibrium price is pushed back until the expected reward to one more corrector just equals the participation cost. Only the cost of coming, the correctors' risk aversion, and the irreducible payoff risk set the final mean square error.</p>
+<p>This creates a sharp distinction from Result 4. There, capital is fixed and net exposure matters. Here, entry is free and the mistaken side matters only as a threshold: it must be large enough to make at least one corrector willing to pay the cost. Above that threshold, adding more mistaken money changes how many correctors show up, not the size of the error that remains.</p>
 <p><em>In a market.</em> The bill for one bet is as bad as losing 1 per cent of one's wealth for certain. The value swings by 30 per cent until it shows, and correctors have a relative risk aversion of 2. Then a typical error of 6 per cent remains. If the value swings by 20 per cent, 4 per cent remains. Nobody had to say how many people are mistaken, or by how much.</p>
 <p><em>Exactly.</em> Correctors know the best public estimate. They weigh the mean of a gain against <math alttext="g/2"><mrow><mi>g</mi><mo>/</mo><mn>2</mn></mrow></math> times its variance, the bill is worth a sure loss of <math alttext="\chi"><mi>χ</mi></math>, and the payment has the variance <math alttext="\omega^2"><msup><mi>ω</mi><mn>2</mn></msup></math>, all three positive. In the example <math alttext="g"><mi>g</mi></math> is the relative risk aversion divided by wealth and <math alttext="\chi"><mi>χ</mi></math> is 1 per cent of wealth, so wealth drops out. The payment comes with a surprise that is independent of all mistakes. Demand is linear, the net supply is zero, and the number of correctors is treated as continuous. If <math alttext="V_1"><msub><mi>V</mi><mn>1</mn></msub></math> is the mean square of the error without correctors, positive and finite, then in the only equilibrium a mean square of</p>
 <div class="formula"><math display="block" alttext="\min\left(V_1,\thinspace 2\chi g\omega^2\right)"><mrow><mi mathvariant="normal">min</mi><mrow><mo stretchy="true">(</mo><mrow><msub><mi>V</mi><mn>1</mn></msub><mo>,</mo><mspace width="0.17em"></mspace><mn>2</mn><mi>χ</mi><mi>g</mi><msup><mi>ω</mi><mn>2</mn></msup></mrow><mo stretchy="true">)</mo></mrow></mrow></math></div>
 <p>remains.</p>
+
+<h2 class="deep-section-title">Worked numerical example</h2>
+<p>Set the entry cost times risk aversion so that the wealth-free product equals 0.02 (relative risk aversion 2, entry cost 1 per cent of wealth). Then the free-entry cap on variance is 0.04 times the payoff variance. The table compares the equilibrium root-mean-square (RMS) error for a small uncorrected mistake (8 per cent) and a large one (20 per cent).</p>
+<div class="deep-table-wrap">
+<table class="deep-table">
+<thead><tr><th>Payoff std. dev.</th><th>Variance cap</th><th>RMS cap</th><th>If uncorrected = 8%</th><th>If uncorrected = 20%</th></tr></thead>
+<tbody>
+<tr><td>10%</td><td>0.0004</td><td>2.00%</td><td>2.00%</td><td>2.00%</td></tr>
+<tr class="deep-highlight"><td>20%</td><td>0.0016</td><td>4.00%</td><td>4.00%</td><td>4.00%</td></tr>
+<tr class="deep-highlight"><td>30%</td><td>0.0036</td><td>6.00%</td><td>6.00%</td><td>6.00%</td></tr>
+<tr><td>40%</td><td>0.0064</td><td>8.00%</td><td>8.00%</td><td>8.00%</td></tr>
+<tr><td>50%</td><td>0.0100</td><td>10.00%</td><td>8.00%</td><td>10.00%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="deep-note">In the last row, the 8 per cent uncorrected error is too small to cover the entry cost at 50 per cent payoff volatility, so no corrector enters and the error stays at 8 per cent.</p>
+<figure class="result-figure deep-figure">
+<svg xmlns="http://www.w3.org/2000/svg" class="result-svg" viewBox="0 0 640 320" role="img" aria-label="Equilibrium RMS error versus uncorrected RMS error under free entry">
+  <rect x="0" y="0" width="640" height="320" fill="var(--surface)" rx="6"/>
+  <line x1="64" y1="268.0" x2="606" y2="268.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="272.0" text-anchor="end" font-size="11" fill="var(--muted)">0%</text><line x1="64" y1="228.3" x2="606" y2="228.3" stroke="var(--border)" stroke-width="1"/><text x="54" y="232.3" text-anchor="end" font-size="11" fill="var(--muted)">2%</text><line x1="64" y1="188.7" x2="606" y2="188.7" stroke="var(--border)" stroke-width="1"/><text x="54" y="192.7" text-anchor="end" font-size="11" fill="var(--muted)">4%</text><line x1="64" y1="149.0" x2="606" y2="149.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="153.0" text-anchor="end" font-size="11" fill="var(--muted)">6%</text><line x1="64" y1="109.3" x2="606" y2="109.3" stroke="var(--border)" stroke-width="1"/><text x="54" y="113.3" text-anchor="end" font-size="11" fill="var(--muted)">8%</text><line x1="64" y1="69.7" x2="606" y2="69.7" stroke="var(--border)" stroke-width="1"/><text x="54" y="73.7" text-anchor="end" font-size="11" fill="var(--muted)">10%</text><line x1="64" y1="30.0" x2="606" y2="30.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="34.0" text-anchor="end" font-size="11" fill="var(--muted)">12%</text><line x1="64.0" y1="30" x2="64.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="64.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0%</text><line x1="199.5" y1="30" x2="199.5" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="199.5" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">4%</text><line x1="335.0" y1="30" x2="335.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="335.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">8%</text><line x1="470.5" y1="30" x2="470.5" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="470.5" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">12%</text><line x1="606.0" y1="30" x2="606.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="606.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">16%</text>
+  <line x1="64" y1="268" x2="606" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="64" y1="30" x2="64" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <polyline fill="none" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4,4" points="64.00,268.00 72.47,263.04 80.94,258.08 89.41,253.12 97.88,248.17 106.34,243.21 114.81,238.25 123.28,233.29 131.75,228.33 140.22,223.38 148.69,218.42 157.16,213.46 165.62,208.50 174.09,203.54 182.56,198.58 191.03,193.62 199.50,188.67 207.97,183.71 216.44,178.75 224.91,173.79 233.38,168.83 241.84,163.88 250.31,158.92 258.78,153.96 267.25,149.00 275.72,144.04 284.19,139.08 292.66,134.12 301.12,129.17 309.59,124.21 318.06,119.25 326.53,114.29 335.00,109.33 343.47,104.38 351.94,99.42 360.41,94.46 368.88,89.50 377.34,84.54 385.81,79.58 394.28,74.62 402.75,69.67 411.22,64.71 419.69,59.75 428.16,54.79 436.62,49.83 445.09,44.88 453.56,39.92 462.03,34.96 470.50,30.00"/>
+  <text x="396.0" y="57.8" text-anchor="middle" font-size="10.5" fill="var(--muted)">No correctors (45 deg)</text>
+  <polyline fill="none" stroke="var(--warn-border)" stroke-width="2.4" points="64.00,268.00 72.47,263.04 80.94,258.08 89.41,253.12 97.88,248.17 106.34,243.21 114.81,238.25 123.28,233.29 131.75,228.33 140.22,223.38 148.69,218.42 157.16,213.46 165.62,208.50 174.09,203.54 182.56,198.58 191.03,193.62 199.50,188.67 207.97,183.71 216.44,178.75 224.91,173.79 233.38,168.83 241.84,163.88 250.31,158.92 258.78,153.96 267.25,149.00 275.72,144.04 284.19,139.08 292.66,134.12 301.12,129.17 309.59,124.21 318.06,119.25 326.53,114.29 335.00,109.33 343.47,109.33 351.94,109.33 360.41,109.33 368.88,109.33 377.34,109.33 385.81,109.33 394.28,109.33 402.75,109.33 411.22,109.33 419.69,109.33 428.16,109.33 436.62,109.33 445.09,109.33 453.56,109.33 462.03,109.33 470.50,109.33 478.97,109.33 487.44,109.33 495.91,109.33 504.38,109.33 512.84,109.33 521.31,109.33 529.78,109.33 538.25,109.33 546.72,109.33 555.19,109.33 563.66,109.33 572.12,109.33 580.59,109.33 589.06,109.33 597.53,109.33 606.00,109.33"/><circle cx="335.0" cy="109.3" r="3.5" fill="var(--warn-border)" stroke="var(--surface)" stroke-width="1.2"/><text x="595.8" y="103.3" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--warn-border)">omega = 40% (cap 8.0%)</text><polyline fill="none" stroke="var(--accent)" stroke-width="2.4" points="64.00,268.00 72.47,263.04 80.94,258.08 89.41,253.12 97.88,248.17 106.34,243.21 114.81,238.25 123.28,233.29 131.75,228.33 140.22,223.38 148.69,218.42 157.16,213.46 165.62,208.50 174.09,203.54 182.56,198.58 191.03,193.62 199.50,188.67 207.97,183.71 216.44,178.75 224.91,173.79 233.38,168.83 241.84,163.88 250.31,158.92 258.78,153.96 267.25,149.00 275.72,149.00 284.19,149.00 292.66,149.00 301.12,149.00 309.59,149.00 318.06,149.00 326.53,149.00 335.00,149.00 343.47,149.00 351.94,149.00 360.41,149.00 368.88,149.00 377.34,149.00 385.81,149.00 394.28,149.00 402.75,149.00 411.22,149.00 419.69,149.00 428.16,149.00 436.62,149.00 445.09,149.00 453.56,149.00 462.03,149.00 470.50,149.00 478.97,149.00 487.44,149.00 495.91,149.00 504.38,149.00 512.84,149.00 521.31,149.00 529.78,149.00 538.25,149.00 546.72,149.00 555.19,149.00 563.66,149.00 572.12,149.00 580.59,149.00 589.06,149.00 597.53,149.00 606.00,149.00"/><circle cx="267.2" cy="149.0" r="3.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.2"/><text x="595.8" y="143.0" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--accent)">omega = 30% (cap 6.0%)</text><polyline fill="none" stroke="var(--ok-ink)" stroke-width="2.4" points="64.00,268.00 72.47,263.04 80.94,258.08 89.41,253.12 97.88,248.17 106.34,243.21 114.81,238.25 123.28,233.29 131.75,228.33 140.22,223.38 148.69,218.42 157.16,213.46 165.62,208.50 174.09,203.54 182.56,198.58 191.03,193.62 199.50,188.67 207.97,188.67 216.44,188.67 224.91,188.67 233.38,188.67 241.84,188.67 250.31,188.67 258.78,188.67 267.25,188.67 275.72,188.67 284.19,188.67 292.66,188.67 301.12,188.67 309.59,188.67 318.06,188.67 326.53,188.67 335.00,188.67 343.47,188.67 351.94,188.67 360.41,188.67 368.88,188.67 377.34,188.67 385.81,188.67 394.28,188.67 402.75,188.67 411.22,188.67 419.69,188.67 428.16,188.67 436.62,188.67 445.09,188.67 453.56,188.67 462.03,188.67 470.50,188.67 478.97,188.67 487.44,188.67 495.91,188.67 504.38,188.67 512.84,188.67 521.31,188.67 529.78,188.67 538.25,188.67 546.72,188.67 555.19,188.67 563.66,188.67 572.12,188.67 580.59,188.67 589.06,188.67 597.53,188.67 606.00,188.67"/><circle cx="199.5" cy="188.7" r="3.5" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.2"/><text x="595.8" y="182.7" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--ok-ink)">omega = 20% (cap 4.0%)</text>
+  <text x="335.0" y="308" text-anchor="middle" font-size="12" fill="var(--ink)">Uncorrected RMS error, sqrt(V1) (%)</text>
+  <text x="16" y="149.0" text-anchor="middle" font-size="12" fill="var(--ink)" transform="rotate(-90 16 149.0)">Equilibrium RMS error (%)</text>
+</svg>
+<figcaption>Equilibrium RMS error as a function of the uncorrected RMS error under free entry with entry cost times risk aversion equal to 0.02, shown for payoff volatility 20%, 30%, and 40%. Once the mistake crosses each threshold, additional mistaken demand draws more correctors and leaves the price error flat.</figcaption>
+</figure>
+<h2 class="deep-section-title">How the proof works</h2>
+<ol class="deep-steps">
+<li>Write the market-clearing equation with linear mistaken demand and linear demand from risk-averse correctors who value the asset at the public estimate. Because total slope is strictly negative, there is a unique clearing price for each realization of the mistakes.</li>
+<li>Show that correctors collectively absorb their share of total risk-bearing willingness, dividing the raw mistaken demand by the sum of mistaken and corrector risk-bearing capacities.</li>
+<li>Compute the certainty-equivalent value of entering for one marginal corrector before the error is realized: it equals the equilibrium mean square price error divided by twice the risk aversion times the payoff variance.</li>
+<li>Observe that this expected gain strictly and continuously decreases toward zero as total corrector capacity grows. If the gain with no correctors is at or below the entry cost, nobody enters. Otherwise, there is a unique positive capacity where expected gain equals the entry cost, pinning down the mean square error at twice the cost times risk aversion times payoff variance.</li>
+</ol>
 <p><em>Known, and ours.</em> For one common mistake and normally distributed values the condition that decides who comes was known, for market makers (Grossman and Miller, 1988). Ours is what it leaves of the error for a crowd of any size and any split of the money.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-large/the-size-of-the-error.pdf">Chapter 7</a>, Section 7.3.3; Theorem 7.2 (d) of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/going-wrong/background/a-billion-investors.pdf"><em>A billion investors</em></a>. Verified in the ledger (<code>cr:thm:risk</code>).</p>
 <p><em>Measurements.</em> One study points to the market of result 4 instead, in which the amount of money counts: gaps between American government bonds and a package with the same payments tended to narrow in months in which the money of hedge funds grew (Fleckenstein and others, 2014).</p>
 <p><em>What it does not say.</em> If correctors are not paid the value but must sell to the next buyer, they can leave far more, or not come at all. The error includes what correctors ask for bearing the risk of the bet, and some would call such a price fair.</p>
+<div class="callout">
+  <strong>Try it yourself:</strong> Explore how parameters such as corrector capacity, risk aversion, payout rate, drain rate, and delivery delay change equilibrium errors and cycles in <a href="../test-it.html">Test it</a>.
+</div>
 
     </article>
 

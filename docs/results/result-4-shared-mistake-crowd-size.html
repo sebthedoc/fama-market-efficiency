@@ -7,6 +7,20 @@
   <title>Result 4: Adding investors does not remove a shared mistake | The Price of Being Right</title>
   <meta name="description" content="With a shared mistake and bounded correctors, what sets the gap is the net money behind the mistake, not the number of investors.">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .deep-section-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; margin: 1.9rem 0 0.65rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+    .deep-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.25rem; }
+    .deep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--border); }
+    .deep-table th, .deep-table td { padding: 0.48rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .deep-table th:first-child, .deep-table td:first-child { text-align: left; }
+    .deep-table thead th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: 0.84rem; }
+    .deep-table tbody tr:last-child td { border-bottom: none; }
+    .deep-table tr.deep-highlight td { background: var(--accent-soft); font-weight: 600; }
+    .deep-steps { margin: 0.6rem 0 1.2rem; padding-left: 1.35rem; }
+    .deep-steps li { margin: 0 0 0.55rem; }
+    .deep-figure { margin: 1.15rem 0 1.45rem; }
+    .deep-note { font-size: 0.88rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +31,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +41,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,14 +65,66 @@
 
     <article class="result-body">
 <p>This holds if each person's demand is in proportion to their mistake, with a fixed amount of money behind it, and correctors can take only a given amount. What counts is the money on each side, and not the number of heads.</p>
+<h2 class="deep-section-title">Why this matters and intuition</h2>
+<p>A common intuition says that as more investors join a market, individual mistakes should average out and push the price toward the right value. That intuition holds only for private mistakes that point in different directions. When many people lean on the same story, accounting rule, or computer model, their shared mistake does not average out at all.</p>
+<p>The result separates two very different quantities. The first is the <strong>net money behind the shared mistake</strong>, which stays the same if you split a fixed pool of capital across more accounts. The second is the <strong>concentration of capital</strong>, measured by the Herfindahl index. Splitting the same money into smaller pieces shrinks the private noise term, leaving the price error pressed down onto a hard floor set by the shared mistake and the correctors' limit.</p>
+<p>Because correctors absorb up to a fixed capacity and any leftover demand moves the price linearly, the gap as a function of total mistaken demand is flat up to the corrector limit and then climbs in a straight line. That shape is convex. By Jensen's inequality, zero-mean private mistakes can only raise the average height of a convex function, never lower it. Private disagreement never pulls a crowd below its shared-mistake floor.</p>
 <p><em>In a market.</em> A story makes investors with 60 million value a share 20 per cent too high, or at other times 20 per cent too low. Others with 20 million always bet against it, and 20 million more are indifferent to it. The net 40 million make mistaken demand for shares worth 8 million. Correctors take 3. If each million that is left moves the price by 1 per cent, the gap is on average at least 5 per cent. Everybody also has a mistake of their own, typically of 30 per cent. With a hundred equal investors the average gap is between 5 and 8 per cent, and with a million between 5 and 5.03.</p>
 <p><em>Exactly.</em> Let <math alttext="f"><mi>f</mi></math> be the shared mistake, <math alttext="B"><mi>B</mi></math> the net money behind it (each person's money times how far they lean on it, added up), <math alttext="K"><mi>K</mi></math> the most that the correctors take, and <math alttext="\lambda"><mi>λ</mi></math> the move of the price for each unit that is left over. Let <math alttext="E|f|"><mrow><mi>E</mi><mo stretchy="false">|</mo><mi>f</mi><mo stretchy="false">|</mo></mrow></math> be finite. Private mistakes are zero on average whatever <math alttext="f"><mi>f</mi></math> is, are uncorrelated with each other, and have a limited variance. Then for any number of investors the average size <math alttext="G"><mi>G</mi></math> of the gap satisfies</p>
 <div class="formula"><math display="block" alttext="G\ge\lambda\thinspace E\max(|Bf|-K,\thinspace 0)"><mrow><mi>G</mi><mo>≥</mo><mi>λ</mi><mspace width="0.17em"></mspace><mi>E</mi><mspace width="0.17em"></mspace><mi mathvariant="normal">max</mi><mo stretchy="false">(</mo><mo stretchy="false">|</mo><mi>B</mi><mi>f</mi><mo stretchy="false">|</mo><mo>−</mo><mi>K</mi><mo>,</mo><mspace width="0.17em"></mspace><mn>0</mn><mo stretchy="false">)</mo></mrow></math></div>
 <p><math alttext="G"><mi>G</mi></math> is never below this limit. It tends to it as the money is spread so widely that even the largest investor's share of it goes to zero, with <math alttext="B"><mi>B</mi></math> and the total fixed. If one investor keeps half of the money, more small ones need not bring it there.</p>
+
+<h2 class="deep-section-title">Worked numerical example</h2>
+<p>Take total capital of 100 million, a shared mistake of plus or minus 20 per cent, net exposure 40 million (so mistaken demand is plus or minus 8 million), correctors who absorb 3 million, price impact 1 per cent per leftover million, and private mistakes with standard deviation 30 per cent. The table below is computed directly from the exact lower and upper bounds in Theorem 5.2.</p>
+<div class="deep-table-wrap">
+<table class="deep-table">
+<thead><tr><th>Equal investors, N</th><th>Herfindahl, 1/N</th><th>Floor (shared)</th><th>Private margin</th><th>Upper bound</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>1.000000</td><td>5.00%</td><td>30.00%</td><td>35.00%</td></tr>
+<tr><td>10</td><td>0.100000</td><td>5.00%</td><td>9.49%</td><td>14.49%</td></tr>
+<tr class="deep-highlight"><td>100</td><td>0.010000</td><td>5.00%</td><td>3.00%</td><td>8.00%</td></tr>
+<tr><td>10,000</td><td>0.000100</td><td>5.00%</td><td>0.30%</td><td>5.30%</td></tr>
+<tr class="deep-highlight"><td>1,000,000</td><td>0.000001</td><td>5.00%</td><td>0.03%</td><td>5.03%</td></tr>
+</tbody>
+</table>
+</div>
+<p class="deep-note">If correctors' capacity increases while the net exposure stays at 40 million, the floor drops linearly: 8.00% at K = 0, 5.00% at K = 3, 2.00% at K = 6, and 0.00% once K reaches 8 million or more.</p>
+<figure class="result-figure deep-figure">
+<svg xmlns="http://www.w3.org/2000/svg" class="result-svg" viewBox="0 0 640 320" role="img" aria-label="Expected gap floor and upper bounds versus net exposure B">
+  <rect x="0" y="0" width="640" height="320" fill="var(--surface)" rx="6"/>
+  <line x1="64" y1="268.0" x2="612" y2="268.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="272.0" text-anchor="end" font-size="11" fill="var(--muted)">0%</text><line x1="64" y1="234.0" x2="612" y2="234.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="238.0" text-anchor="end" font-size="11" fill="var(--muted)">2%</text><line x1="64" y1="200.0" x2="612" y2="200.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="204.0" text-anchor="end" font-size="11" fill="var(--muted)">4%</text><line x1="64" y1="166.0" x2="612" y2="166.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="170.0" text-anchor="end" font-size="11" fill="var(--muted)">6%</text><line x1="64" y1="132.0" x2="612" y2="132.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="136.0" text-anchor="end" font-size="11" fill="var(--muted)">8%</text><line x1="64" y1="98.0" x2="612" y2="98.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="102.0" text-anchor="end" font-size="11" fill="var(--muted)">10%</text><line x1="64" y1="64.0" x2="612" y2="64.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="68.0" text-anchor="end" font-size="11" fill="var(--muted)">12%</text><line x1="64" y1="30.0" x2="612" y2="30.0" stroke="var(--border)" stroke-width="1"/><text x="54" y="34.0" text-anchor="end" font-size="11" fill="var(--muted)">14%</text><line x1="64.0" y1="30" x2="64.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="64.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0</text><line x1="201.0" y1="30" x2="201.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="201.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">15</text><line x1="338.0" y1="30" x2="338.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="338.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">30</text><line x1="429.3" y1="30" x2="429.3" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="429.3" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">40</text><line x1="520.7" y1="30" x2="520.7" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="520.7" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">50</text><line x1="612.0" y1="30" x2="612.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="612.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">60</text>
+  <line x1="64" y1="268" x2="612" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="64" y1="30" x2="64" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <polyline fill="none" stroke="var(--warn-border)" stroke-width="2" stroke-dasharray="6,4" points="64.00,217.00 73.13,217.00 82.27,217.00 91.40,217.00 100.53,217.00 109.67,217.00 118.80,217.00 127.93,217.00 137.07,217.00 146.20,217.00 155.33,217.00 164.47,217.00 173.60,217.00 182.73,217.00 191.87,217.00 201.00,217.00 210.13,213.60 219.27,210.20 228.40,206.80 237.53,203.40 246.67,200.00 255.80,196.60 264.93,193.20 274.07,189.80 283.20,186.40 292.33,183.00 301.47,179.60 310.60,176.20 319.73,172.80 328.87,169.40 338.00,166.00 347.13,162.60 356.27,159.20 365.40,155.80 374.53,152.40 383.67,149.00 392.80,145.60 401.93,142.20 411.07,138.80 420.20,135.40 429.33,132.00 438.47,128.60 447.60,125.20 456.73,121.80 465.87,118.40 475.00,115.00 484.13,111.60 493.27,108.20 502.40,104.80 511.53,101.40 520.67,98.00 529.80,94.60 538.93,91.20 548.07,87.80 557.20,84.40 566.33,81.00 575.47,77.60 584.60,74.20 593.73,70.80 602.87,67.40 612.00,64.00"/>
+  <polyline fill="none" stroke="var(--ok-ink)" stroke-width="1.8" stroke-dasharray="3,3" points="64.00,262.90 73.13,262.90 82.27,262.90 91.40,262.90 100.53,262.90 109.67,262.90 118.80,262.90 127.93,262.90 137.07,262.90 146.20,262.90 155.33,262.90 164.47,262.90 173.60,262.90 182.73,262.90 191.87,262.90 201.00,262.90 210.13,259.50 219.27,256.10 228.40,252.70 237.53,249.30 246.67,245.90 255.80,242.50 264.93,239.10 274.07,235.70 283.20,232.30 292.33,228.90 301.47,225.50 310.60,222.10 319.73,218.70 328.87,215.30 338.00,211.90 347.13,208.50 356.27,205.10 365.40,201.70 374.53,198.30 383.67,194.90 392.80,191.50 401.93,188.10 411.07,184.70 420.20,181.30 429.33,177.90 438.47,174.50 447.60,171.10 456.73,167.70 465.87,164.30 475.00,160.90 484.13,157.50 493.27,154.10 502.40,150.70 511.53,147.30 520.67,143.90 529.80,140.50 538.93,137.10 548.07,133.70 557.20,130.30 566.33,126.90 575.47,123.50 584.60,120.10 593.73,116.70 602.87,113.30 612.00,109.90"/>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" points="64.00,268.00 73.13,268.00 82.27,268.00 91.40,268.00 100.53,268.00 109.67,268.00 118.80,268.00 127.93,268.00 137.07,268.00 146.20,268.00 155.33,268.00 164.47,268.00 173.60,268.00 182.73,268.00 191.87,268.00 201.00,268.00 210.13,264.60 219.27,261.20 228.40,257.80 237.53,254.40 246.67,251.00 255.80,247.60 264.93,244.20 274.07,240.80 283.20,237.40 292.33,234.00 301.47,230.60 310.60,227.20 319.73,223.80 328.87,220.40 338.00,217.00 347.13,213.60 356.27,210.20 365.40,206.80 374.53,203.40 383.67,200.00 392.80,196.60 401.93,193.20 411.07,189.80 420.20,186.40 429.33,183.00 438.47,179.60 447.60,176.20 456.73,172.80 465.87,169.40 475.00,166.00 484.13,162.60 493.27,159.20 502.40,155.80 511.53,152.40 520.67,149.00 529.80,145.60 538.93,142.20 548.07,138.80 557.20,135.40 566.33,132.00 575.47,128.60 584.60,125.20 593.73,121.80 602.87,118.40 612.00,115.00"/>
+  <circle cx="429.3" cy="183.0" r="4.5" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.5"/>
+  <text x="421.3" y="173.0" text-anchor="end" font-size="11" font-weight="600" fill="var(--accent)">Example: B = 40M, floor = 5.0%</text>
+  <circle cx="201.0" cy="268.0" r="3.5" fill="var(--ink)"/>
+  <text x="201.0" y="258.0" text-anchor="middle" font-size="10.5" fill="var(--muted)">|Bf| = K (15M)</text>
+  <text x="538.9" y="84.4" font-size="10.5" fill="var(--warn-border)" font-weight="600">Upper (N = 100)</text>
+  <text x="520.7" y="133.7" font-size="10.5" fill="var(--ok-ink)" font-weight="600">Upper (N = 10,000)</text>
+  <text x="502.4" y="179.6" font-size="10.5" fill="var(--accent)" font-weight="600">Floor F(B)</text>
+  <text x="338.0" y="308" text-anchor="middle" font-size="12" fill="var(--ink)">Net money behind the shared mistake, |B| (million)</text>
+  <text x="16" y="149.0" text-anchor="middle" font-size="12" fill="var(--ink)" transform="rotate(-90 16 149.0)">Expected gap G (%)</text>
+</svg>
+<figcaption>Exact floor (solid) and upper bounds for N = 100 and N = 10,000 equal investors as a function of net exposure |B| (with total capital A = 100 million, shared mistake |f| = 0.20, corrector limit K = 3 million, impact 1% per million, private standard deviation 30%). The kink at |B| = 15 million is where |Bf| = K.</figcaption>
+</figure>
+<h2 class="deep-section-title">How the proof works</h2>
+<ol class="deep-steps">
+<li>Write the price gap as a function of net mistaken demand: it is zero while total demand stays inside the correctors' capacity and rises with constant slope outside that range. This function is convex and changes by at most one impact unit per unit of demand.</li>
+<li>Split total mistaken demand into the shared part (net exposure times the shared mistake) plus the weighted sum of private mistakes. By assumption, the private sum has conditional mean zero given the shared mistake.</li>
+<li>Apply the conditional Jensen inequality: averaging a convex function over zero-mean private noise can never push it below its value at the shared part alone. This yields the exact lower bound for every crowd size and every split of the money.</li>
+<li>For the upper bound, use the slope limit to bound the difference between the full gap and the shared floor by the impact factor times the expected size of the private sum. Apply Cauchy-Schwarz and uncorrelatedness of private mistakes to express that margin through the square root of the Herfindahl index.</li>
+<li>Note that if the largest investor keeps a fixed share of total capital, the Herfindahl index stays bounded away from zero even as millions of small investors join, so the private margin need not shrink to zero.</li>
+</ol>
 <p><em>Known, and ours.</em> Jack Treynor wrote in 1987 that market efficiency is a premise and not a conclusion, since investors may share their errors. That the share of the mistaken counts, and not their number, is in the model of De Long and others (1990). The mathematics is Jensen's inequality. Ours is the limit with correctors in it, and what follows from it for a crowd of any size.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-large/the-size-of-the-error.pdf">Chapter 7</a>, Section 7.3.1; Theorem 5.2 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/going-wrong/background/a-billion-investors.pdf"><em>A billion investors</em></a>. Verified in the ledger (<code>cr:thm:comp</code>). The same theorem, as Theorem A.6 of the appendices, is <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/lean-from-the-works/README.md">checked in Lean</a>.</p>
 <p><em>Measurements.</em> The money behind a shared mistake has not been published for any market, as far as we found. One figure speaks against a large effect: at one American broker, from 1991 to 1996, the times at which two clients bought were hardly alike (a correlation between 0.0002 and 0.002, our conversion of figures of Kumar and Lee, 2006). Mistakes that come and go with such trades, and are no more alike than they are, would not by themselves make the price of a whole market absurd (<a href="../chapters/going-wrong.html">Chapter 5</a>). In the choice of which share to trade, clients of brokers were more alike, from about 0.01 to 0.16 (our conversion of published figures). About a mistake that people have long held, such figures say nothing.</p>
 <p><em>What it does not say.</em> Nothing about why people share a mistake. If they learn from the price and know how far they lean on it, a crowd can under strong conditions lose it (Chapter 4).</p>
+<div class="callout">
+  <strong>Try it yourself:</strong> Explore how parameters such as corrector capacity, risk aversion, payout rate, drain rate, and delivery delay change equilibrium errors and cycles in <a href="../test-it.html">Test it</a>.
+</div>
 
     </article>
 

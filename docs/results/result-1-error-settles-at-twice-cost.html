@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -87,16 +90,108 @@
 </svg><figcaption>Mean-square error <em>V</em> = 2<em>k</em> rises linearly with correction cost <em>k</em> until it meets the uncorrected error <em>V</em><sub>0</sub> at <em>k</em> = <em>V</em><sub>0</sub>/2.</figcaption></figure>
 
     <article class="result-body">
+<h2>Why this matters and intuition</h2>
+<p>A common intuition about markets says that more news, wilder swings, or heavier noise trading should leave a price further from its true value. Under advance-hired trading capacity, this theorem says the opposite: none of those details enter the equilibrium error. They determine how much capacity is hired, not how wrong the price stays.</p>
+<p>The mechanism is a single break-even balance. Each trader who hires capacity of size <em>T</em> pays <em>k</em> per unit of time for good, before seeing whether today's mispricing is large or small. With quadratic trading cost <em>x</em><sup>2</sup>/(2<em>T</em>), the largest profit a unit of capacity can earn from an error of size <em>e</em> = &mu; &minus; <em>p</em> is <em>e</em><sup>2</sup>/2. Over time, one unit of capacity therefore earns <em>V</em>/2 and costs <em>k</em>. As long as <em>V</em>/2 exceeds <em>k</em>, more small correctors hire capacity and push the price closer to value. Entry stops at the exact point where <em>V</em>/2 = <em>k</em>, which rearranges to <em>V</em> = 2<em>k</em>.</p>
+<p>The deeper half of the result is that no cleverer arrangement beats this number. Even if traders coordinate on any trading rules and the price setter uses any rule to respond to orders, deterministic advance-hired capacity that covers its costs cannot push the mean-square error below 2<em>k</em>.</p>
+
+<h2>Statement</h2>
 <p>This holds if very many small traders know the value, do not mind risk, and may each hire capacity in one amount, once and for good, at the same cost for each unit, and if the error would be larger without them. "Error" is its mean square here.</p>
 <p><em>In a market.</em> Let the cost be such that an error of 9 per cent, if it lasted, would just pay it. Then the price stays wrong by typically 9 per cent. It does so if it would be wrong by 30 per cent without correctors, and also if it would be wrong by 60. If the cost becomes four times as high, the typical error doubles to 18 per cent.</p>
 <p><em>Exactly.</em> Let <math alttext="k"><mi>k</mi></math> be the cost of a unit of capacity for a unit of time. If <math alttext="2k \lt V_0"><mrow><mn>2</mn><mi>k</mi><mo>&lt;</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></math>, there is exactly one equilibrium, and in it</p>
 <div class="formula"><math display="block" alttext="V=2k"><mrow><mi>V</mi><mo>=</mo><mn>2</mn><mi>k</mi></mrow></math></div>
 <p>If <math alttext="2k \ge V_0"><mrow><mn>2</mn><mi>k</mi><mo>≥</mo><msub><mi>V</mi><mn>0</mn></msub></mrow></math>, nobody hires capacity. The news may follow any law with <math alttext="0 \lt V_0 \lt \infty"><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>V</mi><mn>0</mn></msub><mo>&lt;</mo><mi mathvariant="normal">∞</mi></mrow></math> that does not depend on the noise, and the strength of the noise does not enter. No other traders do better: if at least one hires capacity, then for any number of them, with any strategies and any rule by which the price answers the orders, <math alttext="V \ge 2k"><mrow><mi>V</mi><mo>≥</mo><mn>2</mn><mi>k</mi></mrow></math> as long as each covers their costs, hires one amount for good, and leaves neither the hiring nor the amount to chance. The others do not see how much anybody has hired.</p>
+
+
+<h2>Worked numerical example</h2>
+<p>Consider two markets that differ only in how wrong the public price would be without any correctors: in the first, the uncorrected typical error is 30 per cent (<em>V</em><sub>0</sub> = 0.09); in the second, it is twice as large, 60 per cent (<em>V</em><sub>0</sub> = 0.36). The table below evaluates <em>V</em> = min(2<em>k</em>, <em>V</em><sub>0</sub>) directly from the theorem as the capacity cost <em>k</em> rises.</p>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th class="num">Capacity cost <em>k</em></th>
+      <th class="num">2<em>k</em> (variance)</th>
+      <th class="num">sqrt(2<em>k</em>) (%)</th>
+      <th><em>V</em><sub>0</sub> = 0.09 (30%)</th>
+      <th><em>V</em><sub>0</sub> = 0.36 (60%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="num">0.00125</td><td class="num">0.00250</td><td class="num">5.00%</td><td>Entry: 5.00%</td><td>Entry: 5.00%</td></tr>
+    <tr><td class="num">0.00405</td><td class="num">0.00810</td><td class="num">9.00%</td><td>Entry: 9.00%</td><td>Entry: 9.00%</td></tr>
+    <tr><td class="num">0.01620</td><td class="num">0.03240</td><td class="num">18.00%</td><td>Entry: 18.00%</td><td>Entry: 18.00%</td></tr>
+    <tr><td class="num">0.04500</td><td class="num">0.09000</td><td class="num">30.00%</td><td>No entry: 30.00%</td><td>Entry: 30.00%</td></tr>
+    <tr><td class="num">0.06000</td><td class="num">0.12000</td><td class="num">34.64%</td><td>No entry: 30.00%</td><td>Entry: 34.64%</td></tr>
+    <tr><td class="num">0.18000</td><td class="num">0.36000</td><td class="num">60.00%</td><td>No entry: 30.00%</td><td>No entry: 60.00%</td></tr>
+  </tbody>
+</table>
+</div>
+
+<p>At <em>k</em> = 0.00405, both markets settle at a typical error of exactly 9.00 per cent. Quadrupling the cost to <em>k</em> = 0.01620 doubles the typical error to 18.00 per cent in both markets. Only when 2<em>k</em> reaches <em>V</em><sub>0</sub> (at <em>k</em> = 0.045 for the first market and <em>k</em> = 0.18 for the second) does capacity hiring stop entirely.</p>
+<figure class="result-figure"><svg class="result-svg" viewBox="0 0 580 310" role="img" aria-labelledby="svg-r1b-title svg-r1b-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r1b-title">Result 1: Typical error sqrt(2k) for two uncorrected error levels</title>
+  <desc id="svg-r1b-desc">Plot of typical (root-mean-square) error in per cent versus capacity cost k. Below k = 0.045 both markets follow the same square-root curve sqrt(2k) regardless of whether the uncorrected error is 30 per cent or 60 per cent. Above k = 0.045 the 30 per cent market stops trading while the 60 per cent market continues along sqrt(2k) until k = 0.18.</desc>
+  <line x1="78" y1="201.7" x2="546" y2="201.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="78" y1="151.4" x2="546" y2="151.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="78" y1="101.1" x2="546" y2="101.1" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="78" y1="50.8" x2="546" y2="50.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="183.3" y1="34" x2="183.3" y2="252" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="288.6" y1="34" x2="288.6" y2="252" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="393.9" y1="34" x2="393.9" y2="252" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="499.2" y1="34" x2="499.2" y2="252" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="78" y="34" width="105.3" height="218" fill="var(--accent-soft)" opacity="0.55"/>
+  <line x1="78" y1="252" x2="552" y2="252" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="78" y1="252" x2="78" y2="28" stroke="var(--ink)" stroke-width="1.5"/>
+  <polyline fill="none" stroke="var(--muted)" stroke-width="2.4" stroke-dasharray="7 4" points="78.00,252.00 80.92,235.23 83.85,228.28 86.78,222.95 89.70,218.46 92.62,214.50 95.55,210.92 98.47,207.63 101.40,204.57 104.32,201.69 107.25,198.97 110.18,196.38 113.10,193.91 116.03,191.54 118.95,189.26 121.88,187.05 124.80,184.92 127.72,182.86 130.65,180.85 133.57,178.90 136.50,177.01 139.43,175.15 142.35,173.35 145.28,171.58 148.20,169.85 151.12,168.15 154.05,166.49 156.98,164.86 159.90,163.27 162.83,161.69 165.75,160.15 168.67,158.63 171.60,157.14 174.52,155.67 177.45,154.22 180.38,152.79 183.30,151.38 186.22,150.00 189.15,148.63 192.07,147.28 195.00,145.94 197.92,144.62 200.85,143.32 203.77,142.04 206.70,140.77 209.62,139.51 212.55,138.27 215.47,137.04 218.40,135.82 221.33,134.62 224.25,133.42 227.17,132.24 230.10,131.08 233.03,129.92 235.95,128.77 238.88,127.64 241.80,126.51 244.72,125.40 247.65,124.29 250.58,123.19 253.50,122.11 256.43,121.03 259.35,119.96 262.28,118.90 265.20,117.85 268.12,116.80 271.05,115.77 273.98,114.74 276.90,113.72 279.83,112.70 282.75,111.70 285.68,110.70 288.60,109.71 291.53,108.72 294.45,107.75 297.38,106.77 300.30,105.81 303.23,104.85 306.15,103.90 309.08,102.95 312.00,102.01 314.92,101.08 317.85,100.15 320.78,99.23 323.70,98.31 326.62,97.40 329.55,96.49 332.48,95.59 335.40,94.69 338.32,93.80 341.25,92.91 344.17,92.03 347.10,91.16 350.03,90.28 352.95,89.42 355.87,88.55 358.80,87.70 361.73,86.84 364.65,85.99 367.57,85.15 370.50,84.31 373.43,83.47 376.35,82.64 379.27,81.81 382.20,80.99 385.12,80.17 388.05,79.35 390.97,78.54 393.90,77.73 396.82,76.92 399.75,76.12 402.68,75.33 405.60,74.53 408.53,73.74 411.45,72.95 414.37,72.17 417.30,71.39 420.23,70.61 423.15,69.84 426.07,69.07 429.00,68.30 431.93,67.54 434.85,66.78 437.77,66.02 440.70,65.27 443.62,64.51 446.55,63.77 449.47,63.02 452.40,62.28 455.32,61.54 458.25,60.80 461.18,60.07 464.10,59.34 467.03,58.61 469.95,57.88 472.88,57.16 475.80,56.44 478.73,55.72 481.65,55.01 484.57,54.29 487.50,53.58 490.43,52.88 493.35,52.17 496.28,51.47 499.20,50.77 502.12,50.77 505.05,50.77 507.98,50.77 510.90,50.77 513.82,50.77 516.75,50.77 519.68,50.77 522.60,50.77 525.52,50.77 528.45,50.77 531.38,50.77 534.30,50.77 537.22,50.77 540.15,50.77 543.08,50.77 546.00,50.77"/>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.8" points="78.00,252.00 80.92,235.23 83.85,228.28 86.78,222.95 89.70,218.46 92.62,214.50 95.55,210.92 98.47,207.63 101.40,204.57 104.32,201.69 107.25,198.97 110.18,196.38 113.10,193.91 116.03,191.54 118.95,189.26 121.88,187.05 124.80,184.92 127.72,182.86 130.65,180.85 133.57,178.90 136.50,177.01 139.43,175.15 142.35,173.35 145.28,171.58 148.20,169.85 151.12,168.15 154.05,166.49 156.98,164.86 159.90,163.27 162.83,161.69 165.75,160.15 168.67,158.63 171.60,157.14 174.52,155.67 177.45,154.22 180.38,152.79 183.30,151.38 186.22,151.38 189.15,151.38 192.07,151.38 195.00,151.38 197.92,151.38 200.85,151.38 203.77,151.38 206.70,151.38 209.62,151.38 212.55,151.38 215.47,151.38 218.40,151.38 221.33,151.38 224.25,151.38 227.17,151.38 230.10,151.38 233.03,151.38 235.95,151.38 238.88,151.38 241.80,151.38 244.72,151.38 247.65,151.38 250.58,151.38 253.50,151.38 256.43,151.38 259.35,151.38 262.28,151.38 265.20,151.38 268.12,151.38 271.05,151.38 273.98,151.38 276.90,151.38 279.83,151.38 282.75,151.38 285.68,151.38 288.60,151.38 291.53,151.38 294.45,151.38 297.38,151.38 300.30,151.38 303.23,151.38 306.15,151.38 309.08,151.38 312.00,151.38 314.92,151.38 317.85,151.38 320.78,151.38 323.70,151.38 326.62,151.38 329.55,151.38 332.48,151.38 335.40,151.38 338.32,151.38 341.25,151.38 344.17,151.38 347.10,151.38 350.03,151.38 352.95,151.38 355.87,151.38 358.80,151.38 361.73,151.38 364.65,151.38 367.57,151.38 370.50,151.38 373.43,151.38 376.35,151.38 379.27,151.38 382.20,151.38 385.12,151.38 388.05,151.38 390.97,151.38 393.90,151.38 396.82,151.38 399.75,151.38 402.68,151.38 405.60,151.38 408.53,151.38 411.45,151.38 414.37,151.38 417.30,151.38 420.23,151.38 423.15,151.38 426.07,151.38 429.00,151.38 431.93,151.38 434.85,151.38 437.77,151.38 440.70,151.38 443.62,151.38 446.55,151.38 449.47,151.38 452.40,151.38 455.32,151.38 458.25,151.38 461.18,151.38 464.10,151.38 467.03,151.38 469.95,151.38 472.88,151.38 475.80,151.38 478.73,151.38 481.65,151.38 484.57,151.38 487.50,151.38 490.43,151.38 493.35,151.38 496.28,151.38 499.20,151.38 502.12,151.38 505.05,151.38 507.98,151.38 510.90,151.38 513.82,151.38 516.75,151.38 519.68,151.38 522.60,151.38 525.52,151.38 528.45,151.38 531.38,151.38 534.30,151.38 537.22,151.38 540.15,151.38 543.08,151.38 546.00,151.38"/>
+  <circle cx="87.48" cy="221.82" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.6"/>
+  <circle cx="115.91" cy="191.63" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.6"/>
+  <circle cx="183.30" cy="151.38" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.6"/>
+  <circle cx="499.20" cy="50.77" r="4.2" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.6"/>
+  <line x1="73" y1="252.0" x2="78" y2="252.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="68" y="256.0" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0%</text>
+  <line x1="73" y1="201.7" x2="78" y2="201.7" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="68" y="205.7" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">15%</text>
+  <line x1="73" y1="151.4" x2="78" y2="151.4" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="68" y="155.4" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">30%</text>
+  <line x1="73" y1="101.1" x2="78" y2="101.1" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="68" y="105.1" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">45%</text>
+  <line x1="73" y1="50.8" x2="78" y2="50.8" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="68" y="54.8" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">60%</text>
+  <line x1="78.0" y1="252" x2="78.0" y2="257" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="78.0" y="272" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="183.3" y1="252" x2="183.3" y2="257" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="183.3" y="272" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.045</text>
+  <line x1="288.6" y1="252" x2="288.6" y2="257" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="288.6" y="272" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.090</text>
+  <line x1="393.9" y1="252" x2="393.9" y2="257" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="393.9" y="272" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.135</text>
+  <line x1="499.2" y1="252" x2="499.2" y2="257" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="499.2" y="272" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.180</text>
+  <text x="20" y="143.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 143.0)">Typical error (RMS, %)</text>
+  <text x="312.0" y="298" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Capacity cost per unit time, k (variance units)</text>
+  <text x="130.6" y="50" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">Shared curve</text>
+  <text x="347.1" y="169.4" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">V&#x2080; = 0.09 (30% cap)</text>
+  <text x="370.5" y="74.3" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--muted)" font-family="system-ui, sans-serif">V&#x2080; = 0.36 (60% cap)</text>
+  <text x="123.9" y="205.6" text-anchor="start" font-size="10.5" fill="var(--ink)" font-family="system-ui, sans-serif">4k: 18%</text>
+  <text x="95.5" y="225.8" text-anchor="start" font-size="10.5" fill="var(--ink)" font-family="system-ui, sans-serif">k: 9%</text>
+</svg><figcaption>Typical (root-mean-square) error against capacity cost <em>k</em> for two markets with different uncorrected errors (30 per cent and 60 per cent). Whenever capacity is hired, both markets sit on the exact same curve.</figcaption></figure>
+
+<h2>How the proof works</h2>
+<ol>
+  <li><strong>Pointwise profit bound.</strong> For any error <em>e</em> = &mu; &minus; <em>p</em> and any order rate <em>x</em>, completing the square shows <em>xe</em> &minus; <em>x</em><sup>2</sup>/(2<em>T</em>) &le; <em>Te</em><sup>2</sup>/2, with equality uniquely at <em>x</em> = <em>Te</em>. Averaging over time bounds the net profit of <em>T</em> units of capacity by <em>T</em>(<em>V</em>/2 &minus; <em>k</em>).</li>
+  <li><strong>Free-entry balance and uniqueness.</strong> If <em>V</em> &gt; 2<em>k</em>, a small entrant earns strictly positive profit; if <em>V</em> &lt; 2<em>k</em>, active capacity loses money. Monotonicity of the equilibrium error in total capacity ensures that for 2<em>k</em> &lt; <em>V</em><sub>0</sub> there is exactly one equilibrium, and it satisfies <em>V</em> = 2<em>k</em>.</li>
+  <li><strong>Universal lower bound.</strong> For any finite number of traders using any strategies and any pricing rule responding to orders, summing the pointwise bound across all active traders shows that covering total capacity cost requires <em>V</em> &ge; 2<em>k</em>.</li>
+  <li><strong>Deterministic hiring and finite-rival note.</strong> An earlier wording of the lower bound allowed lotteries over the hired amount; restricting each trader to hire a deterministic amount closes that gap. Under bounded values and finite horizon, a finite number of rivals can push <em>V</em> above 2<em>k</em> by at most a term that vanishes as the number of rivals grows.</li>
+</ol>
+
+<h2>Context, proof, and limits</h2>
 <p><em>Known, and ours.</em> That some error must remain if knowledge costs money was shown by Grossman and Stiglitz (1980). A factor of two was known for a single round of trade among people who fear risk (Verrecchia, 1982; Kyle, 1989). Ours are the equality for news of any kind and the same number as a lower limit for all strategies.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/what-keeps-right/what-keeps-prices-right.pdf">Chapter 4</a>, Section 4.3.6; Theorem B.2 of the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/proofs/from-the-works/how-wrong-can-a-price-be-appendices.pdf">appendices to <em>How wrong can a price be?</em></a>. The ledger has it as verified (<code>cl:thm:law</code>). An earlier wording of the lower limit was false, since it did not exclude a lottery over the amount; a reader found this and it was mended.</p>
 <p><em>Measurements.</em> We found none of the cost of capacity, so <math alttext="2k"><mrow><mn>2</mn><mi>k</mi></mrow></math> has no size in per cent for a real market.</p>
 <p><em>What it does not say.</em> The number two belongs to this contract. With another cost of trading, another kind of bill (result 9), or correctors who do not know the value themselves (result 2), something else is left.</p>
-
+<p class="small-note">Interested in testing predictions from this theory on market data? See the <a href="../test-it.html">open empirical testing page</a>.</p>
     </article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>

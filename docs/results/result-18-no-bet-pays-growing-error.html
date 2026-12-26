@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,15 +51,107 @@
 
     <article class="result-body">
 <p>This holds for a short sale that is held while the error grows, of a thing that pays out for ever, and it holds whatever the size of the error. Who sells short is spared the return that the price is too high to give. But if the price runs away faster than the value, the seller loses more than that.</p>
+
+<h2>Why this matters and intuition</h2>
+<p>Selling an overpriced asset short earns the missing payout yield: because the price is too high, the asset pays less than the return investors demand, and the short seller pockets that gap. If the asset is infinitely lived and pays a share <em>d</em> of its true value each year, then when the error makes up share <em>x</em> of the price, that carry gain is <em>dx</em> per year.</p>
+<p>Why is that carry so fragile while the error is still expanding? Because <em>P</em> = <em>W</em>/(1 &minus; <em>x</em>). As <em>x</em> climbs toward 1, the price rises faster than value at the rate <em>g</em>/(1 &minus; <em>x</em>). For a small error, <em>dx</em> is tiny so the carry cannot cover the hurdle <em>A</em>. For a huge error close to 1, the carry approaches <em>d</em>, but the denominator (1 &minus; <em>x</em>) shrinks so fast that even a slow climb in <em>x</em> causes a steep percentage loss against the short seller.</p>
+<p>Between those two extremes sits a sweet spot where the parabolic profit arch ((<em>d</em> + <em>m</em>)<em>x</em> &minus; <em>A</em>)(1 &minus; <em>x</em>) reaches its peak. If the error grows faster than that peak, no size of overvaluation makes holding a short sale worthwhile, even for a trader who knows the exact true value with certainty. Only the expectation that the error may suddenly collapse (hazard rate <em>m</em>) raises the ceiling enough to keep short sellers in the trade.</p>
+
 <p><em>In a market.</em> A thing pays 3.5 per cent of its value a year, and a bet against it must bring 0.5 per cent a year for each unit of money in it before anybody makes it. If the error goes from 40 to 50 per cent of the price within two years, it grows nearly eight times too fast for a bet to pay. That changes only for somebody who gives the end a chance of more than about 17.5 per cent a year.</p>
+
+<h2>Formal statement</h2>
 <p><em>Exactly.</em> Let <math alttext="x"><mi>x</mi></math> be the part of the price that is error, between 0 and 1, and let it grow by <math alttext="g"><mi>g</mi></math> a year. The thing pays out the share <math alttext="d"><mi>d</mi></math> of its value a year, and the return that investors ask for is <math alttext="d"><mi>d</mi></math> plus the growth of the value. Those who know the value expect with a chance of <math alttext="m"><mi>m</mi></math> a year that the whole error ends at a stroke. A bet must bring <math alttext="A"><mi>A</mi></math> a year for its fee, its bill and the risk that it cannot hedge, with <math alttext="0\le A\lt d"><mrow><mn>0</mn><mo>≤</mo><mi>A</mi><mo>&lt;</mo><mi>d</mi></mrow></math>. At any moment at which</p>
 <div class="formula"><math display="block" alttext="g\gt\frac{(d+m-A)^2}{4(d+m)}"><mrow><mi>g</mi><mo>&gt;</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>d</mi><mo>+</mo><mi>m</mi><mo>−</mo><mi>A</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>4</mn><mo stretchy="false">(</mo><mi>d</mi><mo>+</mo><mi>m</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></div>
 <p>a short sale brings less than <math alttext="A"><mi>A</mi></math> a year on average.</p>
+
+<figure class="result-figure" style="margin:1.4rem 0;">
+<svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r18-title svg-r18-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r18-title">Result 18: Maximum survivable error growth rate versus error share x</title>
+  <desc id="svg-r18-desc">Three parabolic curves showing ((d+m)x - A)(1-x) versus error share x for crash hazards m = 0, 5%, and 17.5% per year, with d = 3.5% and A = 0.5%, compared against a horizontal line at g = 5%/yr.</desc>
+  <line x1="76" y1="204.3" x2="524" y2="204.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="208.3" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">1%</text>
+  <line x1="76" y1="172.6" x2="524" y2="172.6" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="176.6" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">2%</text>
+  <line x1="76" y1="140.9" x2="524" y2="140.9" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="144.9" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">3%</text>
+  <line x1="76" y1="109.2" x2="524" y2="109.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="113.2" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">4%</text>
+  <line x1="76" y1="77.5" x2="524" y2="77.5" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="81.5" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">5%</text>
+  <line x1="76" y1="45.8" x2="524" y2="45.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="49.8" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">6%</text>
+  <text x="66" y="240.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0%</text>
+  <line x1="76.0" y1="236" x2="76.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="76.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.0</text>
+  <line x1="165.6" y1="236" x2="165.6" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="165.6" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.2</text>
+  <line x1="255.2" y1="236" x2="255.2" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="255.2" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.4</text>
+  <line x1="344.8" y1="236" x2="344.8" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="344.8" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.6</text>
+  <line x1="434.4" y1="236" x2="434.4" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="434.4" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.8</text>
+  <line x1="524.0" y1="236" x2="524.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="524.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">1.0</text>
+  <polygon points="86.67,236.00 92.13,228.17 97.60,220.54 103.07,213.11 108.53,205.87 114.00,198.84 119.47,192.00 124.93,185.36 130.40,178.92 135.87,172.68 141.33,166.63 146.80,160.79 152.27,155.14 157.73,149.69 163.20,144.43 168.67,139.38 174.13,134.52 179.60,129.87 185.07,125.41 190.53,121.15 196.00,117.08 201.47,113.22 206.93,109.55 212.40,106.08 217.87,102.81 223.33,99.74 228.80,96.87 234.27,94.19 239.73,91.71 245.20,89.43 250.67,87.35 256.13,85.47 261.60,83.79 267.07,82.30 272.53,81.01 278.00,79.92 283.47,79.03 288.93,78.34 294.40,77.84 299.87,77.54 305.33,77.44 310.80,77.54 316.27,77.84 321.73,78.34 327.20,79.03 332.67,79.92 338.13,81.01 343.60,82.30 349.07,83.79 354.53,85.47 360.00,87.35 365.47,89.43 370.93,91.71 376.40,94.19 381.87,96.87 387.33,99.74 392.80,102.81 398.27,106.08 403.73,109.55 409.20,113.22 414.67,117.08 420.13,121.15 425.60,125.41 431.07,129.87 436.53,134.52 442.00,139.38 447.47,144.43 452.93,149.69 458.40,155.14 463.87,160.79 469.33,166.63 474.80,172.68 480.27,178.92 485.73,185.36 491.20,192.00 496.67,198.84 502.13,205.87 507.60,213.11 513.07,220.54 518.53,228.17 524.00,236.00" fill="var(--accent-soft)" opacity="0.55"/>
+  <line x1="76" y1="77.5" x2="524" y2="77.5" stroke="var(--bad-ink)" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <line x1="76" y1="236" x2="524" y2="236" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="76" y1="236" x2="76" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="528,236 520,232 520,240" fill="var(--ink)"/>
+  <polygon points="76,26 72,34 80,34" fill="var(--ink)"/>
+  <text x="300.0" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Error share of price, x = 1 - W/P</text>
+  <text x="20" y="133.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 133.0)">Error growth rate, g (%/yr)</text>
+  <polyline fill="none" stroke="var(--muted)" stroke-width="2.2" points="140.00,236.00 144.80,234.99 149.60,234.01 154.40,233.06 159.20,232.13 164.00,231.22 168.80,230.35 173.60,229.49 178.40,228.67 183.20,227.86 188.00,227.09 192.80,226.34 197.60,225.61 202.40,224.91 207.20,224.23 212.00,223.58 216.80,222.96 221.60,222.36 226.40,221.79 231.20,221.24 236.00,220.72 240.80,220.22 245.60,219.75 250.40,219.31 255.20,218.89 260.00,218.49 264.80,218.12 269.60,217.78 274.40,217.46 279.20,217.17 284.00,216.90 288.80,216.66 293.60,216.44 298.40,216.25 303.20,216.08 308.00,215.94 312.80,215.83 317.60,215.74 322.40,215.68 327.20,215.64 332.00,215.63 336.80,215.64 341.60,215.68 346.40,215.74 351.20,215.83 356.00,215.94 360.80,216.08 365.60,216.25 370.40,216.44 375.20,216.66 380.00,216.90 384.80,217.17 389.60,217.46 394.40,217.78 399.20,218.12 404.00,218.49 408.80,218.89 413.60,219.31 418.40,219.75 423.20,220.22 428.00,220.72 432.80,221.24 437.60,221.79 442.40,222.36 447.20,222.96 452.00,223.58 456.80,224.23 461.60,224.91 466.40,225.61 471.20,226.34 476.00,227.09 480.80,227.86 485.60,228.67 490.40,229.49 495.20,230.35 500.00,231.22 504.80,232.13 509.60,233.06 514.40,234.01 519.20,234.99 524.00,236.00"/>
+  <polyline fill="none" stroke="var(--ok-ink)" stroke-width="2.2" points="102.35,236.00 107.62,233.05 112.89,230.18 118.16,227.39 123.44,224.67 128.71,222.02 133.98,219.45 139.25,216.95 144.52,214.52 149.79,212.17 155.06,209.90 160.33,207.70 165.60,205.58 170.87,203.52 176.14,201.55 181.41,199.65 186.68,197.82 191.95,196.07 197.22,194.39 202.49,192.79 207.76,191.26 213.04,189.80 218.31,188.42 223.58,187.12 228.85,185.89 234.12,184.73 239.39,183.65 244.66,182.65 249.93,181.71 255.20,180.86 260.47,180.07 265.74,179.36 271.01,178.73 276.28,178.17 281.55,177.69 286.82,177.28 292.09,176.94 297.36,176.68 302.64,176.49 307.91,176.38 313.18,176.34 318.45,176.38 323.72,176.49 328.99,176.68 334.26,176.94 339.53,177.28 344.80,177.69 350.07,178.17 355.34,178.73 360.61,179.36 365.88,180.07 371.15,180.86 376.42,181.71 381.69,182.65 386.96,183.65 392.24,184.73 397.51,185.89 402.78,187.12 408.05,188.42 413.32,189.80 418.59,191.26 423.86,192.79 429.13,194.39 434.40,196.07 439.67,197.82 444.94,199.65 450.21,201.55 455.48,203.52 460.75,205.58 466.02,207.70 471.29,209.90 476.56,212.17 481.84,214.52 487.11,216.95 492.38,219.45 497.65,222.02 502.92,224.67 508.19,227.39 513.46,230.18 518.73,233.05 524.00,236.00"/>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" points="86.67,236.00 92.13,228.17 97.60,220.54 103.07,213.11 108.53,205.87 114.00,198.84 119.47,192.00 124.93,185.36 130.40,178.92 135.87,172.68 141.33,166.63 146.80,160.79 152.27,155.14 157.73,149.69 163.20,144.43 168.67,139.38 174.13,134.52 179.60,129.87 185.07,125.41 190.53,121.15 196.00,117.08 201.47,113.22 206.93,109.55 212.40,106.08 217.87,102.81 223.33,99.74 228.80,96.87 234.27,94.19 239.73,91.71 245.20,89.43 250.67,87.35 256.13,85.47 261.60,83.79 267.07,82.30 272.53,81.01 278.00,79.92 283.47,79.03 288.93,78.34 294.40,77.84 299.87,77.54 305.33,77.44 310.80,77.54 316.27,77.84 321.73,78.34 327.20,79.03 332.67,79.92 338.13,81.01 343.60,82.30 349.07,83.79 354.53,85.47 360.00,87.35 365.47,89.43 370.93,91.71 376.40,94.19 381.87,96.87 387.33,99.74 392.80,102.81 398.27,106.08 403.73,109.55 409.20,113.22 414.67,117.08 420.13,121.15 425.60,125.41 431.07,129.87 436.53,134.52 442.00,139.38 447.47,144.43 452.93,149.69 458.40,155.14 463.87,160.79 469.33,166.63 474.80,172.68 480.27,178.92 485.73,185.36 491.20,192.00 496.67,198.84 502.13,205.87 507.60,213.11 513.07,220.54 518.53,228.17 524.00,236.00"/>
+  <circle cx="332.0" cy="215.6" r="3.5" fill="var(--muted)" stroke="var(--surface)" stroke-width="1.2"/>
+  <circle cx="305.3" cy="77.4" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.4"/>
+  <text x="331.4" y="207.6" text-anchor="middle" font-size="10.5" fill="var(--muted)" font-family="system-ui, sans-serif">m = 0: peak 0.64%</text>
+  <text x="313.4" y="169.8" text-anchor="middle" font-size="10.5" fill="var(--ok-ink)" font-family="system-ui, sans-serif">m = 5%/yr: peak 1.88%</text>
+  <text x="305.3" y="67.4" text-anchor="middle" font-size="11" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">m = 17.5%/yr: peak 5.00%</text>
+  <text x="86" y="71.5" font-size="10.5" fill="var(--bad-ink)" font-family="system-ui, sans-serif">example growth g = 5%/yr (0.40 to 0.50 in 2 yr)</text>
+</svg>
+  <figcaption><strong>Result 18 (d = 3.5%/yr, A = 0.5%/yr):</strong> A short sale held at error share <em>x</em> earns at least <em>A</em> per year only on or below the corresponding arch. Above the peak, no value of <em>x</em> between 0 and 1 makes the short sale pay.</figcaption>
+</figure>
+
+<h2>Worked numerical example</h2>
+<p>Take <em>d</em> = 3.5% per year and required hurdle <em>A</em> = 0.5% per year. The table below computes the peak error share <em>x</em>* = &frac12;(1 + <em>A</em>/(<em>d</em> + <em>m</em>)) and the threshold growth rate (<em>d</em> + <em>m</em> &minus; <em>A</em>)<sup>2</sup>/(4(<em>d</em> + <em>m</em>)) across several assumed crash probabilities <em>m</em>, and compares each against an error rising from 0.40 to 0.50 in two years (<em>g</em> = 5%/yr).</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Crash hazard m (/yr)</th>
+        <th class="num">Mean wait (1/m)</th>
+        <th class="num">Peak error share x*</th>
+        <th class="num">Threshold growth g*</th>
+        <th>Against g = 5%/yr</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0.0%</td><td class="num">never</td><td class="num">0.571</td><td class="num">0.64%</td><td>no short pays</td></tr>
+      <tr><td class="num">2.0%</td><td class="num">50.0 yr</td><td class="num">0.545</td><td class="num">1.14%</td><td>no short pays</td></tr>
+      <tr><td class="num">5.0%</td><td class="num">20.0 yr</td><td class="num">0.529</td><td class="num">1.88%</td><td>no short pays</td></tr>
+      <tr><td class="num">10.0%</td><td class="num">10.0 yr</td><td class="num">0.519</td><td class="num">3.13%</td><td>no short pays</td></tr>
+      <tr><td class="num">17.5%</td><td class="num">5.7 yr</td><td class="num">0.512</td><td class="num">5.00%</td><td>pays near x*</td></tr>
+      <tr><td class="num">25.0%</td><td class="num">4.0 yr</td><td class="num">0.509</td><td class="num">6.88%</td><td>pays near x*</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>With no crash expected (<em>m</em> = 0), the peak survivable growth rate is just 0.64% per year, less than one fifth of the payout yield <em>d</em>. An error rising by 5% per year grows nearly eight times faster than that threshold. To clear <em>g</em> = 5% per year, a knowledgeable short seller must believe the error has a crash hazard of about 17.5% per year or higher (mean wait under six years). Even at <em>m</em> = 17.5%, the exact peak at <em>x</em>* = 0.512 is 5.00% per year.</p>
+
+<h2>How the proof works</h2>
+<ol>
+  <li><strong>Relate price to value and error:</strong> Because <em>x</em> = 1 &minus; <em>W</em>/<em>P</em>, the price is <em>P</em> = <em>W</em>/(1 &minus; <em>x</em>). Differentiating the logarithm of price gives the growth rate of value plus <em>g</em>/(1 &minus; <em>x</em>), where <em>g</em> = <em>dx</em>/<em>dt</em>.</li>
+  <li><strong>Compute the short seller&rsquo;s return:</strong> A holder receives value growth plus <em>g</em>/(1 &minus; <em>x</em>) plus the payout yield <em>d</em>(1 &minus; <em>x</em>). Investors require value growth plus <em>d</em>. Subtracting what the holder receives from what is required gives the short seller&rsquo;s flow gain: <em>dx</em> &minus; <em>g</em>/(1 &minus; <em>x</em>).</li>
+  <li><strong>Add the crash term:</strong> If the whole error ends at a stroke with hazard rate <em>m</em> per year, the price drops by fraction <em>x</em>, adding expected gain <em>mx</em> per year to the short seller. Thus the bet earns at least <em>A</em> if and only if <em>g</em> &le; ((<em>d</em> + <em>m</em>)<em>x</em> &minus; <em>A</em>)(1 &minus; <em>x</em>).</li>
+  <li><strong>Maximize the quadratic over x:</strong> The right-hand side is a downward-opening parabola with roots at <em>x</em> = <em>A</em>/(<em>d</em> + <em>m</em>) and <em>x</em> = 1. Its maximum occurs at their midpoint <em>x</em>* = &frac12;(1 + <em>A</em>/(<em>d</em> + <em>m</em>)), where its value is (<em>d</em> + <em>m</em> &minus; <em>A</em>)<sup>2</sup>/(4(<em>d</em> + <em>m</em>)). Any larger <em>g</em> defeats every <em>x</em> &isin; (0, 1).</li>
+</ol>
+
 <p><em>Known, and ours.</em> That it can be unwise to bet against an error that others will push further is in De Long and others (1990), and for an error of a given size the condition is that of Abreu and Brunnermeier (2003). We add the payouts and the bill, and from them a speed above which no size of error is enough. We did not find that speed in print, in two short searches.</p>
 <p><em>Proof.</em> Proved, in a model with invented figures: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-large/the-size-of-the-error.pdf">Chapter 7</a>, Section 7.8, Theorem 7.8.1.</p>
 <p><em>Measurements.</em> None. We have not held the section against published studies.</p>
 <p><em>What it does not say.</em> Somebody who can wait for the top does better, if they can tell the top. Once the error has stopped growing, those who know the value can earn on it, if it is large enough to pay the bill.</p>
-
+<p>To explore related numerical experiments and test the model formulas interactively, visit <a href="../test-it.html">Test it</a>.</p>
     </article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>

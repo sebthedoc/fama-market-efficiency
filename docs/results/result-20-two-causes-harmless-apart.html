@@ -7,6 +7,20 @@
   <title>Result 20: Two causes, harmless apart, keep a price wrong together | The Price of Being Right</title>
   <meta name="description" content="Two causes that are each too weak to keep a price wrong on their own can sustain swings together.">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .deep-section-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; margin: 1.9rem 0 0.65rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+    .deep-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.25rem; }
+    .deep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--border); }
+    .deep-table th, .deep-table td { padding: 0.48rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .deep-table th:first-child, .deep-table td:first-child { text-align: left; }
+    .deep-table thead th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: 0.84rem; }
+    .deep-table tbody tr:last-child td { border-bottom: none; }
+    .deep-table tr.deep-highlight td { background: var(--accent-soft); font-weight: 600; }
+    .deep-steps { margin: 0.6rem 0 1.2rem; padding-left: 1.35rem; }
+    .deep-steps li { margin: 0 0 0.55rem; }
+    .deep-figure { margin: 1.15rem 0 1.45rem; }
+    .deep-note { font-size: 0.88rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +31,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +41,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,14 +65,66 @@
 
     <article class="result-body">
 <p>This holds for small errors on both sides of the value, if the makers of a thing answer its price late enough. The first cause is a mistaken belief that wins less than one new believer for each one lost. The second is late supply that answers the price less strongly than demand does. Each dies out alone. Together they can keep the price swinging between too high and too low.</p>
+<h2 class="deep-section-title">Why this matters and intuition</h2>
+<p>Looking at one cause of instability at a time can miss a cycle completely. Suppose a mistaken belief dies out on its own because each believer recruits fewer than one replacement. Suppose separately that delayed supply dies out on its own because supply responds more weakly to price than demand does. Put the two together, and the market can still break into growing swings between too high and too low.</p>
+<p>The intuition is algebraic and clean. When the price stays high, demand normally drops, acting as a brake on delayed supply. A self-feeding belief offsets part of that drop, leaving a weaker net demand brake. The effective stability threshold therefore adds the two strengths together: once their sum exceeds one, a sufficiently long delivery delay pushes a pair of characteristic roots across the stability line into growing oscillations.</p>
+<p>Just as important is what the two causes share on the outside: swings driven by this interaction look just like swings driven by late supply alone. Seeing a market oscillate tells you nothing by itself about whether a mistaken belief is involved.</p>
 <p><em>In a market.</em> Each believer wins 0.9 others through the price. Supply answers half as strongly as demand. Beliefs and extra units both last a year on average. If new units come more than about 3.6 years after the order, a small error does not die but grows into swings. Whoever looks at each cause by itself finds it harmless, and is wrong about the price.</p>
 <p><em>Exactly.</em> Let <math alttext="n"><mi>n</mi></math> be the number of new believers that one believer wins by holding the price up. Let <math alttext="r"><mi>r</mi></math> be the long-run answer of supply to the price, divided by that of demand while the push of the believers stays the same. Units come a fixed time after the order. If</p>
 <div class="formula"><math display="block" alttext="n+r\le 1"><mrow><mi>n</mi><mo>+</mo><mi>r</mi><mo>≤</mo><mn>1</mn></mrow></math></div>
 <p>every error dies out, however late the units come. If <math alttext="n+r\gt 1"><mrow><mi>n</mi><mo>+</mo><mi>r</mi><mo>&gt;</mo><mn>1</mn></mrow></math> with <math alttext="n\lt 1"><mrow><mi>n</mi><mo>&lt;</mo><mn>1</mn></mrow></math> and <math alttext="r\lt 1"><mrow><mi>r</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, there is a delay below which every error dies out and above which errors grow, in swings from too high to too low and back.</p>
+
+<h2 class="deep-section-title">Worked numerical example</h2>
+<p>Set the belief decay rate and stock wear rate equal (a = omega = 1, so one unit of time equals one average stay of a believer). The table solves the exact characteristic equation for the critical delivery delay and the length of one full swing at that threshold.</p>
+<div class="deep-table-wrap">
+<table class="deep-table">
+<thead><tr><th>Successors, n</th><th>Supply / demand, r</th><th>Sum, n + r</th><th>Critical delay, l*</th><th>Swing period / l*</th></tr></thead>
+<tbody>
+<tr><td>0.5</td><td>0.8</td><td>1.3</td><td>3.60</td><td>2.80</td></tr>
+<tr><td>0.7</td><td>0.5</td><td>1.2</td><td>5.54</td><td>2.84</td></tr>
+<tr class="deep-highlight"><td>0.9</td><td>0.5</td><td>1.4</td><td>3.62</td><td>3.55</td></tr>
+<tr><td>0.9</td><td>0.2</td><td>1.1</td><td>12.09</td><td>3.00</td></tr>
+<tr><td>1.1</td><td>0.5</td><td>1.6</td><td>2.80</td><td>4.59</td></tr>
+</tbody>
+</table>
+</div>
+<p class="deep-note">In the first four rows both causes are individually below 1 and harmless apart, yet their sum exceeds 1 and produces growing swings once the delay crosses l*. In the last row, n = 1.1 is already unstable on its own, though a smaller delay still keeps the price calmer until 2.80 stays.</p>
+<figure class="result-figure deep-figure">
+<svg xmlns="http://www.w3.org/2000/svg" class="result-svg" viewBox="0 0 640 330" role="img" aria-label="Stability diagram in the (n, r) plane showing n + r = 1">
+  <rect x="0" y="0" width="640" height="330" fill="var(--surface)" rx="6"/>
+  <polygon points="64.00,278.00 519.00,278.00 64.00,69.67" fill="var(--ok-bg)" opacity="0.75"/>
+  <polygon points="64.00,69.67 519.00,69.67 519.00,278.00" fill="var(--warn-bg)" opacity="0.9"/>
+  <line x1="64" y1="278.0" x2="610" y2="278.0" stroke="var(--border)" stroke-width="1"/><line x1="64.0" y1="28" x2="64.0" y2="278" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="64.0" y="296" text-anchor="middle" font-size="11" fill="var(--muted)">0.0</text><text x="56" y="282.0" text-anchor="end" font-size="11" fill="var(--muted)">0.0</text><line x1="64" y1="236.3" x2="610" y2="236.3" stroke="var(--border)" stroke-width="1"/><line x1="155.0" y1="28" x2="155.0" y2="278" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="155.0" y="296" text-anchor="middle" font-size="11" fill="var(--muted)">0.2</text><text x="56" y="240.3" text-anchor="end" font-size="11" fill="var(--muted)">0.2</text><line x1="64" y1="194.7" x2="610" y2="194.7" stroke="var(--border)" stroke-width="1"/><line x1="246.0" y1="28" x2="246.0" y2="278" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="246.0" y="296" text-anchor="middle" font-size="11" fill="var(--muted)">0.4</text><text x="56" y="198.7" text-anchor="end" font-size="11" fill="var(--muted)">0.4</text><line x1="64" y1="153.0" x2="610" y2="153.0" stroke="var(--border)" stroke-width="1"/><line x1="337.0" y1="28" x2="337.0" y2="278" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="337.0" y="296" text-anchor="middle" font-size="11" fill="var(--muted)">0.6</text><text x="56" y="157.0" text-anchor="end" font-size="11" fill="var(--muted)">0.6</text><line x1="64" y1="111.3" x2="610" y2="111.3" stroke="var(--border)" stroke-width="1"/><line x1="428.0" y1="28" x2="428.0" y2="278" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="428.0" y="296" text-anchor="middle" font-size="11" fill="var(--muted)">0.8</text><text x="56" y="115.3" text-anchor="end" font-size="11" fill="var(--muted)">0.8</text><line x1="64" y1="69.7" x2="610" y2="69.7" stroke="var(--border)" stroke-width="1"/><line x1="519.0" y1="28" x2="519.0" y2="278" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="519.0" y="296" text-anchor="middle" font-size="11" fill="var(--muted)">1.0</text><text x="56" y="73.7" text-anchor="end" font-size="11" fill="var(--muted)">1.0</text><line x1="64" y1="28.0" x2="610" y2="28.0" stroke="var(--border)" stroke-width="1"/><line x1="610.0" y1="28" x2="610.0" y2="278" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="610.0" y="296" text-anchor="middle" font-size="11" fill="var(--muted)">1.2</text><text x="56" y="32.0" text-anchor="end" font-size="11" fill="var(--muted)">1.2</text>
+  <line x1="64" y1="278" x2="610" y2="278" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="64" y1="28" x2="64" y2="278" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="519.0" y1="28" x2="519.0" y2="278" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="64" y1="69.7" x2="610" y2="69.7" stroke="var(--muted)" stroke-width="1.3" stroke-dasharray="4,3"/>
+  <line x1="64.0" y1="69.7" x2="519.0" y2="278.0" stroke="var(--accent)" stroke-width="2.6"/>
+  <text x="209.6" y="211.3" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ok-ink)">n + r &lt;= 1</text>
+  <text x="209.6" y="228.0" text-anchor="middle" font-size="10" fill="var(--ok-ink)">dies out for any delay</text>
+  <text x="382.5" y="128.0" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--ink)">Harmless apart,</text>
+  <text x="382.5" y="144.7" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--ink)">swings together</text>
+  <circle cx="291.5" cy="111.3" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.3"/><text x="297.5" y="105.3" text-anchor="start" font-size="10.2" font-weight="600" fill="var(--accent)">l*=3.6</text><circle cx="382.5" cy="173.8" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.3"/><text x="388.5" y="167.8" text-anchor="start" font-size="10.2" font-weight="600" fill="var(--accent)">l*=5.5</text><circle cx="473.5" cy="173.8" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.3"/><text x="479.5" y="167.8" text-anchor="start" font-size="10.2" font-weight="600" fill="var(--accent)">l*=3.6</text><circle cx="473.5" cy="236.3" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.3"/><text x="479.5" y="230.3" text-anchor="start" font-size="10.2" font-weight="600" fill="var(--accent)">l*=12.1</text><circle cx="564.5" cy="173.8" r="4.2" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.3"/><text x="558.5" y="165.8" text-anchor="end" font-size="10.2" font-weight="600" fill="var(--bad-ink)">l*=2.8</text>
+  <text x="337.0" y="318" text-anchor="middle" font-size="12" fill="var(--ink)">Successors per believer, n</text>
+  <text x="16" y="153.0" text-anchor="middle" font-size="12" fill="var(--ink)" transform="rotate(-90 16 153.0)">Supply / demand response, r = eta_S / eta_D</text>
+</svg>
+<figcaption>Stability regions in the (n, r) plane with equal decay rates (a = omega = 1). Below the line n + r = 1, every error dies out for any delivery delay. Inside the shaded square above the diagonal (n < 1, r < 1, n + r > 1), each cause dies out alone, yet together they produce growing swings above the critical delay l*.</figcaption>
+</figure>
+<h2 class="deep-section-title">How the proof works</h2>
+<ol class="deep-steps">
+<li>Substitute an exponential trial solution into the coupled linear delay equations for belief push and delayed unit stock to obtain the characteristic equation linking the growth rate r to the delivery delay.</li>
+<li>For part (a), assume a root exists with nonnegative real part and divide through so the belief term sits on the left and the delayed supply term sits on the right. The triangle inequality gives a lower bound of 1 - n on the left, while the right is strictly smaller than the supply-to-demand ratio (except at r = 0, where the signs conflict). So no such root exists when n + r is at most 1.</li>
+<li>For part (b), as the delay increases from zero, roots can enter the right half-plane only by crossing the imaginary axis. Equating the squared moduli on the imaginary axis yields a quadratic equation in squared frequency.</li>
+<li>When the sum exceeds 1 with prompt-supply stability, the constant term of that quadratic is strictly negative, guaranteeing exactly one positive frequency where roots cross, and the crossing slope is positive so roots move only from stability to instability.</li>
+<li>Solving the phase condition at that frequency yields the smallest positive delay at which the first pair of roots crosses into growing oscillations.</li>
+</ol>
 <p><em>Known, and ours.</em> Most of this is old. That two causes can be calm apart and swing together was shown by Bélair and Mackey (1989), for late supply and consumers who remember past prices. The sum is the old condition of the hog cycle for the demand that is left after the feedback, and the mathematics is in Freedman and Kuang (1991). We add the reading by believers and their successors, and a count of who pays.</p>
 <p><em>Proof.</em> Proved, in a model with invented figures: <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/winners-and-losers.pdf">Chapter 10</a>, Section 10.8.1; Theorem 4.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/who-pays/background/harmless-apart.pdf"><em>Harmless apart, not together</em></a>. The delays are computed from its formula.</p>
 <p><em>Measurements.</em> The number <math alttext="n"><mi>n</mi></math> has been measured for no market that we know of, so we name none. Swings of this kind look like those of late supply alone, so that a price swings is no sign of a mistaken belief.</p>
 <p><em>What it does not say.</em> If building times differ much, the causes must be stronger, and for some spreads of building times even very long delays bring no swings. If large errors win people more readily than small ones, a large error can swing below the border. People who know the value and always take a large enough share of the error end the swings. If their money is limited, they are sure to stop small swings only.</p>
+<div class="callout">
+  <strong>Try it yourself:</strong> Explore how parameters such as corrector capacity, risk aversion, payout rate, drain rate, and delivery delay change equilibrium errors and cycles in <a href="../test-it.html">Test it</a>.
+</div>
 
     </article>
 

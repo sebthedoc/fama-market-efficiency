@@ -7,6 +7,20 @@
   <title>Result 13: One condition says when a wrong price can stand still | The Price of Being Right</title>
   <meta name="description" content="In a deterministic visible-error model, a single condition tells whether believers can sustain a wrong price without drawing ever more correction.">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .deep-section-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; margin: 1.9rem 0 0.65rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+    .deep-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.25rem; }
+    .deep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--border); }
+    .deep-table th, .deep-table td { padding: 0.48rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .deep-table th:first-child, .deep-table td:first-child { text-align: left; }
+    .deep-table thead th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: 0.84rem; }
+    .deep-table tbody tr:last-child td { border-bottom: none; }
+    .deep-table tr.deep-highlight td { background: var(--accent-soft); font-weight: 600; }
+    .deep-steps { margin: 0.6rem 0 1.2rem; padding-left: 1.35rem; }
+    .deep-steps li { margin: 0 0 0.55rem; }
+    .deep-figure { margin: 1.15rem 0 1.45rem; }
+    .deep-note { font-size: 0.88rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +31,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +41,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,17 +65,76 @@
 
     <article class="result-body">
 <p>This holds for an error that everybody can see, if believers win others by talk or through the high price, do not borrow, and in time give up, while nothing happens by chance and no news comes. If besides the number of units is fixed and the correctors' money lasts, the point at which the bet against the error stops paying sets how large the error can stay, and the amount of their money does not.</p>
+<h2 class="deep-section-title">Why this matters and intuition</h2>
+<p>When a mistaken belief spreads from person to person and grows stronger at higher prices, it faces two opposing brakes: people eventually give up the belief, and a high price calls out both new supply and correctors betting against it. Result 13 combines all three mechanisms into a single threshold condition.</p>
+<p>The key quantity is the net recruitment rate when believers alone carry an error and the long-run supply that error calls out. For a wrong price to stand still, there must be at least one positive error, at or below the level where correctors' money breaks even, at which one believer recruits at least enough new believers to replace those who give up.</p>
+<p>The second half of the result isolates a striking consequence when units are fixed and correctors' money never drains: the size of the correctors' war chest does not determine whether the error survives or how large it ends up being. What matters is the break-even error where betting stops paying its bill. More money only speeds up the journey to that level; it does not lower the final resting error.</p>
 <p><em>In a market.</em> People give up a belief after one year on average. At the right price a believer wins one person in two years, and more as the error grows. Such a belief needs an error of about 10 per cent to live on. If correctors stop at 9 per cent, because a smaller error does not pay the bill for the bet, the belief starves and the price becomes right. If they stop at 15, and the number of units is fixed, their money lasts and enough people believe already, the price stays 15 per cent too high. In both cases each does what pays, and nobody is short of money.</p>
 <p><em>Exactly.</em> Let the right price be 1 and the price <math alttext="1+e"><mrow><mn>1</mn><mo>+</mo><mi>e</mi></mrow></math>. Everybody together could push the price up by <math alttext="v"><mi>v</mi></math>. Believers give up at the rate <math alttext="a"><mi>a</mi></math>, and one believer wins others at the rate <math alttext="b(e)"><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></math>, which is bounded and continuous and does not fall in <math alttext="e"><mi>e</mi></math>. In the long run an error <math alttext="e"><mi>e</mi></math> calls out new units that take <math alttext="N(e)"><mrow><mi>N</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow></math> off the price. A bet of one unit against the error costs <math alttext="h"><mi>h</mi></math> a year and earns <math alttext="ye"><mrow><mi>y</mi><mi>e</mi></mrow></math>. With one unit of money a corrector can hold <math alttext="L"><mi>L</mi></math> units, and the share <math alttext="\delta"><mi>δ</mi></math> of the money drains away each year. Correctors stake all they can while the bet pays more than its bill, and nothing when it pays less. Their money keeps its size at the error</p>
 <div class="formula"><math display="block" alttext="e_c=\frac{h+\delta/L}{y}"><mrow><msub><mi>e</mi><mi>c</mi></msub><mo>=</mo><mfrac><mrow><mi>h</mi><mo>+</mo><mi>δ</mi><mo>/</mo><mi>L</mi></mrow><mi>y</mi></mfrac></mrow></math></div>
 <p>Write</p>
 <div class="formula"><math display="block" alttext="G(e)=b(e)\left(1-\frac{e+N(e)}{v}\right)"><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>=</mo><mi>b</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mrow><mo stretchy="true">(</mo><mrow><mn>1</mn><mo>−</mo><mfrac><mrow><mi>e</mi><mo>+</mo><mi>N</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo></mrow><mi>v</mi></mfrac></mrow><mo stretchy="true">)</mo></mrow></mrow></math></div>
 <p>An error above zero at which everything can stand still exists if and only if <math alttext="G(e)\ge a"><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>e</mi><mo stretchy="false">)</mo><mo>≥</mo><mi>a</mi></mrow></math> for some <math alttext="e"><mi>e</mi></math> with <math alttext="0\lt e\le e_c"><mrow><mn>0</mn><mo>&lt;</mo><mi>e</mi><mo>≤</mo><msub><mi>e</mi><mi>c</mi></msub></mrow></math>. If the high price also wins people by itself, <math alttext="G"><mi>G</mi></math> has one more term, and the statement is the same. For its size, let people be won by believers only, let the number of units be fixed and the correctors' money last (<math alttext="\delta=0"><mrow><mi>δ</mi><mo>=</mo><mn>0</mn></mrow></math>), so that they stop at <math alttext="e_0=h/y"><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>=</mo><mi>h</mi><mo>/</mo><mi>y</mi></mrow></math>. Let <math alttext="b"><mi>b</mi></math> be concave with <math alttext="b(0)\lt a"><mrow><mi>b</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>&lt;</mo><mi>a</mi></mrow></math>, let <math alttext="Lv\lt 1"><mrow><mi>L</mi><mi>v</mi><mo>&lt;</mo><mn>1</mn></mrow></math>, and let <math alttext="G"><mi>G</mi></math> be above <math alttext="a"><mi>a</mi></math> just between two errors <math alttext="e_1"><msub><mi>e</mi><mn>1</mn></msub></math> and <math alttext="e_2"><msub><mi>e</mi><mn>2</mn></msub></math>. If <math alttext="e_0\lt e_1"><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>&lt;</mo><msub><mi>e</mi><mn>1</mn></msub></mrow></math>, the error goes to zero from every start. If <math alttext="e_0\gt e_1"><mrow><msub><mi>e</mi><mn>0</mn></msub><mo>&gt;</mo><msub><mi>e</mi><mn>1</mn></msub></mrow></math> and the push at the start is above <math alttext="e_1"><msub><mi>e</mi><mn>1</mn></msub></math>, the error goes to the smaller of <math alttext="e_0"><msub><mi>e</mi><mn>0</mn></msub></math> and <math alttext="e_2"><msub><mi>e</mi><mn>2</mn></msub></math>, however little money the correctors have, as long as they have some. The money sets only the time.</p>
+
+<h2 class="deep-section-title">Worked numerical example</h2>
+<p>Take the monograph example with give-up rate a = 1, full-crowd push v = 1, fixed units (N(e) = 0), lasting corrector money (drain = 0), and linear recruitment b(e) = 0.5 + 4e. The net recruitment function is G(e) = (0.5 + 4e)(1 - e), which equals 1 at e1 = 0.1798 and e2 = 0.6952, and peaks at e = 0.4375.</p>
+<div class="deep-table-wrap">
+<table class="deep-table">
+<thead><tr><th>Error, e</th><th>Recruitment b(e)</th><th>Available share, 1 - e/v</th><th>G(e)</th><th>G(e) - a</th></tr></thead>
+<tbody>
+<tr><td>0.0000</td><td>0.5000</td><td>1.0000</td><td>0.5000</td><td>-0.5000</td></tr>
+<tr class="deep-highlight"><td>0.0900</td><td>0.8600</td><td>0.9100</td><td>0.7826</td><td>-0.2174</td></tr>
+<tr><td>0.1500</td><td>1.1000</td><td>0.8500</td><td>0.9350</td><td>-0.0650</td></tr>
+<tr><td>0.1798 (e1)</td><td>1.2192</td><td>0.8202</td><td>1.0000</td><td>0.0000</td></tr>
+<tr class="deep-highlight"><td>0.3000</td><td>1.7000</td><td>0.7000</td><td>1.1900</td><td>+0.1900</td></tr>
+<tr><td>0.4375 (peak)</td><td>2.2500</td><td>0.5625</td><td>1.2656</td><td>+0.2656</td></tr>
+<tr><td>0.6000</td><td>2.9000</td><td>0.4000</td><td>1.1600</td><td>+0.1600</td></tr>
+<tr><td>0.6952 (e2)</td><td>3.2808</td><td>0.3048</td><td>1.0000</td><td>0.0000</td></tr>
+<tr><td>0.8000</td><td>3.7000</td><td>0.2000</td><td>0.7400</td><td>-0.2600</td></tr>
+</tbody>
+</table>
+</div>
+<p class="deep-note">If correctors stop betting at e0 = 0.09 (below e1), belief shrinks everywhere on [0, e0] and the price returns to value from every start. If they stop at e0 = 0.30 (between e1 and e2) and initial push exceeds e1, the error settles at 0.30 regardless of how little positive money correctors start with.</p>
+<figure class="result-figure deep-figure">
+<svg xmlns="http://www.w3.org/2000/svg" class="result-svg" viewBox="0 0 640 320" role="img" aria-label="Growth function G(e) versus give-up rate a with two example caps">
+  <rect x="0" y="0" width="640" height="320" fill="var(--surface)" rx="6"/>
+  <line x1="60" y1="268.0" x2="612" y2="268.0" stroke="var(--border)" stroke-width="1"/><text x="52" y="272.0" text-anchor="end" font-size="11" fill="var(--muted)">0.00</text><line x1="60" y1="225.5" x2="612" y2="225.5" stroke="var(--border)" stroke-width="1"/><text x="52" y="229.5" text-anchor="end" font-size="11" fill="var(--muted)">0.25</text><line x1="60" y1="183.0" x2="612" y2="183.0" stroke="var(--border)" stroke-width="1"/><text x="52" y="187.0" text-anchor="end" font-size="11" fill="var(--muted)">0.50</text><line x1="60" y1="140.5" x2="612" y2="140.5" stroke="var(--border)" stroke-width="1"/><text x="52" y="144.5" text-anchor="end" font-size="11" fill="var(--muted)">0.75</text><line x1="60" y1="98.0" x2="612" y2="98.0" stroke="var(--border)" stroke-width="1"/><text x="52" y="102.0" text-anchor="end" font-size="11" fill="var(--muted)">1.00</text><line x1="60" y1="55.5" x2="612" y2="55.5" stroke="var(--border)" stroke-width="1"/><text x="52" y="59.5" text-anchor="end" font-size="11" fill="var(--muted)">1.25</text><line x1="60.0" y1="30" x2="60.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="60.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.0</text><line x1="170.4" y1="30" x2="170.4" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="170.4" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.2</text><line x1="280.8" y1="30" x2="280.8" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="280.8" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.4</text><line x1="391.2" y1="30" x2="391.2" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="391.2" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.6</text><line x1="501.6" y1="30" x2="501.6" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="501.6" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.8</text><line x1="612.0" y1="30" x2="612.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="612.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">1.0</text>
+  <polygon points="159.25,98.00 166.37,93.60 173.48,89.42 180.59,85.47 187.70,81.74 194.81,78.24 201.93,74.97 209.04,71.92 216.15,69.10 223.26,66.50 230.38,64.13 237.49,61.99 244.60,60.07 251.71,58.38 258.83,56.91 265.94,55.67 273.05,54.65 280.16,53.86 287.28,53.30 294.39,52.96 301.50,52.84 308.61,52.96 315.72,53.30 322.84,53.86 329.95,54.65 337.06,55.67 344.17,56.91 351.29,58.38 358.40,60.07 365.51,61.99 372.62,64.13 379.74,66.50 386.85,69.10 393.96,71.92 401.07,74.97 408.19,78.24 415.30,81.74 422.41,85.47 429.52,89.42 436.63,93.60 443.75,98.00 443.75,98.00 159.25,98.00" fill="var(--accent-soft)" opacity="0.9"/>
+  <line x1="60" y1="268" x2="612" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="60" y1="30" x2="60" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="60" y1="98.0" x2="612" y2="98.0" stroke="var(--bad-ink)" stroke-width="1.6" stroke-dasharray="5,4"/>
+  <text x="608" y="92.0" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--bad-ink)">a = 1.0 (give-up rate)</text>
+  <line x1="109.7" y1="30" x2="109.7" y2="268" stroke="var(--ok-ink)" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="109.7" y="43" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ok-ink)">e0 = 0.09</text>
+  <line x1="225.6" y1="30" x2="225.6" y2="268" stroke="var(--warn-border)" stroke-width="1.6" stroke-dasharray="4,3"/>
+  <text x="225.6" y="43" text-anchor="middle" font-size="10" font-weight="600" fill="var(--warn-border)">e0 = 0.30</text>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" points="60.00,183.00 65.52,177.12 71.04,171.37 76.56,165.76 82.08,160.29 87.60,154.95 93.12,149.75 98.64,144.68 104.16,139.75 109.68,134.96 115.20,130.30 120.72,125.78 126.24,121.39 131.76,117.14 137.28,113.03 142.80,109.05 148.32,105.21 153.84,101.50 159.36,97.93 164.88,94.50 170.40,91.20 175.92,88.04 181.44,85.01 186.96,82.12 192.48,79.37 198.00,76.75 203.52,74.27 209.04,71.92 214.56,69.71 220.08,67.64 225.60,65.70 231.12,63.90 236.64,62.23 242.16,60.70 247.68,59.31 253.20,58.05 258.72,56.93 264.24,55.94 269.76,55.09 275.28,54.38 280.80,53.80 286.32,53.36 291.84,53.05 297.36,52.88 302.88,52.85 308.40,52.95 313.92,53.19 319.44,53.56 324.96,54.07 330.48,54.72 336.00,55.50 341.52,56.42 347.04,57.47 352.56,58.66 358.08,59.99 363.60,61.45 369.12,63.05 374.64,64.78 380.16,66.65 385.68,68.66 391.20,70.80 396.72,73.08 402.24,75.49 407.76,78.04 413.28,80.73 418.80,83.55 424.32,86.51 429.84,89.60 435.36,92.83 440.88,96.20 446.40,99.70 451.92,103.34 457.44,107.11 462.96,111.02 468.48,115.07 474.00,119.25 479.52,123.57 485.04,128.02 490.56,132.61 496.08,137.34 501.60,142.20 507.12,147.20 512.64,152.33 518.16,157.60 523.68,163.01 529.20,168.55 534.72,174.23 540.24,180.04 545.76,185.99 551.28,192.08 556.80,198.30 562.32,204.66 567.84,211.15 573.36,217.78 578.88,224.55 584.40,231.45 589.92,238.49 595.44,245.66 600.96,252.97 606.48,260.42 612.00,268.00"/>
+  <circle cx="159.3" cy="98.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.2"/>
+  <circle cx="443.7" cy="98.0" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.2"/>
+  <text x="162.3" y="113.0" font-size="10.5" fill="var(--ink)">e1 = 0.18</text>
+  <text x="440.7" y="113.0" text-anchor="end" font-size="10.5" fill="var(--ink)">e2 = 0.70</text>
+  <text x="302.9" y="75.9" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)">G(e) &gt; a (belief lives)</text>
+  <text x="336.0" y="308" text-anchor="middle" font-size="12" fill="var(--ink)">Price error e (with a = 1, v = 1, b(e) = 0.5 + 4e, fixed units)</text>
+  <text x="16" y="149.0" text-anchor="middle" font-size="12" fill="var(--ink)" transform="rotate(-90 16 149.0)">Newcomers won per believer, G(e)</text>
+</svg>
+<figcaption>Net recruitment G(e) = (0.5 + 4e)(1 - e) compared with the give-up rate a = 1. Belief can sustain a standing error only inside the shaded band [e1, e2]. A break-even cap e0 = 0.09 cuts off the living region; a cap e0 = 0.30 leaves the error resting at 0.30.</figcaption>
+</figure>
+<h2 class="deep-section-title">How the proof works</h2>
+<ol class="deep-steps">
+<li>Set the time derivatives of believers, extra units, and correctors' money to zero to characterize a standing error above zero.</li>
+<li>Note that for money to stay constant at a positive stake, the error cannot exceed the break-even-plus-drain cap; above that level, correctors stake everything and accumulate wealth until they push the error down.</li>
+<li>Substitute the steady-state supply and the market-clearing relation into the belief equation. With zero correctors' stake, the condition that recruitment matches the give-up rate is exactly G(e) = a; with a positive stake, believers hold a larger share than e + N(e) alone, which requires G(e) strictly above a.</li>
+<li>Combine the two cases: a steady error above zero exists if and only if G(e) is at least a somewhere between 0 and the cap.</li>
+<li>For fixed units, lasting money, and concave recruitment with b(0) below a, the error below e1 always shrinks while the region between e1 and e2 feeds itself. If the cap lies below e1, every trajectory converges to zero; if it lies above e1 and the initial push exceeds e1, correctors stake all they have whenever the error exceeds the cap until wealth pushes the error down to the smaller of the cap and e2.</li>
+</ol>
 <p><em>Known, and ours.</em> Models of beliefs that spread from person to person, and of slow supply, are in print. What we add is the condition that joins believers, new units and correctors. We did not find it where we looked, and most of the works near it were read in passages only.</p>
 <p><em>Proof.</em> Proved, in a model with invented figures: Theorems 3.1 and 6.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/not-corrected/background/can-more-correction-keep-a-price-wrong.pdf"><em>Can more correction keep a price wrong?</em></a>; in the form used here Theorem 2.1 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/not-corrected/background/when-does-a-wrong-price-last.pdf"><em>When does a wrong price last?</em></a>.</p>
 <p><em>Measurements.</em> None of the numbers that decide has been measured. After all outcomes were known we held a wider account, of which this model is the core, against 43 published findings that speak against results of ours. It fits 6, fits 6 in part, does not fit 31, and explains none of the 43 better than accounts already in print. Among those against it: new units do little to close the gaps of exchange-traded funds (Petajisto, 2011), and when small American shares became dearer to trade, their prices moved less at earnings news, and not more, so dearer correcting did not make errors larger there (Lee and Watts, 2018, a working paper).</p>
 <p><em>What it does not say.</em> That an error which can stand still will last. If belief lives only on its own error, small beginnings die, and with new units or money that drains away even a larger error may end. Loans to believers can keep an error alive in another way.</p>
 <p class="small-note">Ledger record(s) listed in <em>Words and letters</em>: <code>z:thm:cond</code>, <code>z:thm:amount</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">public ledger</a>).</p>
+<div class="callout">
+  <strong>Try it yourself:</strong> Explore how parameters such as corrector capacity, risk aversion, payout rate, drain rate, and delivery delay change equilibrium errors and cycles in <a href="../test-it.html">Test it</a>.
+</div>
     </article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>

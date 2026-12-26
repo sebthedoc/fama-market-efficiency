@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,19 +51,110 @@
 
     <article class="result-body">
 <p>This holds for a hidden error with normally distributed news, if the value becomes known later or a later figure is right on average and cannot be moved by the correctors, capacity is hired for good, the correctors know the value, are many and small, and enter freely, and the other traders do not trade less because they lose more. Money for being present, shared equally, buys nothing if anybody may enter, however small, and money for capacity costs more than it must.</p>
+
+<h2>Why this matters and intuition</h2>
+<p>In Result 1, free entry leaves a mean square error of <em>V</em> = 2<em>k</em> because correctors weigh only the trading gains they keep against their capacity and trading bills. If a market wants a price more accurate than 2<em>k</em>, someone else must pay more to draw additional correction. Result 22 asks what the <em>cheapest possible</em> way to do that is, across all payment rules that cover correctors&rsquo; bills and leak nothing to the public.</p>
+<p>The answer is remarkably simple: multiply every trading gain and every trading loss of the correctors by the same factor 1 + &rho;. Because the scaling applies to both sides, each corrector simply trades (1 + &rho;) times as aggressively per unit of capacity, which keeps the ratio of trading cost to capacity rent at the exact cost-minimizing balance. That pushes the error down to <em>V</em> = 2<em>k</em>/(1 + &rho;)<sup>2</sup> and meets the theoretical minimum loss exactly.</p>
+<p>By contrast, common alternatives waste money. A flat retainer shared equally among all entrants buys no accuracy at all when tiny traders can enter freely. A subsidy per unit of capacity lowers the capacity bill without encouraging harder trading per unit, so it hits the target error with an imbalanced mix of too much capacity and too little order intensity, paying strictly more than the minimum.</p>
+
 <p><em>In a market.</em> Without extra pay the correctors leave a certain typical miss (result 1), and the other traders lose what the correctors live on. Let every gain and every loss of the correctors be doubled, at the cost of the other traders. The typical miss is halved. In the example the others lose about 2.2 times as much as before (2.1 times with the figures of Chapter 12), and no other way of paying reaches the same accuracy for less.</p>
+
+<h2>Formal statement</h2>
 <p><em>Exactly.</em> Let the price be the best public estimate, let trading costs be as in result 1, and let nobody foresee the news or the noise. Let the value <math alttext="\mu_t"><msub><mi>μ</mi><mi>t</mi></msub></math> return to its mean at the rate <math alttext="a"><mi>a</mi></math>, driven by normal news of the variance <math alttext="\Sigma"><mi mathvariant="normal">Σ</mi></math> a year, and let the noise in the orders be independent of it and have the fixed strength <math alttext="\sigma_z"><msub><mi>σ</mi><mi>z</mi></msub></math>. With <math alttext="k"><mi>k</mi></math> and <math alttext="V"><mi>V</mi></math> as in result 1, every way to pay that covers the bills of the correctors, is paid by the other traders, and tells the public nothing makes them lose at least</p>
 <div class="formula"><math display="block" alttext="\sigma_z\sqrt{2k\left(\frac{\Sigma}{V}-2a\right)}"><mrow><msub><mi>σ</mi><mi>z</mi></msub><msqrt><mrow><mn>2</mn><mi>k</mi><mrow><mo stretchy="true">(</mo><mrow><mfrac><mi mathvariant="normal">Σ</mi><mi>V</mi></mfrac><mo>−</mo><mn>2</mn><mi>a</mi></mrow><mo stretchy="true">)</mo></mrow></mrow></msqrt></mrow></math></div>
 <p>for each unit of time, if nothing is decided by lot at the start. If every gain and loss is raised by the share <math alttext="\rho"><mi>ρ</mi></math>, and <math alttext="V_0"><msub><mi>V</mi><mn>0</mn></msub></math> is above the error that follows, free entry leads to</p>
 <div class="formula"><math display="block" alttext="V=\frac{2k}{(1+\rho)^2}"><mrow><mi>V</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>k</mi></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>ρ</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow></mfrac></mrow></math></div>
 <p>and the others lose exactly the least amount. The smaller miss comes for news of any kind. The loss is the least possible only for normal news: for news that jumps between two levels the rule cost up to about 12 per cent more than the least (computed).</p>
+
+<figure class="result-figure" style="margin:1.4rem 0;">
+<svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r22-title svg-r22-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r22-title">Result 22: Optimal top-up frontier versus capacity rebate loss</title>
+  <desc id="svg-r22-desc">Comparison of the minimum loss L*(V) achieved by proportional top-up against the higher loss of a capacity rebate as target mean-square error V falls from 0.20 to 0.02.</desc>
+  <line x1="76" y1="201.7" x2="524" y2="201.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="205.7" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">1</text>
+  <line x1="76" y1="167.3" x2="524" y2="167.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="171.3" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">2</text>
+  <line x1="76" y1="133.0" x2="524" y2="133.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="137.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">3</text>
+  <line x1="76" y1="98.7" x2="524" y2="98.7" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="102.7" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">4</text>
+  <line x1="76" y1="64.3" x2="524" y2="64.3" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="68.3" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">5</text>
+  <line x1="76" y1="30.0" x2="524" y2="30.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="66" y="34.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">6</text>
+  <text x="66" y="240.0" text-anchor="end" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="76.0" y1="236" x2="76.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="76.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.02</text>
+  <line x1="150.7" y1="236" x2="150.7" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="150.7" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.05</text>
+  <line x1="275.1" y1="236" x2="275.1" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="275.1" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.10</text>
+  <line x1="399.6" y1="236" x2="399.6" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="399.6" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.15</text>
+  <line x1="524.0" y1="236" x2="524.0" y2="241" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="524.0" y="256" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">0.20</text>
+  <line x1="76" y1="236" x2="524" y2="236" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="76" y1="236" x2="76" y2="30" stroke="var(--ink)" stroke-width="1.5"/>
+  <polygon points="528,236 520,232 520,240" fill="var(--ink)"/>
+  <polygon points="76,26 72,34 80,34" fill="var(--ink)"/>
+  <text x="300.0" y="286" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Target mean square error, V (free entry = 0.20)</text>
+  <text x="20" y="133.0" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 20 133.0)">Loss to other traders, L</text>
+  <polyline fill="none" stroke="var(--bad-ink)" stroke-width="2.2" stroke-dasharray="6 4" points="76.00,49.06 80.98,64.69 85.96,77.71 90.93,88.73 95.91,98.19 100.89,106.38 105.87,113.55 110.84,119.88 115.82,125.51 120.80,130.55 125.78,135.08 130.76,139.19 135.73,142.92 140.71,146.33 145.69,149.46 150.67,152.34 155.64,155.00 160.62,157.46 165.60,159.75 170.58,161.89 175.56,163.88 180.53,165.74 185.51,167.49 190.49,169.14 195.47,170.68 200.44,172.15 205.42,173.53 210.40,174.83 215.38,176.07 220.36,177.25 225.33,178.37 230.31,179.44 235.29,180.45 240.27,181.42 245.24,182.35 250.22,183.23 255.20,184.08 260.18,184.89 265.16,185.67 270.13,186.42 275.11,187.14 280.09,187.84 285.07,188.50 290.04,189.14 295.02,189.76 300.00,190.36 304.98,190.94 309.96,191.49 314.93,192.03 319.91,192.55 324.89,193.06 329.87,193.54 334.84,194.02 339.82,194.48 344.80,194.92 349.78,195.35 354.76,195.77 359.73,196.18 364.71,196.58 369.69,196.96 374.67,197.34 379.64,197.70 384.62,198.06 389.60,198.40 394.58,198.74 399.56,199.07 404.53,199.39 409.51,199.70 414.49,200.01 419.47,200.31 424.44,200.60 429.42,200.88 434.40,201.16 439.38,201.43 444.36,201.70 449.33,201.96 454.31,202.22 459.29,202.46 464.27,202.71 469.24,202.95 474.22,203.18 479.20,203.41 484.18,203.64 489.16,203.86 494.13,204.07 499.11,204.29 504.09,204.50 509.07,204.70 514.04,204.90 519.02,205.10 524.00,205.29"/>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" points="76.00,128.52 80.98,133.63 85.96,138.08 90.93,142.02 95.91,145.53 100.89,148.69 105.87,151.55 110.84,154.16 115.82,156.55 120.80,158.74 125.78,160.78 130.76,162.67 135.73,164.43 140.71,166.08 145.69,167.62 150.67,169.07 155.64,170.44 160.62,171.73 165.60,172.96 170.58,174.12 175.56,175.23 180.53,176.28 185.51,177.28 190.49,178.24 195.47,179.16 200.44,180.03 205.42,180.88 210.40,181.68 215.38,182.46 220.36,183.21 225.33,183.93 230.31,184.63 235.29,185.30 240.27,185.94 245.24,186.57 250.22,187.18 255.20,187.76 260.18,188.33 265.16,188.88 270.13,189.42 275.11,189.94 280.09,190.44 285.07,190.93 290.04,191.41 295.02,191.87 300.00,192.33 304.98,192.77 309.96,193.19 314.93,193.61 319.91,194.02 324.89,194.42 329.87,194.81 334.84,195.19 339.82,195.56 344.80,195.92 349.78,196.28 354.76,196.63 359.73,196.97 364.71,197.30 369.69,197.63 374.67,197.94 379.64,198.26 384.62,198.56 389.60,198.86 394.58,199.16 399.56,199.45 404.53,199.73 409.51,200.01 414.49,200.29 419.47,200.55 424.44,200.82 429.42,201.08 434.40,201.33 439.38,201.58 444.36,201.83 449.33,202.07 454.31,202.31 459.29,202.55 464.27,202.78 469.24,203.00 474.22,203.23 479.20,203.45 484.18,203.67 489.16,203.88 494.13,204.09 499.11,204.30 504.09,204.50 509.07,204.70 514.04,204.90 519.02,205.10 524.00,205.29"/>
+  <circle cx="150.7" cy="169.1" r="4.2" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.4"/>
+  <circle cx="150.7" cy="152.3" r="4.0" fill="var(--bad-ink)" stroke="var(--surface)" stroke-width="1.4"/>
+  <circle cx="524.0" cy="205.3" r="4.0" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.4"/>
+  <text x="163.1" y="144.3" font-size="10.5" fill="var(--bad-ink)" font-family="system-ui, sans-serif">capacity rebate: 2.44 (1.25x)</text>
+  <text x="163.1" y="185.1" font-size="10.5" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">top-up (rho=1): 1.95</text>
+  <text x="518.0" y="195.3" text-anchor="end" font-size="10.5" fill="var(--ok-ink)" font-family="system-ui, sans-serif">free entry (rho=0): 0.89</text>
+  <text x="95.9" y="79.8" font-size="10.5" fill="var(--bad-ink)" font-family="system-ui, sans-serif">rebate</text>
+  <text x="95.9" y="148.4" font-size="10.5" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">optimal L*(V)</text>
+</svg>
+  <figcaption><strong>Result 22 (&Sigma; = 1, a = 0.5, &sigma;<sub>z</sub> = 1, k = 0.1):</strong> The proportional top-up achieves the lowest possible loss <em>L</em>*(<em>V</em>) at every target error <em>V</em> below the free-entry level 2<em>k</em> = 0.20. Subsidizing capacity instead costs strictly more, and the gap widens quickly at tighter targets.</figcaption>
+</figure>
+
+<h2>Worked numerical example</h2>
+<p>Using the parameters of Table 2 in <em>The best way to pay those who correct prices</em> (&Sigma; = 1, <em>a</em> = 0.5, &sigma;<sub><em>z</em></sub> = 1, <em>k</em> = 0.1, so <em>V</em><sub>0</sub> = 1 and free-entry error is 2<em>k</em> = 0.20), the table compares the required top-up &rho;, the least possible loss <em>L</em>*(<em>V</em>), and the loss under a capacity rebate <em>L</em>*(<em>V</em>)&thinsp;&middot;&thinsp;&frac12;(&radic;(<em>V</em>/(2<em>k</em>)) + &radic;(2<em>k</em>/<em>V</em>)).</p>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th class="num">Target V</th>
+        <th class="num">Typical error &radic;V</th>
+        <th class="num">Top-up &rho;</th>
+        <th class="num">Least loss L*(V)</th>
+        <th class="num">Capacity rebate loss</th>
+        <th class="num">Cost ratio</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td class="num">0.20</td><td class="num">0.447</td><td class="num">0.000</td><td class="num">0.8944</td><td class="num">0.8944</td><td class="num">1.000x</td></tr>
+      <tr><td class="num">0.18</td><td class="num">0.424</td><td class="num">0.054</td><td class="num">0.9545</td><td class="num">0.9558</td><td class="num">1.001x</td></tr>
+      <tr><td class="num">0.15</td><td class="num">0.387</td><td class="num">0.155</td><td class="num">1.0646</td><td class="num">1.0756</td><td class="num">1.010x</td></tr>
+      <tr><td class="num">0.10</td><td class="num">0.316</td><td class="num">0.414</td><td class="num">1.3416</td><td class="num">1.4230</td><td class="num">1.061x</td></tr>
+      <tr><td class="num">0.05</td><td class="num">0.224</td><td class="num">1.000</td><td class="num">1.9494</td><td class="num">2.4367</td><td class="num">1.250x</td></tr>
+      <tr><td class="num">0.02</td><td class="num">0.141</td><td class="num">2.162</td><td class="num">3.1305</td><td class="num">5.4447</td><td class="num">1.739x</td></tr>
+      <tr><td class="num">0.01</td><td class="num">0.100</td><td class="num">3.472</td><td class="num">4.4497</td><td class="num">10.4474</td><td class="num">2.348x</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Doubling every gain and loss (&rho; = 1) cuts the typical error &radic;<em>V</em> in half (from 0.447 to 0.224, so <em>V</em> drops from 0.20 to 0.05). The payers&rsquo; loss rises from 0.8944 to 1.9494 (about 2.18 times as much). Reaching the same accuracy with a capacity rebate costs 2.4367, or 25 per cent more than necessary. Pushing to <em>V</em> = 0.01 multiplies the waste to 2.348 times the optimum.</p>
+
+<h2>How the proof works</h2>
+<ol>
+  <li><strong>Lower bound for all rules:</strong> By the information-theoretic frontier (Theorem 1 of <em>The best way to pay those who correct prices</em>), achieving steady-state error <em>V</em> under normal news with a public that sees only the flow requires payers to cover at least the minimum total bill <em>L</em>*(<em>V</em>) = &sigma;<sub><em>z</em></sub>&radic;(2<em>k</em>(&Sigma;/<em>V</em> &minus; 2<em>a</em>)).</li>
+  <li><strong>Change of variables for the top-up:</strong> With transfer &Phi;<sub><em>i</em></sub> = &rho;<em>x</em><sub><em>i</em></sub><em>e</em>, a corrector with capacity <em>T</em><sub><em>i</em></sub> earns (1 + &rho;)<em>xe</em> &minus; <em>x</em><sup>2</sup>/(2<em>T</em><sub><em>i</em></sub>) &minus; <em>kT</em><sub><em>i</em></sub>. Defining effective capacity <em>T&prime;</em> = (1 + &rho;)<em>T</em><sub><em>i</em></sub> and effective rent <em>k&prime;</em> = <em>k</em>/(1 + &rho;)<sup>2</sup> turns this into (1 + &rho;)[<em>xe</em> &minus; <em>x</em><sup>2</sup>/(2<em>T&prime;</em>) &minus; <em>k&prime;T&prime;</em>].</li>
+  <li><strong>Match the free-entry equilibrium:</strong> Because (1 + &rho;) is a positive constant, the equilibrium is identical to the standard competitive market with rent <em>k&prime;</em>, giving <em>V</em> = 2<em>k&prime;</em> = 2<em>k</em>/(1 + &rho;)<sup>2</sup> and total loss <em>L</em> = 2<em>kT</em> = <em>L</em>*(<em>V</em>) exactly.</li>
+  <li><strong>Show alternatives are strictly worse:</strong> A capacity rebate <em>f</em> lowers rent to <em>k</em> &minus; <em>f</em> without scaling orders, giving loss ratio &frac12;(&radic;(<em>V</em>/(2<em>k</em>)) + &radic;(2<em>k</em>/<em>V</em>)) &gt; 1 for every <em>V</em> &lt; 2<em>k</em>. When the true value is never revealed, settling on an exponentially weighted average of future prices <em>Y</em><sub><em>t</em></sub> = &int;<sub>0</sub><sup>&infin;</sup>&lambda;<em>e</em><sup>&minus;(&lambda;&minus;<em>a</em>)<em>h</em></sup><em>p</em><sub><em>t</em>+<em>h</em></sub>&thinsp;<em>dh</em> reproduces the same expected top-up and blocks pushing strategies when at least half of capacity trades outside the coalition.</li>
+</ol>
+
 <p><em>Known, and ours.</em> That pay which depends on later information can steer how strongly people act on what they know is in Angeletos and Pavan (2009), with another aim. A special case, with one round of trade and penalties as the only means, is in Carré, Collin-Dufresne and Gabriel (2022). The same idea in other models is in Miller, Resnick and Zeckhauser (2005) and in Pavan, Sundaresan and Vives (2026, a working paper). We add the least loss over all ways to pay and the rule that meets it. We did not find these in what we opened. To settle on an average of prices as a guard against pushing is an old idea (Cita and Lien, 1992, seen as a record only; Hillion and Suominen, 2004), and that traders with short horizons can agree on information that has nothing to do with the value is in Froot, Scharfstein and Stein (1992). That reports checked only against each other can be faked together is known from Kong and Schoenebeck (2019). The pay rule on later prices, with its statement on pushing, was not found in what we opened.</p>
 <p><em>Proof.</em> Proved, in a model with invented figures: Theorems 1 and 3 and Proposition 4 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-large/background/best-pay.pdf"><em>The best way to pay those who correct prices</em></a>. For a value that nobody ever sees: Theorems 1, 3, 4 and 5 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-large/background/never-seen.pdf"><em>Can one pay for right prices when nobody ever sees the value?</em></a>. For the two worse rules: Theorems 7, 10 and 11 of the first text. <a href="../chapters/what-helps.html">Chapter 12</a>, Section 12.11.1, tells it in words.</p>
 <p><em>Measurements.</em> None.</p>
 <p><em>If nobody ever sees the value.</em> Then the pay can be settled on a long average of later prices, with weights that make up for the known speed at which the value returns to its mean. For normal news, with every order under the rule and correctors who all learn the news at the same time, every error <math alttext="V"><mi>V</mi></math> below <math alttext="2k"><mrow><mn>2</mn><mi>k</mi></mrow></math> that is also below the error without correctors is then an equilibrium, at the least loss (for very small errors not the only one). This assumes too that orders move the price in a straight line and that correctors receive their gains at the price. Nobody without knowledge who comes on top of the correctors gains by pushing the price, whatever their capacity, as long as all their accounts are under the rule and whoever sets the price does not react to the push. A group of the correctors themselves gains nothing by moving the price either, if at least half of all the correctors' capacity stays outside it and trades as before. Two other rules are worse. A small sum for each unit traded wasted money in computed examples, and pay on one later price lets a large enough group gain by pushing that price, as long as the others trade as before.</p>
 <p>Three things break the rule. The first is a hidden account: whoever pushes with one account outside the rule and collects with one under it gains, once their capacity is large enough. The second goes deeper. If all who should know the news agree on an invented story and trade on it as they would on the truth, the record looks perfect, the payers pay in full, and the price is further from the value than with no correctors at all. No rule that sees neither the value nor the payouts can tell them from honest correctors. If such people bear all the costs that honest ones bear, and the honest earn no profit, they lose exactly what the honest get from payouts while they hold the thing. If all gains come from selling on, that is nothing. If they then save any cost at all, no such rule that covers the bills of honest correctors is safe. The third is the cost of learning the value: to keep inventing from paying, it must be covered by the part of the trading gains that comes from payouts.</p>
 <p><em>What it does not say.</em> That real markets are like this one: orders move the price in a straight line in it, and nobody who sets the price suspects a push. What the least safe error is for a share or a house has no single answer in the model: it depends on hidden orders, on who bears which cost, and on how long things are held. The small sum for each unit traded can be milked without limit if trades between a person's own accounts are free. If those who pay leave when they lose too much, there is a least error again. And deals with a partner outside the rule could collect the raise without moving the price, so every trade must be under the rule; how to secure that is not studied.</p>
-
+<p>To explore related numerical experiments and test the model formulas interactively, visit <a href="../test-it.html">Test it</a>.</p>
     </article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>

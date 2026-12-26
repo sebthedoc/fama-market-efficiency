@@ -7,6 +7,20 @@
   <title>Result 15: Correctors live on wrong prices | The Price of Being Right</title>
   <meta name="description" content="For a large enough mistake with fixed units, how long correctors stay (not how eager believers are) sets the average error.">
   <link rel="stylesheet" href="../style.css">
+  <style>
+    .deep-section-title { font-family: Georgia, "Times New Roman", serif; font-size: 1.28rem; margin: 1.9rem 0 0.65rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--border); }
+    .deep-table-wrap { overflow-x: auto; margin: 0.9rem 0 1.25rem; }
+    .deep-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); border: 1px solid var(--border); }
+    .deep-table th, .deep-table td { padding: 0.48rem 0.7rem; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+    .deep-table th:first-child, .deep-table td:first-child { text-align: left; }
+    .deep-table thead th { background: var(--accent-soft); color: var(--ink); font-weight: 600; font-size: 0.84rem; }
+    .deep-table tbody tr:last-child td { border-bottom: none; }
+    .deep-table tr.deep-highlight td { background: var(--accent-soft); font-weight: 600; }
+    .deep-steps { margin: 0.6rem 0 1.2rem; padding-left: 1.35rem; }
+    .deep-steps li { margin: 0 0 0.55rem; }
+    .deep-figure { margin: 1.15rem 0 1.45rem; }
+    .deep-note { font-size: 0.88rem; color: var(--muted); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -17,7 +31,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +41,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -48,15 +65,66 @@
 
     <article class="result-body">
 <p>This holds over many years for a mistake that renews itself, if the number of units is fixed, nothing happens by chance, and correctors hold their bets also while nothing is earned. Correction that works leaves its own workers without pay. They go, and the mistake grows again from what is left of it.</p>
+<h2 class="deep-section-title">Why this matters and intuition</h2>
+<p>Effective correction contains a built-in tension: when correctors keep a price right, they earn nothing from the error. Meanwhile, their capital gradually drains away as clients withdraw money or operating costs accumulate. Once enough capital has left, the mistake regrows until it is large enough to pay the remaining correctors to stay.</p>
+<p>That balance pins down the long-run average error without needing to know how enthusiastically believers recruit newcomers. As long as the mistake alone would grow larger than the zero-growth error of correctors' money, the average error equals the exact level at which correctors' net capital neither shrinks nor explodes over time.</p>
+<p>The formula also highlights the role of return-chasing inflows. When new money flows in after past gains, correctors replenish faster during profitable episodes, which lowers the long-run mean error by a factor of 1/(1 + c). However, delays in those inflows can destabilize a quiet resting error into long cycles of quiet periods followed by sharp rebounds.</p>
 <p><em>In a market.</em> If 5 per cent of the correctors' money leaves in a year, and a price of twice the value would earn them 20 per cent a year on it, the price is on average a quarter too high, however eager the believers are. This is so if new money does not follow past gains, and if the mistake left alone would grow past a quarter. More money at the start mostly buys quiet years. If correctors stay twice as long, the average error is halved, as long as the mistake left alone would grow larger than the average was before.</p>
 <p><em>Exactly.</em> Let the price never be below the value 1, and let <math alttext="e"><mi>e</mi></math> be the error. Correctors stake <math alttext="L"><mi>L</mi></math> units for each unit of money while there is an error, or as many as hold the price at the value. A unit earns <math alttext="ye"><mrow><mi>y</mi><mi>e</mi></mrow></math> a year. The share <math alttext="\delta"><mi>δ</mi></math> of the money leaves each year, and new money follows past gains with the strength <math alttext="c\ge 0"><mrow><mi>c</mi><mo>≥</mo><mn>0</mn></mrow></math> and a finite mean delay. Believers give up at a steady rate, are won in proportion to the error out of a limited crowd, and can push by at most <math alttext="v"><mi>v</mi></math>, with <math alttext="Lv\lt 1"><mrow><mi>L</mi><mi>v</mi><mo>&lt;</mo><mn>1</mn></mrow></math>. If the money neither dies out nor grows without limit, the mean error over a long time is</p>
 <div class="formula"><math display="block" alttext="e_m=\frac{\delta}{Ly(1+c)}"><mrow><msub><mi>e</mi><mi>m</mi></msub><mo>=</mo><mfrac><mi>δ</mi><mrow><mi>L</mi><mi>y</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></div>
 <p>If each believer would win more than one other while few believe and nobody corrects, and no believers come from outside, let <math alttext="E"><mi>E</mi></math> be the full size to which the error then grows without correctors. A mistake that has not ended has the smaller of <math alttext="E"><mi>E</mi></math> and <math alttext="e_m"><msub><mi>e</mi><mi>m</mi></msub></math> as its mean error in the long run. If <math alttext="e_m\gt E"><mrow><msub><mi>e</mi><mi>m</mi></msub><mo>&gt;</mo><mi>E</mi></mrow></math>, the correctors die out beside an error that is visible and pays.</p>
+
+<h2 class="deep-section-title">Worked numerical example</h2>
+<p>Using the monograph's parameter set (a = 0.2, recruitment slope 0.8 so n = 4, maximum push v = 2, full standalone error E = 1.50, gearing L = 0.4, payout y = 0.5), the table calculates the exact long-run mean error, the corrector reproduction number m, and whether correctors survive beside the mistake.</p>
+<div class="deep-table-wrap">
+<table class="deep-table">
+<thead><tr><th>Chasing c</th><th>Drain rate</th><th>e_m = d / (Ly(1+c))</th><th>Mean min(E, e_m)</th><th>1/n + 1/m</th><th>Outcome</th></tr></thead>
+<tbody>
+<tr class="deep-highlight"><td>0.0</td><td>0.05</td><td>0.2500</td><td>0.2500</td><td>0.3750</td><td>Coexist</td></tr>
+<tr><td>0.0</td><td>0.14</td><td>0.7000</td><td>0.7000</td><td>0.6000</td><td>Coexist</td></tr>
+<tr><td>1.2</td><td>0.14</td><td>0.3182</td><td>0.3182</td><td>0.4091</td><td>Coexist</td></tr>
+<tr><td>1.2</td><td>0.25</td><td>0.5682</td><td>0.5682</td><td>0.5341</td><td>Coexist</td></tr>
+<tr><td>0.0</td><td>0.30</td><td>1.5000</td><td>1.5000</td><td>1.0000</td><td>Boundary</td></tr>
+<tr class="deep-highlight"><td>0.0</td><td>0.35</td><td>1.7500</td><td>1.5000</td><td>1.1250</td><td>Correctors die out</td></tr>
+</tbody>
+</table>
+</div>
+<p class="deep-note">When the drain rate reaches 0.30 (with c = 0), e_m meets the standalone error E = 1.50. Above that point, the mistake cannot pay enough to sustain correctors even at its full size, so correctors vanish despite a visible error.</p>
+<figure class="result-figure deep-figure">
+<svg xmlns="http://www.w3.org/2000/svg" class="result-svg" viewBox="0 0 640 320" role="img" aria-label="Long-run mean error versus corrector drain rate delta">
+  <rect x="0" y="0" width="640" height="320" fill="var(--surface)" rx="6"/>
+  <line x1="60" y1="268.0" x2="612" y2="268.0" stroke="var(--border)" stroke-width="1"/><text x="52" y="272.0" text-anchor="end" font-size="11" fill="var(--muted)">0.0</text><line x1="60" y1="228.3" x2="612" y2="228.3" stroke="var(--border)" stroke-width="1"/><text x="52" y="232.3" text-anchor="end" font-size="11" fill="var(--muted)">0.3</text><line x1="60" y1="188.7" x2="612" y2="188.7" stroke="var(--border)" stroke-width="1"/><text x="52" y="192.7" text-anchor="end" font-size="11" fill="var(--muted)">0.6</text><line x1="60" y1="149.0" x2="612" y2="149.0" stroke="var(--border)" stroke-width="1"/><text x="52" y="153.0" text-anchor="end" font-size="11" fill="var(--muted)">0.9</text><line x1="60" y1="109.3" x2="612" y2="109.3" stroke="var(--border)" stroke-width="1"/><text x="52" y="113.3" text-anchor="end" font-size="11" fill="var(--muted)">1.2</text><line x1="60" y1="69.7" x2="612" y2="69.7" stroke="var(--border)" stroke-width="1"/><text x="52" y="73.7" text-anchor="end" font-size="11" fill="var(--muted)">1.5</text><line x1="60.0" y1="30" x2="60.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="60.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.0</text><line x1="129.0" y1="30" x2="129.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="129.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.1</text><line x1="198.0" y1="30" x2="198.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="198.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.2</text><line x1="267.0" y1="30" x2="267.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="267.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.3</text><line x1="336.0" y1="30" x2="336.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="336.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.4</text><line x1="405.0" y1="30" x2="405.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="405.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.5</text><line x1="474.0" y1="30" x2="474.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="474.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.6</text><line x1="543.0" y1="30" x2="543.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="543.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.7</text><line x1="612.0" y1="30" x2="612.0" y2="268" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3"/><text x="612.0" y="286" text-anchor="middle" font-size="11" fill="var(--muted)">0.8</text>
+  <line x1="60" y1="268" x2="612" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="60" y1="30" x2="60" y2="268" stroke="var(--ink)" stroke-width="1.2"/>
+  <line x1="60" y1="69.7" x2="612" y2="69.7" stroke="var(--bad-ink)" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="68" y="63.7" font-size="10.5" font-weight="600" fill="var(--bad-ink)">Full error alone, E = 1.50 (correctors die out above)</text>
+  <polyline fill="none" stroke="var(--ok-ink)" stroke-width="2.5" points="60.00,268.00 66.90,264.99 73.80,261.99 80.70,258.98 87.60,255.98 94.50,252.97 101.40,249.97 108.30,246.96 115.20,243.96 122.10,240.95 129.00,237.95 135.90,234.94 142.80,231.94 149.70,228.93 156.60,225.93 163.50,222.92 170.40,219.92 177.30,216.91 184.20,213.91 191.10,210.90 198.00,207.90 204.90,204.89 211.80,201.89 218.70,198.88 225.60,195.88 232.50,192.87 239.40,189.87 246.30,186.86 253.20,183.86 260.10,180.85 267.00,177.85 273.90,174.84 280.80,171.84 287.70,168.83 294.60,165.83 301.50,162.82 308.40,159.82 315.30,156.81 322.20,153.81 329.10,150.80 336.00,147.80 342.90,144.79 349.80,141.79 356.70,138.78 363.60,135.78 370.50,132.77 377.40,129.77 384.30,126.76 391.20,123.76 398.10,120.75 405.00,117.75 411.90,114.74 418.80,111.74 425.70,108.73 432.60,105.73 439.50,102.72 446.40,99.72 453.30,96.71 460.20,93.71 467.10,90.70 474.00,87.70 480.90,84.69 487.80,81.69 494.70,78.68 501.60,75.68 508.50,72.67 515.40,69.67 522.30,69.67 529.20,69.67 536.10,69.67 543.00,69.67 549.90,69.67 556.80,69.67 563.70,69.67 570.60,69.67 577.50,69.67 584.40,69.67 591.30,69.67 598.20,69.67 605.10,69.67 612.00,69.67"/>
+  <polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="60.00,268.00 66.90,261.39 73.80,254.78 80.70,248.17 87.60,241.56 94.50,234.94 101.40,228.33 108.30,221.72 115.20,215.11 122.10,208.50 129.00,201.89 135.90,195.28 142.80,188.67 149.70,182.06 156.60,175.44 163.50,168.83 170.40,162.22 177.30,155.61 184.20,149.00 191.10,142.39 198.00,135.78 204.90,129.17 211.80,122.56 218.70,115.94 225.60,109.33 232.50,102.72 239.40,96.11 246.30,89.50 253.20,82.89 260.10,76.28 267.00,69.67 273.90,69.67 280.80,69.67 287.70,69.67 294.60,69.67 301.50,69.67 308.40,69.67 315.30,69.67 322.20,69.67 329.10,69.67 336.00,69.67 342.90,69.67 349.80,69.67 356.70,69.67 363.60,69.67 370.50,69.67 377.40,69.67 384.30,69.67 391.20,69.67 398.10,69.67 405.00,69.67 411.90,69.67 418.80,69.67 425.70,69.67 432.60,69.67 439.50,69.67 446.40,69.67 453.30,69.67 460.20,69.67 467.10,69.67 474.00,69.67 480.90,69.67 487.80,69.67 494.70,69.67 501.60,69.67 508.50,69.67 515.40,69.67 522.30,69.67 529.20,69.67 536.10,69.67 543.00,69.67 549.90,69.67 556.80,69.67 563.70,69.67 570.60,69.67 577.50,69.67 584.40,69.67 591.30,69.67 598.20,69.67 605.10,69.67 612.00,69.67"/>
+  <circle cx="267.0" cy="69.7" r="4" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.2"/>
+  <circle cx="515.4" cy="69.7" r="4" fill="var(--ok-ink)" stroke="var(--surface)" stroke-width="1.2"/>
+  <text x="184.2" y="127.8" text-anchor="end" font-size="10.5" font-weight="600" fill="var(--accent)">c = 0 (no chasing)</text>
+  <text x="377.4" y="159.6" font-size="10.5" font-weight="600" fill="var(--ok-ink)">c = 1.2 (chasing gains)</text>
+  <text x="336.0" y="308" text-anchor="middle" font-size="12" fill="var(--ink)">Drain rate of correctors' money, delta (per year)</text>
+  <text x="16" y="149.0" text-anchor="middle" font-size="12" fill="var(--ink)" transform="rotate(-90 16 149.0)">Long-run mean error, min(E, e_m)</text>
+</svg>
+<figcaption>Long-run mean error min(E, e_m) versus corrector drain rate delta for c = 0 (no return-chasing inflows) and c = 1.2 (new money follows past gains), with L = 0.4, y = 0.5, v = 2, and standalone error E = 1.50.</figcaption>
+</figure>
+<h2 class="deep-section-title">How the proof works</h2>
+<ol class="deep-steps">
+<li>Write the growth rate of log corrector wealth as the instant return (gearing times payout times error, minus gearing times price-change) plus return-chasing inflows minus the drain rate.</li>
+<li>Integrate over a long time interval [0, T]. Because the delay distribution for inflows has a finite mean, the integral of the delayed return equals the integral of the instant return minus a bounded amount still in transit.</li>
+<li>Collect the price-change terms: the integral of the derivative of error reduces to a boundary term, which is bounded because the error is bounded. Thus total error over [0, T] equals delta times T divided by Ly(1+c), up to a bounded remainder.</li>
+<li>Divide by T. If corrector wealth stays bounded away from both zero and infinity, the change in log wealth divided by T goes to zero, forcing the long-run mean error to equal e_m.</li>
+<li>For coexistence with a self-renewing mistake (no outside trickle), integrate the belief equation: if the mistake survives, its long-run mean error cannot exceed E. Thus if e_m exceeds E, correctors cannot maintain bounded wealth and must die out.</li>
+</ol>
 <p><em>Known, and ours.</em> That money leaves those who bet against wrong prices after losses is from Shleifer and Vishny (1997), and that prevention which works removes its own reason is known from vaccination (Geoffard and Philipson, 1997). Both were read in summary only. That a fund lives in the long run only if its money grows by nothing on average is an old way of reasoning. We add what follows for the size of the error. No wider search was made.</p>
 <p><em>Proof.</em> Proved, in a model with invented figures: Theorems 2.1 and 2.2 of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/not-corrected/background/who-stays-to-correct.pdf"><em>Who stays to correct?</em></a>.</p>
 <p><em>Measurements.</em> None. Nobody has measured, as far as we know, how fast correctors leave an error that lasts, and we have not held this result against published studies.</p>
 <p><em>What it does not say.</em> Why correctors leave: that is put in. If they can put the price right at the start, stay at least as long as believers do, and no believers come from outside, the mistake ends for good (for <math alttext="c=0"><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow></math>). If the error also swings by chance, a short argument, which is not a theorem of the text, says that its average is larger (again for <math alttext="c=0"><mrow><mi>c</mi><mo>=</mo><mn>0</mn></mrow></math>).</p>
 <p class="small-note">Ledger record(s) listed in <em>Words and letters</em>: <code>w:thm:mean</code>, <code>w:thm:both</code> (<a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">public ledger</a>).</p>
+<div class="callout">
+  <strong>Try it yourself:</strong> Explore how parameters such as corrector capacity, risk aversion, payout rate, drain rate, and delivery delay change equilibrium errors and cycles in <a href="../test-it.html">Test it</a>.
+</div>
     </article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>

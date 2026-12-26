@@ -17,7 +17,9 @@
         <a href="../index.html">Overview</a>
         <a class="active" href="../our-results.html">Results</a>
         <a href="../solved-problems.html">Open problems solved</a>
+        <a href="../disagreements.html">Disagreements</a>
         <a href="../chapters/index.html">The monograph</a>
+        <a href="../test-it.html">Empirical tests</a>
         <a href="../open-questions.html">Open questions</a>
         <a href="../checked.html">How it is checked</a>
         <a href="../swarm.html">Swarm</a>
@@ -25,6 +27,7 @@
         <a href="../history.html">Releases</a>
         <a href="../take-part.html">Take part</a>
         <a href="../about.html">About</a>
+        <a href="../funding.html">Funding</a>
       </nav>
     </div>
   </header>
@@ -47,17 +50,131 @@
     
 
     <article class="result-body">
+
 <p>This holds for a corrector whose bill runs also while there is no gap, and who must decide before seeing one. If no news disturbs the bet and gaps are typically twice as large, a careful person holds half as much and runs the same risk for the same gain. The size drops out, and the speed is left. News only lowers what the work is worth.</p>
 <p><em>In a market.</em> Let mistakes halve in 3.5 years. To somebody of ordinary caution the work is worth at most 3.7 per cent of their wealth a year. If data, staff and time cost them 4 per cent a year, they do not take it up, whether gaps are typically 5 per cent or 50. With gaps of typically 30 per cent in a single share that moves by 25 per cent a year on news, it is worth only about 0.7 per cent.</p>
 <p><em>Exactly.</em> Let the gap be a normal process that is drawn back to zero at the constant speed <math alttext="\nu"><mi>ν</mi></math>, long in motion, and independent of the news. Let the corrector be small, trade without fees, borrow freely, leave on a day that has nothing to do with the gap or the news, and have a constant relative risk aversion <math alttext="\gamma \gt 1"><mrow><mi>γ</mi><mo>&gt;</mo><mn>1</mn></mrow></math>. Nobody else corrects. The bill is the share <math alttext="\chi"><mi>χ</mi></math> of their wealth a year. The work does not pay if</p>
 <div class="formula"><math display="block" alttext="\chi\ge\frac{\nu}{2(1+\sqrt{\gamma})}"><mrow><mi>χ</mi><mo>≥</mo><mfrac><mi>ν</mi><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msqrt><mi>γ</mi></msqrt><mo stretchy="false">)</mo></mrow></mfrac></mrow></math></div>
 <p>Without news no lower limit would do for somebody who can stay long enough. In the example <math alttext="\nu=0.2"><mrow><mi>ν</mi><mo>=</mo><mn>0.2</mn></mrow></math> and <math alttext="\gamma=3"><mrow><mi>γ</mi><mo>=</mo><mn>3</mn></mrow></math>.</p>
+
+    <h2>Why this matters &amp; intuition</h2>
+    <p>When people argue that a large mispricing must eventually be corrected, they usually imagine a corrector who steps in only after the mispricing appears. Result 6 applies to a different kind of corrector: a <em>standing</em> corrector whose operating bill (staff, data, systems, and attention) runs even when there is no gap, who must decide whether to enter before seeing the gap, and whose exit date is independent of both the gap and the news.</p>
+    <p>Why does the size of the gap disappear from the ceiling without news? Because a corrector with constant relative risk aversion &gamma; &gt; 1 scales their position inversely with the typical gap size. If gaps are twice as large, the corrector holds half as many units, takes the same risk, and collects the same expected gain. Only the speed &nu; at which the gap reverts to zero remains in the formula. If &nu; is too small relative to the annual running bill &chi;, the work does not pay whether typical gaps are 5 per cent or 50 per cent.</p>
+    <p>Adding independent news about the fundamental value lowers the ceiling further, because the corrector can no longer isolate the reversion of the gap from random price moves. The variance share &rho; = <em>s</em><sup>2</sup> / (<em>s</em><sup>2</sup> + <em>w</em><sup>2</sup>) measures how much of the bet's variance comes from the gap itself. As news volatility <em>w</em> grows large relative to gap volatility <em>s</em>, &rho; shrinks toward zero and the asymptotic value of the strategy collapses rapidly.</p>
+
+    <h2>Worked numerical example</h2>
+    <p>The first table evaluates the no-news ceiling &chi;<sub>max</sub> = &nu; / [2(1 + &radic;&gamma;)] across four reversion speeds and four levels of constant relative risk aversion &gamma;. The second table holds &nu; = 0.2 (half-life 3.5 years), &gamma; = 3, and typical gap size &radic;<em>v<sub>f</sub></em> = 30 per cent (so <em>s</em> = &radic;(2&nu;<em>v<sub>f</sub></em>) = 18.97 per cent a year), and varies the annual news volatility <em>w</em> using Proposition 4.2.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th>Half-life (speed &nu;)</th>
+            <th>&gamma; = 2</th>
+            <th>&gamma; = 3</th>
+            <th>&gamma; = 5</th>
+            <th>&gamma; = 10</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>6.9 years (&nu; = 0.1)</td><td class="num">2.07%</td><td class="num">1.83%</td><td class="num">1.55%</td><td class="num">1.20%</td></tr>
+          <tr><td>3.5 years (&nu; = 0.2)</td><td class="num">4.14%</td><td class="num">3.66%</td><td class="num">3.09%</td><td class="num">2.40%</td></tr>
+          <tr><td>1.4 years (&nu; = 0.5)</td><td class="num">10.36%</td><td class="num">9.15%</td><td class="num">7.73%</td><td class="num">6.01%</td></tr>
+          <tr><td>8.3 months (&nu; = 1.0)</td><td class="num">20.71%</td><td class="num">18.30%</td><td class="num">15.45%</td><td class="num">12.01%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table class="stack">
+        <thead>
+          <tr>
+            <th>News volatility <em>w</em></th>
+            <th>Gap variance share &rho;</th>
+            <th>Asymptotic worth <em>R</em>(&rho;)</th>
+            <th>Comparison with &chi; = 4%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="num">0% (no news)</td><td class="num">1.000</td><td class="num">3.66%</td><td>Does not pay</td></tr>
+          <tr><td class="num">5% (quiet pair)</td><td class="num">0.935</td><td class="num">3.15%</td><td>Does not pay</td></tr>
+          <tr><td class="num">10%</td><td class="num">0.783</td><td class="num">2.23%</td><td>Does not pay</td></tr>
+          <tr><td class="num">25% (single share)</td><td class="num">0.366</td><td class="num">0.75%</td><td>Does not pay</td></tr>
+          <tr><td class="num">40%</td><td class="num">0.184</td><td class="num">0.34%</td><td>Does not pay</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="result-figure"><svg class="result-svg" viewBox="0 0 560 300" role="img" aria-labelledby="svg-r6-title svg-r6-desc" xmlns="http://www.w3.org/2000/svg">
+  <title id="svg-r6-title">Result 6: Maximum standing bill as a fraction of fading speed</title>
+  <desc id="svg-r6-desc">Plot of the asymptotic highest standing bill R(rho)/nu against relative risk aversion gamma from 1 to 10, for three values of the gap variance share rho: 1.0 (no news), 0.5, and 0.1. At gamma=3 and rho=1 the ceiling is 0.183 times nu.</desc>
+  <line x1="76.0" y1="197.6" x2="518.0" y2="197.6" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="71.0" y1="197.6" x2="76.0" y2="197.6" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="66" y="201.6" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.05</text>
+  <line x1="76.0" y1="157.2" x2="518.0" y2="157.2" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="71.0" y1="157.2" x2="76.0" y2="157.2" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="66" y="161.2" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.10</text>
+  <line x1="76.0" y1="116.8" x2="518.0" y2="116.8" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="71.0" y1="116.8" x2="76.0" y2="116.8" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="66" y="120.8" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.15</text>
+  <line x1="76.0" y1="76.4" x2="518.0" y2="76.4" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="71.0" y1="76.4" x2="76.0" y2="76.4" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="66" y="80.4" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.20</text>
+  <line x1="76.0" y1="36.0" x2="518.0" y2="36.0" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="71.0" y1="36.0" x2="76.0" y2="36.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="66" y="40.0" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0.25</text>
+  <!-- Shaded region above no-news ceiling -->
+  <polygon points="77.0,37.0 81.4,41.3 85.8,45.2 90.2,48.8 94.6,52.2 99.0,55.4 103.4,58.3 107.9,61.1 112.3,63.7 116.7,66.2 121.1,68.6 125.5,70.8 129.9,73.0 134.3,75.0 138.7,77.0 143.1,78.9 147.5,80.6 152.0,82.4 156.4,84.0 160.8,85.6 165.2,87.1 169.6,88.6 174.0,90.1 178.4,91.4 182.8,92.8 187.2,94.1 191.6,95.3 196.1,96.5 200.5,97.7 204.9,98.9 209.3,100.0 213.7,101.1 218.1,102.1 222.5,103.1 226.9,104.1 231.3,105.1 235.7,106.1 240.2,107.0 244.6,107.9 249.0,108.8 253.4,109.6 257.8,110.5 262.2,111.3 266.6,112.1 271.0,112.9 275.4,113.7 279.9,114.4 284.3,115.2 288.7,115.9 293.1,116.6 297.5,117.3 301.9,118.0 306.3,118.7 310.7,119.3 315.1,120.0 319.5,120.6 324.0,121.2 328.4,121.8 332.8,122.4 337.2,123.0 341.6,123.6 346.0,124.2 350.4,124.7 354.8,125.3 359.2,125.8 363.6,126.4 368.1,126.9 372.5,127.4 376.9,127.9 381.3,128.4 385.7,128.9 390.1,129.4 394.5,129.9 398.9,130.3 403.3,130.8 407.7,131.3 412.2,131.7 416.6,132.2 421.0,132.6 425.4,133.0 429.8,133.5 434.2,133.9 438.6,134.3 443.0,134.7 447.4,135.1 451.8,135.5 456.3,135.9 460.7,136.3 465.1,136.7 469.5,137.1 473.9,137.4 478.3,137.8 482.7,138.2 487.1,138.5 491.5,138.9 495.9,139.2 500.4,139.6 504.8,139.9 509.2,140.3 513.6,140.6 518.0,140.9 518.0,36.0 76.0,36.0" fill="var(--bad-bg)" opacity="0.45"/>
+  <!-- Axes -->
+  <line x1="76.0" y1="238.0" x2="524.0" y2="238.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <line x1="76.0" y1="238.0" x2="76.0" y2="26.0" stroke="var(--ink)" stroke-width="1.6"/>
+  <polygon points="528.0,238.0 520.0,234.0 520.0,242.0" fill="var(--ink)"/>
+  <polygon points="76.0,22.0 72.0,30.0 80.0,30.0" fill="var(--ink)"/>
+  <!-- Curves -->
+  <polyline points="77.0,37.0 81.4,41.3 85.8,45.2 90.2,48.8 94.6,52.2 99.0,55.4 103.4,58.3 107.9,61.1 112.3,63.7 116.7,66.2 121.1,68.6 125.5,70.8 129.9,73.0 134.3,75.0 138.7,77.0 143.1,78.9 147.5,80.6 152.0,82.4 156.4,84.0 160.8,85.6 165.2,87.1 169.6,88.6 174.0,90.1 178.4,91.4 182.8,92.8 187.2,94.1 191.6,95.3 196.1,96.5 200.5,97.7 204.9,98.9 209.3,100.0 213.7,101.1 218.1,102.1 222.5,103.1 226.9,104.1 231.3,105.1 235.7,106.1 240.2,107.0 244.6,107.9 249.0,108.8 253.4,109.6 257.8,110.5 262.2,111.3 266.6,112.1 271.0,112.9 275.4,113.7 279.9,114.4 284.3,115.2 288.7,115.9 293.1,116.6 297.5,117.3 301.9,118.0 306.3,118.7 310.7,119.3 315.1,120.0 319.5,120.6 324.0,121.2 328.4,121.8 332.8,122.4 337.2,123.0 341.6,123.6 346.0,124.2 350.4,124.7 354.8,125.3 359.2,125.8 363.6,126.4 368.1,126.9 372.5,127.4 376.9,127.9 381.3,128.4 385.7,128.9 390.1,129.4 394.5,129.9 398.9,130.3 403.3,130.8 407.7,131.3 412.2,131.7 416.6,132.2 421.0,132.6 425.4,133.0 429.8,133.5 434.2,133.9 438.6,134.3 443.0,134.7 447.4,135.1 451.8,135.5 456.3,135.9 460.7,136.3 465.1,136.7 469.5,137.1 473.9,137.4 478.3,137.8 482.7,138.2 487.1,138.5 491.5,138.9 495.9,139.2 500.4,139.6 504.8,139.9 509.2,140.3 513.6,140.6 518.0,140.9" fill="none" stroke="var(--accent)" stroke-width="2.8" stroke-linejoin="round"/>
+  <polyline points="77.0,138.2 81.4,143.5 85.8,148.2 90.2,152.4 94.6,156.2 99.0,159.7 103.4,163.0 107.9,165.9 112.3,168.6 116.7,171.2 121.1,173.5 125.5,175.7 129.9,177.7 134.3,179.6 138.7,181.4 143.1,183.1 147.5,184.7 152.0,186.2 156.4,187.6 160.8,188.9 165.2,190.2 169.6,191.4 174.0,192.5 178.4,193.6 182.8,194.7 187.2,195.7 191.6,196.6 196.1,197.5 200.5,198.4 204.9,199.2 209.3,200.0 213.7,200.8 218.1,201.5 222.5,202.2 226.9,202.9 231.3,203.5 235.7,204.2 240.2,204.8 244.6,205.3 249.0,205.9 253.4,206.5 257.8,207.0 262.2,207.5 266.6,208.0 271.0,208.5 275.4,208.9 279.9,209.4 284.3,209.8 288.7,210.2 293.1,210.6 297.5,211.0 301.9,211.4 306.3,211.8 310.7,212.2 315.1,212.5 319.5,212.9 324.0,213.2 328.4,213.5 332.8,213.8 337.2,214.1 341.6,214.4 346.0,214.7 350.4,215.0 354.8,215.3 359.2,215.6 363.6,215.8 368.1,216.1 372.5,216.4 376.9,216.6 381.3,216.9 385.7,217.1 390.1,217.3 394.5,217.6 398.9,217.8 403.3,218.0 407.7,218.2 412.2,218.4 416.6,218.6 421.0,218.8 425.4,219.0 429.8,219.2 434.2,219.4 438.6,219.6 443.0,219.8 447.4,219.9 451.8,220.1 456.3,220.3 460.7,220.4 465.1,220.6 469.5,220.8 473.9,220.9 478.3,221.1 482.7,221.2 487.1,221.4 491.5,221.5 495.9,221.7 500.4,221.8 504.8,222.0 509.2,222.1 513.6,222.2 518.0,222.4" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-dasharray="7 4" stroke-linejoin="round" opacity="0.8"/>
+  <polyline points="77.0,218.2 81.4,219.7 85.8,220.9 90.2,222.1 94.6,223.0 99.0,223.9 103.4,224.7 107.9,225.4 112.3,226.0 116.7,226.6 121.1,227.1 125.5,227.5 129.9,228.0 134.3,228.4 138.7,228.7 143.1,229.1 147.5,229.4 152.0,229.7 156.4,230.0 160.8,230.2 165.2,230.5 169.6,230.7 174.0,230.9 178.4,231.1 182.8,231.3 187.2,231.5 191.6,231.6 196.1,231.8 200.5,232.0 204.9,232.1 209.3,232.2 213.7,232.4 218.1,232.5 222.5,232.6 226.9,232.7 231.3,232.9 235.7,233.0 240.2,233.1 244.6,233.2 249.0,233.3 253.4,233.3 257.8,233.4 262.2,233.5 266.6,233.6 271.0,233.7 275.4,233.8 279.9,233.8 284.3,233.9 288.7,234.0 293.1,234.0 297.5,234.1 301.9,234.2 306.3,234.2 310.7,234.3 315.1,234.3 319.5,234.4 324.0,234.4 328.4,234.5 332.8,234.5 337.2,234.6 341.6,234.6 346.0,234.7 350.4,234.7 354.8,234.8 359.2,234.8 363.6,234.9 368.1,234.9 372.5,234.9 376.9,235.0 381.3,235.0 385.7,235.0 390.1,235.1 394.5,235.1 398.9,235.1 403.3,235.2 407.7,235.2 412.2,235.2 416.6,235.3 421.0,235.3 425.4,235.3 429.8,235.4 434.2,235.4 438.6,235.4 443.0,235.4 447.4,235.5 451.8,235.5 456.3,235.5 460.7,235.5 465.1,235.6 469.5,235.6 473.9,235.6 478.3,235.6 482.7,235.7 487.1,235.7 491.5,235.7 495.9,235.7 500.4,235.8 504.8,235.8 509.2,235.8 513.6,235.8 518.0,235.8" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="3 4" stroke-linejoin="round"/>
+  <!-- Highlight gamma = 3 -->
+  <line x1="174.2" y1="90.1" x2="174.2" y2="238.0" stroke="var(--accent)" stroke-width="1" stroke-dasharray="3 3" opacity="0.6"/>
+  <circle cx="174.2" cy="90.1" r="4.8" fill="var(--accent)" stroke="var(--surface)" stroke-width="1.6"/>
+  <circle cx="174.2" cy="192.6" r="3.6" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.2"/>
+  <text x="66" y="242.0" text-anchor="end" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">0</text>
+  <line x1="76.0" y1="238.0" x2="76.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="76.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">1</text>
+  <line x1="125.1" y1="238.0" x2="125.1" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="125.1" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">2</text>
+  <line x1="174.2" y1="238.0" x2="174.2" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="174.2" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">3</text>
+  <line x1="272.4" y1="238.0" x2="272.4" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="272.4" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">5</text>
+  <line x1="370.7" y1="238.0" x2="370.7" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="370.7" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">7</text>
+  <line x1="518.0" y1="238.0" x2="518.0" y2="243.0" stroke="var(--ink)" stroke-width="1.2"/>
+  <text x="518.0" y="259" text-anchor="middle" font-size="11.5" fill="var(--muted)" font-family="system-ui, sans-serif">10</text>
+  <text x="22" y="138" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif" transform="rotate(-90 22 138)">Highest bill / speed, &#x03C7;/&#x03BD;</text>
+  <text x="297" y="284" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">Constant relative risk aversion, &#x03B3;</text>
+  <!-- Labels -->
+  <text x="360.8" y="53.8" text-anchor="middle" font-size="11.2" font-weight="700" fill="var(--bad-ink)" font-family="system-ui, sans-serif">Does not pay for any gap size</text>
+  <text x="184.2" y="80.1" text-anchor="start" font-size="11" font-weight="600" fill="var(--accent)" font-family="system-ui, sans-serif">&#x03B3; = 3: 0.183&#x03BD;</text>
+  <text x="419.8" y="126.5" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)" font-family="system-ui, sans-serif">&#x03C1; = 1 (no news)</text>
+  <text x="419.8" y="183.1" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)" font-family="system-ui, sans-serif">&#x03C1; = 0.5</text>
+  <text x="419.8" y="222.6" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="system-ui, sans-serif">&#x03C1; = 0.1 (heavy news)</text>
+</svg><figcaption>Highest sustainable annual bill as a multiple of reversion speed &nu;, plotted against relative risk aversion &gamma; from Theorem 4.1 (&rho; = 1) and Proposition 4.2 (&rho; = 0.5 and &rho; = 0.1). Any bill above the curve fails to pay regardless of how large typical gaps are.</figcaption></figure>
+
+    <h2>How the proof works</h2>
+    <ol>
+      <li><strong>Model the gap and running bill.</strong> The gap follows a stationary Ornstein-Uhlenbeck process <em>df</em> = &minus;&nu;<em>f</em>&thinsp;<em>dt</em> + <em>s</em>&thinsp;<em>dB</em>, independent of news <em>W</em>. The standing corrector pays a continuous proportional wealth cost &chi; whether or not a position is held, trades without fees, and faces CRRA utility with &gamma; &gt; 1.</li>
+      <li><strong>Price the risk via a change of measure.</strong> Reweight the probability paths so that neither the mean reversion of the gap nor the news earns any expected return. Under this equivalent measure, no admissible trading strategy can earn a positive expected gain, which caps the maximal expected utility achievable by any strategy.</li>
+      <li><strong>Solve the optimal growth ODE.</strong> The optimal strategy holds a position proportional to the current gap, with a coefficient that shrinks as the horizon nears. Solving the resulting Riccati-type ordinary differential equation yields the exact long-run certainty-equivalent growth rate <em>R</em>(&rho;), which simplifies at &rho; = 1 to &nu; / [2(1 + &radic;&gamma;)].</li>
+      <li><strong>Average over independent exit dates.</strong> Because the exit time is independent of the gap and news, the upper bound applies conditionally at every possible exit date and therefore also in expectation. Any bill &chi; &ge; &nu; / [2(1 + &radic;&gamma;)] leaves no strategy better than staying out, regardless of gap variance <em>v<sub>f</sub></em>.</li>
+    </ol>
+
+    <h2>Context, proof references &amp; limits</h2>
 <p><em>Known, and ours.</em> How fast the wealth of such a person can grow was known (Föllmer and Schachermayer, 2008; Boguslavskaya and Boguslavsky, 2003; both read in part). We read it as a highest bill, and did not find that in print.</p>
 <p><em>Proof.</em> <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/not-corrected/why-correction-fails.pdf">Chapter 6</a>, Section 6.3.2; Theorem 4.1, and Proposition 4.2 for the example with news, of <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/monograph/how-long/background/how-long-can-a-mistake-last.pdf"><em>How long can a mistake last that everybody sees?</em></a>. Both passed a reading (ledger, record V-03239). It asked for corrections elsewhere in the text, one of them in a remark after Proposition 4.2, and the changed words were compared afterwards (V-07666, linked in V-07799). The table of examples was run again.</p>
 <p><em>Measurements.</em> The chapter has none that bears on it. Whether any real market is left alone for this reason is open.</p>
 <p><em>What it does not say.</em> Whoever can come when a gap has opened, and leave again, is not bound by this. A chance that the whole gap is paid out raises it. And that nobody comes is one possible outcome; we have not proved that it is the only one.</p>
 
-    </article>
+    
+    <div class="callout"><strong>Empirical testing.</strong> Want to test or try to refute the prepared predictions for this result on market data? See <a href="../test-it.html">Call for Empirical Tests</a>.</div>
+</article>
 
     <p class="small-note">See also <a href="../our-results.html#words-and-letters">Words and letters</a> for notation, <a href="../solved-problems.html">Open problems solved</a>, and <a href="../disagreements.html">Disagreements with published statements</a>.</p>
 
