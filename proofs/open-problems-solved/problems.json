@@ -2434,5 +2434,78 @@
   ],
   "edition": "v53.37",
   "part": true
+ },
+ {
+  "name": "he-wei-yu-gao-2017-learning-sigma-pos",
+  "title": "A long contract with learning: the information rent rises with good performance",
+  "question": "Does good performance always raise the information rent in the best long contract?",
+  "source": "He, Wei, Yu and Gao",
+  "place": "Review of Financial Studies 30, 2017, page 2055",
+  "answer": "Yes, at every level of the information rent strictly between zero and its upper limit, under the condition of the paper. At the two ends the volatility is zero.",
+  "theorems": [
+   "sigma_pos",
+   "sigma_ends"
+  ],
+  "edition": "v53.38",
+  "part": false
+ },
+ {
+  "name": "gentzkow-kamenica-weaker-condition",
+  "title": "Competition between informers: a weaker condition is necessary",
+  "question": "When does competition between informers never tell less than an agreement between them?",
+  "source": "Gentzkow and Kamenica",
+  "place": "Review of Economic Studies 84, 2017, page 304, footnote 9",
+  "answer": "Yes. When the senders care about what a receiver does, a strictly weaker condition is necessary. We state it and prove it for any signals and finitely many states.",
+  "theorems": [
+   "Persuasion.GainConnected.compares",
+   "Persuasion.limit_iff",
+   "Persuasion.limit_necessary",
+   "Persuasion.BlackwellConnected.limit",
+   "Persuasion.strictly_weaker"
+  ],
+  "edition": "v53.38",
+  "part": false,
+  "main": "Infinite.lean"
+ },
+ {
+  "name": "lauzier-lin-wang-pareto-weighted-sums",
+  "title": "Sharing risk: a Pareto optimal allocation that no weights support",
+  "question": "Is every sharing of risk that cannot be improved for all the best one for some weights on the agents?",
+  "source": "Lauzier, Lin and Wang",
+  "place": "arXiv 2302.04034v2, page 13 (10 September 2025); the article is in Mathematical Finance 36, 2026",
+  "answer": "No. We give three agents for whom sharing nothing is Pareto optimal, and no weights support it.",
+  "theorems": [
+   "RiskSharing.pareto_without_weights",
+   "RiskSharing.pareto_without_weights_unit_interval"
+  ],
+  "edition": "v53.38",
+  "part": false
+ },
+ {
+  "name": "pagano-roell-1996-endogenous-average-cost",
+  "title": "Transparency does not make trading dearer when the insider chooses how to trade",
+  "question": "Does transparency still make trading cheaper when the insider can choose how to trade?",
+  "source": "Pagano and Röell",
+  "place": "Journal of Finance 51, 1996, page 597",
+  "answer": "Yes. In every pair of symmetric equilibria the average trading cost of a noise trader is not higher in the transparent auction than in the dealer market. The proof on paper covers all laws, and Lean has checked it for laws with finitely many values and sizes.",
+  "theorems": [
+   "PR.main",
+   "PR.Example.nonempty"
+  ],
+  "edition": "v53.38",
+  "part": true
+ },
+ {
+  "name": "cardaliaguet-rainer-2009-optimal-martingale",
+  "title": "With two states there can be more than one best way to reveal what you know",
+  "question": "With two states, is there only one best way to reveal what you know?",
+  "source": "Cardaliaguet and Rainer",
+  "place": "arXiv:0810.0220v1, 2008, page 39 (journal version: Mathematics of Operations Research 34, 2009)",
+  "answer": "No. There is a game with two states in which the informed player has two different best ways to reveal what they know.",
+  "theorems": [
+   "cardaliaguet_rainer_question_b"
+  ],
+  "edition": "v53.38",
+  "part": false
  }
 ]

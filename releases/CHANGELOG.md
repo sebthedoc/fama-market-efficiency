@@ -2,6 +2,24 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.38, 26 December 2026
+
+Edition v53.38 settles four more questions that other researchers left open in print, and a part of a fifth. Lean has checked the statement of each answer.
+
+- *Senders who compete to persuade* (Gentzkow and Kamenica, Review of Economic Studies, 2017, page 304, footnote 9). When the senders care about what a receiver does, a condition strictly weaker than that of the article is necessary for competition never to reveal less than collusion. We state it and prove it for any signals and finitely many states.
+- *How an informed player reveals what they know* (Cardaliaguet and Rainer, Mathematics of Operations Research, 2009; page 39 of arXiv 0810.0220v1). The best way need not be unique, even with only two states: in one game two different laws of the belief are both optimal. The answer uses Proposition 4.1 of the authors.
+- *Long contracts with learning* (He, Wei, Yu and Gao, Review of Financial Studies, 2017, page 2055). The volatility of the information rent is positive at every level strictly between zero and its upper limit, under the condition of the paper. The answer rests on Proposition 2 of the authors.
+- *Weights for sharing risk* (Lauzier, Lin and Wang, page 13 of arXiv 2302.04034v2, 2025). A Pareto optimal way of sharing a risk need not be the best one for any weighted sum of the agents' measures, when these measures ignore sure amounts. There are three agents for whom sharing nothing is Pareto optimal, and no weights support it.
+- *What noise traders pay when orders are seen, a part* (Pagano and Röell, Journal of Finance, 1996, page 597). When the insider chooses how to trade, the average trading cost of a noise trader is not higher in the transparent auction than in the dealer market, in every pair of symmetric equilibria. The proof on paper covers all laws; Lean has checked it for laws with finitely many values and sizes, and therefore we count it as a part.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.37, 26 December 2026
 
 Edition v53.37 settles three more questions that other researchers left open in print, and a part of two others. It also gives fuller answers to two that are already in the collection: the question of Gromb and Vayanos, until now solved in part, is now solved whole. Lean has checked the statement of each answer.

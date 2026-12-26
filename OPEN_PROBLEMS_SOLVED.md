@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 146 problems were open. We have solved them, 30 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 151 problems were open. We have solved them, 31 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -119,9 +119,13 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [144. Accept a payment, reject it or refill the channel: is about 2.62 the best guarantee without knowing the future?](#problem-144-without-knowing-the-future-the-best-guarantee-on-a-one-way-payment-channel-is-about-262-for-the-worst-fees) | Bastankhah, Chatterjee, Maddah-Ali, Schmid, Svoboda and Yeo, 2022 | Yes, as a worst case over the fees. No deterministic rule has a better guarantee than about 2.62 times the cost of a planner who knows all payments beforehand, as soon as the fixed part of the rejection fee is small enough. For some other fees a guarantee of 2 is possible. | whole | [Main.lean](proofs/open-problems-solved/bastankhah-etal-one-channel-ratio/Main.lean) |
 | [145. Do people who coordinate on a network earn more together if each has more neighbours?](#problem-145-more-neighbours-do-not-raise-the-expected-potential-of-a-coordination-game) | Zhang and Vasconcelos, 2023 | No. In the whole range of the conjecture the expected potential does not increase with the number of neighbours. From any regular network to any regular network with one more neighbour for each agent it falls, when the choices are nearly random and when they are nearly exact. | whole | [Main.lean](proofs/open-problems-solved/expected-potential-connectivity/Main.lean) |
 | [146. Does the price always jump too far after a large market order and then come back?](#problem-146-after-a-market-order-the-price-need-not-overshoot) | Roşu, 2009 | No, not without restrictions. If orders for one unit and for two units arrive equally often, there is an exact example in which the price rises a little at once and much more afterwards. If the arrival rates of all order sizes are equal, no order size overshoots. | whole | [Main.lean](proofs/open-problems-solved/rosu-2009-price-overshooting/Main.lean) |
+| [147. Does good performance always raise the information rent in the best long contract?](#problem-147-a-long-contract-with-learning-the-information-rent-rises-with-good-performance) | He, Wei, Yu and Gao, 2017 | Yes, at every level of the information rent strictly between zero and its upper limit, under the condition of the paper. At the two ends the volatility is zero. | whole | [Main.lean](proofs/open-problems-solved/he-wei-yu-gao-2017-learning-sigma-pos/Main.lean) |
 | [150. Are the prices of the well-known market maker model allowed when the inventory has no limit?](#problem-150-a-market-maker-without-inventory-limits-the-quotes-have-no-lower-bound) | Guéant, Lehalle and Fernandez-Tapia, 2013 | No, not in the class of the paper. Without a limit on the inventory the exact quotes are not bounded from below, and this class asks for quotes that are bounded from below. | whole | [Main.lean](proofs/open-problems-solved/glft-avellaneda-stoikov-admissibility/Main.lean) |
 | [151. When you ask people for a belief without disturbing their choice, may the payment look only at what was asked?](#problem-151-a-payment-that-sees-only-what-was-asked-can-fail-with-three-states) | Pęski and Stewart, 2026 | Yes, it can. There is a decision problem with three states and four actions, and a question about beliefs, that can be asked with honest incentives if the payment may depend on the state, and cannot if the payment sees only the value of what was asked. | whole | [Main.lean](proofs/open-problems-solved/peski-stewart-value-only-payment/Main.lean) |
 | [152. Does a model of informed trading still work when the value has a lognormal law that is not cut off?](#problem-152-a-risk-averse-market-maker-and-a-value-without-an-upper-limit) | Back, Cocquemas, Ekren and Lioui, 2021 | No, for no values of the parameters with a risk-averse market maker. A quantity whose square must have a finite mean has an infinite mean itself. | whole | [Main.lean](proofs/open-problems-solved/back-cocquemas-ekren-lioui-lognormal/Main.lean) |
+| [155. When does competition between informers never tell less than an agreement between them?](#problem-155-competition-between-informers-a-weaker-condition-is-necessary) | Gentzkow and Kamenica, 2017 | Yes. When the senders care about what a receiver does, a strictly weaker condition is necessary. We state it and prove it for any signals and finitely many states. | whole | [Infinite.lean](proofs/open-problems-solved/gentzkow-kamenica-weaker-condition/Infinite.lean) |
+| [156. Is every sharing of risk that cannot be improved for all the best one for some weights on the agents?](#problem-156-sharing-risk-a-pareto-optimal-allocation-that-no-weights-support) | Lauzier, Lin and Wang, 2025 | No. We give three agents for whom sharing nothing is Pareto optimal, and no weights support it. | whole | [Main.lean](proofs/open-problems-solved/lauzier-lin-wang-pareto-weighted-sums/Main.lean) |
+| [158. With two states, is there only one best way to reveal what you know?](#problem-158-with-two-states-there-can-be-more-than-one-best-way-to-reveal-what-you-know) | Cardaliaguet and Rainer, 2009 | No. There is a game with two states in which the informed player has two different best ways to reveal what they know. | whole | [Main.lean](proofs/open-problems-solved/cardaliaguet-rainer-2009-optimal-martingale/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
 | [35. How much is lost when several advisers cannot work together?](#problem-35-advisers-who-cannot-work-together-lose-more-than-a-square) | Jia, Wang and Xu, 2026 | In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open. | part | [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean) |
@@ -152,6 +156,7 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [142. Can people who learn from each other stay undecided for ever?](#problem-142-people-who-learn-from-each-other-do-not-stay-undecided-if-somebody-sees-everybody) | Mossel, Sly and Tamuz, 2015 | A part: yes for every finite connected network in which somebody observes everybody, in every equilibrium in pure strategies. There the chance that a person is left indifferent for ever is zero. For other networks the question stays open. | part | [HubTheorem.lean](proofs/open-problems-solved/mossel-sly-tamuz-2015-limit-indifference-zero/HubTheorem.lean) |
 | [143. Do people decide better when they see all earlier decisions and not only the last?](#problem-143-seeing-all-earlier-decisions-helps-the-third-in-line-however-long-the-line) | Çelen and Kariv, 2004 | A part: yes for the third person. In every line of three or more people the third one is right more often when all earlier decisions can be seen than when only the last one can. On paper we also have both claims for up to four people, and with full view later people are right more often than earlier ones. The rest stays open. | part | [Main.lean](proofs/open-problems-solved/celen-kariv-2004-welfare-monotonicity/Main.lean) |
 | [148. Do larger groups learn faster from each other's choices?](#problem-148-three-people-who-watch-each-other-learn-at-least-as-fast-as-two) | Rospuskova, 2026 | A part. If everybody sees everybody, signals are symmetric with finitely many values and there are two actions, then three people learn at least as fast as two, and for every n a group of 2n - 1 learns at least as fast as a group of n. Whether each added person helps stays open. | part | [Main.lean](proofs/open-problems-solved/rospuskova-2026-learning-rate-monotonicity/Main.lean) |
+| [157. Does transparency still make trading cheaper when the insider can choose how to trade?](#problem-157-transparency-does-not-make-trading-dearer-when-the-insider-chooses-how-to-trade) | Pagano and Röell, 1996 | Yes. In every pair of symmetric equilibria the average trading cost of a noise trader is not higher in the transparent auction than in the dealer market. The proof on paper covers all laws, and Lean has checked it for laws with finitely many values and sizes. | part | [Main.lean](proofs/open-problems-solved/pagano-roell-1996-endogenous-average-cost/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -3988,6 +3993,46 @@ $$
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/rosu-2009-price-overshooting/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 147: A long contract with learning: the information rent rises with good performance
+
+*Who asked.* Zhiguo He, Bin Wei, Jianfeng Yu and Feng Gao, Optimal Long-Term Contracting with Learning, Review of Financial Studies 30(6), 2017, 2006 to 2065 ([10.1093/rfs/hhx007](https://doi.org/10.1093/rfs/hhx007)). The appendix says on page 2055:
+
+"What is more, although we cannot prove it rigorously, the optimal contract exhibits the “option-like” feature so that $\sigma_t^p\gt0$ which holds in all of our numerical examples."
+
+An investor hires a manager for a long time. Nobody knows how good the project is, and both learn about it from its results. The investor cannot see how much the manager works. A manager who works less than agreed makes the result worse, and the investor then takes the project for a worse one than it is. Later results look good against this low expectation, and the manager is paid for that. What such a small deviation is worth to the manager is called the *information rent*, written $p$. The larger it is, the less the manager works at given pay for performance. In the best contract the rent moves with the results. Its *volatility* $\sigma^p$ says how much and in which direction: if it is positive, a result better than expected raises the rent.
+
+*The answer.* Yes, at every level of the rent strictly between zero and its upper limit $\bar{p}$, under the condition (42) of the paper. At the two ends the volatility is zero, as the authors say in their Remark 2. The best contract starts at the upper end, so at the very start the volatility is zero too.
+
+The answer rests on Proposition 2 of the paper, which gives the existence of the best contract and its main properties under condition (42). The sign follows from that proposition together with the formulas (38) of the paper.
+
+*What it means for prices and markets.* Contracts of fund managers often pay for good results and do not punish bad ones as much. The paper explains such contracts by learning, and the sign of the volatility is part of this explanation. Until now the sign rested on numerical examples. Now it holds for all values that meet the condition of the paper. It does not yet prove that pay for performance itself rises after good results. For that one must also know that this pay rises with the rent, and we have not proved it.
+
+*An example with invented figures.* Take the interest rate $r=0.5$, risk aversion $a=1$, volatility of the results $\sigma=8$ and speed of learning $\phi=0.5$. These are values that the paper uses too. The upper limit of the rent is about $0.01027$. A quarter of the way up the volatility of the rent is about $0.00024$, half of the way up $0.00031$ and three quarters of the way up again about $0.00024$. It falls to zero at both ends. These figures are computed, not proved.
+
+*The exact theorem.* Let $r,a,\sigma,\phi\gt0$. The paper writes $V(p)$ for the value of the contract to the investor at the rent $p$, and $V_p$ and $V_{pp}$ for its first and second derivative. Its equation (37) says that $rV(p)$ is the largest value, over all $\beta$ and $s$, of
+
+$$
+(\beta-p)-\frac{(\beta-p)^2}{2}-\frac{ar\sigma^2}{2}\beta^2+V_p\left((\phi+r)p+\beta(ar\sigma s-\phi)\right)+\frac{1}{2}V_{pp}s^2.
+$$
+
+Here $\beta$ is the pay for performance and $s$ the volatility of the rent. Suppose that this holds for $0\lt p\lt\bar{p}$, that $V_p$ is differentiable from $0$ to $\bar{p}$ with $V_p(0)=\frac{1}{\phi}$, and that $V_p$ is not zero before $\bar{p}$. Then for every $p$ with $0\lt p\lt\bar{p}$ there is exactly one best pair, namely
+
+$$
+\beta^\ast=\frac{1+p-\phi V_p}{1+ar\sigma^2+a^2r^2\sigma^2\frac{V_p^2}{V_{pp}}},\qquad\sigma^{p\ast}=-ar\sigma\beta^\ast\frac{V_p}{V_{pp}},
+$$
+
+and $V_{pp}\lt0$, the denominator is positive, $\beta^\ast\gt0$ and $\sigma^{p\ast}\gt0$.
+
+*What it does not say.* That there is such a function $V$ is Proposition 2 of the paper, proved there under condition (42). We did not prove it again. Outside this condition our theorem holds for every $V$ with the properties above, but we do not say that there is one. That the equation describes the best contract is also the work of the authors. The theorem is about levels of the rent and not about the path in time: at the start, when the rent is at its upper limit, the volatility is zero.
+
+*Lean.* The theorem to read is `sigma_pos` in [Main.lean](proofs/open-problems-solved/he-wei-yu-gao-2017-learning-sigma-pos/Main.lean). Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/he-wei-yu-gao-2017-learning-sigma-pos/Main.lean`. The file does not assume that $V$ is concave, that the denominator is positive or that condition (42) holds. The first two are derived. The theorem `sigma_ends` gives the value zero at the two ends.
+
+*Known before.* The model, the equation, the formulas for $\beta^\ast$ and $\sigma^{p\ast}$ and Proposition 2 are from the paper. The proposition says that $V$ is concave, that the denominator is positive, that $V_p(0)=\frac{1}{\phi}$ and that $\bar{p}$ is the only zero of $V_p$. The sign follows from this and the formulas (38), as our proof shows. What we add is this conclusion, and that the concavity and the sign of the denominator already follow from the equation having a finite largest value.
+
+*How we searched.* On 26 December 2026 we went through the titles of the $62$ works that OpenCitations lists as citing the article, looked for a correction or a later note by the authors and searched the web. The working paper of the Federal Reserve Bank of Atlanta (2016-10) has the same sentence. A second search was made by an AI session that had no part in the solution. We found no earlier published proof. Some gaps remain: the Internet Appendix of the article could not be opened, the citing works were seen only by title, and OpenAlex and Google Scholar were not read.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/he-wei-yu-gao-2017-learning-sigma-pos/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Problem 150: A market maker without inventory limits: the quotes have no lower bound
 
 *Who asked.* Olivier Guéant, Charles-Albert Lehalle and Joaquin Fernandez-Tapia, Dealing with the Inventory Risk: A Solution to the Market Making Problem, [arXiv 1105.3115](https://arxiv.org/abs/1105.3115), version 5, published in Mathematics and Financial Economics 7(4), 2013, 477 to 507 ([10.1007/s11579-012-0087-0](https://doi.org/10.1007/s11579-012-0087-0)). Page 3 of version 5 says:
@@ -4118,6 +4163,128 @@ where $\Gamma_y$ and $\Gamma_{yy}$ are the first and the second derivative in $y
 *How we searched.* On 26 December 2026 we read the titles of the $19$ works that Semantic Scholar lists as citing the paper, searched the texts of those on arXiv for the question, and looked at the later papers of the authors. A second search was made by an AI session that had no part in the solution. We found no earlier answer. Some gaps remain: the record of the paper at SSRN (number 3628726, 2020, under a slightly different title) could not be opened, some citing works were seen only by title, and OpenAlex was not read.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/back-cocquemas-ekren-lioui-lognormal/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 155: Competition between informers: a weaker condition is necessary
+
+*Who asked.* Matthew Gentzkow and Emir Kamenica, Competition in Persuasion, Review of Economic Studies 84(1), 2017, 300 to 322 ([10.1093/restud/rdw052](https://doi.org/10.1093/restud/rdw052)). Footnote 9 on page 304 says:
+
+"It is an open question of whether there is a weaker condition on the information environment that is necessary for comparative statics to hold for any $v_i$ generated by some $u$ and $\tilde{v}_i$."
+
+Several *senders* decide what to show about the state of the world, for example an issuer, an analyst and a rating agency. Each has a set of *signals* to choose from and can always show nothing. All that they show together is seen by everybody, and it leads to certain beliefs. How often each belief arises is the *outcome*. In an *equilibrium* no sender gains by changing the own signal alone. In *collusion* they choose together what gives them the greatest sum. The article shows that collusion never tells strictly more than an equilibrium, whatever the senders like, exactly when the environment is *Blackwell-connected*: each sender alone can reach every possible outcome that tells more than what the others show. But its proof that this is necessary uses senders with any likes at all. If the senders care only about what a *receiver* does after seeing the signals, their likes are of a special kind. The footnote asks whether something weaker is then necessary.
+
+*The answer.* Yes. Blackwell-connectedness is no longer necessary, and a strictly weaker condition is. In its simple form it says: whenever a possible outcome tells more than what is shown now, the step to it can be put together from steps that each sender can take alone. No sender needs to be able to take the whole step.
+
+- With finitely many signals this condition is necessary and sufficient, for all receivers.
+- With any set of signals the simple form is still sufficient. A form with limits is necessary. It is also sufficient if the senders' expected gains are continuous in the beliefs.
+
+*What it means for prices and markets.* When interested parties compete to inform investors, one may fear that they tell less than they would by agreement. The article says when this cannot happen. Our condition asks for less: it is enough that each party has pieces of the full picture that can be mixed to give it. So a market with several informers, none of whom could show everything alone, can still be one in which competition never tells strictly less than an agreement.
+
+*An example with invented figures.* A firm has two facts, each good or bad with equal chance. A die with four sides decides which facts a report shows. Report $1$ shows the first fact with the chance $\frac{3}{4}$, report $2$ the second fact with the chance $\frac{3}{4}$, and report $3$ shows the first fact on half of the sides and the second on the other half. The first sender has all three reports and all their unions, the second all but report $3$. If the first sender shows nothing, the second cannot reach the outcome of report $3$, so the environment is not Blackwell-connected. But for every sender who cares about a receiver's choice, the gain from report $3$ is $\frac{2}{3}$ of the gain from report $1$ plus $\frac{2}{3}$ of the gain from report $2$. If report $3$ would bring $2$ euros, one of the other two brings at least $1.50$. So who would gain from report $3$ gains from a report that is at hand, and showing nothing was no equilibrium.
+
+*The exact theorem.* The states are finite in number. Signals may depend on each other in any way. Write $\langle\pi\rangle$ for the outcome when the senders choose the signals $\pi$, and $\langle\pi,x_i\rangle$ for the outcome when sender $i$ changes to $x$. The *simple condition* says: whenever $\tau=\langle\rho\rangle$ is possible and strictly more informative than $\langle\pi\rangle$, there is a mixture $m$ of finitely many possible outcomes other than $\tau$ such that for every sender $i$
+
+$$
+\tau-m=\sum_xb_i(x)\left(\langle\pi,x_i\rangle-\langle\pi\rangle\right)
+$$
+
+with finitely many positive weights $b_i(x)$. The *condition with limits* says: there is a possible outcome $m\ne\tau$ such that for every finite set of continuous functions $h$ of the beliefs and every $\varepsilon\gt0$ there are finitely many weights $c(\kappa)\ge0$, the same for all senders, and $b_i(x)\ge0$ with
+
+$$
+\left|\int hd\left(\tau-m+\sum_\kappa c(\kappa)(\tau-\langle\kappa\rangle)-\sum_xb_i(x)(\langle\pi,x_i\rangle-\langle\pi\rangle)\right)\right|\le\varepsilon
+$$
+
+for every sender $i$ and every $h$ of the set. The *comparison* says: if there is only one collusive outcome, it is not strictly more informative than any equilibrium outcome.
+
+- The simple condition is sufficient for the comparison to hold for all receivers. With finitely many signals it is also necessary.
+- If the comparison holds for all receivers, the condition with limits holds. It is necessary and sufficient for receivers with only one best choice at each belief and senders whose expected gains are continuous in the belief.
+- Blackwell-connectedness implies both conditions. The example above meets both and is not Blackwell-connected.
+
+*What it does not say.* The number of states is finite. We treat the comparison of collusion and equilibrium in Proposition 1 of the article, with only one collusive outcome, which is where the footnote stands. We do not treat its version without this assumption (Proposition 7) or the sentence after Proposition 1 on equilibria that are always more informative. The article assumes that the set of equilibrium outcomes is compact. We take the comparison without this assumption when there are infinitely many signals. The condition was found by turning the comparison around with a theorem of linear algebra. It speaks of outcomes and mixtures only, and not of anybody's likes.
+
+*Lean.* The theorems to read are `limit_iff`, `limit_necessary`, `GainConnected.compares`, `BlackwellConnected.limit` and `strictly_weaker` in [Infinite.lean](proofs/open-problems-solved/gentzkow-kamenica-weaker-condition/Infinite.lean), for any signals, and `gainConnected_iff` in [Main.lean](proofs/open-problems-solved/gentzkow-kamenica-weaker-condition/Main.lean), for finitely many. Lean 4.36.0 with Mathlib accepts both files (26 December 2026). They have no gap (no `sorry`) and no axiom of their own: Lean names only propext, Classical.choice and Quot.sound. To run them, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/gentzkow-kamenica-weaker-condition/Infinite.lean` and the same with `Main.lean`. `GainConnected` is the simple condition and `LimitGainConnected` the condition with limits. Two examples at the end of PROOF.md, which show that neither form can replace the other when there are infinitely many signals, are on paper only.
+
+*Known before.* The model, Blackwell-connectedness and Proposition 1 are from the article. That a receiver makes the likes of a sender linear in the outcome is its equation (1). The step from linear inequalities to weights is a classical theorem of the alternative.
+
+*How we searched.* On 26 December 2026 we identified all $188$ works that OpenCitations lists as citing the article, judged most of them by their titles, and read the later papers of the authors and Li and Norman, Sequential Persuasion, Theoretical Economics 16, 2021. A second search was made by an AI session that had no part in the solution. We found no earlier answer. We found no open copy of several works near the subject, among them Li and Norman (2018), Au and Kawai (2020), Koessler, Laclau and Tomala (2022) and Wu (2023), so they were not read.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/gentzkow-kamenica-weaker-condition/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 156: Sharing risk: a Pareto optimal allocation that no weights support
+
+*Who asked.* Jean-Gabriel Lauzier, Liyuan Lin and Ruodu Wang, Risk sharing, measuring variability, and distortion riskmetrics, [arXiv 2302.04034](https://arxiv.org/abs/2302.04034), version 2 of 10 September 2025, published in Mathematical Finance 36(2), 2026, 330 to 351 ([10.1111/mafi.70007](https://doi.org/10.1111/mafi.70007)). On page 13 of version 2 they ask whether the Pareto optimality of $(X_1,\ldots,X_n)$ implies that there are weights for which it is the best allocation. They show this in three cases and write:
+
+"However, we do not know whether this holds true for general distortion functions with $h_1(1)=\cdots=h_n(1)=0$; see also the discussion after Proposition 7."
+
+Several agents share a total risk $X$. Each gets a part, and the parts add up to $X$. Agent $i$ measures the own part with a number $\rho_i$, the smaller the better. Here $\rho_i$ is a *distortion riskmetric*: it looks at the chance that the part is above each level, changes this chance by a function $h_i$ and adds up over all levels. If $h_i(1)=0$, a sure amount counts as zero, so $\rho_i$ measures only how much the part varies. An allocation is *Pareto optimal* if nobody can be made better off without making somebody else worse off. A usual way to find such allocations is to give each agent a weight and to make the weighted sum of the $\rho_i$ as small as possible. The question is whether this way finds all of them.
+
+*The answer.* No. We give three agents and the total risk zero. Each agent takes the part zero, so nobody carries anything. This is Pareto optimal among all bounded allocations. But for all weights that are not negative and not all zero there is an allocation with a smaller weighted sum.
+
+*What it means for prices and markets.* Weights on the agents are the usual tool for finding good ways to share risk, in insurance and between the desks of a bank. They also stand behind prices for risk, because the weights say how much a change for one agent is worth in terms of another. The example shows that for measures of variability of this general kind the tool can miss allocations that nobody could improve for all. Then there are no such prices that support the allocation. The measures in the example are made for the proof and are not in use anywhere.
+
+*An example with invented figures.* This is the example of the theorem. The functions $h_i$ are $0$ at $0$ and at $1$, and $10000$ between, except at two points each: $h_1(\frac{1}{20})=\frac{1}{2}$ and $h_1(\frac{1}{10})=-1$, $h_2(\frac{3}{10})=\frac{1}{2}$ and $h_2(\frac{19}{20})=-2$, $h_3(\frac{7}{10})=-2$ and $h_3(\frac{9}{10})=1$. Consider two ways to share the total zero.
+
+- *First.* Agent $1$ gets one euro in an event with the chance $\frac{1}{10}$, agent $2$ gets one euro in a larger event with the chance $\frac{3}{10}$, and agent $3$ pays both. The three measures are $-1$, $\frac{1}{2}$ and $-1$.
+- *Second.* Agent $2$ pays one euro to agent $1$ in an event with the chance $\frac{1}{20}$. The three measures are $\frac{1}{2}$, $-2$ and $0$.
+
+The first plus half of the second gives $-\frac{3}{4}$, $-\frac{1}{2}$ and $-1$, all better than zero. So for all weights one of the two is better than doing nothing. But the two cannot be carried out together with these values: the measures of a sum are not the sums of the measures. In fact no allocation at all is as good as zero for all three and better for one.
+
+*The exact theorem.* Let $h$ be a function on $[0,1]$ of bounded variation with $h(0)=0$, and
+
+$$
+\rho_h(Y)=\int_0^\infty h(P(Y\gt x))dx+\int_{-\infty}^0\left(h(P(Y\gt x))-h(1)\right)dx
+$$
+
+for a bounded $Y$. Let the probability space be atomless, that is, let it carry a random variable with the uniform law. For the three functions $h_1,h_2,h_3$ above the allocation $(0,0,0)$ of the total risk $0$ is Pareto optimal among all allocations $(Y_1,Y_2,Y_3)$ of bounded parts with $Y_1+Y_2+Y_3=0$. For all $w_1,w_2,w_3\ge0$, not all zero, there is such an allocation with $w_1\rho_{h_1}(Y_1)+w_2\rho_{h_2}(Y_2)+w_3\rho_{h_3}(Y_3)\lt0$. As $\rho_h$ grows in proportion with $Y$, the weighted sum has no smallest value at all.
+
+*What it does not say.* The example has three agents, the total risk zero and functions $h_i$ that jump. We do not say what happens with two agents or with continuous $h_i$. The three cases that the authors prove are not touched: when all $h_i(1)$ are positive or all are negative, when all agents use differences between quantiles, and when all $h_i$ are concave.
+
+*Lean.* The theorem to read is `pareto_without_weights` in [Main.lean](proofs/open-problems-solved/lauzier-lin-wang-pareto-weighted-sums/Main.lean). Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/lauzier-lin-wang-pareto-weighted-sums/Main.lean`. The file defines $\rho_h$, allocations and Pareto optimality as in the paper. The theorem `pareto_without_weights_unit_interval` states the same for the interval $[0,1]$ with its length as the probability.
+
+*Known before.* That a best allocation for positive weights is Pareto optimal is classical, and the paper has it as its Proposition 3. The authors also say, after Proposition 7, that the set of possible values need not be convex, so that the usual proof with a separating plane is not available. Ghossoub, Ren and Wang (arXiv 2612.25119, December 2026) show such a set that is not convex for increasing functions with $h(1)=1$ and limits on the allocations, which is another case.
+
+*How we searched.* On 26 December 2026 we read the titles of the $18$ works that Semantic Scholar lists as citing the paper, searched the texts of $13$ papers on arXiv by the authors or citing it, and searched the web. A second search was made by an AI session that had no part in the solution. We found no earlier answer. Some gaps remain: the text in Mathematical Finance could not be opened, so we do not know whether the sentence stands there in the same words. Two papers on risk sharing with another measure were not searched, and OpenAlex was not read.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/lauzier-lin-wang-pareto-weighted-sums/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 158: With two states there can be more than one best way to reveal what you know
+
+*Who asked.* Pierre Cardaliaguet and Catherine Rainer, On a Continuous-Time Game with Incomplete Information, Mathematics of Operations Research 34(4), 2009, 769 to 794 ([10.1287/moor.1090.0414](https://doi.org/10.1287/moor.1090.0414)). We quote the version [arXiv:0810.0220v1](https://arxiv.org/abs/0810.0220). A list on pages 38 and 39 begins "Our analysis raises several intriguing questions", and one of the questions is:
+
+"In our 2-dimensional examples, the optimal martingale measure is unique. Is this always the case when I = 2 ?"
+
+Two players play against each other over a period of time. What one pays, the other gets. At the start one of $I$ possible states is drawn. The *informed player* learns the state, and the other player knows only the chances. The informed player wants to pay as little as possible. Each player sees what the other does, so the informed player gives away information by using it. The *belief* is the chance that the other player gives to each state, given what was seen so far. The authors show that the best play of the informed player can be found by choosing how the belief moves. The belief must be a *martingale*: on average it stays where it is. At the end the state is known. A law of such belief paths with the lowest expected cost is an *optimal martingale measure*. The question is whether there is only one when there are two states.
+
+*The answer.* No. We give a game with two states in which two different laws are optimal. In one of them the informed player reveals the state at once in some cases and leaves the other player in even doubt in the others. In the second the state is revealed fully at once. Both cost the same, and nothing costs less. The answer follows from Proposition 4.1 of the authors applied to this game.
+
+*What it means for prices and markets.* The model describes somebody who knows more than the others and has to decide how fast to use it. A trader who knows what an asset is worth is in this position, and the belief then plays the part of the price. The example shows that the best plan need not be a single one, even with only two possible values. The beliefs of the others can then follow quite different paths although the informed player does equally well. So the rule that the informed side plays its best does not always tell how much the others learn, or when.
+
+*An example with invented figures.* Take the game of the theorem below with one unit of payoff equal to $6400$ euros. The chance of state 1 is $\frac{1}{4}$ at the start. If the informed player reveals nothing until the end, the belief stays at $\frac{1}{4}$ and the expected cost is $300$ euros. If the belief jumps at once to $0$ with the chance $\frac{2}{3}$ and to $\frac{3}{4}$ with the chance $\frac{1}{3}$, the expected cost is $100$ euros. If it jumps to $0$ or to $\frac{1}{2}$, with the chance $\frac{1}{2}$ each, the cost is $0$. If it jumps to $0$ with the chance $\frac{3}{4}$ and to $1$ with the chance $\frac{1}{4}$, the cost is $0$ too. No plan costs less than $0$. In the third plan the other player is left in even doubt in half of the cases, and in the fourth never.
+
+*The exact theorem.* The controls $u$ and $v$ are in $[0,1]$, time runs from $0$ to $1$, and the payoffs in the states 0 and 1 are
+
+$$
+\ell_0(u,v)=5u^2+12v^4-16v^3,\qquad \ell_1(u,v)=5u^2-10u+12v^4-32v^3+24v^2+1 .
+$$
+
+The informed player chooses $u$ and pays. Let $p$ be the chance of state 1. For every $p$ in $[0,1]$ the condition of Isaacs holds (the order of the minimum over $u$ and the maximum over $v$ does not matter), and the common value is
+
+$$
+H(p)=p(1-p)(2p-1)^2 .
+$$
+
+Let the belief start from $\frac{1}{4}$. The cost of a law of belief paths is the expected value of $\int_0^1H(p(t))dt$. Under law $A$ the belief jumps at time $0$ to $0$ or to $\frac{1}{2}$, with the chance $\frac{1}{2}$ each. Under law $B$ it jumps at time $0$ to $0$ with the chance $\frac{3}{4}$ and to $1$ with the chance $\frac{1}{4}$. Under both it then stays where it is until time $1$, when the state becomes known. Then $A$ and $B$ are both optimal among all martingale laws of the article, and they are different: at time $\frac{1}{2}$ the belief is $\frac{1}{2}$ with the chance $\frac{1}{2}$ under $A$ and with the chance $0$ under $B$.
+
+Even a game with all payoffs zero would answer the sentence as it is printed, since every law is optimal there. We give an example in which $H$ is zero only at $0$, $\frac{1}{2}$ and $1$ and is a straight line on no interval. So the choice between two best plans does not come from a stretch on which beliefs do not matter.
+
+*What it does not say.* It does not say which games with two states have only one optimal law. In the authors' own examples with two states it is unique, and this stays true. The payoffs of our game do not depend on time, while those examples depend on time. The same list also asks whether there is always an optimal law under which the belief moves only by jumps. The article leaves this open, and this page does not treat it. In our example both laws move only by jumps.
+
+*Lean.* The theorem to read is `cardaliaguet_rainer_question_b` in [Main.lean](proofs/open-problems-solved/cardaliaguet-rainer-2009-optimal-martingale/Main.lean). The laws it admits are in the structure `PaperMartingaleLaw`, with any information flow, and `IsOptimal` says that no other such law costs less. The condition of Isaacs is `game_isaacs_equality`, and `pushforward_path_laws_ne` says that the two laws on paths differ. The formula that turns the game into a choice of belief paths is taken from the article and is not proved in Lean. Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/cardaliaguet-rainer-2009-optimal-martingale/Main.lean`.
+
+*Known before.* The model, the formula with martingale laws and Proposition 4.1 are from the article. The proposition says for payoffs without time that it is optimal to jump at once to points that give the lowest average of $H$, and to stay there. When such points can be chosen in two ways, there are two optimal laws. The article shows that the optimal law is unique in its main example with two states (Proposition 4.7), and it says that there are several in general with three or more states. The idea that the informed side splits the belief goes back to Aumann and Maschler.
+
+*How we searched.* On 26 December 2026 we read the titles of the $34$ works that OpenCitations lists as citing the article and opened later articles by the same authors and by others on games with one informed player. A second search was made by an AI session that had no part in the solution. We found no earlier answer. Two texts could not be opened: the version printed in the journal, so we do not know whether the question stands there in the same words, and Gensbittel (2015), Extensions of the Cav(u) Theorem for Repeated Games with Incomplete Information on One Side.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cardaliaguet-rainer-2009-optimal-martingale/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Solved in part
 
@@ -5120,3 +5287,35 @@ On paper the same holds for symmetric signals with infinitely many values, such 
 *How we searched.* The question was printed on 2 December 2026. On 26 December 2026 we read the three works named above and two others on the speed of learning in groups, and searched OpenCitations, Zenodo and the web. A second search was made by an AI session that had no part in the solution. We found no earlier answer beyond the results named above. OpenAlex could not be reached, and Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/rospuskova-2026-learning-rate-monotonicity/PROOF.md). An AI session that had no part in the solution followed the proof, held the formal statement against the printed words, and played small groups through from the start to compare them with the definitions in the file. No human referee has examined it.
+
+## Problem 157: Transparency does not make trading dearer when the insider chooses how to trade
+
+*Who asked.* Marco Pagano and Ailsa Röell, Transparency and Liquidity: A Comparison of Auction and Dealer Markets with Informed Trading, Journal of Finance 51(2), 1996, 579 to 611 ([10.1111/j.1540-6261.1996.tb02695.x](https://doi.org/10.1111/j.1540-6261.1996.tb02695.x)). Page 597 says:
+
+"In all the cases that we have examined, the result that transparency enhances market liquidity still holds when the insider's strategy is treated as endogenous. It is still an open question whether this conclusion can be extended to as general a setting as that of Theorem 1, where almost no restrictions are placed on the distribution of insider information and noise trades."
+
+One *insider* knows what an asset is worth. Some *noise traders* buy or sell for reasons of their own. Each sends one order. The market makers do not know who is who, and they set prices so that they expect neither gain nor loss. In a *dealer market* the one who fills an order sees only this order. In a *transparent auction* the market makers see all orders, without names, before they set the price. Theorem 1 of the article says that for every order size the expected cost of a noise trader is lower in the transparent auction, or at least not higher, if the insider trades in the same way in both markets. But an insider who can choose may trade differently in the two. The article shows that a small order can then be cheaper in the dealer market. The question is whether the cost is still not higher in the transparent auction on average over all sizes.
+
+*The answer.* Yes. Take any equilibrium of the transparent auction and any equilibrium of the dealer market in which the insider treats buying and selling alike. The average expected trading cost of a noise trader is not higher in the transparent auction. This holds for all symmetric laws of the value and of the noise orders, for all order sizes and for any number of noise traders. The proof on paper covers all these laws. Lean has checked it for laws with finitely many values and sizes, so the general law rests on the proof on paper.
+
+*What it means for prices and markets.* What the noise traders lose is what the insider gains. When market makers see more of the orders, they can better tell when somebody knows something. One might think that the insider can escape this by choosing other order sizes. The theorem says that this does not help enough to make the noise traders worse off on average. It is a statement about the average over all order sizes. For a single size the auction can be dearer, as the article shows.
+
+*An example with invented figures.* The asset is worth one euro more or one euro less than expected, with equal chance. The insider buys or sells one unit. There is one noise trader, who does nothing with the chance $\frac{1}{2}$ and buys or sells one unit with the chance $\frac{1}{4}$ each. In the dealer market a buy order comes from the insider with the chance $\frac{2}{3}$, so the price is $\frac{2}{3}$ euro above the expected value. In the auction the market makers see both orders. If the other trader does nothing, they know the insider. If there are two buy orders, they know that one of them is from the insider. If there is one buy and one sell order, they learn nothing. Counted over all cases, the noise trader pays on average $33.3$ cents in the dealer market and $25$ cents in the auction.
+
+*The exact theorem.* The value $v$ has a symmetric law with the mean $0$. There are $m\ge1$ noise traders with independent orders from one symmetric law $F$. The insider sees $v$ and sends one order $X$, maybe at random, where $-v$ leads to $-X$ in law. In each market $X$ is best for every $v$ against the expected price, and prices are the expected value of $v$ given what the market makers see, wherever this is defined. The averages of $|vX|$ and of the size of a noise order are finite. Let $C_A$ and $C_D$ be the average expected cost of a noise trader in an equilibrium of the auction and in one of the dealer market. Then
+
+$$
+C_A\le C_D
+$$
+
+for every such pair of equilibria. The two costs can be equal, as the article shows in one case.
+
+*What it does not say.* We do not show that equilibria exist, and we say nothing about equilibria in which the insider treats buying and selling differently. The article assumes this symmetry in its Theorem 1. That the averages are finite is our addition, because the average costs need it. The comparison is between the transparent auction and the dealer market, as in Theorem 1. The article also has a batch auction and a continuous auction, and these are not treated here.
+
+*Lean.* The theorem to read is `PR.main` in [Main.lean](proofs/open-problems-solved/pagano-roell-1996-endogenous-average-cost/Main.lean). It is for finitely many values and order sizes and for every number of noise traders. Laws with infinitely many values or sizes, such as the normal law, are only in the proof on paper. Lean 4.36.0 with Mathlib accepts the file (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/pagano-roell-1996-endogenous-average-cost/Main.lean`. The theorem `PR.Example.nonempty` shows that the assumptions can be met.
+
+*Known before.* The model and Theorem 1 are from the article, and one step of our proof is close to the proof there. The article also proves the result for an insider who can commit to a strategy in advance (Proposition 1), for one order size (Proposition 2) and for two sizes with two values (Proposition 4). That the gain of the insider is the cost of the noise traders is used there too.
+
+*How we searched.* On 26 December 2026 we read the titles of the $367$ works that OpenCitations lists as citing the article and opened those nearest to the question. A second search was made by an AI session that had no part in the solution. We found no earlier proof. Some texts could not be opened: two earlier versions of the article (IGIER Working Paper 54 and LSE Financial Markets Group paper 150) and the section on the transparency of orders in the book Market Liquidity by Foucault, Pagano and Röell. Boulatov and George (2007) find the opposite in another model, in which the dealers themselves have information.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/pagano-roell-1996-endogenous-average-cost/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

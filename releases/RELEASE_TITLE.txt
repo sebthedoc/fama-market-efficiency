@@ -1,1 +1,1 @@
-Edition v53.37: Three more open problems solved and two in part, and fuller answers to two, checked by Lean: payment channels, agents who choose a side, prices that overshoot, markets with several exchanges, groups that learn, arbitrageurs who need collateral, and trading before the opening
+Edition v53.38: Four more open problems solved and one in part, checked by Lean: senders who compete to persuade, how an informed player reveals what they know, long contracts with learning, weights for sharing risk, and open and closed order books
