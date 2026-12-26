@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 38 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 45 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -40,6 +40,13 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [37. Can large sellers who watch the price settle on another way of selling?](#problem-37-watching-the-price-gives-large-sellers-no-other-equilibrium) | Luo and Schied, 2019 | Yes, for traders who shun risk: plans that react to the price add no other equilibrium to the known one. | whole | [Main.lean](proofs/open-problems-solved/luo-schied-cara-uniqueness/Main.lean) |
 | [38. Which series of announced beliefs can come from two people who start from the same belief?](#problem-38-two-people-cannot-go-on-halving-their-beliefs-together) | Di Tillio, Lehrer and Samet, 2022 | No: two people who start from the same belief cannot both go on halving their estimate for ever, although one alone can. | whole | [Main.lean](proofs/open-problems-solved/dialogue-consistency-conjecture/Main.lean) |
 | [39. Does a prediction market get slower in step with its liquidity number when traders buy one security at a time?](#problem-39-a-market-that-moves-its-price-a-lot-needs-many-trades-to-settle) | Dudík, Lahaie, Rogers and Wortman Vaughan, 2017 | Yes, if no security has a sure payoff: then the number of trades needed grows at least like one over the liquidity number b. With two sure securities it can fail. | whole | [Main.lean](proofs/open-problems-solved/lmsr-ssd-rate/Main.lean) |
+| [40. Which questions need the most noisy tests before a guess pays?](#problem-40-only-one-kind-of-question-needs-the-most-tests) | Soloviev and Halpern, 2022 | Yes, if every test tells something: only the question whether an odd number of facts hold, and its opposite, need so many tests. | whole | [Main.lean](proofs/open-problems-solved/xor-test-complexity/Main.lean) |
+| [41. Which forecasts are surest one by one for a given doubt of the whole group?](#problem-41-two-doubting-forecasters-can-do-as-well-as-one) | Christensen, Baumgartner, Hannemose, Dahl and Dahl, 2026 | No, not as printed: with at least two more classes than forecasts, others do equally well. Whether the boundary drawn in the paper is right is not touched and stays open. | whole | [Main.lean](proofs/open-problems-solved/cbhdd-uncertainty-boundary/Main.lean) |
+| [42. When is the profit from knowing more bounded, however long one trades?](#problem-42-the-better-informed-can-be-held-to-a-bounded-profit-in-more-games) | Sandomirskiy, 2016 | Yes: there is a game in which the better informed can win only a bounded amount, although the other side needs endlessly many ways of playing. | whole | [Main.lean](proofs/open-problems-solved/sandomirskiy-nonpiecewise-bounded/Main.lean) |
+| [43. Can the profit from knowing more grow for ever, but more slowly than the square root of time?](#problem-43-a-profit-from-knowing-more-that-grows-like-a-logarithm) | Sandomirskiy, 2016 | Yes: there is a game in which the total profit from knowing more grows without end, but only like the logarithm of the number of rounds. | whole | [Main.lean](proofs/open-problems-solved/sandomirskiy-subsqrt-almost-fair/Main.lean) |
+| [44. With losses so heavy that spreading makes things worse, does more even spreading always make them worse still?](#problem-44-more-even-shares-are-not-always-riskier-even-for-the-heaviest-losses) | Chen, Embrechts and Wang, 2024 | No: for some losses of this kind, equal shares pass a given level less often than shares of one tenth and nine tenths. | whole | [Main.lean](proofs/open-problems-solved/super-pareto-majorization/Main.lean) |
+| [45. How many yes or no questions about prices does an exchange need to match its orders?](#problem-45-matching-orders-takes-as-many-questions-as-sorting-them) | Garg and Sarswat, 2025 | As many as for sorting: to find the largest matching, a number of questions of order n log n is needed. | whole | [Main.lean](proofs/open-problems-solved/garg-sarswat-2025-exchange-binary-query-complexity/Main.lean) |
+| [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
 | [35. How much is lost when several advisers cannot work together?](#problem-35-advisers-who-cannot-work-together-lose-more-than-a-square) | Jia, Wang and Xu, 2026 | In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open. | part | [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean) |
@@ -1178,6 +1185,227 @@ In both, a trader drawn at random comes in each round. In ASD the trader buys th
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at later papers of the authors, at seven works that cite it (by title), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex and Google Scholar were not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/lmsr-ssd-rate/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 40: Only one kind of question needs the most tests
+
+*Who asked.* Matvey Soloviev and Joseph Y. Halpern, Information Acquisition Under Resource Limitations in a Noisy Environment, *Journal of the ACM* 69(3), article 20, 2022. The words are those of the authors' copy of July 2022, page 20, after Theorem 5.2; [arXiv 2005.10383](https://arxiv.org/abs/2005.10383), version 1, page 12, has the same:
+
+"Theorem 5.2 does not rule out the possibility that there are formulae other than those equivalent to the $n$-variable XOR or its negation that maximise test complexity. We conjecture that this is not the case except when $q = 0$; this conjecture is supported by experiments we've done with formulas that have fewer than eight variables."
+
+XOR of $n$ facts is true if an odd number of them hold.
+
+*The answer.* The conjecture is right whenever every test carries some information.
+
+*What it means for prices and markets.* An analyst has to judge a statement that depends on several facts, such as "the merger pays if the plant is sound or the patent holds". Each fact can be checked, but every check may err, and each costs time. A right judgment pays, a wrong one costs more, and one may stay silent. How many checks are needed before speaking up can pay? The authors showed that the most are needed when every fact always matters: whatever the others are, a change in one turns the answer around. The theorem says that this is the only such case. As soon as one fact does not matter in some situation, fewer checks are enough. So statements in which facts back each other up are cheaper to act on than those in which each can upset the whole.
+
+*An example with invented figures.* These are the figures of the authors' Example 5.3. There are two facts, each true with chance one half, and a check is right three times in four. A right judgment gains $1$, a wrong one costs $16$, and silence costs nothing. To judge "the first or the second holds" two checks can be enough, both of the same fact and both good. To judge "the first holds" takes three. To judge "exactly one of the two holds" takes seven. With fewer checks than that it is better to stay silent, whatever they show.
+
+*The exact theorem.* All $2^n$ cases of $n$ facts are equally likely. A test of fact $i$ is right with probability $1/2+\alpha_i$, where $0\lt\alpha_i\le 1/2$, independently of other tests. A strategy with $k$ tests picks each test by the outcomes so far and then says true, says false, or stays silent. A right answer pays $g\gt 0$, a wrong one $b\lt 0$ with $g+b\le 0$, and silence $0$. The test complexity of a formula is the least $k$ for which some strategy has a positive expected payoff. It exists for every formula, and it is greatest exactly for the formulas equivalent to the XOR of all $n$ facts or its negation.
+
+*What it does not say.* The condition $\alpha_i\gt 0$ is needed. If the test of one fact is a mere coin toss, no number of tests is enough for XOR, nor for that fact alone, and the two tie in this sense. The authors do not discuss this case. They leave out $q=0$, which means $g=-b$; with their Definition 5.1 our theorem holds there as well. Cases that are not equally likely are not covered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/xor-test-complexity/Main.lean), and the theorems to read are `maximal_iff_xor` and `enough_nonempty`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/xor-test-complexity/Main.lean`. The figures of the example were computed apart from Lean, in exact fractions.
+
+*Known before.* The model and the theorem that XOR needs the most tests are the work of the authors. The way in which our proof removes the noise is a standard tool in the study of Boolean functions.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv, at the copy on Halpern's page, at works that cite the article, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the page of the journal, and Soloviev's thesis of 2021 (Cornell); the authors' copy of July 2022 still prints the conjecture. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/xor-test-complexity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 41: Two doubting forecasters can do as well as one
+
+*Who asked.* Jakob Lønborg Christensen, Christian F. Baumgartner, Morten Rieger Hannemose, Anders Bjorholm Dahl and Vedrana Andersen Dahl, Structural Limits of the Information-Theoretic Uncertainty Decomposition, [arXiv 2609.39591](https://arxiv.org/abs/2609.39591), version 2 of 8 October 2026, Section 3, pages 4 and 5, Conjecture 1:
+
+"Then, for a fixed total uncertainty $TU \lt TU^{\mathcal{D}}_{\max}$, only points in $\mathcal{D}$ can minimize the aleatoric uncertainty AU."
+
+And below it: "We prove it for $C = 2$, where the image of $\mathcal{D}$ does not branch in the (AU, TU) plane (Figure 6). The general case remains open."
+
+There are $N$ forecasts, each with chances for $C$ classes, that is, possible answers. TU is the entropy of the average forecast, and AU the average of the entropies of the single ones. $\mathcal{D}$ holds the groups in which all forecasts are certain except at most one, which hesitates between two classes. $TU^{\mathcal{D}}_{\max}$ is the largest TU in $\mathcal{D}$.
+
+*The answer.* The conjecture as printed is false for every $N\ge 2$ and $C\ge N+2$: two forecasts that hesitate between separate pairs of classes do equally well. This is a tie. It does not change the boundary that the authors draw, and whether that boundary is right for more than two classes stays open.
+
+*What it means for prices and markets.* If a group of forecasters is in doubt as a whole, this can have two reasons: each is in doubt, or each is sure and they disagree. Programs that forecast with many models use the two numbers TU and AU to tell the reasons apart, and the authors ask which pairs of numbers can occur at all. At the edge, single forecasts are as sure as they can be for the doubt of the whole. The conjecture said that the edge belongs to groups with only one doubter. The theorem says that there can be several, as long as no two forecasters give any chance to the same answer. So from a point on the edge one cannot tell how many are in doubt.
+
+*An example with invented figures.* Two forecasters look at four firms, one of which will win a contract. The first gives the first two firms $1/16$ and $15/16$, the second gives the same chances to the other two. For the group TU is $0.927$ and AU $0.234$. Now let the first give $0.178$ and $0.822$ to the first two firms, and let the second be certain of the third. This group is in $\mathcal{D}$, and it has the same two numbers. No group with TU $0.927$ has a smaller AU than $0.234$. The largest TU in $\mathcal{D}$ is at least $1.040$, so the example lies in the range of the conjecture.
+
+*The exact theorem.* Entropies are taken with natural logarithms. For every $N\ge 2$ and $C\ge N+2$ there are a group $P$ outside $\mathcal{D}$ and a group $Q$ in $\mathcal{D}$ with $TU(P)\lt TU(Q)$, such that $P$ has the least AU among all groups with the same TU as $P$.
+
+*What it does not say.* The authors use the conjecture to conclude that the edge of what can occur is the lower edge of the values in $\mathcal{D}$. Our example does not refute this. The conjecture itself stays open for three or more classes when there are at most $N+1$ of them.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/cbhdd-uncertainty-boundary/Main.lean), and the theorem to read is `conjecture1_false`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/cbhdd-uncertainty-boundary/Main.lean`. The figures of the example were computed apart from Lean.
+
+*Known before.* The authors show that TU $-$ AU is at most $\log N$ (Theorem 1), which our proof uses, and prove the conjecture for two classes.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The public discussion of the paper on OpenReview was not opened. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cbhdd-uncertainty-boundary/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 42: The better informed can be held to a bounded profit in more games
+
+*Who asked.* Fedor Sandomirskiy, On repeated zero-sum games with incomplete information and asymptotically bounded values, [arXiv 1509.01727](https://arxiv.org/abs/1509.01727), version 2 of 12 September 2016, page 18, Section 5 (published in *Dynamic Games and Applications* 8, 2018):
+
+"The role of uniqueness assumption in Theorem 2.2 should be clarified. For example, are there any almost-fair games with $V_N$ growing to infinity but slower than $\sqrt{N}$? Does there exist a non-piecewise almost-fair game with bounded values?"
+
+Remark 2.3 says: "We expect that the piecewise property is a criterion, but the role of uniqueness assumption in Theorem 2.2 remains a question for future research."
+
+*The answer.* We answer the last question: yes, there is such a game, with two states, three actions for one player and two for the other. So the expectation in Remark 2.3 does not hold. The question before it, about values that grow more slowly than $\sqrt{N}$, is answered in an entry of its own.
+
+*What it means for prices and markets.* A trader who knows more deals again and again with one who does not. Each deal gives away a little of what the first one knows. How much can this trader earn in all? In many games the total grows without end, like the square root of the number of deals. In some it stays below a fixed amount however long they deal, for example when prices can move only in fixed steps. The author showed that it stays bounded if the uninformed side gets by with finitely many ways of playing, whatever it believes. The theorem shows that this is not needed. In our game the uninformed side must tune its play ever more finely as one state gets less and less likely, and still loses at most a fixed amount.
+
+*An example with invented figures.* This is the game itself. There are two states, and only the first player knows which one holds. In state $0$ the three actions of the first player earn $(0,0)$, $(0,-1)$ and $(0,1)$ against the two actions of the second; in state $1$ they earn $(0,0)$, $(1,0)$ and $(-2,-1)$. If the second player gives state $1$ the chance $t$, they are safe in a single round exactly if they play their second action with a chance between $t$ and $2t$. As $t$ gets small, no finite list of chances always has one in that range. But if they always play it with chance $3t/2$ and bring $t$ up to date after every round, the first player can earn at most $10/e\approx 3.68$ in all, however long they play. By our computation the best that the first player can do against this is about $0.9$ in $40$ rounds.
+
+*The exact theorem.* A state is drawn with known chances and told to the first player only. Then $N$ rounds are played, each with the payoffs above, and both see all actions. For this game:
+
+- if nobody knew the state, a single round would be worth $0$ for every chance of the states (the game is almost-fair);
+- no choice of best replies of the second player in that single round, one for every chance of the states, uses only finitely many mixed actions (the game is not piecewise);
+- for every $N$ and every chance of the states, the first player can make sure of at least $0$ in total, and against every strategy of the first player the second has one that keeps the total at most $4$.
+
+*What it does not say.* Finitely many ways of playing fail only when one state is nearly certain; away from that corner they are enough. Theorem 2.2 of the author is not contradicted, since it assumes that the second player has only one best reply, and here there is a whole range.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/sandomirskiy-nonpiecewise-bounded/Main.lean), and the theorem to read is `sandomirskiy_nonpiecewise_bounded`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/sandomirskiy-nonpiecewise-bounded/Main.lean`. That the bound in the third point is a bound for the value of the game follows from theorems of Kuhn and von Neumann, as the paper says; this step is not in Lean. The figure $0.9$ was computed apart from Lean.
+
+*Known before.* The model, the theorem on games with finitely many ways of playing and the theorem on growth like $\sqrt{N}$ are the work of the author. Markets with fixed price steps in which the profit stays bounded go back to De Meyer and Marino (2005).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions on arXiv, at Zenodo, at related work on such games, and at the web by title, author and topic. We found no earlier solution. The text of the journal was not opened. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/sandomirskiy-nonpiecewise-bounded/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 43: A profit from knowing more that grows like a logarithm
+
+*Who asked.* Fedor Sandomirskiy, On repeated zero-sum games with incomplete information and asymptotically bounded values, [arXiv 1509.01727](https://arxiv.org/abs/1509.01727), version 2 of 12 September 2016, page 18, Section 5 (published in *Dynamic Games and Applications* 8, 2018):
+
+"The role of uniqueness assumption in Theorem 2.2 should be clarified. For example, are there any almost-fair games with $V_N$ growing to infinity but slower than $\sqrt{N}$?"
+
+The question after this one is answered in an entry of its own.
+
+*The answer.* Yes: there is such a game, with two states, four actions for one player and three for the other.
+
+*What it means for prices and markets.* One trader knows what a thing is worth, the other does not, and they deal again and again. How much can the first one earn in all? The author's two theorems give two cases. In some games the total stays below a fixed amount however long they deal. In others it grows like the square root of the number of deals: four times as many deals bring twice the profit. The theorem shows a third case. The total has no bound, but it grows so slowly that each doubling of the number of deals adds about the same amount again. So one cannot conclude from a profit without bound that it follows the square root.
+
+*An example with invented figures.* This is the game itself. In state $0$ the four actions of the informed player earn $(0,-1,0)$, $(0,1,-1)$, $(0,0,1)$ and $(0,0,0)$ against the three actions of the other; in state $1$ they earn $(1,0,1)$, $(-1,0,-2)$, $(0,-1,1)$ and $(0,0,0)$. Both states are equally likely. By our computation the informed player can make sure of about $0.50$, $0.63$, $0.76$, $0.89$ and $1.02$ in all in games of $4$, $8$, $16$, $32$ and $64$ rounds. Each doubling adds about $0.13$. A profit that follows the square root would have grown fourfold from $4$ to $64$ rounds, and this one doubles.
+
+*The exact theorem.* A state is drawn, state $1$ with probability $p$, and told to the first player only. Then $N$ rounds are played with the payoffs above, and both see all actions. Let $V_N(p)$ be the greatest total that the first player can make sure of on average. For this game:
+
+- if nobody knew the state, a single round would be worth $0$ for every $p$ (the game is almost-fair);
+- for every $p$ strictly between $0$ and $1$, $V_N(p)$ grows without bound and $V_N(p)/\sqrt{N}$ goes to $0$.
+
+The lemmas give the rate: $V_N(p)\le 8\ln N+26$, and $V_N(p)$ is at least a positive multiple of $\ln N$, which depends on $p$, less a constant.
+
+*What it does not say.* Theorem 2.2 of the author is not contradicted, since it assumes that the uninformed player has only one best reply, and here there are many. Which rates of growth are possible in all is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/sandomirskiy-subsqrt-almost-fair/Main.lean), and the theorem to read is `sandomirskiy_subsqrt_almost_fair`; the rates are in `gameValue_le_log` and `gameValue_ge_log_at_64`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/sandomirskiy-subsqrt-almost-fair/Main.lean`. That $V_N(p)$ is also the least that the second player can hold the first one to follows from theorems of Kuhn and von Neumann, as the paper says; this step is not in Lean. The figures of the example were computed apart from Lean.
+
+*Known before.* The model and the two theorems on bounded profit and on growth like $\sqrt{N}$ are the work of the author. Games with either behavior have been studied since Zamir (1971), and in markets by De Meyer and Saley (2003), De Meyer and Marino (2005) and Domansky (2007).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions on arXiv, at the page of the author, at Zenodo, and at the web by title, author and topic. We found no earlier solution. Not opened: the text of the journal, and a work of Kreps of 2019 on repeated games. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/sandomirskiy-subsqrt-almost-fair/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 44: More even shares are not always riskier, even for the heaviest losses
+
+*Who asked.* Yuyu Chen, Paul Embrechts and Ruodu Wang, An unexpected stochastic dominance: Pareto distributions, dependence, and diversification, [arXiv 2208.08471](https://arxiv.org/abs/2208.08471), version 4 of 13 March 2024, page 12 (published in *Operations Research*). Remark 4 asks whether for independent super-Pareto losses
+
+$$
+\sum\eta_iX_i\le_{st}\sum\theta_iX_i
+$$
+
+holds whenever the weights $\theta$ are more even than the weights $\eta$, and says: "This question seems to be beyond the current techniques." Section 3, on the same page, says: "Some technical questions remain open and are discussed in Remark 4."
+
+The sign $\le_{st}$ means that the right side passes every level at least as often as the left one. More even means below in the majorization order.
+
+*The answer.* No. There is a super-Pareto loss for which the weights $1/2,1/2$ pass the level $3$ less often than the weights $1/10,9/10$.
+
+*What it means for prices and markets.* Spreading a risk over many contracts is the first rule of insurance. For losses so heavy that their mean is infinite, as has been suggested for some catastrophes, the authors showed that the rule turns around: a portfolio passes every level at least as often as a single loss. One would then expect that the more evenly the risk is spread, the worse. The theorem says that this step cannot be taken for all such losses. If losses jump up once they pass a certain size, a small share in many of them can be enough to pass a level, while equal shares pass it a little less often. So whoever sets shares under such losses must know more about them than that their mean is infinite.
+
+*An example with invented figures.* Losses are in millions. A loss of basic size $y$ happens so that sizes above $y$ have the chance $1/y$ for every $y\ge 1$. Above $5$, each further million costs $32$ million, so the loss is $y+31\max(y-5,0)$. There are two such losses, independent of each other. A share of all of one loss passes $3$ million with a chance of $33.3$ percent. Half of each passes it with $42.3$ percent. One tenth of one and nine tenths of the other pass it with $45.0$ percent. So any spreading is worse than none, as the authors proved, but equal shares are here better than unequal ones.
+
+*The exact theorem.* A super-Pareto loss is $f(Y)$ with $P(Y\gt y)=1/y$ for $y\ge 1$ and $f$ increasing, convex and not constant. Let $f(y)=y+31\max(y-5,0)$, and let $X_1,X_2$ be independent losses of this kind. Then
+
+$$
+P\left(\frac{X_1}{2}+\frac{X_2}{2}\gt 3\right)\lt P\left(\frac{X_1}{10}+\frac{9X_2}{10}\gt 3\right),
+$$
+
+although $(1/2,1/2)$ is below $(1/10,9/10)$ in the majorization order.
+
+*What it does not say.* Theorem 1 of the authors, one loss against a portfolio, stands. For Pareto losses themselves with infinite mean, more even shares are always riskier; that is proved. For which super-Pareto losses this holds is not answered. For more than two losses the answer is also no, with weight $0$ on the others; this step is on paper.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/super-pareto-majorization/Main.lean), and the theorems to read are `SuperPareto.remark4_false` and `SuperPareto.majorization_fails`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/super-pareto-majorization/Main.lean`. The percentages of the example were computed apart from Lean.
+
+*Known before.* The question for Pareto losses was answered by Chen, Hu, Wang and Zou ([arXiv 2404.18467](https://arxiv.org/abs/2404.18467)), and for a further class by Chen, Hu, Shneer and Zou ([arXiv 2505.01739](https://arxiv.org/abs/2505.01739)): there more even shares are always riskier. Our loss is in neither class.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions on arXiv, at 19 works that are listed as citing the article, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The text of the journal was not opened, so we do not know whether Remark 4 was changed there. OpenAlex was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/super-pareto-majorization/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 45: Matching orders takes as many questions as sorting them
+
+*Who asked.* Mohit Garg and Suneel Sarswat, The Exchange Problem, 7th Conference on Advances in Financial Technologies (AFT 2025), LIPIcs 354, article 25, page 25:18, Section 4 (an earlier version is [arXiv 2403.03046](https://arxiv.org/abs/2403.03046)):
+
+"Finally, bridging the gap between the upper and lower bounds on the time complexity of Problem 1 in the binary query model remains open."
+
+Problem 1 is: "Given a set of bids $B$ and a set of asks $A$, find a fair matching over $(B, A)$ of maximum volume." In the binary query model prices are hidden, and one may only ask yes or no questions about two prices at a time. The bounds were of order $n\log n$ from above and $n\sqrt{\log n}$ from below.
+
+*The answer.* For Problem 1 as stated the order $n\log n$ is needed, so the known method is as good as any up to a constant factor. This is about finding the matching. Finding only its volume is not treated.
+
+*What it means for prices and markets.* Some exchanges collect orders for a while and then match as many as they can at once. If prices are kept secret, for example by encryption, the exchange may be able to ask only questions such as "is this bid at least as high as that ask?" How many must it ask? The theorem says that no clever choice of questions does better than sorting all orders by price, up to a constant factor. This holds even if each question may look at all prices at the same time, as long as the answer is only yes or no.
+
+*An example with invented figures.* There are $1{,}000$ bids, at the prices $0,1,\dots,999$, and $1{,}000$ asks at the same prices, but nobody knows which ask has which price. All can trade only if each ask meets the bid with exactly its own price. So the right matching tells the whole order of the asks, and there are $1000!$ of those. Each answer at best halves the number that are left. So at least $8{,}530$ questions are needed in the worst case.
+
+*The exact theorem.* There are $m\ge 2$ bids and $m$ asks for one unit each, so $n=2m$ orders. The bids have the prices $0,\dots,m-1$, and the asks the same prices in an unknown order. A method asks yes or no questions, each of which may depend on all prices of the asks and on the answers so far, and then gives a matching. If the matching is always one of the largest volume, some order of the asks makes the method ask at least
+
+$$
+\frac{h\ln h}{\ln 2}
+$$
+
+questions, where $h$ is the whole part of $m/2$. The number of questions is also at least the logarithm of $m!$ with base $2$.
+
+*A footnote of the paper.* Footnote 3 on page 25:5 says of a counting argument like the one for sorting that "it fails to deliver any non-trivial lower bound in the binary query model." Our proof is such a counting argument. It uses only that an answer is yes or no and that the matching itself has to be given. We found no reading of the model under which the footnote would exclude it.
+
+*What it does not say.* For finding only the largest volume, counting gives nothing, since there are only $m+1$ possible volumes; there the gap stays open. Methods that draw random numbers are not treated.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/garg-sarswat-2025-exchange-binary-query-complexity/Main.lean), and the theorems to read are `exchange_binary_query_omega_n_log_n` and `unique_max_matching`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/garg-sarswat-2025-exchange-binary-query-complexity/Main.lean`. On paper only: that a matching of volume $m$ among these orders pairs every ask with one bid and is fair, the case of an odd number of orders, and the upper bound, which is due to the authors.
+
+*Known before.* The problem, the method with order $n\log n$ questions and the bound of order $n\sqrt{\log n}$ are the work of the authors. That a method with $d$ yes or no answers can give at most $2^d$ different results is the classical argument for sorting.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the published article, at arXiv, at Zenodo, and at the web by title, authors and topic. We found no earlier solution.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/garg-sarswat-2025-exchange-binary-query-complexity/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 90: Hiding orders from those who follow them
+
+*Who asked.* Liyan Yang and Haoxiang Zhu, Back-Running: Seeking and Hiding Fundamental Information in Order Flows, [Review of Financial Studies 33(4)](https://doi.org/10.1093/rfs/hhz070), 2020, pages 1484 to 1533. On pages 1506 and 1507:
+
+"It would be desirable to further tighten the parameter range for which only one case of equilibrium is obtained, but we have not been able to do so. Likewise, we have been unable to analytically prove that a pure strategy equilibrium and a mixed strategy equilibrium do not coexist for a given set of parameters, although numerically we have always obtained a unique equilibrium."
+
+An investor knows what a security is worth and trades in two rounds. Between the rounds others, the back-runners, see the first order more or less exactly and then trade on it. The investor may add noise to the first order, buying or selling a little at random, to hide what the order says. In a mixed equilibrium the investor does this, in a pure one not. The passage stands in the section on one informed investor.
+
+*The answer.* The two kinds never exist for the same market. A mixed equilibrium exists exactly when the inequality (58) of the paper holds, a pure one exactly when the opposite strict inequality holds, and each is the only one of its kind. So except where the two sides are equal there is exactly one linear equilibrium. This settles the first sentence of the passage too.
+
+*What it means for prices and markets.* Orders of large investors are watched, and some traders live from what they see. How much of the investor's knowledge reaches the price then depends on whether the investor hides. If both states were possible in one market, the price could tell much or little for no reason that one could name, and no data on that market would say which. The theorem excludes this. It is decided by three things: how many follow, how exactly they see, and how much other trade there is in the second round compared with the first. If one of these moves across the border, the investor changes from open to hidden trading. A supervisor who asks what better order data will do can therefore get one answer from the model and not two.
+
+*An example with invented figures.* One back-runner sees the first order exactly. Trade by others has a spread (standard deviation) of $1000$ shares in the first round. The border then lies at a spread of about $943$ shares in the second round. With $700$ shares the investor hides nothing: the first order has a spread of about $725$ shares, all of it from information. With $2000$ shares there is more to lose in the second round, and the investor hides. The first order has a spread of about $577$ shares. The part that comes from information has a spread of $316$, the added noise one of $483$. In each case the theorem says that there is no other linear equilibrium.
+
+*The exact theorem.* The value of the security is normal. There is one informed investor, there are $J\ge 1$ back-runners, and each sees the first order with a normal error of variance $\sigma_\varepsilon^2\ge 0$. Noise traders trade amounts with the variances $\sigma_u^2\gt 0$ in the first and $\sigma_U^2\gt 0$ in the second round. Put $\theta=\sigma_\varepsilon^2/\sigma_u^2$ and $\eta=\sigma_U^2/\sigma_u^2$, and
+
+$$
+G=(J-4\theta)\left(\frac{4\theta}{J}+\eta\left(\frac{J+2+4\theta}{J+1}\right)^2\right)-2(1+4\theta)
+$$
+
+Condition (58) of the paper is $G\gt 0$. For the symmetric linear equilibria of the paper, given by its equations (15) to (27):
+
+- a mixed and a pure equilibrium never exist for the same parameters;
+- a mixed one exists if and only if $G\gt 0$, a pure one if and only if $G\lt 0$;
+- if $G\ne 0$, there is exactly one equilibrium.
+
+*What it does not say.* It is about one informed investor. The model of the paper allows several, and for them nothing is shown. Equilibria that are not linear, or with added noise that is not normal, are outside, as in the paper. If $G=0$, neither kind exists by the strict definitions of the paper.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean), and the theorems to read are `no_coexistence`, `mixed_iff`, `pure_iff` and `exactly_one`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/yang-zhu-coexistence/Main.lean`. The file starts from the equations and second-order conditions by which the paper defines the two kinds on page 1495. That these describe the best choices of the traders is the work of the paper and is not in the file.
+
+*Known before.* The model, the equations and the question are the work of Yang and Zhu. That a mixed equilibrium exists if and only if (58) holds, and is then the only mixed one, is their Proposition 3. For very large or very small values of the parameters they show which kind is the only one (Proposition 5). New here is the pure case for all parameters. Adding noise to hide information goes back to Huddart, Hughes and Levine (2001), and the two-round market to Kyle (1985).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the titles of 251 works that cite the paper and the nearest of them, the pages of the authors, and searched arXiv, Zenodo, Crossref and the web. We found no earlier solution. Not opened: several older journal papers and the first versions on SSRN. The list of citing works in OpenAlex has not been read yet, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/yang-zhu-coexistence/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Solved in part
 

@@ -549,5 +549,105 @@
   ],
   "edition": "v53.21",
   "part": false
+ },
+ {
+  "name": "xor-test-complexity",
+  "title": "Only one kind of question needs the most tests",
+  "question": "Which questions need the most noisy tests before a guess pays?",
+  "source": "Soloviev and Halpern",
+  "place": "Journal of the ACM 69(3), 2022, after Theorem 5.2; arXiv 2005.10383, version 1, page 12",
+  "answer": "Yes, if every test tells something: only the question whether an odd number of facts hold, and its opposite, need so many tests.",
+  "theorems": [
+   "XorComplexity.enough_nonempty",
+   "XorComplexity.maximal_iff_xor"
+  ],
+  "edition": "v53.22",
+  "part": false
+ },
+ {
+  "name": "cbhdd-uncertainty-boundary",
+  "title": "Two doubting forecasters can do as well as one",
+  "question": "Which forecasts are surest one by one for a given doubt of the whole group?",
+  "source": "Christensen, Baumgartner, Hannemose, Dahl and Dahl",
+  "place": "arXiv 2609.39591, version 2, 2026, Section 3, pages 4 and 5, Conjecture 1",
+  "answer": "No, not as printed: with at least two more classes than forecasts, others do equally well. Whether the boundary drawn in the paper is right is not touched and stays open.",
+  "theorems": [
+   "Uncertainty.conjecture1_false"
+  ],
+  "edition": "v53.22",
+  "part": false
+ },
+ {
+  "name": "sandomirskiy-nonpiecewise-bounded",
+  "title": "The better informed can be held to a bounded profit in more games",
+  "question": "When is the profit from knowing more bounded, however long one trades?",
+  "source": "Sandomirskiy",
+  "place": "arXiv 1509.01727, version 2, 2016, page 18, Section 5",
+  "answer": "Yes: there is a game in which the better informed can win only a bounded amount, although the other side needs endlessly many ways of playing.",
+  "theorems": [
+   "SandomirskiyNonpiecewise.sandomirskiy_nonpiecewise_bounded"
+  ],
+  "edition": "v53.22",
+  "part": false
+ },
+ {
+  "name": "sandomirskiy-subsqrt-almost-fair",
+  "title": "A profit from knowing more that grows like a logarithm",
+  "question": "Can the profit from knowing more grow for ever, but more slowly than the square root of time?",
+  "source": "Sandomirskiy",
+  "place": "arXiv 1509.01727, version 2, 2016, page 18, Section 5",
+  "answer": "Yes: there is a game in which the total profit from knowing more grows without end, but only like the logarithm of the number of rounds.",
+  "theorems": [
+   "SandomirskiySubsqrt.sandomirskiy_subsqrt_almost_fair"
+  ],
+  "edition": "v53.22",
+  "part": false
+ },
+ {
+  "name": "super-pareto-majorization",
+  "title": "More even shares are not always riskier, even for the heaviest losses",
+  "question": "With losses so heavy that spreading makes things worse, does more even spreading always make them worse still?",
+  "source": "Chen, Embrechts and Wang",
+  "place": "arXiv 2208.08471, version 4, 2024, page 12, Remark 4 and Section 3",
+  "answer": "No: for some losses of this kind, equal shares pass a given level less often than shares of one tenth and nine tenths.",
+  "theorems": [
+   "SuperPareto.remark4_false",
+   "SuperPareto.pareto_tail",
+   "SuperPareto.majorization_fails"
+  ],
+  "edition": "v53.22",
+  "part": false
+ },
+ {
+  "name": "garg-sarswat-2025-exchange-binary-query-complexity",
+  "title": "Matching orders takes as many questions as sorting them",
+  "question": "How many yes or no questions about prices does an exchange need to match its orders?",
+  "source": "Garg and Sarswat",
+  "place": "AFT 2025, LIPIcs 354, article 25, page 25:18, Section 4",
+  "answer": "As many as for sorting: to find the largest matching, a number of questions of order n log n is needed.",
+  "theorems": [
+   "GargSarswatExchange.unique_max_matching",
+   "GargSarswatExchange.exchange_binary_query_ge_factorial",
+   "GargSarswatExchange.half_pow_half_le_factorial",
+   "GargSarswatExchange.exchange_binary_query_omega_n_log_n"
+  ],
+  "edition": "v53.22",
+  "part": false
+ },
+ {
+  "name": "yang-zhu-coexistence",
+  "title": "Hiding orders from those who follow them",
+  "question": "Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?",
+  "source": "Yang and Zhu",
+  "place": "Review of Financial Studies 33, 2020, pages 1506 and 1507",
+  "answer": "They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium.",
+  "theorems": [
+   "BackRunning.no_coexistence",
+   "BackRunning.mixed_iff",
+   "BackRunning.pure_iff",
+   "BackRunning.exactly_one"
+  ],
+  "edition": "v53.22",
+  "part": false
  }
 ]

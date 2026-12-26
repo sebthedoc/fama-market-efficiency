@@ -30,6 +30,25 @@
 
   <main>
 <h1>Changes</h1>
+<h2>v53.22, 26 December 2026</h2>
+<p>Edition v53.22 settles seven more questions that other researchers left open in print: on informed investors who hide their orders, on which questions need the most tests, on forecasters in doubt, on two games with a better informed player, on spreading heavy losses, and on matching orders by yes or no questions. Lean has checked the statement of each answer.</p>
+<ul>
+<li><em>Investors who hide their orders</em> (Yang and Zhu, Review of Financial Studies, 2020, pages 1506 and 1507). When others trade on what they see of the orders of an informed investor, the investor may hide them behind added noise. The authors always found either an equilibrium with hiding or one without, never both, and could not prove it. It is so: one inequality of theirs decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. This is for one informed investor, as in that section of the paper. Lean starts from the equations by which the paper defines the two kinds.</li>
+<li><em>Which questions need the most tests</em> (Soloviev and Halpern, 2022). The conjecture is right if every test tells something: only the question whether an odd number of facts hold, and its opposite, need the greatest number of noisy tests.</li>
+<li><em>Forecasters in doubt</em> (Christensen, Baumgartner, Hannemose, Dahl and Dahl, 2026, Conjecture 1 in arXiv 2609.39591v2). As printed, the conjecture is false: with at least two more classes than forecasts, other groups do equally well. It stays open for fewer classes, and the boundary drawn in the paper is not refuted.</li>
+<li><em>A bounded profit from knowing more</em> (Sandomirskiy, 2016, page 18 of arXiv 1509.01727v2). There is a game in which the better informed player can win only a bounded amount, although the other side needs endlessly many ways of playing.</li>
+<li><em>A profit that grows slowly</em> (Sandomirskiy, 2016, the same page). There is a game in which the total profit from knowing more grows without end, but only like the logarithm of the number of rounds.</li>
+<li><em>Spreading heavy losses</em> (Chen, Embrechts and Wang, 2024, page 12 of arXiv 2208.08471v4). More even shares are not always riskier than less even ones for losses of the kind that they call super-Pareto. For Pareto losses themselves they are, and the authors' theorem on one loss against several stands.</li>
+<li><em>Matching orders by yes or no questions</em> (Garg and Sarswat, 2025, page 25:18). To find the largest matching an exchange needs a number of questions of order n log n, as many as for sorting. For finding only the largest volume the gap stays open.</li>
+</ul>
+<p>What is not shown, and what could not be seen:</p>
+<ul>
+<li>The page <em>Open problems solved</em> says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.</li>
+<li>For the two games, the step from the bound to the value of the game rests on theorems of Kuhn and von Neumann and is not in Lean.</li>
+<li>Our searches found no earlier answer to any of the questions. If you know one, please tell us.</li>
+<li>The proofs were found, written and read by AI systems. No human referee has seen them.</li>
+</ul>
+<p>Each problem has its folder in <code>proofs/open-problems-solved/</code>, with the proof in words, the Lean file and how to run it.</p>
 <h2>v53.21, 26 December 2026, 03:49:45 UTC</h2>
 <p>Edition v53.21 settles three more questions that other researchers left open in print, and a part of each of three others. Lean has checked the statement of each answer.</p>
 <p>Solved whole:</p>
@@ -1029,7 +1048,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.21, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.22, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

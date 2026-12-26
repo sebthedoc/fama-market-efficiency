@@ -1,1 +1,1 @@
-Edition v53.21: Three open problems solved whole and three in part, checked by Lean: large sellers who react to the price, two people who learn from each other, prediction markets, resting points of learners, three advisers, and the spread of opinions
+Edition v53.22: Seven more open problems solved, checked by Lean: informed investors who hide their orders, which questions need the most tests, forecasters in doubt, two games with a better informed player, spreading heavy losses, and matching orders by yes or no questions
