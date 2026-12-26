@@ -44,7 +44,7 @@ def read(p):
 
 
 SCALE = ('Mostly settled', 'Partly settled', 'Disputed', 'Little studied', 'Open')   # the only words for how settled an answer is
-SETTLED = 'How settled is the answer in research?'
+SETTLED = 'Consensus in existing literature'
 # A page of docs/ with a text of its own in the repository, one line for each: file, page, title, what it tells, and its place in the menu
 # (its name there, and the item that it follows; None if it has none). The page and its item in the menu come when the file is there.
 OWN = {

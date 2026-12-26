@@ -8,7 +8,7 @@ The chapters were put together out of older texts, one at a time. All fourteen a
 
 ## Contents
 
-| | Chapter | What it tells | What we add | How settled is the answer in research? | Text |
+| | Chapter | What it tells | What we add | Consensus in existing literature | Text |
 |---|---|---|---|---|---|
 | 1 | [Introduction](introduction/) | The question, what a right price is, how information gets into it, the two ways of being wrong, why the question matters, and what we add. | One frame for errors that everybody can see and errors that only some can see. Its parts are known; putting them together is ours. | *Disputed.* That prices are hard to beat is widely agreed. How often and how far they are wrong has been argued about for decades, and we know of no generally accepted theory that explains both. | Written. |
 | 2 | [The right price](right-price/) | What "right" means, and how a fair price can look like a mistake. | For every account of ours in which a price move is a fading error, we found another with the same prices, in which pay for risk moves. That this can be done in general was known. | *Disputed.* What a right price means is broadly agreed. How much of the movement of prices is pay for risk, and how much is error, is not, and we know of no measurement that both sides accept. | Written. |
