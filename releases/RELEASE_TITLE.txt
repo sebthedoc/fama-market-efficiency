@@ -1,1 +1,1 @@
-Edition v53.15: Five more open problems solved, checked by Lean: fire sales, betting, automatic market makers, large sellers and limited attention
+Edition v53.16: A conjecture of Tanaka, Skoglund and Ugrinovskii proved and checked by Lean: no cleverer way of watching a moving value needs less information than the best linear one

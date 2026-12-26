@@ -9,8 +9,13 @@
 problems.json names the folders and, for each, the theorems that answer the question. Lean is asked for the axioms of just these
 theorems at the end of a copy of the file, so the answer does not rest on what the file prints. Allowed are propext,
 Classical.choice and Quot.sound. Whether the formal statement says what the authors asked is not checked here: a reader has to
-compare the two, and the page of each problem sets them side by side."""
+compare the two, and the page of each problem sets them side by side.
+
+Most answers are one file, Main.lean. A longer one is a project of several files: problems.json then names the file with the answer in "main", such as
+"TSU/Main.lean", and all files of the folder are compiled, each after those that it imports."""
+import concurrent.futures
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -55,35 +60,82 @@ def strip_comments(src):
 
 def quick(p):
     d, bad = HOME / p['name'], []
-    for f in ('README.md', 'Main.lean'):
+    for f in ('README.md', p.get('main', 'Main.lean')):
         if not (d / f).is_file():
             bad.append('%s: %s is missing' % (p['name'], f))
     if bad:
         return bad
     if not p['theorems']:
         bad.append('%s: no theorem is named' % p['name'])
-    text = strip_comments((d / 'Main.lean').read_text(encoding='utf-8'))
-    for n, line in enumerate(text.splitlines(), 1):
-        if FORBIDDEN.search(line):
-            bad.append('%s/Main.lean:%d: %s' % (p['name'], n, line.strip()))
+    for f in sorted(d.rglob('*.lean')):
+        text = strip_comments(f.read_text(encoding='utf-8'))
+        for n, line in enumerate(text.splitlines(), 1):
+            if FORBIDDEN.search(line):
+                bad.append('%s/%s:%d: %s' % (p['name'], f.relative_to(d), n, line.strip()))
     return bad
 
 
+def imports(d, f):
+    """The files of the folder that the file f imports."""
+    names = [m.replace('.', '/') + '.lean' for m in re.findall(r'^import +([\w.]+)', (d / f).read_text(encoding='utf-8'), re.M)]
+    return [g for g in names if (d / g).is_file()]
+
+
+def in_order(d, main):
+    """All Lean files of the folder, each after those that it imports."""
+    done = []
+
+    def visit(f):
+        if f in done:
+            return
+        for g in imports(d, f):
+            visit(g)
+        done.append(f)
+    visit(main)
+    for f in sorted(d.rglob('*.lean')):
+        visit(str(f.relative_to(d)))
+    return done
+
+
 def lean(p, project):
-    source = (HOME / p['name'] / 'Main.lean').read_text(encoding='utf-8')
+    d, main = HOME / p['name'], p.get('main', 'Main.lean')
+    ask = ''.join('\n#print axioms %s' % x for x in p['theorems']) + '\n'
+    out = ''
     with tempfile.TemporaryDirectory() as t:
-        f = pathlib.Path(t) / 'Main.lean'
-        f.write_text(source + '\n' + ''.join('\n#print axioms %s' % x for x in p['theorems']) + '\n', encoding='utf-8')
-        r = subprocess.run(['lake', 'env', 'lean', str(f)], cwd=project, capture_output=True, text=True)
-    out, bad = r.stdout + r.stderr, []
+        t = pathlib.Path(t)
+        env = dict(os.environ, LEAN_PATH=str(t))
+        last = t / 'Ask.lean'
+        if main == 'Main.lean':
+            last.write_text((d / main).read_text(encoding='utf-8') + '\n' + ask, encoding='utf-8')
+        else:
+            files = in_order(d, main)
+            print('  %s: %d files' % (p['name'], len(files)), flush=True)
+            step = {}   # a file can be compiled as soon as those that it imports are done: two at a time within a step
+            for f in files:
+                step[f] = 1 + max([step[g] for g in imports(d, f)], default=0)
+
+            def one(f):
+                o = (t / f).with_suffix('.olean')
+                o.parent.mkdir(parents=True, exist_ok=True)
+                return f, subprocess.run(['lake', 'env', 'lean', '-R', str(d), '-o', str(o), str(d / f)], cwd=project, env=env, capture_output=True, text=True)
+            for k in range(1, max(step.values()) + 1):
+                with concurrent.futures.ThreadPoolExecutor(2) as pool:
+                    for f, r in pool.map(one, [f for f in files if step[f] == k]):
+                        out += r.stdout + r.stderr
+                        if r.returncode:
+                            return ['%s: Lean stops with an error in %s\n%s' % (p['name'], f, (r.stdout + r.stderr)[-3000:])]
+            last.write_text(''.join('import %s\n' % f[:-5].replace('/', '.') for f in files) + ask, encoding='utf-8')
+        r = subprocess.run(['lake', 'env', 'lean', str(last)], cwd=project, env=env, capture_output=True, text=True)
+    answer = r.stdout + r.stderr
+    out, bad = out + answer, []
     if r.returncode:
-        return ['%s: Lean stops with an error\n%s' % (p['name'], out[-3000:])]
+        return ['%s: Lean stops with an error\n%s' % (p['name'], answer[-3000:])]
     if 'declaration uses' in out:
         bad.append('%s: Lean warns of an unfinished proof' % p['name'])
     for x in p['theorems']:
         name = re.escape("'%s'" % x)
-        found = re.findall(name + r' depends on axioms:\s*\[([^\]]*)\]', out)
-        none = re.findall(name + r' does not depend on any axioms', out)
+        found = re.findall(name + r' depends on axioms:\s*\[([^\]]*)\]', answer)
+        none = re.findall(name + r' does not depend on any axioms', answer)
         used = {a.strip() for q in found for a in q.split(',') if a.strip()}
         if not found and not none:
             bad.append('%s: no answer for %s' % (p['name'], x))

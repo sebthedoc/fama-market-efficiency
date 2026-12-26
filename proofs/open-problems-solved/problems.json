@@ -91,5 +91,21 @@
   ],
   "edition": "v53.15",
   "part": false
+ },
+ {
+  "name": "tanaka-conjecture",
+  "title": "The least information that it takes to follow a moving value",
+  "question": "Can a cleverer way of watching a moving value do with less information?",
+  "source": "Tanaka, Skoglund and Ugrinovskii",
+  "place": "arXiv 1709.03026, version 1, 2017, page 5, Conjecture 1",
+  "answer": "The conjecture is right: in the long run no way of watching a moving value needs less information than the best linear one.",
+  "theorems": [
+   "TSU.conjecture1",
+   "TSU.R_eq_value",
+   "TSU.min_attained"
+  ],
+  "edition": "v53.16",
+  "part": false,
+  "main": "TSU/Main.lean"
  }
 ]

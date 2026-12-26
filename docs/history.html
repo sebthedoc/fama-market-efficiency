@@ -30,6 +30,22 @@
 
   <main>
 <h1>Changes</h1>
+<h2>v53.16, 26 December 2026</h2>
+<p>Edition v53.16 proves a conjecture that Tanaka, Skoglund and Ugrinovskii stated in 2017 on the least information that it takes to follow a moving value, and Lean has checked the whole of it.</p>
+<ul>
+<li><em>The question</em> (IEEE Conference on Decision and Control, 2017, Conjecture 1; read in arXiv 1709.03026v1, page 5). Several values move together by normal chance in continuous time, and somebody watches them so as to stay within a given mean squared error. Can a clever way of watching, which changes with what the values have done, need less information in the long run than the best linear sensor with steady noise?</li>
+<li><em>The answer.</em> No. The two rates are equal for every error that is allowed, as the authors conjectured. This holds for unstable values too, and if chance reaches some directions only through others.</li>
+<li><em>What it means for prices.</em> A price can follow a value only as well as information about the value comes in. In this setting a simple rule of measurement already gives the least information that a given error costs. The model has no traders in it.</li>
+<li><em>What Lean covers.</em> The theorem <code>TSU.conjecture1</code>, in 39 files that build on each other, with nothing assumed beyond the setting. Lean also checks the formula for the least rate, Theorem 2 of the paper, and that its least value is reached.</li>
+</ul>
+<p>What is not shown, and what could not be seen:</p>
+<ul>
+<li>The paper does not say what the record is at the start. We take it that it knows nothing of later chance.</li>
+<li>The same statement in discrete time was proved by Tanaka, Kim, Parrilo and Mitter (2017), and the page names this and other work on which the subject rests.</li>
+<li>Our searches found no earlier proof. Two theses and the journal versions of two later papers were closed to us. If you know an earlier proof, please tell us.</li>
+<li>The proof was found, written and read by AI systems. No human referee has seen it.</li>
+</ul>
+<p>The folder <code>proofs/open-problems-solved/tanaka-conjecture/</code> holds the proof in words, the Lean files and how to run them. <code>make verify-open-problems</code> now also runs projects of several files.</p>
 <h2>v53.15, 26 December 2026, 02:14:47 UTC</h2>
 <p>Edition v53.15 settles five more questions that other researchers left open in print, on fire sales, on betting, on automatic market makers, on large sellers and on limited attention, and Lean has checked the statement of each answer.</p>
 <ul>
@@ -920,7 +936,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.15, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.16, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

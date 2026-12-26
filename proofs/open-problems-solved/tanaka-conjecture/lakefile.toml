@@ -1,0 +1,15 @@
+name = "tsu"
+defaultTargets = ["TSU", "TSUM"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "TSU"
+globs = ["TSU.+"]
+
+[[lean_lib]]
+name = "TSUM"
+globs = ["TSUM.+"]

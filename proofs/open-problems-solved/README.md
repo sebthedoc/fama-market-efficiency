@@ -11,12 +11,13 @@ Each folder holds one question that its authors, or later ones, have called open
 | [Can the formula of every automatic market maker be made concave?](market-maker/) | Frongillo, Papireddygari and Waggoner, ITCS 2024; arXiv 2302.00196, version 2, page 7 | The conjecture is right: some automatic market makers have no concave formula that fits all their reserves. | [in words](market-maker/PROOF.md) | [`Main.lean`](market-maker/Main.lean) | v53.15 |
 | [Does a high enough cost of trading stop sellers from buying back?](flat-impact/) | Deep and Rachev, arXiv 2612.01403, 2026, Question 4.3 | Yes: if the effect of a trade on the price fades slowly at first, no cost of trading rules out that sellers buy back. | [in words](flat-impact/PROOF.md) | [`Main.lean`](flat-impact/Main.lean) | v53.15 |
 | [Does the shortcut for the best use of limited attention always give the true answer?](relaxation/) | Tanaka, Zinage, Ugrinovskii and Skoglund, arXiv 2202.02880, 2022, page 11; *IEEE Transactions on Automatic Control*, 2024 | No: the shortcut for finding the best way to watch moving values can promise a lower cost than any fixed way of watching reaches. | [in words](relaxation/PROOF.md) | [`Main.lean`](relaxation/Main.lean) | v53.15 |
+| [Can a cleverer way of watching a moving value do with less information?](tanaka-conjecture/) | Tanaka, Skoglund and Ugrinovskii, arXiv 1709.03026, version 1, 2017, page 5, Conjecture 1 | The conjecture is right: in the long run no way of watching a moving value needs less information than the best linear one. | [in words](tanaka-conjecture/PROOF.md) | [`TSU/Main.lean`](tanaka-conjecture/TSU/Main.lean) | v53.16 |
 
 In each folder:
 
 - `README.md`: the words of the authors beside our statement, what was searched and what could not be opened, and the works that the proof leans on.
 - the proof in words: in `PROOF.md`, on the page of the problem, or as a PDF with its LaTeX source (`main.tex`).
-- `Main.lean`: definitions, statement and proof in one file, with plain words beside each definition.
+- `Main.lean`: definitions, statement and proof in one file, with plain words beside each definition. A longer proof is a project of several files; the table then names the last one, and `make verify-open-problems` compiles the others first.
 
 ## How to run the Lean files
 

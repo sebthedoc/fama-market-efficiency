@@ -1,6 +1,24 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.15`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.16`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.16
+
+Edition v53.16 proves a conjecture that Tanaka, Skoglund and Ugrinovskii stated in 2017 on the least information that it takes to follow a moving value, and Lean has checked the whole of it.
+
+- *The question* (IEEE Conference on Decision and Control, 2017, Conjecture 1; read in arXiv 1709.03026v1, page 5). Several values move together by normal chance in continuous time, and somebody watches them so as to stay within a given mean squared error. Can a clever way of watching, which changes with what the values have done, need less information in the long run than the best linear sensor with steady noise?
+- *The answer.* No. The two rates are equal for every error that is allowed, as the authors conjectured. This holds for unstable values too, and if chance reaches some directions only through others.
+- *What it means for prices.* A price can follow a value only as well as information about the value comes in. In this setting a simple rule of measurement already gives the least information that a given error costs. The model has no traders in it.
+- *What Lean covers.* The theorem `TSU.conjecture1`, in 39 files that build on each other, with nothing assumed beyond the setting. Lean also checks the formula for the least rate, Theorem 2 of the paper, and that its least value is reached.
+
+What is not shown, and what could not be seen:
+
+- The paper does not say what the record is at the start. We take it that it knows nothing of later chance.
+- The same statement in discrete time was proved by Tanaka, Kim, Parrilo and Mitter (2017), and the page names this and other work on which the subject rests.
+- Our searches found no earlier proof. Two theses and the journal versions of two later papers were closed to us. If you know an earlier proof, please tell us.
+- The proof was found, written and read by AI systems. No human referee has seen it.
+
+The folder `proofs/open-problems-solved/tanaka-conjecture/` holds the proof in words, the Lean files and how to run them. `make verify-open-problems` now also runs projects of several files.
 
 ## Corrected and new in v53.15
 

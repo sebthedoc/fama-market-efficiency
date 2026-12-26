@@ -11,6 +11,7 @@ Others wrote in print that these problems were open. We have solved them, and Le
 - [Can the formula of every automatic market maker be made concave? (Frongillo, Papireddygari and Waggoner, 2023)](OPEN_PROBLEMS_SOLVED.md#problem-5-a-market-maker-whose-rule-has-no-concave-formula) The conjecture is right: some automatic market makers have no concave formula that fits all their reserves.
 - [Does a high enough cost of trading stop sellers from buying back? (Deep and Rachev, 2026)](OPEN_PROBLEMS_SOLVED.md#problem-6-no-cost-of-trading-always-stops-sellers-from-buying-back) Yes: if the effect of a trade on the price fades slowly at first, no cost of trading rules out that sellers buy back.
 - [Does the shortcut for the best use of limited attention always give the true answer? (Tanaka, Zinage, Ugrinovskii and Skoglund, 2022)](OPEN_PROBLEMS_SOLVED.md#problem-7-a-shortcut-for-the-best-use-of-attention-is-not-always-exact) No: the shortcut for finding the best way to watch moving values can promise a lower cost than any fixed way of watching reaches.
+- [Can a cleverer way of watching a moving value do with less information? (Tanaka, Skoglund and Ugrinovskii, 2017)](OPEN_PROBLEMS_SOLVED.md#problem-8-the-least-information-that-it-takes-to-follow-a-moving-value) The conjecture is right: in the long run no way of watching a moving value needs less information than the best linear one.
 
 The page [Open problems solved](OPEN_PROBLEMS_SOLVED.md) has the exact words of each problem, the theorem with all conditions, the Lean files and what they do not cover.
 
