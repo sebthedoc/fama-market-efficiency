@@ -2,6 +2,26 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.39, 26 December 2026
+
+Edition v53.39 settles three more questions that other researchers left open in print, and a part of four others. Lean has checked the statement of each answer.
+
+- *Arbitrage capital that keeps itself alive* (Xiong, Journal of Financial Economics, 2001, page 261; Kyle and Xiong, Journal of Finance, 2001, page 1415). Both papers report the conjecture that long-term investors with a fixed demand curve guarantee an equilibrium with a stationary distribution of wealth. This is not so for all parameters, neither with one risky asset nor with two: if the convergence traders are impatient enough, no equilibrium with the properties the papers describe has a stationary distribution of positive wealth. The numbers used in the papers are not covered.
+- *Stress tests with more than two grades* (Inostroza and Pavan, Theoretical Economics, 2025, page 788, footnote 29). The conjecture that pass or fail tests are enough also when the investors' signals are correlated is false: with a common shock that only the policymaker sees, three messages prevent every avoidable default, and no pass or fail test on which all investors act alike does so.
+- *Prices of stored goods* (Deaton and Laroque, Journal of Political Economy, 1996, page 903). When good harvests tend to be followed by bad ones, a good harvest need not raise the price at a given amount on hand: if enough of the stock spoils each year, it can lower the price. The two states of our example do not come up in the long run, and the case in which nothing spoils stays open.
+- *Conjecture 6 of Grossman and Stiglitz, a part* (American Economic Review, 1980, page 395). For traders who are alike when they trade, with no noise, a positive cost and finitely many states, nobody buys information in equilibrium, as the authors say, but an equilibrium can exist. It exists exactly when nobody would gain from the information at the price that forms without it. The other six conjectures are not touched.
+- *What a continuous price can show, a part* (Breon-Drish, Online Appendix to an article in the Review of Economic Studies, 2015, page 12, footnote 5). The condition on the derivative of the price can be dropped if beliefs, best demands and cleared markets are required at every price and in every state. The conjecture as printed, where beliefs are fixed only for almost every price, stays open.
+- *Orders that wait in a limit order book, a part* (Kelly and Yudovina, Mathematics of Operations Research, 2018; pages 6 and 7 of arXiv 1504.00579v4). For a book with two active prices and the same order flow on both sides, the expected number of waiting orders at each price has an exact formula. The joint law of the best bid and the best ask stays open.
+- *Testing a signal that can expire, a part* (Bonacorsi, 2026, page 30 of arXiv 2610.01115v2). When the signal can die at any moment with the same chance per unit of time, the rule of the paper with one constant threshold is the best possible. Other laws of the deadline stay open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.38, 26 December 2026
 
 Edition v53.38 settles four more questions that other researchers left open in print, and a part of a fifth. Lean has checked the statement of each answer.

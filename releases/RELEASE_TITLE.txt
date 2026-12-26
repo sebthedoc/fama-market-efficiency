@@ -1,1 +1,1 @@
-Edition v53.38: Four more open problems solved and one in part, checked by Lean: senders who compete to persuade, how an informed player reveals what they know, long contracts with learning, weights for sharing risk, and open and closed order books
+Edition v53.39: Three more open problems solved and four in part, checked by Lean: arbitrage capital that does not keep itself alive, stress tests, prices of stored goods, and four partial answers on information, limit orders and signals that expire

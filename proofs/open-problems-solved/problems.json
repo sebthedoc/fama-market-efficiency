@@ -2507,5 +2507,141 @@
   ],
   "edition": "v53.38",
   "part": false
+ },
+ {
+  "name": "xiong-2001-stationary-wealth",
+  "title": "Arbitrageurs who earn too little: no stationary distribution of positive wealth",
+  "question": "Does a steady demand by long-term investors keep the wealth of arbitrageurs in a stable range?",
+  "source": "Xiong; Kyle and Xiong",
+  "place": "Journal of Financial Economics 62, 2001, page 261, and Journal of Finance 56, 2001, page 1415",
+  "answer": "No, neither in the model with one risky asset nor in the one with two. Whatever the other parameters are, if the traders are impatient enough, no equilibrium with the properties the papers describe has a stationary distribution of positive wealth.",
+  "theorems": [
+   "KX.no_stationary_wealth",
+   "KX.no_stationary_wealth_large_rho"
+  ],
+  "edition": "v53.39",
+  "part": false,
+  "main": "KX/Main.lean"
+ },
+ {
+  "name": "inostroza-pavan-pass-fail-correlated",
+  "title": "With correlated signals a pass or fail stress test may not be enough",
+  "question": "Is a pass or fail stress test still enough when the investors' signals are correlated?",
+  "source": "Inostroza and Pavan",
+  "place": "Theoretical Economics 20, 2025, page 788, footnote 29",
+  "answer": "The conjecture is false. When a common shock, seen by the policymaker but not by the investors, moves the investors' signals together, a stress test with three messages can prevent every avoidable default although no pass or fail test on which all investors act alike does so.",
+  "theorems": [
+   "IP.footnote29_false",
+   "IP.p_lsm",
+   "IP.pm_lsm",
+   "IP.FB",
+   "IP.p_pos",
+   "IP.A_univ",
+   "IP.footnote29_false'",
+   "IP.Mii",
+   "IP.Mii'",
+   "IP.p_smooth"
+  ],
+  "edition": "v53.39",
+  "part": false
+ },
+ {
+  "name": "grossman-stiglitz-1980-conjecture-6",
+  "title": "Without noise there can be an equilibrium in which nobody buys information",
+  "question": "Is there no equilibrium when prices carry no noise and information costs something?",
+  "source": "Grossman and Stiglitz",
+  "place": "American Economic Review 70, 1980, page 395, Conjecture 6",
+  "answer": "In part, and for Conjecture 6 only. For traders who are alike when they trade, with no noise, a positive cost and finitely many states, nobody buys information in equilibrium, as the authors say, but an equilibrium can exist. It exists exactly when nobody would gain from the information at the price that forms without it.",
+  "theorems": [
+   "GS6.copy_is_better",
+   "GS6.only_nobody",
+   "GS6.exists_iff",
+   "GS6.no_equilibrium",
+   "GS6.U_strictConcave",
+   "GS6.example_has_equilibrium",
+   "GS6.equilibrium_iff",
+   "GS6.two_none",
+   "GS6.two_some",
+   "GS6.price_hides"
+  ],
+  "edition": "v53.39",
+  "part": true,
+  "main": "Conjecture6Theorem.lean"
+ },
+ {
+  "name": "kelly-yudovina-2018-lob-height-analytic",
+  "title": "How many orders wait in a book with two active prices",
+  "question": "How many orders wait at each price of a limit order book?",
+  "source": "Kelly and Yudovina",
+  "place": "arXiv:1504.00579v4, 2017, pages 6 and 7 (journal version: Mathematics of Operations Research 43, 2018)",
+  "answer": "In part. For a book with two active prices and the same order flow on both sides, the expected number of waiting orders at each price has an exact formula. The joint law of the best bid and the best ask stays open.",
+  "theorems": [
+   "KellyYudovinaLOB.SymStationaryLaw.exact_marginals",
+   "KellyYudovinaLOB.SymStationaryLaw.exact_EB2",
+   "KellyYudovinaLOB.SymStationaryLaw.exact_EB1",
+   "KellyYudovinaLOB.SymStationaryLaw.joint_reduction",
+   "KellyYudovinaLOB.sym112_exact_values"
+  ],
+  "edition": "v53.39",
+  "part": true
+ },
+ {
+  "name": "bonacorsi-2026-certified-alpha-random-deadline",
+  "title": "One constant threshold is best when a signal dies at an exponential time",
+  "question": "What is the best test of a trading signal that may die at a random time?",
+  "source": "Bonacorsi",
+  "place": "arXiv:2610.01115v2, 2026, Appendix D, page 30",
+  "answer": "In part, for an exponential deadline. When the signal can die at any moment with the same chance per unit of time, the rule of the paper with one constant threshold is the best possible. Other laws of the deadline stay open.",
+  "theorems": [
+   "BonacorsiRandomDeadline.global_exp_dominance",
+   "BonacorsiRandomDeadline.expMart_isPosMartingale",
+   "BonacorsiRandomDeadline.expMart_a1_isPosMartingale_P1",
+   "BonacorsiRandomDeadline.rn_inv_stopping_le",
+   "BonacorsiRandomDeadline.optional_stopping_finite",
+   "BonacorsiRandomDeadline.optional_stopping_ineq",
+   "BonacorsiRandomDeadline.optional_stopping_bounded_eq",
+   "BonacorsiRandomDeadline.deadline_reduction",
+   "BonacorsiRandomDeadline.frontier_upper_bound",
+   "BonacorsiRandomDeadline.threshold_laplace_eq",
+   "BonacorsiRandomDeadline.exponential_deadline_frontier",
+   "BonacorsiRandomDeadline.critical_hazard_iff",
+   "BonacorsiRandomDeadline.continuous_params_example",
+   "BonacorsiRandomDeadline.discrete_optimal_stopping_bound"
+  ],
+  "edition": "v53.39",
+  "part": true
+ },
+ {
+  "name": "deaton-laroque-1996-negative-ar1-monotonicity",
+  "title": "A good harvest can lower the price even if a bad one tends to follow",
+  "question": "If good harvests tend to be followed by bad ones, does a good harvest raise the price at a given amount on hand?",
+  "source": "Deaton and Laroque",
+  "place": "Journal of Political Economy 104(5), 1996, page 903",
+  "answer": "No, not as stated. If stored goods spoil fast enough, compared with how strongly good and bad harvests alternate, a good harvest can lower the price at the same amount on hand. The case where nothing spoils stays open.",
+  "theorems": [
+   "DeatonLaroque1996.inv_support",
+   "DeatonLaroque1996.apriori_bound",
+   "DeatonLaroque1996.antitone_fixed_point_unique",
+   "DeatonLaroque1996.deaton_laroque_counterexample"
+  ],
+  "edition": "v53.39",
+  "part": false
+ },
+ {
+  "name": "breon-drish-2015-cantor-price-functions",
+  "title": "A continuous price shows one linear mix, when beliefs are given at every price",
+  "question": "Must a continuous price depend on value and supply through one linear mix, even if it moves like a Cantor function?",
+  "source": "Breon-Drish",
+  "place": "Online Appendix (23 January 2015) of an article in the Review of Economic Studies 82, 2015, Proposition 2.2, page 12, footnote 5",
+  "answer": "In part. The condition can be dropped if beliefs, best demands and cleared markets are required at every price and in every state. The conjecture as printed stays open, because there beliefs are fixed only for almost every price.",
+  "theorems": [
+   "BreonDrishCantorV2.focReduced_root_implies_both_sides_pos",
+   "BreonDrishCantorV2.generalized_linear_of_continuous_factor",
+   "BreonDrishCantorV2.prop_2_2_of_pointwise_equilibrium",
+   "BreonDrishCantorV2.symTwoPoint_foc_zero"
+  ],
+  "edition": "v53.39",
+  "part": true,
+  "main": "Main_v2.lean"
  }
 ]
