@@ -23,5 +23,73 @@
    "PureRec.answer"
   ],
   "edition": "v53.14"
+ },
+ {
+  "name": "fire-sale",
+  "title": "After a fire sale the way back can end too low",
+  "question": "Can a market climb back from a fire sale and still stop too low?",
+  "source": "Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi",
+  "place": "arXiv 2206.14429, version 3, 2023, page 9; AAMAS 2023",
+  "answer": "The conjecture is right: after a fire sale, buying back step by step can stop at a price where nobody wants to stop.",
+  "theorems": [
+   "FireSale.fire_sale_conjecture"
+  ],
+  "edition": "v53.15",
+  "part": false
+ },
+ {
+  "name": "betting-frequency",
+  "title": "Waiting longer before adjusting a bet never helps growth",
+  "question": "Does a bettor ever gain by adjusting the stake less often?",
+  "source": "Hsieh, Barmish and Gubner",
+  "place": "American Control Conference, 2018, Conjecture 1",
+  "answer": "The conjecture is right: the longer a bettor must wait before adjusting the stake, the slower the best possible growth, or at most as fast.",
+  "theorems": [
+   "BetFreq.conjecture_one",
+   "BetFreq.conjecture_one_attained",
+   "BetFreq.conjecture_four_one"
+  ],
+  "edition": "v53.15",
+  "part": false
+ },
+ {
+  "name": "market-maker",
+  "title": "A market maker whose rule has no concave formula",
+  "question": "Can the formula of every automatic market maker be made concave?",
+  "source": "Frongillo, Papireddygari and Waggoner",
+  "place": "ITCS 2024; arXiv 2302.00196, version 2, page 7",
+  "answer": "The conjecture is right: some automatic market makers have no concave formula that fits all their reserves.",
+  "theorems": [
+   "CFMM.exists_not_concavifiable"
+  ],
+  "edition": "v53.15",
+  "part": false
+ },
+ {
+  "name": "flat-impact",
+  "title": "No cost of trading always stops sellers from buying back",
+  "question": "Does a high enough cost of trading stop sellers from buying back?",
+  "source": "Deep and Rachev",
+  "place": "arXiv 2612.01403, 2026, Question 4.3",
+  "answer": "Yes: if the effect of a trade on the price fades slowly at first, no cost of trading rules out that sellers buy back.",
+  "theorems": [
+   "flat_kernel_negative_trade"
+  ],
+  "edition": "v53.15",
+  "part": false
+ },
+ {
+  "name": "relaxation",
+  "title": "A shortcut for the best use of attention is not always exact",
+  "question": "Does the shortcut for the best use of limited attention always give the true answer?",
+  "source": "Tanaka, Zinage, Ugrinovskii and Skoglund",
+  "place": "arXiv 2202.02880, 2022, page 11; *IEEE Transactions on Automatic Control*, 2024",
+  "answer": "No: the shortcut for finding the best way to watch moving values can promise a lower cost than any fixed way of watching reaches.",
+  "theorems": [
+   "SdpExactness.counterexample",
+   "SdpExactness.relaxation_not_always_exact"
+  ],
+  "edition": "v53.15",
+  "part": false
  }
 ]

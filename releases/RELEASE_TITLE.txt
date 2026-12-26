@@ -1,1 +1,1 @@
-Edition v53.14: Two open problems solved, checked by Lean: mixing the grades pays whoever gains by fixing their shares (Kamenica and Lin), and plain recommendations can lose a pair of payoffs (Lipnowski and Ravid)
+Edition v53.15: Five more open problems solved, checked by Lean: fire sales, betting, automatic market makers, large sellers and limited attention

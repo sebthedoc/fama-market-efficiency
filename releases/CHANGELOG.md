@@ -2,6 +2,24 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.15, 26 December 2026
+
+Edition v53.15 settles five more questions that other researchers left open in print, on fire sales, on betting, on automatic market makers, on large sellers and on limited attention, and Lean has checked the statement of each answer.
+
+- *Fire sales* (Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi, 2023, page 9 of arXiv 2206.14429v3). The conjecture is right in both forms that they name: two funds that answer each other step by step after a fire sale can climb towards a state in which both would rather keep everything, and never get past it. For the second form one value of the shortfall, one half, is shown.
+- *How often to adjust a bet* (Hsieh, Barmish and Gubner, 2018, Conjecture 1). The conjecture is right: if the rounds are alike and independent and trading is free, waiting one round longer between adjustments never raises the best growth per round. Their Conjecture 2 is not treated.
+- *Automatic market makers* (Frongillo, Papireddygari and Waggoner, 2023, page 7 of arXiv 2302.00196v2). The conjecture is right: for every number of assets from two on there is a market maker with a continuous, quasiconcave potential that no change of scale makes concave.
+- *Large sellers who buy back* (Deep and Rachev, 2026, Question 4.3). The answer is yes: if the effect of a trade on the price fades slowly at first, no cost of trading rules out that sellers buy back on some calendar of trading dates. It holds for any number of sellers from two on. That the vector in the theorem describes the equilibrium is taken from the papers and is not in Lean.
+- *The best use of limited attention* (Tanaka, Zinage, Ugrinovskii and Skoglund, 2022, page 11 of arXiv 2202.02880). They asked for a proof that a common relaxation is always exact, or a counterexample. There is a counterexample with two values. The step from watching to matrices is their Theorem 5 and is not in Lean.
+
+What is not shown, and what could not be seen:
+
+- The new page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened. For market makers, three older works on preferences were closed to us, so an earlier example there cannot be excluded. The older literature on holding periods in betting is large, and only a part of it was looked at.
+- Two searches for each question found no earlier answer. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.14, 26 December 2026, 01:30:46 UTC
 
 Edition v53.14 answers two questions that other researchers called open in print, one of Emir Kamenica and Xiao Lin and one of Elliot Lipnowski and Doron Ravid, and Lean has checked the whole statement of each answer.

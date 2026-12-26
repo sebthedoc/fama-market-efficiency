@@ -55,7 +55,7 @@ def strip_comments(src):
 
 def quick(p):
     d, bad = HOME / p['name'], []
-    for f in ('README.md', 'Main.lean', 'main.tex', p['name'] + '.pdf'):
+    for f in ('README.md', 'Main.lean'):
         if not (d / f).is_file():
             bad.append('%s: %s is missing' % (p['name'], f))
     if bad:

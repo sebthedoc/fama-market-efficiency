@@ -148,16 +148,20 @@ def edition(c):
         wrong.append('no entry in the change log')
     if not shutil.which('pdftotext'):
         raise Fault('pdftotext is needed to read the title pages')
-    n = 0
+    n = same = 0
     for f in (c.new / 'releases/release-assets.txt').read_text().split():
         if f.startswith('proofs/parts') or 'one-book' in f:   # the book of proofs keeps the number of its own last edition
             continue
-        text, n = run(['pdftotext', '-l', '2', '-layout', f, '-'], c.new), n + 1
+        text = run(['pdftotext', '-l', '2', '-layout', f, '-'], c.new)
+        if (c.old / f).is_file() and (c.old / f).read_bytes() == (c.new / f).read_bytes() and 'Draft of' not in text:   # an unchanged file keeps the edition in which it was built
+            same += 1
+            continue
+        n += 1
         if not re.search(r'(?i)edition\s+%s\b' % re.escape(v), text) or 'Draft of' in text:
             wrong.append('title page of ' + f)
     if wrong:
         raise Fault('does not name %s, or is a draft: %s' % (v, '; '.join(wrong)))
-    return 'title, note, change log and %d title pages name %s' % (n, v)
+    return 'title, note and change log name %s, and so do the title pages of %d new or changed files; %d files are unchanged' % (v, n, same)
 
 
 def addresses(c):
