@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.17, 26 December 2026
+## v53.17, 26 December 2026, 02:58:01 UTC
 
 Edition v53.17 settles six more questions that other researchers left open in print, two of them on markets of a few large traders, and one each on the errors of a crowd, on talk before a sale, on votes that are handed on, and on bans on short sales. Lean has checked the statement of each answer.
 
