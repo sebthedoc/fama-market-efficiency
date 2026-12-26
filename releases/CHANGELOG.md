@@ -2,6 +2,26 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.18, 26 December 2026
+
+Edition v53.18 settles six more questions that other researchers left open in print: on safe public debt, on prices that move less than beliefs, on the price of data, on what buyers reveal, on contracts for a search, and on sellers whom nobody can hold to their own rules. Lean has checked the statement of each answer.
+
+- *Safe public debt* (Hirano and Toda, 2026, page 36 of arXiv 2508.16002v3). They showed two results without uncertainty and asked to extend both. With uncertainty, land priced above its rents no longer shows that a state can roll over safe debt for ever. It stays true that no generation can gain without harm to another.
+- *Prices that move less than beliefs* (Kyle, Obizhaeva and Wang, 2018, Section 4.3). The conjecture is right for the two kinds of equilibrium that the page names: the price follows the traders' average estimate of growth, but always by less than the full amount.
+- *The price of data* (Ray Chaudhury, Garg, Sharma and Song, 2026, page 11 of arXiv 2609.36589v1). The conjecture is wrong: one price per unit can earn as small a share as you like of what a rising price earns. The number of buyers grows as the share falls.
+- *What buyers reveal* (Halpern, Kehne and Tucker-Foltz, 2022, page 16 of arXiv 2106.13882v2). A buyer who leaves to chance what to reveal can gain more than in any equilibrium without chance. This is one example with three values.
+- *Contracts for a search* (Hoefer, Schecker and Schewior, 2025, page 5 of arXiv 2403.02317v3). In every case of their model some best contract never pays more for a find than the find is worth to the one who pays.
+- *Sellers whom nobody can hold to their rules* (Tucker-Foltz and Zeckhauser, 2026, page 10 of arXiv 2606.01250v1). If the buyer may also walk away from any loss, such a seller can earn less than one who is bound: in our example at most 11/6 instead of 2.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- For prices that move less than beliefs, the step from the market to its equations is taken from the paper and is not in Lean.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.17, 26 December 2026, 02:58:01 UTC
 
 Edition v53.17 settles six more questions that other researchers left open in print, two of them on markets of a few large traders, and one each on the errors of a crowd, on talk before a sale, on votes that are handed on, and on bans on short sales. Lean has checked the statement of each answer.

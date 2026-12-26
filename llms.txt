@@ -1,6 +1,26 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.17`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.18`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.18
+
+Edition v53.18 settles six more questions that other researchers left open in print: on safe public debt, on prices that move less than beliefs, on the price of data, on what buyers reveal, on contracts for a search, and on sellers whom nobody can hold to their own rules. Lean has checked the statement of each answer.
+
+- *Safe public debt* (Hirano and Toda, 2026, page 36 of arXiv 2508.16002v3). They showed two results without uncertainty and asked to extend both. With uncertainty, land priced above its rents no longer shows that a state can roll over safe debt for ever. It stays true that no generation can gain without harm to another.
+- *Prices that move less than beliefs* (Kyle, Obizhaeva and Wang, 2018, Section 4.3). The conjecture is right for the two kinds of equilibrium that the page names: the price follows the traders' average estimate of growth, but always by less than the full amount.
+- *The price of data* (Ray Chaudhury, Garg, Sharma and Song, 2026, page 11 of arXiv 2609.36589v1). The conjecture is wrong: one price per unit can earn as small a share as you like of what a rising price earns. The number of buyers grows as the share falls.
+- *What buyers reveal* (Halpern, Kehne and Tucker-Foltz, 2022, page 16 of arXiv 2106.13882v2). A buyer who leaves to chance what to reveal can gain more than in any equilibrium without chance. This is one example with three values.
+- *Contracts for a search* (Hoefer, Schecker and Schewior, 2025, page 5 of arXiv 2403.02317v3). In every case of their model some best contract never pays more for a find than the find is worth to the one who pays.
+- *Sellers whom nobody can hold to their rules* (Tucker-Foltz and Zeckhauser, 2026, page 10 of arXiv 2606.01250v1). If the buyer may also walk away from any loss, such a seller can earn less than one who is bound: in our example at most 11/6 instead of 2.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- For prices that move less than beliefs, the step from the market to its equations is taken from the paper and is not in Lean.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
 
 ## Corrected and new in v53.17
 

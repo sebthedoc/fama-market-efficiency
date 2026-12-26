@@ -191,5 +191,97 @@
   ],
   "edition": "v53.17",
   "part": false
+ },
+ {
+  "name": "safe-debt",
+  "title": "With uncertainty, a high price of land leaves no sure room for safe debt",
+  "question": "Does a high price of land still leave room for public debt when the future is uncertain?",
+  "source": "Hirano and Toda",
+  "place": "arXiv 2508.16002, version 3, 2026, Section 6, page 36",
+  "answer": "In their model with uncertainty (log utility), one result extends and the other does not: land priced above its rents no longer shows that a state can roll over safe debt for ever, but it stays true that no generation can gain without harm to another.",
+  "theorems": [
+   "DebtBubble.debt_bubble_equivalence_fails",
+   "DebtBubble.debtEq_zero_exists",
+   "DebtBubble.safe_debt_iff",
+   "DebtBubble.all_issuances_iff",
+   "DebtBubble.efficient",
+   "DebtBubble.efficient_general",
+   "DebtBubble.price_is_saving",
+   "DebtBubble.regularity",
+   "DebtBubble.wage_is_marginal_product",
+   "DebtBubble.rent_is_marginal_product"
+  ],
+  "edition": "v53.18",
+  "part": false
+ },
+ {
+  "name": "kow-price-dampening",
+  "title": "The price moves less than the traders' average estimate",
+  "question": "Does the price always move less than the average estimate?",
+  "source": "Kyle, Obizhaeva and Wang",
+  "place": "Review of Economic Studies 85(1), 2018, Section 4.3",
+  "answer": "Yes, in the equilibria that the authors describe: the price follows the traders' average estimate of growth, but always by less than the full amount.",
+  "theorems": [
+   "KOW.Market.trade_and_dampening",
+   "KOW.Market.no_dampening_from_signs_alone",
+   "KOW.Market.price_dampening",
+   "KOW.Market.price_dampening'",
+   "KOW.Market.existence_condition"
+  ],
+  "edition": "v53.18",
+  "part": false
+ },
+ {
+  "name": "data-pricing-linearity-gap",
+  "title": "One price per unit can lose nearly all that data could earn",
+  "question": "Does one price per unit of data always earn at least half of the best?",
+  "source": "Ray Chaudhury, Garg, Sharma and Song",
+  "place": "arXiv 2609.36589, version 1, 2026, page 11",
+  "answer": "No: there are markets in which one price per unit brings in as small a share as you like of what a rising price brings in.",
+  "theorems": [
+   "DataPricing.linearity_gap_unbounded"
+  ],
+  "edition": "v53.18",
+  "part": false
+ },
+ {
+  "name": "buyer-disclosure-mixed",
+  "title": "Leaving to chance what a buyer reveals can lower the price",
+  "question": "Can it pay a buyer to leave to chance what they reveal?",
+  "source": "Halpern, Kehne and Tucker-Foltz",
+  "place": "arXiv 2106.13882, version 2, 2022, Section 6, page 16; IJCAI 2022",
+  "answer": "Yes: a buyer who leaves to chance what to reveal can end better off than in any equilibrium without chance.",
+  "theorems": [
+   "BuyerDisclosure.mixed_beats_every_pure"
+  ],
+  "edition": "v53.18",
+  "part": false
+ },
+ {
+  "name": "exploration-contract-overpay",
+  "title": "A search never calls for paying more than the find is worth",
+  "question": "Must a contract for a search ever pay more than the find is worth?",
+  "source": "Hoefer, Schecker and Schewior",
+  "place": "arXiv 2403.02317, version 3, 2025, page 5, footnote 1; STACS 2025",
+  "answer": "No: some best contract never pays more for a find than the find is worth to the one who pays.",
+  "theorems": [
+   "Exploration.bounded_transfers_optimal"
+  ],
+  "edition": "v53.18",
+  "part": false
+ },
+ {
+  "name": "credible-expost-ir-gap",
+  "title": "What it costs a seller that nobody can hold them to the rules",
+  "question": "Does it cost a seller something if nobody can hold them to their own rules?",
+  "source": "Tucker-Foltz and Zeckhauser",
+  "place": "arXiv 2606.01250, version 1, 2026, page 10, footnote 3",
+  "answer": "Yes: a seller whom nobody can hold to the announced rules, facing a buyer who may walk away from any loss, can earn less.",
+  "theorems": [
+   "CredibleIR.credibility_costs",
+   "CredibleIR.bound_reached"
+  ],
+  "edition": "v53.18",
+  "part": false
  }
 ]

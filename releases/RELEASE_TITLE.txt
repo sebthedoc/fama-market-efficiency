@@ -1,1 +1,1 @@
-Edition v53.17: Six more open problems solved, checked by Lean: two on markets of a few large traders, and one each on the errors of a crowd, talk before a sale, votes handed on, and bans on short sales
+Edition v53.18: Six more open problems solved, checked by Lean: safe public debt, prices that move less than beliefs, the price of data, what buyers reveal, contracts for a search, and sellers whom nobody can hold to their rules

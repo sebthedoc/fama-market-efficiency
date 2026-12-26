@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 14 problems were open. We have solved them, and the computer program Lean has checked the mathematics of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 20 problems were open. We have solved them, and the computer program Lean has checked the mathematics of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -20,6 +20,12 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [12. Can mere talk before a sale double what the seller earns?](#problem-12-talk-that-binds-nobody-can-multiply-a-sellers-profit) | Tucker-Foltz and Zeckhauser, 2026 | Yes, by a factor of 2 and by any other factor: a word from the buyer that binds nobody can multiply what a seller earns. | whole | [Main.lean](proofs/open-problems-solved/cheap-talk-profit/Main.lean) |
 | [13. If everybody may hand their vote to somebody else, is there always a state in which nobody wants to change?](#problem-13-handing-on-ones-vote-always-has-a-resting-point) | Bloembergen, Grossi and Lackner, 2019 | Yes: every delegation game has a state in which nobody gains by changing whether, or to whom, they hand on their vote. | whole | [Main.lean](proofs/open-problems-solved/delegation-games/Main.lean) |
 | [14. Can a ban on short sales make a claim worth more than any fair price?](#problem-14-under-a-ban-on-short-sales-a-claim-can-cost-more-than-any-fair-price) | Pulido, 2014 | No: under a ban on short sales a claim can have a highest value that no fair price measure gives. | whole | [Main.lean](proofs/open-problems-solved/short-sale-ban/Main.lean) |
+| [15. Does a high price of land still leave room for public debt when the future is uncertain?](#problem-15-with-uncertainty-a-high-price-of-land-leaves-no-sure-room-for-safe-debt) | Hirano and Toda, 2026 | In their model with uncertainty (log utility), one result extends and the other does not: land priced above its rents no longer shows that a state can roll over safe debt for ever, but it stays true that no generation can gain without harm to another. | whole | [Main.lean](proofs/open-problems-solved/safe-debt/Main.lean) |
+| [16. Does the price always move less than the average estimate?](#problem-16-the-price-moves-less-than-the-traders-average-estimate) | Kyle, Obizhaeva and Wang, 2018 | Yes, in the equilibria that the authors describe: the price follows the traders' average estimate of growth, but always by less than the full amount. | whole | [Main.lean](proofs/open-problems-solved/kow-price-dampening/Main.lean) |
+| [17. Does one price per unit of data always earn at least half of the best?](#problem-17-one-price-per-unit-can-lose-nearly-all-that-data-could-earn) | Ray Chaudhury, Garg, Sharma and Song, 2026 | No: there are markets in which one price per unit brings in as small a share as you like of what a rising price brings in. | whole | [Main.lean](proofs/open-problems-solved/data-pricing-linearity-gap/Main.lean) |
+| [18. Can it pay a buyer to leave to chance what they reveal?](#problem-18-leaving-to-chance-what-a-buyer-reveals-can-lower-the-price) | Halpern, Kehne and Tucker-Foltz, 2022 | Yes: a buyer who leaves to chance what to reveal can end better off than in any equilibrium without chance. | whole | [Main.lean](proofs/open-problems-solved/buyer-disclosure-mixed/Main.lean) |
+| [19. Must a contract for a search ever pay more than the find is worth?](#problem-19-a-search-never-calls-for-paying-more-than-the-find-is-worth) | Hoefer, Schecker and Schewior, 2025 | No: some best contract never pays more for a find than the find is worth to the one who pays. | whole | [Main.lean](proofs/open-problems-solved/exploration-contract-overpay/Main.lean) |
+| [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes: a seller whom nobody can hold to the announced rules, facing a buyer who may walk away from any loss, can earn less. | whole | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -536,3 +542,198 @@ In the example $f$ is the payment less $1$.
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They went through the $27$ works that Semantic Scholar lists as citing the paper, most of them searched in full text and the others by title or abstract, the author's thesis and later work, and the web by topic. We found no earlier solution. Five citing works and the print of the journal could not be opened, OpenAlex gave no answers on that day, and Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/short-sale-ban/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words, and checked the part that is on paper only. No human referee has examined it.
+
+## Problem 15: With uncertainty, a high price of land leaves no sure room for safe debt
+
+*Who asked.* Tomohiro Hirano and Alexis Akira Toda, Land and Infinite Debt Rollover, [arXiv 2508.16002](https://arxiv.org/abs/2508.16002), version 3 of 18 October 2026, Section 6, page 36:
+
+"First, our analysis is deterministic. With aggregate uncertainty, government debt can be safe while land is risky, so the two are no longer perfect substitutes. Hirano and Toda (2025b) show that land overvaluation remains necessary with aggregate uncertainty, but extending the debt–bubble equivalence and the welfare results to that setting remains open."
+
+They ask for an extension and state no conjecture. The model with uncertainty that they point to is that of Hirano and Toda (2025b), [arXiv 2307.00349](https://arxiv.org/abs/2307.00349), version 4, Section 4.1, in which people value consumption by its logarithm. The first result says that debt that is only rolled over can be carried exactly when land has a bubble. The second says that nobody can be made better off without harm to somebody else. Here land has a bubble if its price is above the worth of all its future rents.
+
+*The answer.* We answer both parts for that model. The first result does not extend to safe debt: in an economy of the model land has a bubble in the only equilibrium, and no safe debt above zero can be rolled over for ever. The second result does extend: in every economy of the model, no reallocation makes one generation better off without making another worse off. Other ways of valuing consumption are outside our result.
+
+*What it means for prices and markets.* Land can cost more than all its future rents are worth, because the next generation will pay a high price again. Without uncertainty, this same willingness to pay can carry public debt instead: the state borrows, pays old debt with new debt and never raises a tax for it. The size of the bubble is then the room for the debt. With uncertainty the two part ways. The bubble shrinks when incomes grow slowly, since its price falls with them. Safe debt does not shrink: it must pay the promised return in good times and in bad. After enough slow years the debt is larger than all that the young can save. Since everybody can see this from the start, nobody buys the debt at the start. So a high price of land is no proof that a state can roll over safe debt for ever at no cost. That no generation could gain without harm to another does not change it.
+
+*An example with invented figures.* It is the economy of the theorem below. At the start the wage is $5$, the rent $5/4$ and the price of land $5/2$, of which at least half is a bubble. The young save half of their wage. Suppose that the state owes $1/2$, a tenth of the wage, at the safe return of the model. If growth is at its lower value at every date, the debt is $19$ percent of the wage after one date, $30$ percent after two, then $40$ and just under $50$, and $60$ percent after five. The young save only $50$ percent, so the debt cannot be sold. Five dates of low growth in a row have the chance $1/32$. A smaller debt takes longer on the same way, but it gets there too.
+
+*The exact theorem.* A new generation is born at each date and lives for two dates. The young have one unit of labour and earn the wage $w$. The old live from what they saved. The utility is $(1-\beta)\log c_y$ plus the mean of $\beta\log c_o$, where $c_y$ and $c_o$ are what they consume when young and when old, and $0\lt\beta\lt 1$. There is one unit of land, which bears the rent $r$. Safe debt is $D$ with $D'=RD$ at the next date, where the return $R$ is known beforehand, and no taxes are raised for it.
+
+*Debt.* Take $\beta=1/2$ and the product $\frac{1}{4}(\sqrt{x}+\sqrt{y})^2$ with $x=s^2$ from labour and $y=1$ from land, so that the wage is $w=s(s+1)/4$ and the rent is $r=(s+1)/4$. At the start $s=4$. From date $t$ to the next, $s$ grows by the factor $2$ or by $2(t+2)/(t+1)$, each with chance $1/2$. This economy meets the conditions of the model. Then:
+
+- without debt there is exactly one equilibrium, the price of land is $w/2$, and at every date and after every history it is above the worth of all future rents;
+- there is no equilibrium with debt above zero at the start.
+
+*Efficiency.* Take any $\beta$, any positive wages and any rents of zero or more, moving by chance in any way. Without debt the young consume $(1-\beta)w$ and the old $\beta w+r$. No shift of goods between young and old that keeps consumption above zero leaves every generation, judged at its birth, and the first old at least as well off, except no shift at all.
+
+*When safe debt has room.* In a market with a price for every next state, let $B(h)$ be the bubble after the history $h$ and $M(h)$ the growth of safe debt up to then. Safe debt $D_0$ fits into the price of land if and only if $D_0M(h)\le B(h)$ after every history. Every debt up to the first bubble $B(\emptyset)$ fits if and only if the bubble itself grows like safe debt. Lean checks this for prices.
+
+*What Lean does not cover.* Three steps are on paper only: that the prices just named give an equilibrium with the same consumption; that debt that is rolled over gives an equilibrium with a bubble and no debt, the other half of Lemma 2.2 of the paper; and that shifts which waste goods, or treat people of one age differently, come down to shifts between young and old. The figures of the example are not in the Lean file.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/safe-debt/Main.lean), and the theorems to read are `DebtBubble.debt_bubble_equivalence_fails` and `DebtBubble.efficient_general`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/safe-debt/Main.lean`. The other parts are `DebtBubble.safe_debt_iff`, `DebtBubble.all_issuances_iff`, and `DebtBubble.regularity` for the conditions of the model.
+
+*Known before.* The model, the equivalence without uncertainty, and the need for a bubble with uncertainty are the work of Hirano and Toda ([arXiv 2307.00349](https://arxiv.org/abs/2307.00349) for the last). The argument that joins land and debt goes back to Tirole (1985), O'Connell and Zeldes (1988) and Kocherlakota (2013), as the authors say. If the debt may pay more in good times and less in bad, an equivalence is known: compare Hellwig and Lorenzoni (*Econometrica*, 2009). When debt can be rolled over in economies with uncertainty is treated by Kocherlakota (*Econometrica*, 2023), by Bloise and Reichlin (2023), by Brumm, Feng, Kotlikoff and Kubler (2022, 2024), and by Barbie, Hagedorn and Kaul (2007). We know these works by their summaries.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read version 3 of the paper, the newest, looked through the later papers of both authors, and searched arXiv, Zenodo and the web by title, authors, and topic. Semantic Scholar lists no work that cites it. We found no earlier solution. OpenAlex and Google Scholar were not used, and near works were read as summaries only.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/safe-debt/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 16: The price moves less than the traders' average estimate
+
+*Who asked.* Albert S. Kyle, Anna A. Obizhaeva and Yajun Wang, Smooth Trading with Overconfidence and Market Power, *Review of Economic Studies* 85(1), 2018, pages 611 to 662, Section 4.3:
+
+"A comparison of equations (35) and (49) reveals that the price equals the average estimate of fundamental value $\frac{1}{N} \sum_n F_n(t)$ if and only if $C_G = 1$ in equation (35). Since we always find $C_G \lt 1$ in numerical calculations, we conjecture that $0 \lt C_G \lt 1$ in any equilibrium with trade."
+
+*The answer.* The conjecture is right for the equilibria that the authors describe, in which what a trader expects to gain is a quadratic function of holdings and signals. It is right as well for every equilibrium in which that function is twice continuously differentiable and solves the Bellman equation (A38) of the paper.
+
+*What it means for prices and markets.* One might expect a market price to be the average of what the traders think an asset is worth. In this market it is not, even though everybody can read the average off the price. Each trader believes that their own information is better than the others think it is. So each expects the others to change their minds in time, and trades on where the price will go next, not only on what the asset is worth. When the traders on average expect more growth, the price rises, but by less than their own estimates do. The theorem says that this holds for every number of traders from three on and for every strength of their disagreement, as long as there is trade.
+
+*An example with invented figures.* Ten traders watch the growth of a dividend. Each gives their own signal sixteen times the precision that they give to the signal of another. The rate of interest is $5$ percent a year. In the equilibrium with trade $C_G$ is about $0.773$. Suppose now that the dividend stands still and that all ten come to expect more growth, so that on average they hold the asset to be worth $10$ more than before. The price then rises by $7.73$. (In the letters of the paper: $N=10$, $\tau_H=0.16$, $\tau_L=0.01$, $\tau_0=0.04$, $r=0.05$, $\alpha_G=0.1$. The other numbers do not matter for $C_G$.)
+
+*The exact theorem.* There are $N\ge 3$ traders. The interest rate $r$, the risk aversion $A$, the rates $\alpha_D$ and $\alpha_G$ at which dividend and growth return to their means, their volatilities $\sigma_D$ and $\sigma_G$, and the precision $\tau_H$ that a trader gives to their own signal are positive. The precision $\tau_L$ that a trader gives to the signal of another is zero or more. The rest is defined as in (24) and (25) of the paper. Suppose that $\gamma_P,\psi_{SS},\psi_{Sn},\psi_{nn},\psi_{nx},\psi_{xx}$ solve the six equations (A57) to (A62), that $\gamma_P\gt 0$ and $\gamma_S\gt 0$, and that
+
+$$
+\psi_{nn}x^2+2\psi_{nx}xz+\psi_{xx}z^2\le 0\quad\text{for all real }x,z.
+$$
+
+Then $0\lt C_G\lt 1$, where $C_G$ is defined by (A49). Such solutions exist exactly when the condition for trade (38) of the paper holds.
+
+*From the market to the equations.* This part is on paper. By Theorem 3 of the authors, an equilibrium with trade solves the six equations with $\gamma_P$ and $\gamma_S$ above zero. The displayed condition holds because a trader without holdings may stop trading for ever, and what that is worth does not depend on the signals. It cannot be left out: Lean also has a solution of the six equations with $C_G=1$ in which a trader would do better never to trade.
+
+*What it does not say.* Nothing is said about equilibria outside the two kinds named above, or about how far below one $C_G$ lies.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/kow-price-dampening/Main.lean), and the theorem to read is `KOW.Market.price_dampening`. The others are `KOW.Market.trade_and_dampening` and `KOW.Market.no_dampening_from_signs_alone`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/kow-price-dampening/Main.lean`. Lean does not cover the step from the market to the equations. The figures of the example were computed apart from Lean, by two routes.
+
+*Known before.* The model, the equations and the question are the work of the authors, who also show two limits: $C_G$ goes to one as trade dries up, and stays below one with very many traders who give the signals of others no weight. In a later paper (*Journal of Finance*, 2023) they prove that the price moves less than the average estimate where traders take the price as given: with two periods, and in the limit of many short periods. There no trader reckons with an effect on the price, as here.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the published paper and looked at later papers of the authors, at 73 works that cite the paper, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. The full text of the authors' *Trading in Crowded Markets* was not opened; from what we could read about it, it treats the question by computed examples. OpenAlex and Google Scholar did not give their lists.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/kow-price-dampening/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 17: One price per unit can lose nearly all that data could earn
+
+*Who asked.* Bhaskar Ray Chaudhury, Jugal Garg, Eklavya Sharma and Jiaxin Song, Non-Linear Pricing Restores Tractability for a Data Seller, [arXiv 2609.36589](https://arxiv.org/abs/2609.36589), version 1 of 29 September 2026, page 11:
+
+"Conjecture 1. For a monopolistic data pricing problem, the linearity gap is at most 2, i.e., linear pricing can recover at least half the revenue of the optimal (potentially non-linear) pricing."
+
+Version 1 of an earlier paper of theirs, [arXiv 2602.13897](https://arxiv.org/abs/2602.13897), Section 6.3, page 39, conjectured that the gap is bounded by some constant. Version 2 no longer has that sentence.
+
+*The answer.* The conjecture is false, and no other constant would do in place of 2. One dataset is enough to show it.
+
+*What it means for prices and markets.* Data can be sold to everybody at once, so the seller does not run out. What limits the seller is that buyers have small and large purses. With one price per unit the seller must choose. A high price empties the large purses and shuts out the small ones. A low price keeps the small ones and hardly touches the large ones. A price that rises with the amount avoids the choice: the first part of the data is cheap, the last part dear, and each buyer goes on until their purse is empty. When the purses differ enough, and there are many kinds of them, almost all of what could be earned is lost under a single price per unit. This is about the worst case. In the simulations of the authors the gap was never above $1.1$, and that stands.
+
+*An example with invented figures.* A hundred small firms hold a full set of data to be worth $3$ and can spend $1$ each. Ten middle-sized firms hold it to be worth $30$ and can spend $10$. One large firm holds it to be worth $300$ and can spend $100$. Each may buy any part, and a part is worth its share of the whole. Let the first third cost $1$, the second $10$ and the last $100$. The small firms buy the first third, the middle ones go on into the second, and the large one into the last. Each spends all it has, and the seller earns $300$. With one price per unit the seller does best at $3$ for the whole set. The small firms then spend $1$ each, and the other eleven pay $3$ each, which makes $133$. A price of $30$ brings $130$, and a price of $300$ brings $100$. The ratio is $300/133$, about $2.26$, and thus above 2. More kinds of firms make it larger.
+
+*The exact theorem.* A buyer has a value $\tau\gt 0$ and a budget $b\gt 0$. For an amount $x$ from $0$ to $1$ at the price $p(x)$ the buyer gains $\tau x-p(x)$, takes a best amount with $p(x)\le b$, and among equally good amounts the one that pays the seller most. A price per unit is $p(x)=sx$ with $s\ge 0$.
+
+For every number $C$ there are finitely many buyers and a price schedule $p$, with $p(0)=0$, rising, continuous, convex and straight on pieces of equal length, which earns more than zero and more than $C$ times what any price per unit earns.
+
+In the proof there are $K$ classes of buyers, all with the same total budget. The schedule takes the whole budget of every class. A price per unit takes at most as much as the budgets of two classes. So the ratio is at least $K/2$.
+
+*What it does not say.* The number of buyers grows with $C$. For a fixed number of buyers the theorem says nothing.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/data-pricing-linearity-gap/Main.lean), and the theorem to read is `linearity_gap_unbounded`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/data-pricing-linearity-gap/Main.lean`. The figures of the example were computed apart from Lean, in exact fractions.
+
+*Known before.* The model is the work of the authors. They also give a market with $n$ buyers in which the ratio is $2-1/n$. Cheng, Gravin, Munagala and Wang ([arXiv 1809.05207](https://arxiv.org/abs/1809.05207), Section 5) study the sale to a buyer with a budget. Between random menus and fixed prices for several goods, gaps without a bound are known from Briest, Chawla, Kleinberg and Weinberg (2015) and from Hart and Nisan (2019). There the buyers have no budgets, and the goods are not sold by the amount.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of both papers, at new work on the pricing of data on arXiv, and at the web by title, authors and topic. We found no earlier solution. Not opened: the final text of the paper for NeurIPS 2026, and the full texts of Che and Gale (2000) and of Devanur and Weinberg (2017) on buyers with budgets. Semantic Scholar and OpenAlex gave no answers on that day, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/data-pricing-linearity-gap/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 18: Leaving to chance what a buyer reveals can lower the price
+
+*Who asked.* Daniel Halpern, Gregory Kehne and Jamie Tucker-Foltz, Can Buyers Reveal for a Better Deal?, [arXiv 2106.13882](https://arxiv.org/abs/2106.13882), version 2 of 3 May 2022, Section 6, page 16 (also IJCAI 2022):
+
+"A tantalizing open question, left unaddressed by this as well as prior work, is whether there exist mixed-strategy equilibria in which the buyer(s) obtain strictly higher ex ante utility than in any pure-strategy equilibrium".
+
+They name the case of one buyer and one good in particular.
+
+*The answer.* There are such equilibria, already with one buyer and one good. In our example the buyer gains $1/2$ on average with chance and at most $1/6$ without it.
+
+*What it means for prices and markets.* A buyer may show a seller something true about what they can pay: a budget, a rival offer, a bracket. The seller then names a price. Those who would pay much want to be taken for those who would not. If there are too many of them, this fails: whatever they all show, the seller sees that most who show it can pay, and asks the high price. When each of them lets chance decide between two things to show, they are spread over two groups. In each group they are then few enough that the lower price is as good for the seller. So a price can depend on whether people act alike, and not only on what they know.
+
+*An example with invented figures.* A buyer would pay $1$, $2$ or $3$, with chances $1/3$, $1/6$ and $1/2$. The buyer may say any true thing about this. A buyer of $1$ says "1 or 3". A buyer of $2$ says "2 or 3". A buyer of $3$ says "2 or 3" two times in three and "1 or 3" one time in three. After "2 or 3" the prices $2$ and $3$ earn the seller the same, and the seller asks $2$. After "1 or 3" the prices $1$ and $3$ earn the same, and the seller asks each half of the time. A buyer of $3$ then gains $1$ on average whichever of the two they say, and $0$ with any other true thing. The others gain $0$. Since half of all buyers would pay $3$, a buyer gains $1/2$ on average before knowing their own case.
+
+Without chance, all buyers of $3$ say the same thing. They are half of all buyers, and whoever joins them, the seller earns most by asking $3$. So they gain $0$. Only a buyer of $2$ can gain anything, at most $1$, and that makes $1/6$ on average.
+
+*The exact theorem.* The buyer's value $v$ is $1$, $2$ or $3$ with probabilities $1/3$, $1/6$ and $1/2$. The buyer shows a set of numbers that contains $v$. The seller then names a price that is best given the set, among all prices, and the buyer buys if the price is at most $v$. Beliefs follow the rule of Bayes. After a set that nobody shows, they rest on values in that set. Then:
+
+- there is an equilibrium with chance in which the buyer gains $1/2$ on average;
+- in every equilibrium in which the buyer uses no chance the average gain is at most $1/6$, even if the seller does use it;
+- there is an equilibrium without any chance in which it is $1/6$.
+
+*What it does not say.* It is one example with three values. It does not say that chance always helps. For values spread evenly from $0$ to $1$, or in any other smooth way, it cannot help by a definite amount, as follows from the work of Ali, Kleiner and Zhang named below.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/buyer-disclosure-mixed/Main.lean), and the theorem to read is `BuyerDisclosure.mixed_beats_every_pure`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/buyer-disclosure-mixed/Main.lean`. The rule that a buyer buys at a price equal to their value is part of the model in Lean. The bound $1/6$ does not rest on it; that is shown on paper.
+
+*Known before.* The question and the model with several goods and buyers are the work of the authors. One buyer and one good were studied by Ali, Lewis and Vasserman (*Review of Economic Studies*, 2023), and what a seller's knowledge of the buyers can do to prices by Bergemann, Brooks and Morris (*American Economic Review*, 2015). Ali, Kleiner and Zhang ([arXiv 2411.03608](https://arxiv.org/abs/2411.03608), version 3) show that with smoothly spread values, or with many values of small chance each, equilibria come as near as one likes to every division of the gains that is possible at all. Our example has one value with a large chance, which their theorems leave out.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the arXiv and the IJCAI texts, the four works that Google Scholar lists as citing the paper, and later work on what buyers reveal, and searched the web by title, authors and topic. We found no earlier solution. Not opened: the theses of Halpern and of Tucker-Foltz (both 2025). OpenAlex gave no answers on that day.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/buyer-disclosure-mixed/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 19: A search never calls for paying more than the find is worth
+
+*Who asked.* Martin Hoefer, Conrad Schecker and Kevin Schewior, Designing Exploration Contracts, [arXiv 2403.02317](https://arxiv.org/abs/2403.02317), version 3 of 23 January 2025, page 5, footnote 1 (also STACS 2025). P is the one who pays:
+
+"We make the natural assumption that $t_{ij} \le b_{ij}$, i.e., every transfer in the contract is bounded by the prize value of P. For all scenarios we study here (linear contracts, no agent value, binary boxes, i.i.d. with single positive prize for P) it is straightforward to see that this assumption is w.l.o.g. - there is an optimal contract that satisfies $t_{ij} \le b_{ij}$ for all $(i, j) \in [n] \times [m]$. It is a very interesting open problem to prove that this holds beyond the cases we study here."
+
+*The answer.* It holds for every instance of their model: there is always a best contract in which no payment is larger than what the find is worth to the one who pays.
+
+*What it means for prices and markets.* A fund pays an analyst for finding an investment, a buyer pays a broker, a firm pays a recruiter. They see what is brought to them, but not how the search went. So they can pay only for the find. One might think that it can help to overpay for a poor find now and then: the promise makes the searcher look in places that are costly to look into, and a good find may turn up there. The theorem says that this is never needed. The same search can be had, or one that is better for the payer, by paying more for the good finds of that place and no more than its worth for a poor one.
+
+*An example with invented figures.* A broker can look into one house at a cost of $1$. The house suits the buyer or not, with equal chances. If it suits, it is worth $8$ to the buyer, otherwise $0$. The broker cares only for the fee. A buyer who promises $8$ for a house that does not suit and $4$ for one that does gets the broker to look. The buyer then loses $8$ or gains $4$, which is a loss of $2$ on average. Paying nothing for a house that does not suit and $6$ for one that does also gets the broker to look, and the buyer gains $1$ on average. The best is to pay $2$ for a house that suits: half of $2$ just covers the cost of looking, and the buyer gains $3$ on average. In neither of the last two contracts is a payment above the worth of the find.
+
+With several houses it is less plain, because a promise for one house changes whether and when the broker looks into the others. The theorem covers this.
+
+*The exact theorem.* There are $n$ boxes. Opening box $i$ costs $c_i\ge 0$ and shows prize $j$ with probability $p_{ij}$, independently of the other boxes. Prize $j$ of box $i$ is worth $a_{ij}\ge 0$ to the agent, who searches, and $b_{ij}\ge 0$ to the principal, who pays. A contract names payments $t_{ij}\ge 0$. The agent opens boxes one after another, may let every step depend on what was found, and in the end takes one prize from an opened box or none. If it is prize $j$ of box $i$, the agent gets $a_{ij}+t_{ij}$ less the costs of all opened boxes, and the principal gets $b_{ij}-t_{ij}$. The agent searches in a best way for themselves, and among equally good ways in the one that is best for the principal.
+
+There are a contract with $0\le t_{ij}\le b_{ij}$ for all $i$ and $j$ and a best search of the agent under it, such that no contract with payments $t_{ij}\ge 0$ and no best search under that contract gives the principal more. In particular a best contract exists.
+
+*What it does not say.* It does not say how to find a best contract, or that every best contract has small payments.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/exploration-contract-overpay/Main.lean), and the theorem to read is `Exploration.bounded_transfers_optimal`. The step for a single box is `Exploration.box_lemma`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/exploration-contract-overpay/Main.lean`. In Lean the agent may use every search that depends on what was found, and not only searches in a fixed order. Searches that use chance are not in the paper and not in Lean. The figures of the example were computed apart from Lean.
+
+*Known before.* The rule for the best search is that of Weitzman (*Econometrica*, 1979). The model and the special cases are the work of the authors.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read arXiv version 3 and the published paper, opened seven of the nine works that Semantic Scholar lists as citing it, and looked at later papers of the three authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the other two citing works, which are not on arXiv, and the slides of the talk at STACS. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/exploration-contract-overpay/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 20: What it costs a seller that nobody can hold them to the rules
+
+*Who asked.* Jamie Tucker-Foltz and Richard Zeckhauser, Cheap Talk in Bilateral Trade, [arXiv 2606.01250](https://arxiv.org/abs/2606.01250), version 1 of 31 May 2026, page 10, footnote 3:
+
+"If we drop the requirement that seller's allocation satisfies ex post IR, then this transformation shows that any commitment mechanism can be made credible. However, we do not know if the combination of credibility and ex post IR constraints can reduce the seller's optimal utility relative to their commitment profit. Computational experiments failed to find any such examples."
+
+Rules are credible if the seller never gains by breaking them in a way that the buyer cannot notice. The second condition we read, with the text around the footnote, as this: the buyer may walk away with no goods and no payment, and so never ends with a loss.
+
+*The answer.* The two together can lower the profit. In an example with two goods, a seller who is bound to the rules earns $2$ on average, and one who is not earns at most $11/6$, whatever rules they announce.
+
+*What it means for prices and markets.* A seller often knows something about their own costs that the buyer does not. If the rules of the sale bind the seller, they can contain a deal that is bad for the seller too, because it keeps buyers from claiming what is not so. A seller who is not bound will avoid that deal: they act as if their costs were others and hand over the good that is cheaper for them. The buyer sees nothing wrong. A higher price in just that case would repair it, but then the buyer would end with a loss and walk away. So the seller cannot earn the full amount. This is one reason why a seller may gain from an auction house or a platform that holds them to their own rules.
+
+*An example with invented figures.* A seller offers two goods, and the buyer needs at most one. Half of all buyers hold the first good to be worth $6$ and the second $2$. The other half hold each to be worth $4$. Half of all sellers have costs of $2$ for the first good and $7$ for the second, the other half $3$ and $5$. Nobody sees the kind of the other.
+
+A seller who is bound announces this. Who names the first kind of buyer gets the first good for $6$. Who names the second kind gets a good for $4$: the first good if the seller's costs are $2$ and $7$, the second if they are $3$ and $5$. An honest buyer ends with exactly $0$. A buyer of the first kind who names the second gains $2$ or loses $2$ with equal chances, so there is nothing in it. The seller earns $4$, $3$, $2$ and $-1$ in the four cases, $2$ on average.
+
+A seller with costs $3$ and $5$ who is not bound would rather hand over the first good for $4$. That earns $1$ in place of a loss of $1$, and the buyer cannot tell. But then every buyer would name the second kind. The theorem says that no other rules make this good: with rules that the seller has no reason to break and a buyer who never ends with a loss, the seller earns at most $11/6$, about $8$ percent less.
+
+*The exact theorem.* The goods, buyers and sellers are those of the example, and all four pairs are equally likely. A buyer of type $i$ has values $v_i$ and a seller of type $k$ costs $c_k$. A protocol gives each side finitely many plans, and to each pair of plans a chance draw, with finitely many outcomes, of shares $x\in[0,1]^2$ of the two goods and a payment $p$. Each type has a plan that is meant for it. Suppose that
+
+- no type of buyer gains on average by another plan;
+- $v_i\cdot x-p\ge 0$ in every outcome that can happen when both sides keep to their plans;
+- no type of seller gains on average by the whole plan of the other type.
+
+Then the seller earns at most $11/6$ on average. A protocol with the first two properties earns $2$.
+
+The third property is the least that credible rules must have, since a buyer who does not see the costs can never notice such a change of plan. Every fuller meaning asks for more, so the bound holds for it as well.
+
+*What it does not say.* Under the least meaning just named, $11/6$ is reached. Under a fuller one the best may be lower, and we have not found it. How large the loss can be in other markets is not answered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean), and the theorem to read is `CredibleIR.credibility_costs`. The parts are `CredibleIR.credible_le` (at most $11/6$), `CredibleIR.commitment_two` (the protocol that earns $2$) and `CredibleIR.bound_reached`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/credible-expost-ir-gap/Main.lean`. Lean has protocols with finitely many outcomes. The bound uses averages only, so it holds beyond them; that is on paper.
+
+*Known before.* The question and the model are the work of the authors. The notion of credible rules is that of Akbarpour and Li (*Econometrica*, 2020). Banchio, Skrzypacz and Yang ([arXiv 2509.21439](https://arxiv.org/abs/2509.21439)) treat a seller with a private cost and several buyers of one good; we know this work by its summary. The older theory of a seller who knows more than the buyer (Maskin and Tirole, 1990; Mylovanov and Tröger, 2012 and 2014) asks that the buyer expects no loss, not that there is none in the end. We know it by summaries too.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the later papers of both authors on arXiv, at Zenodo, and at arXiv and the web by title, authors and topic. Semantic Scholar listed no work that cites the paper. We found no earlier solution. OpenAlex gave no answers on that day, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/credible-expost-ir-gap/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
