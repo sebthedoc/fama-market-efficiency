@@ -3,9 +3,109 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Call for Empirical Tests | The Price of Being Right</title>
-  <meta name="description" content="An open invitation for researchers with market data to test and try to refute the predictions of The Price of Being Right.">
+  <title>Call for Empirical Research | The Price of Being Right</title>
+  <meta name="description" content="An open call for empirical researchers and data partners to test, measure, replicate, or refute the predictions and core theorems of The Price of Being Right.">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.95rem;
+      margin: 1.15rem 0 1.75rem;
+    }
+    @media (max-width: 820px) {
+      .market-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 560px) {
+      .market-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .market-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .market-card h3 {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+    .market-card p {
+      margin: 0;
+      font-size: 0.89rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .market-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.95rem;
+      margin: 1.15rem 0 1.75rem;
+    }
+    @media (max-width: 680px) {
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .work-card h3 {
+      margin: 0 0 0.35rem;
+      font-size: 1.04rem;
+    }
+    .work-card p {
+      margin: 0;
+      font-size: 0.91rem;
+      line-height: 1.52;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-block;
+      font-size: 0.73rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 0.14rem 0.46rem;
+      border-radius: 4px;
+      margin-bottom: 0.25rem;
+      white-space: nowrap;
+    }
+    .status-refuted {
+      background: var(--bad-bg);
+      color: var(--bad-ink);
+    }
+    .status-open {
+      background: var(--warn-bg);
+      color: var(--ink);
+      border: 1px solid var(--warn-border);
+    }
+    .status-dropped {
+      background: var(--bg);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .stat-row-tight {
+      margin: 1.25rem 0 1.65rem;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -18,13 +118,13 @@
         <a href="solved-problems.html">Open problems solved</a>
         <a href="disagreements.html">Disagreements</a>
         <a href="chapters/index.html">The monograph</a>
-        <a href="test-it.html">Empirical tests</a>
+        <a class="active" href="test-it.html">Empirical tests</a>
         <a href="open-questions.html">Open questions</a>
         <a href="checked.html">How it is checked</a>
         <a href="swarm.html">Swarm</a>
         <a href="open-science.html">Open science</a>
         <a href="history.html">Releases</a>
-        <a class="active" href="take-part.html">Take part</a>
+        <a href="take-part.html">Take part</a>
         <a href="about.html">About</a>
         <a href="funding.html">Funding</a>
       </nav>
@@ -32,22 +132,112 @@
   </header>
 
   <main>
-    <p class="kicker">Open Empirical Testing</p>
-    <h1>Call for Empirical Tests</h1>
-    <p class="lead">This project concentrates on theory and Lean-checked proofs. No core theorem has yet passed a decisive test on market data, and researchers with access to market data are warmly invited to test these predictions and try to refute them.</p>
+    <p class="kicker">Open Empirical Research</p>
+    <h1>Call for Empirical Research</h1>
+    <p class="lead">Currently, this project concentrates on theory and Lean-checked proofs. No core theorem has yet passed a decisive test on market data, which is why empirical researchers and partners with access to market data are actively invited to join, test these predictions, measure real-world magnitudes, and try to refute the theory.</p>
 
     <div class="notice">
-      <strong>Honesty first.</strong> Several predictions written down in this repository have already failed or could not be distinguished from simpler rules, and those outcomes are recorded openly below. If you have access to data that can test an open prediction, or cleanly refute one that is still undecided, we would like to publish the result either way.
+      <strong>Honesty first.</strong> Several predictions written down in this repository have already failed or could not be distinguished from simpler rules, and those outcomes are recorded openly below. A clean refutation is as useful to the project as a confirmation. We publish both outcomes openly and enter completed checks into the public verification ledger.
+    </div>
+
+    <div class="stat-row stat-row-tight">
+      <div class="stat"><div class="stat-value">23</div><div class="stat-label">Core theorems open to direct testing</div></div>
+      <div class="stat"><div class="stat-value">9</div><div class="stat-label">Prepared prediction suites with honest status</div></div>
+      <div class="stat"><div class="stat-value">41</div><div class="stat-label">Frozen pre-search forecast files</div></div>
+      <div class="stat"><div class="stat-value">0</div><div class="stat-label">Core theorems yet decisive on market data</div></div>
     </div>
 
     <div class="toc">
       <p class="toc-title">On this page</p>
       <ol>
+        <li><a href="#markets">Data and markets we would love to test on</a></li>
+        <li><a href="#kinds-of-work">Kinds of empirical work welcomed</a></li>
         <li><a href="#suites">Prepared prediction suites</a></li>
         <li><a href="#frozen">Frozen pre-search forecasts open to new data</a></li>
         <li><a href="#diagnostics">Existing empirical diagnostics</a></li>
-        <li><a href="#contribute">How to contribute an empirical test</a></li>
+        <li><a href="#contribute">How to collaborate and submit results</a></li>
       </ol>
+    </div>
+
+    <h2 id="markets">Data and markets we would love to test on</h2>
+    <p>A theory of how wrong prices stay wrong, and what drives them back toward value, should be tested far beyond a single asset class or sample. The nine market and dataset families below offer especially clean ways to measure correction costs, capital limits, information arrival, and mispricing durations.</p>
+
+    <div class="market-grid">
+      <article class="market-card">
+        <span class="market-tag">Microstructure</span>
+        <h3>Limit order books and microstructure</h3>
+        <p>Data from multiple exchanges and fragmented venues, covering tick sizes, queue dynamics, message traffic, cancel-to-fill ratios, and market-making inventory around fast and slow price moves.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Equities</span>
+        <h3>Equities across exchanges and international markets</h3>
+        <p>Cross-exchange listings and global equity panels capturing liquidity shocks, cross-market price discovery, short-sale constraints, borrowing availability, and post-event reversal horizons.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Derivatives</span>
+        <h3>Options, futures, and derivatives</h3>
+        <p>Implied versus realized volatility and variance spreads, cross-venue basis and calendar spreads, funding adjustments, and expiration or pinning dynamics near settlement dates.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Relative value</span>
+        <h3>Closed-end funds, ETFs, ADRs, and twin shares</h3>
+        <p>Visible mispricings where benchmark parity is directly observable, allowing clean measurement of gap sizes, closing durations, hedged volatility, creation/redemption limits, and arbitrage capital.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Rates &amp; credit</span>
+        <h3>Fixed income, repo, collateral, and credit markets</h3>
+        <p>Funding spreads, specialness and collateral scarcity, Treasury cash-futures and swap spreads, balance-sheet limits, dealer inventory constraints, and corporate-bond price dispersion.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Event contracts</span>
+        <h3>Prediction markets and betting exchanges</h3>
+        <p>Belief aggregation under known terminal payoffs, closing-time dynamics, fee and tick structures, liquidity across volume quartiles, and calibration across event horizons and categories.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Digital assets</span>
+        <h3>Crypto and on-chain decentralized exchanges</h3>
+        <p>Centralized order books alongside automated market makers (AMMs), offering granular, transparent records of cross-venue arbitrageurs, gas and execution costs, liquidation cascades, and capital flows.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Real assets</span>
+        <h3>Real estate, commodities, energy, and shipping</h3>
+        <p>Markets with slow-moving fundamentals, physical carrying and storage costs, seasonal constraints, and severe limits to arbitrage that separate structural persistence from short-horizon noise.</p>
+      </article>
+      <article class="market-card">
+        <span class="market-tag">Panels &amp; shocks</span>
+        <h3>Institutional panels and natural experiments</h3>
+        <p>Fund flows, analyst coverage exits, securities-lending borrowing fees, margin and leverage constraints, disclosure mandates, transaction-tax shifts, and other regulatory or market-structure changes.</p>
+      </article>
+    </div>
+
+    <h2 id="kinds-of-work">Kinds of empirical work welcomed</h2>
+    <p>Useful empirical contributions do not need to cover the entire monograph at once. A focused study on one mechanism, one identification strategy, or one cleanly documented dataset can move the project forward substantially.</p>
+
+    <div class="work-grid">
+      <article class="work-card">
+        <h3>Direct tests of the 23 core theorems</h3>
+        <p>Empirical designs that isolate the assumptions and quantitative predictions of our <a href="our-results.html">23 core theorems</a>, mapping theoretical objects (correction cost, capital, volatility, horizon, and information structure) to observable market variables.</p>
+      </article>
+      <article class="work-card">
+        <h3>Replications and out-of-sample checks</h3>
+        <p>Independent re-runs of existing checks on new time periods, different countries, or alternative venues, verifying whether reported slopes, bounds, or null results hold outside the initial sample.</p>
+      </article>
+      <article class="work-card">
+        <h3>Refutations</h3>
+        <p>Clean falsifications are explicitly welcomed and published openly alongside positive findings. Showing where a prediction fails, breaks under realistic costs, or loses to a simpler rival directly improves the theory.</p>
+      </article>
+      <article class="work-card">
+        <h3>Descriptive measurements</h3>
+        <p>Well-documented measurements of gap sizes, mispricing durations, all-in trading and borrowing costs, hedged volatility, and arbitrageur capital across asset classes, even without a causal identification claim.</p>
+      </article>
+      <article class="work-card">
+        <h3>Studies of solved open problems</h3>
+        <p>Empirical counterparts to the mathematical mechanisms documented on <a href="solved-problems.html">Open problems solved</a>, testing whether the regimes and phase transitions proved in theory appear in market data.</p>
+      </article>
+      <article class="work-card">
+        <h3>Open benchmark datasets</h3>
+        <p>Curated, legally shareable benchmark tables, event registries, or reproducible extraction scripts (without committing proprietary raw data or PDFs) that let independent groups compare models on a common footing.</p>
+      </article>
     </div>
 
     <h2 id="suites">Prepared prediction suites</h2>
@@ -70,63 +260,63 @@
             <td>How fast a visible gap closes: expected yearly gain at most <code>h = &radic;(2&gamma;&chi;)&sigma;</code> under free entry.</td>
             <td>Cross-section of visible mispricings (closed-end funds, twins, dual listings) with hedged gap volatility, capital/effort costs, and net closing speeds.</td>
             <td>Larger gaps closing faster than the bound allows (slope &ge; 1/2 where less than 1/2 was predicted).</td>
-            <td><strong>Refuted (1 of 4).</strong> On closed-end funds, a 1% larger gap closed 1.41% faster per year (SE 0.16), pre-cost. One prediction not refuted; two untestable. Ledger <code>V-00044</code>: <code>fail</code>.</td>
+            <td><span class="status-pill status-refuted">Refuted (1 of 4)</span><br>On closed-end funds, a 1% larger gap closed 1.41% faster per year (SE 0.16), pre-cost. One prediction not refuted; two untestable. Ledger <code>V-00044</code>: <code>fail</code>.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/large-moves"><strong>large-moves</strong></a></td>
             <td>Which sudden price moves revert: excess movement should sit in slow errors, common factors, or hidden errors rather than fast, visible ones.</td>
             <td>High-frequency or daily returns around large price moves, with news flags, factor decompositions, and subsequent reversal horizons.</td>
             <td>Fast, idiosyncratic, visible moves reverting strongly at rates above the pay bound, or failing to separate from simpler volatility rivals.</td>
-            <td><strong>Failed / dropped.</strong> Of five predictions, F4 failed, F3 could not be told from its rival, and F1, F2, F5 were given up as tests. Formulas had errors and the idea was dropped. Ledger <code>V-00017</code>: <code>fail</code>; <code>V-00018</code>: <code>partial</code>.</td>
+            <td><span class="status-pill status-refuted">Failed / dropped</span><br>Of five predictions, F4 failed, F3 could not be told from its rival, and F1, F2, F5 were given up as tests. Formulas had errors and the idea was dropped. Ledger <code>V-00017</code>: <code>fail</code>; <code>V-00018</code>: <code>partial</code>.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/trading-volume"><strong>trading-volume</strong></a></td>
             <td>Why so much is traded: tolerated yearly loss <code>L = cV</code> stays steady as trading cost <code>c</code> varies, giving elasticity <code>e = -1</code>.</td>
             <td>Long-run panel of market turnover and all-in trading costs around transaction-tax changes or exogenous tick/fee shifts.</td>
             <td>Turnover elasticity materially different from <code>-1</code>, or yearly cost <code>L</code> shifting sharply with cost changes.</td>
-            <td><strong>Refused / failed.</strong> First file refused by its own rule. Two follow-up ideas in <code>PREDICTIONS_2.md</code> also failed.</td>
+            <td><span class="status-pill status-refuted">Refused / failed</span><br>First file refused by its own rule. Two follow-up ideas in <code>PREDICTIONS_2.md</code> also failed.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/gap-map"><strong>gap-map</strong></a></td>
             <td>Whether our division of gaps explains why published models disagree on capital and closing speed (Part 1), plus real-case predictions (Part 2).</td>
             <td>Exogenous shifts in arbitrageur capital and measured gap-closing speeds before and after the shift (for Part 2).</td>
             <td>Published models falling in the wrong region (Part 1), or real gaps moving in the opposite direction after a capital shock (Part 2).</td>
-            <td><strong>Part 1 failed; Part 2 untested.</strong> Region map did not explain model disagreements as expected. Real-case predictions in Part 2 remain untested. Earlier <code>CASES.md</code> is void.</td>
+            <td><span class="status-pill status-refuted">Part 1 failed</span> <span class="status-pill status-open">Part 2 untested</span><br>Region map did not explain model disagreements as expected. Real-case predictions in Part 2 remain untested. Earlier <code>CASES.md</code> is void.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/learning-machines"><strong>learning-machines</strong></a></td>
             <td>How wrong prices stay when learning algorithms (Q-learning, bandit, Hedge) do the correcting against informed/uninformed order flow.</td>
             <td>Computer experiment only (not market data): controlled runs across number of learners <code>N</code>, cost <code>&kappa;</code>, and grid/tuning settings.</td>
             <td>Equilibrium error departing from competitive, Nash, or cartel benchmarks outside the frozen verdict rule.</td>
-            <td><strong>Dropped.</strong> Computational experiment, not a market test. Dropped by its own rule because what remained was already known.</td>
+            <td><span class="status-pill status-dropped">Dropped</span><br>Computational experiment, not a market test. Dropped by its own rule because what remained was already known.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/bubbles"><strong>bubbles</strong></a></td>
             <td>Whether premiums of one kind (such as treasury-holding or crypto-treasury firms) end at roughly the same time.</td>
             <td>Dated start and end series for a clean cohort of comparable premium episodes, using a pre-committed list of firms and end definitions.</td>
             <td>End dates widely dispersed across the cohort rather than clustering under the frozen rule.</td>
-            <td><strong>Undecided.</strong> Too few dated cases to decide under either firm list.</td>
+            <td><span class="status-pill status-open">Undecided</span><br>Too few dated cases to decide under either firm list.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/ten-cases"><strong>ten-cases</strong></a></td>
             <td>Size of mispricing across published cases predicted by one formula (with <code>INPUTS.md</code>, <code>predict.py</code>, and <code>PREDICTIONS.out</code>).</td>
             <td>Out-of-sample mispricing cases with independent inputs for costs, risk, and horizon measured before examining gap sizes.</td>
             <td>Predictions failing to beat a simpler rule (or deviating systematically from observed gap sizes).</td>
-            <td><strong>Not passed.</strong> Ten of thirteen listed cases could be scored; three could not test the formula and the other seven could not tell it from a plainer rule.</td>
+            <td><span class="status-pill status-refuted">Not passed</span><br>Ten of thirteen listed cases could be scored; three could not test the formula and the other seven could not tell it from a plainer rule.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/lost-analysts"><strong>lost-analysts</strong></a></td>
             <td>Which markets stay worse after losing price correctors (small firms left with zero or one analyst versus firms keeping five or more).</td>
             <td>Brokerage mergers or analyst-coverage exits, matched with post-exit liquidity, volatility, and mispricing horizons by firm size.</td>
             <td>Small, uncovered firms recovering as quickly and completely as heavily covered firms after exogenous analyst loss.</td>
-            <td><strong>Undecided.</strong> Outcomes remain open; no decisive multi-year test by size and remaining analyst count.</td>
+            <td><span class="status-pill status-open">Undecided</span><br>Outcomes remain open; no decisive multi-year test by size and remaining analyst count.</td>
           </tr>
           <tr>
             <td><a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/predictions/visible-bills"><strong>visible-bills</strong></a></td>
             <td>Whether showing traders what trading costs them (mandatory loss warnings, public studies) lowers payments and moves prices closer to value.</td>
             <td>Regulatory disclosure events (e.g. EU broker loss warnings, India F&amp;O warnings) separated from simultaneous leverage or tax changes.</td>
             <td>Payments falling by less than one quarter of their size, or trading and pricing errors failing to decline.</td>
-            <td><strong>Failed by its own rule.</strong> Where measured, payments mostly fell by 5% to 20% or not at all, below the pre-set 25% threshold.</td>
+            <td><span class="status-pill status-refuted">Failed by its own rule</span><br>Where measured, payments mostly fell by 5% to 20% or not at all, below the pre-set 25% threshold.</td>
           </tr>
         </tbody>
       </table>
@@ -154,8 +344,8 @@
     <h2 id="diagnostics">Existing empirical diagnostics</h2>
     <p>The project also maintains a separate descriptive page, <a href="empirical.html">Empirical Diagnostics</a>, summarizing Kalshi event contracts, Polymarket markets, and mutual-fund returns from SEC Form N-CSR filings. Those diagnostics are descriptive only, test no core theorem, and do not satisfy the data-quality gate on benchmark linkage. Causal tests of the theory remain open.</p>
 
-    <h2 id="contribute">How to contribute an empirical test</h2>
-    <p>You need no permission to begin. Both confirmations and refutations are published openly, and refutations are especially valuable. If you want to test any prediction above or propose a sharper market test, choose whichever channel suits you best (matching <a href="take-part.html">How to take part</a>):</p>
+    <h2 id="contribute">How to collaborate and submit results</h2>
+    <p>You need no permission to begin. Both confirmations and refutations are published openly, and refutations are especially valuable. If you want to test a prediction, propose a market dataset, or share a preliminary measurement, choose whichever channel suits you best (matching <a href="take-part.html">How to take part</a>):</p>
 
     <div class="way">
       <h3>GitHub Discussions</h3>
@@ -164,21 +354,21 @@
 
     <div class="way">
       <h3>GitHub Issue or Pull Request</h3>
-      <p>Open an <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">issue</a> naming the prediction file, dataset, sample period, and result (positive, negative, or inconclusive), or send a <a href="https://github.com/sebthedoc/the-price-of-being-right/pulls">pull request</a> with your analysis script and summary. Do not commit proprietary raw data or PDFs.</p>
+      <p>Open an <a href="https://github.com/sebthedoc/the-price-of-being-right/issues">issue</a> naming the theorem or prediction file, dataset, sample period, and result (positive, negative, or inconclusive), or send a <a href="https://github.com/sebthedoc/the-price-of-being-right/pulls">pull request</a> with your analysis script and summary. Do not commit proprietary raw data or PDFs.</p>
     </div>
 
     <div class="way">
       <h3>Write an e-mail</h3>
-      <p>Write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>, the address of the author, if you do not want to write in public or have no GitHub account. Say which prediction or chapter you tested, what you found, and whether you may be named.</p>
+      <p>Write to <a href="mailto:sebastian.sonntag@tuni.fi">sebastian.sonntag@tuni.fi</a>, the address of the author, if you prefer to discuss data access privately, collaborate without writing in public, or have no GitHub account. Say which theorem, prediction, or chapter you tested, what you found, and whether you may be named.</p>
     </div>
 
     <div class="notice">
-      <strong>Open reporting and credit.</strong> We publish both confirmations and refutations openly, and enter completed checks into the public ledger at <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger"><code>verification/ledger/</code></a>. Contributions that are used are credited by name, if you wish. By contributing you agree that texts are published under CC BY 4.0 and code under Apache 2.0, as the rest of the repository.
+      <strong>Open reporting, verification, and credit.</strong> We publish both confirmations and refutations openly, and enter completed checks into the public ledger at <a href="https://github.com/sebthedoc/the-price-of-being-right/tree/main/verification/ledger"><code>verification/ledger/</code></a>. Contributions that are used are credited by name, if you wish. By contributing you agree that texts are published under CC BY 4.0 and code under Apache 2.0, as the rest of the repository.
     </div>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.46, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.49, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     <a href="funding.html">Funding and competing interests</a>.
     No independent human referee has examined the results.</p>
   </footer>

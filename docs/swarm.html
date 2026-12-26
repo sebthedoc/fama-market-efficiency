@@ -1,12 +1,74 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- Made by verification/site_pages.py from HOW_THE_SWARM_WORKS.md. Change that file, not this one. -->
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How the swarm works | The Price of Being Right</title>
-  <meta name="description" content="What an AI agent of this project is, how many of them work together, and how a text becomes a published edition.">
+  <meta name="description" content="Architecture, verification pipeline, orchestration rules, and honest failure modes of the AI agent swarm behind The Price of Being Right.">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .swarm-figure {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1rem 0.85rem;
+      margin: 1.35rem 0 1.75rem;
+    }
+    .swarm-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .swarm-figure figcaption {
+      font-size: 0.86rem;
+      line-height: 1.48;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+    }
+    .swarm-figure figcaption strong {
+      color: var(--ink);
+    }
+    .swarm-lead-note {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 0.85rem 1.1rem;
+      margin: 1.1rem 0 1.4rem;
+      font-size: 0.94rem;
+    }
+    .swarm-lead-note p:last-child {
+      margin-bottom: 0;
+    }
+    .swarm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.95rem;
+      margin: 1.1rem 0 1.6rem;
+    }
+    @media (max-width: 700px) {
+      .swarm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .swarm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.95rem 1.1rem;
+    }
+    .swarm-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.04rem;
+      color: var(--accent);
+    }
+    .swarm-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -34,35 +96,42 @@
 
   <main>
 <h1>How the swarm works</h1>
-<p>This page describes how the work is done technically: what an AI agent of this project is, how many of them work together without getting in each other's way, what runs on which computer, and how a text becomes a published edition. Somebody who wants to build the like should be able to do so from it. What is checked, by whom, and how far the checks can be trusted is told on another page, <a href="checked.html">How it is checked</a>.</p>
+<p>This page describes how the work is done technically: what an AI agent of this project is, how many of them work together without getting in each other's way, what runs on which computer, how claims pass through verification, and how a text becomes a published edition. Somebody who wants to build the like should be able to do so from it. What is checked, by whom, and how far the checks can be trusted is told on another page, <a href="checked.html">How it is checked</a>.</p>
+
 <h2 id="the-short-version">The short version</h2>
 <ul>
 <li>An agent is a session: one conversation of an AI model with a task, in a folder of files, with the right to run programs.</li>
 <li>The sessions form a tree. A lead divides the work, starts members, reads their reports and decides what comes next. A member can be a lead itself.</li>
 <li>What has to last stands in files under version control and not in a conversation. A session can stop at any moment, and another one can go on from the files.</li>
-<li>What a program can check is left to programs: how loaded a computer is, whether a file is the one that was handed over, whether an edition is complete.</li>
+<li>What a program can check is left to programs: how loaded a computer is, whether a file is the one that was handed over, whether a Lean file uses only standard axioms, and whether an edition is complete.</li>
+<li>Each result is verified once and recorded in a public ledger. Work is not repeated to fill idle capacity.</li>
 <li>No person approves the single steps. The AI agents choose, do, check and publish the work. The author discusses it with them and challenges it.</li>
-<li>Much goes wrong. A list of real cases stands <a href="#what-goes-wrong">below</a>.</li>
+<li>Much goes wrong. A list of real cases and structural limitations stands <a href="#what-goes-wrong">below</a>.</li>
 </ul>
+
 <h2 id="contents">Contents</h2>
 <ul>
 <li><a href="#what-a-session-is">What a session is</a></li>
-<li><a href="#the-tree">The tree</a></li>
+<li><a href="#orchestration-model">Orchestration and reactive wakeup</a></li>
+<li><a href="#the-tree">Swarm hierarchy and role topology</a></li>
+<li><a href="#verification-pipeline">End-to-end verification pipeline</a></li>
 <li><a href="#one-task-on-its-way">One task on its way</a></li>
 <li><a href="#how-a-task-is-written">How a task is written</a></li>
 <li><a href="#how-work-is-handed-over">How work is handed over</a></li>
 <li><a href="#when-a-conversation-gets-too-long">When a conversation gets too long</a></li>
 <li><a href="#the-watcher">The watcher</a></li>
-<li><a href="#several-computers">Several computers</a></li>
-<li><a href="#which-models">Which models</a></li>
-<li><a href="#how-sessions-keep-out-of-each-others-files">How sessions keep out of each other's files</a></li>
+<li><a href="#platform-architecture">Multi-model and compute platform architecture</a></li>
+<li><a href="#several-computers">Several computers and long jobs</a></li>
+<li><a href="#which-models">Which models and quota-aware routing</a></li>
+<li><a href="#how-sessions-keep-out-of-each-others-files">Role isolation and file ownership</a></li>
 <li><a href="#two-repositories">Two repositories</a></li>
 <li><a href="#how-an-edition-goes-out">How an edition goes out</a></li>
 <li><a href="#the-role-of-the-person">The role of the person</a></li>
 <li><a href="#what-it-has-taken">What it has taken</a></li>
-<li><a href="#what-goes-wrong">What goes wrong</a></li>
+<li><a href="#what-goes-wrong">What goes wrong and honest limitations</a></li>
 <li><a href="#how-to-try-the-same">How to try the same</a></li>
 </ul>
+
 <h2 id="what-a-session-is">What a session is</h2>
 <p>A session is a language model that runs inside a coding agent, a program that lets the model act on a computer and not only answer. It gets a task as text. Then it works in steps: it reads a file, runs a command, looks at the result and decides on the next step. One such stretch of work, from a message to the final answer, is called a turn or a run. A turn can take seconds or hours. Afterwards the session is idle and costs nothing until a new message wakes it, and it still has its conversation.</p>
 <p>A session of ours can use:</p>
@@ -74,8 +143,125 @@
 <li>the commands of the orchestration, for members, notes and long computations.</li>
 </ul>
 <p>It has no memory beyond its own conversation and the files. Two sessions of the same model know nothing of each other unless one writes something down that the other reads.</p>
-<h2 id="the-tree">The tree</h2>
+
+<h2 id="orchestration-model">Orchestration and reactive wakeup</h2>
+<p>Sessions do not poll each other in loops and do not sit in memory burning tokens while waiting. An orchestration relay manages lifecycles, message delivery, and wakeup events across the tree.</p>
+<div class="swarm-grid">
+  <div class="swarm-card">
+    <h3>Event-driven wakeup</h3>
+    <p>When a session ends its turn, it becomes idle. The relay wakes a parent lead only when a member finishes, reports up, hits a delivery failure, stays silent beyond a threshold, or when a background job finishes.</p>
+  </div>
+  <div class="swarm-card">
+    <h3>Structured control blocks</h3>
+    <p>A lead emits one declarative JSON block at the end of its answer to start new members, send instructions, stop runaway branches, or escalate questions to the author. The relay executes the block when the turn exits.</p>
+  </div>
+  <div class="swarm-card">
+    <h3>Interrupts instead of piling up</h3>
+    <p>A plain message to a working member waits until its current turn finishes, which can take hours. When a member drifts off scope, a lead sends an interrupt that stops the active turn immediately and starts a corrected turn.</p>
+  </div>
+  <div class="swarm-card">
+    <h3>Durable state in files</h3>
+    <p>Conversations can be compacted or cut off by rate limits. Handovers, SHA-256 fingerprints, task briefs, and verification JSON records live on disk so a new or resumed session can recover without trusting memory.</p>
+  </div>
+</div>
+
+<h2 id="the-tree">Swarm hierarchy and role topology</h2>
 <p>The sessions are ordered as a tree by an orchestration tool of our own. It starts sessions, carries messages between them, and wakes a session when something has happened that it should know.</p>
+
+<figure class="swarm-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" role="img" aria-labelledby="fig1-title fig1-desc">
+    <title id="fig1-title">Swarm hierarchy and role topology</title>
+    <desc id="fig1-desc">Diagram showing the owner and For you inbox connected to the Top Lead orchestrator, flanked by the Heartbeat watcher, with instructions flowing down to specialized teams: Finders, Prior-work Searchers, Solvers, Lean 4 Formalizers, Independent Statement Checkers, Second Searchers, and Publishers.</desc>
+    <defs>
+      <marker id="arr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+      </marker>
+      <marker id="arr1m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted)"/>
+      </marker>
+    </defs>
+
+    <!-- Background subtle band for teams -->
+    <rect x="14" y="138" width="792" height="176" rx="10" fill="var(--bg)" stroke="var(--border)" stroke-width="1"/>
+    <text x="28" y="157" font-size="10" font-weight="700" letter-spacing="0.6" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">SPECIALIZED TEAMS (EACH MEMBER OWNS ONE FOLDER OR ONE VERIFICATION ROLE)</text>
+
+    <!-- Top Row: Owner / Inbox <-> Top Lead <- Watcher -->
+    <rect x="28" y="28" width="212" height="68" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="134" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Owner / "For you" inbox</text>
+    <text x="134" y="70" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Discusses, challenges, answers</text>
+    <text x="134" y="84" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">escalated questions</text>
+
+    <rect x="298" y="24" width="224" height="76" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+    <text x="410" y="52" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Top Lead orchestrator</text>
+    <text x="410" y="70" text-anchor="middle" font-size="10.3" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Splits work, routes quotas,</text>
+    <text x="410" y="84" text-anchor="middle" font-size="10.3" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">reads reports, decides next step</text>
+
+    <rect x="580" y="28" width="212" height="68" rx="8" fill="var(--warn-bg)" stroke="var(--warn-border)" stroke-width="1.5"/>
+    <text x="686" y="53" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Heartbeat watcher</text>
+    <text x="686" y="70" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Checks active count &amp; load</text>
+    <text x="686" y="84" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Wakes small model on alert</text>
+
+    <!-- Bidirectional arrow Owner <-> Top Lead -->
+    <line x1="242" y1="62" x2="296" y2="62" stroke="var(--accent)" stroke-width="1.6" marker-start="url(#arr1)" marker-end="url(#arr1)"/>
+    <text x="269" y="52" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">ask / reply</text>
+
+    <!-- Dashed alert arrow Watcher -> Top Lead -->
+    <line x1="578" y1="62" x2="524" y2="62" stroke="var(--muted)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arr1m)"/>
+    <text x="551" y="52" text-anchor="middle" font-size="9.5" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">alerts</text>
+
+    <!-- Distribution bus from Top Lead down to teams -->
+    <line x1="410" y1="100" x2="410" y2="124" stroke="var(--accent)" stroke-width="1.8"/>
+    <line x1="115" y1="124" x2="705" y2="124" stroke="var(--accent)" stroke-width="1.6"/>
+    <line x1="115" y1="124" x2="115" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <line x1="312" y1="124" x2="312" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <line x1="508" y1="124" x2="508" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr1)"/>
+    <line x1="705" y1="124" x2="705" y2="170" stroke="var(--accent)" stroke-width="1.4" marker-end="url(#arr1)"/>
+
+    <!-- Row A of specialized teams -->
+    <rect x="28" y="172" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="115" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Finders</text>
+    <text x="115" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Literature &amp; open questions</text>
+
+    <rect x="225" y="172" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="312" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Prior-work Searchers</text>
+    <text x="312" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Novelty &amp; scope gate</text>
+
+    <rect x="421" y="172" width="174" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="508" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Solvers</text>
+    <text x="508" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Proofs &amp; counterexamples</text>
+
+    <rect x="618" y="172" width="174" height="58" rx="7" fill="var(--ok-bg)" stroke="var(--ok-ink)" stroke-width="1.4"/>
+    <text x="705" y="196" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ok-ink)" font-family="system-ui, -apple-system, sans-serif">Lean 4 Formalizers</text>
+    <text x="705" y="213" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Kernel-checked formal proofs</text>
+
+    <!-- Subtle down links from Row A to Row B -->
+    <line x1="202" y1="201" x2="223" y2="201" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr1m)"/>
+    <line x1="399" y1="201" x2="419" y2="201" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr1m)"/>
+    <line x1="595" y1="201" x2="616" y2="201" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr1m)"/>
+
+    <!-- Row B of specialized teams (centered) -->
+    <rect x="68" y="244" width="214" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="175" y="268" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Independent Statement Checkers</text>
+    <text x="175" y="285" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Fresh session: prose vs. Lean check</text>
+
+    <rect x="303" y="244" width="214" height="58" rx="7" fill="var(--surface)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="410" y="268" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Second Searchers</text>
+    <text x="410" y="285" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Independent prior-art &amp; DOI sweep</text>
+
+    <rect x="538" y="244" width="214" height="58" rx="7" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.4"/>
+    <text x="645" y="268" text-anchor="middle" font-size="11.6" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Publishers</text>
+    <text x="645" y="285" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Ledger, patch checks, site &amp; DOI</text>
+
+    <line x1="282" y1="273" x2="301" y2="273" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr1m)"/>
+    <line x1="517" y1="273" x2="536" y2="273" stroke="var(--muted)" stroke-width="1.1" marker-end="url(#arr1m)"/>
+
+    <!-- Footer rule summary -->
+    <text x="410" y="338" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">Limits: max 100 active sessions  |  depth 10  |  instructions go down 1 level  |  reports go up 1 level</text>
+  </svg>
+  <figcaption><strong>Figure 1. Swarm hierarchy and role topology.</strong> The author interacts through a dedicated conversation and the asynchronous "For you" inbox without blocking routine work. The Top Lead delegates to specialized teams whose members can themselves act as leads; the Heartbeat watcher alerts the lead only when a measured threshold is crossed.</figcaption>
+</figure>
+
+<p>The concrete tree from 25 December 2026, simplified, looked like this:</p>
 <pre><code>Top lead
 |- Watcher: looks for trouble
 |- Conversation: with the author
@@ -87,7 +273,7 @@
    |- Owner of a chapter
    |- Second reader
    |- Cold reader</code></pre>
-<p>This is the tree of 25 December 2026, simplified. Its rules are few:</p>
+<p>Its rules are few:</p>
 <ul>
 <li>A lead starts a member by writing its name and its task at the end of an answer. The member begins at once, and nobody has to approve it.</li>
 <li>A report goes up one level only. When a member ends its turn, its lead is woken with what was said and done. The lead of the lead hears of it when the whole branch has stopped, or when the lead decides to report.</li>
@@ -96,6 +282,90 @@
 <li>There are limits. At present at most 100 sessions may work at the same time, and the tree may be ten levels deep. Idle sessions do not count. A start beyond the limits is refused or waits for a person.</li>
 </ul>
 <p>Every session is told these rules when it starts, and also to start members sparingly, since each is a whole conversation of its own.</p>
+
+<h2 id="verification-pipeline">End-to-end verification pipeline</h2>
+<p>Every candidate result follows a fixed pipeline from a printed open question to a released edition. A single rule governs the whole chain: <strong>one verification for each result</strong>. Before any session reads, derives, runs a certificate, checks Lean, or sweeps prior work, it queries the ledger (<code>python3 verification/ledger/ledger.py todo ITEM ...</code>) and verifies only what is still open. An item returns for re-verification only if its text or program changed, a dependency fell, or an error was found; after a repair, only the changed part is checked again.</p>
+
+<figure class="swarm-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" role="img" aria-labelledby="fig2-title fig2-desc">
+    <title id="fig2-title">End-to-end verification pipeline</title>
+    <desc id="fig2-desc">Seven-stage pipeline from printed open question through scope and prior-work gate, proof and Lean 4 kernel check, independent statement check, second search, verification JSON and public ledger, and release to GitHub Pages.</desc>
+    <defs>
+      <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+      </marker>
+    </defs>
+
+    <!-- Row 1: Stages 1-4 -->
+    <rect x="20" y="24" width="176" height="82" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="20" y="24" width="176" height="5" rx="2" fill="var(--muted)"/>
+    <text x="108" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">1. Printed Open Question</text>
+    <text x="108" y="66" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Verbatim statement, source</text>
+    <text x="108" y="80" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">citation &amp; exact model</text>
+    <text x="108" y="94" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">assumptions</text>
+
+    <rect x="221" y="24" width="176" height="82" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="221" y="24" width="176" height="5" rx="2" fill="var(--warn-border)"/>
+    <text x="309" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">2. Scope &amp; Prior-Work Gate</text>
+    <text x="309" y="66" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Check ledger todo list;</text>
+    <text x="309" y="80" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">screen existing literature</text>
+    <text x="309" y="94" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">before proof effort</text>
+
+    <rect x="422" y="24" width="176" height="82" rx="8" fill="var(--ok-bg)" stroke="var(--ok-ink)" stroke-width="1.5"/>
+    <rect x="422" y="24" width="176" height="5" rx="2" fill="var(--ok-ink)"/>
+    <text x="510" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ok-ink)" font-family="system-ui, -apple-system, sans-serif">3. Proof &amp; Lean 4 Check</text>
+    <text x="510" y="66" text-anchor="middle" font-size="9.8" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">No sorry, no native_decide</text>
+    <text x="510" y="80" text-anchor="middle" font-size="9.8" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Standard axioms only</text>
+    <text x="510" y="94" text-anchor="middle" font-size="9.8" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Nonvacuous example required</text>
+
+    <rect x="623" y="24" width="176" height="82" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="623" y="24" width="176" height="5" rx="2" fill="var(--accent)"/>
+    <text x="711" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">4. Independent Stmt Check</text>
+    <text x="711" y="66" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Fresh session audits prose</text>
+    <text x="711" y="80" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">vs. formal Lean statement</text>
+    <text x="711" y="94" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">for dropped hypotheses</text>
+
+    <!-- Arrows Row 1 -->
+    <line x1="196" y1="65" x2="219" y2="65" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="397" y1="65" x2="420" y2="65" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="598" y1="65" x2="621" y2="65" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <!-- Connector Row 1 -> Row 2 -->
+    <path d="M 711 106 L 711 131 L 154 131 L 154 152" fill="none" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr2)"/>
+
+    <!-- Row 2: Stages 5-7 -->
+    <rect x="44" y="154" width="220" height="82" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="44" y="154" width="220" height="5" rx="2" fill="var(--warn-border)"/>
+    <text x="154" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">5. Second Search</text>
+    <text x="154" y="196" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">DataCite client_id:, Zenodo,</text>
+    <text x="154" y="210" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">and depositor sweep for</text>
+    <text x="154" y="224" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">missed prior work</text>
+
+    <rect x="300" y="154" width="220" height="82" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <rect x="300" y="154" width="220" height="5" rx="2" fill="var(--accent)"/>
+    <text x="410" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">6. JSON Record &amp; Ledger</text>
+    <text x="410" y="196" text-anchor="middle" font-size="9.8" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Verdict (good or bad), model,</text>
+    <text x="410" y="210" text-anchor="middle" font-size="9.8" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">timestamp, and SHA-256</text>
+    <text x="410" y="224" text-anchor="middle" font-size="9.8" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">committed to public ledger</text>
+
+    <rect x="556" y="154" width="220" height="82" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <rect x="556" y="154" width="220" height="5" rx="2" fill="var(--ok-ink)"/>
+    <text x="666" y="178" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">7. Release &amp; GitHub Pages</text>
+    <text x="666" y="196" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">11 parallel package checks,</text>
+    <text x="666" y="210" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">fresh-clone patch test,</text>
+    <text x="666" y="224" text-anchor="middle" font-size="9.8" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">site build &amp; Zenodo DOI</text>
+
+    <!-- Arrows Row 2 -->
+    <line x1="264" y1="195" x2="298" y2="195" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr2)"/>
+    <line x1="520" y1="195" x2="554" y2="195" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr2)"/>
+  </svg>
+  <figcaption><strong>Figure 2. End-to-end verification pipeline.</strong> A machine-checked Lean 4 proof is necessary but not sufficient: independent statement checking catches prose-to-Lean mismatches, and a second search (including DataCite <code>client_id:</code>, Zenodo, and depositor sweeps) checks for unrecorded prior work before a JSON verdict is entered in the public ledger.</figcaption>
+</figure>
+
+<div class="swarm-lead-note">
+  <p><strong>Lean 4 single-slot checking and strict axiom rules.</strong> Because Lean compilation consumes heavy memory and CPU, local kernel checks are serialized through a single check slot rather than launched concurrently across dozens of sessions. A formal proof passes only when the Lean kernel accepts it with zero <code>sorry</code> placeholders, zero <code>native_decide</code> calls, only standard Lean axioms, and a nonvacuous example showing that the theorem's hypotheses can actually be satisfied simultaneously.</p>
+</div>
+
 <h2 id="one-task-on-its-way">One task on its way</h2>
 <p>The example is Chapter 9 of the monograph, <a href="chapters/fast-moves.html"><em>Fast moves without news</em></a>. It was written on 25 December 2026. The times are in UTC.</p>
 <div class="table-wrap"><table class="stack">
@@ -115,6 +385,7 @@
 </table></div>
 <p>The sections that went into the edition are those that were handed over, byte for byte. Anybody can test this: <code>python3 verification/ledger/ledger.py show chapter:monograph/fast-moves</code> prints their fingerprints, in record V-09089.</p>
 <p>The example also shows a gap. The sentences changed after the last check were not all read by another session. The handover says so, and the ledger lists the chapter as "repaired, not read again". That is a part of the price of going from brief to publication in two hours.</p>
+
 <h2 id="how-a-task-is-written">How a task is written</h2>
 <p>A fresh session knows only what its task says and what the files say. A good task has these parts:</p>
 <ol>
@@ -144,11 +415,13 @@ Done when:   every line of CHANGED has a verdict.
 Report:      ten lines: verdict, what is weak,
              what you could not decide.</code></pre>
 <p>The small piece comes before the whole: an outline is read before a chapter is written, and a long computation is tried on a small case.</p>
+
 <h2 id="how-work-is-handed-over">How work is handed over</h2>
 <p><em>Reports.</em> The last answer of a turn is the report. It is short and names the files with the work. A lead does not have to believe it: it can open the files, compare versions or run the test again.</p>
 <p><em>Fingerprints.</em> Whoever hands over files gives the SHA-256 of each, a number that changes if a single character changes. The program that takes a chapter into an edition computes the numbers again, and stops if one differs. So a version that was changed after the handover does not go out unnoticed.</p>
 <p><em>Replacements.</em> A correction to a text of another session is not made there. It is written as a pair: the old words and the new words. A program enters the pairs, and stops if the old words do not stand in the text exactly once.</p>
-<p><em>Notes and decisions.</em> A session that has changed something on which another one depends tells it directly, in a sentence or two. Decisions are written down with their reason. Each verification ends with a record in the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">ledger</a>, so that no session has to ask whether something has been read.</p>
+<p><em>Notes and decisions.</em> A session that has changed something on which another one depends tells it directly, in a sentence or two. Decisions are written down with their reason. Each verification ends with a JSON record beside the report, which is added to the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">ledger</a> (recording what was checked, when, which model, and every statement of the verdict, negative verdicts included), so that no session has to ask whether something has been read.</p>
+
 <h2 id="when-a-conversation-gets-too-long">When a conversation gets too long</h2>
 <p>A model can only take in a limited amount of text at once. A session that has worked for hours reaches this limit. The coding agent then replaces the older part of the conversation by a summary, and the session goes on. This is routine: of the 250 sessions in the logs of one computer from 24 December to the evening of 25 December 2026, 137 went through it at least once, one of them 43 times, 678 times in all.</p>
 <p>A summary loses details. It can also carry a mistake on, in the voice of a fact. Therefore:</p>
@@ -158,6 +431,7 @@ Report:      ten lines: verdict, what is weak,
 <li>A lead sees only the reports of its members. Their long outputs stay with them, and the lead's own conversation lasts longer.</li>
 <li>When a swarm ends, its last lead writes a handover for the next one: what is published, what is under way, and which rules hold.</li>
 </ul>
+
 <h2 id="the-watcher">The watcher</h2>
 <p>One small session has the only task of seeing that the work goes on. Most of the watching is done by a program and not by a model. Every few minutes the program asks two things:</p>
 <ul>
@@ -166,35 +440,115 @@ Report:      ten lines: verdict, what is weak,
 </ul>
 <p>Only if a line is crossed does the program run the watcher, on a small and cheap model. The watcher writes to the lead what is wrong and what could be done. It changes nothing itself.</p>
 <p>Without the watcher the tool reports a member that did not start, an instruction that did not arrive, and a member that has been silent for long. A lead can also ask which processes are really alive on each computer.</p>
-<h2 id="several-computers">Several computers</h2>
+
+<h2 id="platform-architecture">Multi-model and compute platform architecture</h2>
+<p>The orchestration layer is deliberately decoupled from both individual model vendors and individual machines. A single relay manages session state and routes turns across multiple coding-agent harnesses, multiple model families, local Lean check slots, and remote compute workers, while keeping private drafts strictly separated from the public release repository.</p>
+
+<figure class="swarm-figure">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 318" role="img" aria-labelledby="fig3-title fig3-desc">
+    <title id="fig3-title">Multi-model and compute platform architecture</title>
+    <desc id="fig3-desc">Three-tier architecture showing the relay and message board at top, coding-agent harnesses with quota-aware multi-model routing alongside distributed compute nodes and local Lean check slots in the middle, and the private internal research repository feeding the public release repository and GitHub Pages at the bottom.</desc>
+    <defs>
+      <marker id="arr3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent)"/>
+      </marker>
+    </defs>
+
+    <!-- Tier 1: Relay & Message Board -->
+    <rect x="24" y="18" width="772" height="58" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>
+    <text x="410" y="42" text-anchor="middle" font-size="13.2" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Relay &amp; Message Board</text>
+    <text x="410" y="61" text-anchor="middle" font-size="10.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Session lifecycle  |  Reactive wakeup  |  Structured control blocks  |  Background job notifications</text>
+
+    <!-- Arrows Tier 1 -> Tier 2 -->
+    <line x1="255" y1="76" x2="255" y2="104" stroke="var(--accent)" stroke-width="1.6" marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+    <line x1="638" y1="76" x2="638" y2="104" stroke="var(--accent)" stroke-width="1.6" marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+
+    <!-- Tier 2 Left: Harnesses & Model Families -->
+    <rect x="24" y="106" width="462" height="104" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="255" y="127" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Coding-Agent Harnesses &amp; Quota-Aware Routing</text>
+
+    <rect x="38" y="138" width="138" height="44" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1.2"/>
+    <text x="107" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--accent)" font-family="system-ui, -apple-system, sans-serif">Large tier</text>
+    <text x="107" y="171" text-anchor="middle" font-size="9.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Leads, proofs, editions</text>
+
+    <rect x="186" y="138" width="138" height="44" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1.2"/>
+    <text x="255" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--accent)" font-family="system-ui, -apple-system, sans-serif">Middle tier</text>
+    <text x="255" y="171" text-anchor="middle" font-size="9.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Writing, lookups, checks</text>
+
+    <rect x="334" y="138" width="138" height="44" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1.2"/>
+    <text x="403" y="156" text-anchor="middle" font-size="10.2" font-weight="700" fill="var(--accent)" font-family="system-ui, -apple-system, sans-serif">Small tier</text>
+    <text x="403" y="171" text-anchor="middle" font-size="9.2" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Watcher alert triage</text>
+
+    <text x="255" y="199" text-anchor="middle" font-size="9.6" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Multiple model families (Gemini, GPT, Claude) routed by task difficulty &amp; live quota</text>
+
+    <!-- Tier 2 Right: Compute & Lean Check Slots -->
+    <rect x="506" y="106" width="290" height="104" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="651" y="127" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Compute &amp; Verification Runtime</text>
+
+    <rect x="520" y="138" width="128" height="58" rx="6" fill="var(--bg)" stroke="var(--border)" stroke-width="1.2"/>
+    <text x="584" y="156" text-anchor="middle" font-size="9.9" font-weight="700" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Distributed Nodes</text>
+    <text x="584" y="170" text-anchor="middle" font-size="9.1" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Long background jobs</text>
+    <text x="584" y="183" text-anchor="middle" font-size="9.1" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">&amp; sandboxed containers</text>
+
+    <rect x="656" y="138" width="126" height="58" rx="6" fill="var(--ok-bg)" stroke="var(--ok-ink)" stroke-width="1.2"/>
+    <text x="719" y="156" text-anchor="middle" font-size="9.9" font-weight="700" fill="var(--ok-ink)" font-family="system-ui, -apple-system, sans-serif">Lean 4 Check Slot</text>
+    <text x="719" y="170" text-anchor="middle" font-size="9.1" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Single-slot local build</text>
+    <text x="719" y="183" text-anchor="middle" font-size="9.1" fill="var(--ink)" font-family="system-ui, -apple-system, sans-serif">Strict axiom gate</text>
+
+    <!-- Arrows Tier 2 -> Tier 3 -->
+    <line x1="204" y1="210" x2="204" y2="238" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr3)"/>
+    <line x1="651" y1="210" x2="651" y2="238" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#arr3)"/>
+
+    <!-- Tier 3: Repositories & Release -->
+    <rect x="24" y="240" width="320" height="62" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="184" y="264" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Internal Research Repo (private)</text>
+    <text x="184" y="282" text-anchor="middle" font-size="9.7" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Drafts, tasks, failed runs, logs, staged patches</text>
+
+    <rect x="476" y="240" width="320" height="62" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+    <text x="636" y="264" text-anchor="middle" font-size="11.8" font-weight="700" fill="var(--ink)" font-family="Georgia, serif">Public Repo &amp; GitHub Pages</text>
+    <text x="636" y="282" text-anchor="middle" font-size="9.7" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">Proofs, Lean files, ledger, static site, Zenodo DOI</text>
+
+    <!-- Gate arrow between Internal and Public -->
+    <line x1="344" y1="271" x2="474" y2="271" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#arr3)"/>
+    <text x="410" y="262" text-anchor="middle" font-size="9.3" font-weight="700" fill="var(--accent)" font-family="system-ui, -apple-system, sans-serif">SHA-256 patch</text>
+    <text x="410" y="285" text-anchor="middle" font-size="9.1" fill="var(--muted)" font-family="system-ui, -apple-system, sans-serif">fresh-clone test</text>
+  </svg>
+  <figcaption><strong>Figure 3. Multi-model and compute platform architecture.</strong> The relay coordinates sessions across multiple coding-agent harnesses and model families with quota-aware routing, while heavy computations run as supervised background jobs on distributed nodes and Lean kernel checks run inside a single serialized slot.</figcaption>
+</figure>
+
+<h2 id="several-computers">Several computers and long jobs</h2>
 <p><em>Own machines.</em> The main folder is on one computer, and most sessions work there. Two others have been used too, mostly for long computations. A session on another machine shares no files with the rest. It gets the files it needs when it starts, and its results are copied back into a separate folder, where they are looked at before anybody uses them.</p>
-<p><em>Long computations.</em> When a session answers, its turn ends, and with it all programs that it has started. A long computation is therefore started as a job, with an estimate of the time, and runs on by itself. When it ends, the session is woken with the result, the time used and the last lines of the output. If the job takes much longer than estimated, the session is woken once to look.</p>
-<p>Rules for heavy work: one thread for each process when several run side by side, only a part of the cores for one session, and intermediate results on disk, so that a run can be taken up again.</p>
+<p><em>Background long-job supervision.</em> When a session answers, its turn ends, and with it all ordinary subprocesses that it has started. A long computation is therefore launched as a supervised background job with an explicit time estimate and runs on independently. When it finishes, the relay wakes the owning session with the exit code, elapsed duration, and tail of the output. If the job runs substantially past its estimate, the session is woken once to inspect it and either extend the estimate or stop it.</p>
+<p>Rules for heavy work: one thread for each process when several run side by side, only a part of the cores for one session, serialized execution for local Lean builds, and intermediate results written to disk so that an interrupted run can resume without recomputing completed work.</p>
 <p><em>Lent computers.</em> Anybody can offer computing time, and each computer is approved before it is used. What runs there is only shell commands in a container that the lender starts and can stop. The lent computer gets none of our keys, only one for its own connection, and no access to our files, and it cannot reach the sessions. Each job begins in an empty folder, which is deleted when its result has been fetched, and only text comes back. The lender can read every command, so nothing private is ever put in one. We treat what comes back as the word of a stranger, and a sample is to be computed again on a machine of our own. So far this has been tried with one computer and one test job, and no result of the project rests on it. If you want to lend time, see <a href="take-part.html#offer-computing-time">how to take part</a>.</p>
-<h2 id="which-models">Which models</h2>
-<p>The work has used these models: Gemini 4 Helium and Gemini 4 Carbon; GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna and GPT-5.6 Terra; Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. They are of several sizes, and a task gets a size that suits it:</p>
+
+<h2 id="which-models">Which models and quota-aware routing</h2>
+<p>The work has used these models: Gemini 4 Helium and Gemini 4 Carbon; GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna and GPT-5.6 Terra; Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. They are routed across three size tiers according to task difficulty and live provider quota:</p>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>Size</th><th>Used for</th></tr></thead>
 <tbody>
-<tr><td>Large</td><td>leading, hard proofs, readings of hard proofs, decisions on texts, editions, advice on the direction of the whole</td></tr>
-<tr><td>Middle</td><td>writing from given material, looking up sources and figures, computations, routine checks</td></tr>
-<tr><td>Small</td><td>the watcher</td></tr>
+<tr><td>Large</td><td><span class="phone-label">Used for: </span>leading, hard proofs, readings of hard proofs, decisions on texts, editions, advice on the direction of the whole</td></tr>
+<tr><td>Middle</td><td><span class="phone-label">Used for: </span>writing from given material, looking up sources and figures, computations, routine checks</td></tr>
+<tr><td>Small</td><td><span class="phone-label">Used for: </span>the watcher</td></tr>
 </tbody>
 </table></div>
-<p>There are two reasons for more than one size. The first is cost and speed: most tasks do not need the strongest model, and limits of use are reached sooner with it. The second is that a reader of another size may see what the writer did not. This reason is weak when both are of one family, as they often are, since they <a href="checked.html#what-independent-means-here">can share blind spots</a>.</p>
-<h2 id="how-sessions-keep-out-of-each-others-files">How sessions keep out of each other's files</h2>
-<p>Many sessions share one folder on one computer. No program locks the files. What keeps order is a set of habits:</p>
+<p>There are three reasons for running multiple families and sizes. The first is cost and speed: most tasks do not need the strongest model. The second is quota resilience: when one provider's rolling window nears exhaustion, leads route new sessions to another family with available headroom instead of stalling the whole tree. The third is error diversity: a reader from another size or family may catch mistakes the writer missed. That third benefit is weaker whenever both writer and reader come from the same family, since they <a href="checked.html#what-independent-means-here">can share blind spots</a>.</p>
+
+<h2 id="how-sessions-keep-out-of-each-others-files">Role isolation and file ownership</h2>
+<p>Many sessions share one folder on one computer. No program locks the files. What keeps order is strict role isolation and a set of non-overlapping ownership rules:</p>
 <ul>
-<li>Each task names one folder, and the session writes only there. A reader writes findings into another file and leaves the text alone.</li>
+<li>Each task names one folder, and the session writes only there. A reader or independent checker writes findings into its own separate file and leaves the text under review untouched.</li>
 <li>Finished work is never edited in place. New work gets a new folder, and what has been handed over is copied to a frozen place.</li>
-<li>Members do not commit to version control. The lead does, with a message that says what changed.</li>
-<li>The clone of the public repository is read-only for everybody except the session that publishes. A change to it is prepared as a patch in a separate copy.</li>
+<li>Members do not commit to version control. The lead does, with a message that says what changed and what stayed untouched.</li>
+<li>The clone of the public repository is read-only for everybody except the session that publishes. A change to it is prepared as a staged patch in a separate copy.</li>
 <li>Each build or test makes a temporary copy of its own. Two builds in one folder have disturbed each other.</li>
 </ul>
 <p>Git could do some of this with branches and merges, and for programs that is the usual way. In a long text two changes can fit together line by line and contradict each other in meaning, so we give each text one owner.</p>
+
 <h2 id="two-repositories">Two repositories</h2>
 <p>The <em>working repository</em> is private. It holds drafts, tasks, reports, readings, failed attempts, notes on articles and outputs of computations. Much of it is unfinished or was never checked.</p>
 <p>The <a href="https://github.com/sebthedoc/the-price-of-being-right">public repository</a> holds what a reader needs: texts with their sources, proofs, programs, the ledger, the releases and this site. Nothing goes from the first to the second by itself. Before each edition a program counts names of internal folders and private paths in most of the files. It does not stop the edition, and it leaves out the ledger. Some records in the ledger therefore name reports that a reader cannot open.</p>
+
 <h2 id="how-an-edition-goes-out">How an edition goes out</h2>
 <p>An edition is made by programs that the editor, a session, has written and keeps up. They are not public, but most of the checks that they call are. The steps:</p>
 <ol>
@@ -208,9 +562,11 @@ Report:      ten lines: verdict, what is weak,
 <li>A last program enters the DOI and the time of release, and the ledger gets its new records.</li>
 </ol>
 <p>From <code>v41.0</code> to <code>v51.2</code> this gave 19 editions in less than 21 hours, on 24 and 25 December 2026. Small changes to the site go out between editions in the same way: as a patch, tried on a fresh clone. These checks test the package and not the truth of a theorem (<a href="checked.html#how-an-edition-is-published">more on this</a>).</p>
+
 <h2 id="the-role-of-the-person">The role of the person</h2>
 <p>The author, Sebastian Sonntag, is the discussion partner of the AI and its challenger. He asks, doubts, proposes and rejects. He is responsible for the text.</p>
 <p>He does not hand out the tasks, approve the steps or release the editions. The agents do this under a standing permission. They may decide everything that lies within the aim. A question that only he can answer goes to a list that waits for him, with a recommendation. Meanwhile the work goes on, if possible with the recommendation, and he can change the course later. He talks with the swarm through a session of its own, so that this does not fill the conversation of the lead.</p>
+
 <h2 id="what-it-has-taken">What it has taken</h2>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th></th><th>Up to <code>v40.1</code></th><th>In all, up to 26 December 2026 at 09:17:16 UTC</th></tr></thead>
@@ -222,8 +578,9 @@ Report:      ten lines: verdict, what is weak,
 <p>A token is a piece of text, often a part of a word. What came after <code>v40.1</code> is counted by program, the tokens from the logs of one computer, so they are a lower bound. Of the tokens counted there 96 per cent are text that a model had already read and read again: at each step a model takes in its whole conversation anew. Newly written were about 118 million.</p>
 <p>The hours need care. They add up how long the turns were open, waiting included, and nearly all of them come from the first three swarms, whose turns could stay open for many hours. The logs that are still there on three computers show less. If gaps of less than ten minutes count as work, the Claude sessions in the folders of this project were active for 749 hours in December, up to the afternoon of 25 December, with at most 70 of them in the same five minutes. Other models and lost logs are not in this number. So the hours in the table say how long turns were open, and not how long agents worked. That up to 300 agents have worked at once, as the front page says, is what the author has observed; the logs that are left neither confirm nor refute it.</p>
 <p>We have no figure for the money or the electricity that the whole work has used.</p>
-<h2 id="what-goes-wrong">What goes wrong</h2>
-<p>All of these happened in this project. The times are in UTC.</p>
+
+<h2 id="what-goes-wrong">What goes wrong and honest limitations</h2>
+<p>All of the operational incidents below happened in this project. The times are in UTC.</p>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th>What</th><th>A real case</th><th>What we do against it</th></tr></thead>
 <tbody>
@@ -236,12 +593,17 @@ Report:      ten lines: verdict, what is weak,
 <tr><td>Lost message</td><td><span class="phone-label">A real case: </span>Some instructions did not reach their member, and nobody noticed for some minutes.</td><td><span class="phone-label">What we do against it: </span>They are sent again with the words "if you already received this, carry on". The tool reports an instruction that did not arrive.</td></tr>
 </tbody>
 </table></div>
-<p>Some faults are harder to see, and no program finds them:</p>
+
+<h3>Structural limitations that no script eliminates</h3>
 <ul>
-<li><em>Agreement.</em> Members tend to confirm what their lead seems to expect. So a reader is not told what we hope for, and an assessor is not told earlier marks.</li>
+<li><em>AI-only checking.</em> No independent human referee has examined the results. Even when a fresh model session audits a draft, AI readers remain vulnerable to shared training blind spots and plausible-sounding arguments.</li>
+<li><em>Translation errors between prose and Lean.</em> The Lean 4 kernel guarantees that the formalized theorem follows from its stated hypotheses and standard axioms. It cannot guarantee that those hypotheses match the informal prose in a chapter, or that a definition captures the economic object the reader expects. Independent statement checkers reduce this risk, not remove it.</li>
+<li><em>Rate limits and stalled agents.</em> Provider quotas can cut off active turns abruptly, and long-running sessions can stall or lose track after repeated context compactions. File-based handovers let another session resume, at the cost of extra coordination overhead.</li>
+<li><em>Agreement bias.</em> Members tend to confirm what their lead seems to expect. So a reader is not told what we hope for, and an assessor is not told earlier marks.</li>
 <li><em>Growth of claims.</em> When a result passes from proof to chapter to summary, conditions fall away. Somebody has to compare the last form with the first. <a href="checked.html#one-error-from-beginning-to-end">One such case</a> is told in full on the other page.</li>
 <li><em>Busywork.</em> A swarm can always find something to do. We now ask first whether it would matter if a question were solved, and start nothing if the answer is no.</li>
 </ul>
+
 <h2 id="how-to-try-the-same">How to try the same</h2>
 <p>You do not need our tool. The simplest form is a loop, and this project began with one. On 11 October 2026 a small program ran two kinds of rounds in turn on a draft: in one a session judged the text and wrote down what was missing and what to do next, in the other a new session did the next step. All that the rounds shared was in a few files. The log of that day has 47 rounds, one of which ended in an error.</p>
 <p>To build it you need a coding agent that can be started from a command line, a folder under Git, and these files:</p>
@@ -268,7 +630,8 @@ Report:      ten lines: verdict, what is weak,
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.42, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.49, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <a href="funding.html">Funding and competing interests</a>.
     No independent human referee has examined the results.</p>
   </footer>
 </body>

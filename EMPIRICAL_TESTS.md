@@ -1,10 +1,35 @@
-# Call for Empirical Tests
+# Call for Empirical Research
 
-This project concentrates on theory and Lean-checked proofs. No core theorem has yet passed a decisive test on market data, and researchers with access to market data are warmly invited to test these predictions and try to refute them.
+Currently, this project concentrates on theory and Lean-checked proofs. No core theorem has yet passed a decisive test on market data, which is why empirical researchers and partners with access to market data are actively invited to join, test these predictions, measure real-world magnitudes, and try to refute the theory.
 
-Several predictions written down in this repository have already failed or could not be distinguished from simpler rules, and those outcomes are recorded openly below. If you have access to data that can test an open prediction, or cleanly refute one that is still undecided, we would like to publish the result either way.
+Several predictions written down in this repository have already failed or could not be distinguished from simpler rules, and those outcomes are recorded openly below. A clean refutation is as useful to the project as a confirmation. We publish both outcomes openly and enter completed checks into the public verification ledger.
 
 Web version: [https://sebthedoc.github.io/the-price-of-being-right/test-it.html](https://sebthedoc.github.io/the-price-of-being-right/test-it.html)
+
+## Data and markets we would love to test on
+
+A theory of how wrong prices stay wrong, and what drives them back toward value, should be tested far beyond a single asset class or sample. The nine market and dataset families below offer especially clean ways to measure correction costs, capital limits, information arrival, and mispricing durations.
+
+- **Limit order books and microstructure:** Data from multiple exchanges and fragmented venues, covering tick sizes, queue dynamics, message traffic, cancel-to-fill ratios, and market-making inventory around fast and slow price moves.
+- **Equities across exchanges and international markets:** Cross-exchange listings and global equity panels capturing liquidity shocks, cross-market price discovery, short-sale constraints, borrowing availability, and post-event reversal horizons.
+- **Options, futures, and derivatives:** Implied versus realized volatility and variance spreads, cross-venue basis and calendar spreads, funding adjustments, and expiration or pinning dynamics near settlement dates.
+- **Closed-end funds, ETFs, ADRs, and twin shares:** Visible mispricings where benchmark parity is directly observable, allowing clean measurement of gap sizes, closing durations, hedged volatility, creation/redemption limits, and arbitrage capital.
+- **Fixed income, repo, collateral, and credit markets:** Funding spreads, specialness and collateral scarcity, Treasury cash-futures and swap spreads, balance-sheet limits, dealer inventory constraints, and corporate-bond price dispersion.
+- **Prediction markets and betting exchanges:** Belief aggregation under known terminal payoffs, closing-time dynamics, fee and tick structures, liquidity across volume quartiles, and calibration across event horizons and categories.
+- **Crypto and on-chain decentralized exchanges:** Centralized order books alongside automated market makers (AMMs), offering granular, transparent records of cross-venue arbitrageurs, gas and execution costs, liquidation cascades, and capital flows.
+- **Real estate, commodities, energy, and shipping:** Markets with slow-moving fundamentals, physical carrying and storage costs, seasonal constraints, and severe limits to arbitrage that separate structural persistence from short-horizon noise.
+- **Institutional panels and natural experiments:** Fund flows, analyst coverage exits, securities-lending borrowing fees, margin and leverage constraints, disclosure mandates, transaction-tax shifts, and other regulatory or market-structure changes.
+
+## Kinds of empirical work welcomed
+
+Useful empirical contributions do not need to cover the entire monograph at once. A focused study on one mechanism, one identification strategy, or one cleanly documented dataset can move the project forward substantially.
+
+- **Direct tests of the 23 core theorems:** Empirical designs that isolate the assumptions and quantitative predictions of our [23 core theorems](https://sebthedoc.github.io/the-price-of-being-right/our-results.html), mapping theoretical objects (correction cost, capital, volatility, horizon, and information structure) to observable market variables.
+- **Replications and out-of-sample checks:** Independent re-runs of existing checks on new time periods, different countries, or alternative venues, verifying whether reported slopes, bounds, or null results hold outside the initial sample.
+- **Refutations:** Clean falsifications are explicitly welcomed and published openly alongside positive findings. Showing where a prediction fails, breaks under realistic costs, or loses to a simpler rival directly improves the theory.
+- **Descriptive measurements:** Well-documented measurements of gap sizes, mispricing durations, all-in trading and borrowing costs, hedged volatility, and arbitrageur capital across asset classes, even without a causal identification claim.
+- **Studies of solved open problems:** Empirical counterparts to the mathematical mechanisms documented on [Open problems solved](https://sebthedoc.github.io/the-price-of-being-right/solved-problems.html), testing whether the regimes and phase transitions proved in theory appear in market data.
+- **Open benchmark datasets:** Curated, legally shareable benchmark tables, event registries, or reproducible extraction scripts (without committing proprietary raw data or PDFs) that let independent groups compare models on a common footing.
 
 ## Prepared prediction suites
 
@@ -46,12 +71,12 @@ Researchers with proprietary or granular market data can directly test the open 
 
 The project also maintains a separate descriptive page, [Empirical Diagnostics](https://sebthedoc.github.io/the-price-of-being-right/empirical.html), summarizing Kalshi event contracts, Polymarket markets, and mutual-fund returns from SEC Form N-CSR filings. Those diagnostics are descriptive only, test no core theorem, and do not satisfy the data-quality gate on benchmark linkage. Causal tests of the theory remain open.
 
-## How to contribute an empirical test
+## How to collaborate and submit results
 
-You need no permission to begin. Both confirmations and refutations are published openly, and refutations are especially valuable. Choose whichever channel suits you best (matching [`CONTRIBUTING.md`](CONTRIBUTING.md)):
+You need no permission to begin. Both confirmations and refutations are published openly, and refutations are especially valuable. If you want to test a prediction, propose a market dataset, or share a preliminary measurement, choose whichever channel suits you best (matching [`CONTRIBUTING.md`](CONTRIBUTING.md)):
 
 - **GitHub Discussions:** Share a proposed test design, dataset pointer, or preliminary result in [Ideas](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/ideas), ask clarifying questions in [Q&A](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/q-a), or post anything else in [General](https://github.com/sebthedoc/the-price-of-being-right/discussions/categories/general).
-- **GitHub Issue or Pull Request:** Open an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues) naming the prediction file, dataset, sample period, and result (positive, negative, or inconclusive), or send a [pull request](https://github.com/sebthedoc/the-price-of-being-right/pulls) with your analysis script and summary. Do not commit proprietary raw data or PDFs.
-- **E-mail:** Write to [sebastian.sonntag@tuni.fi](mailto:sebastian.sonntag@tuni.fi), the address of the author, if you do not want to write in public or have no GitHub account. Say which prediction or chapter you tested, what you found, and whether you may be named.
+- **GitHub Issue or Pull Request:** Open an [issue](https://github.com/sebthedoc/the-price-of-being-right/issues) naming the theorem or prediction file, dataset, sample period, and result (positive, negative, or inconclusive), or send a [pull request](https://github.com/sebthedoc/the-price-of-being-right/pulls) with your analysis script and summary. Do not commit proprietary raw data or PDFs.
+- **E-mail:** Write to [sebastian.sonntag@tuni.fi](mailto:sebastian.sonntag@tuni.fi), the address of the author, if you prefer to discuss data access privately, collaborate without writing in public, or have no GitHub account. Say which theorem, prediction, or chapter you tested, what you found, and whether you may be named.
 
 We publish both confirmations and refutations openly, and enter completed checks into the public ledger at [`verification/ledger/`](verification/ledger/). Contributions that are used are credited by name, if you wish. By contributing you agree that texts are published under CC BY 4.0 and code under Apache 2.0, as the rest of the repository.
