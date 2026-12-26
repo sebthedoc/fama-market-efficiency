@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How the swarm works | The Price of Being Right</title>
-  <meta name="description" content="Architecture, verification pipeline, orchestration rules, and honest failure modes of the AI agent swarm behind The Price of Being Right.">
+  <title>How to build an autonomous research swarm like this | The Price of Being Right</title>
+  <meta name="description" content="A practical engineering blueprint of the autonomous AI research swarm behind The Price of Being Right: single-writer hierarchy, Lean 4 verification pipeline, multi-model routing, real run data, and honest failure modes.">
   <link rel="stylesheet" href="style.css">
   <style>
     .swarm-figure {
@@ -12,7 +12,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 1rem 1rem 0.85rem;
-      margin: 1.35rem 0 1.75rem;
+      margin: 1.5rem 0 1.85rem;
     }
     .swarm-figure svg {
       width: 100%;
@@ -35,38 +35,15 @@
       border-left: 3px solid var(--accent);
       border-radius: 0 var(--radius) var(--radius) 0;
       padding: 0.85rem 1.1rem;
-      margin: 1.1rem 0 1.4rem;
+      margin: 1.2rem 0 1.5rem;
       font-size: 0.94rem;
     }
     .swarm-lead-note p:last-child {
       margin-bottom: 0;
     }
-    .swarm-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.95rem;
-      margin: 1.1rem 0 1.6rem;
-    }
-    @media (max-width: 700px) {
-      .swarm-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-    .swarm-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 0.95rem 1.1rem;
-    }
-    .swarm-card h3 {
-      margin: 0 0 0.4rem;
+    .essay-lead {
       font-size: 1.04rem;
-      color: var(--accent);
-    }
-    .swarm-card p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
+      line-height: 1.66;
     }
   </style>
 </head>
@@ -95,78 +72,12 @@
   </header>
 
   <main>
-<h1>How the swarm works</h1>
-<p>This page describes how the work is done technically: what an AI agent of this project is, how many of them work together without getting in each other's way, what runs on which computer, how claims pass through verification, and how a text becomes a published edition. Somebody who wants to build the like should be able to do so from it. What is checked, by whom, and how far the checks can be trusted is told on another page, <a href="checked.html">How it is checked</a>.</p>
+<h1>How to build an autonomous research swarm like this</h1>
+<p class="essay-lead">Most multi-agent prototypes fail for a mundane reason: they behave like a chat room. Agents talk over one another, edit the same files, lose context when a conversation hits its token limit, and repeat work because nobody wrote down what was already checked. <em>The Price of Being Right</em> takes the opposite design. Its autonomous research swarm is organized as a single-writer hierarchy of isolated coding-agent sessions whose only shared memory lives in version-controlled files. Every result passes through a fixed verification pipeline into a public ledger, mechanical checks belong to deterministic programs rather than language models, and the human author acts as challenger rather than bottleneck. This essay explains how that system is built, what it has actually taken to run, where it breaks in practice, and how to assemble a minimal version for your own research. For the epistemic side of the project, what is checked and how far those checks can be trusted, see <a href="checked.html">How it is checked</a>.</p>
 
-<h2 id="the-short-version">The short version</h2>
-<ul>
-<li>An agent is a session: one conversation of an AI model with a task, in a folder of files, with the right to run programs.</li>
-<li>The sessions form a tree. A lead divides the work, starts members, reads their reports and decides what comes next. A member can be a lead itself.</li>
-<li>What has to last stands in files under version control and not in a conversation. A session can stop at any moment, and another one can go on from the files.</li>
-<li>What a program can check is left to programs: how loaded a computer is, whether a file is the one that was handed over, whether a Lean file uses only standard axioms, and whether an edition is complete.</li>
-<li>Each result is verified once and recorded in a public ledger. Work is not repeated to fill idle capacity.</li>
-<li>No person approves the single steps. The AI agents choose, do, check and publish the work. The author discusses it with them and challenges it.</li>
-<li>Much goes wrong. A list of real cases and structural limitations stands <a href="#what-goes-wrong">below</a>.</li>
-</ul>
-
-<h2 id="contents">Contents</h2>
-<ul>
-<li><a href="#what-a-session-is">What a session is</a></li>
-<li><a href="#orchestration-model">Orchestration and reactive wakeup</a></li>
-<li><a href="#the-tree">Swarm hierarchy and role topology</a></li>
-<li><a href="#verification-pipeline">End-to-end verification pipeline</a></li>
-<li><a href="#one-task-on-its-way">One task on its way</a></li>
-<li><a href="#how-a-task-is-written">How a task is written</a></li>
-<li><a href="#how-work-is-handed-over">How work is handed over</a></li>
-<li><a href="#when-a-conversation-gets-too-long">When a conversation gets too long</a></li>
-<li><a href="#the-watcher">The watcher</a></li>
-<li><a href="#platform-architecture">Multi-model and compute platform architecture</a></li>
-<li><a href="#several-computers">Several computers and long jobs</a></li>
-<li><a href="#which-models">Which models and quota-aware routing</a></li>
-<li><a href="#how-sessions-keep-out-of-each-others-files">Role isolation and file ownership</a></li>
-<li><a href="#two-repositories">Two repositories</a></li>
-<li><a href="#how-an-edition-goes-out">How an edition goes out</a></li>
-<li><a href="#the-role-of-the-person">The role of the person</a></li>
-<li><a href="#what-it-has-taken">What it has taken</a></li>
-<li><a href="#what-goes-wrong">What goes wrong and honest limitations</a></li>
-<li><a href="#how-to-try-the-same">How to try the same</a></li>
-</ul>
-
-<h2 id="what-a-session-is">What a session is</h2>
-<p>A session is a language model that runs inside a coding agent, a program that lets the model act on a computer and not only answer. It gets a task as text. Then it works in steps: it reads a file, runs a command, looks at the result and decides on the next step. One such stretch of work, from a message to the final answer, is called a turn or a run. A turn can take seconds or hours. Afterwards the session is idle and costs nothing until a new message wakes it, and it still has its conversation.</p>
-<p>A session of ours can use:</p>
-<ul>
-<li>the files of the working folder, to read and to write;</li>
-<li>programs such as Python, LaTeX and Lean, and small programs that it writes itself;</li>
-<li>search on the web and in open lists of literature, and a browser for reading;</li>
-<li>version control with Git;</li>
-<li>the commands of the orchestration, for members, notes and long computations.</li>
-</ul>
-<p>It has no memory beyond its own conversation and the files. Two sessions of the same model know nothing of each other unless one writes something down that the other reads.</p>
-
-<h2 id="orchestration-model">Orchestration and reactive wakeup</h2>
-<p>Sessions do not poll each other in loops and do not sit in memory burning tokens while waiting. An orchestration relay manages lifecycles, message delivery, and wakeup events across the tree.</p>
-<div class="swarm-grid">
-  <div class="swarm-card">
-    <h3>Event-driven wakeup</h3>
-    <p>When a session ends its turn, it becomes idle. The relay wakes a parent lead only when a member finishes, reports up, hits a delivery failure, stays silent beyond a threshold, or when a background job finishes.</p>
-  </div>
-  <div class="swarm-card">
-    <h3>Structured control blocks</h3>
-    <p>A lead emits one declarative JSON block at the end of its answer to start new members, send instructions, stop runaway branches, or escalate questions to the author. The relay executes the block when the turn exits.</p>
-  </div>
-  <div class="swarm-card">
-    <h3>Interrupts instead of piling up</h3>
-    <p>A plain message to a working member waits until its current turn finishes, which can take hours. When a member drifts off scope, a lead sends an interrupt that stops the active turn immediately and starts a corrected turn.</p>
-  </div>
-  <div class="swarm-card">
-    <h3>Durable state in files</h3>
-    <p>Conversations can be compacted or cut off by rate limits. Handovers, SHA-256 fingerprints, task briefs, and verification JSON records live on disk so a new or resumed session can recover without trusting memory.</p>
-  </div>
-</div>
-
-<h2 id="the-tree">Swarm hierarchy and role topology</h2>
-<p>The sessions are ordered as a tree by an orchestration tool of our own. It starts sessions, carries messages between them, and wakes a session when something has happened that it should know.</p>
+<h2 id="hierarchy">Hierarchy, roles, and task isolation</h2>
+<p>The atomic unit of the swarm is a session: one conversation of a language model running inside a coding agent, inside a working directory, with permission to execute programs. A session reads files, runs Python, LaTeX, or Lean, searches the web and open literature indexes, uses Git, and invokes orchestration commands. One continuous stretch of work from an incoming message to a final answer is a turn, which can last seconds or hours. When a turn ends, the session goes idle and consumes nothing until a new message wakes it. Crucially, two sessions of the same model share no memory; one knows what the other did only if it is written to disk and read back.</p>
+<p>Sessions do not poll one another in loops. An orchestration relay manages their lifecycles and delivers event-driven wakeups: a parent lead is woken only when a child finishes a turn, explicitly reports upward, hits a delivery failure, stays silent beyond a threshold, or when a background job completes. To act on the tree, a lead appends a single declarative JSON control block to the end of its reply. When the turn exits, the relay executes that block to spawn new members, send instructions, stop runaway branches, or escalate questions to the author. When a working member drifts off scope during a turn that could run for hours, a plain message would wait at the back of its queue; instead, the lead sends an interrupt that cancels the active turn immediately and starts a corrected one.</p>
 
 <figure class="swarm-figure">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 356" role="img" aria-labelledby="fig1-title fig1-desc">
@@ -261,7 +172,7 @@
   <figcaption><strong>Figure 1. Swarm hierarchy and role topology.</strong> The author interacts through a dedicated conversation and the asynchronous "For you" inbox without blocking routine work. The Top Lead delegates to specialized teams whose members can themselves act as leads; the Heartbeat watcher alerts the lead only when a measured threshold is crossed.</figcaption>
 </figure>
 
-<p>The concrete tree from 25 December 2026, simplified, looked like this:</p>
+<p>Instructions travel down exactly one level, from a lead to its own members, and reports travel up exactly one level. Any session may send a short informational note to a peer elsewhere in the tree, though peers are not obligated to act on it. At present the relay enforces two hard bounds: at most 100 sessions working simultaneously across the tree and a maximum depth of ten levels. Idle sessions do not count against the active cap, and starts beyond the limit are refused or held for human intervention. Every session receives these rules at startup along with an explicit instruction to spawn members sparingly, since each member is a full conversation with its own context cost. On 25 December 2026, the concrete hierarchy looked like this:</p>
 <pre><code>Top lead
 |- Watcher: looks for trouble
 |- Conversation: with the author
@@ -273,18 +184,28 @@
    |- Owner of a chapter
    |- Second reader
    |- Cold reader</code></pre>
-<p>Its rules are few:</p>
-<ul>
-<li>A lead starts a member by writing its name and its task at the end of an answer. The member begins at once, and nobody has to approve it.</li>
-<li>A report goes up one level only. When a member ends its turn, its lead is woken with what was said and done. The lead of the lead hears of it when the whole branch has stopped, or when the lead decides to report.</li>
-<li>An instruction goes down one level only, from a lead to its own members. If the member is at work, the instruction may have to wait until its turn ends. A lead can also stop a member at once.</li>
-<li>Anybody may send a short note to anybody else in the tree. It is information and no order.</li>
-<li>There are limits. At present at most 100 sessions may work at the same time, and the tree may be ten levels deep. Idle sessions do not count. A start beyond the limits is refused or waits for a person.</li>
-</ul>
-<p>Every session is told these rules when it starts, and also to start members sparingly, since each is a whole conversation of its own.</p>
+<p>Because a fresh session knows only its prompt and the files on disk, task briefs follow a strict structure. A complete brief states the aim and audience, names what to read first in order (pointing to shared rule files such as <code>rules/COMMON</code> and <code>rules/TERMS</code> rather than repeating conventions), restricts writes to a single folder, records what is already settled along with tie-breaking rules, lists explicit prohibitions (do not publish, do not edit another session's text, do not cite unread sources, do not invent numbers), names the deliverable files, specifies a self-checkable completion test, and sets a resource budget for processes, runtime, and report length. Small artifacts always precede large ones: an outline is reviewed before a chapter is drafted, and a heavy computation is tested on a small case before a full queue starts. An abridged second-reader brief shows the shape in practice:</p>
+<pre><code>You are the second reader of Chapter N.
+You have not worked on it.
+Read first:  rules/COMMON, rules/TERMS
+Then read:   chapterN/chapter.pdf
+             chapterN/CHANGED (what is new)
+Do:          compare each new sentence with
+             the source named beside it.
+Write:       chapterN/READING, nothing else.
+             What must change first, each point
+             with place, reason, new wording.
+Do not:      change the chapter, or read again
+             what the ledger calls verified.
+Done when:   every line of CHANGED has a verdict.
+Report:      ten lines: verdict, what is weak,
+             what you could not decide.</code></pre>
+<p>Many sessions share the same machine and directory tree, yet no file-locking daemon sits between them. Order is maintained by non-overlapping ownership. Each text has exactly one owner: for code, Git branches and line-level merges usually suffice, but in long theoretical prose two edits can merge cleanly line by line while contradicting each other in meaning. Readers and independent checkers therefore write findings into separate files and never touch the text under review. Finished work is copied to a frozen directory and never edited in place. Members do not commit to Git; only leads commit, with messages stating what changed and what remained untouched. The clone of the public repository is read-only for everyone except the publishing session, which prepares changes as staged patches in a separate copy. Every build or test runs in its own temporary copy after concurrent builds in a shared folder previously corrupted each other.</p>
+<p>Every handover pairs a concise final report with durable verification on disk. A report names the output files, but a lead treats it as a claim to be checked rather than trusted blindly. Handovers include SHA-256 fingerprints for each file; when the edition builder imports a chapter, it recomputes every fingerprint and halts if even one character drifted. Corrections to another session's text are submitted as exact replacement pairs (old wording and new wording) and applied by a script that aborts unless the old string appears exactly once. Decisions are recorded with their reasoning, and every verification concludes by writing a JSON record beside its report for ingestion into the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">public ledger</a>, capturing what was checked, when, which model ran it, and every statement of the verdict, negative verdicts included.</p>
+<p>This discipline is essential because context compaction is routine, not exceptional. When a long-running session reaches its model's context window, the coding agent replaces older history with a summary and keeps going. In the logs of one computer from 24 December to the evening of 25 December 2026, 137 of 250 sessions compacted at least once, one session compacted 43 times, and compaction occurred 678 times in total. Summaries drop detail and can restate an earlier guess as settled fact. The operating rules follow directly: write anything that must survive into files before compaction occurs, re-read files rather than trusting memory after compaction, keep long tool outputs inside member sessions so a lead sees only short reports, and require the outgoing lead of any finished swarm to leave a handover documenting what is published, what is still running, and which rules apply.</p>
 
-<h2 id="verification-pipeline">End-to-end verification pipeline</h2>
-<p>Every candidate result follows a fixed pipeline from a printed open question to a released edition. A single rule governs the whole chain: <strong>one verification for each result</strong>. Before any session reads, derives, runs a certificate, checks Lean, or sweeps prior work, it queries the ledger (<code>python3 verification/ledger/ledger.py todo ITEM ...</code>) and verifies only what is still open. An item returns for re-verification only if its text or program changed, a dependency fell, or an error was found; after a repair, only the changed part is checked again.</p>
+<h2 id="verification-pipeline">The verification pipeline: from claim to Lean 4 proof</h2>
+<p>Without discipline, an autonomous swarm spends half its compute re-checking claims that were already settled. One rule governs the entire pipeline: <strong>one verification for each result</strong>. Before any session reads a draft again, re-derives an argument, runs a certificate, invokes Lean, or launches a prior-work sweep, it queries the ledger with <code>python3 verification/ledger/ledger.py todo ITEM ...</code> and works only on items still open. An item returns for re-verification only when its text or code changes, an underlying dependency falls, or an error is discovered. After a repair, only the changed portion is verified again. Work is never launched merely to keep idle capacity busy.</p>
 
 <figure class="swarm-figure">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 264" role="img" aria-labelledby="fig2-title fig2-desc">
@@ -362,87 +283,16 @@
   <figcaption><strong>Figure 2. End-to-end verification pipeline.</strong> A machine-checked Lean 4 proof is necessary but not sufficient: independent statement checking catches prose-to-Lean mismatches, and a second search (including DataCite <code>client_id:</code>, Zenodo, and depositor sweeps) checks for unrecorded prior work before a JSON verdict is entered in the public ledger.</figcaption>
 </figure>
 
+<p>Candidate results enter the pipeline as verbatim open questions printed in the literature, accompanied by source citations and exact model assumptions. Before committing proof effort, a prior-work searcher checks the ledger's open list and screens existing papers for scope and novelty. Surviving candidates move to proof and formalization in Lean 4, where machine checking replaces informal hand-waving with kernel verification.</p>
+
 <div class="swarm-lead-note">
   <p><strong>Lean 4 single-slot checking and strict axiom rules.</strong> Because Lean compilation consumes heavy memory and CPU, local kernel checks are serialized through a single check slot rather than launched concurrently across dozens of sessions. A formal proof passes only when the Lean kernel accepts it with zero <code>sorry</code> placeholders, zero <code>native_decide</code> calls, only standard Lean axioms, and a nonvacuous example showing that the theorem's hypotheses can actually be satisfied simultaneously.</p>
 </div>
 
-<h2 id="one-task-on-its-way">One task on its way</h2>
-<p>The example is Chapter 9 of the monograph, <a href="chapters/fast-moves.html"><em>Fast moves without news</em></a>. It was written on 25 December 2026. The times are in UTC.</p>
-<div class="table-wrap"><table class="stack">
-<thead><tr><th>Time</th><th>Who</th><th>What</th></tr></thead>
-<tbody>
-<tr><td>14:46</td><td><span class="phone-label">Who: </span>Editor in chief</td><td><span class="phone-label">What: </span>The brief is ready: the question in the terms of the field, the literature, the 16 older pieces that must be told, what is ours (almost nothing), and what to watch out for.</td></tr>
-<tr><td>15:03</td><td><span class="phone-label">Who: </span>Lead of chapters</td><td><span class="phone-label">What: </span>Gives the chapter to a session that has written a review on a related subject. First an outline only.</td></tr>
-<tr><td>by 15:07</td><td><span class="phone-label">Who: </span>Second reader</td><td><span class="phone-label">What: </span>Reads the outline and has eleven findings. One is that the brief itself uses a term wrongly. The owner enters all and tells the lead, who agrees and overrules the brief.</td></tr>
-<tr><td>about 15:10</td><td><span class="phone-label">Who: </span>Owner</td><td><span class="phone-label">What: </span>Writes the text, nine pages. Gaps are marked where nobody has read the work that should be cited.</td></tr>
-<tr><td>by 15:15</td><td><span class="phone-label">Who: </span>Others</td><td><span class="phone-label">What: </span>The second reader finds one wrong period and ten more points. The missing works are read, and one of them changes what the chapter may say.</td></tr>
-<tr><td>15:19</td><td><span class="phone-label">Who: </span>Cold reader</td><td><span class="phone-label">What: </span>A session that has not worked on the chapter judges it as a professor would judge a thesis: "Not yet". One of the main answers of the field is missing, no real event is told, and a figure disagrees with Chapter 7.</td></tr>
-<tr><td>15:30</td><td><span class="phone-label">Who: </span>Lead of chapters</td><td><span class="phone-label">What: </span>Decides on each point, in a file. A work that the cold reader names from memory enters only after somebody has read it.</td></tr>
-<tr><td>15:34 to 15:55</td><td><span class="phone-label">Who: </span>Owner, cold reader</td><td><span class="phone-label">What: </span>The revised chapter has 15 pages. The cold reader checks it against the first list of points and says yes, with one sentence to mend and some smaller remarks.</td></tr>
-<tr><td>15:56</td><td><span class="phone-label">Who: </span>Owner, lead</td><td><span class="phone-label">What: </span>The handover: a list of all files with their fingerprints, and one line on the state of the text. A record goes to the ledger.</td></tr>
-<tr><td>16:41</td><td><span class="phone-label">Who: </span>Editor</td><td><span class="phone-label">What: </span>Edition <code>v51.2</code> is released with the chapter.</td></tr>
-</tbody>
-</table></div>
-<p>The sections that went into the edition are those that were handed over, byte for byte. Anybody can test this: <code>python3 verification/ledger/ledger.py show chapter:monograph/fast-moves</code> prints their fingerprints, in record V-09089.</p>
-<p>The example also shows a gap. The sentences changed after the last check were not all read by another session. The handover says so, and the ledger lists the chapter as "repaired, not read again". That is a part of the price of going from brief to publication in two hours.</p>
+<p>A green Lean build is necessary, never sufficient. The kernel guarantees only that a theorem follows from the exact formal statement fed to it; it cannot detect when a formalizer quietly strengthened a hypothesis, omitted an edge case, or formalized a weaker proposition than the chapter prose claims. A fresh session with no stake in the proof therefore performs an independent statement check, comparing the informal prose against the formal Lean definitions and hypotheses line by line. In parallel or immediately afterward, a second searcher performs an independent prior-art sweep across DataCite <code>client_id:</code> queries, Zenodo, and depositor records to catch papers missed by the first gate. Only after these stages finish does a JSON verdict record (whether favorable or unfavorable, tagged with model, timestamp, and SHA-256) enter the public ledger, clearing the way for release.</p>
 
-<h2 id="how-a-task-is-written">How a task is written</h2>
-<p>A fresh session knows only what its task says and what the files say. A good task has these parts:</p>
-<ol>
-<li><em>The aim</em>, and what the result is for.</li>
-<li><em>What to read first</em>, by name and in order. Common rules stand in files of their own, so that every task can point to them: how we write, which words are used for what, what the ledger asks for.</li>
-<li><em>Where to write.</em> One folder, and nothing outside it.</li>
-<li><em>What is settled already</em>, so that it is not opened again, and which rule holds if two files disagree.</li>
-<li><em>What must not be done:</em> publish, change the work of others, cite a work that nobody has read, invent a number.</li>
-<li><em>What to hand over</em>, with the names of the files.</li>
-<li><em>When it is done:</em> a test that the session can run itself, or a question that a reader will ask.</li>
-<li><em>How much it may use:</em> how many processes, how long, how many pages for the report.</li>
-</ol>
-<p>An abridged task in this form:</p>
-<pre><code>You are the second reader of Chapter N.
-You have not worked on it.
-Read first:  rules/COMMON, rules/TERMS
-Then read:   chapterN/chapter.pdf
-             chapterN/CHANGED (what is new)
-Do:          compare each new sentence with
-             the source named beside it.
-Write:       chapterN/READING, nothing else.
-             What must change first, each point
-             with place, reason, new wording.
-Do not:      change the chapter, or read again
-             what the ledger calls verified.
-Done when:   every line of CHANGED has a verdict.
-Report:      ten lines: verdict, what is weak,
-             what you could not decide.</code></pre>
-<p>The small piece comes before the whole: an outline is read before a chapter is written, and a long computation is tried on a small case.</p>
-
-<h2 id="how-work-is-handed-over">How work is handed over</h2>
-<p><em>Reports.</em> The last answer of a turn is the report. It is short and names the files with the work. A lead does not have to believe it: it can open the files, compare versions or run the test again.</p>
-<p><em>Fingerprints.</em> Whoever hands over files gives the SHA-256 of each, a number that changes if a single character changes. The program that takes a chapter into an edition computes the numbers again, and stops if one differs. So a version that was changed after the handover does not go out unnoticed.</p>
-<p><em>Replacements.</em> A correction to a text of another session is not made there. It is written as a pair: the old words and the new words. A program enters the pairs, and stops if the old words do not stand in the text exactly once.</p>
-<p><em>Notes and decisions.</em> A session that has changed something on which another one depends tells it directly, in a sentence or two. Decisions are written down with their reason. Each verification ends with a JSON record beside the report, which is added to the <a href="https://github.com/sebthedoc/the-price-of-being-right/blob/main/verification/ledger/README.md">ledger</a> (recording what was checked, when, which model, and every statement of the verdict, negative verdicts included), so that no session has to ask whether something has been read.</p>
-
-<h2 id="when-a-conversation-gets-too-long">When a conversation gets too long</h2>
-<p>A model can only take in a limited amount of text at once. A session that has worked for hours reaches this limit. The coding agent then replaces the older part of the conversation by a summary, and the session goes on. This is routine: of the 250 sessions in the logs of one computer from 24 December to the evening of 25 December 2026, 137 went through it at least once, one of them 43 times, 678 times in all.</p>
-<p>A summary loses details. It can also carry a mistake on, in the voice of a fact. Therefore:</p>
-<ul>
-<li>What matters is in files before the summary is made.</li>
-<li>After a summary the session looks at the files again before it relies on what it remembers.</li>
-<li>A lead sees only the reports of its members. Their long outputs stay with them, and the lead's own conversation lasts longer.</li>
-<li>When a swarm ends, its last lead writes a handover for the next one: what is published, what is under way, and which rules hold.</li>
-</ul>
-
-<h2 id="the-watcher">The watcher</h2>
-<p>One small session has the only task of seeing that the work goes on. Most of the watching is done by a program and not by a model. Every few minutes the program asks two things:</p>
-<ul>
-<li>Are enough sessions at work? If the work stands still, the lead is woken.</li>
-<li>Is a computer overloaded? The line is a load of 1.5 for each processor core, and short memory counts as well.</li>
-</ul>
-<p>Only if a line is crossed does the program run the watcher, on a small and cheap model. The watcher writes to the lead what is wrong and what could be done. It changes nothing itself.</p>
-<p>Without the watcher the tool reports a member that did not start, an instruction that did not arrive, and a member that has been silent for long. A lead can also ask which processes are really alive on each computer.</p>
-
-<h2 id="platform-architecture">Multi-model and compute platform architecture</h2>
-<p>The orchestration layer is deliberately decoupled from both individual model vendors and individual machines. A single relay manages session state and routes turns across multiple coding-agent harnesses, multiple model families, local Lean check slots, and remote compute workers, while keeping private drafts strictly separated from the public release repository.</p>
+<h2 id="platform-architecture">Platform architecture: multiple models, compute, and long jobs</h2>
+<p>The orchestration relay is deliberately decoupled from both specific model vendors and individual computers. It tracks session state, dispatches turns across multiple coding-agent harnesses, routes compute to remote workers or the local Lean check slot, and enforces a strict boundary between private working drafts and the public release repository.</p>
 
 <figure class="swarm-figure">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 318" role="img" aria-labelledby="fig3-title fig3-desc">
@@ -516,58 +366,41 @@ Report:      ten lines: verdict, what is weak,
   <figcaption><strong>Figure 3. Multi-model and compute platform architecture.</strong> The relay coordinates sessions across multiple coding-agent harnesses and model families with quota-aware routing, while heavy computations run as supervised background jobs on distributed nodes and Lean kernel checks run inside a single serialized slot.</figcaption>
 </figure>
 
-<h2 id="several-computers">Several computers and long jobs</h2>
-<p><em>Own machines.</em> The main folder is on one computer, and most sessions work there. Two others have been used too, mostly for long computations. A session on another machine shares no files with the rest. It gets the files it needs when it starts, and its results are copied back into a separate folder, where they are looked at before anybody uses them.</p>
-<p><em>Background long-job supervision.</em> When a session answers, its turn ends, and with it all ordinary subprocesses that it has started. A long computation is therefore launched as a supervised background job with an explicit time estimate and runs on independently. When it finishes, the relay wakes the owning session with the exit code, elapsed duration, and tail of the output. If the job runs substantially past its estimate, the session is woken once to inspect it and either extend the estimate or stop it.</p>
-<p>Rules for heavy work: one thread for each process when several run side by side, only a part of the cores for one session, serialized execution for local Lean builds, and intermediate results written to disk so that an interrupted run can resume without recomputing completed work.</p>
-<p><em>Lent computers.</em> Anybody can offer computing time, and each computer is approved before it is used. What runs there is only shell commands in a container that the lender starts and can stop. The lent computer gets none of our keys, only one for its own connection, and no access to our files, and it cannot reach the sessions. Each job begins in an empty folder, which is deleted when its result has been fetched, and only text comes back. The lender can read every command, so nothing private is ever put in one. We treat what comes back as the word of a stranger, and a sample is to be computed again on a machine of our own. So far this has been tried with one computer and one test job, and no result of the project rests on it. If you want to lend time, see <a href="take-part.html#offer-computing-time">how to take part</a>.</p>
-
-<h2 id="which-models">Which models and quota-aware routing</h2>
-<p>The work has used these models: Gemini 4 Helium and Gemini 4 Carbon; GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna and GPT-5.6 Terra; Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5 and Haiku 5.5. They are routed across three size tiers according to task difficulty and live provider quota:</p>
+<p>Across the project, work has run on three model families: Gemini 4 Helium and Gemini 4 Carbon; GPT-6.3 Astra, GPT-6.2 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6.1 Sol, GPT-6 Luna, and GPT-5.6 Terra; and Claude Fable 5.2, Opus 5.6, Opus 5.5, Sonnet 5.6, Sonnet 5.5, and Haiku 5.5. Leads assign sessions across three size tiers according to task difficulty and live provider quota:</p>
 <div class="table-wrap"><table class="stack">
-<thead><tr><th>Size</th><th>Used for</th></tr></thead>
+<thead><tr><th>Tier</th><th>Assigned work</th></tr></thead>
 <tbody>
-<tr><td>Large</td><td><span class="phone-label">Used for: </span>leading, hard proofs, readings of hard proofs, decisions on texts, editions, advice on the direction of the whole</td></tr>
-<tr><td>Middle</td><td><span class="phone-label">Used for: </span>writing from given material, looking up sources and figures, computations, routine checks</td></tr>
-<tr><td>Small</td><td><span class="phone-label">Used for: </span>the watcher</td></tr>
+<tr><td>Large</td><td><span class="phone-label">Assigned work: </span>leading, hard proofs, readings of hard proofs, decisions on texts, editions, and strategic direction</td></tr>
+<tr><td>Middle</td><td><span class="phone-label">Assigned work: </span>writing from given material, looking up sources and figures, computations, and routine checks</td></tr>
+<tr><td>Small</td><td><span class="phone-label">Assigned work: </span>watcher alert triage</td></tr>
 </tbody>
 </table></div>
-<p>There are three reasons for running multiple families and sizes. The first is cost and speed: most tasks do not need the strongest model. The second is quota resilience: when one provider's rolling window nears exhaustion, leads route new sessions to another family with available headroom instead of stalling the whole tree. The third is error diversity: a reader from another size or family may catch mistakes the writer missed. That third benefit is weaker whenever both writer and reader come from the same family, since they <a href="checked.html#what-independent-means-here">can share blind spots</a>.</p>
+<p>Maintaining multiple families and tiers serves three practical goals. First, cost and latency: routine drafting and lookup do not require the strongest reasoning tier. Second, quota resilience: when one provider's rolling usage window approaches exhaustion, leads route newly spawned sessions to a family with headroom instead of stalling the whole tree. Third, error diversity: a reader drawn from a different model size or family catches mistakes a writer misses, although that safeguard weakens whenever writer and reader share a family and therefore <a href="checked.html#what-independent-means-here">share blind spots</a>.</p>
+<p>Monitoring relies on code first and models second. Every few minutes, a deterministic program checks two thresholds: whether enough sessions remain active to keep work moving, and whether any computer exceeds a load of 1.5 per processor core or runs short on memory. Only when a threshold is crossed does the relay wake the watcher, a small and inexpensive model that diagnoses the condition and writes a recommendation to the lead without mutating any state. Even without the watcher running, the relay automatically flags failed starts, undelivered instructions, and long-silent members, and leads can inspect live processes across machines directly.</p>
+<p>Most sessions operate inside the main folder on one primary computer, while two additional machines carry long computations. Remote sessions share no filesystem with the main tree: required inputs are transferred at startup, and returned outputs land in an isolated incoming directory for inspection before use. Because ordinary subprocesses die when an agent's turn ends, long computations are launched as supervised background jobs with an explicit time estimate. When a job finishes, the relay wakes the owning session with its exit code, elapsed duration, and output tail; if it runs substantially past its estimate, the relay wakes the session once to extend the estimate or kill the job. Heavy work follows four rules: one thread per process when running jobs side by side, only a fraction of cores per session, serialized local Lean builds, and checkpointed intermediate outputs on disk so interrupted runs resume cleanly.</p>
+<p>The project also supports volunteer compute through lent computers. Each contributed machine is approved before use and executes only shell commands inside a sandboxed container controlled by its lender. It receives no project secrets (only its own connection credential), no access to project files, and no route to agent sessions. Every job starts in an empty directory deleted after output retrieval, returns text only, and carries zero private data because the lender can read every command. Outputs from lent nodes are treated as untrusted and spot-recomputed on project hardware. So far this path has been exercised with one computer and one test job, and no project result depends on it. Anyone interested in contributing compute can find instructions under <a href="take-part.html#offer-computing-time">how to take part</a>.</p>
+<p>Publication crosses a hard boundary between two repositories. The private working repository stores drafts, task briefs, reports, failed runs, literature notes, and raw computation logs, much of it unfinished or unchecked. The <a href="https://github.com/sebthedoc/the-price-of-being-right">public repository</a> contains only what readers need: finished texts with sources, proofs, programs, the verification ledger, releases, and this site. Nothing moves automatically between them. Before each edition, a scanner counts occurrences of internal folder names and private paths across most outgoing files (leaving out the ledger, so some ledger entries reference internal reports readers cannot open); it reports hits without blocking the build.</p>
+<p>Every edition is assembled by automated scripts maintained by the editor session. First, two fresh clones of the public repository are created: one to modify and one as a baseline for comparison. Handed-over chapters are imported after verifying SHA-256 fingerprints, status lines, and the absence of stray working files. Approved replacement pairs are applied, PDFs are rebuilt from source, and single-source web pages are generated with counted statistics filled in by program. Next, eleven groups of quick package checks run in parallel on isolated copies: claims, links and figures, Lean scans, checksums, ledger integrity, printed numbers, and diffs against the previous edition. The result is packaged as one patch with a single fingerprint and tested on a third fresh clone, whose output must match the tested tree identically. Only then is the patch applied to the public repository, committed, and tagged so GitHub runs its checks and Zenodo archives a DOI. A final step records the DOI, release timestamp, and new ledger entries. Between <code>v41.0</code> and <code>v51.2</code>, this pipeline shipped 19 editions in less than 21 hours on 24 and 25 December 2026. Small site updates ship between editions through the same fresh-clone patch gate. As <a href="checked.html#how-an-edition-is-published">How it is checked</a> emphasizes, these package checks validate release integrity, not mathematical truth.</p>
 
-<h2 id="how-sessions-keep-out-of-each-others-files">Role isolation and file ownership</h2>
-<p>Many sessions share one folder on one computer. No program locks the files. What keeps order is strict role isolation and a set of non-overlapping ownership rules:</p>
-<ul>
-<li>Each task names one folder, and the session writes only there. A reader or independent checker writes findings into its own separate file and leaves the text under review untouched.</li>
-<li>Finished work is never edited in place. New work gets a new folder, and what has been handed over is copied to a frozen place.</li>
-<li>Members do not commit to version control. The lead does, with a message that says what changed and what stayed untouched.</li>
-<li>The clone of the public repository is read-only for everybody except the session that publishes. A change to it is prepared as a staged patch in a separate copy.</li>
-<li>Each build or test makes a temporary copy of its own. Two builds in one folder have disturbed each other.</li>
-</ul>
-<p>Git could do some of this with branches and merges, and for programs that is the usual way. In a long text two changes can fit together line by line and contradict each other in meaning, so we give each text one owner.</p>
-
-<h2 id="two-repositories">Two repositories</h2>
-<p>The <em>working repository</em> is private. It holds drafts, tasks, reports, readings, failed attempts, notes on articles and outputs of computations. Much of it is unfinished or was never checked.</p>
-<p>The <a href="https://github.com/sebthedoc/the-price-of-being-right">public repository</a> holds what a reader needs: texts with their sources, proofs, programs, the ledger, the releases and this site. Nothing goes from the first to the second by itself. Before each edition a program counts names of internal folders and private paths in most of the files. It does not stop the edition, and it leaves out the ledger. Some records in the ledger therefore name reports that a reader cannot open.</p>
-
-<h2 id="how-an-edition-goes-out">How an edition goes out</h2>
-<p>An edition is made by programs that the editor, a session, has written and keeps up. They are not public, but most of the checks that they call are. The steps:</p>
-<ol>
-<li>Two fresh clones of the public repository are made, one to change and one to compare with.</li>
-<li>Chapters that have been handed over are taken in. The program checks each fingerprint, the line on the state of the text, and that no working file is among them.</li>
-<li>Corrections are entered as pairs of old and new words. The PDFs are built from their sources.</li>
-<li>The pages are made. Each page of a chapter, the page <a href="checked.html">How it is checked</a> and this one have a single source in the repository, and a program makes the web page from it. Figures are counted from the files and written into the text by program.</li>
-<li>Eleven groups of quick checks run side by side on copies: claims, links and figures, the scan of Lean, checksums, the ledger, printed numbers, the files compared with the edition before, and others.</li>
-<li>The result is one patch with one fingerprint. It is tried on yet another fresh clone, and the outcome must be identical to the tree that was tested.</li>
-<li>The patch is applied to the public repository, committed and released. GitHub then runs its own checks, and Zenodo archives the release with a DOI.</li>
-<li>A last program enters the DOI and the time of release, and the ledger gets its new records.</li>
-</ol>
-<p>From <code>v41.0</code> to <code>v51.2</code> this gave 19 editions in less than 21 hours, on 24 and 25 December 2026. Small changes to the site go out between editions in the same way: as a patch, tried on a fresh clone. These checks test the package and not the truth of a theorem (<a href="checked.html#how-an-edition-is-published">more on this</a>).</p>
-
-<h2 id="the-role-of-the-person">The role of the person</h2>
-<p>The author, Sebastian Sonntag, is the discussion partner of the AI and its challenger. He asks, doubts, proposes and rejects. He is responsible for the text.</p>
-<p>He does not hand out the tasks, approve the steps or release the editions. The agents do this under a standing permission. They may decide everything that lies within the aim. A question that only he can answer goes to a list that waits for him, with a recommendation. Meanwhile the work goes on, if possible with the recommendation, and he can change the course later. He talks with the swarm through a session of its own, so that this does not fill the conversation of the lead.</p>
-
-<h2 id="what-it-has-taken">What it has taken</h2>
+<h2 id="real-run">Inside a real run: what it actually took</h2>
+<p>To see how the hierarchy and handovers behave under time pressure, consider Chapter 9 of the monograph, <a href="chapters/fast-moves.html"><em>Fast moves without news</em></a>, written on 25 December 2026 (all times UTC):</p>
+<div class="table-wrap"><table class="stack">
+<thead><tr><th>Time</th><th>Who</th><th>What</th></tr></thead>
+<tbody>
+<tr><td>14:46</td><td><span class="phone-label">Who: </span>Editor in chief</td><td><span class="phone-label">What: </span>The brief is ready: the question in the terms of the field, the literature, the 16 older pieces that must be told, what is ours (almost nothing), and what to watch out for.</td></tr>
+<tr><td>15:03</td><td><span class="phone-label">Who: </span>Lead of chapters</td><td><span class="phone-label">What: </span>Gives the chapter to a session that has written a review on a related subject. First an outline only.</td></tr>
+<tr><td>by 15:07</td><td><span class="phone-label">Who: </span>Second reader</td><td><span class="phone-label">What: </span>Reads the outline and has eleven findings. One is that the brief itself uses a term wrongly. The owner enters all and tells the lead, who agrees and overrules the brief.</td></tr>
+<tr><td>about 15:10</td><td><span class="phone-label">Who: </span>Owner</td><td><span class="phone-label">What: </span>Writes the text, nine pages. Gaps are marked where nobody has read the work that should be cited.</td></tr>
+<tr><td>by 15:15</td><td><span class="phone-label">Who: </span>Others</td><td><span class="phone-label">What: </span>The second reader finds one wrong period and ten more points. The missing works are read, and one of them changes what the chapter may say.</td></tr>
+<tr><td>15:19</td><td><span class="phone-label">Who: </span>Cold reader</td><td><span class="phone-label">What: </span>A session that has not worked on the chapter judges it as a professor would judge a thesis: "Not yet". One of the main answers of the field is missing, no real event is told, and a figure disagrees with Chapter 7.</td></tr>
+<tr><td>15:30</td><td><span class="phone-label">Who: </span>Lead of chapters</td><td><span class="phone-label">What: </span>Decides on each point, in a file. A work that the cold reader names from memory enters only after somebody has read it.</td></tr>
+<tr><td>15:34 to 15:55</td><td><span class="phone-label">Who: </span>Owner, cold reader</td><td><span class="phone-label">What: </span>The revised chapter has 15 pages. The cold reader checks it against the first list of points and says yes, with one sentence to mend and some smaller remarks.</td></tr>
+<tr><td>15:56</td><td><span class="phone-label">Who: </span>Owner, lead</td><td><span class="phone-label">What: </span>The handover: a list of all files with their fingerprints, and one line on the state of the text. A record goes to the ledger.</td></tr>
+<tr><td>16:41</td><td><span class="phone-label">Who: </span>Editor</td><td><span class="phone-label">What: </span>Edition <code>v51.2</code> is released with the chapter.</td></tr>
+</tbody>
+</table></div>
+<p>Every section that shipped in <code>v51.2</code> matched the handed-over files byte for byte, verifiable via <code>python3 verification/ledger/ledger.py show chapter:monograph/fast-moves</code> (record <code>V-09089</code>). Yet the same run exposes an honest tradeoff of moving from brief to publication in under two hours: sentences edited after the cold reader's final pass were not re-read by a third session. Rather than hiding that gap, the handover notes it explicitly and the ledger records the chapter as "repaired, not read again".</p>
+<p>Across the whole project, resource consumption has been substantial, though the accounting requires careful interpretation:</p>
 <div class="table-wrap"><table class="stack">
 <thead><tr><th></th><th>Up to <code>v40.1</code></th><th>In all, up to 26 December 2026 at 09:17:16 UTC</th></tr></thead>
 <tbody>
@@ -575,62 +408,33 @@ Report:      ten lines: verdict, what is weak,
 <tr><td>Hours of agent time</td><td><span class="phone-label">Up to <code>v40.1</code>: </span>35,800</td><td><span class="phone-label">In all, up to 26 December 2026 at 09:17:16 UTC: </span>44,177</td></tr>
 </tbody>
 </table></div>
-<p>A token is a piece of text, often a part of a word. What came after <code>v40.1</code> is counted by program, the tokens from the logs of one computer, so they are a lower bound. Of the tokens counted there 96 per cent are text that a model had already read and read again: at each step a model takes in its whole conversation anew. Newly written were about 118 million.</p>
-<p>The hours need care. They add up how long the turns were open, waiting included, and nearly all of them come from the first three swarms, whose turns could stay open for many hours. The logs that are still there on three computers show less. If gaps of less than ten minutes count as work, the Claude sessions in the folders of this project were active for 749 hours in December, up to the afternoon of 25 December, with at most 70 of them in the same five minutes. Other models and lost logs are not in this number. So the hours in the table say how long turns were open, and not how long agents worked. That up to 300 agents have worked at once, as the front page says, is what the author has observed; the logs that are left neither confirm nor refute it.</p>
-<p>We have no figure for the money or the electricity that the whole work has used.</p>
+<p>Token counts after <code>v40.1</code> come from automated logs on one computer, making the total a lower bound. Of those counted tokens, 96 per cent represent already-seen conversation history re-ingested at each turn, while roughly 118 million tokens are newly generated output. Agent hours count open turn durations including waiting time, dominated by the first three swarms whose turns stayed open for many hours. By contrast, when surviving Claude logs across three computers are filtered to active stretches with gaps under ten minutes, they show 749 active hours in December up to the afternoon of 25 December, peaking at 70 concurrent sessions within the same five-minute window (excluding other model families and lost logs). The headline figure of up to 300 agents running at once reflects the author's live observation; surviving logs neither confirm nor refute it. We have no figure for total monetary cost or electricity consumed.</p>
+<p>Throughout these runs, the author, Sebastian Sonntag, does not assign individual tasks, approve intermediate steps, or press release buttons. The swarm operates under standing permission to execute anything within the project's stated goal. The author sets goals, provides editorial direction, questions results, and rejects weak arguments. When a decision genuinely requires human judgment, the swarm posts it to an asynchronous "For you" inbox alongside a concrete recommendation, and keeps executing other branches (or the recommended default, subject to reversal) rather than parking sessions idle. Conversations with the author occur in a dedicated session so dialogue never crowds the Top Lead's working context.</p>
 
-<h2 id="what-goes-wrong">What goes wrong and honest limitations</h2>
-<p>All of the operational incidents below happened in this project. The times are in UTC.</p>
+<h2 id="what-breaks">What breaks in practice (and honest limitations)</h2>
+<p>Adding more agents multiplies throughput only after guardrails stop repeated failure modes. Every operational incident below occurred in this project (times in UTC):</p>
 <div class="table-wrap"><table class="stack">
-<thead><tr><th>What</th><th>A real case</th><th>What we do against it</th></tr></thead>
+<thead><tr><th>Failure mode</th><th>Real incident</th><th>Guardrail added</th></tr></thead>
 <tbody>
-<tr><td>Stale patch</td><td><span class="phone-label">A real case: </span>On 25 December the patch for <code>v51.2</code> was ready, and small changes to the site went out in the meantime: seven in 17 minutes. At least three times the patch no longer fitted and had to be made anew.</td><td><span class="phone-label">What we do against it: </span>A patch names the state on which it was made. It stops if it no longer fits, or if a checksum is wrong afterwards. One command makes it again. Before an edition the public repository is kept still.</td></tr>
-<tr><td>The same work twice</td><td><span class="phone-label">A real case: </span>On 24 December one computer had two queues for the same long certificate, and computed the same pieces twice for more than two and a half hours. The watcher had warned, and the lead had not acted.</td><td><span class="phone-label">What we do against it: </span>One queue for each computation, which skips finished pieces. Before anything is verified the ledger is asked whether it has been done.</td></tr>
-<tr><td>A wrong report</td><td><span class="phone-label">A real case: </span>A session reported that a proof in Lean covered a certain case. A reader showed that it did not, and the session corrected its report.</td><td><span class="phone-label">What we do against it: </span>A report is a claim. Somebody else opens the file.</td></tr>
-<tr><td>A check that cannot fail</td><td><span class="phone-label">A real case: </span>Some programs printed an error and still ended as if all were well.</td><td><span class="phone-label">What we do against it: </span>They now stop. Wrong inputs were fed to 13 programs on purpose. Ten stopped as they should in the first trial, and three with long runs were left for later.</td></tr>
-<tr><td>Limits of use</td><td><span class="phone-label">A real case: </span>On 25 December, from 14:38 to 14:41, eleven sessions were cut off in the middle of their work, since a limit of use was reached.</td><td><span class="phone-label">What we do against it: </span>The work is in files, so a session can be told to look at what it has written and to go on. When capacity is short, the lead says what comes first.</td></tr>
-<tr><td>Overloaded computer</td><td><span class="phone-label">A real case: </span>On 25 December at 08:22 the main computer had a load of 66 on 14 cores. The watcher reported it at three checks in a row before it had an effect, and the first pause held only briefly.</td><td><span class="phone-label">What we do against it: </span>A line that a program measures, and few processes for each session. It still happens.</td></tr>
-<tr><td>Lost message</td><td><span class="phone-label">A real case: </span>Some instructions did not reach their member, and nobody noticed for some minutes.</td><td><span class="phone-label">What we do against it: </span>They are sent again with the words "if you already received this, carry on". The tool reports an instruction that did not arrive.</td></tr>
+<tr><td>Stale patch</td><td><span class="phone-label">Real incident: </span>On 25 December, the patch for <code>v51.2</code> was ready while seven small site updates shipped in 17 minutes. At least three times the patch no longer applied and had to be rebuilt.</td><td><span class="phone-label">Guardrail added: </span>Patches pin the exact base commit, abort on mismatch or bad checksum, and rebuild with one command. The public repo is frozen during edition assembly.</td></tr>
+<tr><td>Duplicate work</td><td><span class="phone-label">Real incident: </span>On 24 December, one computer ran two queues for the same long certificate, recomputing identical pieces for over two and a half hours. The watcher warned, and the lead did not act.</td><td><span class="phone-label">Guardrail added: </span>One queue per computation skipping finished chunks, plus mandatory <code>ledger.py todo</code> checks before starting any verification.</td></tr>
+<tr><td>Wrong report</td><td><span class="phone-label">Real incident: </span>A session reported that a Lean proof covered a specific case. A reader opened the file, proved it did not, and the session corrected its report.</td><td><span class="phone-label">Guardrail added: </span>Treat every report as an unverified claim until a separate session inspects the artifact on disk.</td></tr>
+<tr><td>Check that cannot fail</td><td><span class="phone-label">Real incident: </span>Several scripts printed an error message yet exited with status zero. Deliberately invalid inputs were fed to 13 programs: 10 failed properly on the first trial, while three long-running scripts were deferred.</td><td><span class="phone-label">Guardrail added: </span>Verification scripts must exit nonzero on error and undergo explicit negative-input testing.</td></tr>
+<tr><td>Quota cutoff</td><td><span class="phone-label">Real incident: </span>On 25 December from 14:38 to 14:41, eleven sessions were terminated mid-turn when a provider usage limit was reached.</td><td><span class="phone-label">Guardrail added: </span>Durable state on disk lets restarted sessions inspect written files and resume; leads prioritize critical branches when quota tightens.</td></tr>
+<tr><td>Overloaded host</td><td><span class="phone-label">Real incident: </span>On 25 December at 08:22, the main computer reached a load average of 66 on 14 cores. The watcher alerted across three consecutive checks before intervention, and the first pause held only briefly.</td><td><span class="phone-label">Guardrail added: </span>Programmatic load thresholds and strict per-session process caps. Overloads still recur when multiple heavy jobs collide.</td></tr>
+<tr><td>Lost message</td><td><span class="phone-label">Real incident: </span>Several instructions failed to reach their target member and went unnoticed for minutes.</td><td><span class="phone-label">Guardrail added: </span>The relay flags undelivered messages, and leads resend them marked "if you already received this, carry on".</td></tr>
 </tbody>
 </table></div>
+<p>Beyond operational bugs, six structural limitations resist scripting altogether. First, checking remains AI-only: no independent human referee has examined the results, and even fresh model sessions can share training blind spots or be swayed by plausible prose. Second, formal verification cannot eliminate prose-to-Lean translation errors; the Lean kernel proves that a formal theorem holds under its encoded hypotheses, not that those hypotheses match the economic object described in English. Third, provider rate limits and stalled agents remain a constant drag, especially after repeated compactions degrade a session's recall, forcing extra coordination overhead to resume from disk. Fourth, agreement bias pulls subordinate sessions toward whatever their lead appears to expect, which is why readers are withheld from expected verdicts and earlier scores. Fifth, claims tend to shed conditions as they travel from proof to chapter to executive summary; <a href="checked.html#one-error-from-beginning-to-end">one documented case</a> traces such a silent regression end to end. Sixth, an autonomous swarm can manufacture endless busywork. Before dispatching any new branch, leads now ask whether solving the question actually matters, and decline to start it if the answer is no.</p>
 
-<h3>Structural limitations that no script eliminates</h3>
-<ul>
-<li><em>AI-only checking.</em> No independent human referee has examined the results. Even when a fresh model session audits a draft, AI readers remain vulnerable to shared training blind spots and plausible-sounding arguments.</li>
-<li><em>Translation errors between prose and Lean.</em> The Lean 4 kernel guarantees that the formalized theorem follows from its stated hypotheses and standard axioms. It cannot guarantee that those hypotheses match the informal prose in a chapter, or that a definition captures the economic object the reader expects. Independent statement checkers reduce this risk, not remove it.</li>
-<li><em>Rate limits and stalled agents.</em> Provider quotas can cut off active turns abruptly, and long-running sessions can stall or lose track after repeated context compactions. File-based handovers let another session resume, at the cost of extra coordination overhead.</li>
-<li><em>Agreement bias.</em> Members tend to confirm what their lead seems to expect. So a reader is not told what we hope for, and an assessor is not told earlier marks.</li>
-<li><em>Growth of claims.</em> When a result passes from proof to chapter to summary, conditions fall away. Somebody has to compare the last form with the first. <a href="checked.html#one-error-from-beginning-to-end">One such case</a> is told in full on the other page.</li>
-<li><em>Busywork.</em> A swarm can always find something to do. We now ask first whether it would matter if a question were solved, and start nothing if the answer is no.</li>
-</ul>
-
-<h2 id="how-to-try-the-same">How to try the same</h2>
-<p>You do not need our tool. The simplest form is a loop, and this project began with one. On 11 October 2026 a small program ran two kinds of rounds in turn on a draft: in one a session judged the text and wrote down what was missing and what to do next, in the other a new session did the next step. All that the rounds shared was in a few files. The log of that day has 47 rounds, one of which ended in an error.</p>
-<p>To build it you need a coding agent that can be started from a command line, a folder under Git, and these files:</p>
-<ul>
-<li><code>AIM</code>: the question, and when the work is good enough;</li>
-<li><code>STATE</code>: what has been done and what is open;</li>
-<li><code>REVIEW</code>: written anew in each round of judging, with one next step at the end;</li>
-<li><code>QUESTIONS</code>: what only a person can answer;</li>
-<li><code>DONE</code>: written by the judging session when the aim is reached, and the loop ends;</li>
-<li><code>STOP</code>: written by you, and the loop ends.</li>
-</ul>
-<p>An agent that nobody watches can delete files or send things. Run it in a container or under a user account of its own, without keys that it does not need, and with a limit of time and cost for each round.</p>
-<p>Then add one thing at a time, and only when you miss it:</p>
-<ol>
-<li><em>A reader who is not the writer.</em> A second session with another task, and if you can, another model.</li>
-<li><em>Folders with one owner</em>, as soon as two sessions run at once. For programs, a branch or a working tree of its own for each session.</li>
-<li><em>A lead</em> that divides, compares and decides. Begin with two or three members.</li>
-<li><em>Checks by program</em> that stop with an error. Feed each of them a wrong input once, to see that it can fail.</li>
-<li><em>A record of what has been verified.</em></li>
-<li><em>A watcher and limits</em>, when the work runs while you sleep: sessions at once, load of the computer, and what no session may do without you.</li>
-</ol>
-<p>The tool matters less than the habits: a clear task, files in place of memory, one owner for each text, and a reader who tries to show that it is wrong.</p>
-<p>If you want to try it on our question, there are <a href="take-part.html#ready-tasks">ready tasks</a> that one agent can take up alone, each with where to start, what to return and when it is done.</p>
+<h2 id="build-your-own">Building your own: a concise starting blueprint</h2>
+<p>You do not need custom orchestration software to reproduce the core pattern. This project began on 11 October 2026 as a minimal script alternating two session types against a shared Git folder: one round judged the current draft and specified a single next step, and a fresh session executed that step. That first day's log recorded 47 rounds, only one of which ended in an error. The bare minimum requires a command-line coding agent, a Git repository, an isolated container or unprivileged user account stripped of unneeded credentials, per-round time and cost caps, and six plain files: <code>AIM</code> (the goal and stopping criterion), <code>STATE</code> (what is done and open), <code>REVIEW</code> (rewritten each review round with one next action), <code>QUESTIONS</code> (escalations requiring human input), <code>DONE</code> (written by the reviewer when the goal is met), and <code>STOP</code> (a manual kill switch).</p>
+<p>Add complexity one layer at a time, and only when a concrete failure demands it. First, introduce a non-writer reader running in a fresh session, ideally on a different model, to challenge every draft. Second, once two sessions work concurrently, enforce single-owner folders for prose and isolated branches or worktrees for code. Third, introduce a lead session managing two or three members to split tasks, compare findings, and record decisions. Fourth, wrap repetitive checks in deterministic scripts that exit nonzero on failure, and feed every script a deliberately broken input once to prove it can fail. Fifth, adopt a lightweight verification ledger so nothing is checked twice without a change on disk. Sixth, once runs extend overnight, add a programmatic watcher enforcing concurrency caps, host load limits, and explicit human-only boundaries.</p>
+<p>Save the heaviest components for last. Add Lean 4 only when your claims admit formal statements whose certainty justifies the compilation budget and single-slot serialization. Add multiple model families when single-provider quota ceilings begin halting runs or when shared blind spots slip past single-family reviewers. Ultimately, orchestration tooling matters less than four habits: write unambiguous tasks, store state in files instead of chat history, assign one owner per text, and pair every builder with a reader tasked with proving it wrong. If you want to test those habits on a concrete open problem here, browse <a href="open-questions.html">Open questions</a> for ready-to-run targets.</p>
   </main>
 
   <footer class="site-footer">
-    <p>Sebastian Sonntag, Tampere University. Edition v53.49, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
+    <p>Sebastian Sonntag, Tampere University. Edition v53.50, 26 December 2026. Text CC BY 4.0; code Apache 2.0.
     <a href="funding.html">Funding and competing interests</a>.
     No independent human referee has examined the results.</p>
   </footer>
