@@ -2,7 +2,7 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
-## v53.29, 26 December 2026
+## v53.29, 26 December 2026, 05:23:06 UTC
 
 Edition v53.29 settles eight more questions that other researchers left open in print, and a part of two others: on trading costs that keep a market calm, on the price before the opening, on screening by refusals at random, on how trades move a price, on a reserve behind bets on rare events, on an adviser who limits how often to say yes, on the order in which experts vote, on the talk that serves a listener best, on the cost of information, and on market makers who quote at random. Lean has checked the statement of each answer.
 
