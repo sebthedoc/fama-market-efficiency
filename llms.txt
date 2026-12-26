@@ -1,6 +1,26 @@
 # The Price of Being Right: A Quantitative Theory of the Limits of Market Efficiency
 
-> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.24`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+> Open working monograph by Sebastian Sonntag (Tampere University) on quantitative lower bounds for equilibrium price error: costly information (Law I), finite-capacity filtering (Law II), strategic entry and timing (Law III), rented execution capacity (Law IV). Edition `v53.25`, 26 December 2026; start with `monograph/README.md`, the contents of the monograph by chapters; each is now written as one text, and the work on them goes on. If you read one text, read `monograph/introduction/introduction.pdf`; `monograph/introduction/background/how-wrong-can-a-price-be.pdf` is longer. In `proofs/` stand 1318 + 91 + 222 pages: the complete book of 1318 pages (with corrections since v41.0, also in nine parts), a core text of 91 pages with its proof files, and 222 pages of new results. The concept DOI `10.5281/zenodo.25565264` resolves to the latest archived edition; the DOI of each edition is in `releases/README.md`. arXiv: `2612.40434` (https://arxiv.org/abs/2612.40434) holds the earlier edition `v40.1`, 769 pages; later editions are on GitHub and Zenodo. No external human referee report exists (`[human-ref] = 0`).
+
+## Corrected and new in v53.25
+
+Edition v53.25 settles four more questions that other researchers left open in print, and a part of two others: on when large traders keep trading, on fat tails, on the loss from coarse prices, on the choice between experts, and on payment for honest answers. What Lean checks is said for each.
+
+- *When large traders keep trading* (Kyle, Obizhaeva and Wang, 2018, Conjecture 1, page 625). Traders who differ only in how far they trust their own news keep trading exactly when each trusts it enough, by the condition of the paper.
+- *The same with private reasons to hold* (Conjecture 2, page C-14 of their appendix). Trade lasts exactly when the private reasons are strong enough. This is for value functions of the form that the authors assume and with the budget rule of their main model.
+- For both conjectures: Lean checks that the paper's equations have a solution of the needed kind exactly under the stated condition, and that at such a solution no other plan does better. For the second step it takes as given the paper's filtering and Bellman equation and standard facts of stochastic calculus about the model's own processes (Girsanov's theorem and linear stochastic equations); these, and that the paper's plan keeps the budget rule, are proved or cited on paper.
+- *Fat tails* (Çetin and Waelbroeck, 2023, condition (7.33)). As a general condition for an equilibrium it is false: for every tail index above one there is a fat-tailed value for which a market with a single informed trader has an equilibrium. For the Student and Pareto laws, and for more than one insider, the question stays open.
+- *The loss from coarse prices* (Jin and Li, 2026, page 23 of arXiv 2611.29933v1). The exact constant follows from a short recursion for every number of prices. With three prices it is 1 + 1/(e(e - 1)), about 1.2141. The authors' reduction to a problem about curves is not in Lean.
+- *A choice between experts, a part* (Komiyama, Mehta and Mortazavi, 2025, pages 2 and 3 of arXiv 2502.11483v1). For two experts a truthful rule has a regret of order sqrt(T) log T, less than the authors believed possible. Three or more experts stay open.
+- *Payment for honest answers, a part* (Cvitanić, Prelec, Radas and Šikić, 2026, page 19 of arXiv 2611.38434v1). Payments by information gain cannot be implemented for all beliefs. This answers the second of two questions. The first stays open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
 
 ## Corrected and new in v53.24
 

@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 57 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 63 problems were open. We have solved them, six of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -58,11 +58,17 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [55. Do two ordered equilibria always have a common starting point?](#problem-55-low-and-high-equilibrium-without-a-common-starting-point) | Neary, 2026 | No: with three actions per player there need not be a common starting point for two ordered equilibria. | whole | [Main.lean](proofs/open-problems-solved/neary-equilibrium-intervals/Main.lean) |
 | [56. How bad is it when option quotes fail only the last condition?](#problem-56-when-option-quotes-fail-only-the-last-condition) | Gerhold and Gülüm, 2020 | No: option prices that fail only the last condition can allow an arbitrage that works in every model at once, which is more than weak arbitrage. | whole | [Main.lean](proofs/open-problems-solved/gerhold-guluem-weak-arbitrage/Main.lean) |
 | [57. Which questions need the most noisy tests if one has to answer?](#problem-57-which-questions-need-the-most-tests-when-one-has-to-answer) | Soloviev and Halpern, 2022 | Yes: with their definition of test complexity unchanged, no question needs more tests than whether an odd number of facts hold. Others can need as many. | whole | [Main.lean](proofs/open-problems-solved/xor-hardest-forced-guess/Main.lean) |
+| [58. Does a market with fat tails need several competing insiders?](#problem-58-fat-tails-with-a-single-informed-trader) | Çetin and Waelbroeck, 2023 | Not in general: for every tail index above one there is a fat-tailed value for which a market with a single informed trader has an equilibrium. For which fat-tailed values it exists is still open. | whole | [Main.lean](proofs/open-problems-solved/cetin-waelbroeck/Main.lean) |
+| [59. How much revenue does a short price list cost, exactly?](#problem-59-what-a-short-price-list-costs-exactly) | Jin and Li, 2026 | The exact constant follows from a short recursion for every number of prices. With three prices it is 1 + 1/(e(e - 1)), about 1.2141. | whole | [General.lean](proofs/open-problems-solved/jin-li-coarse-price-exact-constant/General.lean) |
+| [65. When do traders who trust their own information more than that of others keep trading?](#problem-65-when-traders-who-trust-their-own-information-keep-trading) | Kyle, Obizhaeva and Wang, 2018 | Yes: large traders who differ only in how far they trust their own news keep trading exactly when each trusts it enough, by the condition of the paper. | whole | [Main.lean](proofs/open-problems-solved/kow-existence/Main.lean) |
+| [66. When do large traders with private reasons to hold an asset trade?](#problem-66-when-private-reasons-to-hold-an-asset-are-strong-enough-for-trade) | Kyle, Obizhaeva and Wang, 2018 | Yes, for value functions of the form that the paper assumes: trade lasts exactly when the private reasons to hold the asset are strong enough. | whole | [Main.lean](proofs/open-problems-solved/kow-private-values/Main.lean) |
 | [90. Can one market have both an equilibrium in which an informed investor hides orders and one without hiding?](#problem-90-hiding-orders-from-those-who-follow-them) | Yang and Zhu, 2020 | They never exist together. One inequality of the authors decides which of the two occurs, and except where it is an equality there is exactly one linear equilibrium. | whole | [Main.lean](proofs/open-problems-solved/yang-zhu-coexistence/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
 | [35. How much is lost when several advisers cannot work together?](#problem-35-advisers-who-cannot-work-together-lose-more-than-a-square) | Jia, Wang and Xu, 2026 | In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open. | part | [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean) |
 | [36. How far can what people know drive their opinions apart, if their number is odd?](#problem-36-how-far-apart-opinions-can-be-among-an-odd-number-of-people) | Arieli and Babichenko, 2022 | Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. The rest stays open. | part | [Main.lean](proofs/open-problems-solved/polarization-odd/Main.lean) |
+| [60. For two experts, what does it cost to learn whom to trust and keep both honest?](#problem-60-for-two-experts-honest-reports-cost-less-than-was-believed) | Komiyama, Mehta, and Mortazavi, 2025 | For two experts it can be improved: a truthful way to choose between them has a regret of order sqrt(T) log T. Three or more experts stay open. | part | [Main.lean](proofs/open-problems-solved/komiyama-bandit-regret-rate/Main.lean) |
+| [61. Can people be paid by the information their answers carry, whatever they believe?](#problem-61-paying-for-information-whatever-people-believe) | Cvitanić, Prelec, Radas, and Šikić, 2026 | No, for the second of two questions: payments by information gain cannot be implemented for all beliefs. The first question stays open. | part | [Main.lean](proofs/open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -1741,6 +1747,154 @@ XOR of $n$ facts is true if an odd number of them hold. In the alternative setti
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/xor-hardest-forced-guess/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 58: Fat tails with a single informed trader
+
+*Who asked.* Umut Çetin and Henri Waelbroeck, Power laws in market microstructure, *Frontiers of Mathematical Finance* 2(1), 2023, pages 56 to 98. The words are those of the accepted version, page 28, Section 7.2; the preprint is [arXiv 2003.04425](https://arxiv.org/abs/2003.04425), where the condition is (5.31):
+
+"Thus, we conjecture that (7.33) is a necessary condition for the existence of equilibrium when $M=\infty$."
+
+Condition (7.33) asks that the number of insiders be greater than the slope that the mean of the value, given that it is above $v$, has for large $v$. For a tail index $\alpha$ this slope is $\alpha/(\alpha-1)$, which is above one. $M=\infty$ means that the value has no upper bound. The authors apply the conjecture to a single insider by name: with tail index $3$ it predicts no equilibrium.
+
+*The answer.* As a general condition it is false. For every slope $c\gt 1$ there is a value with this slope for which the market has an equilibrium with one insider. For which fat-tailed values an equilibrium exists is still open.
+
+*What it means for prices and markets.* Those who post prices in an order book lose to traders who know more. If very large surprises are not rare, a big order may mean a very large surprise, and prices must rise steeply behind the best quote. The conjecture says that a lone insider would then make prices impossible, and that only competition among insiders can keep the market open. The theorem shows that fat tails alone do not close the market. The book can be so steep far out that it pays the lone insider to trade amounts that match the price.
+
+*An example with invented figures.* Let the slope be $1.5$, so the tail index is $3$, the case for which the authors predict no equilibrium. Measure orders in units of the usual order of the uninformed. In our equilibrium the insider orders more than $2$ units with chance $3.4$ percent and more than $4$ with $0.23$ percent; each further unit is $3.86$ times rarer. The cost of the last unit grows exponentially: far out, each further unit is about $57$ percent dearer than the one before. The two fit together, since $1.57$ to the third power is $3.86$, and this is the tail index $3$.
+
+*The exact theorem.* The uninformed order $Z$ is normal with mean zero and any variance $\sigma^2\gt 0$, and does not depend on the value $V$. For every $c\gt 1$ there is a value $V$ that is symmetric, has a finite mean and no upper bound, with
+
+$$
+\lim_{v\to\infty}\frac{d}{dv}E[V\mid V\gt v]=c ,
+$$
+
+for which the market with one insider has an equilibrium in the sense of the paper: a price schedule $h$ that does not fall and is not constant, with $h(y)=E[V\mid X+Z\ge y]$ for $y\gt 0$ and the same with $\le$ for $y\lt 0$, and an order $X$ that depends on $V$ and is the best among all orders.
+
+*What it does not say.* One value is built for each $c$. Nothing is proved for the Student and Pareto laws that the authors treat, or for more than one insider when there are too few of them for the condition. We do not say that the equilibrium is the only one. The formula that led the authors to the condition is derived for more than one insider and is not touched.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/cetin-waelbroeck/Main.lean), and the theorems to read are `single_insider_equilibrium` and `condition_7_33_not_necessary`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/cetin-waelbroeck/Main.lean`. No theorem of the paper is assumed. That the example meets the standing assumptions 3.1 and 5.1 of the paper is on paper only, and the figures of the example were computed apart from Lean.
+
+*Known before.* The model and the conjecture are the work of the authors, on the basis of earlier work on order books with informed traders. Their argument supposes that the cost of the last unit grows like a power of the order. In our example it grows faster.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv, at later papers of the authors, at the one work that the citation records list, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the print of the journal. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cetin-waelbroeck/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 59: What a short price list costs, exactly
+
+*Who asked.* Yaonan Jin and Yingkai Li, Coarse Price Discrimination, [arXiv 2611.29933](https://arxiv.org/abs/2611.29933), version 1 of 23 November 2026, page 23, Section 7:
+
+"The exact constant $C_L^\star$ remains unknown for $L\ge 3$; the current bounds differ by $1/[(2L-2)(2L-1)]$."
+
+$C_L^\star$ is the worst ratio between the best possible revenue and the revenue with at most $L$ posted prices, in the limit of a large market with scarce stock.
+
+*The answer.* Let $p_0(u)=1$ and
+
+$$
+p_k(u)=ep_{k-1}(1)-\int_0^u p_{k-1}(t)dt .
+$$
+
+Then $C_L^\star=1+1/(ep_{L-2}(1))$ for every $L\ge 2$. For $L=3$ this is $1+\frac{1}{e(e-1)}$. The step from the pricing problem to the problem about curves that we solve is the authors' own Proposition A.1.
+
+*What it means for prices and markets.* A shop could set a price of its own for each group of customers, but most shops use a few prices. What does this cost? If stock is scarce, a low price that wins one customer uses up goods that another would have bought. The authors showed that a few prices go a long way in a large market, whatever the differences between customers. The theorem gives the exact worst case for every length of the price list.
+
+*An example with invented figures.* The best possible revenue of a seller is 1,000,000 euros. In the limit of a large market the best list with so many prices secures at least:
+
+- two prices: 731,000 euros (known from the paper);
+- three prices: 823,700 euros;
+- four prices: 869,600 euros;
+- five prices: 896,600 euros;
+- ten prices: 949,200 euros.
+
+For each length there are markets in which no more can be had.
+
+*The exact theorem.* Let $\theta$ be a function on $(0,1]$ that does not increase and has values in $[0,1]$. Let $A(\theta)$ be its integral, and $S_j(\theta)$ the largest sum
+
+$$
+\sum_{l=1}^{j}\theta(y_l)(y_l-y_{l-1}),\qquad 0=y_0\le y_1\le\ldots\le y_j\le 1 .
+$$
+
+For every $j\ge 1$ the largest value of $A(\theta)-S_j(\theta)$ is $1/(ep_{j-1}(1))$, and it is attained. By Proposition A.1 of the paper $C_L^\star$ is one plus this value for $j=L-1$.
+
+*What it does not say.* It is about the worst case in the limit that the paper defines, with many buyers who can each be replaced and then a growing stock. It says nothing about the loss in a given market of a given size.
+
+*Lean.* The file is [General.lean](proofs/open-problems-solved/jin-li-coarse-price-exact-constant/General.lean), and the theorem to read is `JinLiGeneral.ej_is_greatest`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/jin-li-coarse-price-exact-constant/General.lean`. Lean covers the problem about curves for every $j$. Proposition A.1 is not in Lean, and the Lean theorem does not assume it. The paper also asks that $\theta$ be continuous from the left. Lean leaves this out, which only makes the class larger, and the best curve is continuous, as the proof on paper shows.
+
+*Known before.* The model, the reduction, the values for one and two prices and the bounds $1+1/(2L-1)$ and $1+1/(2L-2)$ are the work of the authors.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (there is one version), at Zenodo, at work on pricing with few prices and on sums of rectangles under a curve, and at the web by title, authors and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/jin-li-coarse-price-exact-constant/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 65: When traders who trust their own information keep trading
+
+*Who asked.* Albert S. Kyle, Anna A. Obizhaeva and Yajun Wang, Smooth Trading with Overconfidence and Market Power, *Review of Economic Studies* 85(1), 2018, pages 611 to 662. The problem is Conjecture 1 on page 625:
+
+"Extensive numerical calculations lead us to conjecture that the existence condition for the continuous-time model is exactly the same as the existence condition for the one-period model: Conjecture 1. (Existence Condition). A steady-state, Bayesian-perfect equilibrium with symmetric, linear flow-strategies exists if and only if" the following holds, which is formula (38) there:
+
+$$
+\Delta_H:=\frac{\tau_H^{1/2}}{\tau_L^{1/2}}-2-\frac{2}{N-2}\gt 0
+$$
+
+*The answer.* The conjecture is right. Whenever $\Delta_H\gt 0$ there is an equilibrium with trade. Without it there is none whose value function is twice continuously differentiable and solves the Bellman equation (A38) of the paper.
+
+*What it means for prices and markets.* In this market nobody trades for reasons from outside. All $N$ traders know the same model, and each gets news of their own about the value. They differ in one thing only: everybody thinks that their own news is more exact than the others think it is. That alone can keep a market going. Each trader is large enough to move the price, so each one trades slowly, to keep down what the own trading does to the price. The answer says how much people must trust themselves for trade to be worth it all the same. The line does not depend on how patient the traders are, how much they fear risk, or how fast the value changes.
+
+*An example with invented figures.* Let $\tau_H$ be how exact a trader takes their own news to be, and $\tau_L$ how exact they take the news of each other trader to be. With three traders $\tau_H$ must be more than $16$ times $\tau_L$, with four more than $9$ times, with ten more than $5.06$ times, and with very many a little more than $4$ times. So if each takes their own news to be $10$ times as exact, three traders do not trade and four do.
+
+*The exact theorem.* Let $N\ge 3$ and let all other parameters be above zero. The paper brings the question down to six equations, (A57) to (A62), in six unknowns: $\gamma_P$, $\psi_{SS}$, $\psi_{Sn}$, $\psi_{nn}$, $\psi_{nx}$ and $\psi_{xx}$. Here $\gamma_P$ belongs to the effect of trading on the price, and $\gamma_S=(N-1)\gamma_P\psi_{SS}/(rA)$ is the speed at which a trader moves towards the holding they want, with $r$ for impatience and $A$ for the fear of risk. The six equations have a solution with
+
+$$
+\gamma_P\gt 0,\qquad \gamma_S\gt 0,\qquad \psi_{nn}x^2+2\psi_{nx}xz+\psi_{xx}z^2\le 0
+$$
+
+(the last for all numbers $x$ and $z$) if and only if $\Delta_H\gt 0$. At such a solution no plan that keeps to the budget rule (A20) of the paper is better for a trader than the plan of the paper.
+
+*The third condition.* It is ours. Theorem 3 of the paper asks only for the first two. They are not enough: for $N=3$ with $\tau_H=\tau_L=\tau_0=1$, $r=A=\alpha_D=\sigma_D=1$, $\alpha_G=9/8$ and $\sigma_G=5/2$ the six equations have an exact solution with $\gamma_P\gt 0$ and $\gamma_S\gt 0$, although $\Delta_H=-3$. It is no equilibrium, since there are states in which a trader would do better by never trading again. The paper assumes $\tau_H\gt\tau_L$; an example of that kind, with $\Delta_H=-5/2$, was checked by exact arithmetic.
+
+*What it does not say.* Equilibrium means one with trade, since the paper itself notes that not trading at all is always an equilibrium. A competing plan has to keep only to the budget rule (A20) of the paper's definition. Under a narrower rule, by which each competing plan must also meet the limit condition (A64), a trader would not be free to stop, and the statement would change. The paper also allows $\tau_L=0$, where the fraction in (38) has no value.
+
+*Lean.* The files are [Main.lean](proofs/open-problems-solved/kow-existence/Main.lean), with the theorems `KOW.Market.existence_condition`, `KOW.Par.value_form` and `KOW.Market.signs_alone_do_not_suffice`, and [Comparison.lean](proofs/open-problems-solved/kow-existence/Comparison.lean), with the theorem `KOWV.plan_of_paper_is_best`. Lean checks that the paper's equations have a solution of the needed kind exactly under the stated condition, and that at such a solution no other plan does better. For the second step it takes as given the paper's filtering and Bellman equation and standard facts of stochastic calculus about the model's own processes (Girsanov's theorem and linear stochastic equations); these, and that the paper's plan keeps the budget rule, are proved or cited on paper. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/kow-existence/Main.lean`. The same command with the other name runs the second file.
+
+*Known before.* The model, the six equations and the conjecture are the work of the authors. They proved the same condition for the model with one period. In 2025, in Trading in Crowded Markets (*Journal of Financial and Quantitative Analysis*), they still write that extensive numerical calculations suggest the condition.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the works that cite the paper (75 records in OpenCitations and 73 in Semantic Scholar, most of them by title only), at the drafts of the paper from 2013 to 2016, at later papers of the authors, at theses from Maryland, and at the web by title, authors and topic. We found no earlier solution. Google Scholar, which counts 163 citing works, could not be searched to the end, and OpenAlex and SSRN were not used.
+
+*The proof.* It is written out for people in two parts: [PROOF.md](proofs/open-problems-solved/kow-existence/PROOF.md) for the equations, and [VERIFICATION.md](proofs/open-problems-solved/kow-existence/VERIFICATION.md) for the step from the equations to the market. AI sessions that had no part in the solution held the formal statements against the printed words and followed the second part step by step. No human referee has examined it.
+
+## Problem 66: When private reasons to hold an asset are strong enough for trade
+
+*Who asked.* Albert S. Kyle, Anna A. Obizhaeva and Yajun Wang, Smooth Trading with Overconfidence and Market Power, *Review of Economic Studies* 85(1), 2018, pages 611 to 662, Supplementary Appendix C, page C-14:
+
+"Conjecture 2. Existence Condition. An equilibrium with trade exists if and only if $k^2 \gt \frac{N}{N-2}$, (C44)"
+
+On page C-15 they write: "Although we have not been able to prove analytically the conditions under which equilibrium exists, extensive numerical analysis supports the following intuitive argument."
+
+*The answer.* The conjecture is right, with two conditions to name. "Only if" is for equilibria whose value function has the form (C39), which the authors assume. And a trader may choose among all plans that keep to the budget rule (A20) of the main model, with the private value counted in wealth. This form of the rule is ours, since Appendix C prints none, and without some rule no plan is best.
+
+*What it means for prices and markets.* This goes with Conjecture 1 of the same paper, also on this page. There, traders trade because each trusts their own news more than others do. Here they agree on how good everybody's news is, and trade because each has private reasons to hold the asset, such as a tax advantage, a hedge or a mandate. All $N$ traders are large and pay for their own effect on the price. The private reasons hide the news in each order, so that the others cannot simply read it off. The theorem says how strong these reasons must be before trade is worth it.
+
+*An example with invented figures.* The number $k$ says how much of an order comes from private reasons, compared with news. With three traders $k^2$ must be above $3$, with four above $2$, with ten above $1.25$. In the terms of the model, let $\pi_J$ be the weight of the private reasons in what a share is worth to a trader, and set all other parameters to one. Then trade needs $\pi_J$ above $0.84$ with three traders, above $0.73$ with four, and above $0.75$ with ten. So more traders do not always make trade more likely: they also bring more news.
+
+*The exact theorem.* Let $N\ge 3$ and let all parameters be above zero. In every such market exactly one $k\gt 0$ satisfies the equation (C71) of the paper. With it, the five equations (C65) to (C69) have a solution with
+
+$$
+\gamma_P\gt 0,\qquad \gamma_S\gt 0,\qquad \psi_{nn}\le 0
+$$
+
+if and only if $k^2\gt N/(N-2)$. This is the same as $\pi_J$ above the bound that the paper gives in (C45) and (C46). At such a solution no plan that keeps to the budget rule is better for a trader than the plan of the paper.
+
+*The third condition.* The paper's Theorem 7 names only the first two. They are not enough: with them alone the equations have a solution in every market. The further solutions have $\psi_{nn}\gt 0$ and are no equilibria, since a trader who holds nothing would then rather never trade. The authors take $\psi_{nn}\lt 0$ themselves when they compute examples (page C-23).
+
+*What it does not say.* Equilibrium means one with trade, since not trading at all is always an equilibrium.
+
+*Lean.* The files are [Main.lean](proofs/open-problems-solved/kow-private-values/Main.lean), with the theorems `conjecture2`, `conjecture2_exogenous`, `exists_unique_k` and `signs_alone_never_suffice`, [Growth.lean](proofs/open-problems-solved/kow-private-values/Growth.lean), with a bound on how fast the state grows, and [Comparison.lean](proofs/open-problems-solved/kow-private-values/Comparison.lean), with the theorem `KOWV.plan_of_paper_is_best`, which serves both conjectures. Lean checks that the paper's equations have a solution of the needed kind exactly under the stated condition, and that at such a solution no other plan does better. For the second step it takes as given the paper's filtering and Bellman equation and standard facts of stochastic calculus about the model's own processes (Girsanov's theorem and linear stochastic equations); these, and that the paper's plan keeps the budget rule, are proved or cited on paper. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/kow-private-values/Main.lean`. The same command with the other names runs the other files.
+
+*Known before.* The model, the equations and the conjecture are the work of the authors. In Trading in Crowded Markets (*Journal of Financial and Quantitative Analysis*, 2025, Theorem B.1) they prove for a model with one period that the same condition is sufficient. Du and Zhu (*Review of Economic Studies*, 2017) have a condition of this kind for another model in discrete time.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the works that cite the paper (75 records in OpenCitations and 73 in Semantic Scholar, most of them by title only), at later papers of the authors, at work on auctions with private values and large traders, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex and Google Scholar were not used for this question.
+
+*The proof.* It is written out for people in two parts: [PROOF.md](proofs/open-problems-solved/kow-private-values/PROOF.md) for the equations, and [VERIFICATION.md](proofs/open-problems-solved/kow-private-values/VERIFICATION.md) for the step from the equations to the market. AI sessions that had no part in the solution held the formal statements against the printed words and followed the second part step by step. No human referee has examined it.
+
 ## Problem 90: Hiding orders from those who follow them
 
 *Who asked.* Liyan Yang and Haoxiang Zhu, Back-Running: Seeking and Hiding Fundamental Information in Order Flows, [Review of Financial Studies 33(4)](https://doi.org/10.1093/rfs/hhz070), 2020, pages 1484 to 1533. On pages 1506 and 1507:
@@ -1915,3 +2069,64 @@ For every odd $n\ge 3$ and every $\mu$ from $1/n$ to $1-1/n$ its greatest value 
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the arXiv version, and looked at works that cite it, at later work on such beliefs, at the pages of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the version in the *Journal of Economic Theory* 215 (2024) and the proceedings of EC 2022. The words above are those of the arXiv version.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/polarization-odd/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 60: For two experts, honest reports cost less than was believed
+
+*Who asked.* Junpei Komiyama, Nishant A. Mehta and Ali Mortazavi, No-Regret Incentive-Compatible Online Learning under Exact Truthfulness with Non-Myopic Experts, [arXiv 2502.11483](https://arxiv.org/abs/2502.11483), version 1 of 17 February 2025, pages 2 and 3 (also EC 2025):
+
+"The $T^{2/3}$ appears (rather than $\sqrt{T}$) because our mechanism is exploration-separated; we believe that this dependence on $T$ is unimprovable for any truthful mechanism."
+
+On page 11 they add: "It is unclear if this price is avoidable here." The regret is how much worse one does over $T$ rounds than with the better expert from the start.
+
+*The answer, for two experts.* It can be improved. There is a truthful rule for two experts whose regret is at most $\sqrt{T}(\ln(1+3\sqrt{T})+2)$. Since the sentence speaks of any truthful mechanism, this refutes it as it stands. Nothing is shown for three or more experts.
+
+*What it means for prices and markets.* A fund follows one of two analysts in each period and sees only the forecast it follows. The analysts want to be followed, now and later, so they may shade what they say. A rule is truthful if honest forecasts give each of them the best chance to be picked in every later period. The authors had such a rule, but it keeps the periods in which it learns apart from those in which it uses what it knows, and this costs a loss of order $T^{2/3}$. The theorem says that with two analysts this separation is not needed.
+
+*An example with invented figures.* Over $1000$ rounds one expert is always right and the other always wrong, and nobody knows which is which. Our rule keeps a score that starts at zero and picks the first expert with a chance that rises with the score. When the picked expert is wrong, the score moves against them, but only by a further draw, whose chance is set so that the rarely picked expert is not judged more often than the other. On average the rule follows the wrong expert in $107$ of the $1000$ rounds. The bound of the theorem is $207.5$.
+
+*The exact theorem.* There are two experts, and losses lie in $[0,1]$. Let $\eta=1/\sqrt{T}$, and start with $d=0$. In each round pick expert $1$ with chance $p_1=1/(1+e^{-\eta d})$ and expert $2$ with chance $p_2=1-p_1$. If expert $i$ is picked and has loss $l$, then with chance $l\min(p_1,p_2)/p_i$ move $d$ by one, down for expert $1$ and up for expert $2$. Then:
+
+- the rule is truthful in the exact sense of the paper (Definition 6), for both experts, at every state and for every later round, when the losses come from a strictly proper scoring rule;
+- against every sequence of losses fixed in advance, the expected loss is at most that of the better expert plus $\sqrt{T}(\ln(1+3\sqrt{T})+2)$.
+
+*What it does not say.* The same rule does not carry over to three experts: in our simulations its regret then grows faster than $T^{2/3}$. The other conjecture of the authors (Section 6), for the case that all reports are seen, is another question. As in the paper, an expert's beliefs about different rounds are independent of each other.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/komiyama-bandit-regret-rate/Main.lean), and the theorem to read is `komiyama_bandit_regret_sqrt_T_N2`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/komiyama-bandit-regret-rate/Main.lean`. In Lean the beliefs of the experts have finitely many outcomes. For other beliefs the same argument works on paper, since only the mean loss of the other expert matters. The figures of the example were computed apart from Lean.
+
+*Known before.* The question, the notion of truthfulness and a rule with regret of order $T^{2/3}$, up to a logarithm, for any number of experts are the work of the authors. Regret of order $\sqrt{T}$ without the demand of truthfulness is classical. Zimmert and Marinov (2024) reach it with a rule that is truthful only for experts who look no further than the next round.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (there is one version), at the later papers of the three authors, at the citation record of the article, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/komiyama-bandit-regret-rate/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 61: Paying for information, whatever people believe
+
+*Who asked.* Jakša Cvitanić, Dražen Prelec, Sonja Radas and Hrvoje Šikić, Smooth Truth Serum Mechanisms: Two-Player Characterization, Equilibrium Non-Domination, and Information Sensitivity, [arXiv 2611.38434](https://arxiv.org/abs/2611.38434), version 1 of 28 November 2026, page 19, Section 7:
+
+"It is also unknown whether the information-gain interim payoffs of Example 6.1 can be implemented on the full $D_+$ domain without restricting beliefs and reports away from the boundary."
+
+Remark 6.2 on page 18 says the same. The sentence before it asks another question: "Whether one mechanism can deliver the prescribed payments and also protect honesty against more profitable equilibria remains open."
+
+*The answer, for the first quotation.* They cannot. The question of the second quotation is not answered here and stays open.
+
+*What it means for prices and markets.* Some answers cannot be checked: whether a hotel was clean, whether a loan officer had doubts, whether a user liked a product. One can still pay for them by asking two people and comparing. Each answers yes or no and says how likely the other is to say yes. A natural wish is to pay each person, on average, for how much their answer tells about the other's. The authors do this for beliefs that keep some distance from certainty. The theorem says that this distance cannot be dropped, whatever the payment rule. If someone who said no would think a yes from the other almost impossible, the payment wished for grows without bound, but honesty puts a fixed limit on it.
+
+*An example with invented figures.* Take somebody who, after a yes of their own, gives the other's yes a chance of one half. After a no they would give it the chance $y$. Let $A$ be the reward when both say yes and both report one half. The rule has to fix $A$ in advance, without knowing $y$. For $A=1$ it already fails at $y=0.03$. For $A=10$ it holds out longer but fails at $y=0.000005$. For every $A$ there is such a $y$.
+
+*The exact theorem.* Each of two people says yes or no and reports a chance $z$ in $(0,1)$ that the other says yes. The honest chance is $x$ after a yes and $y$ after a no, with $0\lt y\lt x\lt 1$. The rewards are any four real functions of the two reports, which do not depend on $x$ and $y$; they need not be continuous or bounded. It is not possible that honesty is an equilibrium for all such $x$ and $y$ and that honest people expect
+
+$$
+V_1=x\log\frac{x}{y}+\log(1-x+y),\qquad V_0=(1-y)\log\frac{1-y}{1-x}+\log(1-x+y)
+$$
+
+after a yes and after a no. These are the payments of Example 6.1. Rewards that differ between the two people, or another base of the logarithm, change nothing.
+
+*What it does not say.* It says nothing about other payments than these. The first of the two questions in the same passage is open.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/Main.lean), and the theorem to read is `no_full_domain_implementation_example_6_1`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/Main.lean`. It uses only two consequences of honesty being an equilibrium, so what it excludes is more than what was asked.
+
+*Known before.* The model, the payments and the rule for restricted beliefs are the work of the authors. The inequality at the centre of the proof is their Proposition 6.5, whose proof also works without the restriction. Our addition is to let $y$ go to zero in it.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at arXiv (there is one version), at Zenodo, at the works that the paper cites on the topic, and at the web by title, authors and topic. We found no earlier solution. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/cvitanic-prelec-radas-sikic-end-characterization/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

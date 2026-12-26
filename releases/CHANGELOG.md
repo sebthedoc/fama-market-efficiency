@@ -2,6 +2,26 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.25, 26 December 2026
+
+Edition v53.25 settles four more questions that other researchers left open in print, and a part of two others: on when large traders keep trading, on fat tails, on the loss from coarse prices, on the choice between experts, and on payment for honest answers. What Lean checks is said for each.
+
+- *When large traders keep trading* (Kyle, Obizhaeva and Wang, 2018, Conjecture 1, page 625). Traders who differ only in how far they trust their own news keep trading exactly when each trusts it enough, by the condition of the paper.
+- *The same with private reasons to hold* (Conjecture 2, page C-14 of their appendix). Trade lasts exactly when the private reasons are strong enough. This is for value functions of the form that the authors assume and with the budget rule of their main model.
+- For both conjectures: Lean checks that the paper's equations have a solution of the needed kind exactly under the stated condition, and that at such a solution no other plan does better. For the second step it takes as given the paper's filtering and Bellman equation and standard facts of stochastic calculus about the model's own processes (Girsanov's theorem and linear stochastic equations); these, and that the paper's plan keeps the budget rule, are proved or cited on paper.
+- *Fat tails* (Çetin and Waelbroeck, 2023, condition (7.33)). As a general condition for an equilibrium it is false: for every tail index above one there is a fat-tailed value for which a market with a single informed trader has an equilibrium. For the Student and Pareto laws, and for more than one insider, the question stays open.
+- *The loss from coarse prices* (Jin and Li, 2026, page 23 of arXiv 2611.29933v1). The exact constant follows from a short recursion for every number of prices. With three prices it is 1 + 1/(e(e - 1)), about 1.2141. The authors' reduction to a problem about curves is not in Lean.
+- *A choice between experts, a part* (Komiyama, Mehta and Mortazavi, 2025, pages 2 and 3 of arXiv 2502.11483v1). For two experts a truthful rule has a regret of order sqrt(T) log T, less than the authors believed possible. Three or more experts stay open.
+- *Payment for honest answers, a part* (Cvitanić, Prelec, Radas and Šikić, 2026, page 19 of arXiv 2611.38434v1). Payments by information gain cannot be implemented for all beliefs. This answers the second of two questions. The first stays open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.24, 26 December 2026, 04:38:00 UTC
 
 Edition v53.24 settles six more questions that other researchers left open in print: on the price of information, on borrowing among banks, on news that helps everybody, on games with ordered equilibria, on option prices, and on tests of facts. Lean has checked the statement of each answer.

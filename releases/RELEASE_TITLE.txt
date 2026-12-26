@@ -1,1 +1,1 @@
-Edition v53.24: Six more open problems solved, checked by Lean: the price of information without continuity, borrowing among banks, news that helps everybody, ordered equilibria, arbitrage in option prices, and tests for those who must guess
+Edition v53.25: Four more open problems solved and two in part, checked by Lean: when large traders keep trading, with and without private reasons to hold, fat tails, the loss from coarse prices, a choice between two experts, and payment for honest answers

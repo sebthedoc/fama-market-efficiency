@@ -831,5 +831,122 @@
   ],
   "edition": "v53.24",
   "part": false
+ },
+ {
+  "name": "cetin-waelbroeck",
+  "title": "Fat tails with a single informed trader",
+  "question": "Does a market with fat tails need several competing insiders?",
+  "source": "Çetin and Waelbroeck",
+  "place": "Frontiers of Mathematical Finance 2(1), 2023, Section 7.2, condition (7.33); arXiv 2003.04425, Section 5.2, condition (5.31)",
+  "answer": "Not in general: for every tail index above one there is a fat-tailed value for which a market with a single informed trader has an equilibrium. For which fat-tailed values it exists is still open.",
+  "theorems": [
+   "CW.single_insider_equilibrium",
+   "CW.condition_7_33_not_necessary"
+  ],
+  "edition": "v53.25",
+  "part": false
+ },
+ {
+  "name": "jin-li-coarse-price-exact-constant",
+  "title": "What a short price list costs, exactly",
+  "question": "How much revenue does a short price list cost, exactly?",
+  "source": "Jin and Li",
+  "place": "arXiv 2611.29933, version 1, 2026, page 23, Section 7",
+  "answer": "The exact constant follows from a short recursion for every number of prices. With three prices it is 1 + 1/(e(e - 1)), about 1.2141.",
+  "theorems": [
+   "JinLiGeneral.dSeq_pos",
+   "JinLiGeneral.pSeq_pos",
+   "JinLiGeneral.ej_upper_bound",
+   "JinLiGeneral.curveSum_const",
+   "JinLiGeneral.thetaStarG_integral",
+   "JinLiGeneral.blockSum_yCurve",
+   "JinLiGeneral.hasDerivAt_coordObj",
+   "JinLiGeneral.aVal_two",
+   "JinLiGeneral.aVal_three",
+   "JinLiGeneral.thetaStarG_Sj_le",
+   "JinLiGeneral.ej_is_greatest"
+  ],
+  "edition": "v53.25",
+  "part": false,
+  "main": "General.lean"
+ },
+ {
+  "name": "komiyama-bandit-regret-rate",
+  "title": "For two experts, honest reports cost less than was believed",
+  "question": "For two experts, what does it cost to learn whom to trust and keep both honest?",
+  "source": "Komiyama, Mehta, and Mortazavi",
+  "place": "arXiv 2502.11483, version 1, 2025, pages 2 and 3; also EC 2025",
+  "answer": "For two experts it can be improved: a truthful way to choose between them has a regret of order sqrt(T) log T. Three or more experts stay open.",
+  "theorems": [
+   "KomiyamaBanditSqrtT.rate_div_p1_mem_Icc",
+   "KomiyamaBanditSqrtT.rate_div_p2_mem_Icc",
+   "KomiyamaBanditSqrtT.stepExp_strictMono",
+   "KomiyamaBanditSqrtT.valueFun_strictMono",
+   "KomiyamaBanditSqrtT.bandit_online_ic_bi_round",
+   "KomiyamaBanditSqrtT.bandit_online_ic_bi_multi",
+   "KomiyamaBanditSqrtT.banditStepExp_eq_stepExp",
+   "KomiyamaBanditSqrtT.mechWinProb1_eq_valueFun",
+   "KomiyamaBanditSqrtT.mechWinProb2_eq_mechWinProb1_neg",
+   "KomiyamaBanditSqrtT.bandit_online_ic_bi_def6_expert1",
+   "KomiyamaBanditSqrtT.bandit_online_ic_bi_def6_expert2",
+   "KomiyamaBanditSqrtT.symmetric_rate_clipped_fpl_bernoulli_satisfies_def6",
+   "KomiyamaBanditSqrtT.komiyama_bandit_regret_sqrt_T",
+   "KomiyamaBanditSqrtT.komiyama_bandit_regret_sqrt_T_N2"
+  ],
+  "edition": "v53.25",
+  "part": true
+ },
+ {
+  "name": "cvitanic-prelec-radas-sikic-end-characterization",
+  "title": "Paying for information, whatever people believe",
+  "question": "Can people be paid by the information their answers carry, whatever they believe?",
+  "source": "Cvitanić, Prelec, Radas, and Šikić",
+  "place": "arXiv 2611.38434, version 1, 2026, page 19, Section 7, and page 18, Remark 6.2",
+  "answer": "No, for the second of two questions: payments by information gain cannot be implemented for all beliefs. The first question stays open.",
+  "theorems": [
+   "CvitaniPrelecRadasSikic.prop_6_5_alpha_bound",
+   "CvitaniPrelecRadasSikic.example_6_1_alpha_unbounded_at_half",
+   "CvitaniPrelecRadasSikic.no_full_domain_implementation_example_6_1"
+  ],
+  "edition": "v53.25",
+  "part": true
+ },
+ {
+  "name": "kow-existence",
+  "title": "When traders who trust their own information keep trading",
+  "question": "When do traders who trust their own information more than that of others keep trading?",
+  "source": "Kyle, Obizhaeva and Wang",
+  "place": "Review of Economic Studies 85(1), 2018, page 625, Conjecture 1",
+  "answer": "Yes: large traders who differ only in how far they trust their own news keep trading exactly when each trusts it enough, by the condition of the paper.",
+  "theorems": [
+   "KOW.Market.existence_condition",
+   "KOW.Market.existence_condition'",
+   "KOW.Market.signs_alone_do_not_suffice",
+   "KOW.Market.exists_market",
+   "KOW.Par.growth",
+   "KOW.Par.form_case",
+   "KOW.Par.value_form",
+   "KOWV.plan_of_paper_is_best"
+  ],
+  "edition": "v53.25",
+  "part": false
+ },
+ {
+  "name": "kow-private-values",
+  "title": "When private reasons to hold an asset are strong enough for trade",
+  "question": "When do large traders with private reasons to hold an asset trade?",
+  "source": "Kyle, Obizhaeva and Wang",
+  "place": "Review of Economic Studies 85(1), 2018, Supplementary Appendix C, page C-14, Conjecture 2",
+  "answer": "Yes, for value functions of the form that the paper assumes: trade lasts exactly when the private reasons to hold the asset are strong enough.",
+  "theorems": [
+   "KOWPrivate.Market.exists_unique_k",
+   "KOWPrivate.Market.conjecture2",
+   "KOWPrivate.Market.conjecture2_exogenous",
+   "KOWPrivate.Market.signs_alone_never_suffice",
+   "KOWV.plan_of_paper_is_best",
+   "KOWPrivate.growth"
+  ],
+  "edition": "v53.25",
+  "part": false
  }
 ]
