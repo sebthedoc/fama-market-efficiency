@@ -2,6 +2,31 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.21, 26 December 2026
+
+Edition v53.21 settles three more questions that other researchers left open in print, and a part of each of three others. Lean has checked the statement of each answer.
+
+Solved whole:
+
+- *Large sellers who react to the price* (Luo and Schied, Remark 2.5 on page 5 of arXiv 1807.03813v2). For traders who shun risk, plans that react to the price add no other equilibrium to the known one in fixed plans.
+- *Two people who learn from each other* (Di Tillio, Lehrer and Samet, 2022, page 596). The conjecture is false: one person can go on halving an estimate for ever, but two who start from the same belief and hear each other cannot. The authors' theorem for beliefs that stay away from 0 and 1 stands.
+- *Trades in a prediction market* (Dudík, Lahaie, Rogers and Wortman Vaughan, page 37 of arXiv 1702.07810v2). If no security has a sure payoff, the number of trades needed grows at least like one over the liquidity number, as conjectured. With two sure securities it can fail.
+
+Solved in part:
+
+- *Where learners come to rest* (D'Andrea, Gensbittel and Renault, 2026, page 23 of arXiv 2407.06676v2, item 1). Players can settle at a point where one of them could change at no cost. Which resting points are possible in all stays open.
+- *Three advisers* (Jia, Wang and Xu, 2026, page 21 of arXiv 2611.02845v1). If success is rare, three advisers who cannot work together lose at least one percent more than the square that was thought possible. The exact loss stays open.
+- *The spread of opinions* (Arieli and Babichenko, 2022, page 14 of arXiv 2202.01846v1). The greatest spread is now known for three people in every case, and for a larger odd number of people unless nearly all think alike beforehand.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- For prediction markets, the theorem takes it as given that a least value and best trades exist, and the example with sure securities is on paper only.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.20, 26 December 2026, 03:35:22 UTC
 
 Edition v53.20 settles six more questions that other researchers left open in print: on the best list of offers for a market maker, on bets that need not be tried, on how long people go on doing the same, on the worth of informed fund managers, on learning from the crowd, and on games that go in circles. Lean has checked the statement of each answer.

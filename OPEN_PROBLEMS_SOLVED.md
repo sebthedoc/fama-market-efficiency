@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 32 problems were open. We have solved them, one of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 38 problems were open. We have solved them, four of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -37,7 +37,13 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [31. Is good information always worth less when more fund managers have it?](#problem-31-the-more-managers-know-the-less-it-pays-to-know) | Malamud and Petrov, 2014 | Yes, always: the more fund managers are well informed, the less it is worth to become one of them. | whole | [Main.lean](proofs/open-problems-solved/malamud-petrov-substitutes/Main.lean) |
 | [32. Is there only one naive way of learning from a crowd that always finds the truth?](#problem-32-a-second-naive-way-of-learning-that-always-finds-the-truth) | Arieli, Babichenko and Mueller-Frank, 2021 | No: people who trust the crowd more and then act less firmly also find the truth, and they behave differently. | whole | [Main.lean](proofs/open-problems-solved/abmf-degroot-prob-matching/Main.lean) |
 | [33. Do long rounds of better and better replies need many actions on both sides?](#problem-33-three-actions-on-one-side-allow-circles-of-any-length) | Golden, 2026 | No: three actions for one player are enough for rounds of any length, if the other player has enough actions. | whole | [Main.lean](proofs/open-problems-solved/golden-brc-length-bound/Main.lean) |
+| [37. Can large sellers who watch the price settle on another way of selling?](#problem-37-watching-the-price-gives-large-sellers-no-other-equilibrium) | Luo and Schied, 2019 | Yes, for traders who shun risk: plans that react to the price add no other equilibrium to the known one. | whole | [Main.lean](proofs/open-problems-solved/luo-schied-cara-uniqueness/Main.lean) |
+| [38. Which series of announced beliefs can come from two people who start from the same belief?](#problem-38-two-people-cannot-go-on-halving-their-beliefs-together) | Di Tillio, Lehrer and Samet, 2022 | No: two people who start from the same belief cannot both go on halving their estimate for ever, although one alone can. | whole | [Main.lean](proofs/open-problems-solved/dialogue-consistency-conjecture/Main.lean) |
+| [39. Does a prediction market get slower in step with its liquidity number when traders buy one security at a time?](#problem-39-a-market-that-moves-its-price-a-lot-needs-many-trades-to-settle) | Dudík, Lahaie, Rogers and Wortman Vaughan, 2017 | Yes, if no security has a sure payoff: then the number of trades needed grows at least like one over the liquidity number b. With two sure securities it can fail. | whole | [Main.lean](proofs/open-problems-solved/lmsr-ssd-rate/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if it is the buyer who may walk away from any loss: a seller whom nobody can hold to the announced rules can then earn less. For the other readings of the question Lean has no answer yet. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
+| [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
+| [35. How much is lost when several advisers cannot work together?](#problem-35-advisers-who-cannot-work-together-lose-more-than-a-square) | Jia, Wang and Xu, 2026 | In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open. | part | [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean) |
+| [36. How far can what people know drive their opinions apart, if their number is odd?](#problem-36-how-far-apart-opinions-can-be-among-an-odd-number-of-people) | Arieli and Babichenko, 2022 | Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. The rest stays open. | part | [Main.lean](proofs/open-problems-solved/polarization-odd/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -1087,6 +1093,92 @@ The definition in the paper allows that a cycle is walked twice, which alone wou
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/golden-brc-length-bound/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 37: Watching the price gives large sellers no other equilibrium
+
+*Who asked.* Xiangge Luo and Alexander Schied, Nash equilibrium for risk-averse investors in a market impact game with transient price impact, [arXiv 1807.03813](https://arxiv.org/abs/1807.03813), version 2, Remark 2.5, page 5 (published in *Market Microstructure and Liquidity* 5):
+
+"Note that the Nash equilibrium for mean-variance optimization is unique, but that we do not know whether the Nash equilibrium for CARA utility maximization is also unique. This has to do with the larger class of adapted strategies that is admitted for CARA utility maximization."
+
+Adapted strategies are plans that may react to all that has happened so far. CARA means that the dislike of risk does not depend on wealth. In December 2026 Deep and Rachev ([arXiv 2612.01403](https://arxiv.org/abs/2612.01403), version 1, page 7) still write that uniqueness is not known.
+
+*The answer.* For traders who shun risk ($\gamma\gt 0$) the equilibrium is the only one: in every equilibrium each trade equals the one of the authors with probability one.
+
+*What it means for prices and markets.* Several large investors must sell given amounts within a few days. Each sale presses the price for a while, so each does better by keeping out of the way of the others. If all may watch the price, one could imagine a second kind of equilibrium, in which everybody sells more after a fall because everybody else does, and falls feed on themselves. The theorem rules this out in the model of the authors. The reason runs backward in time. After the last piece of news nobody has a use for it, since the best way to finish depends only on what is left to sell. So the trades before cannot depend on the news before, and so on back to the start.
+
+*An example with invented figures.* Two traders must each sell one unit, today or tomorrow. A sale of one unit lowers the price by $1$ at once, and half of that is still there tomorrow. Between the days the price moves by chance with a spread of $1$. Without any dislike of risk each would sell two thirds today and one third tomorrow. With $\gamma=2$ each sells six sevenths today and one seventh tomorrow, to carry less risk over the night. The theorem says that with $\gamma=2$ there is no other equilibrium, whatever use they make of the news.
+
+*The exact theorem.* There are $n$ traders with the same risk aversion $\gamma\gt 0$ and trading times $0\le t_0\lt\dots\lt t_N$. Without them the price is $S_0+\sigma B_t$ with a Brownian motion $B$ and $\sigma\gt 0$. A trade at time $s$ presses the price at time $t\gt s$ in proportion to $G(t-s)$, where $G(|x|)$ is strictly positive definite, and there may be a further cost $\theta\ge 0$ for each squared trade. A plan is adapted, bounded and sells the given total. Each trader maximizes the mean of $(1-e^{-\gamma x})/\gamma$, where $x$ is minus the cost. Then the fixed plans in equation (10) of the paper are a Nash equilibrium, and in every Nash equilibrium each trade equals the one in (10) with probability one. The plans may also use private random draws.
+
+*What it does not say.* The authors also allow $\gamma=0$, traders who do not mind risk. For them the same argument works on paper, but it is not in Lean. Traders with different risk aversions, other models of the price, and plans that respond when another trader departs from theirs (which is another game) are not covered.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/luo-schied-cara-uniqueness/Main.lean), and the theorem to read is `luo_schied_unique`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/luo-schied-cara-uniqueness/Main.lean`. That a Brownian motion exists is standard and is not proved in the file. The figures of the example were computed apart from Lean.
+
+*Known before.* The model and the equilibrium are the work of the authors, who also show uniqueness for traders who weigh mean against variance. For two traders who do not mind risk, uniqueness among adapted plans is due to Schied and Zhang (2019).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions on arXiv, at the paper of December 2026, at 13 works that are listed as citing the article, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the journal, and two papers of 2025 on SSRN (5403289 and 5104117) on games of selling among investors who shun risk. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/luo-schied-cara-uniqueness/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 38: Two people cannot go on halving their beliefs together
+
+*Who asked.* Alfredo Di Tillio, Ehud Lehrer and Dov Samet, Monologues, dialogues, and common priors, *Theoretical Economics* 17 (2022), pages 587 to 615, on page 596:
+
+"Unlike part (i), part (ii) of Theorem 2 assumes strictly internal sequences. We conjecture that part (ii) holds also for just internal sequences, but our construction of the learning process required the assumption of strictness."
+
+Part (ii) says: "If every selection from a pair of strictly internal sequences is a positive monologue, then the pair of sequences is a positive dialogue with a common prior." Internal means that every belief lies strictly between $0$ and $1$; strictly internal, that they also stay away from $0$ and $1$.
+
+*The answer.* The conjecture is false. If both people announce $1/2,1/4,1/8,\dots$, the condition is met, and the two series are not a positive dialogue with a common prior.
+
+*What it means for prices and markets.* Two analysts tell each other again and again how likely they think it is that a firm will fail. Each hears the other, learns something new in between, and announces again. Can an outsider tell from the announcements alone whether the two started from the same view and reason rightly? The authors gave a test that looks at one series at a time. The theorem shows that the test is not enough when beliefs come close to certainty. One analyst alone can halve the chance of failure for ever. Two who hear each other and began alike cannot: at each step, whoever of them leaves the common path takes with them only little of the chance of failure, and the rest does not add up.
+
+*An example with invented figures.* One person alone: the chance that all goes on as described is $1/2$. What the person knows at the four first steps had a chance of $1$, $2/3$, $4/7$ and $8/15$ beforehand, and the chance of failure given that knowledge is $1/2$, $1/4$, $1/8$ and $1/16$. Now two people. Suppose that the whole exchange had a chance of at least $1$ in $100$ beforehand. The proof shows that this chance times the number of steps is at most $6$. So they can both halve their estimates for about $600$ steps at most, and not for ever.
+
+*The exact theorem.* There is a finite or countable set of states with probabilities, the same for both people, and an event. At every stage each announces the probability of the event given what they know; then both learn the two announcements. A series of beliefs is a positive monologue if one person can announce it, step by step with ever finer knowledge, in a state where all they ever learn has positive probability. A pair of series is a positive dialogue if this holds for both in the exchange just described. A selection takes at each stage the belief of one of the two. For the pair with $p_k=2^{-k}$ on both sides:
+
+- every belief lies strictly between $0$ and $1$;
+- the only selection is the series itself, and it is a positive monologue;
+- the pair is not a positive dialogue with a common prior.
+
+*What it does not say.* Theorem 2 of the authors stands as printed. Which pairs of series that come close to $0$ or $1$ are positive dialogues stays open. Nothing is said about people who start from different beliefs.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/dialogue-consistency-conjecture/Main.lean), and the theorem to read is `DLS.conjecture_false`; its two halves are `positiveMonologue_a` and `not_dialogue`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/dialogue-consistency-conjecture/Main.lean`. Lean counts the stages from $0$.
+
+*Known before.* The model and the theorems for monologues and dialogues are the work of the authors. Our pair is their Example 5, two equal series, without the condition that beliefs stay away from $0$ and $1$.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the published text, and looked at later work of the authors, at works that cite the article, at arXiv, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Three works that cite the article were seen in summary only. OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/dialogue-consistency-conjecture/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 39: A market that moves its price a lot needs many trades to settle
+
+*Who asked.* Miroslav Dudík, Sébastien Lahaie, Ryan Rogers and Jennifer Wortman Vaughan, A Decomposition of Forecast Error in Prediction Markets, [arXiv 1702.07810](https://arxiv.org/abs/1702.07810), version 2 of 21 February 2018 (NeurIPS 2017), Appendix D.7, page 37:
+
+"Thus, for ASD, it is not possible to achieve a linear convergence rate better than $1 - \Theta(b)$. (We conjecture similar behavior for SSD.)"
+
+And on page 39: "While our analysis only applies to ASD, we conjecture that a similar style of analysis can also work for SSD."
+
+In both, a trader drawn at random comes in each round. In ASD the trader buys the best bundle of all securities, in SSD the best amount of one security drawn at random. The number $b$ says how much must be bought to move the price: the smaller $b$, the more each trade moves it.
+
+*The answer.* The conjecture holds whenever every security has an uncertain payoff and there are at least two traders. Without this condition on the payoffs, which is ours, it fails for some markets with two sure securities.
+
+*What it means for prices and markets.* Some prediction markets are run by a program that always offers a price and moves it by a formula after each trade. Whoever runs one has to choose $b$. A small $b$ costs the operator less, and in the end the price is closer to what traders who may trade with each other would agree on. The theorem shows the other side. With a small $b$ each trade moves the price so much that every trader soon stops buying. All traders then buy almost the same amount, so the differences between them, which trade is there to settle, go away only little by little. Halving $b$ about doubles the number of trades needed. This holds also if everybody trades just one security at a time.
+
+*An example with invented figures.* Two traders are equally averse to risk, there are two outcomes, and the price has nearly settled at one half. The program uses the usual logarithmic rule (LMSR). To halve what is left of the error takes about $8$ trades for $b=0.1$, $70$ trades for $b=0.01$ and $694$ trades for $b=0.001$.
+
+*Why sure payoffs are left out.* Take one security that pays $0$ or $1$ with equal chance and is already priced right, and two that surely pay $0$ but are not yet priced so. Nobody differs about the sure ones, so there is nothing to settle between traders, and one trade in each almost does it. With a suitable rule for the prices the mean error shrinks to three quarters in every round, for every $b$.
+
+*The exact theorem.* There are $N\ge 2$ traders with exponential utility, finitely many securities, and a market with cost function $bC(\cdot/b)$, all as in the paper, and the price that clears the market among the traders is one that the program can quote. No sequence of trades ends exactly at the least value of the paper's potential, which the paper assumes too, and no security has a sure payoff. Then there are $\kappa\gt 0$ and $b_0\gt 0$, which depend only on the market and not on $b$ or the start, such that for all $0\lt b\lt b_0$ every number $\gamma$ that bounds the rate of convergence in the sense of the paper's Definition 6.1 has $\gamma\ge 1-\kappa b$. The authors have shown that a rate $1-cb$ with some $c\gt 0$ is reached, so together the rate is $1-\Theta(b)$.
+
+*What it does not say.* The constant $\kappa$ is not claimed to be the best one. A market with exactly one sure security is covered neither by the theorem nor by the example against it.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/lmsr-ssd-rate/Main.lean), and the theorem to read is `SingleSecurity.single_security_rate`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/lmsr-ssd-rate/Main.lean`. Not in Lean: the example with sure payoffs, the authors' own result that $1-cb$ is reached, and that a least value and best trades exist, which the theorem takes as given. The figures of the example were computed apart from Lean, for small errors.
+
+*Known before.* The model, the potential, the rate that is reached and the result for bundles are the work of the authors. To bound such step by step methods from below by the mean of a linear function is known in the theory of optimization.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at later papers of the authors, at seven works that cite it (by title), at Zenodo, and at the web by title, authors and topic. We found no earlier solution. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/lmsr-ssd-rate/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Solved in part
 
 Here a part of the question is answered. Each entry says which part, and what stays open.
@@ -1132,3 +1224,96 @@ The third property is the least that credible rules must have, since a buyer who
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at the later papers of both authors on arXiv, at Zenodo, and at arXiv and the web by title, authors and topic. Semantic Scholar listed no work that cites the paper. We found no earlier solution. OpenAlex gave no answers on that day, and Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/credible-expost-ir-gap/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 34: Learning players can settle where changing would cost nothing
+
+*Who asked.* Maurizio D'Andrea, Fabien Gensbittel and Jérôme Renault, Games played by Exponential Weights Algorithms, [arXiv 2407.06676](https://arxiv.org/abs/2407.06676), version 2 of 18 November 2026, page 23, Section 7, item 1 (the paper has appeared in *Mathematics of Operations Research*):
+
+"1. What are the possible limits of the EW process? We have shown in Theorem 2 that any limit has to be a Nash Equilibrium with Equalizing Payoff. However, in all our examples all limits of EW processes are NEEP with maximal support. Does this property generalize to any game ? In particular, can a pure, but not strict, Nash equilibrium be a limit of a EW process ?"
+
+A NEEP is an equilibrium in which each player earns the same with all actions they still use, whatever the others happen to play. It has maximal support if no other one uses all its actions and more.
+
+*The answer.* The property does not hold in every game, and a pure equilibrium that is not strict can be a limit. In a game of four players with two actions each this happens with probability at least one half from a given start, although another equilibrium of the same kind uses more actions. Which limits are possible in all, the first question of the item, stays open.
+
+*What it means for prices and markets.* Traders who turn more and more to what has paid so far try other things now and then. One would expect them to stop trying only where trying costs something. The theorem says that this is not needed. In our game nobody loses anything by trying something else once all have settled, and still they settle. The reason is a circle: whoever tries makes trying a little better for the next one and much worse for the one before. So the trying goes round among them, and gets rarer with each round. An observer who sees that all do the same cannot conclude that doing something else would cost them.
+
+*An example with invented figures.* Four traders each choose every day whether to stay at home or to try a new market. Staying always earns $0$. Three of them stand in a circle. For each of these, trying earns $1/2$ if the one before tries on the same day, and costs $2$ if the one after does. The fourth affects nobody, and for this one trying costs $2$ for each of the three who try. At the start each tries on one day in $25$. From one day to the next each multiplies the weight of trying by $e^{u}$, where $u$ is what trying would have earned that day. With probability at least one half the chance that anybody tries goes to zero for all four. Yet once the others stay at home, trying would earn each of them $0$ too, just like staying.
+
+*The exact theorem.* A game has finitely many players with finitely many actions. At every stage each player draws an action by their own weights, independently of the others, and then multiplies the weight of every action $a$ by $e^{\eta u}$, where $u$ is what $a$ would have paid against the actions of the others and $\eta\gt 0$ is a fixed rate. There are a game of four players with two actions each, rates and positive starting weights, and a pure Nash equilibrium $x$ in it such that:
+
+- $x$ is not strict: a player who changes alone loses nothing;
+- there is a NEEP that uses all actions of $x$ and at least one more;
+- the players' chances of playing each action converge to $x$ with positive probability.
+
+The game is that of the example, with all rates $1$ and starting weights $24$ and $1$.
+
+*What it does not say.* This is one game and one start, and nothing is said about how common it is. In a game whose payoffs are drawn at random it does not happen, by the authors' Corollary 3: our game has ties. Lean shows that the probability is positive; that it is at least one half is shown on paper.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean), and the theorem to read is `nonstrict_limit`. That such a process exists for every game and start is `exists_EW`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/ew-nonstrict-limits/Main.lean`.
+
+*Known before.* The model, the notion of a NEEP and the theorem that every limit is one are the work of the authors. In their Example 6, with two players, the limit always has maximal support. That play among three can circle ever closer to a corner is an old theme in the theory of evolution (rock, paper, scissors with losses larger than gains). Giannou, Vlatakis-Gkaragkounis and Mertikopoulos ([arXiv 2101.04667](https://arxiv.org/abs/2101.04667)) show that such points are not stable when the rate of learning goes down over time; that does not rule out what we find at a fixed rate.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at both versions on arXiv, at the lists of papers of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the text of the journal and the thesis of D'Andrea (2023). OpenAlex, Semantic Scholar and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ew-nonstrict-limits/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 35: Advisers who cannot work together lose more than a square
+
+*Who asked.* Shuyuan Jia, Kangning Wang and Renzhe Xu, Persuasion by Parts, [arXiv 2611.02845](https://arxiv.org/abs/2611.02845), version 1 of 2 November 2026, page 21, Section 5. There $\rho(q)$ is the least that separate advisers can reach when a joint one reaches $q$, and it lies between $q^2/36$ and $q^2$:
+
+"A natural open problem is to close this constant-factor gap: in particular, is $\rho(q) = (1 - o(1)) q^2$ as $q \to 0$, and what is $\lim_{q \uparrow 1} \rho(q)$?"
+
+*The answer.* We answer one of the questions they leave open, the one about small $q$: no. For every $q$ up to $8/9$, $\rho(q)$ is at most $0.99q^2$. How large it is between $q^2/36$ and $0.99q^2$, and its limit for $q$ near $1$, stay open.
+
+*What it means for prices and markets.* A buyer takes over a firm if they expect it to be worth enough. What it is worth is the sum of several parts, and for each part there is one adviser who knows it and wants the deal to go through. Each may choose what to reveal, but they cannot agree on it. An adviser who knew all the parts could mix good and bad cases more cleverly. The authors showed that with two advisers the loss is at most a square: where the joint adviser succeeds with probability $q$, the two succeed with at least $q^2$. The theorem says that three advisers can fall below the square, however small $q$ is. The loss that we show beyond the square is only one percent.
+
+*An example with invented figures.* A firm has three parts. Each of the first two is worth a hair less than one half; in one case of three the shortfall is four and a half times as large as in the other two. The third part is almost always worth nothing and, very rarely, a great deal. The buyer wants an expected worth of at least $1$. One adviser who knows all three parts can bring about the deal with probability $0.889$. Three separate advisers cannot do so with more than $0.782$, whatever each of them reveals, while the square of $0.889$ is $0.790$. The joint adviser lets the deal fail only when both of the first two parts have the larger shortfall and the third is worth nothing, just under one case in nine. The first two advisers do not know of each other when that is so.
+
+*The exact theorem.* Three independent quantities $X_1,X_2,X_3$ take finitely many values each. The receiver acts if the expected value of their sum, given what they are told, is at least $1$. Separate advisers use one rule each, with any signals and with chance of their own. For every $q$ with $0\lt q\le 8/9$ there are such quantities with:
+
+- a joint rule under which the receiver acts with probability at least $q$;
+- under any three separate rules the receiver acts with probability at most $0.99q^2$.
+
+*What it does not say.* With two advisers the square stands. The number $0.99$ is not the best one.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean), and the theorem to read is `Parts.rho_le`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/persuasion-by-parts-constant/Main.lean`. That the expected sum under separate rules is the sum of the three separate expectations is taken from the paper.
+
+*Known before.* The model, the bounds $q^2/36$ and $q^2$ and the result for two advisers are the work of the authors.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Semantic Scholar and OpenAlex gave no answers on that day, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/persuasion-by-parts-constant/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 36: How far apart opinions can be among an odd number of people
+
+*Who asked.* Itai Arieli and Yakov Babichenko, A Population's Feasible Posterior Beliefs, [arXiv 2202.01846](https://arxiv.org/abs/2202.01846), version 1 of 3 February 2022, page 14, Section 4:
+
+"For an odd number of agents, Proposition 2 provides asymptotically tight bounds when $n \to \infty$. It remains an open problem to provide the precise characterization of polarization for an odd number of agents."
+
+*The answer.* For three people the greatest polarization is determined whatever they believed before. For any larger odd number $n$ it is $\mu(1-\mu)/4$, as for even numbers, if the common belief $\mu$ beforehand lies between $1/n$ and $1-1/n$. For $\mu$ nearer to $0$ or $1$ it stays open.
+
+*What it means for prices and markets.* People who start from the same belief, and who all draw the right conclusion from what they learn, can still end up far apart, because each learns something else. How far is a question about how much trade, or how much quarrel, information alone can cause. If people are split into two equal halves, one half can be told everything and the other nothing. With an odd number there are no equal halves, and it was not known whether this costs something. The theorem says that it mostly does not. Only if one answer is very likely beforehand can an odd number matter, and with three people it then does.
+
+*An example with invented figures.* Three people think beforehand that a firm is sound with probability one half. Each gets private news, and the news is handed out in random order. If the firm is sound, their beliefs afterwards are $3/4$, $1$ and $1/2$ in three cases of four, and $1$, $1$ and $1/4$ in the fourth. If it is not, they are $0$, $1/2$ and $1/4$ in three cases of four, and $3/4$, $0$ and $0$ in the fourth. Each belief is right: among all who believe $3/4$, three in four are in the case of a sound firm. The spread of the three beliefs, measured by their variance, is $1/16=0.0625$ on average, and no news can make it larger. An example of the authors had $14/243$, about $0.0576$.
+
+*The exact theorem.* There are two states, state $1$ has probability $\mu$, and there are $n$ people with any private information. Let $x_i$ be the probability of state $1$ given what person $i$ knows. Polarization is the mean of
+
+$$
+\frac{1}{n}\sum_i x_i^2-\left(\frac{1}{n}\sum_i x_i\right)^2.
+$$
+
+For every odd $n\ge 3$ and every $\mu$ from $1/n$ to $1-1/n$ its greatest value is $\mu(1-\mu)/4$. For $n=3$ it is
+
+- $\frac{2\mu(1-\mu)(1+3\mu)}{9(1+\mu)^2}$ for $\mu\le 1/3$;
+- $\frac{\mu(1-\mu)}{4}$ for $\mu$ from $1/3$ to $2/3$;
+- $\frac{2\mu(1-\mu)(4-3\mu)}{9(2-\mu)^2}$ for $\mu\ge 2/3$.
+
+*What it does not say.* For odd $n\ge 5$ and $\mu$ below $1/n$ or above $1-1/n$ the greatest value is not given. On paper we show that it is less than $\mu(1-\mu)/4$ if $\mu\lt 2/(n(n-1))$.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/polarization-odd/Main.lean), and the theorems to read are `Polar.three_agents` and `Polar.odd_agents`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/polarization-odd/Main.lean`. The figures of the example were computed apart from Lean, in exact fractions.
+
+*Known before.* The notion, the bound $\mu(1-\mu)/4$ for every $n$ and its proof for even $n$ are the work of the authors. For odd $n$ they show that the greatest value is at least $1-1/n^2$ times this. Smolin and Yamashita, in a paper on another problem, also have the case of even numbers.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They read the arXiv version, and looked at works that cite it, at later work on such beliefs, at the pages of the authors, at Zenodo, and at the web by title, authors and topic. We found no earlier solution. Not opened: the version in the *Journal of Economic Theory* 215 (2024) and the proceedings of EC 2022. The words above are those of the arXiv version.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/polarization-odd/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

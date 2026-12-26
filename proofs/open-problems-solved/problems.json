@@ -466,5 +466,88 @@
   ],
   "edition": "v53.20",
   "part": false
+ },
+ {
+  "name": "ew-nonstrict-limits",
+  "title": "Learning players can settle where changing would cost nothing",
+  "question": "Can players who learn from what paid settle where changing would cost them nothing?",
+  "source": "D'Andrea, Gensbittel and Renault",
+  "place": "arXiv 2407.06676, version 2, 2026, page 23, Section 7, item 1",
+  "answer": "Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open.",
+  "theorems": [
+   "EWLimits.nonstrict_limit"
+  ],
+  "edition": "v53.21",
+  "part": true
+ },
+ {
+  "name": "persuasion-by-parts-constant",
+  "title": "Advisers who cannot work together lose more than a square",
+  "question": "How much is lost when several advisers cannot work together?",
+  "source": "Jia, Wang and Xu",
+  "place": "arXiv 2611.02845, version 1, 2026, page 21, Section 5",
+  "answer": "In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open.",
+  "theorems": [
+   "Parts.rho_le",
+   "Parts.posterior_exists",
+   "Parts.product_value_le",
+   "Parts.joint_value_ge"
+  ],
+  "edition": "v53.21",
+  "part": true
+ },
+ {
+  "name": "polarization-odd",
+  "title": "How far apart opinions can be among an odd number of people",
+  "question": "How far can what people know drive their opinions apart, if their number is odd?",
+  "source": "Arieli and Babichenko",
+  "place": "arXiv 2202.01846, version 1, 2022, page 14, Section 4",
+  "answer": "Known now for three people in every case, and for any larger odd number unless nearly all think alike beforehand. The rest stays open.",
+  "theorems": [
+   "Polar.odd_agents",
+   "Polar.three_agents"
+  ],
+  "edition": "v53.21",
+  "part": true
+ },
+ {
+  "name": "luo-schied-cara-uniqueness",
+  "title": "Watching the price gives large sellers no other equilibrium",
+  "question": "Can large sellers who watch the price settle on another way of selling?",
+  "source": "Luo and Schied",
+  "place": "arXiv 1807.03813, version 2, Remark 2.5, page 5",
+  "answer": "Yes, for traders who shun risk: plans that react to the price add no other equilibrium to the known one.",
+  "theorems": [
+   "LS.luo_schied_unique",
+   "LS.isBM_of_isPreBrownianReal"
+  ],
+  "edition": "v53.21",
+  "part": false
+ },
+ {
+  "name": "dialogue-consistency-conjecture",
+  "title": "Two people cannot go on halving their beliefs together",
+  "question": "Which series of announced beliefs can come from two people who start from the same belief?",
+  "source": "Di Tillio, Lehrer and Samet",
+  "place": "Theoretical Economics 17, 2022, page 596",
+  "answer": "No: two people who start from the same belief cannot both go on halving their estimate for ever, although one alone can.",
+  "theorems": [
+   "DLS.conjecture_false"
+  ],
+  "edition": "v53.21",
+  "part": false
+ },
+ {
+  "name": "lmsr-ssd-rate",
+  "title": "A market that moves its price a lot needs many trades to settle",
+  "question": "Does a prediction market get slower in step with its liquidity number when traders buy one security at a time?",
+  "source": "Dudík, Lahaie, Rogers and Wortman Vaughan",
+  "place": "arXiv 1702.07810, version 2, 2018, Appendix D.7, page 37",
+  "answer": "Yes, if no security has a sure payoff: then the number of trades needed grows at least like one over the liquidity number b. With two sure securities it can fail.",
+  "theorems": [
+   "SingleSecurity.single_security_rate"
+  ],
+  "edition": "v53.21",
+  "part": false
  }
 ]

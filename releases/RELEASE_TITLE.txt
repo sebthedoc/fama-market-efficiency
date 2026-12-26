@@ -1,1 +1,1 @@
-Edition v53.20: Six more open problems solved, checked by Lean: a list of offers that is not the best, bets that need not be tried, how long people do the same, the worth of informed managers, learning from the crowd, and games that go in circles
+Edition v53.21: Three open problems solved whole and three in part, checked by Lean: large sellers who react to the price, two people who learn from each other, prediction markets, resting points of learners, three advisers, and the spread of opinions
