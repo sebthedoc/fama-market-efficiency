@@ -2,6 +2,26 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.31, 26 December 2026
+
+Edition v53.31 settles four more questions that other researchers left open in print, and a part of three others: on trading before the opening, on persuasion with two go-betweens, on forecasts scored on several observations, on paying for a public project, on a measure of risk, on advisers who limit what they recommend, and on the revenue of an auction. Lean has checked the statement of each answer.
+
+- *Trading before the opening* (Medrano and Vives, RAND Journal of Economics, 2001, page 229). The authors conjectured that their game with market orders always has exactly one linear equilibrium. It does not always have one: with two rounds, a small chance of an early opening and competitive traders who are nearly risk neutral there is none. Their own special cases stand, and whether there can be more than one is not treated. The note on what the price can learn (problem 94) now says this too; its theorem speaks of every linear equilibrium and is not touched.
+- *Persuasion with two go-betweens* (Arieli, Babichenko and Sandomirskiy, 2022, page 17 of arXiv 2203.04285v2). With two mediators and two states, finitely many signals are not always enough for the best persuasion: in an example every outcome with finitely many beliefs is strictly worse for the sender. The description of the game by two sets is a theorem of the authors and is cited.
+- *Forecasts scored on two observations* (Casalaina-Martin, Frongillo, Morgan and Waggoner, COLT 2017, page 5). The authors asked whether a property that several independent observations bring out always extends to observations that depend on each other. It need not: for a property of three outcomes no extension with one report exists, in the sense of their Definition 5. With two reports there is one.
+- *Paying for a public project* (Guo, 2026, page 14 of arXiv 2610.10995v1). The author did not know whether either of two error bounds is tight. The bound of Lemma 4.2 is tight up to a constant factor. The bound of Lemma 4.6 is not: it grows only with the square of the number of rounds and not exponentially.
+- *A measure of risk, a part* (Finocchiaro, Frongillo and Waggoner, NeurIPS 2021, page 9). The authors conjectured that a convex loss for conditional value at risk needs at least three dimensions. For distributions with a finite mean on a common interval that is bounded below, two are enough. For the whole real line the conjecture stays undecided.
+- *Advisers who limit what they recommend, a part* (Wang, 2026, pages 29, 33 and 34 of arXiv 2610.33390v4). In the two-state model the best limit of the kind studied is, up to memory four, the largest one that can still be enforced. At memory five no single ranking of the limits holds for all discount factors, and from there on the question stays open.
+- *The lowest revenue of a first-price auction, a part* (Zhang, 2026, pages 25 and 30 of arXiv 2610.24901v1). With two buyers and uniform values no equilibrium reaches the lower bound on revenue. For one explicit prior the bound is still the exact guarantee, as an infimum. For which priors it is exact stays open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.30, 26 December 2026, 05:31:18 UTC
 
 Edition v53.30 settles five more questions that other researchers left open in print, and a part of two others: on outcomes that need infinitely many cases, on three traders who learn from the price, on people who are not certain of their own opinions, on payment networks, on measures of risk, on fire sales, and on sellers who build up trust and use it up. Lean has checked the statement of each answer.

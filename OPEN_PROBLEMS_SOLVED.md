@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 105 problems were open. We have solved them, 20 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 112 problems were open. We have solved them, 23 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -90,6 +90,10 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [102. Must two people agree if they need not be certain of their own opinions?](#problem-102-agreement-without-certainty-about-ones-own-opinion) | Yang and Brandenburger, 2026 | Yes to both questions: two people who are certain of each other's opinions, and so on without end, must agree, and a true fact that both are certain of in this way is common knowledge, also if they are not sure of their own opinions. | whole | [yang-brandenburger-agreement-no-reflection/Main.lean](proofs/open-problems-solved/yang-brandenburger/yang-brandenburger-agreement-no-reflection/Main.lean) |
 | [104. Does more capacity in a payment network always help payments go through?](#problem-104-more-capacity-can-make-a-payment-less-likely-to-go-through) | Goel and Ramseyer, 2020 | No. On a network of eight nodes, raising the capacity of one channel strictly lowers the share of states in which a certain payment goes through. | whole | [Main.lean](proofs/open-problems-solved/goel-ramseyer-monotone-liquidity/Main.lean) |
 | [106. How far can the number of models behind a cautious risk rule fall when the level rises a little?](#problem-106-a-small-step-in-the-level-can-halve-the-number-of-models) | Assa, 2026 | Yes, by any amount: on eight states there is a rule that needs eight probability models at the level five eighths and at most four just above it, and with more states the drop can be made as large as one likes. This is the first of three open questions in the paper. | whole | [Main.lean](proofs/open-problems-solved/assa-2026-choquet-quantile-drop/Main.lean) |
+| [109. Are finitely many signals always enough when news passes through two mediators?](#problem-109-news-through-two-mediators-can-need-infinitely-many-signals) | Arieli, Babichenko and Sandomirskiy, 2022 | Not always. There are two mediators and two states for which the best outcome of the sender uses infinitely many different beliefs, and every outcome with finitely many beliefs is strictly worse for the sender. | whole | [Counterexample.lean](proofs/open-problems-solved/arieli-babichenko-sandomirskiy-two-mediators/Counterexample.lean) |
+| [110. Does a forecast that is scored on two independent observations always extend to dependent ones?](#problem-110-a-forecast-scored-on-two-independent-observations-need-not-extend-to-dependent-ones) | Casalaina-Martin, Frongillo, Morgan and Waggoner, 2017 | No, not in general. There is a property of three outcomes that one report and two observations bring out, but that no property of all joint distributions, brought out by one report, extends. With two reports an extension exists for it. | whole | [Main.lean](proofs/open-problems-solved/casalaina-martin-frongillo-morgan-waggoner-2017-multi-obs-extension/Main.lean) |
+| [112. Are the two error bounds behind a nearly waste-free way to pay for a public project tight?](#problem-112-two-error-bounds-for-paying-for-a-public-project-one-is-tight-one-is-not) | Guo, 2026 | One is and one is not. The bound on the error after many rounds (Lemma 4.2) is tight up to a constant factor. The bound on the price of leaving out the own report (Lemma 4.6) is not: it grows only with the square of the number of rounds and not exponentially. | whole | [Whole.lean](proofs/open-problems-solved/guo-2026-public-project-bounds/Whole.lean) |
+| [113. Does trading before the opening always have a linear equilibrium when an insider takes part?](#problem-113-trading-before-the-opening-does-not-always-have-a-linear-equilibrium) | Medrano and Vives, 2001 | Not always. With two rounds, a small chance of an early opening and competitive traders who are nearly risk neutral, there is no linear equilibrium. So the conjecture fails in its first half, existence. Whether there can be more than one is not treated. | whole | [Existence.lean](proofs/open-problems-solved/medrano-vives-existence/Existence.lean) |
 | [114. Can fixed prices for reports always earn more than one third of what the information is worth?](#problem-114-fixed-prices-for-reports-always-earn-more-than-one-third-of-the-value-of-information) | Zhang, Liu and Wang, 2026 | Yes. When each alternative has two possible values, fixed prices can always earn more than one third of what full information is worth: at least 1003/3000 of it, for every number of alternatives. | whole | [Main.lean](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
@@ -111,6 +115,9 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [99. Can market makers who quote at random or follow a common signal end up at other prices than those of the plain equilibrium?](#problem-99-chance-and-common-signals-bring-no-new-prices-when-one-middle-price-fits) | Onger and Foscari, 2026 | A part: no, whenever only one middle price fits the values of the asset. Then the best quotes are almost surely those of the equilibrium without chance. The case of several such middle prices stays open. | part | [Main.lean](proofs/open-problems-solved/onger-foscari-msne-ce-market-making/Main.lean) |
 | [103. How much computation does it take to decide whether a fire sale comes to rest?](#problem-103-to-decide-whether-a-fire-sale-comes-to-rest-is-np-hard) | Bertschinger, Hoefer, Krogmann, Lenzner, Schuldenzucker and Wilhelmi, 2023 | Solved in part. Deciding whether a fire sale game with concave price impact has a pure Nash equilibrium is NP-hard, already for one fixed value of the price parameter between zero and one and one fixed leverage cap. The exact complexity class remains open. | part | [Main.lean](proofs/open-problems-solved/bertschinger-2023-fire-sale-existence-complexity/Main.lean) |
 | [105. Does a seller go through cycles of honesty and deception when each change costs something?](#problem-105-when-changing-costs-much-the-cycle-of-trust-stops) | Arcaklioglu and Eksin, 2026 | Solved in part, for the paper's approximate cycle payoff: when a change between honesty and deception costs much, never changing beats every cycle, and when it costs little some cycle beats both policies that never change. The actual trust process is not covered. | part | [Main.lean](proofs/open-problems-solved/arcaklioglu-eksin-2026-switching-cost-bands/Main.lean) |
+| [107. Does a convex loss for conditional value at risk need a report of at least three numbers?](#problem-107-two-numbers-are-enough-for-conditional-value-at-risk-when-payoffs-have-a-floor) | Finocchiaro, Frongillo and Waggoner, 2021 | A part: two numbers are enough, for all distributions with a finite mean on a common interval that is bounded below. For distributions on the whole real line the conjecture remains undecided. | part | [MeasureCVaR.lean](proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/MeasureCVaR.lean) |
+| [108. Which limit on favorable advice is best in repeated cheap talk?](#problem-108-up-to-memory-four-the-most-generous-limit-that-still-works-is-the-best) | Wang, 2026 | Part of an open problem, in the paper's two-state model. Up to memory four the temporally closed restrictions are nested, and the best one is the largest that is still enforceable. At memory five no single ranking holds for all discount factors. Memory five and more stay open. | part | [Main.lean](proofs/open-problems-solved/wang-2026-optimal-temporally-closed-restriction/Main.lean) |
+| [111. Can the revenue of a first-price auction with learning bidders fall to its lower bound?](#problem-111-the-lowest-revenue-of-a-first-price-auction-is-approached-but-not-reached) | Zhang, 2026 | A part: with two buyers and uniform values, no equilibrium reaches the bound. For one explicit prior the bound is still the exact guarantee, as an infimum. For which priors it is exact stays open. | part | [Main.lean](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -2571,7 +2578,7 @@ $$
 
 for every number of rounds $T\ge 1$, every $\mu$ with $0\lt\mu\le 1$ and every linear equilibrium. The precision rises from round to round, so the bound holds in all rounds. The same statement holds, with another $C$, for every linear equilibrium with demand schedules (Proposition A1 of the article).
 
-*What it does not say.* With market orders, linear equilibria are those of Proposition 9.3 in the chapter by Vives. That one exists for each $T$ when $0\lt\mu\lt 1$ is not proved, neither by the authors nor here. With demand schedules the authors state that there is exactly one linear equilibrium, with the proof on request; that result is theirs. The bound for demand schedules is not one of their conjectures. The bounds can be very large when $\gamma$ is close to one.
+*What it does not say.* With market orders, linear equilibria are those of Proposition 9.3 in the chapter by Vives. The bound speaks of every linear equilibrium, but with market orders there is not always one. For some values of the parameters none exists, already with two rounds; this has an entry of its own on this page. With demand schedules one always exists. The authors state this, and that it is the only one, in Proposition A1, with the proof on request; that result is theirs. The bound for demand schedules is not one of their conjectures. The bounds can be very large when $\gamma$ is close to one.
 
 *Lean.* The file is [Main.lean](proofs/open-problems-solved/medrano-vives-precision-bound/Main.lean), and the theorem to read is `precision_uniform_bound`. The case of demand schedules is in [Demand.lean](proofs/open-problems-solved/medrano-vives-precision-bound/Demand.lean), theorem `demand_precision_uniform_bound`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/medrano-vives-precision-bound/Main.lean`. The same holds for the second file. The files start from the equations and the second-order conditions of Proposition 9.3 and of Proposition A1. That these describe the trading game is the work of the authors and is not in the files. Lean also proves that an equilibrium with demand schedules exists (`demand_equilibrium_exists`), which the authors state with the proof on request. A case with two rounds in exact fractions (`concreteEquilibrium2`) shows that the conditions for market orders can be met.
 
@@ -2837,6 +2844,149 @@ A set of probabilities represents $v$ at the level $\alpha$ if each event that d
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at the author's list on arXiv, at OpenCitations and Semantic Scholar, which list no work that cites it, at Crossref, and at Zenodo. We found no earlier solution. A general web search was refused, and OpenAlex answered only in part. Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/assa-2026-choquet-quantile-drop/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 109: News through two mediators can need infinitely many signals
+
+*Who asked.* Itai Arieli, Yakov Babichenko and Fedor Sandomirskiy, Bayesian Persuasion with Mediators, [arXiv 2203.04285](https://arxiv.org/abs/2203.04285), version 2 of 11 September 2022, Section 5, page 17, among the open problems:
+
+"What is the minimal number of signals sufficient for optimal persuasion with $n\ge2$ mediators? We do not know even whether a finite number of signals is sufficient for two mediators and a binary state."
+
+A sender knows whether an asset is good or bad and decides beforehand what to report in each case. The report goes to a first mediator, from there to a second, and then to a receiver, who acts on it. Each mediator has interests of its own and may pass on less than it got, but cannot add anything. What the receiver finally learns is a belief $q$, the chance that the asset is good. All payoffs are functions of $q$. With one mediator, as many signals as states are enough, as the authors show.
+
+*The answer.* Not always. We give payoffs and a starting belief for which the best outcome of the sender uses infinitely many different beliefs, and every feasible outcome with finitely many beliefs is strictly worse for the sender. So for two mediators no finite number is enough in all cases. The proof uses the authors' own description of what the sender can achieve (their Theorem 4.2).
+
+*What it means for prices and markets.* News about a firm often passes through several hands, such as an analyst and then a broker, before a buyer sees it. Ratings and recommendations come on a scale with a few steps. With one intermediary a scale with as many steps as there are states costs the sender nothing. With two, a finite scale can cost something, however fine it is. The reason lies with the first intermediary. It could hold back a part of the news, and what the second would then let pass depends on which reports are still in use. Each new report near the end of the scale removes one more such temptation, and in the example there are infinitely many of them. We do not say how much is lost with a long but finite scale.
+
+*An example with invented figures.* An asset is good with a chance of $15$ percent. In the best outcome for the sender, the buyer learns with a chance of $73.17$ percent that it is certainly bad, and with $21.83$ percent that the chances are even. In the other $5$ percent of cases the buyer holds a high belief: $85$ percent with a chance of $2.5$ percent, $80$ with $1.25$, $77.5$ with $0.625$, and so on. Each time the chance and the distance to $75$ percent are cut in half, without end.
+
+Now stop the list at $80$ percent, and let the chances of $0$ and $50$ percent be $72.5$ and $23.75$ percent, so that the mean stays at $15$. Count the payoff of the first mediator in millions of euros. If it passes everything on, it gets $281.25$ euros in the mean. If it pools all cases of $50$ percent with a part of those of $0$ into one report of $27.8$ percent, it gets $285.71$ euros, and the second mediator lets this pass. So the shortened list does not reach the buyer as planned. In the full list the reports below $80$ percent bring the first mediator just these $4.46$ euros, and the pooled report would not pass the second mediator beside them.
+
+*The exact theorem.* The starting belief is $p=\frac{3}{20}$. A distribution of beliefs is a distribution on $[0,1]$ with the mean $p$. It is a contraction of another one if it arises when beliefs of that one are pooled. Let $M_2$ be the set of distributions that no contraction beats for the second mediator, and $M_1$ the set of those in $M_2$ that no contraction in $M_2$ beats for the first. By Theorem 4.2 of the paper the best payoff of the sender is the largest mean payoff over the distributions in $M_1$ with the mean $p$. There are continuous payoffs $v_1$ and $v_2$ for the two mediators and a bounded, upper semicontinuous payoff $v_S$ for the sender, and there is a distribution $\mu^{\ast}$ in $M_1$ with the mean $p$, such that for all $\mu$ in $M_1$ with the mean $p$
+
+$$
+E_\mu[v_S]\le E_{\mu^{\ast}}[v_S],\qquad\text{and}\qquad E_\mu[v_S]\lt E_{\mu^{\ast}}[v_S]\quad\text{if }\mu\text{ has finitely many beliefs.}
+$$
+
+*What it does not say.* For many payoffs finitely many signals are enough, as in Example 4.3 of the paper. The payoffs here are built for the purpose. Signals are counted by the different beliefs they lead to, as the authors do in that example. The first sentence of the question, on the least number for each number of mediators, is answered only for two mediators, and only so far that no finite number works for all payoffs.
+
+*Lean.* The file is [Counterexample.lean](proofs/open-problems-solved/arieli-babichenko-sandomirskiy-two-mediators/Counterexample.lean), and the theorem to read is `counterexample_two_mediators_binary_state`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/arieli-babichenko-sandomirskiy-two-mediators/Counterexample.lean`. Lean starts from the sets $M_1$ and $M_2$. That they describe the game with two mediators is Theorem 4.2 of the paper, which is cited and not proved in Lean.
+
+*Known before.* The model, the description by $M_1$ and $M_2$, the result for one mediator and the question are the work of Arieli, Babichenko and Sandomirskiy. They also show an example in which two mediators make three signals necessary for two states (Example 4.3). Related models in which several informed senders move one after another are due to Li and Norman and to Wu.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, whose newest version is version 2, at the authors' lists on arXiv, at OpenCitations, which lists no work that cites it, at Crossref, which shows no journal version, and at Zenodo. We found no earlier solution. Semantic Scholar and a general web search did not answer. OpenAlex was not asked, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/arieli-babichenko-sandomirskiy-two-mediators/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 110: A forecast scored on two independent observations need not extend to dependent ones
+
+*Who asked.* Sebastian Casalaina-Martin, Rafael Frongillo, Tom Morgan and Bo Waggoner, Multi-Observation Elicitation, COLT 2017, PMLR 65, pages 449 to 464 ([arXiv 1706.01394](https://arxiv.org/abs/1706.01394), version 1 of 5 June 2017), Section 3, page 5 in both:
+
+"More fundamentally, it is not clear whether such extensions should generally exist. (Proving or constructing a counterexample is an interesting open problem.)"
+
+A forecaster reports a number about an unknown distribution $p$ and is charged a loss after the outcome is seen. The report with the least expected loss is then the property of $p$ that the loss brings out. The variance cannot be brought out with one report and one observation, but it can with one report and two independent observations. Two independent draws from $p$ are one draw from the joint distribution $p^2$. So one can ask for a property of all joint distributions of two observations, also dependent ones, that needs only one draw from the joint distribution and agrees with the old property on the $p^2$. For the variance there is one. The authors ask whether there always is.
+
+*The answer.* No. We give a property of distributions on three outcomes that is brought out with one report and two observations. No property on all joint distributions that is elicitable with one report agrees with it on the pairs of independent draws. Elicitable is meant in the sense of the paper's Definition 5, which includes identifiability and allows a link. With two reports an extension does exist for this property.
+
+*What it means for prices and markets.* A market maker or a bank that scores forecasts on several observations likes to treat them as independent. If the property extends, the score still says something definite when they are not, as with two loans hit by the same shock. The result says that this cannot be taken for granted. The paper is about scoring forecasts in general, and the theorem says nothing about how often the problem arises in practice.
+
+*An example with invented figures.* A loan is paid late, paid on time or not paid at all, with the chances $25$, $25$ and $50$ percent. Two loans are drawn independently. Ask: if both end in the same way, how likely is it that both are not paid? The chance that both are not paid is $25$ percent, and that both end in the same one of the other two ways $12.5$ percent. So the answer is $2/3$. A forecaster can be brought to report it with one number $r$: the charge is $(1-r)^2$ if both loans are not paid, $r^2$ if both are late or both on time, and nothing if they differ. The expected charge is $1/12$ at $r=2/3$ and $3/32$, which is more, at $r=1/2$.
+
+Now let the two loans depend on each other, so that always one is late and the other on time. They never end in the same way, and the charge is zero whatever is reported. This score picks out no number there. One could hope for another score that does. The theorem says that none with one report can work for all joint distributions and still give the right answer for all independent pairs.
+
+*The exact theorem.* The outcomes are $0,1,2$. For a distribution $p$ let
+
+$$
+\Gamma(p)=\frac{p_0^2}{p_0^2+p_1^2+p_2^2}.
+$$
+
+It is the only minimizer of an expected loss with one report and two independent observations. It is also identified by two observations: there is a function $V_\Gamma(r,a,b)$ whose mean under $p^2$ is zero exactly for $r=\Gamma(p)$. But one cannot find a real-valued property $\hat{\Gamma}$ of the joint distributions on the nine pairs, a function $V(r,a,b)$ and a link $\psi$ such that
+
+- for every joint distribution $q$ and every number $r$ the mean of $V(r,a,b)$ under $q$ is zero exactly if $r=\hat{\Gamma}(q)$, and
+- $\psi(\hat{\Gamma}(p^2))=\Gamma(p)$ for all $p$ with three positive chances.
+
+Nothing is assumed about $\hat{\Gamma}$, $V$ and $\psi$, not even that they are continuous.
+
+*What it does not say.* An extension need not exist; for some properties, such as the variance, it does. The number of reports is the same on both sides, one. With two reports there is an extension here: report $q(0,0)$ and $q(1,1)+q(2,2)$, two plain expectations, and divide the first by the sum. Properties that a loss brings out without any function $V$ are not covered; the paper's Definition 5 asks for one. By an earlier result of Frongillo and Kash an extension to the mixtures of independent pairs does exist. The pair of loans that always differ is not such a mixture.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/casalaina-martin-frongillo-morgan-waggoner-2017-multi-obs-extension/Main.lean), and the theorem to read is `no_indirect_identifiable_extension`; `gamma_directly_elicitable_2` and `gamma_identifiable_2` say that two observations bring the property out. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/casalaina-martin-frongillo-morgan-waggoner-2017-multi-obs-extension/Main.lean`. The loss is left out in the theorem, which makes it stronger: already the first two parts of the definition cannot be met. That two reports are enough is on paper and not in Lean.
+
+*Known before.* The question, the definitions and the variance as an example are the work of the authors. That a loss on a set of distributions also brings out some extension on the mixtures of that set is due to Frongillo and Kash (2014). New is a property for which the extension to all joint distributions fails.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the arXiv paper, which has only one version, at the printed COLT paper, at twelve works that Semantic Scholar lists as citing it, at the home pages of two of the authors, at Crossref and at Zenodo. We found no earlier solution. OpenAlex was not asked, some pages of the authors could not be opened, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/casalaina-martin-frongillo-morgan-waggoner-2017-multi-obs-extension/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 112: Two error bounds for paying for a public project: one is tight, one is not
+
+*Who asked.* Mingyu Guo, Asymptotically Optimal Public Project Redistribution without Bounded Precision: A Complex-Analytic Proof, [arXiv 2610.10995](https://arxiv.org/abs/2610.10995), version 1 of 7 October 2026, Section 6, Remark 6.2, page 14, on the bounds of Lemma 4.2 and Lemma 4.6:
+
+"We do not know whether either bound is tight for this construction."
+
+A group of $n$ people decides whether to build something that all can use, such as a bridge. Each reports what it is worth to them, and it is built if the sum covers the cost. Payments can be set so that nobody gains by a false report, but then money is left over, and it is lost to the group. The aim is to hand back as much as possible. What a person gets back may not depend on their own report. So the rule must estimate how far the sum of all reports falls short of the cost, for each person from the reports of the others. Guo does this in $m$ rounds: an estimate, then an estimate of its error, and so on. Two errors remain. One is left after $m$ rounds (Lemma 4.2). The other comes from leaving out the own report (Lemma 4.6).
+
+*The answer.* The first bound is tight up to a constant factor: for every number of rounds there are reports for which the error is at least a fixed share of it. The second bound is not tight. The factor $4m2^m$ in it can be replaced by $2m^2$.
+
+*What it means for prices and markets.* The money that such a rule cannot hand back is the price of honest reports. Guo's bounds show that the lost share goes to zero as the group grows, but very slowly, like $1/\log\log n$. With the smaller second bound it goes to zero like $1/\log n$. The remark in the paper says that this would follow. The answer on the first bound says that in the worst case more rounds of the same kind do not bring the remaining error down faster than logarithmically.
+
+*An example with invented figures.* One million people decide on a project. By Theorem 5.2 of the paper the group keeps at least the share $1-2b$ of the best possible total, where $b$ is the sum of the two bounds after the total worth per person is divided out. With the printed bounds the best number of rounds is $9$, and the share is $25.6$ percent. With the smaller second bound the best number is $97$, and the share is $57.5$ percent.
+
+For the first bound take four people and a project that costs $1000$ euros. It is worth $0$, $250$, $250$ and $500$ euros to them. The sum is just the cost, so nothing is missing. After four rounds the estimate still says that $35.06$ euros are missing. The printed bound allows an error of $120$ euros.
+
+*The exact theorem.* The cost is $1$. Let $n\ge3$ and let the reports $\theta_1,\dots,\theta_n$ lie in $[0,1]$ with the sum $s$. Let $\varepsilon_m$ be the error after $m$ rounds when all reports are used, $g_m$ the estimate itself, and $\Phi$ the mean of the $n$ estimates in which each person's own report is left out. Let $H_m=1+\frac{1}{2}+\dots+\frac{1}{m}$. The paper proves $|\varepsilon_m|\le\frac{s}{nH_m}$ and $|\Phi-g_m|\le\frac{4m2^ms}{n^2}$. We show two things.
+
+- For all $m\ge1$ and all reports
+
+$$
+|\Phi-g_m|\le\frac{2m^2s}{n^2}.
+$$
+
+- For every $m\ge2$ and every $n\ge3$ that $2^k$ divides, where $k$ is $\log_2m$ rounded up, there are reports with $s=1$ and
+
+$$
+|\varepsilon_m|\ge\frac{1}{3\pi^2}\cdot\frac{s}{nH_m}.
+$$
+
+*What it does not say.* The best constant in Lemma 4.2 stays open. The examples for it are for the $n$ named above. We do not say that $m^2$ is the right order in the second bound. That the lost share then falls like $1/\log n$ is on paper and uses Theorem 5.2 of the paper. The two results are about this construction and not about all ways to hand money back.
+
+*Lean.* The file is [Whole.lean](proofs/open-problems-solved/guo-2026-public-project-bounds/Whole.lean), and the theorems to read are `lemma46_polynomial_bound` for the second bound and `lemma42_tight_harmonic` for the first. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/guo-2026-public-project-bounds/Whole.lean`. The definitions of the estimates are those of the paper. Theorem 5.2 of the paper is not in Lean.
+
+*Known before.* The mechanism, both bounds and the remark on what a smaller second bound would give are the work of Guo. That the lost share can go to zero was conjectured by Naroditskiy and others (2012). The formula with a cosine integral, on which both of our proofs rest, is the one Guo uses for Lemma 4.2.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its 21 references, at the author's list on arXiv, at OpenCitations and Semantic Scholar, which list no work that cites it, and at Zenodo. We found no earlier solution. A general web search was refused, OpenAlex was not asked, and two older works that the paper cites could not be opened. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/guo-2026-public-project-bounds/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 113: Trading before the opening does not always have a linear equilibrium
+
+*Who asked.* Luis Angel Medrano and Xavier Vives, Strategic Behavior and Price Discovery, RAND Journal of Economics 32(2), 2001, pages 221 to 248. On page 229 they write:
+
+"We conjecture that the linear equilibrium exists and is unique for all parameter configurations."
+
+Before some exchanges open, orders are collected and trial prices are shown in several rounds. In each round the market may open, and only then do the orders count. Many small informed traders each know a little about the value. One insider knows it exactly and takes into account how the own orders move the price. The number $\mu$ is the share of the insider among the informed. Others trade for reasons of their own, and competitive market makers set the price from the sum of all orders. An equilibrium is linear if all orders and prices are linear in what each side knows.
+
+*The answer.* Not always. With two rounds, a small chance of an early opening and competitive traders who are nearly risk neutral, there is no linear equilibrium. So the conjecture fails in its first half, existence. Whether there can be more than one linear equilibrium is not treated.
+
+*What it means for prices and markets.* Models of this kind are used to say how much trial prices reveal and when an insider misleads the others. Such statements describe an equilibrium, so one has to know that there is one. Here is what goes wrong. Small traders who hardly mind risk trade a lot on what they know, and their orders move the price strongly. If the market will probably stay closed in the first round, the insider can place a false order there at little cost and trade on the wrong price later. For some chances of opening no price rule fits both sides: whatever rule the market makers use, the best replies of the traders do not lead back to it. This does not say that such a market breaks down. It says that this kind of equilibrium cannot describe it, and that a study which uses the model should check existence for its own numbers.
+
+*An example with invented figures.* There are two rounds. Count in units in which the spread of the value at the start, the spread of the noise trade and the spread of the error in each small trader's signal are all one. Let the insider be a fifth of the informed, and let the aversion to risk of the small traders be $0.2$. If the market opens in the first round with a chance of $4$ percent, there is no linear equilibrium. With a chance of $1$ percent there is one, and with $10$ percent too. The gap reaches from about $1.5$ to about $6.7$ percent. These figures were computed and are not in Lean.
+
+*The exact theorem.* Let $\tau_\theta$, $\tau_u$ and $\tau_\varepsilon$ be the precisions (one divided by the variance) of the value at the start, of the noise trade and of the small traders' signals. Let $\rho$ be the aversion to risk of the small traders and $\gamma$ the chance that the market opens in the first of two rounds. In the second it opens for certain. For
+
+$$
+\tau_\theta=\tau_u=\tau_\varepsilon=1,\qquad\rho=\frac{1}{100},\qquad\mu=\frac{1}{2},\qquad\gamma=\frac{1}{100}
+$$
+
+there are no numbers that satisfy the equations and the second-order conditions of a linear equilibrium in Proposition 1 of the article (page 228).
+
+*What it does not say.* The authors base the conjecture on three cases, $\mu=0$, $\mu=1$, and two rounds with a chance of opening in the first that is close enough to zero, and on simulations. None of the three cases is contradicted. In the example above, too, there is an equilibrium again when the chance is small enough. Uniqueness, equilibria that are not linear and more than two rounds are not treated. With demand schedules, that is, orders that depend on the price, a linear equilibrium always exists (Proposition A1 of the article). Our result on the limit to what the price can learn, which has an entry of its own on this page, speaks of every linear equilibrium and is not touched.
+
+*Lean.* The file is [Existence.lean](proofs/open-problems-solved/medrano-vives-existence/Existence.lean), and the theorem to read is `market_order_nonexistence`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/medrano-vives-existence/Existence.lean`. The file starts from the equations and the second-order conditions of Proposition 1. That these describe the trading game is the work of the authors and is not in the file. That the conditions can be met for other numbers is shown by the case `concreteEquilibrium2` in the file for the limit to what the price can learn.
+
+*Known before.* The model, the equations, the conjecture and the three cases named above are the work of Medrano and Vives; the case $\mu=0$ goes back to Vives (1995). That a linear equilibrium can fail to exist is known for other models of trade with insiders: Yang and Zhu (2017) show it for a model of Madrigal (1996), and Huddart, Hughes and Levine (2001) for an insider who must publish each trade.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the article, at the draft of Chapter 9 of Information and Learning in Markets by Vives, at the titles and abstracts of the $85$ works that Semantic Scholar lists as citing the article, at Crossref, arXiv and Zenodo, and at older models of the same kind. We found no earlier report that existence fails. Not opened: the printed book by Vives (2008), two working papers of the article, Holden and Subrahmanyam (1994) and Takayama (2021). OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/medrano-vives-existence/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
 ## Problem 114: Fixed prices for reports always earn more than one third of the value of information
 
@@ -3537,3 +3687,107 @@ Always deceiving earns $G(0)$, and always being honest earns $G(1)=p_h$.
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at both authors' lists on arXiv, at Crossref, at OpenCitations and Semantic Scholar, which list no work that cites it, and at Zenodo. We found no earlier solution. A general web search on the same day showed only the paper itself and neighboring work, and no earlier answer. OpenAlex and Google Scholar were not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/arcaklioglu-eksin-2026-switching-cost-bands/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 107: Two numbers are enough for conditional value at risk when payoffs have a floor
+
+*Who asked.* Jessie Finocchiaro, Rafael Frongillo and Bo Waggoner, Unifying Lower Bounds on Prediction Dimension of Consistent Convex Surrogates, NeurIPS 2021, volume 34, pages 22046 to 22057, page 9 ([arXiv 2102.08218](https://arxiv.org/abs/2102.08218), version 1 of 16 February 2021, Section 6, page 12, after Corollary 19):
+
+"As first shown by Fissler et al. (2016), the pair ($\mathrm{CVaR}_\alpha, q_\alpha$) is jointly indentifiable and elicitable, but not by any convex loss (Fissler, 2017, Prop. 4.2.31). We conjecture the stronger statement $\mathrm{elic}_{\mathrm{cvx}}(\mathrm{CVaR}_\alpha) \ge 3$, which if true would constitute an interesting gap between elicitation complexity for identifiable and convex-elicitable properties."
+
+The outcome is a payoff. Conditional value at risk at the level $\alpha$ is the average payoff in the worst share $\alpha$ of the cases, with the sign turned, so that a positive number is a loss. A forecaster reports some numbers and is charged a loss that depends on the report and on the outcome. The loss does its job if every report with the least expected loss gives the right risk through a fixed rule, the link. The question is how many numbers the report must have when the loss is convex in the report. The conjecture names no class of distributions.
+
+*The answer.* Finocchiaro, Frongillo and Waggoner (NeurIPS 2021) conjecture that a convex loss for conditional value at risk needs at least three dimensions. We show that two are enough when all distributions live on a common interval that is bounded below, such as $[0, 1]$ or the positive half-line. The loss is explicit, finite and convex on the whole plane. For distributions on the whole real line the conjecture remains undecided.
+
+*What it means for prices and markets.* A bank that forecasts its conditional value at risk can be scored, and a model can be fitted to data, only through a loss of this kind. Convex losses are wanted because the search for the best report then has no false minima. The result says that a report of two numbers is enough when the payoff cannot fall below a known floor, as with the price of a share, which is never negative. Without a floor the question stays open. The theorem says nothing about how well such a fit works on real data.
+
+*An example with invented figures.* An investment pays $1$, $2$ or $3$ euros with equal chances, and $\alpha=1/3$. The worst third of the cases is the payoff of $1$ euro, so the conditional value at risk is $-1$ euro: even then nothing is lost. All payoffs are at least $1$ euro, so the theorem below applies with $m=1$ and the link is the second number with the sign turned. The report $(-1/6,1)$ is charged $-1/6$ whatever the outcome. No report has a lower expected loss. The report $(-1/2,1)$ is charged $1/2$, $-1/2$ and $-1/2$ for the three payoffs, which is $-1/6$ on average as well. The two best reports differ in the first number, but both have the second number $1$, and the link gives $-1$ euro. Reports with another second number do worse: $(-1/6,2)$ has the expected loss $0$ and $(-1/6,0)$ has $1/3$.
+
+*The exact theorem.* Let $0\lt\alpha\lt1$, let $m$ be a real number, and put $b=m-1$. For a report $(u_1,u_2)$ and an outcome $y$ take the loss and the link
+
+$$
+L(u_1,u_2,y)=\max\left(u_1,\left(1-\frac{1}{\alpha}\right)u_1-u_2(y-b)+\frac{u_2^2}{2}\right),\qquad \psi(u_1,u_2)=-u_2-b.
+$$
+
+The loss is finite and convex in $(u_1,u_2)$ on the whole plane for every $y$. For every probability distribution with a finite mean and no mass below $m$, the expected loss is finite at every report, a report with the least expected loss exists, and the link gives the conditional value at risk at every such report. The loss and the link depend on $\alpha$ and $m$ only, not on the distribution. So the least number of dimensions is at most two for every class of distributions on a common interval that is bounded below.
+
+*What it does not say.* Nothing is claimed for distributions on the whole real line, where the conjecture remains undecided. The case of a common upper bound without a lower one is not part of the checked result. That one dimension is not enough is a result of the paper (Corollary 19), under its own assumptions on the class; it is not proved in Lean. The related notion of convex consistency dimension is not treated.
+
+*Lean.* The file is [MeasureCVaR.lean](proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/MeasureCVaR.lean), and the theorems to read are `all_laws_bounded_below`, which is the theorem above, and `uniform01_instance`, the case of the uniform distribution on $[0,1]$. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/MeasureCVaR.lean`. The paper also asks that the loss be lower semicontinuous. It is continuous, as its formula shows; this is not stated in Lean.
+
+*Known before.* The conjecture and the definition of convex elicitation complexity used here are the authors' own; the general notion of elicitation complexity is older (Lambert and others, 2008; Frongillo and Kash, 2020, both as cited in the paper). Conditional value at risk and the quantile are elicited together by a loss that is not convex (Fissler and Ziegel, 2016), and by no convex loss when the report is that pair itself (Fissler, 2017, as cited in the paper). The formula for conditional value at risk as the least value of a convex function is due to Rockafellar and Uryasev (2000), and the proof rests on it. New is the change of coordinates: the report is not the pair itself, and in the new coordinates the loss is convex.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, whose arXiv version 1 is the only one, at later papers on elicitation, at Crossref, at OpenCitations, which lists no work that cites the arXiv version, and at Zenodo. We found no earlier solution. Semantic Scholar and a general web search were refused, and OpenAlex was not asked. The theses of Finocchiaro and Fissler were not opened. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 108: Up to memory four, the most generous limit that still works is the best
+
+*Who asked.* Haohui Wang, Observable Self-Restraint in Repeated Cheap Talk, [arXiv 2610.33390](https://arxiv.org/abs/2610.33390), version 4 of 6 December 2026, Section 4.4 (page 29) and Section 6 (pages 33 and 34):
+
+"Two questions remain open. The first is the optimal restriction. Under temporal closure, enforceability reduces design to a single number, the cost of a favorable recommendation at the empty record, and the restrictions studied here bring that cost lower than rolling quotas do. Which restriction brings it lowest for a given discount factor and memory is not known."
+
+An adviser learns each period whether the state is good or bad and says "act" (a favorable recommendation) or not. The adviser gains whenever the advice is to act; the listener wants to act only in the good state. The adviser accepts a rule that says after which records of recent advice a favorable recommendation is allowed. With memory $N$ the rule looks at the last $N-1$ periods. It is temporally closed if a record stays allowed when favorable recommendations in it are taken away or moved further back. The cost at the empty record is what the adviser gives up later by using a favorable recommendation now. If it is at least the gain in the bad state, the rule is enforceable: the adviser keeps the recommendation for the good state.
+
+This is not the question of the entry on how close repeated cheap talk comes to its ceiling, which is from the same paper. That one asks how close rules with finite memory can come to the highest payoff.
+
+*The answer.* Wang asks which temporally closed restriction makes a favorable recommendation cheapest for a given discount factor and memory. We answer a part, in the paper's two-state model. Up to memory four these restrictions are nested, and the best one is the largest that is still enforceable. At memory five no single ranking holds for all discount factors: two restrictions change places between $1/2$ and $9/10$.
+
+*What it means for prices and markets.* Analysts and advisers gain from saying "buy" more often than their clients should hear it, and a limit on how often they may say it can make the word credible. The best rule here is the most generous one that still keeps the adviser honest. With a short memory all rules of this kind can be put in one order from strict to generous, so a designer goes down the list and stops at the last one that works. With a memory of five periods there are rules of which neither is more generous than the other, and which of them is cheaper depends on how patient the adviser is. This is a model with two states and not a study of real advisers.
+
+*An example with invented figures.* The good state has probability $1/2$. The adviser gains $1$ euro from a favorable recommendation in the good state and $9$ cents in the bad one. The memory is five, so a rule looks at the last four periods. The first rule allows a favorable recommendation if there was at most one in the last four periods. The second allows it if there was none in the last period. If the discount factor is $1/2$, the cost at the empty record is $1093/11605$ euros, about $9.4$ cents, under the first rule and $20$ cents under the second. If it is $9/10$, the cost is about $31.5$ cents under the first and $9/29$ euros, about $31.0$ cents, under the second. All four costs are above $9$ cents, so both rules keep the adviser honest in both cases. Of these two, the first is cheaper for the impatient adviser and the second for the patient one.
+
+*The exact theorem.* The good state has probability $p$ with $0\lt p\lt1$, the gains are $1$ in the good state and $\ell$ in the bad one with $0\lt\ell\lt1$, and the discount factor is $\beta$ with $0\lt\beta\lt1$. Three things hold.
+
+First, if one temporally closed restriction contains another, its cost at the empty record is at most as high.
+
+Second, for memory $2$, $3$ and $4$ there are $2$, $4$ and $8$ temporally closed restrictions, if two that allow the same records among those that can occur are counted once. They are nested, each inside the next. So the largest enforceable one has the least cost among all enforceable ones, for all $p$, $\beta$ and $\ell$. If none is enforceable, nothing is claimed.
+
+Third, for memory $5$, $p=1/2$ and $0\lt\ell\le1093/11605$, the two rules of the example are both enforceable at $\beta=1/2$ and at $\beta=9/10$. The first has the lower cost at $\beta=1/2$ and the higher cost at $\beta=9/10$. So no single ranking of the temporally closed restrictions fits all discount factors.
+
+*What it does not say.* Which restriction is best at memory five or more stays open. Two rules change places at memory five; we do not say that the best rule changes from one to the other. More than two states are not covered, nor are restrictions that are not temporally closed. The paper shows that such restrictions can do better.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/wang-2026-optimal-temporally-closed-restriction/Main.lean), and the theorems to read are `cost_antimono_of_subset`, `optimal_n2`, `optimal_n3`, `optimal_n4`, `b1_b2_crossing_enforceable` and `no_beta_independent_order_n5`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/wang-2026-optimal-temporally-closed-restriction/Main.lean`. Lean works with the payoff of an adviser who recommends action in the good state only, whenever it is allowed. The paper uses the best payoff the adviser can reach under the restriction. The two agree whenever the restriction is enforceable; this short step is on paper and not in Lean.
+
+*Known before.* The model, the notion of temporal closure and the test at the empty record are the work of Wang. The paper also shows that allowing one more record weakly lowers the cost (page 25), and its Table 1 (page 44) counts $8$ restrictions at memory four and $19$ at memory five. New is that the restrictions up to memory four are nested, with the best one that follows, and that two of them change places at memory five.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, whose newest version is version 4, at its references, at OpenCitations, which lists no work that cites it, and at Zenodo. We found no earlier solution. Semantic Scholar and a general web search were refused, OpenAlex was not asked, and the author's own page and SSRN were not opened. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/wang-2026-optimal-temporally-closed-restriction/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 111: The lowest revenue of a first-price auction is approached but not reached
+
+*Who asked.* Linchen Zhang, Coarse Revenue Guarantee in First Price Auction and Beyond, [arXiv 2610.24901](https://arxiv.org/abs/2610.24901), version 1 of 17 October 2026, Section 7, page 25, after Theorem 4:
+
+"Whether some other BCCE attains the bound is left open."
+
+And in the conclusion, page 30:
+
+"Away from common values, the paper gives only a lower bound on the guarantee, and it is not known whether the bound is attained, or by which coupling of bids and values."
+
+BCCE stands for Bayes coarse correlated equilibrium. Here a joint distribution of values and bids is one if no buyer would gain on average by using one fixed bid all the time instead. Bidding programs that learn from the past without regret lead to such outcomes. The seller asks for the least mean revenue over all of them, the coarse revenue guarantee. If all buyers have the same value, the paper finds it. If values differ, it proves a lower bound.
+
+*The answer.* With two buyers and uniform values, no equilibrium reaches the bound. For one explicit prior the bound is still the exact guarantee, as an infimum: there are equilibria whose revenue comes as close to it as one likes. For which priors the bound is the exact guarantee stays open.
+
+*What it means for prices and markets.* Bids in online auctions are often placed by programs that learn. The bound says how badly a seller can do with them. The result says that, for the prior given here, the bound cannot be improved, so a seller who counts on more counts on something that need not hold. It also shows what the bad case looks like: with low values the two bids are almost equal and almost nothing, and the buyer who wants the good more wins by a tiny margin.
+
+*An example with invented figures.* The value of each buyer is uniform between $0$ and $100$ euros. If the first value is above $80.14$ euros, the second is the same. If it is below, the two values add up to $80.14$ euros. The mean of the higher value is $66.06$ euros. The bound on the mean revenue is $1.83$ euros. Now let the buyers bid as follows. If the values differ, the buyer with the higher value bids $10$ cents and the other nothing. If they are the same, both bid the same amount, which rises with the value: at the value of $90$ euros it is $9.42$ euros. Neither buyer gains by a fixed bid. The mean revenue is $1.93$ euros, $10$ cents above the bound. With a margin of $1$ cent instead of $10$ it is $1$ cent above the bound. With no margin at all both would bid nothing when the values differ. Then each would win half the time, and the good would no longer go to the one who wants it more.
+
+*The exact theorem.* Two buyers have values $v_1,v_2$, each uniform on $[0,1]$, with any joint distribution. They bid $a_1,a_2\ge0$. The higher bid wins and is paid, and equal bids win with the chance $\frac{1}{2}$ each. Let $m_2$ be the mean of the higher value, and let
+
+$$
+R(K)=\int_0^1\frac{\max(q^2/2-K,0)}{q}dq.
+$$
+
+Let $\tilde{K}$ with $0\lt\tilde{K}\lt\frac{1}{2}$ solve $m_2-2\tilde{K}=R(\tilde{K})$. The bound is $R(\tilde{K})$. In every equilibrium the mean revenue is at least $R(\tilde{K})$. If $m_2\gt\frac{1}{2}$, that is, if the values are not always equal, it is strictly more.
+
+Now let $w$ in $(\frac{2}{3},1)$ solve $2w^2(1+\log w)=1$, about $0.8014$, and let $v_2=w-v_1$ if $v_1\le w$ and $v_2=v_1$ if $v_1\gt w$. For this prior $\tilde{K}=\frac{w^2}{2}$, and for every $\eta\gt0$ there is an equilibrium with a mean revenue below $R(\tilde{K})+\eta$.
+
+*What it does not say.* For which priors the bound is the exact guarantee stays open, also for two buyers with independent uniform values. That no equilibrium reaches the bound is shown in Lean for uniform values only; for the other distributions of the paper's Assumption 1 the same argument is on paper. Three or more buyers are not treated.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean), and the theorems to read are `theorem4_lower_bound_unif_n2`, `exact_attainment_impossible_n2` and `pooling_reversal_exact_crg_infimum`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean`. The auction, the condition on fixed bids for both buyers and the uniform distribution are defined in the file, and the lower bound is proved there for this case. The solution $\tilde{K}$ is taken as given in the first two theorems.
+
+*Known before.* The auction, the notion of the guarantee, the lower bound (Theorem 4) and the remark that identical bids do not reach it are the work of Zhang. The idea of giving the buyer with the higher value a tiny margin is in the paper too (page 24). The same guarantee under a stricter notion of equilibrium is due to Bergemann, Brooks and Morris (2017). New are the proof that no equilibrium reaches the bound and the prior for which it is exact.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at OpenCitations, which lists no work that cites it, at Crossref, which shows an SSRN copy and no journal version, and at Zenodo. We found no earlier solution. Semantic Scholar did not have the paper, a general web search was refused, and OpenAlex was not asked. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

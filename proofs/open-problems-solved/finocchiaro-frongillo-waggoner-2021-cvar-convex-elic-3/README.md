@@ -1,0 +1,35 @@
+# Two numbers are enough for conditional value at risk when payoffs have a floor
+
+Does a convex loss for conditional value at risk need a report of at least three numbers?
+
+*Who asked.* Jessie Finocchiaro, Rafael Frongillo and Bo Waggoner, Unifying Lower Bounds on Prediction Dimension of Consistent Convex Surrogates, NeurIPS 2021, volume 34, pages 22046 to 22057, page 9 ([arXiv 2102.08218](https://arxiv.org/abs/2102.08218), version 1 of 16 February 2021, Section 6, page 12, after Corollary 19):
+
+"As first shown by Fissler et al. (2016), the pair ($\mathrm{CVaR}_\alpha, q_\alpha$) is jointly indentifiable and elicitable, but not by any convex loss (Fissler, 2017, Prop. 4.2.31). We conjecture the stronger statement $\mathrm{elic}_{\mathrm{cvx}}(\mathrm{CVaR}_\alpha) \ge 3$, which if true would constitute an interesting gap between elicitation complexity for identifiable and convex-elicitable properties."
+
+The outcome is a payoff. Conditional value at risk at the level $\alpha$ is the average payoff in the worst share $\alpha$ of the cases, with the sign turned, so that a positive number is a loss. A forecaster reports some numbers and is charged a loss that depends on the report and on the outcome. The loss does its job if every report with the least expected loss gives the right risk through a fixed rule, the link. The question is how many numbers the report must have when the loss is convex in the report. The conjecture names no class of distributions.
+
+*The answer.* Finocchiaro, Frongillo and Waggoner (NeurIPS 2021) conjecture that a convex loss for conditional value at risk needs at least three dimensions. We show that two are enough when all distributions live on a common interval that is bounded below, such as $[0, 1]$ or the positive half-line. The loss is explicit, finite and convex on the whole plane. For distributions on the whole real line the conjecture remains undecided.
+
+*What it means for prices and markets.* A bank that forecasts its conditional value at risk can be scored, and a model can be fitted to data, only through a loss of this kind. Convex losses are wanted because the search for the best report then has no false minima. The result says that a report of two numbers is enough when the payoff cannot fall below a known floor, as with the price of a share, which is never negative. Without a floor the question stays open. The theorem says nothing about how well such a fit works on real data.
+
+*An example with invented figures.* An investment pays $1$, $2$ or $3$ euros with equal chances, and $\alpha=1/3$. The worst third of the cases is the payoff of $1$ euro, so the conditional value at risk is $-1$ euro: even then nothing is lost. All payoffs are at least $1$ euro, so the theorem below applies with $m=1$ and the link is the second number with the sign turned. The report $(-1/6,1)$ is charged $-1/6$ whatever the outcome. No report has a lower expected loss. The report $(-1/2,1)$ is charged $1/2$, $-1/2$ and $-1/2$ for the three payoffs, which is $-1/6$ on average as well. The two best reports differ in the first number, but both have the second number $1$, and the link gives $-1$ euro. Reports with another second number do worse: $(-1/6,2)$ has the expected loss $0$ and $(-1/6,0)$ has $1/3$.
+
+*The exact theorem.* Let $0\lt\alpha\lt1$, let $m$ be a real number, and put $b=m-1$. For a report $(u_1,u_2)$ and an outcome $y$ take the loss and the link
+
+$$
+L(u_1,u_2,y)=\max\left(u_1,\left(1-\frac{1}{\alpha}\right)u_1-u_2(y-b)+\frac{u_2^2}{2}\right),\qquad \psi(u_1,u_2)=-u_2-b.
+$$
+
+The loss is finite and convex in $(u_1,u_2)$ on the whole plane for every $y$. For every probability distribution with a finite mean and no mass below $m$, the expected loss is finite at every report, a report with the least expected loss exists, and the link gives the conditional value at risk at every such report. The loss and the link depend on $\alpha$ and $m$ only, not on the distribution. So the least number of dimensions is at most two for every class of distributions on a common interval that is bounded below.
+
+*What it does not say.* Nothing is claimed for distributions on the whole real line, where the conjecture remains undecided. The case of a common upper bound without a lower one is not part of the checked result. That one dimension is not enough is a result of the paper (Corollary 19), under its own assumptions on the class; it is not proved in Lean. The related notion of convex consistency dimension is not treated.
+
+*Lean.* The file is [MeasureCVaR.lean](MeasureCVaR.lean), and the theorems to read are `all_laws_bounded_below`, which is the theorem above, and `uniform01_instance`, the case of the uniform distribution on $[0,1]$. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/MeasureCVaR.lean`. The paper also asks that the loss be lower semicontinuous. It is continuous, as its formula shows; this is not stated in Lean.
+
+*Known before.* The conjecture and the definition of convex elicitation complexity used here are the authors' own; the general notion of elicitation complexity is older (Lambert and others, 2008; Frongillo and Kash, 2020, both as cited in the paper). Conditional value at risk and the quantile are elicited together by a loss that is not convex (Fissler and Ziegel, 2016), and by no convex loss when the report is that pair itself (Fissler, 2017, as cited in the paper). The formula for conditional value at risk as the least value of a convex function is due to Rockafellar and Uryasev (2000), and the proof rests on it. New is the change of coordinates: the report is not the pair itself, and in the new coordinates the loss is convex.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, whose arXiv version 1 is the only one, at later papers on elicitation, at Crossref, at OpenCitations, which lists no work that cites the arXiv version, and at Zenodo. We found no earlier solution. Semantic Scholar and a general web search were refused, and OpenAlex was not asked. The theses of Finocchiaro and Fissler were not opened. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+The page [Open problems solved](../../../OPEN_PROBLEMS_SOLVED.md) holds this and the other problems. `make verify-open-problems`, in the main folder, runs Lean on all of them. If you know an earlier solution or find an error, please [tell us](https://github.com/sebthedoc/the-price-of-being-right/issues).
