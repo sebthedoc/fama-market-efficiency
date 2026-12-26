@@ -135,6 +135,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25646180"
     description: "Version DOI of edition v53.19"
+  - type: doi
+    value: "10.5281/zenodo.25646283"
+    description: "Version DOI of edition v53.20"
   - type: other
     value: "arXiv:2612.40434"
     description: "arXiv copy, edition v40.1"
