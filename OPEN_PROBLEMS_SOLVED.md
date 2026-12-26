@@ -1,6 +1,6 @@
 # Open problems solved
 
-Other researchers wrote in print that these 112 problems were open. We have solved them, 23 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
+Other researchers wrote in print that these 120 problems were open. We have solved them, 26 of them only in part, and the computer program Lean has checked the theorems of each answer. For each problem this page gives the words in which it was asked, the answer, what it means for prices and markets, the exact theorem, what Lean has checked and what it has not, what was known before, and how we looked for an earlier solution.
 
 If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.md). We will say so here.
 
@@ -95,6 +95,11 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [112. Are the two error bounds behind a nearly waste-free way to pay for a public project tight?](#problem-112-two-error-bounds-for-paying-for-a-public-project-one-is-tight-one-is-not) | Guo, 2026 | One is and one is not. The bound on the error after many rounds (Lemma 4.2) is tight up to a constant factor. The bound on the price of leaving out the own report (Lemma 4.6) is not: it grows only with the square of the number of rounds and not exponentially. | whole | [Whole.lean](proofs/open-problems-solved/guo-2026-public-project-bounds/Whole.lean) |
 | [113. Does trading before the opening always have a linear equilibrium when an insider takes part?](#problem-113-trading-before-the-opening-does-not-always-have-a-linear-equilibrium) | Medrano and Vives, 2001 | Not always. With two rounds, a small chance of an early opening and competitive traders who are nearly risk neutral, there is no linear equilibrium. So the conjecture fails in its first half, existence. Whether there can be more than one is not treated. | whole | [Existence.lean](proofs/open-problems-solved/medrano-vives-existence/Existence.lean) |
 | [114. Can fixed prices for reports always earn more than one third of what the information is worth?](#problem-114-fixed-prices-for-reports-always-earn-more-than-one-third-of-the-value-of-information) | Zhang, Liu and Wang, 2026 | Yes. When each alternative has two possible values, fixed prices can always earn more than one third of what full information is worth: at least 1003/3000 of it, for every number of alternatives. | whole | [Main.lean](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/Main.lean) |
+| [118. Which ways of disagreeing make two experts as informative as they can be?](#problem-118-a-finite-test-for-the-best-patterns-of-disagreement-between-two-experts) | Cheng and Börgers, 2026 | There is an exact finite test for all accuracies. A joint distribution of the two signals is undominated exactly if it lies on the edge of the possible range and neither of two corners beats it, and each comparison takes a few inequalities. This is the first of the open questions in the paper. | whole | [Main.lean](proofs/open-problems-solved/two-experts-undominated/Main.lean) |
+| [120. Can a seller of information earn more than by giving each buyer a signal with their own noise?](#problem-120-a-seller-of-information-does-best-with-a-separate-noise-for-each-buyer) | Admati and Pfleiderer, 1986 | Yes, the first of their two conjectures is true. No feasible way of selling the information earns more than giving each buyer a signal with their own independent noise of one common variance. The second conjecture is not claimed. | whole | [Main.lean](proofs/open-problems-solved/admati-pfleiderer-personalized-allocation/Main.lean) |
+| [121. Do richer arbitrageurs always become less careful if those who hedge with them live long?](#problem-121-arbitrageurs-who-get-richer-do-not-always-become-less-careful) | Kondor and Vayanos, 2019 | A solution exists for all parameters, with all the limits the paper lists. The marginal value of the arbitrageurs' wealth moves with wealth as it does with short-lived hedgers. One property does not always carry over: their dynamic risk aversion falls with wealth if gamma is at most 1, but at some larger gamma it does not. | whole | [KV/Main.lean](proofs/open-problems-solved/kondor-vayanos-existence/KV/Main.lean) |
+| [122. Is the linear equilibrium of a commodity futures market with financial traders always unique?](#problem-122-a-futures-market-with-financial-traders-can-have-three-linear-equilibria) | Goldstein and Yang, 2022 | It is not always unique. If the correlation between the demand shock that nobody can forecast and the return on the other investment of the hedgers is at most about 0.9986 in size, there is exactly one linear equilibrium whatever the other parameters are. For every correlation closer to 1 or -1 there are economies with at least three. | whole | [Main.lean](proofs/open-problems-solved/goldstein-yang-2022-futures-equilibrium-uniqueness/Main.lean) |
+| [127. Does a broker who sets prices from one past value of each side always earn a fixed share of the best profit?](#problem-127-a-broker-who-prices-from-one-sample-can-miss-almost-all-of-the-profit) | Hajiaghayi, Peng and Shin, 2026 | No. There are bounded and continuous distributions, the same for buyer and seller, for which the broker who prices from one sample earns as small a share of the best profit as one likes. | whole | [Main.lean](proofs/open-problems-solved/hajiaghayi-single-sample-broker-profit/Main.lean) |
 | [20. Does it cost a seller something if nobody can hold them to their own rules?](#problem-20-what-it-costs-a-seller-that-nobody-can-hold-them-to-the-rules) | Tucker-Foltz and Zeckhauser, 2026 | Yes, if neither side may end with a loss, and also if only the buyer is so protected: a seller whom nobody can hold to the announced rules can then earn less. If only the seller is protected, the question is not answered here. | part | [Main.lean](proofs/open-problems-solved/credible-expost-ir-gap/Main.lean) |
 | [34. Can players who learn from what paid settle where changing would cost them nothing?](#problem-34-learning-players-can-settle-where-changing-would-cost-nothing) | D'Andrea, Gensbittel and Renault, 2026 | Yes, it can happen: players can settle where somebody could change at no cost. Which resting points are possible in all stays open. | part | [Main.lean](proofs/open-problems-solved/ew-nonstrict-limits/Main.lean) |
 | [35. How much is lost when several advisers cannot work together?](#problem-35-advisers-who-cannot-work-together-lose-more-than-a-square) | Jia, Wang and Xu, 2026 | In part: when success is rare, three advisers who cannot work together lose more than was thought possible. How much in all stays open. | part | [Main.lean](proofs/open-problems-solved/persuasion-by-parts-constant/Main.lean) |
@@ -118,6 +123,9 @@ If you know an earlier solution or find an error, please [tell us](CONTRIBUTING.
 | [107. Does a convex loss for conditional value at risk need a report of at least three numbers?](#problem-107-two-numbers-are-enough-for-conditional-value-at-risk-when-payoffs-have-a-floor) | Finocchiaro, Frongillo and Waggoner, 2021 | A part: two numbers are enough, for all distributions with a finite mean on a common interval that is bounded below. For distributions on the whole real line the conjecture remains undecided. | part | [MeasureCVaR.lean](proofs/open-problems-solved/finocchiaro-frongillo-waggoner-2021-cvar-convex-elic-3/MeasureCVaR.lean) |
 | [108. Which limit on favorable advice is best in repeated cheap talk?](#problem-108-up-to-memory-four-the-most-generous-limit-that-still-works-is-the-best) | Wang, 2026 | Part of an open problem, in the paper's two-state model. Up to memory four the temporally closed restrictions are nested, and the best one is the largest that is still enforceable. At memory five no single ranking holds for all discount factors. Memory five and more stay open. | part | [Main.lean](proofs/open-problems-solved/wang-2026-optimal-temporally-closed-restriction/Main.lean) |
 | [111. Can the revenue of a first-price auction with learning bidders fall to its lower bound?](#problem-111-the-lowest-revenue-of-a-first-price-auction-is-approached-but-not-reached) | Zhang, 2026 | A part: with two buyers and uniform values, no equilibrium reaches the bound. For one explicit prior the bound is still the exact guarantee, as an infimum. For which priors it is exact stays open. | part | [Main.lean](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/Main.lean) |
+| [115. When is the demand of uninformed investors unique if some informed investors have a value-at-risk limit?](#problem-115-with-a-value-at-risk-limit-the-demand-of-the-uninformed-need-not-be-unique) | Kang, in a chapter based on joint work with Kaji, 2018 | A part: the demand is not always unique. There is an economy with three solutions at one price. At a given price it is unique for every mean supply exactly when one explicit function is increasing. A condition written in the parameters themselves is not given. | part | [Main.lean](proofs/open-problems-solved/kang-var-uninformed-demand-uniqueness/Main.lean) |
+| [116. How many prices can be best for a seller of data at the same time?](#problem-116-two-sellers-of-data-can-need-every-price-on-their-lists) | Ray Chaudhury, Garg, Sharma and Song, 2026 | A part: no bound depends only on the numbers of buyers and sellers. With two of each, there are markets with price lists of any length where both sellers use every price in every equilibrium of the kind the paper uses. If the seller can earn something and every buyer who still has money can pay the price in full, the number is at most the number of buyers. | part | [EveryEquilibrium.lean](proofs/open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/EveryEquilibrium.lean) |
+| [119. With public budgets, can an auction be efficient and fair if a safe lie needs full knowledge of the other bids?](#problem-119-two-bidders-with-public-budgets-an-efficient-auction-in-which-no-lie-is-safe) | Eliaz and Gonen, 2026 | A part: yes for two bidders, if every kind of auction is allowed. In the auction we give, the price in one exceptional case reads a code of the bidder's own report, so it is not a menu mechanism, and it is Pareto optimal only against outcomes that pay no bidder. Menu mechanisms and three or more bidders stay open. | part | [Main.lean](proofs/open-problems-solved/eliaz-gonen-2026-public-budget-anonymity-degree-n-minus-1/Main.lean) |
 
 Each problem below opens when you press its heading.
 
@@ -3028,6 +3036,202 @@ If $\Delta\gt0$, this is more than $\frac{\Delta}{3}$.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/zhang-liu-wang-static-pricing-one-third/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
 
+## Problem 118: A finite test for the best patterns of disagreement between two experts
+
+*Who asked.* Xienan Cheng and Tilman Börgers, Diversity, Disagreement, and Information Aggregation, [arXiv 2612.06946](https://arxiv.org/abs/2612.06946), version 1 of 4 December 2026, Section 7, page 25:
+
+"Several questions remain open. First, within the two-state, two-realization setting, a complete characterization of strictly Blackwell undominated joint distributions for general asymmetric parameter values is still missing: Proposition 5 gives a complete characterization in the symmetric case, while Propositions 6 and 7 provide partial characterizations for asymmetric cases."
+
+The state is good or bad. Each of two experts sees a good or a bad signal. The chance that the first expert is right is $\alpha_g$ in the good state and $\alpha_b$ in the bad one, and $\beta_g$ and $\beta_b$ for the second. These four accuracies are given. What is not given is how the errors of the two go together. That is described by $d_g$ and $d_b$, the chances in the good and in the bad state that the first is right and the second is wrong. A larger number means more disagreement. One joint distribution strictly dominates another if it is at least as good in every decision problem and better in some.
+
+*The answer.* We give an exact finite test for all accuracies. An undominated distribution lies on the edge of the rectangle of possible pairs $(d_g,d_b)$, and it is enough to compare it with two corners: those where disagreement is largest in one state and smallest in the other. Each comparison is a short list of inequalities. For the two remaining corners the condition is a few linear inequalities in the accuracies.
+
+*What it means for prices and markets.* An investor who asks two analysts often looks for two good ones. How their errors go together counts too. The result says that the best pairs are always at an extreme: in at least one state they disagree as much or as little as their accuracies allow. Two analysts whose errors are independent are never such a pair, so some other pattern with the same accuracies serves every decision at least as well. If neither analyst is strictly better than the other in both states, every undominated pattern has the largest possible disagreement in at least one state. This compares patterns of information. It does not say how to find such analysts.
+
+*An example with invented figures.* A bank asks two analysts about a loan that is good or bad with equal chances. The first is right with a chance of $80$ percent in both states, the second with $70$ percent. Then $d_g$ and $d_b$ can each lie between $0.1$ and $0.3$. The loan earns $1000$ euros if it is good and loses $9000$ if it is bad. If the errors are independent, $d_g=d_b=0.24$. Both then say "good" with a chance of $56$ percent for a good loan and $6$ percent for a bad one, and lending on two good signals earns $10$ euros in the mean. If they disagree as much as possible, $d_g=d_b=0.3$, they never both say "good" about a bad loan. Lending on two good signals then earns $250$ euros in the mean. The test shows that this pattern is undominated, and it is better than the independent one for every decision, not only for this loan. The least disagreement, $d_g=d_b=0.1$, is dominated too.
+
+*The exact theorem.* The accuracies lie strictly between $0$ and $1$, with $\alpha_g+\alpha_b\gt1$ and $\beta_g+\beta_b\gt1$. The possible pairs are
+
+$$
+\max(0,\alpha_g-\beta_g)\le d_g\le\min(\alpha_g,1-\beta_g),\qquad\max(0,\alpha_b-\beta_b)\le d_b\le\min(\alpha_b,1-\beta_b).
+$$
+
+Let $HL$ be the corner with the largest $d_g$ and the smallest $d_b$, and $LH$ the one with the smallest $d_g$ and the largest $d_b$. A pair is strictly Blackwell undominated if and only if it lies on the edge of the rectangle and neither $HL$ nor $LH$ strictly dominates it. Whether one of these two corners dominates a pair is decided by finitely many inequalities.
+
+The corner with the largest $d_g$ and $d_b$ is undominated exactly if two conditions hold. The first is $\alpha_g+2\beta_g\gt2$ if $\alpha_b\gt\beta_b$, $2\alpha_g+\beta_g\gt2$ if $\alpha_b\lt\beta_b$, and $\alpha_g+\beta_g\gt\frac{3}{2}$ if they are equal. The second is the same with the two states exchanged. The corner with the smallest $d_g$ and $d_b$ has a similar list, which is in the proof.
+
+*What it does not say.* This is the first of the open questions in that section. More than two states, signals or experts are not treated. The result is an exact test and not one formula for the whole set. On the open edges the set can be written with intervals; that part is on paper and not in Lean.
+
+*Lean.* The main file is [Main.lean](proofs/open-problems-solved/two-experts-undominated/Main.lean), and the theorems to read are `main_theorem_decision` and `main_theorem_decision_explicit`. The conditions for the other two corners are in [Corners.lean](proofs/open-problems-solved/two-experts-undominated/Corners.lean), theorems `HH_undom_iff`, `LL_undom_iff` and `undom_top_or_right`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/two-experts-undominated/Main.lean`. The order is the one of the paper, over all finite decision problems. The second file uses the first, so the first has to be compiled before it.
+
+*Known before.* The model, the question and the Propositions 5, 6 and 7 for special cases are the work of Cheng and Börgers. The test agrees with all three. A draft of theirs of July 2024 has another special case, its Proposition 10: if all accuracies are above one half and one expert is more accurate in both states, the least disagreement in both states is dominated by the largest. That two experiments on two states can be compared by simple threshold decisions is classical and goes back to Blackwell.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at the draft of 2024, at other works of the authors, at the one work that Semantic Scholar lists as citing the paper, at OpenCitations, which lists none, at near work on combining experts, at Crossref, arXiv and Zenodo, and at the web by topic and authors. We found no earlier solution. Not opened: the full texts of Clemen and Winkler (1985) and of Rajan and Sarath (1997), which the paper cites. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/two-experts-undominated/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 120: A seller of information does best with a separate noise for each buyer
+
+*Who asked.* Anat R. Admati and Paul Pfleiderer, A Monopolistic Market for Information, [Journal of Economic Theory 39 (1986)](https://doi.org/10.1016/0022-0531(86)90052-9), 400 to 438, page 430, the first of two conjectures there:
+
+"Can the monopolist do better (with or without discrimination) than in the personalized allocation? We conjecture that the answer is negative. We do not have an argument that applies to all feasible allocations."
+
+Somebody knows more than others about what an asset will pay, and sells this knowledge to traders. The traders then trade with each other, and the price gives part of the knowledge away. The more the price tells, the less a signal is worth. So the seller may add noise to what is sold. The noise can be the same for all buyers, as in a printed newsletter, or a separate one for each, or anything in between. In the personalized allocation everybody gets a signal, and each signal has its own independent noise, always of the same variance.
+
+*The answer.* The conjecture is true. No feasible way of selling the information earns more than the best personalized allocation. This holds whatever the variances and covariances of the noises are, whoever gets a signal and whoever does not, and also if the seller may charge each buyer another price.
+
+*What it means for prices and markets.* A seller of research has a reason to make it less exact and to give each client a slightly different version. The errors of the clients then cancel out in the price. The price shows what they all have in common, and each client still knows something that it does not show. If all got the same noisy report, the noise itself would move the price, and each buyer could learn a part of the others' knowledge from it. The seller is not better off with a mixture either, such as a few groups with one report each. This is a statement about one seller and price-taking traders in a model with normal variables.
+
+*An example with invented figures.* What a share will pay has a standard deviation of $10$ euros. The seller knows the amount exactly. There are many traders with a risk tolerance of $2000$ euros each, and the random supply has a standard deviation of $200$ shares per head. If the seller gives everybody the exact amount, the price shows it, and the information is worth nothing. The best the seller can do is to add to each trader's signal a separate error with a standard deviation of $10$ euros. The price alone then takes away half of the variance, and price and signal together two thirds. Each pays $405.47$ euros. If all get a signal with the same error, the best size of the error is $10$ euros too, but each trader pays only $287.68$ euros.
+
+*The exact theorem.* The payoff $F$ has the variance $1$. The seller knows $F+\theta$, where $\theta$ has the variance $s\ge0$. There is a continuum of traders with exponential utility and the same risk tolerance $\rho\gt0$. A feasible allocation gives trader $v$ the signal $Y_v=F+\theta+\varepsilon_v$ or nothing. The noises $\varepsilon_v$ are normal, with any variances and covariances. The supply $Z$ has the variance $\sigma\gt0$. In equilibrium each trader forecasts $F$ from the own signal and the price $P$, demands $\rho$ times the forecast less the price, divided by the remaining variance, and the market clears. The seller earns
+
+$$
+\frac{\rho}{2}\int\log\frac{\text{Var}(F\mid P)}{\text{Var}(F\mid Y_v,P)}dv.
+$$
+
+For all $s\ge0$, $\sigma\gt0$ and $\rho\gt0$ there is a personalized allocation with an equilibrium such that no equilibrium of any feasible allocation earns more. Everybody is informed in it, all noises have one variance, and the noises of any two traders are independent. With $k=\sigma/\rho^2$ and $A=\min(\sqrt{k/(1+s)},1/s)$ the largest profit is
+
+$$
+\frac{\rho}{2}\log\left(1+\frac{kA}{A^2(1+s)+k}\right).
+$$
+
+*Conventions.* The noises are independent of $F$, as in the paper, and of the seller's own error $\theta$. The second is not an extra assumption, since the seller knows only the sum $F+\theta$. Independent noises average out over the traders, as in footnote 17 of the paper. The integral over traders is defined so that this holds. The formula for what a trader pays, (3.1) in the paper, is taken from there.
+
+*What it does not say.* This is the first of two conjectures on that page. The second says that among the best allocations only the personalized one is viable for all parameters. We do not claim it. Several sellers, traders who move the price themselves and variables that are not normal are not treated.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/admati-pfleiderer-personalized-allocation/Main.lean), and the theorem to read is `personalized_is_optimal`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/admati-pfleiderer-personalized-allocation/Main.lean`. The equilibrium is defined in the file by the forecasts, the demands and market clearing, and the form of the price is not assumed. That the price paid for a signal follows from the utility of the traders is not derived in Lean.
+
+*Known before.* The model, the personalized allocation and the conjecture are the work of Admati and Pfleiderer. They proved it against signals with one common noise, against sales to equal groups and against mixtures with a common noise. Their article of 1990, Direct and Indirect Sale of Information, still claims only that personalized noise is best "within a broad set of selling strategies". Two later results come near. García and Sangiorgi (2011, Proposition 5) treat finitely many traders who move the price, with one precision and one correlation for all, and find the lowest correlation best. Bimpikis, Crapis and Tahbaz-Salehi (2019) treat firms that compete in quantities, with one precision and one correlation for all, and find no correlation best. A test for when several signals can be sold side by side, which bears on the second conjecture, is due to Admati and Pfleiderer (1987, Lemma 5.1, as reported by Tsubonuma, 1991).
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the later articles of the authors, at Admati's list of publications, at works that cite the paper (343 in Semantic Scholar, read by title and, where there was one, by abstract), at works that cite the article of 1987, at Zenodo, at GitHub and at the web by topic. We found no earlier proof. We could not open the authors' article of 1987, Viable Allocations of Information in Financial Markets, itself. Its abstract does not mention the conjecture, and the article of 1990 speaks against an answer there. OpenAlex was not read, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/admati-pfleiderer-personalized-allocation/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 121: Arbitrageurs who get richer do not always become less careful
+
+*Who asked.* Péter Kondor and Dimitri Vayanos, Liquidity Risk and the Dynamics of Arbitrage Capital, [Journal of Finance 74 (2019)](https://doi.org/10.1111/jofi.12757), 1139 to 1173. In the authors' version of 27 February 2019 the sentence stands on page 16:
+
+"In the long-lived case, we have not been able to show existence and monotonicity properties, but we do show that the limits at zero and infinity are the same as in the short-lived case."
+
+Some investors, the hedgers, want to get rid of a risk. Others, the arbitrageurs, take it over for a reward. How much they take over depends on their wealth $w$, and their wealth goes up and down with the risks they took. The paper asks how this moves prices. Two functions describe the equilibrium. From one of them, $q$, one gets the marginal value of the arbitrageurs' wealth. From it follows also $A(w)$, their dynamic risk aversion: how careful they are at the wealth $w$, with all their future chances taken into account. If the hedgers live only for a moment, the paper proves that the equations have a solution, and how $q$ and $A$ move with wealth. If they live long, it assumes the solution.
+
+*The answer.* It has three parts.
+
+- A solution exists for all parameters, with every limit that the paper lists.
+- $q$ moves with wealth as in the short-lived case, and $A(w)$ lies between $\frac{1}{w}$ and $\frac{\gamma}{w}$, for all parameters. Here $\gamma$ is the risk aversion of the arbitrageurs.
+- $A(w)$ falls with wealth if $\gamma\le1$. For $\gamma\gt1$ this is not so in general. There are parameters at which a solution exists and in no solution $A$ falls all the way.
+
+*What it means for prices and markets.* The usual story of arbitrage capital is that losses make arbitrageurs more careful, just when others need them most, and that gains make them bolder. With long-lived hedgers this story is right in the model as long as the arbitrageurs are not more risk averse than logarithmic utility. If they are, and the demand for hedging is very large, there can be a range in which they become more careful as they get richer. The paper reports from numerical solutions that $A$ falls. That is right for the solutions it shows. It is not a rule for all parameters.
+
+*An example with invented figures.* Take $\gamma=1$ first. Then $A(w)=\frac{1}{w}$ exactly. Arbitrageurs with $50$ million euros are twice as careful as with $100$ million. Now take $\gamma=3$, an interest rate of $5$ percent, arbitrageurs who discount the future with $6$ percent, hedgers with a risk aversion of $1$ per million euros, and a very large demand for hedging ($z=1000$). By our computation $A$ falls at first as they get richer, down to $0.0091$ per million at a wealth of $178$ million. Then it rises to $0.0101$ at about $257$ million, and after that it falls again. So over this range they become about a tenth more careful while their wealth grows by almost half. These figures come from a computation and not from a proof. The proof uses $\gamma=100$ and a still larger demand, chosen to keep it short.
+
+*The exact theorem.* Let $r\gt0$, $\rho\gt r$, $\alpha\gt0$, $\gamma\gt0$ and $S\gt0$, and let $m$ and $\bar{\rho}$ be any real numbers. Here $S$ and $m$ are the variance and the mean of the hedgers' endowment per unit of time. Let $z=\frac{\alpha^2S}{2(\rho-r)}$ and $A(w)=\frac{\gamma}{w}-\frac{q'(w)}{q(w)}$. The equations (26) and (27) of the paper are
+
+$$
+1=\frac{q^{-1/\gamma}-r}{\rho-r}Aw-\frac{z(A'+A^2)}{(\alpha+A-F')^2},
+$$
+
+$$
+1=\frac{rF-r\log r-\alpha m+\rho-\bar{\rho}}{\rho-r}+\frac{q^{-1/\gamma}-r}{\rho-r}F'w-\frac{z(F''-A(2\alpha+A-2F'))}{(\alpha+A-F')^2}.
+$$
+
+A solution is a pair of functions $q\gt0$ and $F$ on $w\gt0$, both twice continuously differentiable, such that $A(w)w$ has a positive limit at zero, $q$ has a positive limit at infinity and $F$ has finite limits at both ends.
+
+- For all these parameters there is a solution. It has all the limits of Theorem 1 of the paper, and $F'(w)w$ and $F''(w)w^2$ go to zero at both ends.
+- In it, if $\gamma\lt1$, then $\frac{\gamma}{w}\lt A(w)\lt\frac{1}{w}$ and $q$ is strictly decreasing. If $\gamma\gt1$, then $\frac{1}{w}\lt A(w)\lt\frac{\gamma}{w}$ and $q$ is strictly increasing. If $\gamma=1$, then $q=\frac{1}{\rho}$ and $A(w)=\frac{1}{w}$.
+- In it, if $\gamma\le1$, then $A$ is strictly decreasing.
+- In it, $F'\gt0$. The authors know this from numerical solutions.
+- At $r=1$, $\rho=2$, $\alpha=1$, $\gamma=100$ and $S=200000$ there is a solution with all these limits, and in every solution $A$ rises somewhere.
+
+*What it does not say.* This entry does not say for which $\gamma$ above $1$ the function $A$ falls, nor whether there is only one solution. The failure of $A$ to fall is shown for every solution, but $F'\gt0$ only for the one we construct. The result is about the equations of the paper, as its Theorem 1 is. We do not treat how the solution changes with the parameters, nor that the value functions built from $q$ and $F$ are optimal.
+
+*Lean.* The theorems to read are `KV.fullStatement` and `KV.exists_and_not_monotone` in [KV/Main.lean](proofs/open-problems-solved/kondor-vayanos-existence/KV/Main.lean). The equations and the properties are defined in [KV/Statement.lean](proofs/open-problems-solved/kondor-vayanos-existence/KV/Statement.lean), and that $F'\gt0$ is `KV.exists_with_F'_pos` in [KV/FPrime.lean](proofs/open-problems-solved/kondor-vayanos-existence/KV/FPrime.lean). There are 27 files. Lean 4.36.0 with Mathlib accepts them all, built from an empty folder (26 December 2026). They have no gap (no `sorry`) and no axiom of their own: Lean names only propext, Classical.choice and Quot.sound. To run them, in the folder `proofs/lean`: `lake exe cache get`, then `bash ../open-problems-solved/kondor-vayanos-existence/build.sh .`, which checks the files in the right order.
+
+*Known before.* The model, the equations, the limits and the whole short-lived case are the work of Kondor and Vayanos. They show that a solution with long-lived hedgers must have these limits if it exists. Existence theorems for related markets are due to Karatzas and Žitković (2003) and to Kardaras, Xing and Žitković (2017). They have other assumptions and do not give this one. He, Kondor and Li (2026) work with short-lived hedgers.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the versions of the paper from 2014 to 2019 and its internet appendix, at later works of the authors, at the titles of the 57 works that OpenCitations lists as citing it, at Zenodo and at the web. We found no earlier proof, and no report that $A$ can rise with wealth. Seven older papers on related markets could not be opened, so we do not know what they hold: Dumas (1989), Wang (1996), Basak and Cuoco (1998), Cvitanić, Schachermayer and Wang (2001), Chan and Kogan (2002), Bhamra and Uppal (2009) and Gârleanu and Panageas (2015). Semantic Scholar did not have the paper. OpenAlex and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/kondor-vayanos-existence/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 122: A futures market with financial traders can have three linear equilibria
+
+*Who asked.* Itay Goldstein and Liyan Yang, Commodity Financialization and Information Transmission, Journal of Finance 77(5), 2022, pages 2613 to 2667 ([10.1111/jofi.13165](https://doi.org/10.1111/jofi.13165)), page 2627, after Proposition 1:
+
+"Although we cannot demonstrate uniqueness for all parameter values, we have tried various parameter configurations, in particular those that violate the condition $8\tau_\theta(1-\rho^2)\gt\tau_\delta$, and find that the equilibrium is always unique."
+
+The article does not call this an open question or a conjecture. It says that the authors could not show it, and what their trials found.
+
+Producers of a commodity decide how much to make before they know the demand. Each has a rough signal of the part of demand that can be forecast. They also look at the futures price, and there they trade with two kinds of financial traders. Speculators know the part that can be forecast and trade on it. Hedgers trade futures to offset the risk of another investment of theirs. This has nothing to do with the demand for the commodity and is noise to the producers. In a linear equilibrium the futures price is a sum of the news, each with a fixed weight. The article proves that there always is one, and that it is the only one under the condition in the quotation.
+
+*The answer.* It is not always unique. Let $\rho$ be the correlation between the part of demand that nobody can forecast and the return on the hedgers' other investment. If $1-\rho^2$ is at least $\frac{359-35\sqrt{105}}{128}$, about $0.0028$, there is exactly one linear equilibrium whatever the other parameters are. This covers every $\rho$ between $-0.9986$ and $0.9986$. For every $\rho$ closer to $1$ or $-1$ there are economies with at least three.
+
+*What it means for prices and markets.* With several equilibria the same fundamentals can go with different price rules, and a futures price can tell the producers much or little without any change in the facts. The way there is a loop. If the producers learn little from the price, they rely more on their own signals. Then their trades bring more news into the price, compared with the random demand of the noise traders. The hedgers learn from this and run less risk, so they hedge more. If the hedge is almost perfect, they hedge so much that their trades drown the news, and the producers do learn little. The theorem also says that this needs an almost perfect hedge. For all other correlations the article's finding from trials was right, and it is now proved.
+
+*An example with invented figures.* A producer does not know the part of demand that can be forecast; its standard deviation is $10$ euros. In one economy with $\rho=0.99999999$ there are three linear equilibria. A person who sees only the futures price is left with a standard deviation of $0.71$ euros in the first, $2.88$ euros in the second and $7.33$ euros in the third. The economy is the same each time. Other parameters in it are extreme too: for instance, the random demand of the noise traders is very small. So the example shows what the model allows and not what is likely.
+
+*The exact theorem.* An economy is given by the masses and the risk aversions of the speculators and the hedgers, the risk aversion of the producers, the slope of their supply and the precisions of all random terms, all positive, and by $\rho$ with $-1\lt\rho\lt1$. A linear equilibrium is an equilibrium of the article's Definition 1 with a futures price
+
+$$
+\tilde{p}=B_0+B_c\tilde{c}+B_\theta\tilde{\theta}+B_\alpha\tilde{\alpha}+B_\xi\tilde{\xi},
+$$
+
+where $\tilde{\theta}$ is the part of demand that can be forecast, $\tilde{c}$ the cost, $\tilde{\alpha}$ the known part of the return on the hedgers' other investment and $\tilde{\xi}$ the random demand of the noise traders. Two equilibria are different if these weights differ. For a given $\rho$, every economy with this $\rho$ has exactly one linear equilibrium if and only if
+
+$$
+1-\rho^2\ge\frac{359-35\sqrt{105}}{128}.
+$$
+
+If this fails, there is an economy with this $\rho$ and at least three linear equilibria.
+
+*What it does not say.* Proposition 1 of the article stands. We do not say that several equilibria occur at usual parameters: the economies we found have $\rho$ very near $1$ or $-1$ and extreme values elsewhere. The line is for all other parameters together. An exact condition in all parameters is not given, and the article's own condition still shows uniqueness for some economies beyond the line. The exact number of equilibria is not shown, nor which one would come about. Prices that are not linear are not treated.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/goldstein-yang-2022-futures-equilibrium-uniqueness/Main.lean), and the theorem to read is `unique_iff`; `exists_equilibrium`, `three_equilibria` and `equilibrium_iff` are its parts. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/goldstein-yang-2022-futures-equilibrium-uniqueness/Main.lean`. The best choices of all traders, the clearing of both markets and the step to one equation are proved in the file. Three things are written into the definition as in the article: the updating of beliefs for normal variables, the average over the producers and the formula for the spot price.
+
+*Known before.* The model, the equation that describes the linear equilibria, their existence and the first condition for uniqueness are the work of Goldstein and Yang. Several linear equilibria are known from other markets, where traders learn about the supply from their own holdings or where the errors of their signals are correlated: Ganguli and Yang (2009) and Manzano and Vives (2011). New are the economies with three equilibria in this model and the exact line in $\rho$.
+
+*How we searched.* Two searches were made on 26 December 2026. They looked at the printed article, at the titles of the citing works that Semantic Scholar and OpenCitations list ($81$ and $98$), at Crossref, which shows no correction, at later works of the two authors and at Zenodo. We found no earlier solution. The second search also found the first example with three equilibria. The paper of Ganguli and Yang (2009) was not opened. Some gaps remain. The list of citing works at OpenAlex was not read, and Crossref counts more citing works than we have seen. The journal's Internet Appendix could not be opened, since the publisher refused. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/goldstein-yang-2022-futures-equilibrium-uniqueness/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 127: A broker who prices from one sample can miss almost all of the profit
+
+*Who asked.* MohammadTaghi Hajiaghayi, Gary Peng and Suho Shin, Single-Sample Bilateral Trade with a Broker, [arXiv 2603.03016](https://arxiv.org/abs/2603.03016), version 1 of 3 March 2026 (WWW 2026), Section 5, page 19:
+
+"First, it remains open whether our mechanism achieves a constant approximation to the optimal profit for general problem instances."
+
+A broker stands between a buyer and a seller, names a price to each, and keeps the difference if both agree. What the good is worth to the buyer and what it costs the seller is drawn from two distributions. The broker of the paper does not know them. The broker has seen only one earlier value from each side, and names these two values as the prices. If both distributions are the same, a second version of the rule takes the higher value as the price for the buyer and the lower one for the seller (footnote 7). For distributions with a monotone hazard rate the paper shows that this earns a fixed share of the best possible profit. It asks whether this holds in general.
+
+*The answer.* No. There are bounded and continuous distributions, the same for buyer and seller, for which the share is as small as one likes. This holds for both versions of the rule.
+
+*What it means for prices and markets.* A broker lives on the spread between two prices. If large differences in value are rare, one past value of each side almost never shows them. The prices then lie close together, and the broker earns next to nothing, while a broker who knows the distributions sets the spread for the rare case and earns well. So a rule that learns from a single past value needs some assumption on the distributions, such as the one in the paper. The result is about one sample and says nothing about brokers with more data.
+
+*An example with invented figures.* With a chance of $90$ percent a value lies between $0$ and $1$ euro, and with $10$ percent between $100$ and $101$ euros, for buyer and seller alike. A broker who knows this offers the seller $1$ euro and asks the buyer for $100$. Both agree with a chance of $9$ percent, and the broker earns $8.91$ euros in the mean. The broker who knows one value of each side earns $0.42$ euros in the mean with the second version of the rule, and $0.21$ with the first. If the rare case has a chance of $1$ percent, and the values in each group lie within one cent, the shares are $0.51$ and $0.26$ percent.
+
+*The exact theorem.* The prices $p$ for the buyer and $q$ for the seller earn
+
+$$
+\text{Pro}(p,q)=(p-q)(1-F(p))G(q)\quad\text{if }q\le p,
+$$
+
+and nothing otherwise. Here $F$ is the distribution function of the buyer's value and $G$ that of the seller's cost. For $0\lt\varepsilon\lt\frac{1}{2}$ let $F=G$ be the distribution that is uniform on $[0,\varepsilon^2]$ with the chance $1-\varepsilon$ and uniform on $[1,1+\varepsilon^2]$ with the chance $\varepsilon$. Let $p$ and $q$ be independent samples from it. For every $c\gt0$ there is such an $\varepsilon$ with
+
+$$
+E[\text{Pro}(p,q)]\lt c\cdot\text{Pro}(1,\varepsilon^2),
+$$
+
+and the same holds with $E[\text{Pro}(\max(p,q),\min(p,q))]$ on the left. The best profit is at least $\text{Pro}(1,\varepsilon^2)$, since a broker may always name fixed prices.
+
+*What it does not say.* The bounds of the authors under a monotone hazard rate stand. We do not say what weaker assumption would be enough. Rules with more than one sample from each side are not treated.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/hajiaghayi-single-sample-broker-profit/Main.lean), and the theorems to read are `no_constant_approx_mechAsym` for the first version of the rule and `no_constant_approx_mechSym` for the second. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/hajiaghayi-single-sample-broker-profit/Main.lean`. The profit is defined there as the double integral over both samples. Two things are on paper: that the best profit is at least that of fixed prices, which the paper says too, and that the distribution function in the file is the integral of its density.
+
+*Known before.* The rule, its bounds and the question are the work of Hajiaghayi, Peng and Shin. Prices from a single sample go back to Dhangwatnotai, Roughgarden and Yan (2010, 2015), for one seller and buyers, and Huang, Mansour and Roughgarden (2018) treat more samples there. That one sample is not enough without an assumption on the distribution is known in that one-sided case. New is the statement for a broker between two sides.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at later work of the authors, at summaries of the papers on one-sided pricing named above, whose full texts were not opened, at Zenodo and at the web by title, authors and topic. We found no earlier solution. OpenAlex and Semantic Scholar refused, and Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/hajiaghayi-single-sample-broker-profit/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
 ## Solved in part
 
 Here a part of the question is answered. Each entry says which part, and what stays open.
@@ -3791,3 +3995,102 @@ Now let $w$ in $(\frac{2}{3},1)$ solve $2w^2(1+\log w)=1$, about $0.8014$, and l
 *How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at OpenCitations, which lists no work that cites it, at Crossref, which shows an SSRN copy and no journal version, and at Zenodo. We found no earlier solution. Semantic Scholar did not have the paper, a general web search was refused, and OpenAlex was not asked. Google Scholar was not used.
 
 *The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/zhang-2026-fpa-coarse-revenue-bound-attained/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 115: With a value-at-risk limit, the demand of the uninformed need not be unique
+
+*Who asked.* Hyungjune Kang, Essays in Financial Economics, doctoral thesis, MIT Sloan School of Management, June 2018 ([1721.1/118006](https://hdl.handle.net/1721.1/118006)), Chapter 2, Value-at-Risk Constraint and Price Informativeness, which is based on joint work with Tetsuya Kaji, page 74:
+
+"While we were unable to determine the necessary and sufficient condition on the parameters that results in uniqueness of equilibrium, under reasonable parameters, numerical simulations suggest that in general the solution is unique."
+
+An asset pays an unknown amount. Informed investors have seen a signal about it. Some of them have a value-at-risk limit: the chance of losing more than a set sum may be at most $q$, say one percent. The uninformed see only the price. They know that a price is high either because the news is good or because the supply is small, and they draw their conclusions. How much the price tells depends on how much the uninformed buy themselves. So their total demand $x$ has to solve an equation in which $x$ is on both sides. The thesis shows that a solution always exists and then assumes that there is only one for each price.
+
+*The answer.* It is not always unique: there is an economy with three solutions at one price. At a given price it is unique for every mean supply exactly when one explicit function is increasing. If this holds for some risk tolerance of the uninformed, it holds for every smaller one. A condition written in the parameters themselves, which is what the thesis asks for, is not given.
+
+*What it means for prices and markets.* Where the demand is not unique, the same price fits several amounts bought by the uninformed, and the model does not say which one comes about. The reason lies in the limit. If the informed are seen to hold more, the news is better. But investors who have left their limit behind react less strongly to news than those who are just coming off it. So the price also says less, and the asset looks riskier. If the added risk outweighs the better news, a smaller and a larger purchase can both be right.
+
+*An example with invented figures.* An asset pays $100$ euros on average, with a standard deviation of $4.47$ euros. Five percent of the investors are informed and free, $25$ percent are informed and have a limit with $q$ of one percent, and $70$ percent are uninformed. Apart from the scale in euros, the parameters are those of Figure 2-2 of the thesis. At a price of $132$ euros the equation, with the weights printed in the thesis, has three solutions: the uninformed sell short $6.11$, $5.58$ or $4.99$ papers per head. At prices of $95$, $100$ and $105$ euros we find only one. The price of $132$ euros is $7.2$ standard deviations above the mean, so nobody will see it in such a market. These figures come from a computation and not from a proof.
+
+*The exact theorem.* Let $w_U$ and $\rho_U$ be the mass and the risk tolerance of the uninformed, and $m$ the mean supply. Fix a price $P$. Let $E(d)$ and $V(d)$ be the mean and the variance of the payout for an uninformed investor who expects the informed to hold $d$ in total. Kang's equation is $x=\rho_U\frac{E(d)-P}{V(d)}$ with $d=m-w_Ux$. Let
+
+$$
+M(d)=d+w_U\rho_U\frac{E(d)-P}{V(d)}.
+$$
+
+- The equation has exactly one solution for every $m$ if and only if $M$ is strictly increasing.
+- If it has exactly one solution for every $m$ at one $\rho_U$, then also at every smaller one.
+- There are an economy that meets all assumptions of the thesis, a price and a number $\rho_0$ such that for every $\rho_U\ge\rho_0$ there is an $m$ with three different solutions.
+
+*What it does not say.* The condition is about a function that is computed from the parameters, at each price, and not about the parameters themselves. It is for all mean supplies together. For the one mean supply of a given economy it is enough but not necessary. The economy with three solutions in the proof has an extremely small $q$. So it does not contradict the words "under reasonable parameters", and we have no proof of several solutions at usual parameters. We say nothing about which solution is chosen.
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/kang-var-uninformed-demand-uniqueness/Main.lean), and the theorems to read are `unique_iff`, `unique_of_le` and `three_solutions`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/kang-var-uninformed-demand-uniqueness/Main.lean`. The economy, the demand under the limit in its seven pieces and the means and variances of the uninformed are defined in the file. The thesis prints the weights of the seven pieces without a factor that Bayes' rule for the price would add. The theorems hold for both versions.
+
+*Known before.* The model, the demand under the limit, the equation and the existence of a solution are the work of Kang and Kaji. That limits on informed investors can lead to several equilibria is known from other models: Yuan (2005) shows it for borrowing limits. Pálvölgyi and Venter (2015) and Breon-Drish (2015) study uniqueness in markets of this kind without a limit. That a continuous function takes every value once exactly when it is strictly monotone is standard. New are the function $M$ for this model and the economy with three solutions.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. The quoted page was read twice from an image of the page. They looked at the home page of Tetsuya Kaji, at a paper by Kaji and Kang of 2025, which is about another question, at Crossref and at Zenodo. We found no earlier solution and no later version of the chapter. The list of references of the chapter was not read, Semantic Scholar refused, and OpenAlex was not asked. Google Scholar was not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/kang-var-uninformed-demand-uniqueness/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 116: Two sellers of data can need every price on their lists
+
+*Who asked.* Bhaskar Ray Chaudhury, Jugal Garg, Eklavya Sharma and Jiaxin Song, Equilibrium Pricing in Oligopolistic Data Markets, ICML 2026, PMLR 306 ([arXiv 2608.14018](https://arxiv.org/abs/2608.14018), version 1 of 14 August 2026), Section 5.1, page 13:
+
+"If $B_j$ is small for all $j$, then each seller's pricing strategy is sparse, i.e., involving only a few shards. We leave proving an upper bound on $|B_j|$ as an interesting open problem."
+
+Several sellers offer data sets to buyers with fixed budgets. A seller may cut the data set into pieces, called shards, and sell each at another price from a given list. A buyer takes the pieces with the most value per euro first, until the money is gone. For a seller $j$ and given choices of the others, $B_j$ is the set of prices at which selling the whole data set would earn the most. The paper proves that there are shares of the data set for each price such that every price in use belongs to $B_j$ (Lemma 2), and gets its approximate equilibrium from them. If $B_j$ is small, only few pieces are needed.
+
+*The answer.* In general there is no bound that depends only on the numbers of buyers and sellers. With two of each, there are markets with price lists of any length where both sellers use every price in every equilibrium of Lemma 2. If the seller can earn something and every buyer who still has money can pay the seller's price in full, the number of best prices is at most the number of buyers, and this bound is reached. This condition is ours and not the paper's.
+
+*What it means for prices and markets.* Two sellers who undercut each other can both end up with many prices at once and not one, even if there are only two buyers. A higher price earns more from the rich buyer. It earns less from the poor one, who has spent more at the other seller by then. In the equilibrium the two effects cancel at every price. So a long list of prices for the same good need not mean that there are many kinds of buyers.
+
+*An example with invented figures.* Two sellers may each ask $1000$, $1100$, $1200$, $1300$ or $1400$ euros for a data set. One buyer has $5000$ euros and the other $1500$ euros. To both, the first data set is worth $5$ percent more than the second. In one equilibrium seller 1 offers $67.7$ percent of the data at $1000$ euros and $9.1$, $8.3$, $7.7$ and $7.1$ percent at the higher prices. Seller 2 offers $60.0$, $9.1$, $8.3$, $7.7$ and $14.9$ percent. If seller 1 sold everything at one price, the rich buyer would pay it in full, and the poor one would pay $1000$, $900$, $800$, $700$ or $600$ euros. The sum is $2000$ euros at every price. For seller 2 it is $1822.59$ euros at every price. The theorem says that both sellers use all five prices in every such equilibrium of this market.
+
+*The exact theorem.* Let there be $n$ buyers. Let $\gamma_{i,j,k}$ be the money that buyer $i$ has left when they come to price $p_{j,k}$ of seller $j$, given the choices of the other sellers. Selling everything at this price earns $\sum_i\min(p_{j,k},\gamma_{i,j,k})$, and $B_j$ is the set of the prices where this is largest.
+
+- If $p_{j,k}\le\gamma_{i,j,k}$ whenever $\gamma_{i,j,k}\gt0$, and seller $j$ can earn something, then $|B_j|\le n$.
+- For every $n\ge1$ there are a market with $n$ buyers and two sellers and an equilibrium of Lemma 2 in which this condition holds for seller 1 and $|B_1|=n$.
+- For every $K\ge2$ there is a market with two buyers, two sellers and $K$ prices on each list that has an equilibrium of Lemma 2, and in every one of them both sellers use all $K$ prices, so $|B_1|=|B_2|=K$. All prices are below all budgets, and no buyer is ever indifferent between the two sellers.
+
+*What it does not say.* The condition depends on the choices of the sellers and cannot be read off from the budgets and the lists alone. The third statement is for two buyers and two sellers. It is about the equilibria of Lemma 2. It does not say that few prices cannot be good enough for an approximate equilibrium. In the markets of the third statement they are: if both sellers put everything on the lowest price, neither can raise the revenue by a third by moving to another price of the list. In the markets of the second statement seller 1 could also use a single price.
+
+*Lean.* The file is [EveryEquilibrium.lean](proofs/open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/EveryEquilibrium.lean), and the theorems to read are `card_le_buyers`, `buyers_bound_sharp` and `every_equilibrium_full`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/EveryEquilibrium.lean`. The market, the order in which a buyer takes the pieces, $B_j$ and the equilibrium of Lemma 2 are defined in the file as in the paper. The remark on the lowest price is on paper and not in Lean.
+
+*Known before.* The model, Lemma 2 and the approximate equilibrium are the work of the authors. They also show that some best response uses at most as many prices as there are buyers. This is about one best response and not about the whole set $B_j$. The step behind our bound, that there is at most one best price for each number of paying buyers, is familiar, and we claim nothing new for it. That sellers who undercut each other spread their prices is classical too. New are the markets where every equilibrium of Lemma 2 needs the whole list, and the condition under which the number of buyers is a bound for $B_j$.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the arXiv paper, which has only one version, at the printed paper and a copy at an author's page, which have the same sentence, at the two works that Semantic Scholar lists as citing it, at later papers of the authors, at OpenCitations and at Zenodo. No hit of the web searches on the subject states either result. We found no earlier solution. The reviews of the paper could not be opened, OpenAlex was not available, and SSRN and Google Scholar were not used.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.
+
+## Problem 119: Two bidders with public budgets: an efficient auction in which no lie is safe
+
+*Who asked.* Latif Eliaz and Rica Gonen, One Agent Short of Truthful: Near-Optimal Multi-Minded Combinatorial Auctions Beyond VCG, [arXiv 2612.35962](https://arxiv.org/abs/2612.35962), version 1 of 21 December 2026, Section 9, as the third of the open problems:
+
+"With public budgets, no truthful, individually rational and Pareto-optimal auction satisfies an anonymity condition"
+
+Here the paper cites two works of Gonen and Lerner. It goes on:
+
+"Does degree $n-1$ admit one?"
+
+Several goods are sold at once, and each bidder may value any bundle differently. Nobody can pay more than a budget that all know. A truthful auction is one in which a lie never helps, whatever the others report. For this setting Gonen and Lerner showed that such an auction cannot also be individually rational, Pareto optimal and anonymous in their sense. The degree measures how close an auction comes to being truthful. A lie is safe if it can help and can never hurt, given what the bidder knows of the other reports. Degree $n-1$ means that only a bidder who knows the reports of all $n-1$ others can have a safe lie.
+
+*The answer.* We give a part: yes for two bidders, any number of goods and any positive public budgets, if every kind of auction is allowed. Three limits belong to this. There are only two bidders. The auction is not a menu mechanism in the sense of the paper: in one exceptional case the price of a bidder depends on a code of the bidder's own report. And it is Pareto optimal against all outcomes in which no bidder is paid, which is the definition of Gonen and Lerner; if payments to bidders were allowed, it would not be.
+
+*What it means for prices and markets.* In sales of licenses or spectrum the bidders have budgets, and full truthfulness then has a price in efficiency or in equal treatment. The result says that this conflict comes from asking that no lie ever helps. If one asks only that no lie is safe for somebody who does not know the other bid, the conflict disappears for two bidders, at least on paper. The auction that shows it is not meant for use. Its exceptional price works like a trap for a liar. The paper reports that rules which read single digits of the reports have been called unnatural, and ours is of that kind.
+
+*An example with invented figures.* Two goods, a store and a garage, are sold to two firms with budgets of $8$ and $9$ thousand euros. In thousands of euros the first values the store at $3$, the garage at $5$ and both at $8$. The second values them at $10$, $3$ and $22$. Values are first cut at the budget. Then the best split gives the garage to the first firm and the store to the second, $5+9=14$. Each pays what its presence costs the other in cut values: the first pays $9-9=0$, the second $8-5=3$. Now let the first firm think of a lie. Every possible report has a secret small number of its own. If the second firm happens to want only both goods together, at just the number that belongs to the lie, the first firm has to pay its full reported value, cut at the budget, instead of that small number. It cannot rule this out, so the lie is not safe.
+
+*The exact theorem.* There are two bidders with the budgets $B_1,B_2\gt0$ and $m\ge1$ goods. A report gives a value to each bundle, zero to the empty one, and never less to a larger bundle. There is a deterministic auction with these properties, for all reports:
+
+- the bundles do not overlap, and each price is at least $0$ and at most the budget and the reported value of the bundle won;
+- no other outcome with prices between $0$ and the budgets is at least as good for both bidders and for the revenue and better for one of the three;
+- if a bidder wins all goods, the lower one of value and budget for all goods is at least as high for this bidder as for the other. This is the anonymity condition of Gonen and Lerner (nonarbitrary hoarding);
+- for every true value and every other report, there is a report of the other bidder for which the lie is strictly worse, or the lie never helps; and some lie helps for some report of the other. So the degree is exactly $1=n-1$.
+
+*What it does not say.* Whether a menu mechanism can do the same stays open, and so do three or more bidders. We do not call the auction practical. The code exists because there are as many reports as real numbers; the theorem says nothing about computing it. A second paper of Gonen and Lerner, which the question also cites, was not read in full, so "anonymous" is meant in the sense of their first paper (Games 4, 2013, Definition 9).
+
+*Lean.* The file is [Main.lean](proofs/open-problems-solved/eliaz-gonen-2026-public-budget-anonymity-degree-n-minus-1/Main.lean), and the theorem to read is `degree_n_minus_one_with_public_budgets`. Lean 4.36.0 with Mathlib accepts it (26 December 2026). It has no gap (no `sorry`) and no axiom of its own: Lean names only propext, Classical.choice and Quot.sound. To run it, in the folder `proofs/lean`: `lake exe cache get`, then `lake env lean ../open-problems-solved/eliaz-gonen-2026-public-budget-anonymity-degree-n-minus-1/Main.lean`.
+
+*Known before.* The question and the setting are the work of Eliaz and Gonen, the impossibility and the definitions of Pareto optimality and anonymity that of Gonen and Lerner. The degree and prices that read digits of the reports are from Hartman, Segal-Halevi and Tao, [arXiv 2502.18805](https://arxiv.org/abs/2502.18805). To cut values at the budget and then charge what a bidder costs the other is due to Le (2014, 2018). The nearest earlier result is by Shinozaki (2023, and International Journal of Game Theory, 2025): an efficient rule for any number of bidders with budgets that is not obviously manipulable. That is a weaker demand on lies, and the rule does not have degree $1$.
+
+*How we searched.* Two searches were made on 26 December 2026, the second by an AI session that had no part in the solution. They looked at the paper, which has only one version, at its references, at works that cite it or the papers named above in OpenCitations and Semantic Scholar, at Zenodo, at public code on GitHub and at the web by topic and authors. We found no earlier solution. Not opened: the full text of the second paper of Gonen and Lerner and the journal version of Shinozaki. OpenAlex was not asked.
+
+*The proof.* It is written out for people in [PROOF.md](proofs/open-problems-solved/eliaz-gonen-2026-public-budget-anonymity-degree-n-minus-1/PROOF.md). An AI session that had no part in the solution held the formal statement against the printed words. No human referee has examined it.

@@ -2,6 +2,27 @@
 
 Edition history of *The Price of Being Right*. Current statements and their scope are in the monograph and in [`claims_v410.json`](claims/claims_v410.json); the new results of v41.1 are registered in [`claims_v411.json`](claims/claims_v411.json); those of v41.2 in [`claims_v412.json`](claims/claims_v412.json).
 
+## v53.32, 26 December 2026
+
+Edition v53.32 settles five more questions that other researchers left open in print, first of all a conjecture of Admati and Pfleiderer from 1986 on how to sell information, and a part of three others. Lean has checked the statement of each answer.
+
+- *Selling information* (Admati and Pfleiderer, Journal of Economic Theory, 1986, page 430). The first of their two conjectures on that page is true: no feasible way of selling the information earns more than giving each buyer a signal with their own independent noise. This holds for noises with any variances and covariances, and for any set of buyers. The second conjecture is not claimed.
+- *Richer arbitrageurs* (Kondor and Vayanos, Journal of Finance, 2019, page 16 of the authors' version). When those who hedge live long, the equations of the model have a solution for all parameters, with all the limits that the paper lists. One property does not always carry over from short-lived hedgers: the arbitrageurs' dynamic risk aversion falls with their wealth if their own risk aversion is at most 1, but for some larger ones it does not. The entry does not say for which larger ones it falls.
+- *A futures market with financial traders* (Goldstein and Yang, Journal of Finance, 2022, page 2627). The authors could not show for all parameters that the linear equilibrium is unique, and found only one in their trials. It is not always unique, but more than one needs an almost perfect hedge. If the correlation between the demand shock that nobody can forecast and the return on the hedgers' other investment is at most about 0.9986 in size, there is exactly one, whatever the other parameters are. For every correlation closer to 1 or -1 there are economies with at least three.
+- *When two experts disagree* (Cheng and Börgers, 2026, page 25 of arXiv 2612.06946v1). For two experts with a yes or no signal each, an exact finite test tells for all accuracies which patterns of disagreement cannot be improved for every decision. This is the first of the open questions in that section.
+- *A broker with one sample* (Hajiaghayi, Peng and Shin, 2026, page 19 of arXiv 2603.03016v1). A broker who sets both prices from one past value of each side does not always earn a constant share of the best profit: there are bounded and continuous distributions, the same for both sides, for which the share is as small as one likes.
+- *Investors with a value-at-risk limit, a part* (Kang, doctoral thesis, MIT, 2018, page 74, in a chapter based on joint work with Kaji). The demand of the uninformed is not always unique: there is an economy with three solutions at one price. At a given price it is unique for every mean supply exactly when one explicit function is increasing. A condition written in the parameters themselves is not given.
+- *Sellers of data, a part* (Ray Chaudhury, Garg, Sharma and Song, ICML 2026, page 13 of arXiv 2608.14018v1). No bound on the number of best prices depends only on the numbers of buyers and sellers. If every buyer who still has money can pay the price in full, the number is at most the number of buyers. This condition is ours.
+- *Two bidders with public budgets, a part* (Eliaz and Gonen, 2026, Section 9 of arXiv 2612.35962v1). For two bidders there is an auction of the kind asked for, if every kind of auction is allowed. In one exceptional case its price reads a code of the bidder's own report, so it is not a menu mechanism, and it is Pareto optimal only against outcomes that pay no bidder. Menu mechanisms and three or more bidders stay open.
+
+What is not shown, and what could not be seen:
+
+- The page *Open problems solved* says for each problem what Lean covers, what was known before and by whom, and which works could not be opened.
+- Our searches found no earlier answer to any of the questions. If you know one, please tell us.
+- The proofs were found, written and read by AI systems. No human referee has seen them.
+
+Each problem has its folder in `proofs/open-problems-solved/`, with the proof in words, the Lean file and how to run it.
+
 ## v53.31, 26 December 2026, 05:43:42 UTC
 
 Edition v53.31 settles four more questions that other researchers left open in print, and a part of three others: on trading before the opening, on persuasion with two go-betweens, on forecasts scored on several observations, on paying for a public project, on a measure of risk, on advisers who limit what they recommend, and on the revenue of an auction. Lean has checked the statement of each answer.

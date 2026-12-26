@@ -1835,5 +1835,145 @@
   "edition": "v53.31",
   "part": false,
   "main": "Existence.lean"
+ },
+ {
+  "name": "kang-var-uninformed-demand-uniqueness",
+  "title": "With a value-at-risk limit, the demand of the uninformed need not be unique",
+  "question": "When is the demand of uninformed investors unique if some informed investors have a value-at-risk limit?",
+  "source": "Kang, in a chapter based on joint work with Kaji",
+  "place": "Hyungjune Kang, Essays in Financial Economics, doctoral thesis, MIT Sloan School of Management, 2018, Chapter 2, page 74",
+  "answer": "A part: the demand is not always unique. There is an economy with three solutions at one price. At a given price it is unique for every mean supply exactly when one explicit function is increasing. A condition written in the parameters themselves is not given.",
+  "theorems": [
+   "KangVaR.Economy.unique_iff",
+   "KangVaR.Economy.unique_of_le",
+   "KangVaR.three_solutions"
+  ],
+  "edition": "v53.32",
+  "part": true
+ },
+ {
+  "name": "ray-chaudhury-et-al-2026-oligopolistic-data-markets-bj",
+  "title": "Two sellers of data can need every price on their lists",
+  "question": "How many prices can be best for a seller of data at the same time?",
+  "source": "Ray Chaudhury, Garg, Sharma and Song",
+  "place": "ICML 2026, PMLR 306; arXiv 2608.14018, version 1, 2026, Section 5.1, page 13",
+  "answer": "A part: no bound depends only on the numbers of buyers and sellers. With two of each, there are markets with price lists of any length where both sellers use every price in every equilibrium of the kind the paper uses. If the seller can earn something and every buyer who still has money can pay the price in full, the number is at most the number of buyers.",
+  "theorems": [
+   "OligopolisticEvery.card_le_one_of_affordable",
+   "OligopolisticEvery.every_equilibrium_full",
+   "OligopolisticEvery.card_le_buyers",
+   "OligopolisticEvery.buyers_bound_sharp"
+  ],
+  "edition": "v53.32",
+  "part": true,
+  "main": "EveryEquilibrium.lean"
+ },
+ {
+  "name": "two-experts-undominated",
+  "title": "A finite test for the best patterns of disagreement between two experts",
+  "question": "Which ways of disagreeing make two experts as informative as they can be?",
+  "source": "Cheng and Börgers",
+  "place": "arXiv 2612.06946, version 1, 2026, Section 7, page 25",
+  "answer": "There is an exact finite test for all accuracies. A joint distribution of the two signals is undominated exactly if it lies on the edge of the possible range and neither of two corners beats it, and each comparison takes a few inequalities. This is the first of the open questions in the paper.",
+  "theorems": [
+   "TwoExpertsUndominated.main_theorem",
+   "TwoExpertsUndominated.main_theorem_explicit",
+   "TwoExpertsUndominated.weakDom_iff_decision",
+   "TwoExpertsUndominated.main_theorem_decision",
+   "TwoExpertsUndominated.main_theorem_decision_explicit",
+   "TwoExpertsUndominated.HH_undom_iff",
+   "TwoExpertsUndominated.proposition6",
+   "TwoExpertsUndominated.LL_undom_iff",
+   "TwoExpertsUndominated.undom_top_or_right"
+  ],
+  "edition": "v53.32",
+  "part": false
+ },
+ {
+  "name": "eliaz-gonen-2026-public-budget-anonymity-degree-n-minus-1",
+  "title": "Two bidders with public budgets: an efficient auction in which no lie is safe",
+  "question": "With public budgets, can an auction be efficient and fair if a safe lie needs full knowledge of the other bids?",
+  "source": "Eliaz and Gonen",
+  "place": "arXiv 2612.35962, version 1, 2026, Section 9, open problem (3)",
+  "answer": "A part: yes for two bidders, if every kind of auction is allowed. In the auction we give, the price in one exceptional case reads a code of the bidder's own report, so it is not a menu mechanism, and it is Pareto optimal only against outcomes that pay no bidder. Menu mechanisms and three or more bidders stay open.",
+  "theorems": [
+   "PB.degree_n_minus_one_with_public_budgets"
+  ],
+  "edition": "v53.32",
+  "part": true
+ },
+ {
+  "name": "admati-pfleiderer-personalized-allocation",
+  "title": "A seller of information does best with a separate noise for each buyer",
+  "question": "Can a seller of information earn more than by giving each buyer a signal with their own noise?",
+  "source": "Admati and Pfleiderer",
+  "place": "Journal of Economic Theory 39 (1986), page 430, the first of two conjectures",
+  "answer": "Yes, the first of their two conjectures is true. No feasible way of selling the information earns more than giving each buyer a signal with their own independent noise of one common variance. The second conjecture is not claimed.",
+  "theorems": [
+   "AP86.personalized_is_optimal"
+  ],
+  "edition": "v53.32",
+  "part": false
+ },
+ {
+  "name": "kondor-vayanos-existence",
+  "title": "Arbitrageurs who get richer do not always become less careful",
+  "question": "Do richer arbitrageurs always become less careful if those who hedge with them live long?",
+  "source": "Kondor and Vayanos",
+  "place": "Journal of Finance 74 (2019), 1139 to 1173, page 16 of the authors' version of 27 February 2019",
+  "answer": "A solution exists for all parameters, with all the limits the paper lists. The marginal value of the arbitrageurs' wealth moves with wealth as it does with short-lived hedgers. One property does not always carry over: their dynamic risk aversion falls with wealth if gamma is at most 1, but at some larger gamma it does not.",
+  "theorems": [
+   "KV.fullStatement",
+   "KV.mainStatement",
+   "KV.notMonotoneStatement",
+   "KV.exists_and_not_monotone",
+   "KV.fig1_solution",
+   "KV.exists_with_F'_pos"
+  ],
+  "edition": "v53.32",
+  "part": false,
+  "main": "KV/Main.lean"
+ },
+ {
+  "name": "goldstein-yang-2022-futures-equilibrium-uniqueness",
+  "title": "A futures market with financial traders can have three linear equilibria",
+  "question": "Is the linear equilibrium of a commodity futures market with financial traders always unique?",
+  "source": "Goldstein and Yang",
+  "place": "Journal of Finance 77(5), 2022, page 2627, after Proposition 1",
+  "answer": "It is not always unique. If the correlation between the demand shock that nobody can forecast and the return on the other investment of the hedgers is at most about 0.9986 in size, there is exactly one linear equilibrium whatever the other parameters are. For every correlation closer to 1 or -1 there are economies with at least three.",
+  "theorems": [
+   "GoldsteinYang.Economy.equilibrium_iff",
+   "GoldsteinYang.unique_iff",
+   "GoldsteinYang.three_equilibria",
+   "GoldsteinYang.not_always_unique",
+   "GoldsteinYang.Economy.tp_printed"
+  ],
+  "edition": "v53.32",
+  "part": false
+ },
+ {
+  "name": "hajiaghayi-single-sample-broker-profit",
+  "title": "A broker who prices from one sample can miss almost all of the profit",
+  "question": "Does a broker who sets prices from one past value of each side always earn a fixed share of the best profit?",
+  "source": "Hajiaghayi, Peng and Shin",
+  "place": "arXiv 2603.03016, version 1, 2026 (WWW 2026), Section 5, page 19",
+  "answer": "No. There are bounded and continuous distributions, the same for buyer and seller, for which the broker who prices from one sample earns as small a share of the best profit as one likes.",
+  "theorems": [
+   "HajiaghayiBrokerCounterexample.F_bump_continuous",
+   "HajiaghayiBrokerCounterexample.F_bump_mono",
+   "HajiaghayiBrokerCounterexample.f_bump_integral_eq_one",
+   "HajiaghayiBrokerCounterexample.optLB_eq_Pro",
+   "HajiaghayiBrokerCounterexample.optLB_eq_posted_profit",
+   "HajiaghayiBrokerCounterexample.mechProfitAsym_le_directUB",
+   "HajiaghayiBrokerCounterexample.mechProfitSym_le_four_sq",
+   "HajiaghayiBrokerCounterexample.no_constant_approx_mechAsym",
+   "HajiaghayiBrokerCounterexample.no_constant_approx_mechSym",
+   "HajiaghayiBrokerCounterexample.no_constant_approx_direct",
+   "HajiaghayiBrokerCounterexample.lemma41_integral_le",
+   "HajiaghayiBrokerCounterexample.no_constant_approx_lemma41",
+   "HajiaghayiBrokerCounterexample.no_constant_approx_discrete"
+  ],
+  "edition": "v53.32",
+  "part": false
  }
 ]
